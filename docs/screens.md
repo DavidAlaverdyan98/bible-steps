@@ -1,0 +1,233 @@
+# Screens
+
+Every screen the app will have, with the step that builds it. Layout, colours and components come
+from `docs/design.md`; words come from the translation files, never hard-coded.
+
+## Navigation map
+
+```mermaid
+flowchart TD
+  subgraph ONB["First run"]
+    S01["S01 Language"] --> S02["S02 First course"] --> S03["S03 Daily goal"]
+  end
+  S03 --> S06
+  subgraph LES["Lesson player"]
+    S06["S06 Lesson intro"] --> S07["S07 Exercise"]
+    S07 --> S08["S08 Feedback"]
+    S08 --> S07
+    S08 --> S09["S09 Lesson complete"]
+  end
+  S09 -->|"first lesson, no account (Step 2)"| S11["S11 Sign up + consent"]
+  S09 --> S04
+  S11 --> S04
+  subgraph TABS["Tabs"]
+    S04["S04 Home"]
+    S14["S14 Courses (Step 3)"]
+    S19["S19 Friends (Step 4)"]
+    S10["S10 Me and settings"]
+  end
+  S04 --> S06
+  S04 --> S15["S15 Practice (Step 3)"]
+  S15 --> S07
+  S14 --> S05["S05 Course path"]
+  S05 --> S06
+  S10 --> S13["S13 Account (Step 2)"]
+  S19 --> S20["S20 Add friend"]
+  S19 --> S21["S21 Friend profile"]
+  S19 --> S23["S23 Challenge"]
+  S22["S22 Invite link opened"] --> S19
+```
+
+Tabs: Step 1 has **Home** and **Me** (settings). Step 3 adds **Courses**, Step 4 adds **Friends**.
+Practice opens from Home.
+
+<!-- pdf:skip-start -->
+## Sketches
+
+Pictures of the main screens are in `docs/sketches/`. They show the layout and content of each
+screen, not the final look: colours, type and components come from `docs/design.md`. Before building
+one of these screens, open its picture.
+
+| Screen | Picture |
+|---|---|
+| S01 | [S01-language.png](sketches/S01-language.png) |
+| S03 | [S03-daily-goal.png](sketches/S03-daily-goal.png) |
+| S04 | [S04-home.png](sketches/S04-home.png) |
+| S06 | [S06-lesson-intro.png](sketches/S06-lesson-intro.png) |
+| S07 | [S07-exercise.png](sketches/S07-exercise.png) |
+| S08 | [S08-feedback.png](sketches/S08-feedback.png) |
+| S09 | [S09-lesson-complete.png](sketches/S09-lesson-complete.png) |
+| S11 | [S11-sign-up-and-consent.png](sketches/S11-sign-up-and-consent.png) |
+| S14 | [S14-course-catalog.png](sketches/S14-course-catalog.png) |
+| S15 | [S15-practice.png](sketches/S15-practice.png) |
+| S19 | [S19-friends.png](sketches/S19-friends.png) |
+| S23 | [S23-challenge.png](sketches/S23-challenge.png) |
+<!-- pdf:skip-end -->
+
+## Screen list
+
+| ID | Screen | Route | Step |
+|---|---|---|---|
+| S01 | Language | `onboarding/language` | 1 (+ "I already have an account" in 2) |
+| S02 | First course | `onboarding/course` | 1 |
+| S03 | Daily goal | `onboarding/goal` | 1 |
+| S04 | Home | `(tabs)/index` | 1, grows in 3 and 4 |
+| S05 | Course path | part of Home in Step 1; `course/[courseId]` in 3 | 1, 3 |
+| S06 | Lesson intro | `lesson/[lessonId]` | 1 |
+| S07 | Exercise | inside the lesson route | 1 (2 types), 3 (5 types) |
+| S08 | Feedback | sheet over S07 | 1 |
+| S09 | Lesson complete | inside the lesson route | 1 |
+| S10 | Me and settings | `(tabs)/me` | 1, grows in 2, 3 and 5 |
+| S11 | Sign up and consent | `sign-up` | 2 |
+| S12 | (merged into S11) | — | — |
+| S13 | Account | `account` | 2 |
+| S14 | Course catalog | `(tabs)/courses` | 3 |
+| S15 | Practice | `practice` | 3 |
+| S16 | Level and course complete | inside the lesson route | 3 |
+| S17 | Reminder permission | sheet after the first lesson day | 3 |
+| S18 | Username and avatar | `profile/edit` | 4 |
+| S19 | Friends | `(tabs)/friends` | 4 |
+| S20 | Add friend | `friends/add` | 4 |
+| S21 | Friend profile | `friends/[userId]` | 4 |
+| S22 | Invite landing | `invite/[code]` | 4 |
+| S23 | Challenge | `challenge/[id]` | 4 |
+| S24 | New challenge | `challenge/new` | 4 |
+| S25 | Component gallery (development only) | `dev/components` | 1 |
+
+## Onboarding
+
+**S01 Language (R1).** The hero waves at the top with a speech bubble ("Hi! Let's learn the Bible
+together, a few minutes a day."). Below, two large buttons, each written in its own language: «Հայերեն» and
+"English". Preselected from the phone's language (Armenian if the phone is set to Armenian, else
+English). Choosing one switches the UI at once and moves on. From Step 2, a quiet link at the bottom:
+"I already have an account" → S11 in sign-in mode.
+
+**S02 First course (R1, R2).** Title "What would you like to learn first?". One card per course
+(title, one-line description, number of lessons). In Step 1 only Simple Bible exists, followed by a
+muted line "More courses are coming". Tapping a card selects it and moves on.
+
+**S03 Daily goal (R1).** Four options as large cards: 5, 10, 15, 20 minutes, with a short word each
+(Light, Steady, Serious, Intense); 10 is preselected. Under them: "You can change this any time."
+"Start the first lesson" opens S06 for the first lesson of the chosen course. Onboarding counts as
+done once a goal is chosen.
+
+## Home
+
+**S04 Home.**
+- Top: the current course (its colour and name; switching course from Step 3) and the streak chip
+  (flame + number; grace days as small marks from Step 2).
+- Today card: progress ring with "6 of 10 min today"; when met, the ring turns gold: "Goal met.
+  Well done."
+- Primary button: "Continue: <next lesson title>".
+- Step 3: "Practice · 12 due" button when items are due (R20 shows today's count only); the
+  suggested course (R9) and the per-course split as a hint (D14).
+- Step 4: a small card for an active challenge (group progress).
+- Below: the path (S05) of the current course, with the hero standing next to the current stone.
+- States: first day; mid-course; goal met; every lesson done ("You've finished every lesson for now.
+  New ones are coming."); offline (no visible change except the sync note from Step 2).
+
+**S05 Course path (R4).** A level banner in the course colour ("Level 1 · The life of Jesus"), then
+the lessons as round stepping stones winding down the screen (`docs/design.md`, "The path"): done
+(check), current (pulsing, with a "Start" bubble showing the lesson title), locked (lock icon, not
+tappable, read as "Locked"). Tapping a stone opens a small card with the lesson title, the passage
+label and Start (or Repeat for a done lesson, D9).
+
+## Lesson player
+
+**S06 Lesson intro (R14, R23).** Lesson title; passage label in words ("The birth of Jesus in the
+Gospel of Luke"); "Read the passage" button with a book icon (opens the reader in the in-app browser,
+D25); the summary (2–3 sentences); "Start". Badges: "Draft" for draft lessons in non-production
+builds; "Not translated yet" when shown in the other language (D32). Never any chapter or verse
+numbers.
+
+**S07 Exercise (R15).** Top bar: × (close) and a progress bar; repeats at the end make the bar a bit
+longer. Body by type:
+- *Multiple choice:* the prompt, then 2–4 option cards (radio group).
+- *True or false:* the statement, then True and False cards.
+- *Match pairs* (Step 3): two columns; tap a left item, then its partner on the right.
+- *Put events in order* (Step 3): tap items in order to build the sequence; tap again to undo.
+- *Fill the gap* (Step 3): the sentence with a gap, then a word bank of 2–4 options.
+Options are 3D cards; a wrong choice shakes briefly (not with reduce motion). Bottom: "Check",
+disabled until an answer is chosen. × and Android back ask "Leave the lesson? This
+lesson's progress won't be saved." with Leave and Stay.
+
+**S08 Feedback (R16, D26).** A sheet slides up over the exercise.
+- Right: success colour, check icon, "Correct!", light haptic.
+- Wrong: error colour, × icon, "Not quite", "Right answer: …", the explanation, and when it will
+  repeat: "This one comes back at the end of the lesson."
+- A small hero reacts: `cheer` when right, `oops` when wrong (D36, D37); from Step 3 a short sound
+  plays.
+- "Continue" at the bottom. The screen reader reads the result and the explanation, and focus moves
+  to Continue. Colour is never the only signal (icon + words).
+
+**S09 Lesson complete (R8, R10).** "+4 minutes"; the today ring moving toward the goal; streak
+preview; confetti, the minutes counting up and the hero celebrating (none of the movement with
+reduce motion); when today's goal is met, the ring turns gold and the flame grows. The lesson's reflection question under "Something to think about" (not graded, no
+text box). From Step 2, a quiet sync note ("Saved" or "Will save when you're online"). "Continue" →
+Home, or → S11 after the very first lesson if not signed in.
+
+**S16 Level and course complete (Step 3).** After the last lesson of a level: "Level 1 complete" and
+what the next level is about. After the last lesson of a course: "Course complete" with the date, a
+simple certificate card that can be shared as an image, and suggestions of other courses.
+
+## Me and settings
+
+**S10 Me and settings.** Grows by step:
+- Step 1: app language (instant switch), daily goal, Send feedback (opens the feedback form URL if
+  set), About (version, content channel), Reset progress (development and preview builds only; two
+  confirmations).
+- Step 2: Account (S13), sync status (pending results, last sync time), Privacy policy and Terms links.
+- Step 3: Reminders (on/off, time; default 19:00).
+- Step 4: Profile (username, avatar), Mute challenge notifications, Blocked users.
+- Step 5: Share usage data (analytics consent, R41), Send crash reports, Contact us (email).
+
+**S13 Account (R28).** Signed in with Apple or Google (email shown); Sign out (confirm; clears this
+phone's data, the account stays on the server); Delete account: lists exactly what is deleted
+(profile, progress, friends, challenges), two confirmations, then the app returns to S01.
+
+## Sign up
+
+**S11 Sign up and consent (R25, R27, D22, D34).** Title "Save your progress". One line on why (keep
+your streak, learn on any phone, add friends later). Three required checkboxes: "I agree that Bible
+Steps stores my learning progress" (link to the privacy policy; a one-line note that progress in a
+Bible app can show interest in faith), "I accept the terms" (link), "I am 16 or older". Buttons:
+Sign in with Apple (iPhone), Sign in with Google; enabled only when all three are checked. In
+sign-in mode (from S01) the checkboxes are skipped for existing accounts that already consented.
+
+## Courses and Practice (Step 3)
+
+**S14 Course catalog (R2, R3, R5, R6).** Every course as a card: title, description, levels, your
+progress if added. Buttons: Add / Continue / Remove from my courses (keeps progress, R5). No limits.
+
+**S15 Practice (R17–R20, D8).** Header "Practice · 12 due today"; the hero (`thinking`) says a short
+line at the start. Exercises of any type from any
+lesson of active courses, weakest first; same exercise and feedback components as lessons; ends with
+a short summary (items strengthened). Empty state: "Nothing to practise today. Nice."
+
+**S17 Reminder permission (R21).** Shown once, after the first finished lesson of the second day:
+"Want a gentle reminder at 19:00 if you haven't reached your goal?" Yes (asks the system permission)
+/ Not now.
+
+## Friends and challenges (Step 4)
+
+**S18 Username and avatar (R26, R37, D19).** Username field with live checks (length, characters,
+taken, not allowed); a grid of preset avatars; Save.
+
+**S19 Friends (R34, R35).** Requests at the top (Accept / Decline). Friends list: avatar, username,
+streak, active courses. Active challenges section. "Add friend" button. Empty state explains invites.
+
+**S20 Add friend (R34, D20).** "Share invite link" (system share sheet), "Show QR code", and "Find by
+username" (exact match only; no suggestions, no browsing).
+
+**S21 Friend profile (R35, R36).** Avatar, username, streak, active courses. Menu: Remove friend,
+Block, Report (reason list: offensive username, spam, other). No messages.
+
+**S22 Invite landing (D20).** Opened from an invite link: shows who invited you; "Send friend request"
+(needs an account; otherwise sign up first, then continue).
+
+**S23 Challenge (R38–R40, D21).** Target ("30 lessons together"), days left, a shared progress bar,
+members with their own contribution as small numbers (no ranking order: sorted by join time), invite
+status. Leave challenge.
+
+**S24 New challenge.** Pick 1–4 friends, pick a target (10, 20, 30 or 50 lessons), start. Explains:
+7 days, everyone's lessons and Practice count.

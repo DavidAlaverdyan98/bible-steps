@@ -1,0 +1,22 @@
+{
+  "id": "simple-bible",
+  "code": "sb",
+  "title": {
+    "hy": "Պարզ Աստվածաշունչ",
+    "en": "Simple Bible"
+  },
+  "description": {
+    "hy": "Կարճ դասեր Աստվածաշնչի ամենահայտնի պատմությունների մասին՝ բոլոր սկսնակների համար։",
+    "en": "Short lessons on the best-known stories of the Bible, for anyone starting out."
+  },
+  "order": 1,
+  "levels": [
+    {
+      "level": 1,
+      "title": {
+        "hy": "Հիսուսի կյանքը",
+        "en": "The life of Jesus"
+      }
+    }
+  ]
+}

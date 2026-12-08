@@ -1,0 +1,99 @@
+{
+  "id": "sb-1-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 1,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The empty tomb",
+  "passageLabel": "The empty tomb in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 24,
+    "verses": "1-12"
+  },
+  "estMinutes": 5,
+  "summary": "Early on the first day of the week, women bring spices to Jesus' tomb and find the stone rolled away and the body gone. Two men in shining clothes tell them that Jesus has risen, but the apostles do not believe the women, and Peter runs to see the empty tomb for himself.",
+  "exercises": [
+    {
+      "id": "sb-1-05-e1",
+      "type": "multiple_choice",
+      "prompt": "When did the women go to Jesus' tomb?",
+      "options": [
+        "On Friday evening",
+        "Early in the morning on the first day of the week",
+        "At midnight on the Sabbath",
+        "A week after his burial"
+      ],
+      "answer": 1,
+      "explain": "They went at early dawn on the first day of the week, after resting on the Sabbath."
+    },
+    {
+      "id": "sb-1-05-e2",
+      "type": "multiple_choice",
+      "prompt": "What did the women bring with them?",
+      "options": [
+        "Spices they had prepared",
+        "Bread and wine",
+        "Tools to move the stone",
+        "Flowers for the grave"
+      ],
+      "answer": 0,
+      "explain": "They brought the spices they had prepared to care for Jesus' body."
+    },
+    {
+      "id": "sb-1-05-e3",
+      "type": "true_false",
+      "statement": "When the women arrived, the stone was still in front of the tomb.",
+      "answer": false,
+      "explain": "The stone had already been rolled away, and when they went inside, they did not find Jesus' body."
+    },
+    {
+      "id": "sb-1-05-e4",
+      "type": "multiple_choice",
+      "prompt": "What did the two men in shining clothes tell the women?",
+      "options": [
+        "To wait outside until evening",
+        "That gardeners had moved the body",
+        "That Jesus was not there, because he had risen",
+        "To go and pray in the temple"
+      ],
+      "answer": 2,
+      "explain": "They told the women that Jesus was not among the dead but had risen, as he himself had told them earlier."
+    },
+    {
+      "id": "sb-1-05-e5",
+      "type": "true_false",
+      "statement": "The women remembered that Jesus had spoken about this before.",
+      "answer": true,
+      "explain": "Hearing the message, they remembered Jesus' own words about suffering and rising again on the third day."
+    },
+    {
+      "id": "sb-1-05-e6",
+      "type": "true_false",
+      "statement": "The apostles believed the women's news right away.",
+      "answer": false,
+      "explain": "The women told the apostles and the others, but their words seemed like nonsense to them, and they did not believe it."
+    },
+    {
+      "id": "sb-1-05-e7",
+      "type": "multiple_choice",
+      "prompt": "What did Peter find when he ran to the tomb?",
+      "options": [
+        "Jesus sitting inside",
+        "Soldiers asleep at the entrance",
+        "Only the linen cloths lying there",
+        "The stone sealed again"
+      ],
+      "answer": 2,
+      "explain": "Peter ran to the tomb, bent down and saw only the linen cloths. He went home amazed at what had happened."
+    }
+  ],
+  "reflection": "The first people to hear that Jesus was alive were not believed at first. Why do you think the news was so hard to accept?",
+  "meta": {
+    "author": "Draft by Claude, to be edited by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: a few ancient manuscripts lack the verse about Peter running to the tomb; most translations include it."
+  }
+}

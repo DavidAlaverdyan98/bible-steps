@@ -1,0 +1,100 @@
+# Privacy, security and store rules
+
+Learning progress in a Bible app can reveal a person's interest in faith. Armenian law treats
+religious beliefs as special-category personal data, so Bible Steps collects as little as possible,
+asks for explicit consent, and lets people delete everything. This page is the agent's reference;
+the legal texts themselves are drafted in Step 5 and checked by a lawyer (O7).
+
+## What the app stores
+
+| Data | Where | Why | Kept until | Shared with |
+|---|---|---|---|---|
+| App language, daily goal, settings | phone; server from Step 2 | the app works as chosen | changed or account deleted | — |
+| Learning progress (results, review items, streak) | phone; server from Step 2 | the product itself, official streak (R29) | account deleted | — |
+| Sign-in ID and email from Apple or Google | server (Supabase Auth) | sign in on any phone | account deleted | Apple or Google (they sign the user in) |
+| Time zone | server | the right "today" (D2) | changed or account deleted | — |
+| Consent and terms acceptance, with dates and version | server | proof of consent (R27) | account deleted | — |
+| Username and preset avatar | server, Step 4 | friends can find and recognise you | changed or account deleted | your friends only |
+| Friends, blocks, reports, challenges | server, Step 4 | the social features | account deleted (reports: see below) | the people involved |
+| Push token | server, Step 4 | challenge notifications | sign-out, dead token, or account deleted | Expo, Apple, Google (delivery) |
+| Usage events with a random install ID | PostHog (EU), Step 5 | improve the app | 1 year | PostHog (processor) |
+| Crash reports without personal data | Sentry, Step 5 | fix crashes | 90 days | Sentry (processor) |
+
+**Never collected:** real names beyond what Apple or Google return, photos, contacts, location,
+answers' content beyond right or wrong, reflections (they are not even typed in v1), church
+membership, free text of any kind except an optional report note (Step 4).
+
+## Consent (R27, R41)
+
+- At sign-up, three required checkboxes: storing learning progress (with a plain note that progress
+  in a Bible app can show interest in faith, and a link to the privacy policy), accepting the terms
+  (link), and being 16 or older (D22, until O7 sets the real age).
+- The server stores `consent_learning_data_at`, `terms_version`, `terms_accepted_at` and
+  `age_confirmed_at`. A new terms version asks again at the next app start.
+- Analytics: a separate yes/no question after onboarding, and a switch in Settings. Nothing is sent
+  before "yes"; switching off stops sending at once.
+- Crash reports: no personal data, on by default with a switch in Settings (O8).
+
+## Deleting an account (R28)
+
+- **In the app:** Me → Account → Delete account. The screen lists what is deleted, asks twice, then
+  the `delete-account` function deletes the auth user, and every row cascades: profile, results,
+  daily activity, streak, review items, enrollments, friendships, invites, challenge memberships,
+  push tokens. Blocks are deleted. Reports this user made about others are kept with the reporter's ID
+  removed (set to null), for moderation history.
+- **On the web** (Step 5, required by Google): a page explaining how to delete in the app, and a form
+  or email address for people who no longer have the app. David deletes within 30 days and replies.
+- Sign-out (not deletion) clears this phone's data only.
+
+## Security
+
+- Row-level security on every table; clients can only read their own rows; all writes go through
+  Edge Functions (D24).
+- Edge Functions verify the JWT and take the user ID only from it; inputs validated with Zod; limits on
+  batch sizes and request rates; errors never leak SQL or stack traces.
+- Secrets: the secret (service-role) key, Sentry token and push credentials never enter the app, Git
+  or chat (AGENTS.md #6).
+- The official totals can't be faked from the phone (R29–R33): server time, server catalog minutes,
+  unlock and speed checks, idempotent results, flags for review.
+- The phone stores the Supabase session in app storage (kv-store); nothing sensitive is written to
+  logs.
+- Dependencies: only those listed in `docs/architecture.md`; `npm audit` checked before each release.
+
+## Moderation (R36, R37)
+
+- Usernames are filtered at creation (D19); the developer can rename a reported username.
+- Users can remove, block and report. A blocked user can't find, invite or challenge the blocker.
+- Reports land in `blocks_reports`; David reviews them weekly (Step 6 routine), within 7 days at most.
+- A contact email is published in the app (Me → Contact us) and on the website.
+
+## Store checklists
+
+**Apple App Store**
+- Sign in with Apple offered next to Google sign-in (4.8).
+- Account deletion inside the app (5.1.1(v)).
+- Username filter, report, block, contact info for user-generated content (1.2).
+- Privacy policy link in App Store Connect and inside the app; App Privacy answers match this page
+  (O9: declare learning progress as possibly sensitive).
+- Review notes explaining sign-in, and that no Bible text is included (it links to bible.com).
+
+**Google Play**
+- Data safety form matching this page (O9).
+- Account deletion: in the app and a web link in the Play Console.
+- User-generated content policy: report, block, moderation.
+- New personal developer accounts: a closed test with at least 12 testers opted in for 14 days in a
+  row before applying for production.
+- Target API level required by Google at release time.
+
+**Both**
+- Age rating questionnaire: no violence, no user chat; minimum age per O7.
+- No other app's name or trademark in the listing or the app (product.md).
+- The app name, icon and screenshots don't use AI-generated sacred imagery.
+
+## Legal (to check with a lawyer, O7)
+
+- Armenian law on personal data: religious beliefs are special-category data. Explicit consent,
+  minimisation, purpose limitation, and notifying the data-protection agency may be required. The
+  lawyer confirms what applies and the wording of the consent text.
+- Minimum age for accounts (D22).
+- Privacy policy and terms in Armenian and English (Step 5).
+- Processors (Supabase, PostHog, Sentry, Expo) and where they store data.

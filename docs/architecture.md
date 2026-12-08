@@ -1,0 +1,394 @@
+# Architecture
+
+An offline-first phone app. In Step 1 everything lives on the phone. From Step 2, Supabase owns
+accounts, friends, challenges and the **official** daily totals, streaks and challenge points (R29),
+so changing the phone's clock or data can't fake progress. The business rules are written once, in
+`src/domain/`, and run on both sides.
+
+## Overview
+
+```mermaid
+flowchart LR
+  subgraph PHONE["Phone: Expo app"]
+    UI["Screens<br/>src/app, src/features"]
+    DOM["Business rules<br/>src/domain"]
+    ST["Stores and results list<br/>Zustand + kv-store"]
+    LP["Lessons: level 1 bundled,<br/>packs downloaded (Step 3)"]
+  end
+  subgraph SB["Supabase (from Step 2)"]
+    AUTH["Auth<br/>Apple, Google"]
+    EF["Edge Functions<br/>same src/domain code"]
+    DB[("Postgres + RLS")]
+    STO["Storage<br/>lesson packs"]
+  end
+  UI --> DOM
+  UI --> ST
+  UI --> LP
+  ST -- "results" --> EF
+  EF -- "verdicts + official state" --> ST
+  EF --> DB
+  UI -.-> AUTH
+  LP -. "download" .-> STO
+  UI -. "Read the passage" .-> BIB["bible.com reader"]
+  EF -. "push (Step 4)" .-> PUSH["Expo push service"]
+  UI -. "after consent (Step 5)" .-> PH["PostHog"]
+  UI -. "crashes (Step 5)" .-> SEN["Sentry"]
+```
+
+## Stack
+
+| Part | Choice | From |
+|---|---|---|
+| App | Expo (latest SDK, 58 at the time of writing), React Native, TypeScript `strict` | Step 1 |
+| Navigation | Expo Router, typed routes, routes in `src/app/` | Step 1 |
+| State and storage | Zustand + `persist`, stored in `expo-sqlite/kv-store` (D31) | Step 1 |
+| Validation | Zod (lesson files, env, API payloads) | Step 1 |
+| Languages | i18next, react-i18next, expo-localization (`hy`, `en`; `ru` later) | Step 1 |
+| Font | `@expo-google-fonts/noto-sans-armenian` + expo-font (D28) | Step 1 |
+| UI | react-native-svg, react-native-reanimated, expo-haptics, `@expo/vector-icons`, react-native-safe-area-context | Step 1 |
+| Game feel | Reanimated for motion and confetti; every reaction through `src/lib/moments.ts` (D37) | Step 1 |
+| Hero | a placeholder drawn with react-native-svg + Reanimated; then Rive (`@rive-app/react-native`), which needs a development build (D36) | Step 1, Step 3 |
+| Sound effects | expo-audio | Step 3 |
+| Reader link | expo-web-browser (D25) | Step 1 |
+| IDs | expo-crypto `randomUUID()` | Step 1 |
+| Tests | jest-expo, `@testing-library/react-native`, fast-check | Step 1 |
+| Tooling | ESLint (`expo lint`), Prettier, tsx, cross-env | Step 1 |
+| Sharing builds and fixes | EAS Build, EAS Update (expo-updates) | Task 1.9 |
+| Development builds | expo-dev-client (D35) | Step 2 |
+| Server | Supabase: Postgres with RLS, Auth, Edge Functions (Deno), Storage | Step 2 |
+| Client | `@supabase/supabase-js` | Step 2 |
+| Sign-in | expo-apple-authentication, `@react-native-google-signin/google-signin` | Step 2 |
+| Network status | expo-network | Step 2 |
+| Database tests | pgTAP via `supabase test db` | Step 2 |
+| Function database access | `npm:postgres` with a direct connection, for transactions | Step 2 |
+| Files | expo-file-system (lesson packs) | Step 3 |
+| Notifications | expo-notifications (local reminders; push in Step 4) | Step 3 |
+| Sharing | expo-sharing, react-native-view-shot (certificate), react-native-qrcode-svg (invites) | Steps 3–4 |
+| Analytics | posthog-react-native, EU hosting, after consent (R41) | Step 5 |
+| Crash reports | `@sentry/react-native`, no personal data | Step 5 |
+
+Anything not in this table needs David's OK first (AGENTS.md).
+
+## Folder layout
+
+```text
+src/
+  app/                      routes (Expo Router); thin screens
+    _layout.tsx             fonts, theme, i18n, redirect to onboarding
+    (tabs)/_layout.tsx      Home, Me (+ Courses in Step 3, Friends in Step 4)
+    (tabs)/index.tsx        Home
+    (tabs)/me.tsx           Me and settings
+    onboarding/             language.tsx, course.tsx, goal.tsx
+    lesson/[lessonId].tsx   lesson player
+    dev/components.tsx      component gallery (development only)
+  domain/                   pure business rules, fully tested
+  content/                  schema.ts, rules.ts, loader.ts, generated/bundled.ts, packs.ts (Step 3)
+  state/                    Zustand stores and selector hooks
+  data/                     storage adapter; sync engine (Step 2)
+  api/                      Supabase client, typed function calls, database types (Step 2)
+  features/                 onboarding, home, lesson, exercises, settings, account, catalog,
+                            practice, friends, challenges
+  ui/                       tokens, theme, components; hero/ (placeholder now, Rive in Step 3)
+  i18n/                     setup, locales/en.json, locales/hy.json
+  lib/                      clock, ids, log, moments (haptics, sounds, hero reactions); notifications (3);
+                            analytics, crash (5)
+  config/                   env.ts (validated EXPO_PUBLIC_* variables), reader.ts (D25)
+assets/                     fonts; hero/hero.riv and sounds/ (Step 3)
+content/                    lessons (docs/content-format.md)
+scripts/                    validate-content, bundle-content; sync-domain, publish-catalog (2);
+                            build-packs (3)
+supabase/                   migrations/, functions/, tests/ (Step 2)
+docs/, steps/               the plan
+```
+
+## Data on the phone (D31)
+
+A finished lesson or Practice session becomes one `SessionResult`. Results are only ever added;
+everything else on Home is computed from them.
+
+```ts
+type Lang = 'hy' | 'en';
+type LocalDate = string & { readonly __brand: 'LocalDate' }; // YYYY-MM-DD
+type SyncState = 'local' | 'pending' | 'accepted' | 'progress_only' | 'rejected';
+
+type SessionResult = {
+  clientResultId: string;      // UUID v4, made when the session finishes (D13)
+  kind: 'lesson' | 'practice'; // 'practice' from Step 3
+  courseId: string;
+  lessonId: string | null;     // null for Practice
+  lang: Lang;
+  startedAt: string;           // ISO 8601 instant, UTC
+  finishedAt: string;
+  timeZone: string;            // the phone's IANA zone when it finished
+  localDate: LocalDate;        // finishedAt in that zone; the server recomputes it (D12)
+  estMinutes: number;          // preview only; the server uses its catalog (D7)
+  exerciseCount: number;       // distinct exercises (D10)
+  mistakes: number;            // all wrong answers (D26)
+  wrongExerciseIds: string[];  // unique; wrong at least once
+  isRepeat: boolean;           // lesson already finished before (D9)
+  practiceAnswers?: { exerciseId: string; correct: boolean }[]; // Step 3
+  sync: SyncState;             // always 'local' in Step 1
+  flags?: string[];            // from the server, Step 2
+};
+```
+
+| Store | Saved | Holds |
+|---|---|---|
+| `settings` | yes | uiLanguage, dailyGoal, goalHistory `[{ from: LocalDate, minutes }]`, onboardingDone, activeCourses `[{ courseId, addedAt, active }]`; reminders (3); analyticsConsent, crashReports, installId (5) |
+| `progress` | yes | `results: SessionResult[]` |
+| `session` | no | the lesson in progress (leaving discards it) |
+| `server` | yes, Step 2 | the last official snapshot from `sync` |
+| auth | yes, Step 2 | the Supabase session, stored through the same kv-store adapter |
+
+Each saved store has a `version` and a `migrate` function, tested with an old snapshot. Selector
+hooks compute today's minutes, goal met, the streak, lesson states and the next lesson with
+`src/domain` functions. From Step 2 the preview is the official snapshot plus the results still
+pending; the phone keeps 60 days of synced results and prunes older ones (the server has them).
+
+## Business rules (`src/domain/`)
+
+| Module | Main functions | Rules | Step |
+|---|---|---|---|
+| `config.ts` | every tunable number (goals, repeats, R30/R31 thresholds, grace-day cap, intervals) | R33 | 1 |
+| `time.ts` | `LocalDate`, `localDateFor(instant, timeZone)`, `addDays`, `diffDays`, `compareLocalDate` | D2 | 1 |
+| `grading.ts` | `grade(exercise, response)` for all five types | R15 | 1 |
+| `shuffle.ts` | `displayOrder(exercise, random)` | D33 | 1 |
+| `lessonSession.ts` | `start`, `answer`, `next`, `progress`, `finish` | R8, R15, R16, D26 | 1 |
+| `dailyGoal.ts` | `dailyTotals`, `goalFor`, `goalMet`; `splitGoal`, `suggestCourse` | R7–R9, D14 | 1, 3 |
+| `streak.ts` | `computeStreak(days, today)`; grace days and protected dates | R10–R13, D4–D6 | 1, 2 |
+| `unlock.ts` | `lessonStates`, `nextLessonId` | R4, D16 | 1 |
+| `timeZone.ts` | `applyTimeZoneReport(saved, lastChangedAt, reported, now)` | R13, R32, D3 | 2 |
+| `serverChecks.ts` | `judgeResult(input)` → accepted, progress_only or rejected, with flags | R30–R33, D9–D12 | 2 |
+| `review.ts` | `afterLessonAnswer`, `afterPracticeAnswer`, `dueItems`, `practiceSize`, `practiceMinutes` | R16–R20, D8, D15 | 3 |
+| `reminders.ts` | `reminderSchedule(now, settings, goalMetToday)` → next 7 reminders | R21 | 3 |
+| `username.ts` | `checkUsername(name, lists)` | R37, D19 | 4 |
+| `challenge.ts` | `pointsFor(result, challenge, member)`, `challengeWindow` | R38, R39, D21 | 4 |
+
+Key shapes:
+
+```ts
+type DayRecord = { date: LocalDate; goalMet: boolean; protected?: boolean };
+type StreakState = {
+  current: number; longest: number; lastGoalDate: LocalDate | null;
+  graceDays: number; graceUsedOn: LocalDate[];       // always 0 and [] in Step 1
+};
+function computeStreak(days: DayRecord[], today: LocalDate, opts: { graceDays: boolean }): StreakState;
+
+type Verdict = {
+  status: 'accepted' | 'progress_only' | 'rejected';
+  flags: ('too_fast' | 'rate_limit' | 'locked' | 'future_clock' | 'late')[];
+  localDate: LocalDate; minutes: number; countsForChallenge: boolean;
+};
+```
+
+### One lesson, step by step
+
+```mermaid
+stateDiagram-v2
+  [*] --> Intro
+  Intro --> Answering: Start
+  Answering --> Feedback: Check
+  Feedback --> Answering: Continue, more in the queue
+  Feedback --> Complete: Continue, queue empty
+  Answering --> [*]: Leave, nothing saved
+  Complete --> [*]: one result saved
+```
+
+On a wrong answer the feedback shows the right answer and the explanation, and the exercise goes to
+the end of the queue unless it has already been repeated twice (D26). The progress bar's total grows
+with each repeat.
+
+## Content pipeline
+
+```mermaid
+flowchart TB
+  W["Lesson files in content/"] --> V["validate:content"]
+  V --> B1["bundle:content<br/>level 1 inside the app (R22)"]
+  V --> PC["catalog:publish (Step 2)<br/>lessons_catalog on the server"]
+  V --> BP["build-packs (Step 3)<br/>levels 2+ and a manifest with sha256"]
+  BP --> STO["Supabase Storage<br/>public bucket 'content'"]
+  STO --> APP["The app checks the manifest when online<br/>and keeps the old pack if a download fails (R24)"]
+```
+
+Production builds include only approved lessons; development and preview builds also show drafts
+with a "Draft" badge (R23, D27). The bundled index is generated because Metro, the bundler, only
+includes files named in static imports.
+
+## Server (from Step 2)
+
+### Tables
+
+Every table has RLS on. Clients may only `SELECT` their own rows (friends' data only through the
+`get_friends()` function). No client write policies anywhere (D24). Every user-owned row references
+`auth.users` with `ON DELETE CASCADE`, so deleting the auth user deletes everything (R28).
+
+| Table | Key columns | Step |
+|---|---|---|
+| `profiles` | `user_id` PK, `time_zone`, `time_zone_changed_at`, `daily_goal_minutes`, `ui_language`, `consent_learning_data_at`, `terms_version`, `terms_accepted_at`, `age_confirmed_at`, `created_at`; Step 4 adds `username` (citext, unique), `avatar_id`, `challenge_push_muted` | 2, 4 |
+| `lessons_catalog` | `lesson_id` PK, `course_id`, `level`, `position`, `est_minutes`, `exercise_count`, `version`, `status` (written only by `catalog:publish`; readable when signed in) | 2 |
+| `course_enrollment` | PK (`user_id`, `course_id`), `added_at`, `active`, `current_lesson_id` | 2 |
+| `lesson_results` | `id`, `user_id`, `client_result_id`, `kind`, `lesson_id`, `course_id`, `started_at`, `finished_at`, `received_at`, `local_date`, `minutes`, `exercise_count`, `mistakes`, `is_repeat`, `status`, `flags text[]`; UNIQUE (`user_id`, `client_result_id`) | 2 |
+| `daily_activity` | PK (`user_id`, `local_date`), `minutes`, `goal_minutes`, `goal_met`, `protected` | 2 |
+| `streaks` | `user_id` PK, `current`, `longest`, `grace_days`, `last_goal_date`, `computed_at` (a cache of the replay, D4) | 2 |
+| `time_zone_changes` | `user_id`, `changed_at`, `from_tz`, `to_tz` | 2 |
+| `review_items` | PK (`user_id`, `exercise_id`), `course_id`, `lesson_id`, `level` 1–5, `due_date`, `last_reviewed_at` | 3 |
+| `friendships` | PK (`user_a`, `user_b`) with `user_a < user_b`, `status`, `requested_by`, `created_at`, `responded_at` | 4 |
+| `invites` | `code` PK, `user_id`, `expires_at`, `uses`, `max_uses`, `revoked_at` | 4 |
+| `blocks_reports` | `id`, `reporter_id` (`ON DELETE SET NULL`, so reports outlive the reporter's account), `target_id`, `kind` (block or report), `reason`, `note`, `created_at`, `handled_at`; blocks are deleted with either account | 4 |
+| `challenges` | `id`, `created_by`, `target_points`, `starts_at`, `ends_at`, `status` | 4 |
+| `challenge_members` | PK (`challenge_id`, `user_id`), `status` (invited, joined, left), `joined_at`, `points` | 4 |
+| `push_tokens` | PK (`user_id`, `token`), `platform`, `updated_at` | 4 |
+
+### Edge Functions
+
+All in Deno and TypeScript. Each one verifies the user's JWT and takes the user ID only from the
+verified token, validates its input with Zod (unknown fields rejected), and answers errors as
+`{ error: { code, message } }` with the right HTTP status, never with SQL or stack traces. Pure logic
+comes from `_shared/domain` (generated from `src/domain`, D23); handlers take `now()` and the database
+as parameters so they can be tested.
+
+| Function | What it does | Step |
+|---|---|---|
+| `sync` | receives results and the phone's time zone, returns verdicts and the official state | 2 (review 3, challenges 4) |
+| `update-profile` | daily goal, language, consent; username, avatar, mute (Step 4) | 2 |
+| `delete-account` | deletes all the user's data and the auth user | 2 |
+| `enrollment` | add, pause or remove a course | 3 |
+| `friends` | invites, exact username search, requests, remove, block, report | 4 |
+| `challenges` | create, invite, join, leave | 4 |
+
+### Sync API
+
+```ts
+// POST /functions/v1/sync   (Authorization: Bearer <user JWT>)
+type SyncRequest = {
+  timeZone: string;                 // phone's IANA zone (D3)
+  appVersion: string;
+  results: SessionResultPayload[];  // at most 50, oldest first; SessionResult without `sync` and `flags`
+};
+type SyncResponse = {
+  verdicts: { clientResultId: string; status: 'accepted' | 'progress_only' | 'rejected';
+              flags: string[]; localDate: string; minutes: number }[];
+  state: {
+    serverTime: string; timeZone: string; today: string; dailyGoal: number;
+    todayMinutes: number; goalMetToday: boolean;
+    streak: { current: number; longest: number; graceDays: number };
+    days: { date: string; minutes: number; goalMinutes: number; goalMet: boolean; protected: boolean }[]; // last 35
+    courses: { courseId: string; active: boolean; currentLessonId: string; completedLessonIds: string[] }[];
+    reviewDueToday?: number;          // Step 3
+    challenges?: ChallengeSummary[];  // Step 4
+  };
+};
+```
+
+An empty `results` list is also the "give me my state" call when the app opens.
+
+```mermaid
+sequenceDiagram
+  participant P as Phone
+  participant F as sync function
+  participant D as Postgres
+  P->>P: lesson finished, result saved as pending
+  P->>F: POST sync (time zone, results)
+  F->>F: verify JWT, validate input
+  F->>D: BEGIN, lock this user
+  F->>D: read profile, catalog, enrollment, recent results
+  loop each result, oldest first
+    F->>F: seen before? return its first verdict (D13)
+    F->>F: judgeResult (D10 to D12)
+    F->>D: insert lesson_results, update enrollment
+  end
+  F->>F: rebuild touched days, replay the streak (D4)
+  F->>D: write daily_activity and streaks, COMMIT
+  F-->>P: verdicts and official state
+  P->>P: apply verdicts, save the snapshot, recompute the preview
+```
+
+**One transaction per sync.** The function connects to the database directly (`SUPABASE_DB_URL` with
+`npm:postgres`; `prepare: false` when going through the transaction pooler) and runs the whole batch
+in one transaction after `pg_advisory_xact_lock` on the user ID, so two phones syncing at the same
+moment can't count anything twice.
+
+**Time.** The server's clock is the truth. A result's day is `finished_at` in the user's saved time
+zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D10).
+
+### The phone's sync engine (Step 2)
+
+- One sync at a time. Triggers: a session finished, the app comes to the foreground, the network
+  comes back, sign-in, pull-to-refresh on Home.
+- Batches of at most 50, oldest first. On network or 5xx errors: exponential backoff with jitter,
+  from 1 second up to 5 minutes. On 401: refresh the session once, then retry.
+- A result stays pending until it gets a final verdict. The phone never drops a result for being old;
+  the server decides (D12).
+- `rejected` results are removed from local progress and their unlocks recomputed.
+
+## Notifications
+
+- **Reminders (Step 3, R21):** local notifications, no server. Schedule one-off reminders for the next
+  7 days at the chosen time (default 19:00), cancel today's once the goal is met, and reschedule each
+  time the app opens. Android channel "Reminders". Permission is asked only after the first lesson of
+  the second day (S17), never at launch.
+- **Push (Step 4, R40):** Expo push tokens saved in `push_tokens` after permission; Edge Functions send
+  through the Expo push API when a friend joins a challenge or the group reaches its target, unless the
+  user muted challenge notifications. Receipts are checked and dead tokens deleted. Android needs FCM
+  credentials and iOS an APNs key, both stored in EAS.
+
+## Analytics and monitoring (Step 5)
+
+- PostHog (EU hosting) only after consent (R41), with a random install ID that is never linked to the
+  account. Events: app_opened, onboarding_step, lesson_started, lesson_finished (lessonId, mistakes
+  bucket), practice_finished, goal_met, streak_extended, course_added, friend_added,
+  challenge_started. Never usernames, emails, answers or reflections.
+- Sentry for crashes, `sendDefaultPii: false`, breadcrumbs scrubbed; a switch in Settings (O8).
+- Supabase logs and a saved SQL query for flagged results (R33), reviewed weekly.
+
+## Environments, configuration and secrets
+
+| Variable | Step | Notes |
+|---|---|---|
+| `EXPO_PUBLIC_CONTENT_CHANNEL` | 1 | `development`, `preview` or `production` (D27) |
+| `EXPO_PUBLIC_FEEDBACK_URL` | 1 | Google Form for testers (optional) |
+| `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` | 2 | the publishable (anon) key is safe in the app because RLS protects the data |
+| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` | 2 | Google sign-in |
+| `EXPO_PUBLIC_PRIVACY_URL`, `EXPO_PUBLIC_TERMS_URL` | 2 | placeholders until Step 5 |
+| `EXPO_PUBLIC_CONTENT_BASE_URL` | 3 | public bucket for lesson packs |
+| `EXPO_PUBLIC_INVITE_DOMAIN` | 4 | domain for invite links (O10) |
+| `EXPO_PUBLIC_POSTHOG_KEY`, `EXPO_PUBLIC_POSTHOG_HOST`, `EXPO_PUBLIC_SENTRY_DSN` | 5 | |
+
+- `src/config/env.ts` validates every variable at startup with Zod; nothing else reads `process.env`.
+- `.env.local` (gitignored) holds David's development values. EAS environment variables hold build
+  values per profile.
+- **Secrets never go into the app.** The Supabase secret (service-role) key is used only by Edge
+  Functions (Supabase provides it to them) and by `catalog:publish` on David's PC, from
+  `.env.server.local` (gitignored). The Sentry auth token, FCM and APNs credentials live in EAS.
+
+| EAS profile | Used for | Content channel | Update channel |
+|---|---|---|---|
+| `development` | development builds with expo-dev-client (Step 2) | development | — |
+| `preview` | testers: Android APK, internal iOS or TestFlight | preview | `preview` |
+| `production` | the stores; build numbers increase automatically | production | `production` |
+
+| Supabase project | Plan | Used for |
+|---|---|---|
+| local (Docker) | free | development and automated tests |
+| `bible-steps-dev` | free (pauses after a week without use) | phone testing |
+| `bible-steps-prod` | Pro, $25 a month from the beta | real users, daily backups |
+
+## Testing
+
+| Layer | Tool | Bar |
+|---|---|---|
+| `src/domain` | Jest + fast-check | 95% branch coverage; every rule ID has a named test |
+| Components and flows | React Native Testing Library | every exercise type; lesson happy path and wrong-answer path; onboarding |
+| Stores and sync engine | Jest with an in-memory kv-store and a fake API | migrations, duplicates, offline then online, corrections |
+| Database | pgTAP via `supabase test db` | RLS: a user can't read another's rows; no client writes; the friend view shows only R35 fields |
+| Edge Functions | `deno test` with an injected clock, plus local Supabase | every R30–R33 path, the same result sent twice, auth failures, two syncs at once |
+| Content | `validate:content` | on every `npm run verify` and in CI |
+| Phones | checklists in each step | cheap Android and iPhone, Armenian UI, largest text, screen reader, dark mode, airplane mode |
+
+## Performance budgets
+
+- Cold start under 3 seconds on a cheap Android phone (2 GB RAM).
+- Next exercise appears within 100 ms of Continue.
+- Streak replay of 2,000 days under 5 ms (D4).
+- `sync` answers within 1.5 seconds for a batch of 10 results (95th percentile).
+- Download size under 50 MB.

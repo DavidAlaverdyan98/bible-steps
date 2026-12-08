@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+dist/
+coverage/
+package-lock.json
+# The plan and the lessons are written by hand; don't reformat them.
+docs/
+steps/
+content/
+setup/
+START-HERE.md
+AGENTS.md
+CLAUDE.md
+.claude/

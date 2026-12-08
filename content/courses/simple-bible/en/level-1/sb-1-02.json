@@ -1,0 +1,82 @@
+{
+  "id": "sb-1-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 1,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Jesus is baptised in the Jordan",
+  "passageLabel": "The baptism of Jesus in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 3,
+    "verses": "13-17"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus comes from Galilee to the Jordan River to be baptised by John, who at first feels he is not worthy to do it. When Jesus comes up out of the water, the Spirit of God comes down on him like a dove, and a voice from heaven calls him God's beloved Son.",
+  "exercises": [
+    {
+      "id": "sb-1-02-e1",
+      "type": "multiple_choice",
+      "prompt": "From which region did Jesus come to be baptised by John?",
+      "options": ["Egypt", "Galilee", "Rome", "Babylon"],
+      "answer": 1,
+      "explain": "Matthew says Jesus came from Galilee to the Jordan River to be baptised by John."
+    },
+    {
+      "id": "sb-1-02-e2",
+      "type": "multiple_choice",
+      "prompt": "Where did John baptise Jesus?",
+      "options": [
+        "In the Jordan River",
+        "In the Sea of Galilee",
+        "In a pool in Jerusalem",
+        "In the Mediterranean Sea"
+      ],
+      "answer": 0,
+      "explain": "John was baptising people in the Jordan River, and Jesus came to him there."
+    },
+    {
+      "id": "sb-1-02-e3",
+      "type": "true_false",
+      "statement": "At first, John did not want to baptise Jesus.",
+      "answer": true,
+      "explain": "John tried to stop him, saying that he himself needed to be baptised by Jesus. Jesus answered that it was right to do this, and John agreed."
+    },
+    {
+      "id": "sb-1-02-e4",
+      "type": "multiple_choice",
+      "prompt": "When Jesus came up out of the water, what came down on him like a dove?",
+      "options": ["An angel", "Fire from heaven", "The Spirit of God", "A bright cloud"],
+      "answer": 2,
+      "explain": "Matthew says the heavens opened and Jesus saw the Spirit of God coming down like a dove and resting on him."
+    },
+    {
+      "id": "sb-1-02-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the voice from heaven say about Jesus?",
+      "options": [
+        "That he is a prophet like Moses",
+        "That he is God's beloved Son, and God is pleased with him",
+        "That he should go to Jerusalem",
+        "That John should follow him"
+      ],
+      "answer": 1,
+      "explain": "A voice from heaven called Jesus God's beloved Son, the one God is pleased with."
+    },
+    {
+      "id": "sb-1-02-e6",
+      "type": "true_false",
+      "statement": "After the baptism, nothing unusual happened.",
+      "answer": false,
+      "explain": "Heaven opened, the Spirit came down and a voice spoke from heaven. It was a moment that showed who Jesus is."
+    }
+  ],
+  "reflection": "John felt Jesus did not need to be baptised. Why do you think Jesus chose to be baptised anyway?",
+  "meta": {
+    "author": "Draft by Claude, to be edited by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: the Armenian Church celebrates the Nativity and the Baptism (Theophany) together on 6 January. Consider mentioning this in the Armenian version."
+  }
+}

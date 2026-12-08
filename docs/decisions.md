@@ -1,0 +1,262 @@
+# Decisions
+
+The rules in `docs/product.md` leave some questions open. An AI agent would quietly guess them
+differently in different files, which is how streak and anti-cheating bugs are born. Each entry
+below fixes one reading.
+
+Status: `DEFAULT` (proposed, David hasn't confirmed it yet) · `CONFIRMED` · `CHANGED` (David edited
+it). Agents treat every entry as binding, whatever its status. A decision that isn't here: stop and
+ask, then add it as a new `D` entry in the same change, with the date and the task that raised it.
+
+## Time and days
+
+**D1 — The daily goal lives on the server too** · `DEFAULT`
+`profiles.daily_goal_minutes` (5/10/15/20). The phone changes it through `update-profile`. A change
+applies to today at once (it is the user's own target, not a way to cheat), and
+`daily_activity.goal_minutes` keeps the goal that applied on each day.
+
+**D2 — What a day is** · `DEFAULT`
+A day is a calendar date (`LocalDate`, `YYYY-MM-DD`) in the time zone saved on the server, starting
+at local midnight. The phone's clock and time zone are never trusted for official results. Before
+Step 2 there is no server, so the phone uses its own time zone and stores each result's local date.
+
+**D3 — Time zone changes (R13, R32)** · `DEFAULT`
+- The phone reports its IANA time zone on every sync. The server saves it only if the last change was
+  more than 24 hours ago; otherwise it keeps the old one and returns it.
+- Every change is recorded in `time_zone_changes`.
+- The date on which a change takes effect is **protected**: if the goal wasn't met that day, it is
+  neither a miss nor a grace-day use. At most one protected date per 7 days.
+
+## Streak and grace days
+
+**D4 — The streak is a replay, not a counter** · `DEFAULT`
+The official streak is the output of a pure function that replays the daily records (and protected
+dates) from the first active date up to today in the user's time zone. The `streaks` table only
+caches that output and is rewritten after every accepted result, so late results and goal changes
+can never leave the streak inconsistent. Replaying 2,000 days must take under 5 ms.
+
+**D5 — Missed days and grace days (R11)** · `DEFAULT`
+- Today is never a missed day until it has ended.
+- Each missed day uses one grace day; the streak is **kept but not increased** for that day.
+- Several missed days in a row use several grace days. When none are left, the streak becomes 0 on
+  the first uncovered missed day.
+
+**D6 — Earning grace days (R12)** · `DEFAULT`
++1 grace day each time the current streak reaches a multiple of 7 (7, 14, 21…), unless the user
+already holds 2. A day covered by a grace day doesn't count toward the next multiple of 7.
+
+## Minutes and results
+
+**D7 — Minutes come from the server's catalog** · `DEFAULT`
+For lessons the server uses `est_minutes` from its own `lessons_catalog`, never a number sent by the
+phone. The phone uses the same number from its lesson file for the preview.
+
+**D8 — Practice minutes and size (R19)** · `DEFAULT`
+One Practice item counts as 20 seconds: minutes for a Practice session = ceil(items answered / 3).
+Session size = minutes left in today's goal × 3 items (at least 6, at most 30), weakest first, then
+earliest due date. If the goal is already met, a Practice session has 6 items.
+
+**D9 — Repeating a finished lesson** · `DEFAULT`
+Allowed from the lesson path. A repeat adds minutes to today's total (it is real study) but adds no
+challenge points (R39) and changes no unlocks. It still has to pass the R30 checks to count.
+
+**D10 — The R30 checks, exactly** · `DEFAULT`
+- *Unlocked:* the lesson's position is at or before the user's current position in that course (D16).
+- *Duration:* `finished_at − started_at ≥ 15 s × exerciseCount`, where exerciseCount is the number of
+  distinct exercises in the lesson (repeats at the end don't count).
+- *Rate:* at most 10 accepted lesson results with `finished_at` in the 60 minutes before this one.
+- *Practice:* at least 5 s per item, at most 10 accepted Practice sessions per hour.
+- *Clock sanity:* `finished_at` more than 5 minutes in the future (server time) → rejected and flagged.
+All thresholds live in `src/domain/config.ts`.
+
+**D11 — What "not accepted" means (R30 versus R33)** · `DEFAULT`
+R30 says "accepts only if", R33 says "flag, don't block". Reading:
+- Lesson **not unlocked**, or clock in the future → `rejected`: nothing is saved except the flagged
+  row; the phone rolls back its preview.
+- Duration or rate check fails → `progress_only`: completion, unlocks and review items are kept; no
+  minutes, streak days or challenge points; the row is flagged.
+- Everything passes → `accepted`.
+
+**D12 — The 48-hour window (R31)** · `DEFAULT`
+Measured on the server as `received_at − finished_at`. Within 48 hours the result counts for the
+`LocalDate` of `finished_at` in the user's saved time zone, and the streak is replayed (D4). Older
+than 48 hours → `progress_only`, not flagged (being offline is normal).
+
+**D13 — Each result is counted once** · `DEFAULT`
+Every result carries a `client_result_id` (UUID v4, made on the phone when the session finishes).
+`(user_id, client_result_id)` is unique on the server. Sending the same result again returns the
+first verdict and never counts twice.
+
+## Courses, lessons and review
+
+**D14 — The daily goal split (R7) is a suggestion** · `DEFAULT`
+The per-course split is shown as guidance ("about 4 min of Simple Bible today"). The streak and the
+official total use only the overall total (R10). Remainder minutes go to the most recently *added*
+course.
+
+**D15 — Review items (R16–R18)** · `DEFAULT`
+- An exercise enters the review queue at level 1, due tomorrow, the first time it is answered wrong
+  in a lesson. If it is already in the queue, a wrong answer in a lesson sets it back to level 1.
+- Only Practice moves items up a level; correct answers in lessons don't change levels.
+- Level 5 + correct stays at level 5, due again in 30 days.
+- Due dates are `LocalDate`s in the saved time zone. "Due today" means `due_date ≤ today`.
+
+**D16 — Unlocks (R4)** · `DEFAULT`
+Lessons are ordered by (level, position). Finishing lesson N with status `accepted` or
+`progress_only` unlocks N+1; finishing the last lesson of a level unlocks the first lesson of the
+next level. `course_enrollment.current_lesson_id` points at the highest unlocked lesson.
+
+**D17 — Content IDs never change** · `DEFAULT`
+Lesson IDs and exercise IDs are permanent. An exercise whose meaning changes gets a new ID. When an
+exercise is removed, its review items are deleted at the next sync. Each language uses the same
+lesson ID (`sb-1-01` in `hy` and in `en`).
+
+**D26 — Wrong answers inside a lesson (R16)** · `DEFAULT` (changed from the old kit)
+A wrong answer shows the right answer and the explanation at once (the explanation names the answer
+anyway). The exercise then comes back at the end of the lesson. Wrong again: it comes back once more.
+After that second repeat it is not repeated again, whatever the answer. `mistakes` = all wrong
+answers; `exerciseCount` = distinct exercises.
+
+**D32 — Lesson language** · `DEFAULT`
+Lessons appear in the app language. If a lesson has no version in that language yet, development and
+preview builds show the other language with a "Not translated yet" badge. In the production channel
+every approved lesson must exist in both `hy` and `en`; the validator fails otherwise.
+
+**D33 — Order of answer options** · `DEFAULT`
+Multiple-choice and fill-the-gap options are shuffled each time the exercise is shown (the random
+function is passed in, so tests are repeatable). True/false always shows True, then False. Grading
+always uses the index in the lesson file.
+
+## Accounts
+
+**D18 — The first lesson before an account (R25)** · `DEFAULT`
+The first lesson is saved on the phone without a user. Right after sign-up it is synced under the new
+account, with the normal checks, including the 48-hour window (D12).
+
+**D22 — Minimum age** · `DEFAULT`
+`MIN_ACCOUNT_AGE = 16` in config, with an age confirmation at sign-up, until the legal check (O7) sets
+the real value.
+
+**D34 — When sign-up is required** · `DEFAULT`
+After the first lesson's Complete screen the app asks the user to sign up. Starting the second lesson
+needs an account. (Open question O6: allow "Not now".)
+
+## Friends and challenges
+
+**D19 — Usernames (R37)** · `DEFAULT`
+3–20 characters from `a–z 0–9 _ .`, unique ignoring case, not starting or ending with `.`. Checked
+against an offensive-word list (English, Eastern Armenian, Russian, and Latin spellings of Armenian
+and Russian words) and a reserved list (admin, support, official, church names, the app's name).
+
+**D20 — Invites (R34)** · `DEFAULT`
+Invite link `https://<domain>/i/<code>` (universal link and Android app link), with the fallback
+`biblesteps://invite/<code>`. A code works for 7 days and up to 5 uses, and its owner can revoke it.
+Opening it creates a friend request that the inviter still has to accept.
+
+**D21 — Challenge points (R38–R40)** · `DEFAULT`
+1 point per accepted first completion of a lesson, 1 point per accepted Practice session, counted
+only for results finished between `starts_at` and `ends_at` and after the member joined. The window
+is 7 × 24 hours from creation. The creator invites accepted friends only; 2–5 members including the
+creator. A user can be in at most 3 active challenges.
+
+## Engineering
+
+**D23 — One copy of the business rules** · `DEFAULT`
+`src/domain/` is the only place business rules are written. `scripts/sync-domain.ts` copies it into
+`supabase/functions/_shared/domain/` with a "GENERATED – do not edit" header; `npm run verify` fails
+if the copies differ. Domain files import each other with `.ts` extensions and import nothing outside
+`src/domain/`.
+
+**D24 — All writes go through Edge Functions** · `DEFAULT`
+Clients may `SELECT` their own rows (friends' data only through a function). Every insert, update and
+delete happens in an Edge Function after validation. No table has a client insert, update or delete
+policy.
+
+**D25 — The Bible reader link** · `DEFAULT`
+"Read the passage" opens `https://www.bible.com/bible/{versionId}/{BOOK}.{chapter}.{verses}` in the
+in-app browser (expo-web-browser), so returning to the lesson is one tap. Version IDs live in
+`src/config/reader.ts`: English 111 (NIV), Armenian 2860 (New Etchmiadzin, Eastern Armenian). The
+reference itself is never shown as text (R14). See O4.
+
+**D27 — Content channel (R23)** · `CONFIRMED` (Dec 3, 2026)
+`EXPO_PUBLIC_CONTENT_CHANNEL` is `development`, `preview` or `production`.
+- Not set → `production` (approved lessons only). Forgetting it can only hide drafts, never show them.
+- Any other value → a startup error from `src/config/env.ts` that names the variable.
+- Developers set `development` in `.env.local`. Build profiles set it explicitly: `preview` builds →
+  `preview`, store builds → `production`.
+
+**D28 — One font for all text** · `CHANGED` (Dec 8, 2026; first confirmed Dec 6)
+All text uses Noto Sans Armenian, weights 400, 600, 700, 800 and 900; the heavy weights give the game
+look. It also contains Latin letters, digits and « » – — …, so mixed Armenian and Latin text never
+switches fonts mid-line. When a Russian UI is added,
+check its Cyrillic coverage and add Noto Sans for Cyrillic if needed.
+
+**D29 — Colours: bright and game-like** · `CHANGED` (Dec 8, 2026; replaces the muted indigo of Dec 6)
+A bright palette: blue primary buttons (`#1C7ED6`), green, red and gold for results and
+celebrations, an orange flame for the streak, white backgrounds, and one colour per course (Simple
+Bible green, Deeper Bible blue, Apologetics purple). Fills carry only large bold labels or icons
+(3:1); normal text uses text colours (4.5:1); `tokens.test.ts` checks both, in light and dark. Every
+colour lives in `src/ui/tokens.ts`. Full palette: `docs/design.md`.
+
+**D30 — No placeholder text in a store build** · `CONFIRMED` (Dec 6, 2026)
+`npm run validate:content` fails on any string containing `TODO-HY` in `content/` or
+`src/i18n/locales/` when the channel is `production` (also when the variable is unset). Other
+channels allow placeholders. `npm run verify` runs the validator as `development`.
+
+**D31 — Data on the phone** · `DEFAULT`
+- Zustand stores persisted in `expo-sqlite/kv-store` (works in Expo Go; no native setup).
+- Finished sessions are kept as a list of results (`SessionResult`, see architecture). Progress,
+  today's minutes and the streak are computed from that list with `src/domain` functions, the same
+  functions the server uses later.
+- The lesson in progress is never saved; leaving a lesson discards it.
+- Every persisted store has a `version` and a `migrate` function. An app update never wipes data.
+
+**D35 — Development builds from Step 2** · `DEFAULT`
+Step 1 runs in Expo Go only: no package that needs native code outside Expo Go. Sign-in with Apple and
+Google (Step 2) needs development builds made with EAS; from then on the app runs in its own
+development build, not in Expo Go.
+
+## Game design
+
+**D36 — The hero** · `DEFAULT` (Dec 8, 2026)
+The app has a hero character (its design is O12) that guides and cheers, with eight moods: idle,
+wave, happy, cheer, oops, thinking, reading, sleepy. Screens use it only as `<Hero mood size say />`
+from `src/ui/hero/`. Step 1 ships a simple placeholder drawn in code; Step 3 swaps in the animated
+character (a Rive file with a `Main` state machine, a `mood` number input and `tap` and `jump`
+triggers) without changing any screen. Where it appears and what it says: `docs/design.md`, "The
+hero". It is never a person from the Bible, a saint, an angel or Christ, and never resembles another
+app's mascot.
+
+**D37 — Animation and sound** · `DEFAULT` (Dec 8, 2026)
+UI motion and confetti use react-native-reanimated (works in Expo Go). The hero uses Rive
+(`@rive-app/react-native`) from Step 3, because Rive needs a development build. Sound effects use
+expo-audio (Step 3). Every reaction (haptic, sound, hero mood, confetti) is fired from one module,
+`src/lib/moments.ts` (`moments.correct()`, `moments.wrong()`, `moments.lessonComplete()` …), so
+adding sounds or the animated hero later changes that module only. Reduce motion and the Sound
+effects switch are respected there.
+
+**D38 — Game mechanics in v1** · `DEFAULT` (Dec 8, 2026)
+In: the path of stepping stones, the daily goal, the streak with grace days, celebrations, the hero,
+sounds, a "Three in a row!" banner inside a lesson (nothing saved), cooperative challenges. Out:
+hearts or lives, gems, coins or a shop, leagues or rankings, and anything that punishes mistakes or
+compares people. Adding one of these needs a new decision.
+
+## Open decisions for David
+
+Each has a default, so work can start. Confirm or change it before the task that needs it, then
+update the entry above.
+
+| ID | Question | Default | Needed by |
+|---|---|---|---|
+| O1 | App name in English and Armenian, and the icon | "Bible Steps"; Armenian name to choose | Step 5 (store listing) |
+| O2 | Bundle ID / package name (permanent after the first store upload) | `am.david.biblesteps` | Task 1.9 (iOS) or Step 2 |
+| O3 | Armenian form of address in the app | polite «Դուք» | Task 1.2 |
+| O4 | Bible versions for "Read the passage" | English NIV (111), Armenian New Etchmiadzin (2860) | Task 1.3 |
+| O5 | Show the right answer on the first wrong answer (D26) | yes | Task 1.4 |
+| O6 | Sign-up after the first lesson required, or allow "Not now" (D34) | required | Step 2 |
+| O7 | Legal check in Armenia: consent text, minimum age (D22), notifying the data-protection agency, privacy policy | to do with a lawyer | before Step 2 reaches testers |
+| O8 | Crash reports with no personal data on by default, or only after consent | on by default, with a switch in Settings | Step 5 |
+| O9 | Declare learning progress as sensitive "religious beliefs" data in Apple's and Google's privacy forms | yes (the safe choice) | Step 5 |
+| O10 | Domain for invite links and the website | buy one (about $11 a year) | Step 4 |
+| O11 | Who reviews lessons, and how | two reviewers, ideally from different churches | Gate 2 |
+| O12 | The hero: which character (D36) | a small oil lamp whose flame is the streak; other ideas: an open book, a stork, an apricot | before Step 3 (the placeholder works until then) |

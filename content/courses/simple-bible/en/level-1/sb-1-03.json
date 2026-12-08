@@ -1,0 +1,98 @@
+{
+  "id": "sb-1-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 1,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Leaving the nets to follow Jesus",
+  "passageLabel": "Jesus calls fishermen by the lake, in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 5,
+    "verses": "1-11"
+  },
+  "estMinutes": 5,
+  "summary": "Jesus teaches a crowd from Simon's boat and then tells him to let down the nets, even though the fishermen caught nothing all night. The catch is so large that the nets begin to tear, and Simon, James and John leave everything to follow Jesus.",
+  "exercises": [
+    {
+      "id": "sb-1-03-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did Jesus get into Simon's boat?",
+      "options": [
+        "To cross to the other side of the lake",
+        "To teach the crowd from the water",
+        "To rest after a long journey",
+        "To go fishing by himself"
+      ],
+      "answer": 1,
+      "explain": "A large crowd was pressing around Jesus by the lake, so he sat in Simon's boat a little way from the shore and taught the people from there."
+    },
+    {
+      "id": "sb-1-03-e2",
+      "type": "true_false",
+      "statement": "Simon and his partners had caught many fish during the night.",
+      "answer": false,
+      "explain": "They had worked hard all night and caught nothing. Still, Simon let down the nets again because Jesus asked him to."
+    },
+    {
+      "id": "sb-1-03-e3",
+      "type": "multiple_choice",
+      "prompt": "What happened when they let down the nets in deep water?",
+      "options": [
+        "They caught nothing again",
+        "A storm suddenly began",
+        "They caught so many fish that the nets began to tear",
+        "They caught one large fish"
+      ],
+      "answer": 2,
+      "explain": "The catch was so large that the nets started to tear, and both boats began to sink."
+    },
+    {
+      "id": "sb-1-03-e4",
+      "type": "multiple_choice",
+      "prompt": "Who came in the other boat to help Simon?",
+      "options": [
+        "James and John",
+        "Matthew and Thomas",
+        "Philip and Bartholomew",
+        "Nicodemus and Zacchaeus"
+      ],
+      "answer": 0,
+      "explain": "Simon's partners, James and John, the sons of Zebedee, came to help bring in the fish."
+    },
+    {
+      "id": "sb-1-03-e5",
+      "type": "true_false",
+      "statement": "After the great catch, Simon fell at Jesus' knees and said he was a sinful man.",
+      "answer": true,
+      "explain": "Simon, also called Peter, was overwhelmed and felt unworthy to be near Jesus. Jesus told him not to be afraid."
+    },
+    {
+      "id": "sb-1-03-e6",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say Simon would do from now on?",
+      "options": [
+        "Become the richest fisherman by the lake",
+        "Gather people instead of fish",
+        "Build a new synagogue",
+        "Stay and guard the boats"
+      ],
+      "answer": 1,
+      "explain": "Jesus told Simon that from now on he would be catching people, bringing them to God, instead of catching fish."
+    },
+    {
+      "id": "sb-1-03-e7",
+      "type": "true_false",
+      "statement": "When they brought the boats to shore, they left everything and followed Jesus.",
+      "answer": true,
+      "explain": "The fishermen left their boats, their nets and that huge catch behind, and followed Jesus."
+    }
+  ],
+  "reflection": "Simon did what Jesus asked even when it made no sense to him as a fisherman. Is there something you find hard to trust God with?",
+  "meta": {
+    "author": "Draft by Claude, to be edited by David",
+    "reviewedBy": []
+  }
+}

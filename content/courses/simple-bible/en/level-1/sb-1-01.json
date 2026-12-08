@@ -1,0 +1,91 @@
+{
+  "id": "sb-1-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 1,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A child is born in Bethlehem",
+  "passageLabel": "The birth of Jesus in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "1-20"
+  },
+  "estMinutes": 4,
+  "summary": "Mary and Joseph travel to Bethlehem, where Jesus is born and laid in a manger. That night an angel brings the news to shepherds in the fields, and they hurry to find the child and then tell others what they have seen.",
+  "exercises": [
+    {
+      "id": "sb-1-01-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did Mary and Joseph travel to Bethlehem?",
+      "options": [
+        "To visit relatives for a feast",
+        "Because the emperor ordered everyone to register",
+        "To hide from King Herod",
+        "To look for work as builders"
+      ],
+      "answer": 1,
+      "explain": "Luke says the emperor ordered a registration of the people, and everyone went to their own family's town. Joseph belonged to the family of King David, whose town was Bethlehem."
+    },
+    {
+      "id": "sb-1-01-e2",
+      "type": "multiple_choice",
+      "prompt": "Where did Mary lay the newborn Jesus?",
+      "options": [
+        "In a cradle in the temple",
+        "In a bed in a palace",
+        "In a manger, a feeding trough for animals",
+        "In a fishing boat"
+      ],
+      "answer": 2,
+      "explain": "There was no space for them where travellers stayed, so Mary wrapped the baby in cloths and laid him in a manger."
+    },
+    {
+      "id": "sb-1-01-e3",
+      "type": "multiple_choice",
+      "prompt": "On the night Jesus was born, whom did the angel visit with the news?",
+      "options": [
+        "Shepherds watching their flocks in the fields",
+        "Priests in Jerusalem",
+        "Wise men from the east",
+        "Roman soldiers"
+      ],
+      "answer": 0,
+      "explain": "Luke tells how an angel appeared to shepherds out in the fields at night. The wise men appear in a different account, in the Gospel of Matthew."
+    },
+    {
+      "id": "sb-1-01-e4",
+      "type": "true_false",
+      "statement": "The shepherds were afraid when the angel appeared to them.",
+      "answer": true,
+      "explain": "The shepherds were terrified, and the angel told them not to be afraid, because he brought joyful news meant for everyone."
+    },
+    {
+      "id": "sb-1-01-e5",
+      "type": "true_false",
+      "statement": "After seeing the baby, the shepherds kept the news to themselves.",
+      "answer": false,
+      "explain": "They told others what they had heard about the child, and everyone who heard it was amazed. Then they went back, praising God."
+    },
+    {
+      "id": "sb-1-01-e6",
+      "type": "multiple_choice",
+      "prompt": "What did Mary do with everything that happened?",
+      "options": [
+        "She told the priests in the temple",
+        "She held on to it all and kept thinking about what it meant",
+        "She wrote it in a letter to her family",
+        "She asked the shepherds to keep it secret"
+      ],
+      "answer": 1,
+      "explain": "Luke tells us that Mary treasured all these things and reflected on them."
+    }
+  ],
+  "reflection": "The news came first to ordinary workers in a field. What does that say about who God's good news is for?",
+  "meta": {
+    "author": "Draft by Claude, to be edited by David",
+    "reviewedBy": []
+  }
+}
