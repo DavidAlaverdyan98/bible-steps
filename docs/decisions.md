@@ -145,6 +145,11 @@ update is not skipped.
 "Done" is the number of answers checked so far; the total is the number of exercises plus the
 repeats added so far.
 
+**D43 — Damaged data on the phone (D31)** · `CONFIRMED` (Dec 9, 2026)
+Saved data is checked when the app starts. A saved result that fails the check is dropped and the
+others are kept; only the number dropped is logged, never the content. If the saved settings can't
+be read at all, the app starts with default settings instead of crashing.
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`

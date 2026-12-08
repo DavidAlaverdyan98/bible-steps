@@ -1,0 +1,104 @@
+import { memoryKeyValue } from '@/data/keyValue';
+
+import { hasFailed } from './hydrationErrors';
+import { createProgressStore, PROGRESS_VERSION } from './progress';
+import { fakeResult, hydrated } from './testing';
+
+/** A store on `kv`, loaded: what the app sees after a restart. */
+async function open(kv = memoryKeyValue()) {
+  const store = createProgressStore(kv);
+  await hydrated(store);
+  return store;
+}
+
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+describe('progress store', () => {
+  it('R8, D31: results added are still there after a restart', async () => {
+    const kv = memoryKeyValue();
+    const first = await open(kv);
+    first.getState().addResult(fakeResult());
+    first.getState().addResult(fakeResult({ clientResultId: 'id-2', lessonId: 'sb-1-02' }));
+    await flush();
+    const reopened = await open(kv);
+    expect(reopened.getState().results.map((r) => r.lessonId)).toEqual(['sb-1-01', 'sb-1-02']);
+    expect(JSON.parse(kv.snapshot().progress ?? '').version).toBe(PROGRESS_VERSION);
+  });
+
+  it('D13: a result with a clientResultId already saved is ignored', async () => {
+    const store = await open();
+    store.getState().addResult(fakeResult());
+    store.getState().addResult(fakeResult({ mistakes: 9 }));
+    expect(store.getState().results).toHaveLength(1);
+    expect(store.getState().results[0]?.mistakes).toBe(1);
+  });
+
+  it('D31: resetAll deletes every result, also after a restart', async () => {
+    const kv = memoryKeyValue();
+    const store = await open(kv);
+    store.getState().addResult(fakeResult());
+    store.getState().resetAll();
+    await flush();
+    expect((await open(kv)).getState().results).toEqual([]);
+  });
+
+  it('D31: a version-0 snapshot migrates without losing a result', async () => {
+    const { sync: _sync, ...oldShape } = fakeResult();
+    const v0 = {
+      state: { results: [oldShape, { ...oldShape, clientResultId: 'id-2' }] },
+      version: 0,
+    };
+    const kv = memoryKeyValue({ progress: JSON.stringify(v0) });
+    const store = await open(kv);
+    expect(store.getState().results).toEqual([
+      fakeResult(),
+      fakeResult({ clientResultId: 'id-2' }),
+    ]);
+    await flush();
+    expect(JSON.parse(kv.snapshot().progress ?? '').version).toBe(PROGRESS_VERSION);
+  });
+
+  it('D43: a damaged result is dropped and the others are kept', async () => {
+    const saved = {
+      state: {
+        results: [
+          fakeResult(),
+          { clientResultId: 'broken' },
+          fakeResult({ clientResultId: 'id-3' }),
+        ],
+      },
+      version: PROGRESS_VERSION,
+    };
+    const store = await open(memoryKeyValue({ progress: JSON.stringify(saved) }));
+    expect(store.getState().results.map((r) => r.clientResultId)).toEqual([
+      fakeResult().clientResultId,
+      'id-3',
+    ]);
+  });
+
+  it('D13: a result saved twice in a snapshot counts once', async () => {
+    const saved = { state: { results: [fakeResult(), fakeResult()] }, version: PROGRESS_VERSION };
+    const store = await open(memoryKeyValue({ progress: JSON.stringify(saved) }));
+    expect(store.getState().results).toHaveLength(1);
+  });
+
+  it('D43: a load that fails still finishes, with defaults', async () => {
+    const kv = memoryKeyValue({
+      progress: JSON.stringify({ state: { results: [fakeResult()] }, version: PROGRESS_VERSION }),
+    });
+    const store = createProgressStore(kv);
+    const stop = store.subscribe(() => {
+      throw new Error('listener broke');
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    stop();
+    expect(hasFailed('progress')).toBe(true);
+  });
+
+  it('D43: unreadable progress starts empty instead of crashing', async () => {
+    for (const text of ['{"state":', '{"state":{"results":5},"version":1}', '7']) {
+      const store = await open(memoryKeyValue({ progress: text }));
+      expect(store.getState().results).toEqual([]);
+    }
+  });
+});

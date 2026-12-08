@@ -1,6 +1,6 @@
 # Step 1 log
 
-NEXT: Task 1.5
+NEXT: Task 1.6
 
 ## Tasks
 
@@ -8,7 +8,7 @@ NEXT: Task 1.5
 - [x] 1.2 Design system, font and two languages
 - [x] 1.3 Lesson format, validator, loader and reader link ★
 - [x] 1.4 Business rules ★
-- [ ] 1.5 Saving progress on the phone ★
+- [x] 1.5 Saving progress on the phone ★
 - [ ] 1.6 Lesson player
 - [ ] 1.7 Onboarding, Home and Me
 - [ ] 1.8 Polish and device pass
@@ -122,3 +122,36 @@ Choices:
   throw on a bad zone, a timing test that could fail at random) and the nits are fixed.
 
 Questions for David: the Task 5.3 wording question from 1.3 is still open.
+
+## 1.5 Saving progress on the phone ★
+
+Plan approved by David ("ok"), with the recommendation for damaged data recorded as D43.
+
+Choices:
+
+- Added zustand, expo-sqlite and expo-crypto (all listed in docs/architecture.md) with
+  `npx expo install`; it added the `expo-sqlite` plugin to `app.json`.
+- Stores are made by `createSettingsStore(kv)` / `createProgressStore(kv)`; the app uses one of
+  each on SQLite, tests make fresh ones on an in-memory store to simulate a restart. Jest replaces
+  `expo-sqlite/kv-store` with the in-memory store (`jest.setup.ts`).
+- Saved data is checked with Zod in persist's `merge` (it runs on every load; `migrate` only
+  when the version changes). A failed read or a failed load counts as "loaded with defaults", so
+  the splash screen never waits forever. Duplicated results in a snapshot count once (D13).
+- Version 0 means "saved before versions were set": missing fields get defaults; the old goal
+  becomes the goal history from 2000-01-01 (D40 makes any first date work).
+- The splash screen waits for saved data; the saved language is applied as it loads.
+- `useToday` re-checks a second after local midnight (at most every hour) and when the app comes
+  back to the foreground. `msUntilLocalMidnight` is in `src/domain/time.ts`.
+- A development-only panel on the placeholder Home adds test lessons, switches language and deletes
+  progress, so the phone check is possible before Tasks 1.6 and 1.7.
+- Node prints "localStorage is not available" during tests: Node's own experimental feature, not
+  used by the app; it was there before this task.
+- Reviewer: no blockers. Fixed: NaN guard in the wall-clock helper, a safety net when loading
+  fails, duplicate results in a snapshot. Left for later: one shared "today" instead of a timer per
+  hook (Task 1.7 can do it), and reading the goal only through `goalFor`.
+
+Questions for David:
+
+- Settings where only one field is damaged are replaced by the defaults as a whole (D43 as
+  written), so onboarding would run again. Should one bad field reset only that field instead?
+- The Task 5.3 wording question from 1.3 is still open.

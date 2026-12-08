@@ -100,6 +100,13 @@
     "success": "Հաջողություն",
     "danger": "Վտանգ",
     "ghost": "Թափանցիկ",
-    "settings": "Կարգավորումներ"
+    "settings": "Կարգավորումներ",
+    "progressTitle": "Պահված առաջընթաց (փորձարկում)",
+    "minutesToday": "Այսօրվա րոպեները՝ {{count}}",
+    "streakDays": "Անընդմեջ օրեր՝ {{count}}",
+    "savedLessons": "Պահված դասեր՝ {{count}}",
+    "addTestLesson": "Ավելացնել փորձնական դաս ({{count}} րոպե)",
+    "switchLanguage": "Փոխել լեզուն",
+    "deleteProgress": "Ջնջել առաջընթացը"
   }
 }

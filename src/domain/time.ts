@@ -26,11 +26,10 @@ export function localDate(value: string): LocalDate {
   return parsed;
 }
 
-/**
- * The calendar date of an instant (ISO 8601) in an IANA time zone, such as Asia/Yerevan; null if
- * the zone is unknown or the instant isn't a valid time.
- */
-export function localDateFor(instantIso: string, timeZone: string): LocalDate | null {
+type WallClock = { year: number; month: number; day: number; ms: number };
+
+/** The local date and time of day of an instant in a zone; null for a bad instant or zone. */
+function wallClock(instantIso: string, timeZone: string): WallClock | null {
   const instant = new Date(instantIso);
   if (Number.isNaN(instant.getTime())) return null;
   let parts: Intl.DateTimeFormatPart[];
@@ -40,14 +39,45 @@ export function localDateFor(instantIso: string, timeZone: string): LocalDate | 
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
     }).formatToParts(instant);
   } catch {
     return null; // RangeError: unknown time zone
   }
-  const part = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-  return localDate(
-    `${String(part.year).padStart(4, '0')}-${String(part.month)}-${String(part.day)}`,
-  );
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((p) => p.type === type)?.value);
+  const values = ['year', 'month', 'day', 'hour', 'minute', 'second'] as const;
+  if (!values.every((v) => Number.isFinite(part(v)))) return null;
+  const time = (part('hour') * 60 + part('minute')) * 60 + part('second');
+  return {
+    year: part('year'),
+    month: part('month'),
+    day: part('day'),
+    ms: time * 1000 + instant.getUTCMilliseconds(),
+  };
+}
+
+/**
+ * The calendar date of an instant (ISO 8601) in an IANA time zone, such as Asia/Yerevan; null if
+ * the zone is unknown or the instant isn't a valid time.
+ */
+export function localDateFor(instantIso: string, timeZone: string): LocalDate | null {
+  const w = wallClock(instantIso, timeZone);
+  if (!w) return null;
+  const pad = (n: number, width = 2) => String(n).padStart(width, '0');
+  return parseLocalDate(`${pad(w.year, 4)}-${pad(w.month)}-${pad(w.day)}`);
+}
+
+/**
+ * Wall-clock time left until the next local midnight, for timers. On the rare day a clock change
+ * falls between now and midnight it is off by the change, so callers re-check when it fires.
+ */
+export function msUntilLocalMidnight(instantIso: string, timeZone: string): number | null {
+  const w = wallClock(instantIso, timeZone);
+  return w ? MS_PER_DAY - w.ms : null;
 }
 
 /** Days since 1970-01-01 for a calendar date; a plain day count, with no time zone involved. */

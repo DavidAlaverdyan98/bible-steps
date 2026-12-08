@@ -6,6 +6,7 @@ import {
   diffDays,
   localDate,
   localDateFor,
+  msUntilLocalMidnight,
   parseLocalDate,
 } from './time.ts';
 
@@ -133,5 +134,32 @@ describe('date arithmetic', () => {
         },
       ),
     );
+  });
+});
+
+describe('msUntilLocalMidnight', () => {
+  it('D2: the wall-clock time left in the local day', () => {
+    // 23:59:00 in Yerevan (UTC+4)
+    expect(msUntilLocalMidnight('2027-01-11T19:59:00.000Z', 'Asia/Yerevan')).toBe(60_000);
+    // 00:00:00 local: a whole day left
+    expect(msUntilLocalMidnight('2027-01-11T20:00:00.000Z', 'Asia/Yerevan')).toBe(86_400_000);
+    // 12:00:00.250 in Los Angeles (UTC-8 in January)
+    expect(msUntilLocalMidnight('2027-01-11T20:00:00.250Z', 'America/Los_Angeles')).toBe(
+      43_199_750,
+    );
+  });
+
+  it('D2: an Intl engine that leaves out a part gives null, not NaN', () => {
+    const spy = jest
+      .spyOn(Intl.DateTimeFormat.prototype, 'formatToParts')
+      .mockReturnValue([{ type: 'year', value: '2027' }]);
+    expect(msUntilLocalMidnight('2027-01-11T12:00:00Z', 'Asia/Yerevan')).toBeNull();
+    expect(localDateFor('2027-01-11T12:00:00Z', 'Asia/Yerevan')).toBeNull();
+    spy.mockRestore();
+  });
+
+  it('D2: an unknown zone or a bad instant gives null', () => {
+    expect(msUntilLocalMidnight('2027-01-11T12:00:00Z', 'Not/AZone')).toBeNull();
+    expect(msUntilLocalMidnight('soon', 'Asia/Yerevan')).toBeNull();
   });
 });

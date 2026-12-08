@@ -1,0 +1,95 @@
+import { memoryKeyValue } from '@/data/keyValue';
+import { localDate as d } from '@/domain/time.ts';
+
+import { createSettingsStore, DEFAULT_SETTINGS, SETTINGS_VERSION } from './settings';
+import { hydrated } from './testing';
+
+async function open(kv = memoryKeyValue()) {
+  const store = createSettingsStore(kv);
+  await hydrated(store);
+  return store;
+}
+
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+const data = (s: ReturnType<typeof createSettingsStore>) => {
+  const { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses } = s.getState();
+  return { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses };
+};
+
+describe('settings store', () => {
+  it('R1: starts with no language chosen and a 10-minute goal', async () => {
+    expect(data(await open())).toEqual(DEFAULT_SETTINGS);
+    expect(DEFAULT_SETTINGS.dailyGoal).toBe(10);
+  });
+
+  it('R1, D31: choices are still there after a restart', async () => {
+    const kv = memoryKeyValue();
+    const store = await open(kv);
+    const { setUiLanguage, setDailyGoal, addCourse, completeOnboarding } = store.getState();
+    setUiLanguage('hy');
+    setDailyGoal(15, d('2027-01-11'));
+    addCourse('simple-bible', '2027-01-11T08:00:00.000Z');
+    completeOnboarding();
+    await flush();
+    expect(data(await open(kv))).toEqual({
+      uiLanguage: 'hy',
+      dailyGoal: 15,
+      goalHistory: [{ from: '2027-01-11', minutes: 15 }],
+      onboardingDone: true,
+      activeCourses: [
+        { courseId: 'simple-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
+      ],
+    });
+  });
+
+  it('D1: changing the goal adds an entry from today; the same day twice keeps the last', async () => {
+    const store = await open();
+    store.getState().setDailyGoal(5, d('2027-01-11'));
+    store.getState().setDailyGoal(20, d('2027-01-14'));
+    store.getState().setDailyGoal(15, d('2027-01-14'));
+    expect(store.getState().goalHistory).toEqual([
+      { from: '2027-01-11', minutes: 5 },
+      { from: '2027-01-14', minutes: 15 },
+    ]);
+    expect(store.getState().dailyGoal).toBe(15);
+  });
+
+  it('adding a course twice keeps one entry', async () => {
+    const store = await open();
+    store.getState().addCourse('simple-bible', '2027-01-11T08:00:00.000Z');
+    store.getState().addCourse('simple-bible', '2027-02-01T08:00:00.000Z');
+    expect(store.getState().activeCourses).toHaveLength(1);
+  });
+
+  it('D31: a version-0 snapshot migrates: its goal becomes the history', async () => {
+    const v0 = {
+      state: {
+        uiLanguage: 'en',
+        dailyGoal: 20,
+        onboardingDone: true,
+        activeCourses: [{ courseId: 'simple-bible', addedAt: '2027-01-11T08:00:00.000Z' }],
+      },
+      version: 0,
+    };
+    const kv = memoryKeyValue({ settings: JSON.stringify(v0) });
+    const store = await open(kv);
+    expect(data(store)).toEqual({
+      uiLanguage: 'en',
+      dailyGoal: 20,
+      goalHistory: [{ from: '2000-01-01', minutes: 20 }],
+      onboardingDone: true,
+      activeCourses: [
+        { courseId: 'simple-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
+      ],
+    });
+    await flush();
+    expect(JSON.parse(kv.snapshot().settings ?? '').version).toBe(SETTINGS_VERSION);
+  });
+
+  it('D43: settings that fail the check give the defaults instead of a crash', async () => {
+    const bad = { state: { ...DEFAULT_SETTINGS, dailyGoal: 7 }, version: SETTINGS_VERSION };
+    for (const text of [JSON.stringify(bad), 'not json', 'null']) {
+      expect(data(await open(memoryKeyValue({ settings: text })))).toEqual(DEFAULT_SETTINGS);
+    }
+  });
+});

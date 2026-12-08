@@ -100,6 +100,13 @@
     "success": "Success",
     "danger": "Danger",
     "ghost": "Ghost",
-    "settings": "Settings"
+    "settings": "Settings",
+    "progressTitle": "Saved progress (test)",
+    "minutesToday": "Minutes today: {{count}}",
+    "streakDays": "Streak: {{count}}",
+    "savedLessons": "Saved lessons: {{count}}",
+    "addTestLesson": "Add a test lesson ({{count}} minutes)",
+    "switchLanguage": "Switch language",
+    "deleteProgress": "Delete progress"
   }
 }
