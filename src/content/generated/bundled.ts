@@ -7,6 +7,11 @@ import _simple_bible_en_level_1_sb_1_02 from '../../../content/courses/simple-bi
 import _simple_bible_en_level_1_sb_1_03 from '../../../content/courses/simple-bible/en/level-1/sb-1-03.json';
 import _simple_bible_en_level_1_sb_1_04 from '../../../content/courses/simple-bible/en/level-1/sb-1-04.json';
 import _simple_bible_en_level_1_sb_1_05 from '../../../content/courses/simple-bible/en/level-1/sb-1-05.json';
+import _simple_bible_hy_level_1_sb_1_01 from '../../../content/courses/simple-bible/hy/level-1/sb-1-01.json';
+import _simple_bible_hy_level_1_sb_1_02 from '../../../content/courses/simple-bible/hy/level-1/sb-1-02.json';
+import _simple_bible_hy_level_1_sb_1_03 from '../../../content/courses/simple-bible/hy/level-1/sb-1-03.json';
+import _simple_bible_hy_level_1_sb_1_04 from '../../../content/courses/simple-bible/hy/level-1/sb-1-04.json';
+import _simple_bible_hy_level_1_sb_1_05 from '../../../content/courses/simple-bible/hy/level-1/sb-1-05.json';
 
 /** Checked with Zod by the loader before use. */
 export const bundledCourses: readonly unknown[] = [
@@ -19,4 +24,9 @@ export const bundledLessons: readonly unknown[] = [
   _simple_bible_en_level_1_sb_1_03,
   _simple_bible_en_level_1_sb_1_04,
   _simple_bible_en_level_1_sb_1_05,
+  _simple_bible_hy_level_1_sb_1_01,
+  _simple_bible_hy_level_1_sb_1_02,
+  _simple_bible_hy_level_1_sb_1_03,
+  _simple_bible_hy_level_1_sb_1_04,
+  _simple_bible_hy_level_1_sb_1_05,
 ];

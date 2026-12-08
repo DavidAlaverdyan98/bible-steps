@@ -47,5 +47,5 @@ the most widely understood one and note the others.
 | Read the passage | Կարդալ հատվածը | |
 | Check | Ստուգել | |
 | Continue | Շարունակել | |
-| Correct! | Ճիշտ է։ | |
+| Correct! | Ճի՛շտ է | chosen by David, Dec 9, 2026 |
 | Not quite | Այնքան էլ ճիշտ չէ | |

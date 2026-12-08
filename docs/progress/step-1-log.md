@@ -1,6 +1,6 @@
 # Step 1 log
 
-NEXT: Task 1.9
+NEXT: Task 1.9 and 1.10 (both waiting for David)
 
 ## Tasks
 
@@ -257,3 +257,23 @@ Choices:
 
 Waiting for David: log in, link the project, set the two variables, build, share the link, then
 publish one update and see it arrive (the two "Done when" items).
+
+## 1.10 Armenian lesson drafts (waiting for David's review)
+
+Plan: one Armenian draft per English lesson (same IDs, types, order, answers and passage) →
+`bundle:content` → `validate:content` → a loader test. Not ★, built without waiting.
+
+Choices:
+
+- Written in my own words in Eastern Armenian, polite «Դուք», glossary terms, Armenian
+  punctuation; not word for word, no quotations. Names follow the usual Armenian Bible forms
+  (Սիմոն, Պետրոս, Հակոբոս, Զեբեդեոս, ղևտացի, սամարացի, Երիքով…).
+- `status: "draft"`, `meta.author: "AI draft, to be checked by David"`. The English reviewer notes
+  were copied, in English, for David.
+- The glossary now lists «Ճի՛շտ է» for "Correct!" (David's choice from 1.6).
+- The validator passes in development and production; a loader test checks that the Armenian app
+  gets Armenian lessons, not the English fallback.
+
+Waiting for David: read and correct each file in `content/courses/simple-bible/hy/level-1/`, then
+change `meta.author` (for example "AI draft, checked by David"). Lesson 2's note suggests mentioning
+that the Armenian Church celebrates the Nativity and the Baptism together on 6 January: David's call.

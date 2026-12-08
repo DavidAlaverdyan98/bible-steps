@@ -83,6 +83,17 @@ describe('content loader', () => {
     expect(badCourse.getCourses().ok).toBe(false);
   });
 
+  it('D32: in Armenian, the bundled lessons are Armenian, not a fallback', () => {
+    const r = getLessons('simple-bible', 'hy', 'development');
+    expect(r.ok && r.value.map((e) => `${e.lesson.id}/${e.lesson.lang}${e.isFallbackLanguage ? ' fallback' : ''}`)).toEqual([
+      'sb-1-01/hy',
+      'sb-1-02/hy',
+      'sb-1-03/hy',
+      'sb-1-04/hy',
+      'sb-1-05/hy',
+    ]);
+  });
+
   it('R22: the bundled level 1 loads, with the five Simple Bible lessons in development', () => {
     const courses = getCourses();
     expect(courses.ok && courses.value.map((c) => c.id)).toEqual(['simple-bible']);

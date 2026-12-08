@@ -12,7 +12,8 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",
-      "bundleIdentifier": "am.david.biblesteps"
+      "bundleIdentifier": "am.david.biblesteps",
+      "infoPlist": {}
     },
     "android": {
       "adaptiveIcon": {
@@ -44,6 +45,20 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "3222eba4-54fc-4885-856d-3699f30b4b3f"
+      }
+    },
+    "owner": "dalaverd",
+    "updates": {
+      "url": "https://u.expo.dev/3222eba4-54fc-4885-856d-3699f30b4b3f"
     }
   }
 }
