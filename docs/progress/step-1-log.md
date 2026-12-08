@@ -35,6 +35,9 @@ Choices:
 - The placeholder Home lives in `src/features/home/` so its test is not inside `src/app/`
   (Expo Router would treat a test file there as a route).
 - The app is not yet in a git remote; CI runs once David pushes to GitHub.
+- Fix after 1.2: `app.json` `web.output` changed from the template's `server` to `single`. With
+  `server`, a browser that closed the page early made Metro print "This operation was aborted".
+  The app targets phones only, so the web needs no page building on the PC.
 
 Questions for David: none.
 
