@@ -1,0 +1,171 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import { getLessons, type LessonEntry } from '@/content/loader';
+import { useProgress } from '@/state/progress';
+import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
+
+import { choiceOf, isPlayable } from '../exercises/choice';
+import { LessonPlayer, LessonUnavailable } from './LessonPlayer';
+import { allText, fakeEntry, quietMoments } from './testing';
+import { playableLesson } from './useLessonPlayer';
+
+jest.mock('expo-crypto', () => ({
+  randomUUID: () => jest.requireActual<typeof import('node:crypto')>('node:crypto').randomUUID(),
+}));
+
+/** The R14 pattern from the content validator: chapter and verse numbers such as 2:1. */
+const VERSE_NUMBER = /\d+\s*[:։.]\s*\d+/;
+const seen: string[] = [];
+const remember = () => seen.push(...allText(screen.toJSON() as Parameters<typeof allText>[0]));
+
+const press = async (name: string | RegExp, role: 'button' | 'radio' = 'button') => {
+  remember();
+  await fireEvent.press(screen.getByRole(role, { name }));
+};
+const pick = (text: string) => press(new RegExp(`^${text},`), 'radio');
+
+async function play(entry: LessonEntry = fakeEntry(), onExit = jest.fn()) {
+  await render(
+    <LessonPlayer entry={entry} onExit={onExit} random={() => 0} moments={quietMoments} />,
+  );
+  return onExit;
+}
+
+/** Answers the exercise on screen: Check, then Continue. */
+async function answerWith(text: string) {
+  await pick(text);
+  await press('Check');
+  remember();
+  await press('Continue');
+}
+
+describe('LessonPlayer', () => {
+  beforeEach(() => {
+    seen.length = 0;
+    useProgress.setState({ results: [] });
+    useSettings.setState(DEFAULT_SETTINGS);
+  });
+
+  it('R15, R16, D26: one wrong answer comes back at the end; exactly one result is saved', async () => {
+    await play();
+    expect(screen.getByText('A fake lesson')).toBeOnTheScreen();
+    await press('Start');
+
+    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
+    await pick('Alpha'); // wrong: Beta is right
+    await press('Check');
+    expect(screen.getByText('Not quite')).toBeOnTheScreen();
+    expect(screen.getByText('Beta is the fake answer.')).toBeOnTheScreen();
+    expect(screen.getByText('This one comes back at the end of the lesson.')).toBeOnTheScreen();
+    await press('Continue');
+
+    await answerWith('True');
+    await answerWith('Red');
+    await answerWith('False');
+    await answerWith('Three');
+    expect(screen.getByText('Fake prompt one?')).toBeOnTheScreen(); // back at the end
+    await pick('Beta');
+    await press('Check');
+    expect(screen.getByText('Correct!')).toBeOnTheScreen();
+    await press('Continue');
+
+    expect(screen.getByLabelText('+4 minutes')).toBeOnTheScreen();
+    expect(screen.getByText('A fake question?')).toBeOnTheScreen();
+    const { results } = useProgress.getState();
+    expect(results).toHaveLength(1);
+    expect(results[0]).toMatchObject({
+      lessonId: 'fc-1-01',
+      courseId: 'fake-course',
+      estMinutes: 4,
+      exerciseCount: 5,
+      mistakes: 1,
+      wrongExerciseIds: ['fc-1-01-e1'],
+      isRepeat: false,
+      sync: 'local',
+    });
+  });
+
+  it('D9: finishing a lesson again is saved as a repeat', async () => {
+    const onExit = await play();
+    await press('Start');
+    for (const text of ['Beta', 'True', 'Red', 'False', 'Three']) await answerWith(text);
+    await press('Continue');
+    expect(onExit).toHaveBeenCalled();
+    await play();
+    await press('Start');
+    for (const text of ['Beta', 'True', 'Red', 'False', 'Three']) await answerWith(text);
+    expect(useProgress.getState().results.map((r) => r.isRepeat)).toEqual([false, true]);
+  });
+
+  it('D38: "Three in a row!" after three right answers', async () => {
+    await play();
+    await press('Start');
+    await answerWith('Beta');
+    await answerWith('True');
+    await pick('Red');
+    await press('Check');
+    expect(screen.getByText('Three in a row!')).toBeOnTheScreen();
+  });
+
+  it('D31: leaving mid-lesson asks first and saves nothing', async () => {
+    const onExit = await play();
+    await press('Start');
+    await answerWith('Beta');
+    await press('Close the lesson');
+    expect(screen.getByText("This lesson's progress won't be saved.")).toBeOnTheScreen();
+    await press('Stay');
+    expect(onExit).not.toHaveBeenCalled();
+    await press('Close the lesson');
+    await press('Leave');
+    expect(onExit).toHaveBeenCalledTimes(1);
+    await screen.unmount();
+    expect(useProgress.getState().results).toEqual([]);
+  });
+
+  it('R23, D32: the intro shows Draft and Not translated yet badges', async () => {
+    await play(fakeEntry({ isDraft: true, isFallbackLanguage: true }));
+    expect(screen.getByText('Draft')).toBeOnTheScreen();
+    expect(screen.getByText('Not translated yet')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Read the passage' })).toBeOnTheScreen();
+  });
+
+  it('R14: no chapter and verse numbers anywhere during a whole lesson', async () => {
+    // The fixture's passage reference is chapter 2, verses 1-5: it must never reach the screen.
+    await play();
+    await press('Start');
+    await answerWith('Alpha');
+    for (const text of ['True', 'Red', 'False', 'Three', 'Beta']) await answerWith(text);
+    remember();
+    expect(seen.length).toBeGreaterThan(20);
+    expect(seen.filter((s) => VERSE_NUMBER.test(s))).toEqual([]);
+  });
+
+  it('R14: no chapter and verse numbers in the bundled Simple Bible lessons', async () => {
+    const lessons = getLessons('simple-bible', 'en', 'development');
+    if (!lessons.ok) throw new Error('bundle');
+    for (const entry of lessons.value) {
+      useProgress.setState({ results: [] });
+      await play(entry);
+      await press('Start');
+      const labels = { true: 'True', false: 'False' };
+      for (const exercise of playableLesson(entry).exercises.filter(isPlayable)) {
+        const choice = choiceOf(exercise, labels);
+        await answerWith(
+          (choice.options[choice.correct] ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+        );
+      }
+      remember();
+      expect(useProgress.getState().results).toHaveLength(1);
+      await screen.unmount();
+    }
+    expect(seen.filter((s) => VERSE_NUMBER.test(s))).toEqual([]);
+  });
+
+  it('a lesson that is not available offers the way back Home', async () => {
+    const onHome = jest.fn();
+    await render(<LessonUnavailable onHome={onHome} />);
+    expect(screen.getByText("This lesson isn't available.")).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Back to Home' }));
+    expect(onHome).toHaveBeenCalled();
+  });
+});

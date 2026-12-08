@@ -1,6 +1,6 @@
 # Step 1 log
 
-NEXT: Task 1.6
+NEXT: Task 1.7
 
 ## Tasks
 
@@ -9,7 +9,7 @@ NEXT: Task 1.6
 - [x] 1.3 Lesson format, validator, loader and reader link ★
 - [x] 1.4 Business rules ★
 - [x] 1.5 Saving progress on the phone ★
-- [ ] 1.6 Lesson player
+- [x] 1.6 Lesson player
 - [ ] 1.7 Onboarding, Home and Me
 - [ ] 1.8 Polish and device pass
 - [ ] 1.9 Share the MVP with friends
@@ -155,3 +155,34 @@ Questions for David:
 - Settings where only one field is damaged are replaced by the defaults as a whole (D43 as
   written), so onboarding would run again. Should one bad field reset only that field instead?
 - The Task 5.3 wording question from 1.3 is still open.
+
+## 1.6 Lesson player
+
+Plan: route → `getLesson` in the loader → choice helpers → player hook → Intro, exercise, feedback
+sheet, leave sheet, Complete → tests (not ★, built without waiting).
+
+Choices:
+
+- The session lives only in `useLessonPlayer`'s state; leaving the screen drops it. Handlers read
+  the latest state from a ref, so a double tap can't check twice or save twice. The one
+  `SessionResult` is saved when Continue ends the last exercise; `isRepeat` comes from saved results.
+- Step 1 plays multiple choice and true/false only. Other exercise types in a lesson are left out of
+  the session (with a development log line); every current lesson uses only these two.
+- Option order: `displayOrder` with `Math.random` (tests pass a fixed function).
+- Feedback: focus moves to Continue (`Button` and `Pressable3D` now accept a `ref`), and the result,
+  right answer, explanation and "comes back" note are announced (queued after the focus on iOS).
+- "Three in a row!" shows inside the feedback sheet on the third right answer in a row.
+- "Leave the lesson?" is a sheet (Leave / Stay), from × and Android back; the iOS swipe-back is off
+  on the lesson route. On the intro and Complete, back simply leaves.
+- Lessons are bundled, so there is no visible loading state; a missing lesson (or one that can't be
+  played) shows "This lesson isn't available." with Back to Home.
+- New: `CountUp` (`src/ui`), a decorative `icon` on `Button`, `useTodayGoal`, and a "Start the next
+  lesson" button in the development panel to reach the player before Task 1.7.
+- R14 test: walks every rendered string and screen-reader label through a whole fixture lesson
+  (whose reference is chapter 2, verses 1-5) and through all five bundled lessons.
+
+Questions for David:
+
+- Please check the new Armenian strings under `lesson.*` in `src/i18n/locales/hy.json`, especially
+  «Ճի՛շտ է» (Correct!), «Այնքան էլ ճիշտ չէ» (Not quite) and «Մտորելու համար» (Something to think about).
+- Still open: partly damaged settings (from 1.5) and the Task 5.3 wording (from 1.3).

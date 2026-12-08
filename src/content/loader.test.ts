@@ -56,6 +56,17 @@ describe('content loader', () => {
     ]);
   });
 
+  it('R23, D32: finds one lesson by id, with the same visibility rules', () => {
+    const one = (id: string, lang: 'hy' | 'en', channel: 'development' | 'production') => {
+      const r = loader.getLesson(id, lang, channel);
+      return r.ok ? `${r.value.lesson.id}/${r.value.lesson.lang}${r.value.isFallbackLanguage ? ' fallback' : ''}` : r.error;
+    };
+    expect(one('fc-1-02', 'hy', 'production')).toBe('fc-1-02/hy');
+    expect(one('fc-1-03', 'en', 'development')).toBe('fc-1-03/hy fallback');
+    expect(one('fc-1-01', 'en', 'production')).toEqual({ kind: 'unknown-lesson', lessonId: 'fc-1-01' });
+    expect(one('zz-9-99', 'en', 'development')).toEqual({ kind: 'unknown-lesson', lessonId: 'zz-9-99' });
+  });
+
   it('returns an error for an unknown course', () => {
     expect(loader.getLessons('nope', 'en', 'development')).toEqual({
       ok: false,

@@ -107,6 +107,29 @@
     "savedLessons": "Saved lessons: {{count}}",
     "addTestLesson": "Add a test lesson ({{count}} minutes)",
     "switchLanguage": "Switch language",
-    "deleteProgress": "Delete progress"
+    "deleteProgress": "Delete progress",
+    "startLesson": "Start the next lesson"
+  },
+  "lesson": {
+    "readPassage": "Read the passage",
+    "start": "Start",
+    "closeLesson": "Close the lesson",
+    "true": "True",
+    "false": "False",
+    "options": "Answers",
+    "correct": "Correct!",
+    "notQuite": "Not quite",
+    "rightAnswer": "Right answer:",
+    "comesBack": "This one comes back at the end of the lesson.",
+    "threeInARow": "Three in a row!",
+    "plusMinutes_one": "+{{count}} minute",
+    "plusMinutes_other": "+{{count}} minutes",
+    "thinkAbout": "Something to think about",
+    "leaveTitle": "Leave the lesson?",
+    "leaveBody": "This lesson's progress won't be saved.",
+    "leave": "Leave",
+    "stay": "Stay",
+    "notFound": "This lesson isn't available.",
+    "backHome": "Back to Home"
   }
 }

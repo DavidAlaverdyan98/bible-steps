@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import {
   Pressable,
   StyleSheet,
   View,
+  type HostInstance,
   type PressableProps,
   type StyleProp,
   type ViewStyle,
@@ -25,6 +26,8 @@ export type Pressable3DProps = Omit<PressableProps, 'children' | 'style'> & {
   radius: number;
   faceStyle?: StyleProp<ViewStyle>;
   style?: StyleProp<ViewStyle>;
+  /** The pressable itself, e.g. to move screen-reader focus to it. */
+  ref?: Ref<HostInstance>;
 };
 
 /**

@@ -20,7 +20,8 @@ export type LessonEntry = {
 
 export type ContentError =
   | { kind: 'invalid-content'; message: string }
-  | { kind: 'unknown-course'; courseId: string };
+  | { kind: 'unknown-course'; courseId: string }
+  | { kind: 'unknown-lesson'; lessonId: string };
 
 type Bundle = { courses: readonly unknown[]; lessons: readonly unknown[] };
 type Parsed = { courses: Course[]; lessons: Lesson[] };
@@ -48,7 +49,7 @@ export function createContentLoader(bundle: Bundle) {
     return (parsed = ok({ courses, lessons }));
   }
 
-  return {
+  const api = {
     /** Every course, in catalog order. */
     getCourses(): Result<Course[], ContentError> {
       const all = load();
@@ -83,10 +84,27 @@ export function createContentLoader(bundle: Bundle) {
       entries.sort((a, b) => a.lesson.level - b.lesson.level || a.lesson.position - b.lesson.position);
       return ok(entries);
     },
+
+    /** One lesson by id, as `getLessons` would show it; an error if it isn't visible here. */
+    getLesson(
+      lessonId: string,
+      lang: ContentLanguage,
+      channel: ContentChannel,
+    ): Result<LessonEntry, ContentError> {
+      const all = load();
+      if (!all.ok) return all;
+      const courseId = all.value.lessons.find((l) => l.id === lessonId)?.course;
+      const lessons = courseId ? api.getLessons(courseId, lang, channel) : null;
+      if (lessons && !lessons.ok) return lessons;
+      const entry = lessons?.value.find((e) => e.lesson.id === lessonId);
+      return entry ? ok(entry) : err({ kind: 'unknown-lesson', lessonId });
+    },
   };
+  return api;
 }
 
 const bundled = createContentLoader({ courses: bundledCourses, lessons: bundledLessons });
 
 export const getCourses = bundled.getCourses;
 export const getLessons = bundled.getLessons;
+export const getLesson = bundled.getLesson;

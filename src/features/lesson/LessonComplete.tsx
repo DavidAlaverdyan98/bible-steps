@@ -1,0 +1,93 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import type { SessionResult } from '@/domain/types.ts';
+import type { MomentResult } from '@/lib/moments';
+import { useStreak, useTodayGoal, useTodayMinutes } from '@/state/selectors';
+import { Button } from '@/ui/Button';
+import { Card } from '@/ui/Card';
+import { Confetti } from '@/ui/Confetti';
+import { CountUp } from '@/ui/CountUp';
+import { Hero } from '@/ui/hero/Hero';
+import { ProgressRing } from '@/ui/ProgressRing';
+import { Screen } from '@/ui/Screen';
+import { StreakChip } from '@/ui/StreakChip';
+import { Text } from '@/ui/Text';
+import { useTheme } from '@/ui/theme';
+import { sizes, spacing } from '@/ui/tokens';
+
+export type LessonCompleteProps = {
+  result: SessionResult;
+  moment: MomentResult;
+  reflection?: string;
+  onContinue: () => void;
+};
+
+/** S09: the minutes earned, today's ring, the streak and the reflection question (R8, R10). */
+export function LessonComplete({ result, moment, reflection, onContinue }: LessonCompleteProps) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const minutes = useTodayMinutes();
+  const goal = useTodayGoal();
+  const streak = useStreak();
+  const met = minutes >= goal;
+
+  return (
+    <Screen scroll footer={<Button label={t('common.continue')} onPress={onContinue} fullWidth />}>
+      <View style={styles.center}>
+        <Hero
+          mood={moment.mood}
+          size="l"
+          say={moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
+        />
+        <CountUp
+          to={result.estMinutes}
+          format={(count) => t('lesson.plusMinutes', { count })}
+          variant="display"
+          color="primaryText"
+          align="center"
+        />
+      </View>
+      <View style={styles.today}>
+        <ProgressRing minutes={minutes} goal={goal} />
+        <View style={styles.status}>
+          {met ? (
+            <View style={styles.goalMet}>
+              <Ionicons
+                name="checkmark-circle"
+                size={sizes.icon}
+                color={colors.successText}
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              />
+              <Text variant="heading" color="successText">
+                {t('ui.goalMet')}
+              </Text>
+            </View>
+          ) : null}
+          <StreakChip days={streak.current} />
+        </View>
+      </View>
+      {reflection ? (
+        <Card>
+          <View style={styles.reflection}>
+            <Text variant="label" color="textMuted">
+              {t('lesson.thinkAbout')}
+            </Text>
+            <Text>{reflection}</Text>
+          </View>
+        </Card>
+      ) : null}
+      <Confetti burstKey={moment.confetti ? 1 : 0} />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  center: { alignItems: 'center', gap: spacing.m },
+  today: { flexDirection: 'row', alignItems: 'center', gap: spacing.xl, flexWrap: 'wrap' },
+  status: { gap: spacing.s, flexShrink: 1 },
+  goalMet: { flexDirection: 'row', alignItems: 'center', gap: spacing.s },
+  reflection: { gap: spacing.s },
+});

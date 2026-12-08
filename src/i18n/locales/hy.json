@@ -107,6 +107,29 @@
     "savedLessons": "Պահված դասեր՝ {{count}}",
     "addTestLesson": "Ավելացնել փորձնական դաս ({{count}} րոպե)",
     "switchLanguage": "Փոխել լեզուն",
-    "deleteProgress": "Ջնջել առաջընթացը"
+    "deleteProgress": "Ջնջել առաջընթացը",
+    "startLesson": "Սկսել հաջորդ դասը"
+  },
+  "lesson": {
+    "readPassage": "Կարդալ հատվածը",
+    "start": "Սկսել",
+    "closeLesson": "Փակել դասը",
+    "true": "Ճիշտ",
+    "false": "Սխալ",
+    "options": "Պատասխաններ",
+    "correct": "Ճի՛շտ է",
+    "notQuite": "Այնքան էլ ճիշտ չէ",
+    "rightAnswer": "Ճիշտ պատասխանը՝",
+    "comesBack": "Այս հարցը կվերադառնա դասի վերջում։",
+    "threeInARow": "Երեքը՝ անընդմեջ։",
+    "plusMinutes_one": "+{{count}} րոպե",
+    "plusMinutes_other": "+{{count}} րոպե",
+    "thinkAbout": "Մտորելու համար",
+    "leaveTitle": "Դուրս գա՞լ դասից",
+    "leaveBody": "Այս դասի առաջընթացը չի պահպանվի։",
+    "leave": "Դուրս գալ",
+    "stay": "Մնալ",
+    "notFound": "Այս դասը հասանելի չէ։",
+    "backHome": "Վերադառնալ գլխավոր էջ"
   }
 }

@@ -17,7 +17,9 @@ const TEST_MINUTES = 4;
  * Development only, until Tasks 1.6 and 1.7: saves fake finished lessons so you can check on the
  * phone that progress survives closing the app and restarting the phone.
  */
-export function DevProgressPanel() {
+export type DevProgressPanelProps = { onStartLesson?: (lessonId: string) => void };
+
+export function DevProgressPanel({ onStartLesson }: DevProgressPanelProps) {
   const { t, i18n } = useTranslation();
   const minutes = useTodayMinutes();
   const streak = useStreak();
@@ -55,7 +57,14 @@ export function DevProgressPanel() {
         <Text>{t('dev.minutesToday', { count: minutes })}</Text>
         <Text>{t('dev.streakDays', { count: streak.current })}</Text>
         <Text>{t('dev.savedLessons', { count })}</Text>
-        <Button label={t('dev.addTestLesson', { count: TEST_MINUTES })} onPress={addTestResult} />
+        {next && onStartLesson ? (
+          <Button label={t('dev.startLesson')} onPress={() => onStartLesson(next.lesson.id)} />
+        ) : null}
+        <Button
+          label={t('dev.addTestLesson', { count: TEST_MINUTES })}
+          variant="secondary"
+          onPress={addTestResult}
+        />
         <Button label={t('dev.switchLanguage')} variant="secondary" onPress={switchLanguage} />
         <Button
           label={t('dev.deleteProgress')}

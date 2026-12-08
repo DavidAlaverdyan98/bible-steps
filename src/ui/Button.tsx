@@ -1,5 +1,8 @@
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import type { Ref } from 'react';
+import { ActivityIndicator, StyleSheet, View, type HostInstance } from 'react-native';
 
+import type { IconName } from './IconButton';
 import { Pressable3D } from './Pressable3D';
 import { Text } from './Text';
 import { useTheme } from './theme';
@@ -17,6 +20,10 @@ export type ButtonProps = {
   fullWidth?: boolean;
   /** Spoken extra help, such as what will happen. */
   hint?: string;
+  /** A decorative icon before the label (the label is what screen readers say). */
+  icon?: IconName;
+  /** E.g. for a Sheet to move screen-reader focus to this button. */
+  ref?: Ref<HostInstance>;
 };
 
 type Look = {
@@ -45,6 +52,8 @@ export function Button({
   loading = false,
   fullWidth = false,
   hint,
+  icon,
+  ref,
 }: ButtonProps) {
   const { colors } = useTheme();
   const inactive = disabled || loading;
@@ -52,6 +61,7 @@ export function Button({
 
   return (
     <Pressable3D
+      ref={ref}
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={hint}
@@ -69,9 +79,20 @@ export function Button({
         {loading ? (
           <ActivityIndicator color={colors[look.label]} />
         ) : (
-          <Text variant="button" color={look.label} align="center">
-            {label}
-          </Text>
+          <>
+            {icon ? (
+              <Ionicons
+                name={icon}
+                size={sizes.icon}
+                color={colors[look.label]}
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              />
+            ) : null}
+            <Text variant="button" color={look.label} align="center">
+              {label}
+            </Text>
+          </>
         )}
       </View>
     </Pressable3D>
@@ -87,5 +108,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.m,
     alignItems: 'center',
     justifyContent: 'center',
+    flexDirection: 'row',
+    gap: spacing.s,
   },
 });

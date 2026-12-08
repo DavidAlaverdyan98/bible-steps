@@ -31,6 +31,13 @@ export function useGoalMet(): boolean {
   return goalMet(minutes, goalFor(history, today));
 }
 
+/** D1, D40: the goal that applies today, in minutes. */
+export function useTodayGoal(): number {
+  const today = useToday();
+  const history = useSettings((s) => s.goalHistory);
+  return goalFor(history, today);
+}
+
 /** R10: the streak as of today. */
 export function useStreak(): StreakState {
   const today = useToday();
@@ -43,7 +50,7 @@ export function useStreak(): StreakState {
 }
 
 /** The language lessons are shown in: the app's language (R1). */
-function useContentLanguage(): Lang {
+export function useContentLanguage(): Lang {
   const { i18n } = useTranslation();
   return i18n.language === 'hy' ? 'hy' : 'en';
 }
