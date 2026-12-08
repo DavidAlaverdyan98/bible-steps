@@ -185,3 +185,8 @@ export const springs = {
   progress: { damping: 16, stiffness: 140 },
   pop: { damping: 10, stiffness: 220 },
 } as const;
+
+/** A course's colour id; courses without their own colour use Simple Bible's. */
+export function courseColorId(courseId: string): CourseColorId {
+  return courseId in courseColors.light ? (courseId as CourseColorId) : 'simple-bible';
+}

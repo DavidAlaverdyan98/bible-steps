@@ -1,6 +1,6 @@
 # Step 1 log
 
-NEXT: Task 1.7
+NEXT: Task 1.8
 
 ## Tasks
 
@@ -10,7 +10,7 @@ NEXT: Task 1.7
 - [x] 1.4 Business rules ★
 - [x] 1.5 Saving progress on the phone ★
 - [x] 1.6 Lesson player
-- [ ] 1.7 Onboarding, Home and Me
+- [x] 1.7 Onboarding, Home and Me
 - [ ] 1.8 Polish and device pass
 - [ ] 1.9 Share the MVP with friends
 - [ ] 1.10 Armenian lesson drafts
@@ -196,3 +196,34 @@ Questions for David:
    drafts are left out of store bundles completely (item 5).
 
 Still open: the questions from 1.2 (flame colour contrast, «Անընդմեջ օրեր», check of hy.json).
+
+## 1.7 Onboarding, Home and Me
+
+Plan: onboarding routes and steps → tabs with the redirect → Home (today card, path, stone sheet)
+→ Me → tests (not ★, built without waiting).
+
+Choices:
+
+- The redirect lives in `src/app/(tabs)/_layout.tsx`: until onboarding is done, the tabs send the
+  user to `/onboarding`. The root layout still waits for fonts and saved data first. (A
+  `Stack.Protected` guard in the root would bounce the user to the tabs at the moment the goal is
+  chosen, before the first lesson opens.)
+- Onboarding: choosing a language switches the app at once; choosing the course adds it; choosing
+  the goal records it from today, marks onboarding done and replaces onboarding with the first
+  lesson. Leaving that lesson lands on Home.
+- Tabs use `expo-router/js-tabs` (the old `Tabs` export is deprecated in this SDK).
+- Home: course chip in its colour, streak chip, today's ring with a greeting and one line (first
+  day, minutes still needed, or "Goal met. Well done."), Continue, then the path. Stones zigzag; the
+  last stone of a level is the milestone; the hero stands by the next lesson. Tapping a done or
+  current stone opens a small sheet with Start or Repeat (D9); locked stones are disabled.
+- Me: language and goal in sheets, Send feedback (only when `EXPO_PUBLIC_FEEDBACK_URL` is set, in
+  the in-app browser), About (version from app.json and the content channel), Reset progress with
+  two confirmations, hidden in production. Reset deletes results only; settings stay.
+- The temporary Home (`src/app/index.tsx`, `HomePlaceholder`, both from 1.1) is gone. The
+  development tools (component gallery, "Add a test lesson") moved to Me, in development builds only.
+- New: `useCurrentCourseId` (`src/state/course.ts`), `courseColorId` in tokens.
+
+Questions for David:
+
+- Please check the new Armenian strings under `onboarding`, `home`, `tabs` and `me` in
+  `src/i18n/locales/hy.json` (for example the goal words Թեթև, Կայուն, Լուրջ, Ինտենսիվ).

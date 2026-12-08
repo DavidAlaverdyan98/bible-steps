@@ -1,0 +1,102 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import { getLessons } from '@/content/loader';
+import { localDate } from '@/domain/time.ts';
+import { setClockForTests } from '@/lib/clock';
+import { useProgress } from '@/state/progress';
+import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
+import { fakeResult } from '@/state/testing';
+
+import { HomeScreen } from './HomeScreen';
+
+// The bundled lessons are drafts, shown in development builds (D27).
+jest.mock('@/config/env', () => ({
+  ...jest.requireActual<typeof import('@/config/env')>('@/config/env'),
+  env: { contentChannel: 'development', feedbackUrl: undefined },
+}));
+
+const lessons = (() => {
+  const r = getLessons('simple-bible', 'en', 'development');
+  if (!r.ok) throw new Error('bundle');
+  return r.value.map((e) => e.lesson);
+})();
+const title = (i: number) => lessons[i]?.title ?? '';
+
+/** Lessons finished today (11 Jan 2027, Yerevan), 4 minutes each. */
+function finishedToday(count: number) {
+  useProgress.setState({
+    results: lessons.slice(0, count).map((l, i) =>
+      fakeResult({
+        clientResultId: `id-${i}`,
+        lessonId: l.id,
+        localDate: localDate('2027-01-11'),
+      }),
+    ),
+  });
+}
+
+async function home() {
+  const onOpenLesson = jest.fn();
+  await render(<HomeScreen onOpenLesson={onOpenLesson} />);
+  return onOpenLesson;
+}
+
+describe('Home', () => {
+  beforeEach(() => {
+    setClockForTests({
+      now: () => new Date('2027-01-11T15:00:00Z'),
+      timeZone: () => 'Asia/Yerevan',
+    });
+    useProgress.setState({ results: [] });
+    useSettings.setState({
+      ...DEFAULT_SETTINGS,
+      onboardingDone: true,
+      activeCourses: [
+        { courseId: 'simple-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
+      ],
+    });
+  });
+  afterEach(() => setClockForTests(null));
+
+  it('R4, R8: a new user sees the course, an empty ring and the first lesson', async () => {
+    const open = await home();
+    expect(screen.getByText('Simple Bible')).toBeOnTheScreen();
+    expect(screen.getByText('Your first step is waiting.')).toBeOnTheScreen();
+    expect(screen.getByLabelText('0 of 10 min today')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: `Continue: ${title(0)}` }));
+    expect(open).toHaveBeenCalledWith(lessons[0]?.id);
+  });
+
+  it('R8, R10: mid-course it shows the minutes still needed and the streak', async () => {
+    finishedToday(1);
+    await home();
+    expect(screen.getByText("6 more minutes to reach today's goal")).toBeOnTheScreen();
+    expect(screen.getByLabelText('Streak: 0 days')).toBeOnTheScreen(); // today isn't met yet
+    expect(screen.getByRole('button', { name: `Continue: ${title(1)}` })).toBeOnTheScreen();
+  });
+
+  it('R10: when the goal is met it says so', async () => {
+    finishedToday(3);
+    await home();
+    expect(screen.getByText('Goal met. Well done.')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Streak: 1 day')).toBeOnTheScreen();
+  });
+
+  it('R4: with every lesson done, no Continue and a kind note', async () => {
+    finishedToday(lessons.length);
+    await home();
+    expect(
+      screen.getByText("You've finished every lesson for now. New ones are coming."),
+    ).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: /^Continue/ })).toBeNull();
+  });
+
+  it('D9: tapping a done stone offers to repeat it; locked stones do nothing', async () => {
+    finishedToday(1);
+    const open = await home();
+    await fireEvent.press(screen.getByRole('button', { name: `${title(0)}, done` }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Repeat' }));
+    expect(open).toHaveBeenCalledWith(lessons[0]?.id);
+    expect(screen.getByRole('button', { name: `${title(3)}, locked` })).toBeDisabled();
+  });
+});

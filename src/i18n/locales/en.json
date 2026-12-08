@@ -69,7 +69,18 @@
     }
   },
   "home": {
-    "devGallery": "Component gallery (development)"
+    "devGallery": "Component gallery (development)",
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "firstDay": "Your first step is waiting.",
+    "minutesLeft_one": "{{count}} more minute to reach today's goal",
+    "minutesLeft_other": "{{count}} more minutes to reach today's goal",
+    "goalMet": "Goal met. Well done.",
+    "continue": "Continue: {{title}}",
+    "allDone": "You've finished every lesson for now. New ones are coming.",
+    "start": "Start",
+    "repeat": "Repeat"
   },
   "dev": {
     "title": "Component gallery",
@@ -106,10 +117,7 @@
     "minutesToday": "Minutes today: {{count}}",
     "streakDays": "Streak: {{count}}",
     "savedLessons": "Saved lessons: {{count}}",
-    "addTestLesson": "Add a test lesson ({{count}} minutes)",
-    "switchLanguage": "Switch language",
-    "deleteProgress": "Delete progress",
-    "startLesson": "Start the next lesson"
+    "addTestLesson": "Add a test lesson ({{count}} minutes)"
   },
   "lesson": {
     "readPassage": "Read the passage",
@@ -132,5 +140,47 @@
     "stay": "Stay",
     "notFound": "This lesson isn't available.",
     "backHome": "Back to Home"
+  },
+  "onboarding": {
+    "hello": "Hi! Let's learn the Bible together, a few minutes a day.",
+    "chooseLanguage": "Choose your language · Ընտրեք լեզուն",
+    "back": "Back",
+    "courseTitle": "What would you like to learn first?",
+    "lessonCount_one": "{{count}} lesson",
+    "lessonCount_other": "{{count}} lessons",
+    "moreCourses": "More courses are coming",
+    "goalTitle": "How much time a day?",
+    "goalHint": "Pick what fits your day.",
+    "goalLater": "You can change this any time.",
+    "goalOption": "{{count}} min · {{word}}",
+    "goalWord": {
+      "5": "Light",
+      "10": "Steady",
+      "15": "Serious",
+      "20": "Intense"
+    },
+    "startFirst": "Start the first lesson"
+  },
+  "tabs": {
+    "home": "Home",
+    "me": "Me"
+  },
+  "me": {
+    "title": "Me",
+    "language": "App language",
+    "goal": "Daily goal",
+    "goalValue_one": "{{count}} minute a day",
+    "goalValue_other": "{{count}} minutes a day",
+    "feedback": "Send feedback",
+    "about": "About",
+    "aboutValue": "Version {{version}} · {{channel}}",
+    "reset": "Reset progress",
+    "resetTitle": "Reset your progress?",
+    "resetBody": "Every finished lesson, your minutes and your streak will be deleted from this phone.",
+    "resetConfirm": "Reset",
+    "resetSureTitle": "Are you sure?",
+    "resetSureBody": "This can't be undone.",
+    "resetFinal": "Yes, delete my progress",
+    "developer": "Development"
   }
 }
