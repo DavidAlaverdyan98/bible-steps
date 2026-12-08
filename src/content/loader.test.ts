@@ -1,0 +1,81 @@
+import { approvedMeta, fakeCourse, fakeLesson } from './fixtures';
+import { createContentLoader, getCourses, getLessons } from './loader';
+
+const approved = (overrides: Record<string, unknown>) =>
+  fakeLesson({ status: 'approved', meta: approvedMeta, ...overrides });
+
+const loader = createContentLoader({
+  courses: [fakeCourse({ id: 'second', code: 'sc', order: 2 }), fakeCourse()],
+  lessons: [
+    approved({ id: 'fc-1-02', position: 2, lang: 'en' }),
+    approved({ id: 'fc-1-02', position: 2, lang: 'hy' }),
+    fakeLesson({ id: 'fc-1-01', position: 1, lang: 'en' }), // draft, English only
+    approved({ id: 'fc-1-03', position: 3, lang: 'hy' }), // Armenian only
+  ],
+});
+
+const summary = (r: ReturnType<typeof loader.getLessons>) =>
+  r.ok ? r.value.map((e) => `${e.lesson.id}/${e.lesson.lang}${e.isDraft ? ' draft' : ''}${e.isFallbackLanguage ? ' fallback' : ''}`) : r.error;
+
+describe('content loader', () => {
+  it('lists courses in catalog order', () => {
+    const r = loader.getCourses();
+    expect(r.ok && r.value.map((c) => c.id)).toEqual(['fake-course', 'second']);
+  });
+
+  it('R23: production shows approved lessons only, in order', () => {
+    expect(summary(loader.getLessons('fake-course', 'en', 'production'))).toEqual(['fc-1-02/en']);
+  });
+
+  it('R23: development shows drafts, marked isDraft, sorted by position', () => {
+    expect(summary(loader.getLessons('fake-course', 'en', 'development'))).toEqual([
+      'fc-1-01/en draft',
+      'fc-1-02/en',
+      'fc-1-03/hy fallback',
+    ]);
+  });
+
+  it('D32: preview falls back to the other language; production never does', () => {
+    expect(summary(loader.getLessons('fake-course', 'hy', 'preview'))).toEqual([
+      'fc-1-01/en draft fallback',
+      'fc-1-02/hy',
+      'fc-1-03/hy',
+    ]);
+    expect(summary(loader.getLessons('fake-course', 'en', 'production'))).not.toContain('fc-1-03/hy fallback');
+  });
+
+  it('sorts by level, then position', () => {
+    const multi = createContentLoader({
+      courses: [fakeCourse({ levels: [{ level: 1, title: { hy: 'Ա', en: 'A' } }, { level: 2, title: { hy: 'Բ', en: 'B' } }] })],
+      lessons: [fakeLesson({ id: 'fc-2-01', level: 2 }), fakeLesson({ id: 'fc-1-02', position: 2 }), fakeLesson()],
+    });
+    expect(summary(multi.getLessons('fake-course', 'en', 'development'))).toEqual([
+      'fc-1-01/en draft',
+      'fc-1-02/en draft',
+      'fc-2-01/en draft',
+    ]);
+  });
+
+  it('returns an error for an unknown course', () => {
+    expect(loader.getLessons('nope', 'en', 'development')).toEqual({
+      ok: false,
+      error: { kind: 'unknown-course', courseId: 'nope' },
+    });
+  });
+
+  it('returns an error, not a crash, for invalid files', () => {
+    const broken = createContentLoader({ courses: [fakeCourse()], lessons: [{ id: 'nonsense' }] });
+    const r = broken.getLessons('fake-course', 'en', 'development');
+    expect(!r.ok && r.error.kind).toBe('invalid-content');
+    expect(broken.getCourses().ok).toBe(false);
+    const badCourse = createContentLoader({ courses: [{}], lessons: [] });
+    expect(badCourse.getCourses().ok).toBe(false);
+  });
+
+  it('R22: the bundled level 1 loads, with the five Simple Bible lessons in development', () => {
+    const courses = getCourses();
+    expect(courses.ok && courses.value.map((c) => c.id)).toEqual(['simple-bible']);
+    const r = getLessons('simple-bible', 'en', 'development');
+    expect(r.ok && r.value.map((e) => e.lesson.id)).toEqual(['sb-1-01', 'sb-1-02', 'sb-1-03', 'sb-1-04', 'sb-1-05']);
+  });
+});

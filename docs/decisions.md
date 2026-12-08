@@ -127,6 +127,11 @@ Multiple-choice and fill-the-gap options are shuffled each time the exercise is 
 function is passed in, so tests are repeatable). True/false always shows True, then False. Grading
 always uses the index in the lesson file.
 
+**D39 — Approved in both languages** · `CONFIRMED` (Dec 8, 2026)
+Reading of D32 and validator rule 6. In the production channel, a lesson that is `approved` in one
+language needs an `approved` version in the other language too; a draft or missing version there is
+a validator error. So Armenian and English users always see the same path.
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`

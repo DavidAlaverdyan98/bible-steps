@@ -82,6 +82,9 @@ What to build:
    iOS privacy manifest entries required by the libraries.
 4. The production build runs `validate:content` with the production channel and fails on drafts or
    placeholders (D30).
+5. Store builds leave drafts out of the bundled level-1 lessons: `bundle:content` with the
+   production channel writes only approved lessons (Step 1 bundles every lesson and the loader
+   hides drafts at runtime, so their text is still inside the app).
 
 Done when:
 

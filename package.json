@@ -38,6 +38,7 @@
   "devDependencies": {
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
     "@types/react": "~19.3.0",
     "cross-env": "^10.1.0",
     "eslint": "^9.0.0",
@@ -59,6 +60,7 @@
     "format": "prettier --write .",
     "test": "jest",
     "validate:content": "tsx scripts/validate-content.ts",
+    "bundle:content": "tsx scripts/bundle-content.ts",
     "verify": "npm run typecheck && npm run lint && npm test -- --ci && cross-env EXPO_PUBLIC_CONTENT_CHANNEL=development npm run validate:content"
   },
   "private": true

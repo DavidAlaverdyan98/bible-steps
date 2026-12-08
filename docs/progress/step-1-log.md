@@ -1,12 +1,12 @@
 # Step 1 log
 
-NEXT: Task 1.3
+NEXT: Task 1.4
 
 ## Tasks
 
 - [x] 1.1 Create the project
 - [x] 1.2 Design system, font and two languages
-- [ ] 1.3 Lesson format, validator, loader and reader link ★
+- [x] 1.3 Lesson format, validator, loader and reader link ★
 - [ ] 1.4 Business rules ★
 - [ ] 1.5 Saving progress on the phone ★
 - [ ] 1.6 Lesson player
@@ -70,3 +70,31 @@ Questions for David:
   (which passes), so the contrast test doesn't include it. Keep it, or darken it for 3:1?
 - "Streak" in Armenian: I used «Անընդմեջ օրեր» from the glossary's suggestion. Please confirm.
 - Please check every Armenian string in `src/i18n/locales/hy.json`.
+
+## 1.3 Lesson format, validator, loader and reader link ★
+
+Plan: schema → validator rules (pure, in `src/content/rules.ts`) → scripts that read the disk →
+generated bundle → loader → reader link. Plan approved by David with four answers:
+
+1. D39 (new): in production an approved lesson needs an approved version in the other language.
+2. `@types/node` added as a dev dependency (types only, for the scripts).
+3. Other apps' names: Duolingo, Babbel, Memrise, Busuu, Quizlet, Kahoot; whole words, any case.
+4. Drafts stay in the level-1 bundle; Task 5.3 item 5 now says store builds leave them out.
+
+Choices:
+
+- `texts.ts` lists every on-screen string of a course or lesson; the validator checks those, and
+  Task 1.6 can reuse it for its R14 test.
+- `parseEnv` moved to `src/config/parseEnv.ts` (pure) so the validator script can check the
+  channel without running the app's startup check; `env.ts` re-exports it.
+- Rule 1 (verse numbers), rule 3 (app names) and rule 4 (clean text) also run on
+  `src/i18n/locales/`, since those strings are on screen too.
+- Exercise ids number from `e1`. Files with a Notepad byte-order mark are read normally.
+- Reviewer: no blockers; all nits fixed.
+
+Questions for David:
+
+- Task 5.3 item 4 says the production `validate:content` "fails on drafts". Today drafts are not
+  an error in production (the loader hides them; a test fixes this). With item 5 (store builds leave
+  drafts out), I suggest rewording item 4 to "fails on placeholders (D30) or on an approved lesson
+  without an approved version in the other language (D39)". OK?
