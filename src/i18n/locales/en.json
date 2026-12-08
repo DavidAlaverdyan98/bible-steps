@@ -1,0 +1,105 @@
+{
+  "common": {
+    "continue": "Continue",
+    "check": "Check",
+    "close": "Close",
+    "cancel": "Cancel",
+    "loading": "Loading",
+    "languageName": {
+      "hy": "Հայերեն",
+      "en": "English"
+    }
+  },
+  "ui": {
+    "option": "{{text}}, option {{position}} of {{total}}",
+    "optionCorrect": "your answer, correct",
+    "optionWrong": "your answer, not right",
+    "optionAnswer": "the right answer",
+    "progress": "{{done}} of {{total}}",
+    "streak_one": "Streak: {{count}} day",
+    "streak_other": "Streak: {{count}} days",
+    "ring": "{{minutes}} of {{goal}} min today",
+    "ringOf": "of {{goal}} min",
+    "goalMet": "Goal met",
+    "level": "Level {{number}}",
+    "stone": {
+      "done": "{{title}}, done",
+      "current": "{{title}}, current lesson",
+      "locked": "{{title}}, locked",
+      "milestone": "end of level",
+      "start": "Start"
+    },
+    "badge": {
+      "draft": "Draft",
+      "notTranslated": "Not translated yet",
+      "locked": "Locked"
+    }
+  },
+  "hero": {
+    "wave": {
+      "1": "Hi! Let's learn the Bible together, a few minutes a day."
+    },
+    "goal": {
+      "1": "Pick what fits your day. You can change it later."
+    },
+    "correct": {
+      "1": "You got it!",
+      "2": "Nice!",
+      "3": "Great!"
+    },
+    "wrong": {
+      "1": "Close! Here's the answer.",
+      "2": "Good try! Here's the answer."
+    },
+    "lessonComplete": {
+      "1_one": "Great work. {{count}} minute well spent.",
+      "1_other": "Great work. {{count}} minutes well spent.",
+      "2_one": "Lesson done. Well done!",
+      "2_other": "Lesson done. Well done!"
+    },
+    "goalMet": {
+      "1": "Goal met. See you tomorrow!"
+    },
+    "streakExtended": {
+      "1": "Another day on the path!"
+    },
+    "levelComplete": {
+      "1": "Level complete. What a journey!"
+    }
+  },
+  "home": {
+    "devGallery": "Component gallery (development)"
+  },
+  "dev": {
+    "title": "Component gallery",
+    "theme": "Theme",
+    "themeSystem": "Phone",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "language": "Language",
+    "moods": "Hero moods",
+    "openSheet": "Open sheet",
+    "openSuccessSheet": "Right answer sheet",
+    "openErrorSheet": "Wrong answer sheet",
+    "confetti": "Confetti",
+    "sampleTitle": "A sample title",
+    "sampleMixed": "Armenian and Latin in one line: Բարև, Bible Steps!",
+    "sampleLesson": "The birth of Jesus",
+    "sampleLevel": "The life of Jesus",
+    "sampleOption1": "Bethlehem",
+    "sampleOption2": "Nazareth",
+    "sampleOption3": "Jerusalem",
+    "sampleEmpty": "Nothing to practise today. Nice.",
+    "sampleGoal": "Daily goal",
+    "sampleGoalValue": "10 minutes",
+    "sampleSound": "Sound effects",
+    "sampleSheet": "This is a sheet. It slides up from the bottom.",
+    "disabled": "Disabled",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "success": "Success",
+    "danger": "Danger",
+    "ghost": "Ghost",
+    "settings": "Settings"
+  }
+}

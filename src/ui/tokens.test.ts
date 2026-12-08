@@ -1,0 +1,66 @@
+import { contrastRatio } from './contrast';
+import { colors, courseColors, type ColorScheme, type Colors } from './tokens';
+
+const schemes: ColorScheme[] = ['light', 'dark'];
+
+/** Normal-size text colours and every background they are used on: 4.5:1. */
+const textColors: (keyof Colors)[] = [
+  'text',
+  'textMuted',
+  'primaryText',
+  'successText',
+  'errorText',
+  'streakText',
+];
+const textBackgrounds: (keyof Colors)[] = [
+  'background',
+  'surface',
+  'surfaceAlt',
+  'primarySoft',
+  'successSoft',
+  'errorSoft',
+];
+
+/** Fills and the large bold labels or icons on them: 3:1. */
+const fillPairs: [label: keyof Colors, fill: keyof Colors][] = [
+  ['onPrimary', 'primary'],
+  ['onSuccess', 'success'],
+  ['onError', 'error'],
+  ['onGold', 'gold'],
+  ['textMuted', 'surfaceAlt'], // disabled button label
+  ['textMuted', 'locked'], // lock icon on a locked stone
+];
+
+describe('contrastRatio', () => {
+  it('matches known WCAG values', () => {
+    expect(contrastRatio('#000000', '#FFFFFF')).toBeCloseTo(21, 5);
+    expect(contrastRatio('#FFFFFF', '#FFFFFF')).toBeCloseTo(1, 5);
+    expect(contrastRatio('#777777', '#FFFFFF')).toBeCloseTo(4.48, 2);
+  });
+
+  it('rejects a colour that is not #RRGGBB', () => {
+    expect(() => contrastRatio('red', '#FFFFFF')).toThrow('Not a #RRGGBB colour');
+  });
+});
+
+describe.each(schemes)('D29: contrast in the %s theme', (scheme) => {
+  const c = colors[scheme];
+
+  it.each(textColors.flatMap((fg) => textBackgrounds.map((bg) => [fg, bg] as const)))(
+    'text colour %s on %s is at least 4.5:1',
+    (fg, bg) => {
+      expect(contrastRatio(c[fg], c[bg])).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+
+  it.each(fillPairs)('label %s on fill %s is at least 3:1', (label, fill) => {
+    expect(contrastRatio(c[label], c[fill])).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(Object.entries(courseColors[scheme]))(
+    'course %s: label on fill is at least 3:1',
+    (_id, course) => {
+      expect(contrastRatio(course.label, course.fill)).toBeGreaterThanOrEqual(3);
+    },
+  );
+});

@@ -1,0 +1,187 @@
+/* Every colour, size and timing of the app (docs/design.md, D28, D29). Nothing else in the app
+   writes a raw hex value or a magic size. */
+
+export type ColorScheme = 'light' | 'dark';
+
+const light = {
+  // Brand and status
+  primary: '#1C7ED6',
+  primaryEdge: '#1864AB',
+  onPrimary: '#FFFFFF',
+  primarySoft: '#E7F5FF',
+  primaryText: '#1971C2',
+  success: '#2F9E44',
+  successEdge: '#237A33',
+  onSuccess: '#FFFFFF',
+  successSoft: '#EBFBEE',
+  successText: '#237A33',
+  error: '#E03131',
+  errorEdge: '#B02525',
+  onError: '#FFFFFF',
+  errorSoft: '#FFF0F0',
+  errorText: '#C92A2A',
+  streak: '#FF922B',
+  streakText: '#B25400',
+  gold: '#FAB005',
+  /** Text and icons on `gold` ("dark text on it", docs/design.md). */
+  onGold: '#1D2433',
+  // Neutrals
+  background: '#FFFFFF',
+  surface: '#FFFFFF',
+  surfaceAlt: '#F3F6FC',
+  border: '#E1E6EF',
+  edge: '#CBD3E1',
+  locked: '#E1E6EF',
+  text: '#1D2433',
+  textMuted: '#5A6275',
+  /** The light stripe on a progress fill. */
+  shine: 'rgba(255, 255, 255, 0.35)',
+  /** Dims the screen behind a sheet. */
+  scrim: 'rgba(15, 20, 32, 0.45)',
+  // Placeholder hero (a small clay lamp; the real one comes in Step 3)
+  heroBody: '#C8794A',
+  heroBodyEdge: '#9A5530',
+  heroFace: '#1D2433',
+  heroCheek: '#FF8FA3',
+} as const;
+
+export type Colors = { [K in keyof typeof light]: string };
+
+const dark: Colors = {
+  primary: '#4DABF7',
+  primaryEdge: '#1C7ED6',
+  onPrimary: '#0B1F33',
+  primarySoft: '#16304A',
+  primaryText: '#74C0FC',
+  success: '#51CF66',
+  successEdge: '#2F9E44',
+  onSuccess: '#0B2A12',
+  successSoft: '#16301F',
+  successText: '#69DB7C',
+  error: '#FF6B6B',
+  errorEdge: '#E03131',
+  onError: '#2A0B0B',
+  errorSoft: '#3A1A1D',
+  errorText: '#FF8787',
+  streak: '#FFA94D',
+  streakText: '#FFA94D',
+  gold: '#FFD43B',
+  onGold: '#1D2433',
+  background: '#0F1420',
+  surface: '#182031',
+  surfaceAlt: '#1F2940',
+  border: '#2B3650',
+  edge: '#3A4766',
+  locked: '#2B3650',
+  text: '#EEF2FA',
+  textMuted: '#A7B0C3',
+  shine: 'rgba(255, 255, 255, 0.3)',
+  scrim: 'rgba(0, 0, 0, 0.6)',
+  heroBody: '#D98A5B',
+  heroBodyEdge: '#A8603A',
+  heroFace: '#1D2433',
+  heroCheek: '#FF8FA3',
+};
+
+export const colors: Record<ColorScheme, Colors> = { light, dark };
+
+/** One colour per course: stones, banner, catalog card. A new course adds a row first. */
+export type CourseColor = { fill: string; edge: string; label: string };
+export type CourseColorId = 'simple-bible' | 'deeper-bible' | 'apologetics';
+
+export const courseColors: Record<ColorScheme, Record<CourseColorId, CourseColor>> = {
+  light: {
+    'simple-bible': { fill: '#2F9E44', edge: '#237A33', label: '#FFFFFF' },
+    'deeper-bible': { fill: '#4C6EF5', edge: '#3B5BDB', label: '#FFFFFF' },
+    apologetics: { fill: '#AE3EC9', edge: '#9C36B5', label: '#FFFFFF' },
+  },
+  dark: {
+    'simple-bible': { fill: '#51CF66', edge: '#2F9E44', label: '#0B2A12' },
+    'deeper-bible': { fill: '#748FFC', edge: '#4C6EF5', label: '#0F1420' },
+    apologetics: { fill: '#DA77F2', edge: '#AE3EC9', label: '#0F1420' },
+  },
+};
+
+/** Noto Sans Armenian, one family name per weight (Android ignores fontWeight on custom fonts). */
+export const fontFamily = {
+  400: 'NotoSansArmenian_400Regular',
+  600: 'NotoSansArmenian_600SemiBold',
+  700: 'NotoSansArmenian_700Bold',
+  800: 'NotoSansArmenian_800ExtraBold',
+  900: 'NotoSansArmenian_900Black',
+} as const;
+export type FontWeight = keyof typeof fontFamily;
+
+export type TextVariant =
+  'display' | 'title' | 'heading' | 'prompt' | 'button' | 'body' | 'label' | 'caption';
+
+export const typography: Record<
+  TextVariant,
+  { fontSize: number; lineHeight: number; weight: FontWeight }
+> = {
+  display: { fontSize: 40, lineHeight: 48, weight: 900 },
+  title: { fontSize: 28, lineHeight: 36, weight: 800 },
+  heading: { fontSize: 21, lineHeight: 28, weight: 800 },
+  prompt: { fontSize: 20, lineHeight: 28, weight: 700 },
+  button: { fontSize: 19, lineHeight: 24, weight: 800 },
+  body: { fontSize: 16, lineHeight: 24, weight: 400 },
+  label: { fontSize: 15, lineHeight: 20, weight: 700 },
+  caption: { fontSize: 13, lineHeight: 18, weight: 600 },
+};
+
+/** Text may grow with the phone's setting up to 200%. */
+export const maxFontSizeMultiplier = 2;
+
+export const spacing = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
+
+export const radius = { m: 16, sheet: 24, round: 999 } as const;
+
+/** The 3D bottom edge of buttons, cards and options. */
+export const edgeDepth = 4;
+export const borderWidth = { thin: 2, ring: 4 } as const;
+
+export const sizes = {
+  touchTarget: 48,
+  buttonMinHeight: 52,
+  optionMinHeight: 60,
+  pathStone: 72,
+  milestoneStone: 96,
+  progressBar: 16,
+  progressRing: 120,
+  progressRingStroke: 12,
+  icon: 24,
+  iconLarge: 32,
+  iconMilestone: 40,
+  contentMaxWidth: 560,
+  screenPadding: 16,
+  screenPaddingTablet: 24,
+  tabletMinWidth: 600,
+  /** Hero sizes (docs/design.md, "The hero"). */
+  hero: { s: 48, m: 96, l: 160, xl: 220 },
+  confettiPiece: 10,
+} as const;
+
+/** Durations in ms (docs/design.md, "Motion"). */
+export const motion = {
+  press: 100,
+  select: 150,
+  correct: 250,
+  wrong: 300,
+  progress: 300,
+  streak: 1000,
+  banner: 1000,
+  lessonComplete: 1500,
+  levelComplete: 1500,
+  fade: 150,
+  blinkEvery: 3500,
+  blink: 120,
+  maxBlockContinue: 1000,
+  selectScale: 1.03,
+  shakeDistance: 8,
+} as const;
+
+export const springs = {
+  sheet: { damping: 18, stiffness: 180 },
+  progress: { damping: 16, stiffness: 140 },
+  pop: { damping: 10, stiffness: 220 },
+} as const;
