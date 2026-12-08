@@ -8,5 +8,9 @@ module.exports = {
   // Reanimated's own Jest resolver: picks its non-native files so it runs without a phone.
   resolver: 'react-native-reanimated/jest/resolver',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  // Business rules need 95% branch coverage (checked by npm run verify, which runs --coverage).
+  collectCoverageFrom: ['src/domain/**/*.ts', '!src/domain/**/*.test.ts'],
+  coverageReporters: ['text-summary'],
+  coverageThreshold: { './src/domain/': { branches: 95 } },
   testPathIgnorePatterns: ['/node_modules/', '/.expo/'],
 };

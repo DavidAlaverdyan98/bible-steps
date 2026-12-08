@@ -2,9 +2,41 @@
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 
+const pure = 'src/domain is pure: pass time and randomness in (AGENTS.md #2).';
+
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*'],
+    ignores: ['dist/*', 'coverage/*'],
+  },
+  {
+    // Business rules: no React, Expo, Supabase or app imports; only ./file.ts siblings.
+    files: ['src/domain/**/*.ts'],
+    ignores: ['src/domain/**/*.test.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              // String.raw keeps the backslashes: only ./name.ts is allowed.
+              regex: String.raw`^(?!\./[A-Za-z]+\.ts$)`,
+              message: 'src/domain imports only from src/domain, as ./name.ts (AGENTS.md #2).',
+            },
+          ],
+        },
+      ],
+      'no-restricted-properties': [
+        'error',
+        { object: 'Date', property: 'now', message: pure },
+        { object: 'Math', property: 'random', message: pure },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        { selector: "NewExpression[callee.name='Date'][arguments.length=0]", message: pure },
+        { selector: "CallExpression[callee.name='Date']", message: pure },
+        { selector: 'ImportExpression', message: 'No dynamic import in src/domain.' },
+      ],
+    },
   },
 ]);

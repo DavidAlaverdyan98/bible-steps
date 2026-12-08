@@ -1,10 +1,3 @@
-/** The outcome of something that can fail in an expected way (AGENTS.md, "Code standards"). */
-export type Result<T, E = string> = { ok: true; value: T } | { ok: false; error: E };
-
-export function ok<T>(value: T): Result<T, never> {
-  return { ok: true, value };
-}
-
-export function err<E>(error: E): Result<never, E> {
-  return { ok: false, error };
-}
+// One definition for the whole app; it lives in src/domain because domain code may only import
+// from src/domain.
+export { err, ok, type Result } from '@/domain/result.ts';

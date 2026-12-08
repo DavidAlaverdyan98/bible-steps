@@ -1,13 +1,13 @@
 # Step 1 log
 
-NEXT: Task 1.4
+NEXT: Task 1.5
 
 ## Tasks
 
 - [x] 1.1 Create the project
 - [x] 1.2 Design system, font and two languages
 - [x] 1.3 Lesson format, validator, loader and reader link ★
-- [ ] 1.4 Business rules ★
+- [x] 1.4 Business rules ★
 - [ ] 1.5 Saving progress on the phone ★
 - [ ] 1.6 Lesson player
 - [ ] 1.7 Onboarding, Home and Me
@@ -98,3 +98,27 @@ Questions for David:
   an error in production (the loader hides them; a test fixes this). With item 5 (store builds leave
   drafts out), I suggest rewording item 4 to "fails on placeholders (D30) or on an approved lesson
   without an approved version in the other language (D39)". OK?
+
+## 1.4 Business rules ★
+
+Plan approved by David ("ok") with the three recommendations, recorded as D40 (goal before the first
+choice), D41 (lessons added later are unlocked and come next) and D42 (progress bar counts).
+
+Choices:
+
+- `src/domain` has its own lesson and exercise types (`types.ts`); a test in `src/content`
+  checks a parsed lesson fits them. `Result` now lives in `src/domain/result.ts`;
+  `src/lib/result.ts` re-exports it.
+- Responses use lesson-file indices: option index, boolean, right item per left item, item order.
+- `displayOrder` draws indices one by one with the injected random function; events that come out
+  in order are rotated by one.
+- `localDateFor` returns null for an unknown zone or a bad instant; `finish` then returns a
+  `bad-time` error instead of throwing.
+- `computeStreak` takes `{ graceDays: false }` (the type will widen in Step 2).
+- Purity is enforced by ESLint for `src/domain` (imports only `./name.ts`; no `Date.now`,
+  `Date()`, `new Date()`, `Math.random`, `import()`). `npm run verify` runs Jest with
+  coverage; the threshold is 95% of branches in `src/domain` (now 99%).
+- Reviewer: no blockers; three should-fix items (lint regex lost its backslashes, `finish` could
+  throw on a bad zone, a timing test that could fail at random) and the nits are fixed.
+
+Questions for David: the Task 5.3 wording question from 1.3 is still open.

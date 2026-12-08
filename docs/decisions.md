@@ -132,6 +132,19 @@ Reading of D32 and validator rule 6. In the production channel, a lesson that is
 language needs an `approved` version in the other language too; a draft or missing version there is
 a validator error. So Armenian and English users always see the same path.
 
+**D40 — The goal before the first goal choice** · `CONFIRMED` (Dec 8, 2026)
+For a day before the earliest entry in the goal history, the earliest goal applies; with no history at
+all, the default (10 minutes). A goal change applies from the day it was made (D1).
+
+**D41 — Lessons added later (D16)** · `CONFIRMED` (Dec 8, 2026)
+Every lesson up to the one after the highest finished lesson is unlocked. Unlocked lessons that aren't
+finished show as current, and "Continue" opens the first of them, so a lesson inserted by a content
+update is not skipped.
+
+**D42 — Lesson progress bar (D26)** · `CONFIRMED` (Dec 8, 2026)
+"Done" is the number of answers checked so far; the total is the number of exercises plus the
+repeats added so far.
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`

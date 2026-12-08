@@ -61,7 +61,7 @@
     "test": "jest",
     "validate:content": "tsx scripts/validate-content.ts",
     "bundle:content": "tsx scripts/bundle-content.ts",
-    "verify": "npm run typecheck && npm run lint && npm test -- --ci && cross-env EXPO_PUBLIC_CONTENT_CHANNEL=development npm run validate:content"
+    "verify": "npm run typecheck && npm run lint && npm test -- --ci --coverage && cross-env EXPO_PUBLIC_CONTENT_CHANNEL=development npm run validate:content"
   },
   "private": true
 }
