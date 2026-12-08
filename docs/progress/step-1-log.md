@@ -1,6 +1,6 @@
 # Step 1 log
 
-NEXT: Task 1.8
+NEXT: Task 1.9
 
 ## Tasks
 
@@ -11,7 +11,7 @@ NEXT: Task 1.8
 - [x] 1.5 Saving progress on the phone ★
 - [x] 1.6 Lesson player
 - [x] 1.7 Onboarding, Home and Me
-- [ ] 1.8 Polish and device pass
+- [x] 1.8 Polish and device pass
 - [ ] 1.9 Share the MVP with friends
 - [ ] 1.10 Armenian lesson drafts
 
@@ -228,7 +228,7 @@ Questions for David:
 - Please check the new Armenian strings under `onboarding`, `home`, `tabs` and `me` in
   `src/i18n/locales/hy.json` (for example the goal words Թեթև, Կայուն, Լուրջ, Ինտենսիվ).
 
-## 1.8 Polish and device pass (in progress)
+## 1.8 Polish and device pass
 
 - Wrote `docs/checklists/step-1-device.md`: fresh start, largest text, dark mode, VoiceOver and
   TalkBack, reduce motion, Armenian, airplane mode, midnight, speed. For speed it asks for
@@ -237,4 +237,4 @@ Questions for David:
   colours or sizes outside `src/ui/tokens.ts`. The only literal on screen is the app name
   "Bible Steps" in onboarding, which is the same in every language (as on the old placeholder).
 - `npm run verify` is green.
-- Waiting for David's checklist results; each problem will be fixed in its own commit.
+- David ran the checklist on both phones: all green (Dec 9, 2026).
