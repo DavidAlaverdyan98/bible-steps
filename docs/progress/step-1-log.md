@@ -238,3 +238,22 @@ Questions for David:
   "Bible Steps" in onboarding, which is the same in every language (as on the old placeholder).
 - `npm run verify` is green.
 - David ran the checklist on both phones: all green (Dec 9, 2026).
+
+## 1.9 Share the MVP with friends (waiting for David)
+
+Plan: `expo-updates` and the runtime version → `eas.json` → David's commands (`docs/sharing.md`)
+→ the message to testers (`docs/testers.md`). Not ★, built without waiting.
+
+Choices:
+
+- `app.json`: `runtimeVersion` follows the app version (`appVersion` policy). `updates.url` and
+  the project id are added by David's `eas init` and `eas update:configure`.
+- `eas.json` `preview`: internal distribution, Android APK, update channel `preview`, content
+  channel `preview`, and the EAS `preview` environment. The content channel and the feedback link
+  live in that environment, and updates are published with `--environment preview`, so an update
+  can't fall back to `production` (which would hide every draft lesson).
+- The feedback form collects no names or email addresses.
+- Checked: content validates for the `preview` channel and the app bundles with it.
+
+Waiting for David: log in, link the project, set the two variables, build, share the link, then
+publish one update and see it arrive (the two "Done when" items).
