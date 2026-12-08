@@ -227,3 +227,14 @@ Questions for David:
 
 - Please check the new Armenian strings under `onboarding`, `home`, `tabs` and `me` in
   `src/i18n/locales/hy.json` (for example the goal words Թեթև, Կայուն, Լուրջ, Ինտենսիվ).
+
+## 1.8 Polish and device pass (in progress)
+
+- Wrote `docs/checklists/step-1-device.md`: fresh start, largest text, dark mode, VoiceOver and
+  TalkBack, reduce motion, Armenian, airplane mode, midnight, speed. For speed it asks for
+  `npx expo start --no-dev --minify`, because development mode is much slower than the real app.
+- Code scan: no `any`, no `console` outside `src/lib/log.ts`, no TODO without a task ID, no raw
+  colours or sizes outside `src/ui/tokens.ts`. The only literal on screen is the app name
+  "Bible Steps" in onboarding, which is the same in every language (as on the old placeholder).
+- `npm run verify` is green.
+- Waiting for David's checklist results; each problem will be fixed in its own commit.
