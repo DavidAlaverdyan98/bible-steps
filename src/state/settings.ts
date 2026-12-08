@@ -58,14 +58,31 @@ export function migrateSettings(saved: unknown, version: number): unknown {
 }
 
 /** D43: settings that fail the check are replaced by the defaults. */
+/** D43: each saved field is checked on its own; a damaged one goes back to its default. */
 export function mergeSettings(saved: unknown, current: Settings): Settings {
   if (saved === undefined) return current;
-  const parsed = SettingsDataSchema.safeParse(saved);
-  if (!parsed.success) {
-    log.warn('Saved settings failed the check; using defaults (D43)');
+  if (typeof saved !== 'object' || saved === null) {
+    log.warn('Saved settings could not be read; using defaults (D43)');
     return current;
   }
-  return { ...current, ...parsed.data };
+  const raw = saved as Record<string, unknown>;
+  const damaged: string[] = [];
+  const field = <K extends keyof SettingsData>(key: K): SettingsData[K] => {
+    const parsed = SettingsDataSchema.shape[key].safeParse(raw[key]);
+    if (parsed.success) return parsed.data as SettingsData[K];
+    damaged.push(key);
+    return current[key];
+  };
+  const data: SettingsData = {
+    uiLanguage: field('uiLanguage'),
+    dailyGoal: field('dailyGoal'),
+    goalHistory: field('goalHistory'),
+    onboardingDone: field('onboardingDone'),
+    activeCourses: field('activeCourses'),
+  };
+  // Field names only, never their values.
+  if (damaged.length > 0) log.warn(`Saved settings: reset ${damaged.join(', ')} (D43)`);
+  return { ...current, ...data };
 }
 
 function dataOf(s: Settings): SettingsData {

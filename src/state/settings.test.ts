@@ -86,6 +86,21 @@ describe('settings store', () => {
     expect(JSON.parse(kv.snapshot().settings ?? '').version).toBe(SETTINGS_VERSION);
   });
 
+  it('D43: a damaged field goes back to its default; the other fields are kept', async () => {
+    const saved = {
+      state: {
+        uiLanguage: 'hy',
+        dailyGoal: 15,
+        goalHistory: [{ from: '2027-01-11', minutes: 15 }],
+        onboardingDone: true,
+        activeCourses: [{ courseId: 'simple-bible', addedAt: 'yesterday', active: true }],
+      },
+      version: SETTINGS_VERSION,
+    };
+    const store = await open(memoryKeyValue({ settings: JSON.stringify(saved) }));
+    expect(data(store)).toEqual({ ...saved.state, activeCourses: [] });
+  });
+
   it('D43: settings that fail the check give the defaults instead of a crash', async () => {
     const bad = { state: { ...DEFAULT_SETTINGS, dailyGoal: 7 }, version: SETTINGS_VERSION };
     for (const text of [JSON.stringify(bad), 'not json', 'null']) {

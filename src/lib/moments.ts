@@ -8,7 +8,7 @@ import type { HeroMood } from '@/ui/hero/moods';
 
 /** The line variants per moment: translation keys under `hero.*`, one picked at random. */
 export const HERO_LINES = {
-  correct: ['hero.correct.1', 'hero.correct.2', 'hero.correct.3'],
+  correct: ['hero.correct.1', 'hero.correct.2', 'hero.correct.3', 'hero.correct.4'],
   wrong: ['hero.wrong.1', 'hero.wrong.2'],
   lessonComplete: ['hero.lessonComplete.1', 'hero.lessonComplete.2'],
   goalMet: ['hero.goalMet.1'],

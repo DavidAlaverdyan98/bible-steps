@@ -80,8 +80,10 @@ What to build:
    numbers increase automatically), environment variables per profile.
 3. `app.json` final: icon, splash, adaptive icon, only the permissions the app uses (notifications),
    iOS privacy manifest entries required by the libraries.
-4. The production build runs `validate:content` with the production channel and fails on drafts or
-   placeholders (D30).
+4. The production build runs `validate:content` with the production channel and fails on
+   placeholders (D30) or on an approved lesson without an approved version in the other language
+   (D39). Drafts are not an error there, because item 5 leaves them out of the store bundle
+   completely: no draft text ships inside a store build.
 5. Store builds leave drafts out of the bundled level-1 lessons: `bundle:content` with the
    production channel writes only approved lessons (Step 1 bundles every lesson and the loader
    hides drafts at runtime, so their text is still inside the app).

@@ -186,3 +186,13 @@ Questions for David:
 - Please check the new Armenian strings under `lesson.*` in `src/i18n/locales/hy.json`, especially
   «Ճի՛շտ է» (Correct!), «Այնքան էլ ճիշտ չէ» (Not quite) and «Մտորելու համար» (Something to think about).
 - Still open: partly damaged settings (from 1.5) and the Task 5.3 wording (from 1.3).
+
+## Answers from David (Dec 9, 2026), applied after 1.6
+
+1. Armenian: «Ճի՛շտ է» and «Այնքան էլ ճիշտ չէ» kept; «Մտորելու համար» → «Մտածելու համար». New hero
+   line for a right answer: «Ապրե՛ք» (English "Well done!"), `hero.correct.4`.
+2. D43 updated: settings are checked field by field; a damaged field resets alone.
+3. Task 5.3 item 4 reworded: production `validate:content` fails on placeholders (D30) or on D39;
+   drafts are left out of store bundles completely (item 5).
+
+Still open: the questions from 1.2 (flame colour contrast, «Անընդմեջ օրեր», check of hy.json).

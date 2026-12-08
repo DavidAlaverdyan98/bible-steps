@@ -45,7 +45,8 @@
     "correct": {
       "1": "You got it!",
       "2": "Nice!",
-      "3": "Great!"
+      "3": "Great!",
+      "4": "Well done!"
     },
     "wrong": {
       "1": "Close! Here's the answer.",
