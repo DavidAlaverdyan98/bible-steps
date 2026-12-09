@@ -368,3 +368,24 @@ column names and every quoted text):
   courses; check 10 expects streak 0 and checks the new consent date.
 
 Open until David reports: the ten checks.
+
+## Step 2 review
+
+`docs/checklists/step-2-review.md`: the agent's checks plus the reviewer's final review. One
+blocker and five "should fix" items; David chose option (a) for the blocker and asked for all five.
+
+- Blocker → D63: a phone whose account is gone (deleted on the other phone, or a revoked session)
+  clears itself as at sign-out, and so does Cancel on new terms. It replaces the earlier 2.9 fix,
+  which kept the lessons: they were never sent again, so a new account refused the next ones as
+  `locked`. Check 10 step 4 now expects the clear-out and a sign-in that joins the new account.
+- Deleting with a session that is gone no longer counts as deleted (it could be a revoked session
+  of an account that still exists): "Your sign-in has ended, so the account was not deleted…".
+  This replaces the 2.8 choice above.
+- Practice over 30 items (D8) is `progress_only` with the new flag `too_long`; D10 and
+  architecture updated; `sync` must be redeployed. Two R33 tests.
+- The D4 timing test takes the best of 20 batches spread over time (limit unchanged); the sign-up
+  route tests get 20 s for their cold first render.
+- Google sign-out is set up inside `nativeSignOut`, so it works after an app restart.
+
+Left as nits: `sync` returning an error after writes (paths unreachable today) and no server check
+of `terms_version`.
