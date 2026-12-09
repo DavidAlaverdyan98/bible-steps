@@ -145,3 +145,9 @@ David chose option (a) for the blocker and asked for all five "should fix" items
 | Should fix 5 | `fix(2.9): sign out of Google after an app restart too` |
 
 The two nits stay open.
+
+## Second review (the six fix commits)
+
+No blockers. Two "should fix" items (an odd login error could end an account; Cancel on new terms
+dropped unsent lessons without asking) and three nits were done, one commit each, with D63 changed
+by David: an ended account's unsent lessons are kept for that account only. See the step log.

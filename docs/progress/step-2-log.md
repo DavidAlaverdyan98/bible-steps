@@ -389,3 +389,18 @@ blocker and five "should fix" items; David chose option (a) for the blocker and 
 
 Left as nits: `sync` returning an error after writes (paths unreachable today) and no server check
 of `terms_version`.
+
+### Second review round
+
+The reviewer found no blockers in the six fix commits; two "should fix" items and three nits were
+done, one commit each:
+
+- D63 changed by David: an ended account's unsent lessons stay, stored with its user ID (`owner`,
+  `src/domain/ownership.ts`). The same user signing in again sends them; another user never sees or
+  sends them and S11 asks "There are N unsaved lessons from another account on this phone. Delete
+  them?"; lessons from before any sign-up still go to the first account (D18).
+- Only the server's "no such session" answers end an account (`src/api/sessionErrors.ts`); a rate
+  limit or an odd reply is retried. The sync engine retries such a refresh too.
+- Cancel on new terms asks the sign-out question (D59) before it loses unsent lessons.
+- Nits: a failing native sign-out never stops the clearing; "We couldn't confirm the deletion…";
+  `too_long` in D11.
