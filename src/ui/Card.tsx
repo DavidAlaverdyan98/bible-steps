@@ -5,13 +5,18 @@ import { Pressable3D } from './Pressable3D';
 import { useTheme } from './theme';
 import { borderWidth, edgeDepth, radius, spacing } from './tokens';
 
-export type CardProps = {
-  children: ReactNode;
-  /** Makes the whole card a button that presses down. */
-  onPress?: () => void;
-  accessibilityLabel?: string;
-  style?: StyleProp<ViewStyle>;
-};
+type CardBase = { children: ReactNode; style?: StyleProp<ViewStyle> };
+
+/** A card that is a button must say what it does to screen readers (AGENTS.md, accessibility). */
+export type CardProps = CardBase &
+  (
+    | { onPress?: undefined; accessibilityLabel?: string }
+    | {
+        /** Makes the whole card a button that presses down. */
+        onPress: () => void;
+        accessibilityLabel: string;
+      }
+  );
 
 /** A white block with a border and a 3D bottom edge. */
 export function Card({ children, onPress, accessibilityLabel, style }: CardProps) {
