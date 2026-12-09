@@ -78,6 +78,9 @@ None.
 7. **1.1 kit-files check not recorded.** Fix: compare the kit files with the first commit and note
    the result in the log.
 
+**Fixed (Dec 9, 2026), at David's request:** items 1–5, one commit each (`d23eb59`, `1da17bd`,
+`8840557`, `19a577f`, `a21e988`). Items 6 and 7 are left open.
+
 ## Left for David
 
 1. **1.9:** set a valid `EXPO_PUBLIC_FEEDBACK_URL` (or none) in the EAS `preview` environment, make a

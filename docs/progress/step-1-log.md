@@ -293,3 +293,18 @@ that the Armenian Church celebrates the Nativity and the Baptism together on 6 J
   Not confirmed: David's `env:list` output wasn't in the message.
 - `docs/sharing.md`: how to check the values, and `eas env:exec` to run the release code with the
   build's values in Expo Go.
+
+## Step 1 review (Dec 9, 2026)
+
+Review in `docs/checklists/step-1-review.md`: no blockers. David asked for should-fix 1–5:
+
+1. R4: `useLessonEntry` refuses a locked lesson opened by its route (link or stale route); finished
+   lessons still open (D9). Tests in `src/features/lesson/useLessonEntry.test.ts`.
+2. `sb-1-04-e3` and `sb-1-05-e6` explanations reworded in our own words, in English and Armenian;
+   same IDs and answers.
+3. The R14 screen test plays the bundled lessons in both languages.
+4. `Card`: `onPress` now requires `accessibilityLabel` (a type union).
+5. A stale D43 comment removed from `src/state/settings.ts`.
+
+Open: 6 (unused template packages) and 7 (kit-files check), plus 1.9 and 1.10 for David.
+Tagged `step-1-done`; Step 2 continues on the branch `step-2`.
