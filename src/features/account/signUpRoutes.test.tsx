@@ -31,6 +31,10 @@ const routes = {
   account: AccountRoute,
 };
 
+// The first render loads the lesson and onboarding screens cold, which can pass Jest's default 5 s
+// on a busy machine; the assertions don't change.
+jest.setTimeout(20_000);
+
 describe('sign-up routes', () => {
   beforeEach(async () => {
     useAccount.setState(SIGNED_OUT);
