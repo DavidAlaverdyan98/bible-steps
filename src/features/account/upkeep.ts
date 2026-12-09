@@ -5,9 +5,9 @@ import { pushProfile, syncPending, type AccountDeps } from './accountFlow';
 
 /**
  * At app start, for a signed-in phone: a session that is gone (none saved, or refused by the
- * server) signs this phone out (its data stays); offline nothing changes; new
- * terms ask again (D57); otherwise waiting profile changes and results are sent. Offline, nothing
- * changes until the next start.
+ * server) signs this phone out and drops the account's official snapshot (its own lessons stay).
+ * Offline, nothing changes until the next start. New terms ask again (D57); otherwise waiting
+ * profile changes and results are sent.
  */
 export async function checkAccountAtStart(deps: AccountDeps): Promise<void> {
   const { account } = deps.stores;
@@ -17,7 +17,11 @@ export async function checkAccountAtStart(deps: AccountDeps): Promise<void> {
   if (!current.ok) return;
   const user = current.value;
   if (user === null) {
+    // Signed out here (or the account was deleted elsewhere, R28): drop the account and its
+    // official numbers; the lessons made on this phone stay.
+    deps.sync.reset();
     account.getState().resetAll();
+    deps.stores.server.getState().resetAll();
     return;
   }
   const profile = await deps.backend.readProfile();

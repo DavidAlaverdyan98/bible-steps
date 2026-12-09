@@ -8,7 +8,7 @@ import { createAccountStore } from '@/state/account';
 import { createProgressStore } from '@/state/progress';
 import { createServerStore } from '@/state/server';
 import { createSettingsStore } from '@/state/settings';
-import { fakeServerState, hydrated } from '@/state/testing';
+import { fakeResult, fakeServerState, hydrated } from '@/state/testing';
 
 import type { AccountDeps } from './accountFlow';
 import { checkAccountAtStart, followProfileChanges } from './upkeep';
@@ -80,10 +80,16 @@ describe('account upkeep', () => {
     expect(stores.account.getState().consent).toBe('new_terms');
   });
 
-  it('a session that is gone signs this phone out', async () => {
+  it('R28: a session that is gone (e.g. the account was deleted on another phone) signs this phone out and drops the account numbers', async () => {
     const { deps, stores } = await setup({ session: 'gone' });
+    stores.server.getState().saveSnapshot(fakeServerState(), AT);
+    stores.progress.getState().addResult(fakeResult({ sync: 'accepted' }));
     await checkAccountAtStart(deps);
     expect(stores.account.getState().userId).toBeNull();
+    // Home no longer shows the official streak or lessons of an account that isn't here any more.
+    expect(stores.server.getState().snapshot).toBeNull();
+    // The lessons made on this phone stay.
+    expect(stores.progress.getState().results).toHaveLength(1);
   });
 
   it('D34: starting offline with an expired token keeps the phone signed in', async () => {
