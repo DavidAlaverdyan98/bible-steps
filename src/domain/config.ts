@@ -39,6 +39,8 @@ export const FUTURE_CLOCK_TOLERANCE_MINUTES = 5;
 export const LATE_WINDOW_HOURS = 48;
 /** D8: Practice items answered per minute counted. */
 export const PRACTICE_ITEMS_PER_MINUTE = 3;
+/** D8: the largest Practice session the app makes; a bigger one is flagged `too_long`. */
+export const PRACTICE_MAX_ITEMS = 30;
 
 /** D22: the minimum age to make an account, until the legal check (O7) sets the real one. */
 export const MIN_ACCOUNT_AGE = 16;

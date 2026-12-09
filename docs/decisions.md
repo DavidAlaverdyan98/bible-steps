@@ -65,7 +65,8 @@ challenge points (R39) and changes no unlocks. It still has to pass the R30 chec
 - *Duration:* `finished_at − started_at ≥ 15 s × exerciseCount`, where exerciseCount is the number of
   distinct exercises in the lesson (repeats at the end don't count).
 - *Rate:* at most 10 accepted lesson results with `finished_at` in the 60 minutes before this one.
-- *Practice:* at least 5 s per item, at most 10 accepted Practice sessions per hour.
+- *Practice:* at least 5 s per item, at most 10 accepted Practice sessions per hour, and at most 30
+  items (D8); a bigger session is `progress_only` with the flag `too_long`.
 - *Clock sanity:* `finished_at` more than 5 minutes in the future (server time) → rejected and flagged.
 All thresholds live in `src/domain/config.ts`.
 

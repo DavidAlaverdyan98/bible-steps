@@ -5,6 +5,7 @@ import {
   MAX_LESSONS_PER_HOUR,
   MAX_PRACTICE_PER_HOUR,
   PRACTICE_ITEMS_PER_MINUTE,
+  PRACTICE_MAX_ITEMS,
   PRACTICE_SECONDS_PER_ITEM,
 } from './config.ts';
 import { err, ok, type Result } from './result.ts';
@@ -21,6 +22,7 @@ export type Flag =
   | 'locked'
   | 'unknown_lesson'
   | 'too_fast'
+  | 'too_long'
   | 'rate_limit'
   | 'late';
 
@@ -159,6 +161,7 @@ export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Ve
 
   const flags: Flag[] = [];
   if (finished - started < minSeconds * 1000) flags.push('too_fast');
+  if (!isLesson && result.exerciseCount > PRACTICE_MAX_ITEMS) flags.push('too_long');
   if (inLastHour >= perHour) flags.push('rate_limit');
   if (now - finished > LATE_WINDOW_HOURS * MS_PER_HOUR) flags.push('late');
   if (flags.length > 0) return ok(verdict('progress_only', flags, 0));

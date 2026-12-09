@@ -178,7 +178,7 @@ function computeStreak(days: DayRecord[], today: LocalDate, opts: { graceDays: b
 
 type Verdict = {
   status: 'accepted' | 'progress_only' | 'rejected';
-  flags: ('future_clock' | 'invalid_time' | 'locked' | 'unknown_lesson' | 'too_fast' | 'rate_limit' | 'late')[];  // D45, D46, D52
+  flags: ('future_clock' | 'invalid_time' | 'locked' | 'unknown_lesson' | 'too_fast' | 'too_long' | 'rate_limit' | 'late')[];  // D45, D46, D52
   localDate: LocalDate; minutes: number; isRepeat: boolean; countsForChallenge: boolean;
 };
 

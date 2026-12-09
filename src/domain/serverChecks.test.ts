@@ -1,4 +1,10 @@
 import {
+  LATE_WINDOW_HOURS,
+  LESSON_SECONDS_PER_EXERCISE,
+  MAX_LESSONS_PER_HOUR,
+  PRACTICE_MAX_ITEMS,
+} from './config.ts';
+import {
   flagsForReview,
   readableTime,
   judgeBatch,
@@ -283,6 +289,16 @@ describe('judgeResult', () => {
     expect(judge(practice(12, 10, 60)).status).toBe('accepted');
   });
 
+  it('D8, D10: a Practice session over 30 items is progress only and flagged too_long', () => {
+    expect(judge(practice(31, 10, 600))).toMatchObject({
+      status: 'progress_only',
+      flags: ['too_long'],
+      minutes: 0,
+    });
+    // 30 items is the largest session the app makes: 10 minutes.
+    expect(judge(practice(30, 10, 600))).toMatchObject({ status: 'accepted', minutes: 10 });
+  });
+
   it('D10: an 11th Practice session within the hour is flagged; lessons do not count', () => {
     const tenPractice = Array.from({ length: 10 }, (_, i) => accepted('practice', 15 + i * 4));
     expect(judge(practice(6), ctx({ recentAccepted: tenPractice }))).toMatchObject({
@@ -425,5 +441,28 @@ describe('judgeBatch', () => {
       ok: false,
       error: { kind: 'invalid_context' },
     });
+  });
+});
+
+describe('R33: flagged for review, not blocked', () => {
+  it('R33: unusual patterns keep their progress and are flagged, not rejected', () => {
+    const recent = Array.from({ length: 10 }, (_, i) => accepted('lesson', 15 + i * 4));
+    const unusual = [
+      judge(lesson('sb-1-01', 10, 30)), // too fast
+      judge(lesson('sb-1-01'), ctx({ recentAccepted: recent })), // rate limit
+      judge(lesson('sb-1-01', 60 * 49)), // late
+      judge(practice(31, 10, 600)), // too long
+    ];
+    for (const v of unusual) {
+      expect(v.status).toBe('progress_only');
+      expect(v.flags).toHaveLength(1);
+    }
+  });
+
+  it('R33: the R30 and R31 numbers are the starting values in the config module', () => {
+    expect([LESSON_SECONDS_PER_EXERCISE, MAX_LESSONS_PER_HOUR, LATE_WINDOW_HOURS]).toEqual([
+      15, 10, 48,
+    ]);
+    expect(PRACTICE_MAX_ITEMS).toBe(30);
   });
 });
