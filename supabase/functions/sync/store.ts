@@ -1,0 +1,245 @@
+import type { TransactionSql } from '../_shared/deps.ts';
+import type { CatalogLesson } from '../_shared/domain/serverChecks.ts';
+
+/* Every SQL statement of `sync`, in one place for review. The connection bypasses RLS (D55), so
+   each statement that touches user data has `user_id = ${userId}`, the ID from the verified
+   token. The only exception is the lesson catalog, which belongs to no user. */
+
+type Tx = TransactionSql;
+
+/** Serialises syncs of one user: two phones at once can't count anything twice. */
+export async function lockUser(tx: Tx, userId: string): Promise<void> {
+  await tx`select pg_advisory_xact_lock(hashtextextended(${userId}::text, 0))`;
+}
+
+export type Profile = { timeZone: string | null; timeZoneChangedAt: string | null; goal: number };
+
+export async function readProfile(tx: Tx, userId: string): Promise<Profile | null> {
+  const rows = await tx<{ time_zone: string | null; changed: Date | null; goal: number }[]>`
+    select time_zone, time_zone_changed_at as changed, daily_goal_minutes as goal
+      from public.profiles where user_id = ${userId}`;
+  const row = rows[0];
+  if (!row) return null;
+  return {
+    timeZone: row.time_zone,
+    timeZoneChangedAt: row.changed ? row.changed.toISOString() : null,
+    goal: row.goal,
+  };
+}
+
+export async function saveTimeZone(
+  tx: Tx,
+  userId: string,
+  change: { from: string | null; to: string; at: string },
+): Promise<void> {
+  await tx`
+    update public.profiles set time_zone = ${change.to}, time_zone_changed_at = ${change.at}
+     where user_id = ${userId}`;
+  await tx`
+    insert into public.time_zone_changes (user_id, changed_at, from_tz, to_tz)
+    values (${userId}, ${change.at}, ${change.from}, ${change.to})`;
+}
+
+/** Not user data: every signed-in user reads the same catalog. */
+export async function readCatalog(tx: Tx): Promise<CatalogLesson[]> {
+  const rows = await tx<
+    {
+      lesson_id: string;
+      course_id: string;
+      level: number;
+      position: number;
+      est_minutes: number;
+      exercise_count: number;
+    }[]
+  >`select lesson_id, course_id, level, position, est_minutes, exercise_count
+      from public.lessons_catalog`;
+  return rows.map((r) => ({
+    lessonId: r.lesson_id,
+    courseId: r.course_id,
+    level: r.level,
+    position: r.position,
+    estMinutes: r.est_minutes,
+    exerciseCount: r.exercise_count,
+  }));
+}
+
+/** Lessons completed (accepted or progress_only), with their course (D16). */
+export async function readCompleted(
+  tx: Tx,
+  userId: string,
+): Promise<{ courseId: string; lessonId: string }[]> {
+  const rows = await tx<{ course_id: string; lesson_id: string }[]>`
+    select distinct course_id, lesson_id from public.lesson_results
+     where user_id = ${userId} and kind = 'lesson' and lesson_id is not null
+       and status in ('accepted', 'progress_only')`;
+  return rows.map((r) => ({ courseId: r.course_id, lessonId: r.lesson_id }));
+}
+
+export type StoredResult = {
+  clientResultId: string;
+  status: 'accepted' | 'progress_only' | 'rejected';
+  flags: string[];
+  localDate: string;
+  minutes: number;
+  finishedAt: string;
+  receivedAt: string;
+};
+
+export async function readStored(
+  tx: Tx,
+  userId: string,
+  clientResultIds: string[],
+): Promise<StoredResult[]> {
+  if (clientResultIds.length === 0) return [];
+  const rows = await tx<
+    {
+      client_result_id: string;
+      status: StoredResult['status'];
+      flags: string[];
+      local_date: string;
+      minutes: number;
+      finished_at: Date;
+      received_at: Date;
+    }[]
+  >`select client_result_id, status, flags, local_date::text, minutes, finished_at, received_at
+      from public.lesson_results
+     where user_id = ${userId} and client_result_id = any(${clientResultIds}::uuid[])`;
+  return rows.map((r) => ({
+    clientResultId: r.client_result_id,
+    status: r.status,
+    flags: r.flags,
+    localDate: r.local_date,
+    minutes: r.minutes,
+    finishedAt: r.finished_at.toISOString(),
+    receivedAt: r.received_at.toISOString(),
+  }));
+}
+
+/** Accepted results finished at or after `since`, for the hourly limits (D10, D51). */
+export async function readRecentAccepted(
+  tx: Tx,
+  userId: string,
+  since: string,
+): Promise<{ kind: 'lesson' | 'practice'; finishedAt: string }[]> {
+  const rows = await tx<{ kind: 'lesson' | 'practice'; finished_at: Date }[]>`
+    select kind, finished_at from public.lesson_results
+     where user_id = ${userId} and status = 'accepted' and finished_at >= ${since}`;
+  return rows.map((r) => ({ kind: r.kind, finishedAt: r.finished_at.toISOString() }));
+}
+
+export type NewResultRow = {
+  clientResultId: string;
+  kind: 'lesson' | 'practice';
+  lessonId: string | null;
+  courseId: string;
+  startedAt: string;
+  finishedAt: string;
+  receivedAt: string;
+  localDate: string;
+  minutes: number;
+  exerciseCount: number;
+  mistakes: number;
+  isRepeat: boolean;
+  status: 'accepted' | 'progress_only' | 'rejected';
+  flags: string[];
+};
+
+export async function insertResult(tx: Tx, userId: string, r: NewResultRow): Promise<void> {
+  await tx`
+    insert into public.lesson_results (user_id, client_result_id, kind, lesson_id, course_id,
+      started_at, finished_at, received_at, local_date, minutes, exercise_count, mistakes,
+      is_repeat, status, flags)
+    values (${userId}, ${r.clientResultId}, ${r.kind}, ${r.lessonId}, ${r.courseId},
+      ${r.startedAt}, ${r.finishedAt}, ${r.receivedAt}, ${r.localDate}, ${r.minutes},
+      ${r.exerciseCount}, ${r.mistakes}, ${r.isRepeat}, ${r.status}, ${r.flags}::text[])
+    on conflict (user_id, client_result_id) do nothing`;
+}
+
+export async function saveEnrollment(
+  tx: Tx,
+  userId: string,
+  courseId: string,
+  currentLessonId: string,
+): Promise<void> {
+  await tx`
+    insert into public.course_enrollment (user_id, course_id, current_lesson_id)
+    values (${userId}, ${courseId}, ${currentLessonId})
+    on conflict (user_id, course_id) do update set current_lesson_id = excluded.current_lesson_id
+     where course_enrollment.user_id = ${userId}`;
+}
+
+export async function readEnrollments(
+  tx: Tx,
+  userId: string,
+): Promise<{ courseId: string; active: boolean; currentLessonId: string }[]> {
+  const rows = await tx<{ course_id: string; active: boolean; current_lesson_id: string }[]>`
+    select course_id, active, current_lesson_id from public.course_enrollment
+     where user_id = ${userId} order by added_at, course_id`;
+  return rows.map((r) => ({
+    courseId: r.course_id,
+    active: r.active,
+    currentLessonId: r.current_lesson_id,
+  }));
+}
+
+export type DayRow = {
+  date: string;
+  minutes: number;
+  goalMinutes: number;
+  goalMet: boolean;
+  protected: boolean;
+};
+
+/** Every day of this user, oldest first: the streak replays them all (D4). */
+export async function readDays(tx: Tx, userId: string): Promise<DayRow[]> {
+  const rows = await tx<
+    { d: string; minutes: number; goal_minutes: number; goal_met: boolean; protected: boolean }[]
+  >`select local_date::text as d, minutes, goal_minutes, goal_met, protected
+      from public.daily_activity where user_id = ${userId} order by local_date`;
+  return rows.map((r) => ({
+    date: r.d,
+    minutes: r.minutes,
+    goalMinutes: r.goal_minutes,
+    goalMet: r.goal_met,
+    protected: r.protected,
+  }));
+}
+
+/** Accepted minutes of this user on the given dates (D49: each result's stored date). */
+export async function readAcceptedMinutes(
+  tx: Tx,
+  userId: string,
+  dates: string[],
+): Promise<{ localDate: string; minutes: number }[]> {
+  if (dates.length === 0) return [];
+  const rows = await tx<{ d: string; minutes: number }[]>`
+    select local_date::text as d, minutes from public.lesson_results
+     where user_id = ${userId} and status = 'accepted' and local_date = any(${dates}::date[])`;
+  return rows.map((r) => ({ localDate: r.d, minutes: r.minutes }));
+}
+
+export async function saveDay(tx: Tx, userId: string, day: DayRow): Promise<void> {
+  await tx`
+    insert into public.daily_activity (user_id, local_date, minutes, goal_minutes, goal_met, protected)
+    values (${userId}, ${day.date}, ${day.minutes}, ${day.goalMinutes}, ${day.goalMet},
+      ${day.protected})
+    on conflict (user_id, local_date) do update set minutes = excluded.minutes,
+      goal_minutes = excluded.goal_minutes, goal_met = excluded.goal_met,
+      protected = excluded.protected
+     where daily_activity.user_id = ${userId}`;
+}
+
+export async function saveStreak(
+  tx: Tx,
+  userId: string,
+  s: { current: number; longest: number; graceDays: number; lastGoalDate: string | null },
+  computedAt: string,
+): Promise<void> {
+  await tx`
+    insert into public.streaks (user_id, current, longest, grace_days, last_goal_date, computed_at)
+    values (${userId}, ${s.current}, ${s.longest}, ${s.graceDays}, ${s.lastGoalDate}, ${computedAt})
+    on conflict (user_id) do update set current = excluded.current, longest = excluded.longest,
+      grace_days = excluded.grace_days, last_goal_date = excluded.last_goal_date,
+      computed_at = excluded.computed_at
+     where streaks.user_id = ${userId}`;
+}

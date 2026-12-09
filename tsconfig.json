@@ -10,5 +10,7 @@
     "types": ["jest", "node"],
     "allowImportingTsExtensions": true
   },
-  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"],
+  // Deno code: checked by `deno check` in npm run functions:test (D55).
+  "exclude": ["node_modules", "supabase/functions"]
 }

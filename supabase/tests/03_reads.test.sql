@@ -3,6 +3,9 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
+-- Start from an empty catalog (catalog:publish may have filled it); rolled back at the end.
+delete from public.lessons_catalog;
+
 select plan(22);
 
 -- Two users with one row in every user table, and one catalog lesson (written as the owner).

@@ -1,5 +1,6 @@
 import {
   flagsForReview,
+  readableTime,
   judgeBatch,
   judgeResult,
   type CatalogLesson,
@@ -303,6 +304,24 @@ describe('judgeResult', () => {
     };
     expect(judge({ ...lesson('sb-1-01'), finishedAt: 'soon' })).toEqual(rejected);
     expect(judge({ ...lesson('sb-1-01'), startedAt: 'earlier' })).toEqual(rejected);
+  });
+
+  it("D52: a time the database can't store (before 2000 or after 9999) counts as unreadable", () => {
+    const rejected = { status: 'rejected', flags: ['invalid_time'], localDate: '2027-01-20' };
+    expect(judge({ ...lesson('sb-1-01'), startedAt: '0000-01-01T00:00:00Z' })).toMatchObject(
+      rejected,
+    );
+    expect(judge({ ...lesson('sb-1-01'), finishedAt: '0001-01-01T00:10:00Z' })).toMatchObject(
+      rejected,
+    );
+    expect(judge({ ...lesson('sb-1-01'), startedAt: '1999-12-31T23:59:59Z' })).toMatchObject(
+      rejected,
+    );
+    expect(judge({ ...lesson('sb-1-01'), finishedAt: '+010000-01-01T00:00:00Z' })).toMatchObject(
+      rejected,
+    );
+    expect(readableTime('2000-01-01T00:00:00Z')).toBe(Date.UTC(2000, 0, 1));
+    expect(readableTime('garbled')).toBeNull();
   });
 
   it('D2: an unreadable server time or saved time zone is an error, not a verdict', () => {

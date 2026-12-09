@@ -1,4 +1,4 @@
-import { lessonStates, nextLessonId } from './unlock.ts';
+import { highestUnlockedId, lessonStates, nextLessonId } from './unlock.ts';
 
 const ids = ['l1', 'l2', 'l3', 'l4'];
 
@@ -50,5 +50,14 @@ describe('unlocks', () => {
   it('R4: every lesson done: nothing next; unknown ids are ignored', () => {
     expect(nextLessonId(ids, ['l1', 'l2', 'l3', 'l4', 'old'])).toBeNull();
     expect(lessonStates([], ['x'])).toEqual([]);
+  });
+
+  it('D16: the enrollment points at the highest unlocked lesson, even past a gap (D41)', () => {
+    expect(highestUnlockedId(ids, [])).toBe('l1');
+    expect(highestUnlockedId(ids, ['l1'])).toBe('l2');
+    expect(highestUnlockedId(ids, ['l1', 'l3'])).toBe('l4');
+    expect(nextLessonId(ids, ['l1', 'l3'])).toBe('l2');
+    expect(highestUnlockedId(ids, ['l1', 'l2', 'l3', 'l4'])).toBe('l4');
+    expect(highestUnlockedId([], [])).toBeNull();
   });
 });

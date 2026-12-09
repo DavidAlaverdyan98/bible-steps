@@ -243,3 +243,58 @@ Both are in the Supabase dashboard of `bible-steps-dev`: the URL under Project S
 the secret key under Project Settings → API Keys → Secret keys (it starts with `sb_secret_`, not
 `sb_publishable_`). The database must have the tables first: `npx supabase db push` (see "Linking the
 cloud project" above).
+
+### The sync function (from Task 2.5)
+
+Tests on your PC (Docker and `npx supabase start` running):
+
+```powershell
+npm run functions:test   # type check, every sync path, two syncs at once, and one call over HTTP
+```
+
+Deploying to `bible-steps-dev` (you run this; the project must be linked and the tables pushed
+with `npx supabase db push`, and the catalog published):
+
+```powershell
+npx supabase functions deploy sync
+```
+
+`supabase/config.jsonc` turns off the gateway's own token check for `sync`
+(`"verify_jwt": false`): the function verifies the token itself, in a way that also works with the
+new signing keys. Supabase gives the function its URL, keys and database address; there is nothing
+to set.
+
+**Checking it with a real session** (before the app can sign in, Task 2.6). In the dashboard of
+`bible-steps-dev`: Authentication → Users → Add user → Create new user, with an email and a password
+and "Auto Confirm User" ticked. Then in PowerShell, with your project URL and **publishable** key
+(it is public; never use the secret key here):
+
+```powershell
+$url = "https://<your-project-ref>.supabase.co"
+$key = "<publishable key>"
+$login = @{ email = "<the email>"; password = "<the password>" } | ConvertTo-Json
+$session = Invoke-RestMethod -Method Post -Uri "$url/auth/v1/token?grant_type=password" `
+  -Headers @{ apikey = $key } -ContentType "application/json" -Body $login
+$headers = @{ Authorization = "Bearer $($session.access_token)"; apikey = $key }
+
+# 1. The state (an empty sync): today, goal 10, streak 0.
+$empty = @{ timeZone = "Asia/Yerevan"; appVersion = "dev"; results = @() } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "$url/functions/v1/sync" -Headers $headers `
+  -ContentType "application/json" -Body $empty | ConvertTo-Json -Depth 6
+
+# 2. One lesson finished just now: accepted, 4 minutes, sb-1-02 unlocked.
+$end = (Get-Date).ToUniversalTime()
+$lesson = @{
+  clientResultId = (New-Guid).Guid; kind = "lesson"; courseId = "simple-bible"; lessonId = "sb-1-01"
+  lang = "en"; startedAt = $end.AddMinutes(-4).ToString("o"); finishedAt = $end.ToString("o")
+  timeZone = "Asia/Yerevan"; localDate = $end.ToString("yyyy-MM-dd"); estMinutes = 4
+  exerciseCount = 6; mistakes = 0; wrongExerciseIds = @(); isRepeat = $false
+}
+$one = @{ timeZone = "Asia/Yerevan"; appVersion = "dev"; results = @($lesson) } | ConvertTo-Json -Depth 4
+Invoke-RestMethod -Method Post -Uri "$url/functions/v1/sync" -Headers $headers `
+  -ContentType "application/json" -Body $one | ConvertTo-Json -Depth 6
+```
+
+The second answer should show the verdict `accepted` with 4 minutes, `todayMinutes` 4, and the
+course with `currentLessonId` `sb-1-02`. Delete the test user in the dashboard afterwards (its rows
+go with it). Never paste the token or keys into a chat.

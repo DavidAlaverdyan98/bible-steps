@@ -3,6 +3,9 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
+-- Start from an empty catalog (catalog:publish may have filled it); rolled back at the end.
+delete from public.lessons_catalog;
+
 select plan(59);
 
 insert into auth.users (id, aud, role, email)

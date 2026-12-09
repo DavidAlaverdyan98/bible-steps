@@ -74,6 +74,16 @@ export type JudgeContext = {
 /** The server's own time or the saved time zone is unreadable: nothing can be judged. */
 export type JudgeError = { kind: 'invalid_context' };
 
+// The range Postgres stores and a phone can plausibly send; anything else is unreadable (D52).
+const EARLIEST = Date.UTC(2000, 0, 1);
+const LATEST = Date.UTC(9999, 11, 31, 23, 59, 59, 999);
+
+/** A result's time in milliseconds, or null if it can't be read or stored (D52). */
+export function readableTime(iso: string): number | null {
+  const t = Date.parse(iso);
+  return t >= EARLIEST && t <= LATEST ? t : null;
+}
+
 const MS_PER_MINUTE = 60_000;
 const MS_PER_HOUR = 3_600_000;
 
@@ -100,10 +110,10 @@ export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Ve
   if (today === null) return err({ kind: 'invalid_context' });
 
   // D52: a result with an unreadable time is rejected on its own; the rest of a batch goes on.
-  const started = Date.parse(result.startedAt);
-  const finished = Date.parse(result.finishedAt);
-  const localDate = localDateFor(result.finishedAt, ctx.timeZone);
-  if (Number.isNaN(started) || localDate === null) {
+  const started = readableTime(result.startedAt);
+  const finished = readableTime(result.finishedAt);
+  const localDate = finished === null ? null : localDateFor(result.finishedAt, ctx.timeZone);
+  if (started === null || finished === null || localDate === null) {
     return ok({
       status: 'rejected',
       flags: ['invalid_time'],
@@ -170,10 +180,7 @@ export function judgeBatch(
 ): Result<{ clientResultId: string; verdict: Verdict }[], JudgeError> {
   // Array.prototype.sort is stable: equal finish times keep the order they were sent in.
   // Unreadable finish times go last; they are rejected on their own (D52).
-  const key = (r: ResultToJudge) => {
-    const t = Date.parse(r.finishedAt);
-    return Number.isNaN(t) ? Infinity : t;
-  };
+  const key = (r: ResultToJudge) => readableTime(r.finishedAt) ?? Infinity;
   const ordered = [...results].sort((a, b) => (key(a) === key(b) ? 0 : key(a) < key(b) ? -1 : 1));
   const completed = new Set(ctx.completedLessonIds);
   const recent = [...ctx.recentAccepted];

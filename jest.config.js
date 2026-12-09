@@ -12,5 +12,6 @@ module.exports = {
   collectCoverageFrom: ['src/domain/**/*.ts', '!src/domain/**/*.test.ts'],
   coverageReporters: ['text-summary'],
   coverageThreshold: { './src/domain/': { branches: 95 } },
-  testPathIgnorePatterns: ['/node_modules/', '/.expo/'],
+  // supabase/functions holds Deno tests, run by npm run functions:test (D55).
+  testPathIgnorePatterns: ['/node_modules/', '/.expo/', '/supabase/functions/'],
 };

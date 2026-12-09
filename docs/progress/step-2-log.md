@@ -1,6 +1,6 @@
 # Step 2 log
 
-NEXT: Task 2.5 (2.1 still waits for David's development builds and the Android SHA-1)
+NEXT: Task 2.6 (2.1 still waits for David's development builds and the Android SHA-1)
 
 ## Tasks
 
@@ -8,7 +8,7 @@ NEXT: Task 2.5 (2.1 still waits for David's development builds and the Android S
 - [x] 2.2 Supabase: local setup, tables, security and tests ★
 - [x] 2.3 Server rules in the domain ★
 - [x] 2.4 Lesson catalog on the server
-- [ ] 2.5 The sync function ★★
+- [x] 2.5 The sync function ★★
 - [ ] 2.6 Sign in with Apple and Google, consent, profile ★
 - [ ] 2.7 The phone's sync engine ★★
 - [ ] 2.8 Delete account in the app ★
@@ -131,3 +131,51 @@ Choices:
 
 For David: after linking and `npx supabase db push`, add the two lines to `.env.server.local` and
 run `npm run catalog:publish -- --target dev`.
+
+## 2.5 The sync function ★★
+
+Plan approved by David with D53 (the goal of a day first recorded late; `update-profile` writes
+today's goal, added to Task 2.6), D54 (storing an unreadable time) and D55 (Deno from npm, tests
+against the local database plus one HTTP test, every statement filtered by the user ID, one pool of
+at most 3 connections per instance).
+
+Choices:
+
+- Layout: `_shared/deps.ts` pins every `npm:` package (zod 4.6.7, postgres 3.4.10, supabase-js
+  2.120.0), so tests and deploys resolve the same versions without import maps. postgres 3.4.11 was
+  under a day old and Deno's supply-chain age check refused it; 3.4.10 is used instead.
+- `sync/`: `schema.ts` (Zod, unknown fields refused, real IANA zone, at most 50 results; times are
+  any short string so D52 can judge them), `store.ts` (every SQL statement; each filters by the
+  token's user ID except the catalog read), `run.ts` (the transaction), `handler.ts` (HTTP, auth,
+  body limit, errors without SQL), `index.ts` (wiring).
+- Auth: `supabase.auth.getClaims` with the publishable key; only role `authenticated` with a UUID
+  `sub` passes. `config.jsonc` sets `verify_jwt: false` for `sync` because the function checks the
+  token itself (works with the new asymmetric keys).
+- The root `tsconfig`, Jest and ESLint skip `supabase/functions/` (Deno code); `deno check` covers it.
+- Verdicts sent again are rebuilt from the stored row; `late` is re-derived from received − finished
+  (D45). The response lists each `clientResultId` once, in the order sent.
+- Tests: 16 paths + 3 concurrency steps + 2 HTTP steps (`npm run functions:test`, which starts and
+  stops `supabase functions serve`). The first concurrency tests still passed with the lock removed,
+  so a deterministic one was added: the test holds the user's lock and the sync must wait; it fails
+  without `lockUser`.
+
+For David: deploy and the real-session check are in docs/sharing.md ("The sync function").
+
+Reviewer fixes (it confirmed every SQL statement is filtered by the token's user ID, catalog read
+excepted, and that the ID can only come from the token):
+
+- Blocker: times Postgres can't store (before 2000 or after 9999) and a lesson result without a
+  lesson ID made the whole sync fail with a 500, blocking the phone for good. `readableTime` in
+  `src/domain/serverChecks.ts` now treats such times as unreadable (D52: that result alone is
+  rejected, `invalid_time`), and the hourly-limit window ignores them. A lesson without its lesson
+  ID is a malformed request (400 `invalid_request`); the app always sends one.
+- The enrollment now stores the highest unlocked lesson, as D16 says (`highestUnlockedId`), not
+  "Continue" (`nextLessonId`); they differ only after a lesson is inserted (D41).
+- D53 as written: a day before every recorded day uses the current goal.
+- New tests: the three crash inputs, a result from yesterday counting on yesterday, both D53 cases,
+  D49 (a stored date survives a time zone change).
+- `deno.lock` is committed and frozen; `@std/assert` is pinned; `functions:test` runs `deno lint`
+  too. Deno's `no-import-prefix` lint rule is off because `_shared/deps.ts` is where versions are
+  pinned (D55). Anonymous tokens are refused explicitly; the body is read in chunks and cut at
+  256 KB even without a Content-Length; the HTTP test passes just after midnight; Jest ignores only
+  `supabase/functions/`.

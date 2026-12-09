@@ -1,0 +1,63 @@
+/* JSON replies and errors for the Edge Functions. Errors are `{ error: { code, message } }` with the
+   right HTTP status, never SQL or stack traces (docs/architecture.md, "Edge Functions"). */
+
+export const MAX_BODY_BYTES = 256 * 1024;
+
+export function json(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  });
+}
+
+export function errorResponse(status: number, code: string, message: string): Response {
+  return json(status, { error: { code, message } });
+}
+
+export type BodyResult = { ok: true; value: unknown } | { ok: false; response: Response };
+
+/** The request's JSON body, refusing anything over 256 KB before and after reading it. */
+export async function readJsonBody(req: Request): Promise<BodyResult> {
+  const tooLarge = {
+    ok: false as const,
+    response: errorResponse(413, 'body_too_large', 'The request is larger than 256 KB.'),
+  };
+  const declared = Number(req.headers.get('Content-Length') ?? '0');
+  if (declared > MAX_BODY_BYTES) return tooLarge;
+
+  // Read in chunks and stop as soon as the limit is passed, even without a Content-Length.
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    const reader = req.body?.getReader();
+    while (reader) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return tooLarge;
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return {
+      ok: false,
+      response: errorResponse(400, 'invalid_body', 'The body could not be read.'),
+    };
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    return { ok: true, value: JSON.parse(new TextDecoder().decode(bytes)) as unknown };
+  } catch {
+    return {
+      ok: false,
+      response: errorResponse(400, 'invalid_json', 'The body is not valid JSON.'),
+    };
+  }
+}

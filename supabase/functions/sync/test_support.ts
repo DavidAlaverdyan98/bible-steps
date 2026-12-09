@@ -1,0 +1,118 @@
+import { supabaseAuthenticator } from '../_shared/auth.ts';
+import { createClient, postgres } from '../_shared/deps.ts';
+import type { SyncDeps } from './handler.ts';
+import type { ResultPayload, SyncResponse } from './schema.ts';
+
+/* Helpers for the sync tests. They run against the local Supabase (D55); npm run functions:test
+   passes its URL and the local stack's standard demo keys. Test users and the test course are
+   removed again by `cleanUp`. */
+
+function env(name: string): string {
+  const value = Deno.env.get(name);
+  if (!value) throw new Error(`${name} is not set: run the tests with npm run functions:test`);
+  return value;
+}
+
+export const SUPABASE_URL = env('SUPABASE_URL');
+export const ANON_KEY = env('SUPABASE_ANON_KEY');
+const SECRET_KEY = env('SUPABASE_SERVICE_ROLE_KEY');
+
+export const sql = postgres(env('SUPABASE_DB_URL'), { max: 4, prepare: false });
+const admin = createClient(SUPABASE_URL, SECRET_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+const authenticate = supabaseAuthenticator(SUPABASE_URL, ANON_KEY);
+
+export const NOW = '2027-01-20T12:00:00.000Z';
+export const COURSE = 'fn-test';
+export const lessonId = (n: number) => `ft-1-${String(n).padStart(2, '0')}`;
+
+/** Deps with a fixed clock (or a moving one). */
+export function deps(now: string | (() => string) = NOW): SyncDeps {
+  return { now: () => new Date(typeof now === 'string' ? now : now()), authenticate, sql };
+}
+
+/** Twelve lessons of 4 minutes and 6 exercises in a test course. */
+export async function seedCatalog(): Promise<void> {
+  for (let n = 1; n <= 12; n++) {
+    await sql`
+      insert into public.lessons_catalog
+        (lesson_id, course_id, level, position, est_minutes, exercise_count, version, status)
+      values (${lessonId(n)}, ${COURSE}, 1, ${n}, 4, 6, 1, 'approved')
+      on conflict (lesson_id) do update set est_minutes = 4, exercise_count = 6`;
+  }
+}
+
+const created: string[] = [];
+
+export async function newUser(): Promise<{ id: string; token: string }> {
+  const email = `sync-test-${crypto.randomUUID()}@test.local`;
+  const password = crypto.randomUUID();
+  const { data, error } = await admin.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+  });
+  if (error || !data.user) throw new Error(`createUser failed: ${error?.message}`);
+  created.push(data.user.id);
+  const client = createClient(SUPABASE_URL, ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const session = await client.auth.signInWithPassword({ email, password });
+  if (session.error || !session.data.session) throw new Error('signIn failed');
+  return { id: data.user.id, token: session.data.session.access_token };
+}
+
+export async function cleanUp(): Promise<void> {
+  for (const id of created.splice(0)) await admin.auth.admin.deleteUser(id);
+  await sql`delete from public.lessons_catalog where course_id = ${COURSE}`;
+  await sql.end();
+}
+
+const minutesBefore = (iso: string, minutes: number) =>
+  new Date(Date.parse(iso) - minutes * 60_000).toISOString();
+
+/** A lesson result finished `minutesAgo` before `now`, after `seconds` of work. */
+export function result(
+  n: number,
+  opts: { minutesAgo?: number; seconds?: number; now?: string; id?: string } = {},
+): ResultPayload {
+  const finishedAt = minutesBefore(opts.now ?? NOW, opts.minutesAgo ?? 10);
+  return {
+    clientResultId: opts.id ?? crypto.randomUUID(),
+    kind: 'lesson',
+    courseId: COURSE,
+    lessonId: lessonId(n),
+    lang: 'en',
+    startedAt: new Date(Date.parse(finishedAt) - (opts.seconds ?? 300) * 1000).toISOString(),
+    finishedAt,
+    timeZone: 'Asia/Yerevan',
+    localDate: finishedAt.slice(0, 10),
+    estMinutes: 4,
+    exerciseCount: 6,
+    mistakes: 1,
+    wrongExerciseIds: [],
+    isRepeat: false,
+  };
+}
+
+export function request(token: string | null, body: unknown): Request {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (token !== null) headers.Authorization = `Bearer ${token}`;
+  return new Request('http://localhost/functions/v1/sync', {
+    method: 'POST',
+    headers,
+    body: typeof body === 'string' ? body : JSON.stringify(body),
+  });
+}
+
+export const body = (results: ResultPayload[], timeZone = 'Asia/Yerevan') => ({
+  timeZone,
+  appVersion: '1.0.0',
+  results,
+});
+
+export async function ok(res: Response): Promise<SyncResponse> {
+  if (res.status !== 200) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+  return (await res.json()) as SyncResponse;
+}

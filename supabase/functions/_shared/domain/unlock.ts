@@ -28,3 +28,17 @@ export function nextLessonId(
 ): string | null {
   return lessonStates(orderedIds, completedIds).find((s) => s.state === 'current')?.id ?? null;
 }
+
+/**
+ * What `course_enrollment.current_lesson_id` stores (D16): the highest unlocked lesson, i.e. the
+ * one after the highest finished one, or the last lesson when the last is done. Null for an empty
+ * course.
+ */
+export function highestUnlockedId(
+  orderedIds: readonly string[],
+  completedIds: Iterable<string>,
+): string | null {
+  const states = lessonStates(orderedIds, completedIds);
+  const lastOpen = states.findLastIndex((s) => s.state !== 'locked');
+  return states[lastOpen]?.id ?? null;
+}

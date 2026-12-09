@@ -191,7 +191,8 @@ What to build:
    the user's progress. If the profile has no consent yet (the person had no account after all), show
    the three checkboxes before anything is synced; Cancel signs out and deletes the empty account.
 5. `supabase/functions/update-profile/`: daily goal (D1), language, consent and terms with timestamps,
-   age confirmation. Tests.
+   age confirmation. Tests. When the goal changes, also write it into today's `daily_activity` row
+   (create it with 0 minutes if needed), so late results find the right goal (D53).
 6. After sign-up, local results become `pending` (a store migration) and sync under the new account
    (D18).
 7. Sign out (Me → Account, S13): confirm, sign out, clear this phone's data, back to S01.

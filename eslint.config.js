@@ -7,7 +7,8 @@ const pure = 'src/domain is pure: pass time and randomness in (AGENTS.md #2).';
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', 'coverage/*'],
+    // supabase/functions is Deno code, checked by deno check (D55).
+    ignores: ['dist/*', 'coverage/*', 'supabase/functions/**'],
   },
   {
     // Business rules: no React, Expo, Supabase or app imports; only ./file.ts siblings.

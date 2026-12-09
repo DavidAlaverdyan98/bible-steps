@@ -206,6 +206,26 @@ A result whose start or finish time can't be read is `rejected` on its own with 
 normally, and the phone gets a verdict, so it stops sending it. Only an unreadable server time or
 saved time zone stops the whole batch.
 
+**D53 — The goal of a day first recorded late (D1, D40)** · `CONFIRMED` (Dec 9, 2026)
+When `sync` builds a `daily_activity` row for a day that had none (a result uploaded late), the goal
+is that of the nearest earlier recorded day (D40's `goalFor` over the existing rows), or the current
+goal when there is none. Days that already have a row keep their own goal; today always uses the
+current goal (D1). To keep "the nearest earlier day" right, `update-profile` writes the new goal into
+today's `daily_activity` row (creating it with 0 minutes if needed) whenever the goal changes
+(Task 2.6).
+
+**D54 — Storing a result with an unreadable time (D52)** · `CONFIRMED` (Dec 9, 2026)
+Its row in `lesson_results` gets `received_at` as both start and finish time and the review flag
+`invalid_time`, so it stays in the developer review and a resend returns the same verdict (D13).
+
+**D55 — How the Edge Functions are tested** · `CONFIRMED` (Dec 9, 2026)
+Deno comes from the `deno` npm package (a devDependency, pinned), so `npm run functions:test` works
+on any PC. Function tests run against the local Supabase (Docker) with an injected clock, never a
+fake database, plus one end-to-end test over HTTP through `supabase functions serve` with a real
+user token. The functions connect to Postgres directly, which bypasses RLS, so every SQL statement
+filters by the user ID taken from the verified token. One small pool (at most 3 connections) per
+function instance, never one per request.
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`

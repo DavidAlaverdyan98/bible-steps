@@ -386,7 +386,7 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 | Components and flows | React Native Testing Library | every exercise type; lesson happy path and wrong-answer path; onboarding |
 | Stores and sync engine | Jest with an in-memory kv-store and a fake API | migrations, duplicates, offline then online, corrections |
 | Database | pgTAP via `supabase test db` | RLS: a user can't read another's rows; no client writes; the friend view shows only R35 fields |
-| Edge Functions | `deno test` with an injected clock, plus local Supabase | every R30–R33 path, the same result sent twice, auth failures, two syncs at once |
+| Edge Functions | `deno test` (the `deno` npm package, D55) with an injected clock, against local Supabase, plus one call over HTTP via `supabase functions serve` | every R30–R33 path, the same result sent twice, auth failures, two syncs at once |
 | Content | `validate:content` | on every `npm run verify` and in CI |
 | Phones | checklists in each step | cheap Android and iPhone, Armenian UI, largest text, screen reader, dark mode, airplane mode |
 
