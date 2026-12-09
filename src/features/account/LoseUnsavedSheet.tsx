@@ -11,17 +11,25 @@ export type LoseUnsavedSheetProps = {
   count: number;
   onLose: () => void;
   onBack: () => void;
+  /** While signing out: a spinner on the button, and the sheet can't be closed. */
+  busy?: boolean;
 };
 
 /** D59: before signing out loses unsent lessons, say how many and ask (also Cancel on new terms). */
-export function LoseUnsavedSheet({ count, onLose, onBack }: LoseUnsavedSheetProps) {
+export function LoseUnsavedSheet({ count, onLose, onBack, busy = false }: LoseUnsavedSheetProps) {
   const { t } = useTranslation();
   const backRef = useRef<HostInstance>(null);
   return (
-    <Sheet visible={count > 0} onRequestClose={onBack} focusRef={backRef}>
+    <Sheet visible={count > 0} onRequestClose={busy ? undefined : onBack} focusRef={backRef}>
       <Text variant="heading">{t('account.unsavedTitle', { count })}</Text>
       <Text>{t('account.unsavedBody')}</Text>
-      <Button label={t('account.signOutLose')} variant="danger" onPress={onLose} fullWidth />
+      <Button
+        label={t('account.signOutLose')}
+        variant="danger"
+        onPress={onLose}
+        loading={busy}
+        fullWidth
+      />
       <Button
         ref={backRef}
         label={t('common.cancel')}

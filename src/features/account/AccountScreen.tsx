@@ -9,6 +9,7 @@ import { Sheet } from '@/ui/Sheet';
 import { Text } from '@/ui/Text';
 
 import { DeleteAccount, type DeleteAccountProps } from './DeleteAccount';
+import { LoseUnsavedSheet } from './LoseUnsavedSheet';
 
 export type AccountScreenProps = {
   email: string | null;
@@ -80,26 +81,12 @@ export function AccountScreen({
           fullWidth
         />
       </Sheet>
-      <Sheet visible={open?.kind === 'unsaved'} onRequestClose={close} focusRef={cancelRef}>
-        <Text variant="heading">
-          {t('account.unsavedTitle', { count: open?.kind === 'unsaved' ? open.count : 0 })}
-        </Text>
-        <Text>{t('account.unsavedBody')}</Text>
-        <Button
-          label={t('account.signOutLose')}
-          variant="danger"
-          onPress={() => void finish()}
-          loading={busy}
-          fullWidth
-        />
-        <Button
-          ref={cancelRef}
-          label={t('common.cancel')}
-          variant="secondary"
-          onPress={close}
-          fullWidth
-        />
-      </Sheet>
+      <LoseUnsavedSheet
+        count={open?.kind === 'unsaved' ? open.count : 0}
+        onLose={() => void finish()}
+        onBack={close}
+        busy={busy}
+      />
     </>
   );
 }
