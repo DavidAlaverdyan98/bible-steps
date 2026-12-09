@@ -52,6 +52,7 @@
     "jest": "^30.5.2",
     "jest-expo": "^58.0.16",
     "prettier": "^3.10.2",
+    "supabase": "^3.5.0",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
@@ -66,6 +67,9 @@
     "test": "jest",
     "validate:content": "tsx scripts/validate-content.ts",
     "bundle:content": "tsx scripts/bundle-content.ts",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript --local --schema public > src/api/database.types.ts && prettier --write src/api/database.types.ts",
     "verify": "npm run typecheck && npm run lint && npm test -- --ci --coverage && cross-env EXPO_PUBLIC_CONTENT_CHANNEL=development npm run validate:content"
   },
   "private": true

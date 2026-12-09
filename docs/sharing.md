@@ -173,3 +173,35 @@ just read the summary at the top) and copy the **SHA1 Fingerprint**. The same ke
 Then in Google Cloud Console → APIs & Services → Credentials → Create credentials → OAuth client
 ID → **Android**: package name `am.david.biblesteps`, and paste the SHA-1. (Store builds signed by
 Google Play get another fingerprint; that is added in Step 5.)
+
+## The Supabase database (from Task 2.2)
+
+### On your PC (Docker)
+
+Docker Desktop must be running.
+
+```powershell
+npx supabase start     # starts the local Supabase (first time: downloads images, a few minutes)
+npm run db:reset       # rebuilds the local database from supabase/migrations
+npm run db:test        # pgTAP tests: who can read and write what
+npm run db:types       # regenerates src/api/database.types.ts after a migration
+npx supabase stop      # stops it when you are done (data is kept)
+```
+
+Local Studio (a web view of the tables): http://127.0.0.1:54323. The keys `npx supabase start`
+prints are the same demo keys on every PC; they are not your cloud keys.
+
+### Linking the cloud project `bible-steps-dev` (you run these)
+
+The agent never runs these. You need the project's **reference ID** (Supabase dashboard →
+Project Settings → General) and the database password you chose when you created the project.
+
+```powershell
+npx supabase login                                  # opens the browser once
+npx supabase link --project-ref <your-project-ref>  # asks for the database password
+npx supabase db push --dry-run                      # lists the migrations it would apply
+npx supabase db push                                # applies them to bible-steps-dev
+```
+
+`link` only remembers the project on this PC (in `supabase/.temp`, which Git ignores). `db push`
+changes the cloud database: run it when a task says so, after `npm run db:test` passes locally.
