@@ -310,16 +310,17 @@ describe('account flow', () => {
     expect(stores.account.getState().userId).toBeNull();
   });
 
-  it('R28: deleted, but the reply was lost: the retry finds the session gone and clears the phone', async () => {
+  it('R28: a session that is gone never counts as deleted: the phone asks to sign in again', async () => {
     const { deps, stores, calls } = await setup(consented, {
       deleteRefused: true,
       refresh: 'gone',
     });
     await signIn(deps, 'google', 'sign_in');
     stores.progress.getState().addResult(fakeResult());
-    expect(await deleteAccount(deps)).toEqual(ok(true));
+    // The server may still hold everything (a revoked session), so nothing claims a deletion.
+    expect(await deleteAccount(deps)).toEqual(err({ kind: 'unauthorized' }));
     expect(calls.deleted).toBe(1);
-    expect(stores.account.getState().userId).toBeNull();
-    expect(stores.progress.getState().results).toEqual([]);
+    expect(stores.account.getState().userId).toBe('user-1');
+    expect(stores.progress.getState().results).toHaveLength(1);
   });
 });

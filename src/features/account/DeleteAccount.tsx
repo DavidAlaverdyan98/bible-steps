@@ -47,7 +47,11 @@ export function DeleteAccount({ deleteAccount, onDeleted, disabled = false }: De
       return;
     }
     const message = t(
-      result.error.kind === 'offline' ? 'account.deleteOffline' : 'account.deleteFailed',
+      result.error.kind === 'offline'
+        ? 'account.deleteOffline'
+        : result.error.kind === 'unauthorized'
+          ? 'account.deleteSignInAgain'
+          : 'account.deleteFailed',
     );
     setError(message);
     // The sheet closed; say it aloud, as a new alert text isn't always read out.
