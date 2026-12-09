@@ -6,13 +6,13 @@ NEXT: Task 2.1 (waiting for David's first development builds)
 
 - [ ] 2.1 Development builds
 - [ ] 2.2 Supabase: local setup, tables, security and tests ★
-- [ ] 2.3
-- [ ] 2.4
-- [ ] 2.5
-- [ ] 2.6
-- [ ] 2.7
-- [ ] 2.8
-- [ ] 2.9 Two-phone acceptance test
+- [ ] 2.3 Server rules in the domain ★
+- [ ] 2.4 Lesson catalog on the server
+- [ ] 2.5 The sync function ★★
+- [ ] 2.6 Sign in with Apple and Google, consent, profile ★
+- [ ] 2.7 The phone's sync engine ★★
+- [ ] 2.8 Delete account in the app ★
+- [ ] 2.9 Two-phone acceptance test ★
 
 Step 1 left open when Step 2 started (Dec 9, 2026): 1.9 (new preview build after the crash fix, a
 friend installs it, a test update) and 1.10 (David's check of the Armenian lessons). The Step 1
