@@ -293,7 +293,10 @@ build the expo-network listener is plugged in there (expo-network stays in `pack
 
 **D63 — When a phone's account is gone (R28)** · `CONFIRMED` (Dec 9, 2026)
 When the server no longer knows a phone's session (the account was deleted on another phone, or
-the session was revoked), the phone ends that account at the next start as at sign-out: the
+the session was revoked), the phone ends that account at the next start as at sign-out. Only the
+server's answer that the session no longer exists counts (codes such as
+`refresh_token_not_found` or `session_not_found`, in `src/api/sessionErrors.ts`); offline, a rate
+limit or an odd reply change nothing. Ending the account: the
 account, the official snapshot, the judged lesson results, the settings and the native sign-in go,
 and the app returns to S01. Judged results go because they are never sent again, so a new account
 would refuse the next lessons as `locked`. Unsent results stay, stored with the user ID they were

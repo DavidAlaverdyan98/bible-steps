@@ -280,6 +280,15 @@ describe('sync engine', () => {
     expect([fake.control.refreshes, clock.due()]).toEqual([1, []]);
   });
 
+  it('D63: a refresh that fails for a rate limit is retried later, not taken as signed out', async () => {
+    const { fake, clock, engine, finish } = await setup();
+    finish('a');
+    fake.control.failures.push({ kind: 'unauthorized' });
+    fake.control.refreshFailure = { kind: 'server' };
+    expect(await engine.syncNow()).toEqual({ ok: false, error: { kind: 'server' } });
+    expect(clock.due()).toHaveLength(1);
+  });
+
   it('R27: nothing is sent before consent', async () => {
     const { fake, engine, finish } = await setup({ consent: false });
     finish('a');

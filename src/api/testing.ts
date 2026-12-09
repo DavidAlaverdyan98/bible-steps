@@ -29,6 +29,8 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
     streak: null as ServerState['streak'] | null,
     refreshes: 0,
     refreshWorks: true,
+    /** When set, a refresh fails with this instead (e.g. a rate limit). */
+    refreshFailure: null as ApiError | null,
     goal: 10,
   };
   let waiting: (() => void)[] = [];
@@ -102,6 +104,7 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
     },
     refreshSession() {
       control.refreshes++;
+      if (control.refreshFailure) return Promise.resolve(err(control.refreshFailure));
       return Promise.resolve(
         control.refreshWorks ? ok(true as const) : err({ kind: 'unauthorized' as const }),
       );

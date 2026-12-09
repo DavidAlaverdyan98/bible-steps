@@ -110,7 +110,8 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
           refreshed = true;
           const fresh = await inTime(deps.backend.refreshSession());
           if (fresh.ok) continue;
-          return fresh.error.kind === 'offline' ? fresh : reply;
+          // Only a session that is really gone stops here; offline or a rate limit retries later.
+          return fresh.error.kind === 'unauthorized' ? reply : fresh;
         }
         return reply;
       }

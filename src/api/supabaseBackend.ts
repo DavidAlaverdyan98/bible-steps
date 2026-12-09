@@ -2,7 +2,6 @@ import {
   createClient,
   FunctionsFetchError,
   FunctionsHttpError,
-  isAuthRetryableFetchError,
   type SupabaseClient,
 } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
@@ -21,6 +20,7 @@ import {
   type User,
 } from './backend';
 import type { Database } from './database.types';
+import { readSessionError } from './sessionErrors';
 
 /** The Supabase client, its session saved in the phone's key-value store (architecture, "auth"). */
 function client(config: SupabaseEnv): SupabaseClient<Database> {
@@ -102,8 +102,14 @@ export function supabaseBackend(config: SupabaseEnv): Backend {
   async function currentUser(): Promise<Result<User | null, ApiError>> {
     try {
       const { data, error } = await supabase.auth.getSession();
-      // An expired token that couldn't be refreshed offline: not signed out, just not checked.
-      if (error && isAuthRetryableFetchError(error)) return err({ kind: 'offline' });
+      if (error) {
+        // An expired token that couldn't be refreshed: only the server saying the session no
+        // longer exists counts as gone (D63); offline or a rate limit changes nothing.
+        const meaning = readSessionError(error);
+        if (meaning === 'offline') return err({ kind: 'offline' });
+        if (meaning === 'unknown') return err({ kind: 'server' });
+        return ok(null);
+      }
       return ok(data.session ? toUser(data.session.user) : null);
     } catch {
       return err({ kind: 'offline' });
@@ -177,8 +183,14 @@ export function supabaseBackend(config: SupabaseEnv): Backend {
     async refreshSession() {
       try {
         const { data, error } = await supabase.auth.refreshSession();
-        if (error && isAuthRetryableFetchError(error)) return err({ kind: 'offline' });
-        return error || !data.session ? err({ kind: 'unauthorized' }) : ok(true as const);
+        if (error) {
+          const meaning = readSessionError(error);
+          return err({
+            kind:
+              meaning === 'gone' ? 'unauthorized' : meaning === 'offline' ? 'offline' : 'server',
+          });
+        }
+        return data.session ? ok(true as const) : err({ kind: 'unauthorized' });
       } catch {
         return err({ kind: 'offline' });
       }
