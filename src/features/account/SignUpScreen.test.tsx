@@ -116,9 +116,9 @@ describe('SignUpScreen (S11)', () => {
     await render(<SignUpScreen {...props} />);
     await userEvent.press(screen.getByRole('button', { name: 'Sign in with Google' }));
     expect(
-      screen.getByText(
-        'There are 2 unsaved lessons from another account on this phone. Delete them?',
-      ),
+      screen.getByRole('header', {
+        name: 'There are 2 unsaved lessons from another account on this phone. Delete them?',
+      }),
     ).toBeOnTheScreen();
     expect(props.onDone).not.toHaveBeenCalled();
     await userEvent.press(screen.getByRole('button', { name: 'Delete them' }));
