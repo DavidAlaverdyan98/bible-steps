@@ -1,0 +1,107 @@
+import type { Lesson, LessonStatus } from '../src/content/schema';
+
+/* The server's lesson catalog, built from the lesson files (D7, D27, D39, D46). Pure: the
+   publishing script does the reading, the network and the questions. */
+
+export type CatalogTarget = 'local' | 'dev' | 'prod';
+
+/** One `lessons_catalog` row, with the database's column names. */
+export type CatalogRow = {
+  lesson_id: string;
+  course_id: string;
+  level: number;
+  position: number;
+  est_minutes: number;
+  exercise_count: number;
+  version: number;
+  status: LessonStatus;
+};
+
+const STATUS_ORDER: readonly LessonStatus[] = ['draft', 'in_review', 'approved'];
+const FIELDS = [
+  'course_id',
+  'level',
+  'position',
+  'est_minutes',
+  'exercise_count',
+  'version',
+  'status',
+] as const satisfies readonly (keyof CatalogRow)[];
+
+/**
+ * One row per lesson ID, merging its language versions. The languages must agree on course,
+ * place, minutes and number of exercises (the server counts one number for everyone, D7). The
+ * status is the least advanced of the languages; the version, the highest. `prod` keeps only
+ * lessons approved in every language they exist in (D27, D39); `local` and `dev` keep all, so
+ * development and preview builds never send a lesson the server doesn't know (D46).
+ */
+export function catalogRows(
+  lessons: readonly Lesson[],
+  target: CatalogTarget,
+): { ok: true; rows: CatalogRow[] } | { ok: false; errors: string[] } {
+  const byId = new Map<string, Lesson[]>();
+  for (const l of lessons) byId.set(l.id, [...(byId.get(l.id) ?? []), l]);
+
+  const rows: CatalogRow[] = [];
+  const errors: string[] = [];
+  for (const [id, versions] of [...byId].sort(([a], [b]) => a.localeCompare(b))) {
+    const [first, ...others] = versions;
+    if (first === undefined) continue;
+    const row: CatalogRow = {
+      lesson_id: id,
+      course_id: first.course,
+      level: first.level,
+      position: first.position,
+      est_minutes: first.estMinutes,
+      exercise_count: first.exercises.length,
+      version: Math.max(...versions.map((v) => v.version)),
+      status: versions
+        .map((v) => v.status)
+        .reduce((a, b) => (STATUS_ORDER.indexOf(a) <= STATUS_ORDER.indexOf(b) ? a : b)),
+    };
+    for (const other of others) {
+      const differs: string[] = [];
+      if (other.course !== first.course) differs.push('course');
+      if (other.level !== first.level || other.position !== first.position) differs.push('place');
+      if (other.estMinutes !== first.estMinutes) differs.push('estMinutes');
+      if (other.exercises.length !== first.exercises.length) differs.push('number of exercises');
+      if (differs.length > 0) {
+        errors.push(`${id}: ${first.lang} and ${other.lang} differ in ${differs.join(', ')}`);
+      }
+    }
+    if (target !== 'prod' || row.status === 'approved') rows.push(row);
+  }
+  return errors.length > 0 ? { ok: false, errors } : { ok: true, rows };
+}
+
+export type CatalogChanges = {
+  added: CatalogRow[];
+  changed: { row: CatalogRow; fields: string[] }[];
+  unchanged: number;
+  /** On the server but not in the files: kept, never deleted (phones may still send them). */
+  serverOnly: string[];
+};
+
+export function catalogChanges(
+  rows: readonly CatalogRow[],
+  server: readonly CatalogRow[],
+): CatalogChanges {
+  const onServer = new Map(server.map((r) => [r.lesson_id, r]));
+  const changes: CatalogChanges = { added: [], changed: [], unchanged: 0, serverOnly: [] };
+  for (const row of rows) {
+    const old = onServer.get(row.lesson_id);
+    if (old === undefined) {
+      changes.added.push(row);
+      continue;
+    }
+    const fields = FIELDS.filter((f) => old[f] !== row[f]).map((f) => `${f} ${old[f]} → ${row[f]}`);
+    if (fields.length > 0) changes.changed.push({ row, fields });
+    else changes.unchanged += 1;
+  }
+  const inFiles = new Set(rows.map((r) => r.lesson_id));
+  changes.serverOnly = server
+    .map((r) => r.lesson_id)
+    .filter((id) => !inFiles.has(id))
+    .sort();
+  return changes;
+}

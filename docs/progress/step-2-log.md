@@ -1,13 +1,13 @@
 # Step 2 log
 
-NEXT: Task 2.4 (2.1 still waits for David's development builds and the Android SHA-1)
+NEXT: Task 2.5 (2.1 still waits for David's development builds and the Android SHA-1)
 
 ## Tasks
 
 - [ ] 2.1 Development builds
 - [x] 2.2 Supabase: local setup, tables, security and tests ★
 - [x] 2.3 Server rules in the domain ★
-- [ ] 2.4 Lesson catalog on the server
+- [x] 2.4 Lesson catalog on the server
 - [ ] 2.5 The sync function ★★
 - [ ] 2.6 Sign in with Apple and Google, consent, profile ★
 - [ ] 2.7 The phone's sync engine ★★
@@ -106,3 +106,28 @@ Choices:
   `dailyActivity` signature fixed in the step and architecture. Nits done: an unreadable
   `lastChangedAt` no longer blocks changes; a protected date while the streak is 0 doesn't start
   the 7 days (D50 updated); generated copies are in `.prettierignore`.
+
+## 2.4 Lesson catalog on the server
+
+Not ★: plan posted, built without waiting.
+
+Choices:
+
+- `scripts/catalog.ts` (pure, tested) merges a lesson's language versions into one row. The
+  languages must agree on course, place, minutes and number of exercises, or nothing is published.
+  The status is the least advanced language; the version, the highest.
+- Targets: `local` and `dev` publish every lesson (drafts included), so development and preview
+  builds never send a lesson the server doesn't know (D46); `prod` publishes lessons approved in
+  every language (D27, D39), validated on the production channel.
+- Rows are added or updated, never deleted; rows only on the server are listed as kept.
+- `local` reads the URL and key from `supabase status` (the local stack's standard demo key), so it
+  needs no secret file. `dev` and `prod` read `SUPABASE_DEV_URL` / `SUPABASE_DEV_SECRET_KEY` (or
+  `_PROD_`) from `.env.server.local` only, without copying them into `process.env`; a missing key
+  or a publishable key stops the script. Cloud targets ask for "yes".
+- `@supabase/supabase-js` installed (listed in architecture for Step 2).
+- Local run: 5 lessons published; a second run changes nothing. `dev` and `prod` were not run.
+- `docs/sharing.md`: "Publish the catalog first" before builds and updates (D46), and how to set
+  the two `.env.server.local` lines.
+
+For David: after linking and `npx supabase db push`, add the two lines to `.env.server.local` and
+run `npm run catalog:publish -- --target dev`.

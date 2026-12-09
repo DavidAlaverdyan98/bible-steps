@@ -1,0 +1,119 @@
+import { approvedMeta, fakeExercises, fakeLesson } from '../src/content/fixtures';
+import { LessonSchema, type Lesson } from '../src/content/schema';
+import { catalogChanges, catalogRows, type CatalogRow } from './catalog';
+
+function lesson(overrides: Record<string, unknown> = {}): Lesson {
+  return LessonSchema.parse(fakeLesson(overrides));
+}
+
+const row = (overrides: Partial<CatalogRow> = {}): CatalogRow => ({
+  lesson_id: 'fc-1-01',
+  course_id: 'fake-course',
+  level: 1,
+  position: 1,
+  est_minutes: 4,
+  exercise_count: 5,
+  version: 1,
+  status: 'draft',
+  ...overrides,
+});
+
+describe('catalogRows', () => {
+  it('D7: one row per lesson with the minutes and exercise count from its file', () => {
+    const r = catalogRows([lesson(), lesson({ lang: 'hy' })], 'local');
+    expect(r).toEqual({ ok: true, rows: [row()] });
+  });
+
+  it('D7: a language with a different number of exercises is an error', () => {
+    const r = catalogRows(
+      [
+        lesson(),
+        lesson({
+          lang: 'hy',
+          exercises: [
+            ...fakeExercises('fc-1-01'),
+            { ...fakeExercises('fc-1-01')[0], id: 'fc-1-01-e6' },
+          ],
+        }),
+      ],
+      'local',
+    );
+    expect(r).toEqual({ ok: false, errors: ['fc-1-01: en and hy differ in number of exercises'] });
+  });
+
+  it('D7: the languages must agree on minutes, number of exercises and place', () => {
+    const r = catalogRows(
+      [
+        lesson(),
+        lesson({ lang: 'hy', estMinutes: 5 }),
+        lesson({ id: 'fc-1-02', position: 2 }),
+        lesson({ id: 'fc-1-02', position: 3, lang: 'hy' }),
+      ],
+      'local',
+    );
+    expect(r).toEqual({
+      ok: false,
+      errors: ['fc-1-01: en and hy differ in estMinutes', 'fc-1-02: en and hy differ in place'],
+    });
+  });
+
+  it('D39: the status is the least advanced language; the version the highest', () => {
+    const r = catalogRows(
+      [
+        lesson({ status: 'approved', meta: approvedMeta, version: 3 }),
+        lesson({ lang: 'hy', status: 'in_review', version: 2 }),
+      ],
+      'dev',
+    );
+    expect(r).toEqual({ ok: true, rows: [row({ status: 'in_review', version: 3 })] });
+  });
+
+  it('D27, D39: prod publishes only lessons approved in every language', () => {
+    const lessons = [
+      lesson({ status: 'approved', meta: approvedMeta }),
+      lesson({ lang: 'hy', status: 'approved', meta: approvedMeta }),
+      lesson({ id: 'fc-1-02', position: 2, status: 'approved', meta: approvedMeta }),
+      lesson({ id: 'fc-1-02', position: 2, lang: 'hy' }),
+      lesson({ id: 'fc-1-03', position: 3 }),
+    ];
+    const prod = catalogRows(lessons, 'prod');
+    expect(prod.ok && prod.rows.map((x) => x.lesson_id)).toEqual(['fc-1-01']);
+  });
+
+  it('D46: local and dev publish drafts too, so development and preview builds are known', () => {
+    const r = catalogRows([lesson(), lesson({ id: 'fc-1-02', position: 2 })], 'local');
+    expect(r.ok && r.rows.map((x) => [x.lesson_id, x.status])).toEqual([
+      ['fc-1-01', 'draft'],
+      ['fc-1-02', 'draft'],
+    ]);
+  });
+});
+
+describe('catalogChanges', () => {
+  it('lists new, changed and unchanged rows', () => {
+    const changes = catalogChanges(
+      [
+        row(),
+        row({ lesson_id: 'fc-1-02', position: 2 }),
+        row({ lesson_id: 'fc-1-03', position: 3 }),
+      ],
+      [row(), row({ lesson_id: 'fc-1-02', position: 2, est_minutes: 3, status: 'in_review' })],
+    );
+    expect(changes).toEqual({
+      added: [row({ lesson_id: 'fc-1-03', position: 3 })],
+      changed: [
+        {
+          row: row({ lesson_id: 'fc-1-02', position: 2 }),
+          fields: ['est_minutes 3 → 4', 'status in_review → draft'],
+        },
+      ],
+      unchanged: 1,
+      serverOnly: [],
+    });
+  });
+
+  it('D46: rows only on the server are reported and kept, never deleted', () => {
+    const changes = catalogChanges([row()], [row(), row({ lesson_id: 'fc-1-09', position: 9 })]);
+    expect(changes.serverOnly).toEqual(['fc-1-09']);
+  });
+});

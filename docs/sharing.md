@@ -55,10 +55,24 @@ npx eas-cli@latest env:exec preview "npx expo start --no-dev --minify"
 Open it in Expo Go. A problem in the JavaScript shows up there as an error screen with a message,
 instead of the installed app just closing.
 
+## Publish the catalog first (from Step 2)
+
+The server only counts lessons it knows. Before a build or an update that adds or changes lessons,
+publish the catalog to the database that build uses (`bible-steps-dev` for development and preview
+builds; `bible-steps-prod` for store builds, from Step 5):
+
+```powershell
+npm run catalog:publish -- --target dev
+```
+
+If you forget, phones send results for lessons the server doesn't know, and the server rejects them as
+`unknown_lesson` (D46). Publishing again when nothing changed is harmless: it changes nothing.
+
 ## Android: build and share
 
 ```powershell
 npm run verify
+npm run catalog:publish -- --target dev   # only if lessons were added or changed
 npx eas-cli@latest build -p android --profile preview
 ```
 
@@ -86,6 +100,7 @@ For changes to code, texts or lessons (not new native packages or `app.json` cha
 
 ```powershell
 npm run verify
+npm run catalog:publish -- --target dev   # only if lessons were added or changed
 npx eas-cli@latest update --channel preview --environment preview --message "Fix: …"
 ```
 
@@ -205,3 +220,26 @@ npx supabase db push                                # applies them to bible-step
 
 `link` only remembers the project on this PC (in `supabase/.temp`, which Git ignores). `db push`
 changes the cloud database: run it when a task says so, after `npm run db:test` passes locally.
+
+### The lesson catalog (from Task 2.4)
+
+```powershell
+npm run catalog:publish -- --target local   # the local database (no secret needed)
+npm run catalog:publish -- --target dev     # bible-steps-dev: asks you to type "yes"
+```
+
+It checks the lessons first, prints every lesson it would add or change, and never deletes a
+lesson from the server. `prod` (from Step 5) publishes approved lessons only.
+
+For `dev`, the script needs two lines in `.env.server.local` (in the project folder, never in Git).
+Type them in yourself; never paste the secret key into a chat:
+
+```text
+SUPABASE_DEV_URL=https://<your-project-ref>.supabase.co
+SUPABASE_DEV_SECRET_KEY=<the secret key>
+```
+
+Both are in the Supabase dashboard of `bible-steps-dev`: the URL under Project Settings → Data API,
+the secret key under Project Settings → API Keys → Secret keys (it starts with `sb_secret_`, not
+`sb_publishable_`). The database must have the tables first: `npx supabase db push` (see "Linking the
+cloud project" above).
