@@ -82,19 +82,20 @@ export async function acceptConsent(deps: AccountDeps): Promise<Result<SignInOut
 }
 
 /**
- * Cancel on the checkboxes (D58): a new account that never consented is deleted; an existing one
- * with old terms is only signed out. This phone's own data is kept.
+ * Cancel on the checkboxes (D58): a new account that never consented is deleted and this phone's
+ * own lessons (made before it) stay; an existing account with old terms is signed out and this
+ * phone is cleared, as at sign-out (D63).
  */
 export async function cancelConsent(deps: AccountDeps): Promise<void> {
   const { account } = deps.stores;
-  if (account.getState().consent === 'first') {
-    const deleted = await deps.backend.deleteAccount();
-    if (!deleted.ok) {
-      // Offline: the empty account stays (it holds no data); deleting it needs the server.
-      log.warn('The new account could not be deleted');
-      await deps.backend.signOut();
-    }
-  } else {
+  if (account.getState().consent !== 'first') {
+    await signOut(deps);
+    return;
+  }
+  const deleted = await deps.backend.deleteAccount();
+  if (!deleted.ok) {
+    // Offline: the empty account stays (it holds no data); deleting it needs the server.
+    log.warn('The new account could not be deleted');
     await deps.backend.signOut();
   }
   await deps.signOutNative();
@@ -167,8 +168,8 @@ export async function signOut(deps: AccountDeps): Promise<void> {
   clearPhone(deps);
 }
 
-/** Clears this phone after sign-out or deletion. */
-function clearPhone(deps: AccountDeps): void {
+/** Clears this phone after sign-out or deletion, or when its account is gone (D63). */
+export function clearPhone(deps: AccountDeps): void {
   const { account, progress, settings, server } = deps.stores;
   deps.sync.reset();
   // The account first, so clearing the settings sends no profile change (D1).

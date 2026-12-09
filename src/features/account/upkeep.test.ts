@@ -80,16 +80,21 @@ describe('account upkeep', () => {
     expect(stores.account.getState().consent).toBe('new_terms');
   });
 
-  it('R28: a session that is gone (e.g. the account was deleted on another phone) signs this phone out and drops the account numbers', async () => {
+  it('R28, D63: a session that is gone (e.g. the account was deleted on another phone) clears this phone like sign-out', async () => {
     const { deps, stores } = await setup({ session: 'gone' });
+    const signOutNative = jest.fn(() => Promise.resolve());
+    deps.signOutNative = signOutNative;
     stores.server.getState().saveSnapshot(fakeServerState(), AT);
     stores.progress.getState().addResult(fakeResult({ sync: 'accepted' }));
+    stores.settings.getState().setDailyGoal(20, localDate('2027-01-11'));
     await checkAccountAtStart(deps);
     expect(stores.account.getState().userId).toBeNull();
-    // Home no longer shows the official streak or lessons of an account that isn't here any more.
+    // Nothing of the account stays: no official numbers, no judged lessons that a new account
+    // would never receive, and the app starts again at S01.
     expect(stores.server.getState().snapshot).toBeNull();
-    // The lessons made on this phone stay.
-    expect(stores.progress.getState().results).toHaveLength(1);
+    expect(stores.progress.getState().results).toEqual([]);
+    expect(stores.settings.getState().onboardingDone).toBe(false);
+    expect(signOutNative).toHaveBeenCalled();
   });
 
   it('D34: starting offline with an expired token keeps the phone signed in', async () => {

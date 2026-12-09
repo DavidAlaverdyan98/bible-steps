@@ -243,13 +243,14 @@ Start at least 24 hours after that row (sign-up in check 1).
    (first query): Q1 has only this lesson 1; Q2 shows streak 0 (lesson 1 is 4 minutes, less than
    any goal); Q3's `consent_learning_data_at` is from today. Home: only lesson 1 done.
 4. iPhone, still signed in to the deleted account: its token stays valid for up to an hour, and its
-   syncs fail meanwhile. After an hour, close it fully and open it: it is signed out (Me has no
-   Account row), and Home shows only the lessons done on the iPhone itself, not the deleted
-   account's streak or Android's lessons. Nothing reaches the server.
+   syncs fail meanwhile. After an hour, close it fully and open it: it clears itself as at sign-out
+   (D63) and opens the first screen; nothing of the deleted account is left on it. Nothing reaches
+   the server. Sign in again with the same Google account: the iPhone shows the new account's
+   progress (only lesson 1), and its next new lesson is accepted.
 
 | Expected | iPhone | Android |
 |---|---|---|
-| Account gone on the server; signing up again starts from zero; the iPhone signs itself out | [ ] | [ ] |
+| Account gone on the server; signing up again starts from zero; the iPhone clears itself, then joins the new account | [ ] | [ ] |
 
 ## Problems
 

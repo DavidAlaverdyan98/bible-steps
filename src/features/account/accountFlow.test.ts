@@ -224,6 +224,17 @@ describe('account flow', () => {
     expect([calls.deleted, calls.signedOut]).toEqual([0, 1]);
   });
 
+  it('D57, D63: Cancel on new terms also clears the old account numbers and lessons from this phone', async () => {
+    const { deps, stores } = await setup({ ...consented, termsVersion: '2025-01-01' });
+    await signIn(deps, 'google', 'sign_in');
+    stores.server.getState().saveSnapshot(fakeServerState(), '2027-01-11T09:00:00.000Z');
+    stores.progress.getState().addResult(fakeResult({ sync: 'accepted' }));
+    await cancelConsent(deps);
+    expect(stores.account.getState().userId).toBeNull();
+    expect(stores.server.getState().snapshot).toBeNull();
+    expect(stores.progress.getState().results).toEqual([]);
+  });
+
   it('R25: a cancelled Apple or Google sheet changes nothing', async () => {
     const { deps, stores, calls } = await setup(fresh);
     deps.idToken = () => Promise.resolve(err({ kind: 'cancelled' as const }));

@@ -290,6 +290,15 @@ timer (1 s up to 5 min), when the app comes to the front, after each finished le
 pull-to-refresh or Me → Sync now. All event sources are in `src/data/syncSources.ts`; with the next
 build the expo-network listener is plugged in there (expo-network stays in `package.json`).
 
+**D63 — When a phone's account is gone (R28)** · `CONFIRMED` (Dec 9, 2026)
+When the server no longer knows a phone's session (the account was deleted on another phone, or
+the session was revoked), the phone clears itself at the next start exactly as at sign-out: the
+account, the official snapshot, every lesson result (also unsent ones) and the settings, and the
+native sign-in; the app returns to S01. The same happens when someone cancels the checkboxes for
+new terms (D57, D58). Keeping the lessons would leave a deleted account's history on the phone, and
+already-judged results are never sent again, so a new account would refuse the next lessons as
+`locked`. Only Cancel on a brand-new account (D58) keeps the lessons made before it.
+
 ## Friends and challenges
 
 **D19 — Usernames (R37)** · `DEFAULT`
