@@ -57,7 +57,6 @@ export function migrateSettings(saved: unknown, version: number): unknown {
   };
 }
 
-/** D43: settings that fail the check are replaced by the defaults. */
 /** D43: each saved field is checked on its own; a damaged one goes back to its default. */
 export function mergeSettings(saved: unknown, current: Settings): Settings {
   if (saved === undefined) return current;
