@@ -22,7 +22,9 @@ export function OtherAccountsLessons({ count, onDelete, onKeep }: OtherAccountsL
   const keepRef = useRef<HostInstance>(null);
   return (
     <Sheet visible={count > 0} onRequestClose={onKeep} focusRef={keepRef}>
-      <Text variant="heading">{t('account.otherLessons', { count })}</Text>
+      <Text variant="heading" accessibilityRole="header">
+        {t('account.otherLessons', { count })}
+      </Text>
       <Button
         label={t('account.otherLessonsDelete', { count })}
         variant="danger"
