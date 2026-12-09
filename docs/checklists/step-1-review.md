@@ -10,7 +10,7 @@ the rest by the main agent.
   is the harmless `localStorage` warning noted in 1.5.)
 - `EXPO_PUBLIC_CONTENT_CHANNEL=production npm run validate:content`: 11 files, 0 errors, 0 warnings.
   Drafts don't fail here, and that is by design: D39 only fails an *approved* lesson whose other
-  language isn't approved, and Task 5.3 (reworded with David, D43 change) keeps drafts out of store
+  language isn't approved, and Task 5.3 item 4 (reworded with David during 1.6) keeps drafts out of store
   bundles instead of failing on them. With no approved lessons there is nothing to fail.
 - `git status`: clean. Tracked env files: only `.env.example`. No key-like strings in the repo or its
   history. `.gitignore` covers `.env*.local`.
