@@ -13,6 +13,7 @@ import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
 import type { FlowError, SignInOutcome } from './accountFlow';
+import { OtherAccountsLessons } from './OtherAccountsLessons';
 
 /** sign_up: after the first lesson. sign_in: from S01. consent: signed in, boxes still needed. */
 export type SignUpMode = 'sign_up' | 'sign_in' | 'consent';
@@ -28,6 +29,9 @@ export type SignUpScreenProps = {
   onCancel: () => Promise<void>;
   onOpenLink: (url: string) => void;
   onDone: () => void;
+  /** D63: unsaved lessons from other accounts on this phone, read once signed in. */
+  otherAccountsLessons: () => number;
+  onDeleteOtherAccountsLessons: () => void;
 };
 
 type Checks = { data: boolean; terms: boolean; age: boolean };
@@ -39,6 +43,7 @@ export function SignUpScreen(props: SignUpScreenProps) {
   const [checks, setChecks] = useState<Checks>({ data: false, terms: false, age: false });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [others, setOthers] = useState(0);
   const allChecked = checks.data && checks.terms && checks.age;
   const needsChecks = mode !== 'sign_in';
 
@@ -47,7 +52,13 @@ export function SignUpScreen(props: SignUpScreenProps) {
     failed: 'account.failed' | 'account.consentFailed',
   ) => {
     if (result.ok) {
-      if (result.value === 'consent') setMode('consent');
+      if (result.value === 'consent') {
+        setMode('consent');
+        return;
+      }
+      // D63: lessons kept from another account are never sent here; ask before going on.
+      const count = props.otherAccountsLessons();
+      if (count > 0) setOthers(count);
       else props.onDone();
       return;
     }
@@ -180,6 +191,18 @@ export function SignUpScreen(props: SignUpScreenProps) {
           {error}
         </Text>
       ) : null}
+      <OtherAccountsLessons
+        count={others}
+        onDelete={() => {
+          props.onDeleteOtherAccountsLessons();
+          setOthers(0);
+          props.onDone();
+        }}
+        onKeep={() => {
+          setOthers(0);
+          props.onDone();
+        }}
+      />
     </Screen>
   );
 }

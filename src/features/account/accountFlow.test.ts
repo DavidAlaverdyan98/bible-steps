@@ -14,10 +14,12 @@ import {
   acceptConsent,
   cancelConsent,
   deleteAccount,
+  deleteOtherAccountsLessons,
   pushProfile,
   signIn,
   signOut,
   unsavedBeforeSignOut,
+  unsavedFromOtherAccounts,
   type AccountDeps,
 } from './accountFlow';
 
@@ -46,6 +48,8 @@ type FakeOpts = {
   deleteRefused?: boolean;
   /** What a session refresh answers. */
   refresh?: 'ok' | 'gone';
+  /** Who signs in (default user-1). */
+  userId?: string;
 };
 
 function fakeBackend(profile: Profile, opts: FakeOpts = {}) {
@@ -61,8 +65,9 @@ function fakeBackend(profile: Profile, opts: FakeOpts = {}) {
       Promise.resolve(
         opts.refresh === 'gone' ? err({ kind: 'unauthorized' as const }) : ok(true as const),
       ),
-    currentUser: () => Promise.resolve(ok({ userId: 'user-1', email: 'a@example.com' })),
-    signIn: () => Promise.resolve(ok({ userId: 'user-1', email: 'a@example.com' })),
+    currentUser: () =>
+      Promise.resolve(ok({ userId: opts.userId ?? 'user-1', email: 'a@example.com' })),
+    signIn: () => Promise.resolve(ok({ userId: opts.userId ?? 'user-1', email: 'a@example.com' })),
     signOut: () => {
       calls.signedOut++;
       return Promise.resolve();
@@ -322,5 +327,39 @@ describe('account flow', () => {
     expect(calls.deleted).toBe(1);
     expect(stores.account.getState().userId).toBe('user-1');
     expect(stores.progress.getState().results).toHaveLength(1);
+  });
+});
+
+describe('unsent lessons of an account that ended on this phone (D63)', () => {
+  const kept = fakeResult({ clientResultId: 'kept-1', owner: 'user-1' });
+
+  it('D63: the same user signing in again sends them, without the owner mark', async () => {
+    const { deps, stores, calls } = await setup(consented);
+    stores.progress.getState().addResult(kept);
+    expect(await signIn(deps, 'google', 'sign_in')).toEqual(ok('done'));
+    expect(calls.syncs[0]?.results.map((r) => r.clientResultId)).toEqual(['kept-1']);
+    expect(Object.keys(calls.syncs[0]?.results[0] ?? {})).not.toContain('owner');
+    expect(unsavedFromOtherAccounts(deps)).toBe(0);
+  });
+
+  it("D63: a different user doesn't send them; after the question they are deleted", async () => {
+    const { deps, stores, calls } = await setup(consented, { userId: 'user-2' });
+    stores.progress.getState().addResult(kept);
+    expect(await signIn(deps, 'google', 'sign_in')).toEqual(ok('done'));
+    expect(calls.syncs.flatMap((s) => s.results)).toEqual([]);
+    expect(stores.progress.getState().results[0]?.sync).toBe('local');
+    expect(unsavedFromOtherAccounts(deps)).toBe(1);
+    deleteOtherAccountsLessons(deps);
+    expect(stores.progress.getState().results).toEqual([]);
+  });
+
+  it('D18, D63: lessons made before any sign-up (no owner) go to the first account', async () => {
+    const { deps, stores, calls } = await setup(consented, { userId: 'user-2' });
+    stores.progress.getState().addResult(fakeResult({ clientResultId: 'before-1' }));
+    stores.progress.getState().addResult(kept);
+    await signIn(deps, 'google', 'sign_in');
+    expect(calls.syncs.flatMap((s) => s.results).map((r) => r.clientResultId)).toEqual([
+      'before-1',
+    ]);
   });
 });

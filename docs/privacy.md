@@ -48,7 +48,8 @@ membership, free text of any kind except an optional report note (Step 4).
 - **On the web** (Step 5, required by Google): a page explaining how to delete in the app, and a form
   or email address for people who no longer have the app. David deletes within 30 days and replies.
 - Sign-out (not deletion) clears this phone's data only. A phone whose account was deleted
-  elsewhere clears itself the same way at its next start (D63).
+  elsewhere clears itself the same way at its next start, except its unsent lessons, which stay
+  stored with that account's user ID and are sent only if the same user signs in again (D63).
 
 ## Security
 

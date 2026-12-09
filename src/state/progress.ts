@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+import { fromOtherAccounts, keptAfterAccountEnds, visibleTo } from '@/domain/ownership.ts';
 import { keepResult } from '@/domain/preview.ts';
 import type { SessionResult } from '@/domain/types.ts';
 import type { KeyValue } from '@/data/keyValue';
@@ -35,8 +36,15 @@ export type Progress = ProgressData & {
   addResult: (result: SessionResult) => void;
   /** Deletes every result (Me → reset progress, and tests). */
   resetAll: () => void;
-  /** D18: results saved without an account (`local`) are sent under the new one. */
-  markLocalPending: () => void;
+  /**
+   * D18: results saved without an account (`local`) are sent under `userId`; D63: never those
+   * kept from another account.
+   */
+  markLocalPending: (userId: string) => void;
+  /** D63: `userId`'s account ended here: its unsent results stay, marked as its own; the rest go. */
+  endAccount: (userId: string) => void;
+  /** D63: deletes the unsent results kept from accounts other than `userId`. */
+  deleteFromOtherAccounts: (userId: string) => void;
   /**
    * R29: saves each server verdict on its result (unknown IDs are ignored). D11: a `rejected` result
    * is removed, so its minutes and unlock go away; a short note of it is kept (D61).
@@ -104,10 +112,21 @@ export function createProgressStore(kv: KeyValue) {
       (set, get) => ({
         results: [],
         rejected: [],
-        markLocalPending: () =>
-          set((s) => ({
-            results: s.results.map((r) => (r.sync === 'local' ? { ...r, sync: 'pending' } : r)),
-          })),
+        markLocalPending: (userId) =>
+          set((s) => {
+            const mine = new Set(visibleTo(s.results, userId));
+            return {
+              results: s.results.map((r) =>
+                r.sync === 'local' && mine.has(r) ? { ...r, sync: 'pending' } : r,
+              ),
+            };
+          }),
+        endAccount: (userId) => set((s) => ({ results: keptAfterAccountEnds(s.results, userId) })),
+        deleteFromOtherAccounts: (userId) =>
+          set((s) => {
+            const others = new Set(fromOtherAccounts(s.results, userId));
+            return { results: s.results.filter((r) => !others.has(r)) };
+          }),
         applyVerdicts: (verdicts) => {
           const byId = new Map(verdicts.map((v) => [v.clientResultId, v]));
           set((s) => {

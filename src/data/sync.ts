@@ -90,8 +90,8 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
     if (userId === null || account.getState().consent !== 'none') {
       return err({ kind: 'unauthorized' });
     }
-    // D18: lessons are saved as `local`; signed in with consent, all of them are sent.
-    progress.getState().markLocalPending();
+    // D18: lessons are saved as `local`; signed in with consent, all of this user's are sent (D63).
+    progress.getState().markLocalPending(userId);
     let refreshed = false;
     for (;;) {
       // Signed out meanwhile (e.g. during a token refresh): send nothing more.

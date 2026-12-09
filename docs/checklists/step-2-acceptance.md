@@ -246,7 +246,9 @@ Start at least 24 hours after that row (sign-up in check 1).
    syncs fail meanwhile. After an hour, close it fully and open it: it clears itself as at sign-out
    (D63) and opens the first screen; nothing of the deleted account is left on it. Nothing reaches
    the server. Sign in again with the same Google account: the iPhone shows the new account's
-   progress (only lesson 1), and its next new lesson is accepted.
+   progress (only lesson 1), and its next new lesson is accepted. If the iPhone had lessons waiting
+   when the account was deleted, it first asks "There are N unsaved lessons from another account on
+   this phone. Delete them?" (they belong to the deleted account, D63).
 
 | Expected | iPhone | Android |
 |---|---|---|

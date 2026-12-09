@@ -80,19 +80,24 @@ describe('account upkeep', () => {
     expect(stores.account.getState().consent).toBe('new_terms');
   });
 
-  it('R28, D63: a session that is gone (e.g. the account was deleted on another phone) clears this phone like sign-out', async () => {
+  it('R28, D63: a session that is gone (e.g. the account was deleted on another phone) ends the account here, keeping its unsent lessons as its own', async () => {
     const { deps, stores } = await setup({ session: 'gone' });
     const signOutNative = jest.fn(() => Promise.resolve());
     deps.signOutNative = signOutNative;
     stores.server.getState().saveSnapshot(fakeServerState(), AT);
-    stores.progress.getState().addResult(fakeResult({ sync: 'accepted' }));
+    stores.progress
+      .getState()
+      .addResult(fakeResult({ clientResultId: 'judged', sync: 'accepted' }));
+    stores.progress.getState().addResult(fakeResult({ clientResultId: 'unsent', sync: 'pending' }));
     stores.settings.getState().setDailyGoal(20, localDate('2027-01-11'));
     await checkAccountAtStart(deps);
     expect(stores.account.getState().userId).toBeNull();
-    // Nothing of the account stays: no official numbers, no judged lessons that a new account
-    // would never receive, and the app starts again at S01.
+    // No official numbers and no judged lessons (a new account would never receive them); the
+    // unsent one stays, marked as user-1's, and the app starts again at S01.
     expect(stores.server.getState().snapshot).toBeNull();
-    expect(stores.progress.getState().results).toEqual([]);
+    expect(stores.progress.getState().results).toEqual([
+      expect.objectContaining({ clientResultId: 'unsent', sync: 'local', owner: 'user-1' }),
+    ]);
     expect(stores.settings.getState().onboardingDone).toBe(false);
     expect(signOutNative).toHaveBeenCalled();
   });

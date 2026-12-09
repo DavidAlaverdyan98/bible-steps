@@ -333,7 +333,7 @@ describe('sync triggers', () => {
     stores.progress.getState().addResult(fakeResult());
     expect(request).toHaveBeenCalledTimes(1);
     // Saving verdicts is not a new lesson.
-    stores.progress.getState().markLocalPending();
+    stores.progress.getState().markLocalPending('user-1');
     expect(request).toHaveBeenCalledTimes(1);
     foreground();
     network();

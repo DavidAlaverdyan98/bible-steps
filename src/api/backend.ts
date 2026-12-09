@@ -50,11 +50,11 @@ export const SyncReplySchema = z.object({
 export type SyncReply = z.infer<typeof SyncReplySchema>;
 
 /** The fields the sync function accepts; it refuses any other (D55). */
-export type ResultPayload = Omit<SessionResult, 'sync' | 'flags'>;
+export type ResultPayload = Omit<SessionResult, 'sync' | 'flags' | 'owner'>;
 export type SyncRequest = { timeZone: string; appVersion: string; results: ResultPayload[] };
 
 export function toPayload(r: SessionResult): ResultPayload {
-  const { sync: _sync, flags: _flags, ...payload } = r;
+  const { sync: _sync, flags: _flags, owner: _owner, ...payload } = r;
   return payload;
 }
 

@@ -15,6 +15,8 @@ function setup(overrides: Partial<SignUpScreenProps> = {}) {
     onCancel: jest.fn(() => Promise.resolve()),
     onOpenLink: jest.fn(),
     onDone: jest.fn(),
+    otherAccountsLessons: jest.fn(() => 0),
+    onDeleteOtherAccountsLessons: jest.fn(),
     ...overrides,
   };
   return props;
@@ -106,5 +108,32 @@ describe('SignUpScreen (S11)', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Your choice could not be saved. Please try again.',
     );
+  });
+
+  it('D63: after sign-in, unsaved lessons from another account are offered for deletion', async () => {
+    const props = setup({ mode: 'sign_in', otherAccountsLessons: jest.fn(() => 2) });
+    await render(<SignUpScreen {...props} />);
+    await userEvent.press(screen.getByRole('button', { name: 'Sign in with Google' }));
+    expect(
+      screen.getByText(
+        'There are 2 unsaved lessons from another account on this phone. Delete them?',
+      ),
+    ).toBeOnTheScreen();
+    expect(props.onDone).not.toHaveBeenCalled();
+    await userEvent.press(screen.getByRole('button', { name: 'Delete them' }));
+    expect(props.onDeleteOtherAccountsLessons).toHaveBeenCalled();
+    expect(props.onDone).toHaveBeenCalled();
+  });
+
+  it('D63: "Keep" deletes nothing; they stay unsent and the question comes back at the next sign-in', async () => {
+    const props = setup({ mode: 'sign_in', otherAccountsLessons: jest.fn(() => 1) });
+    await render(<SignUpScreen {...props} />);
+    await userEvent.press(screen.getByRole('button', { name: 'Sign in with Google' }));
+    expect(
+      screen.getByText('There is 1 unsaved lesson from another account on this phone. Delete it?'),
+    ).toBeOnTheScreen();
+    await userEvent.press(screen.getByRole('button', { name: 'Keep it' }));
+    expect(props.onDeleteOtherAccountsLessons).not.toHaveBeenCalled();
+    expect(props.onDone).toHaveBeenCalled();
   });
 });

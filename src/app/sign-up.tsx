@@ -3,7 +3,13 @@ import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 
 import { env } from '@/config/env';
-import { acceptConsent, cancelConsent, signIn } from '@/features/account/accountFlow';
+import {
+  acceptConsent,
+  cancelConsent,
+  deleteOtherAccountsLessons,
+  signIn,
+  unsavedFromOtherAccounts,
+} from '@/features/account/accountFlow';
 import { accountDeps, appleAvailable } from '@/features/account/appAccount';
 import { SignUpScreen, type SignUpMode } from '@/features/account/SignUpScreen';
 import { log } from '@/lib/log';
@@ -47,6 +53,10 @@ export default function SignUpRoute() {
         );
       }}
       onDone={done}
+      otherAccountsLessons={() => (deps ? unsavedFromOtherAccounts(deps) : 0)}
+      onDeleteOtherAccountsLessons={() => {
+        if (deps) deleteOtherAccountsLessons(deps);
+      }}
     />
   );
 }

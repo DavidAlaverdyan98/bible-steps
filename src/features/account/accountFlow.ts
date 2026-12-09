@@ -3,6 +3,7 @@ import type { SignInError } from '@/api/nativeSignIn';
 import type { SyncEngine, SyncOutcome } from '@/data/sync';
 import { TERMS_VERSION } from '@/domain/config.ts';
 import { consentNeeded } from '@/domain/consent.ts';
+import { fromOtherAccounts } from '@/domain/ownership.ts';
 import type { LocalDate } from '@/domain/time.ts';
 import { log } from '@/lib/log';
 import { ok, type Result } from '@/lib/result';
@@ -168,8 +169,37 @@ export async function signOut(deps: AccountDeps): Promise<void> {
   clearPhone(deps);
 }
 
-/** Clears this phone after sign-out or deletion, or when its account is gone (D63). */
-export function clearPhone(deps: AccountDeps): void {
+/**
+ * D63: the account ended on this phone without a sign-out (deleted elsewhere, or new terms
+ * cancelled). Like sign-out, but its unsent lessons stay, marked as its own: only it can send them.
+ */
+export async function endAccountHere(deps: AccountDeps): Promise<void> {
+  const { account, progress, settings, server } = deps.stores;
+  const userId = account.getState().userId;
+  deps.sync.reset();
+  account.getState().resetAll();
+  server.getState().resetAll();
+  if (userId === null) progress.getState().resetAll();
+  else progress.getState().endAccount(userId);
+  settings.getState().resetAll();
+  await deps.signOutNative();
+}
+
+/** D63: unsent lessons kept from other accounts; after sign-in the app offers to delete them. */
+export function unsavedFromOtherAccounts(deps: AccountDeps): number {
+  const userId = deps.stores.account.getState().userId;
+  if (userId === null) return 0;
+  return fromOtherAccounts(deps.stores.progress.getState().results, userId).length;
+}
+
+/** D63: "Delete them?" answered yes. */
+export function deleteOtherAccountsLessons(deps: AccountDeps): void {
+  const userId = deps.stores.account.getState().userId;
+  if (userId !== null) deps.stores.progress.getState().deleteFromOtherAccounts(userId);
+}
+
+/** Clears this phone after sign-out or deletion. */
+function clearPhone(deps: AccountDeps): void {
   const { account, progress, settings, server } = deps.stores;
   deps.sync.reset();
   // The account first, so clearing the settings sends no profile change (D1).

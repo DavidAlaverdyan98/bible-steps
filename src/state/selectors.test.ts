@@ -85,6 +85,22 @@ describe('selectors', () => {
     expect(result.current.streak).toMatchObject({ current: 2, lastGoalDate: '2027-01-11' });
   });
 
+  it('D63: lessons kept from another account count only for that account', async () => {
+    const kept = { ...finished('2027-01-11T08:00:00Z', '2027-01-11'), owner: 'user-a' };
+    useProgress.setState({ results: [kept] });
+    useAccount.setState({ ...SIGNED_OUT, userId: 'user-b', consent: 'none' });
+    const { result } = await renderHook(() => ({
+      minutes: useTodayMinutes(),
+      firstDay: useFirstDay(),
+      done: useLessonStates('simple-bible')[0]?.state,
+    }));
+    expect(result.current).toEqual({ minutes: 0, firstDay: true, done: 'current' });
+    await act(async () => {
+      useAccount.setState({ userId: 'user-a' });
+    });
+    expect(result.current).toEqual({ minutes: 4, firstDay: false, done: 'done' });
+  });
+
   it('D2, R10: after midnight today starts at 0 and the streak stays', async () => {
     useProgress.setState({
       results: [

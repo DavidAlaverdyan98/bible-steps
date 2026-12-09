@@ -5,9 +5,10 @@ import { env } from '@/config/env';
 import { getLessons, type LessonEntry } from '@/content/loader';
 import { dailyTotals, dayRecords, goalFor, goalMet } from '@/domain/dailyGoal.ts';
 import { computeStreak, type StreakState } from '@/domain/streak.ts';
+import { visibleTo } from '@/domain/ownership.ts';
 import { doneLessonIds, isUnsent, previewMinutes, previewStreak } from '@/domain/preview.ts';
 import { lessonStates, type LessonState } from '@/domain/unlock.ts';
-import type { Lang } from '@/domain/types.ts';
+import type { Lang, SessionResult } from '@/domain/types.ts';
 import { useToday } from '@/lib/clock';
 import { log } from '@/lib/log';
 
@@ -18,12 +19,20 @@ import { useSettings } from './settings';
 
 /* What Home shows, computed from saved results with the src/domain rules (D31). Each hook reads
    whole store slices that only change when something is saved, then derives with useMemo. With an
-   official snapshot from the server (R29) they show it plus the results not sent yet (D60). */
+   official snapshot from the server (R29) they show it plus the results not sent yet (D60). Only
+   the signed-in user's results count: lessons kept from another account are hidden (D63). */
+
+/** D63: the results that belong to whoever is signed in (or to nobody yet, D18). */
+function useMyResults(): SessionResult[] {
+  const results = useProgress((s) => s.results);
+  const userId = useAccount((s) => s.userId);
+  return useMemo(() => visibleTo(results, userId), [results, userId]);
+}
 
 /** R8: minutes counted today. */
 export function useTodayMinutes(): number {
   const today = useToday();
-  const results = useProgress((s) => s.results);
+  const results = useMyResults();
   const snapshot = useServer((s) => s.snapshot);
   return useMemo(
     () =>
@@ -50,7 +59,7 @@ export function useTodayGoal(): number {
 /** R10: the streak as of today. */
 export function useStreak(): StreakState {
   const today = useToday();
-  const results = useProgress((s) => s.results);
+  const results = useMyResults();
   const history = useSettings((s) => s.goalHistory);
   const snapshot = useServer((s) => s.snapshot);
   return useMemo(() => {
@@ -75,7 +84,7 @@ export type LessonWithState = { entry: LessonEntry; state: LessonState };
 /** R4, D16, D41: a course's lessons in order, each done, current or locked; none for null. */
 export function useLessonStates(courseId: string | null): LessonWithState[] {
   const lang = useContentLanguage();
-  const results = useProgress((s) => s.results);
+  const results = useMyResults();
   const snapshot = useServer((s) => s.snapshot);
   const entries = useMemo(() => {
     if (courseId === null) return [];
@@ -106,7 +115,7 @@ export function useNextLesson(courseId: string): LessonEntry | null {
 
 /** S04: nothing done yet, on this phone or (signed in) on the account. */
 export function useFirstDay(): boolean {
-  const none = useProgress((s) => s.results.length === 0);
+  const none = useMyResults().length === 0;
   const serverHasSome = useServer(
     (s) =>
       s.snapshot !== null &&
@@ -138,7 +147,7 @@ export type SyncSummary = { waiting: number; lastSyncAt: string | null; notSaved
 
 export function useSyncSummary(): SyncSummary | null {
   const syncing = useSyncing();
-  const waiting = useProgress((s) => s.results.filter(isUnsent).length);
+  const waiting = useMyResults().filter(isUnsent).length;
   const notSaved = useProgress((s) => s.rejected.length);
   const lastSyncAt = useServer((s) => s.lastSyncAt);
   return syncing ? { waiting, lastSyncAt, notSaved } : null;

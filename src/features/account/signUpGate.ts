@@ -1,5 +1,6 @@
 import { env } from '@/config/env';
 import { signUpRequired } from '@/domain/consent.ts';
+import { visibleTo } from '@/domain/ownership.ts';
 import { useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 
@@ -12,6 +13,9 @@ export function mustSignUp(): boolean {
   if (!env.supabase) return false;
   return signUpRequired({
     signedIn: useAccount.getState().consent === 'none',
-    finishedLessons: useProgress.getState().results.filter((r) => r.kind === 'lesson').length,
+    // D63: lessons kept from an ended account don't count for whoever uses the phone now.
+    finishedLessons: visibleTo(useProgress.getState().results, useAccount.getState().userId).filter(
+      (r) => r.kind === 'lesson',
+    ).length,
   });
 }

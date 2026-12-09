@@ -68,4 +68,6 @@ export type SessionResult = {
   practiceAnswers?: { exerciseId: string; correct: boolean }[];
   sync: SyncState;
   flags?: string[];
+  /** D63: the account it was made under, set when that account ended with it unsent. */
+  owner?: string;
 };

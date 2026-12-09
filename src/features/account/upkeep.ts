@@ -1,11 +1,12 @@
 import { TERMS_VERSION } from '@/domain/config.ts';
 import { consentNeeded } from '@/domain/consent.ts';
 
-import { clearPhone, pushProfile, syncPending, type AccountDeps } from './accountFlow';
+import { endAccountHere, pushProfile, syncPending, type AccountDeps } from './accountFlow';
 
 /**
  * At app start, for a signed-in phone: a session that is gone (none saved, or refused by the
- * server, e.g. the account was deleted on another phone) clears this phone as sign-out does (D63).
+ * server, e.g. the account was deleted on another phone) ends the account here as sign-out does,
+ * but keeps its unsent lessons as its own (D63).
  * Offline, nothing changes until the next start. New terms ask again (D57); otherwise waiting
  * profile changes and results are sent.
  */
@@ -17,10 +18,9 @@ export async function checkAccountAtStart(deps: AccountDeps): Promise<void> {
   if (!current.ok) return;
   const user = current.value;
   if (user === null) {
-    // D63: nothing of an account that is gone stays here (R28): its numbers, its judged lessons
-    // (a new account would never receive them) and the native sign-in.
-    await deps.signOutNative();
-    clearPhone(deps);
+    // D63: its numbers, judged lessons and native sign-in go (R28); unsent lessons stay, marked as
+    // its own, in case the same user signs in again.
+    await endAccountHere(deps);
     return;
   }
   const profile = await deps.backend.readProfile();

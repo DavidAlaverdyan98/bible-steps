@@ -105,7 +105,7 @@ describe('progress store', () => {
     const store = await open();
     store.getState().addResult(fakeResult());
     store.getState().addResult(fakeResult({ clientResultId: 'id-2', sync: 'accepted' }));
-    store.getState().markLocalPending();
+    store.getState().markLocalPending('user-1');
     expect(store.getState().results.map((r) => r.sync)).toEqual(['pending', 'accepted']);
     expect(
       store

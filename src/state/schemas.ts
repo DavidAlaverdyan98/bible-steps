@@ -31,6 +31,7 @@ export const SessionResultSchema: z.ZodType<SessionResult> = z.object({
   practiceAnswers: z.array(z.object({ exerciseId: z.string(), correct: z.boolean() })).optional(),
   sync: z.enum(['local', 'pending', 'accepted', 'progress_only', 'rejected']),
   flags: z.array(z.string()).optional(),
+  owner: z.string().min(1).optional(),
 });
 
 export const SettingsDataSchema = z.object({

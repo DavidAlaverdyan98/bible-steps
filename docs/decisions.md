@@ -293,12 +293,23 @@ build the expo-network listener is plugged in there (expo-network stays in `pack
 
 **D63 — When a phone's account is gone (R28)** · `CONFIRMED` (Dec 9, 2026)
 When the server no longer knows a phone's session (the account was deleted on another phone, or
-the session was revoked), the phone clears itself at the next start exactly as at sign-out: the
-account, the official snapshot, every lesson result (also unsent ones) and the settings, and the
-native sign-in; the app returns to S01. The same happens when someone cancels the checkboxes for
-new terms (D57, D58). Keeping the lessons would leave a deleted account's history on the phone, and
-already-judged results are never sent again, so a new account would refuse the next lessons as
-`locked`. Only Cancel on a brand-new account (D58) keeps the lessons made before it.
+the session was revoked), the phone ends that account at the next start as at sign-out: the
+account, the official snapshot, the judged lesson results, the settings and the native sign-in go,
+and the app returns to S01. Judged results go because they are never sent again, so a new account
+would refuse the next lessons as `locked`. Unsent results stay, stored with the user ID they were
+made under (`owner`):
+
+- After a later sign-in by the same user, they are sent as usual.
+- Another user never sees or sends them. After that sign-in, S11 asks "There are N unsaved lessons
+  from another account on this phone. Delete them?"; yes deletes them; "Keep" leaves them unsent
+  and hidden, and the next sign-in asks again.
+- Lessons made before any sign-up have no owner and still go to the first account (D18).
+- A deleted account never comes back: signing in again with the same Apple or Google account makes
+  a new user ID, so its kept lessons count as another account's (R28).
+
+Cancel on the checkboxes for new terms (D57, D58) clears the phone as at sign-out. Only Cancel on a
+brand-new account (D58) keeps the lessons made before it. Sign-out (D59) and deleting the account
+(R28) clear everything, other accounts' lessons included.
 
 ## Friends and challenges
 
