@@ -49,10 +49,11 @@ async function appleIdToken(): Promise<Result<IdToken, SignInError>> {
 
 let googleConfigured = false;
 
-async function googleIdToken(): Promise<Result<IdToken, SignInError>> {
-  if (!env.googleWebClientId) return err({ kind: 'unavailable' });
+/** Sets Google up once per run of the app; false when this build can't use Google. */
+function configureGoogle(): boolean {
+  if (!env.googleWebClientId) return false;
   // Without the iOS client ID the build has no Google URL scheme, and the sheet would crash.
-  if (Platform.OS === 'ios' && !env.googleIosClientId) return err({ kind: 'unavailable' });
+  if (Platform.OS === 'ios' && !env.googleIosClientId) return false;
   if (!googleConfigured) {
     GoogleSignin.configure({
       webClientId: env.googleWebClientId,
@@ -60,6 +61,11 @@ async function googleIdToken(): Promise<Result<IdToken, SignInError>> {
     });
     googleConfigured = true;
   }
+  return true;
+}
+
+async function googleIdToken(): Promise<Result<IdToken, SignInError>> {
+  if (!configureGoogle()) return err({ kind: 'unavailable' });
   try {
     await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
     const response = await GoogleSignin.signIn();
@@ -80,7 +86,10 @@ export function nativeIdToken(provider: Provider): Promise<Result<IdToken, SignI
   return provider === 'apple' ? appleIdToken() : googleIdToken();
 }
 
-/** Forgets the Google account choice, so the next sign-in can pick another. */
+/**
+ * Forgets the Google account choice, so the next sign-in can pick another. Google is set up here
+ * too: after an app restart nothing has set it up yet, and signing out would be skipped.
+ */
 export async function nativeSignOut(): Promise<void> {
-  if (googleConfigured) await GoogleSignin.signOut().catch(() => undefined);
+  if (configureGoogle()) await GoogleSignin.signOut().catch(() => undefined);
 }
