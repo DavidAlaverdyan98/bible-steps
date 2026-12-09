@@ -152,6 +152,14 @@ by field: a damaged field goes back to its default and the other fields are kept
 2026). If the saved settings can't be read at all, the app starts with default settings instead of
 crashing.
 
+**D44 — A bad optional setting never stops the app** · `CONFIRMED` (Dec 9, 2026)
+After the first preview build closed on start, David asked that no startup check except D27's
+crash the app. A missing or bad `EXPO_PUBLIC_FEEDBACK_URL` (not an `https://` link) hides
+"Send feedback" and logs a warning that names the variable, never its value. An unknown
+`EXPO_PUBLIC_CONTENT_CHANNEL` is still a startup error (D27). A course with no visible lessons
+(production before any lesson is approved) shows "The first lessons of this course are on their
+way" on Home instead of "all done".
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`

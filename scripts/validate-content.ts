@@ -9,7 +9,7 @@ if (!env.ok) {
   process.stderr.write(`${env.error}\n`);
   process.exit(1);
 }
-const channel = env.value.contentChannel;
+const channel = env.value.env.contentChannel;
 
 const content = readJsonFiles(jsonPaths('content/courses'));
 const locales = readJsonFiles(jsonPaths('src/i18n/locales'));

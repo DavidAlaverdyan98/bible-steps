@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { env } from '@/config/env';
 import { getLessons } from '@/content/loader';
 import { localDate } from '@/domain/time.ts';
 import { setClockForTests } from '@/lib/clock';
@@ -56,7 +57,10 @@ describe('Home', () => {
       ],
     });
   });
-  afterEach(() => setClockForTests(null));
+  afterEach(() => {
+    setClockForTests(null);
+    env.contentChannel = 'development';
+  });
 
   it('R4, R8: a new user sees the course, an empty ring and the first lesson', async () => {
     const open = await home();
@@ -98,5 +102,16 @@ describe('Home', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Repeat' }));
     expect(open).toHaveBeenCalledWith(lessons[0]?.id);
     expect(screen.getByRole('button', { name: `${title(3)}, locked` })).toBeDisabled();
+  });
+
+  it('R23, D27: in production with no approved lessons, Home shows a calm empty state', async () => {
+    env.contentChannel = 'production';
+    await home();
+    expect(screen.getByText('Simple Bible')).toBeOnTheScreen();
+    expect(
+      screen.getByText('The first lessons of this course are on their way.'),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText(/finished every lesson/)).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Continue/ })).toBeNull();
   });
 });

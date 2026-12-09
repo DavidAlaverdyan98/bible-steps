@@ -277,3 +277,19 @@ Choices:
 Waiting for David: read and correct each file in `content/courses/simple-bible/hy/level-1/`, then
 change `meta.author` (for example "AI draft, checked by David"). Lesson 2's note suggests mentioning
 that the Armenian Church celebrates the Nativity and the Baptism together on 6 January: David's call.
+
+## 1.9 fix: preview build closes on start
+
+- David's preview APK (EAS build 9608218a) closed as soon as it opened; Expo Go worked.
+- Checked: the `preview` profile loads the EAS `preview` environment and also sets
+  `EXPO_PUBLIC_CONTENT_CHANNEL=preview` itself, so the channel is in the build. Fonts can't stop
+  the app (it falls back to the system font). `expo-updates`: `runtimeVersion` and `updates.url`
+  are set; nothing there runs before the JavaScript.
+- An empty course (production channel, no approved lessons) did not crash in a test, but Home said
+  "you've finished every lesson". It now says the first lessons are on their way; test added.
+- Likely cause: `src/config/env.ts` threw at startup on any bad `EXPO_PUBLIC_FEEDBACK_URL`
+  (for example a placeholder pasted as the value). A thrown error while the app loads closes a
+  release build. Now a bad link only hides "Send feedback" and logs the variable name (D44).
+  Not confirmed: David's `env:list` output wasn't in the message.
+- `docs/sharing.md`: how to check the values, and `eas env:exec` to run the release code with the
+  build's values in Expo Go.

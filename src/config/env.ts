@@ -1,3 +1,5 @@
+import { log } from '@/lib/log';
+
 import { parseEnv, type Env } from './parseEnv';
 
 export * from './parseEnv';
@@ -9,10 +11,12 @@ function loadEnv(): Env {
     EXPO_PUBLIC_FEEDBACK_URL: process.env.EXPO_PUBLIC_FEEDBACK_URL,
   });
   if (!result.ok) {
-    // A wrong value is a build mistake: stop at startup with a message that names the variable.
+    // D27: a wrong content channel is a build mistake: stop with a message naming the variable.
     throw new Error(`Invalid app configuration:\n${result.error}`);
   }
-  return result.value;
+  // D44: a bad optional value never stops the app. The warning names the variable, not its value.
+  for (const warning of result.value.warnings) log.warn(warning);
+  return result.value.env;
 }
 
 /** The app's configuration. The only place in the app that reads process.env. */

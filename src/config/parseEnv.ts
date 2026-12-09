@@ -32,22 +32,33 @@ const schema = z.object({
       // D27: forgetting the variable can only hide drafts, never show them.
       .default('production'),
   ),
-  EXPO_PUBLIC_FEEDBACK_URL: z.preprocess(
-    blankToUndefined,
-    z
-      .url({ protocol: /^https$/, error: 'EXPO_PUBLIC_FEEDBACK_URL must be an https:// link.' })
-      .optional(),
-  ),
+  EXPO_PUBLIC_FEEDBACK_URL: z.preprocess(blankToUndefined, z.string().optional()),
 });
 
-/** Checks the variables. Pure, so tests can pass any values. */
-export function parseEnv(raw: RawEnv): Result<Env> {
+const httpsUrl = z.url({ protocol: /^https$/ });
+
+/** The checked configuration, plus problems that don't stop the app (D44). */
+export type ParsedEnv = { env: Env; warnings: string[] };
+
+/**
+ * Checks the variables. Pure, so tests can pass any values. A bad content channel is an error
+ * (D27); a bad feedback link only hides "Send feedback" and gives a warning (D44). Warnings name
+ * the variable, never its value.
+ */
+export function parseEnv(raw: RawEnv): Result<ParsedEnv> {
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
     return err(parsed.error.issues.map((issue) => issue.message).join('\n'));
   }
+  const link = parsed.data.EXPO_PUBLIC_FEEDBACK_URL;
+  const linkOk = link === undefined || httpsUrl.safeParse(link).success;
   return ok({
-    contentChannel: parsed.data.EXPO_PUBLIC_CONTENT_CHANNEL,
-    feedbackUrl: parsed.data.EXPO_PUBLIC_FEEDBACK_URL,
+    env: {
+      contentChannel: parsed.data.EXPO_PUBLIC_CONTENT_CHANNEL,
+      feedbackUrl: linkOk ? link : undefined,
+    },
+    warnings: linkOk
+      ? []
+      : ['EXPO_PUBLIC_FEEDBACK_URL is not an https:// link, so "Send feedback" is hidden.'],
   });
 }

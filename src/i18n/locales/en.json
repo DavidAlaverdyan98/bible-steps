@@ -79,6 +79,7 @@
     "goalMet": "Goal met. Well done.",
     "continue": "Continue: {{title}}",
     "allDone": "You've finished every lesson for now. New ones are coming.",
+    "noLessons": "The first lessons of this course are on their way.",
     "start": "Start",
     "repeat": "Repeat"
   },

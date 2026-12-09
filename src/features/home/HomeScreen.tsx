@@ -67,7 +67,10 @@ export function HomeScreen({ onOpenLesson }: { onOpenLesson: (lessonId: string) 
           />
         ) : (
           <Card>
-            <Text align="center">{t('home.allDone')}</Text>
+            {/* No lessons at all (production before any is approved) is not "all done". */}
+            <Text align="center">
+              {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
+            </Text>
           </Card>
         )}
         {course ? (

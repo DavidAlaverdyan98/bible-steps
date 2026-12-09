@@ -39,6 +39,22 @@ account, build in Expo's cloud and publish updates; the agent never does that fo
    npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_FEEDBACK_URL --value "https://forms.gle/…" --visibility plaintext
    ```
 
+   Use the form's real link, starting with `https://`, without quotes or angle brackets inside
+   the value. A bad link doesn't stop the app (D44); "Send feedback" is then simply hidden.
+
+5. **Check the values** before a build: `npx eas-cli@latest env:list --environment preview`.
+
+## Trying the build's settings on your PC
+
+To run the release version of the code with exactly the values a preview build gets:
+
+```powershell
+npx eas-cli@latest env:exec preview "npx expo start --no-dev --minify"
+```
+
+Open it in Expo Go. A problem in the JavaScript shows up there as an error screen with a message,
+instead of the installed app just closing.
+
 ## Android: build and share
 
 ```powershell
