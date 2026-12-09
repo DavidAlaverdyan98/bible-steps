@@ -33,10 +33,6 @@ jest.mock('expo-apple-authentication', () => ({
   signInAsync: jest.fn(),
   AppleAuthenticationScope: { FULL_NAME: 0, EMAIL: 1 },
 }));
-// expo-network is native: tests get a listener that never fires.
-jest.mock('expo-network', () => ({
-  addNetworkStateListener: () => ({ remove: jest.fn() }),
-}));
 
 setUpTests();
 initI18n('en');

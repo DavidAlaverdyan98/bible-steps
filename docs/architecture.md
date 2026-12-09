@@ -320,7 +320,7 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 ### The phone's sync engine (Step 2)
 
 - One sync at a time. Triggers: a session finished, the app comes to the foreground, the network
-  comes back, sign-in, pull-to-refresh on Home.
+  comes back (not until the next development build, D62), sign-in, pull-to-refresh on Home.
 - Batches of at most 50, oldest first. On network or 5xx errors: exponential backoff with jitter,
   from 1 second up to 5 minutes. On 401: refresh the session once, then retry.
 - A result stays pending until it gets a final verdict. The phone never drops a result for being old;

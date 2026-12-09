@@ -284,3 +284,9 @@ pruning, and that the preview carries on exactly from the server's replay point)
 - Not changed: the D4 speed test (2,000 days under 5 ms) failed once while the whole suite ran in
   parallel. The new code is not slower (about 0.6 ms against 0.7 ms before, measured alone), and the
   test was left as it is.
+
+Fix after 2.7 (David, Dec 9): the installed development build has no expo-network, so the app
+crashed at start ("Cannot find native module 'ExpoNetwork'"). No new build now: the network
+listener is off (D62), and all sync event sources are in `src/data/syncSources.ts`, where
+expo-network plugs in with the next build. A failed request counts as offline and is retried on the
+backoff timer, on foreground, after each lesson, on pull-to-refresh and Me → Sync now.

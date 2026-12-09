@@ -375,16 +375,17 @@ npx supabase functions deploy delete-account
 
 ## The phone's sync engine (from Task 2.7)
 
-Task 2.7 adds `expo-network`, a native package: make new development builds for both phones
-(`npx eas-cli@latest build --profile development --platform all`) before these checks. Nothing changes on
-the server.
+No new build is needed: the installed development build works after a reload (D62). Nothing
+changes on the server.
 
 1. Signed in, finish a lesson online: Complete says "Saving…", then "Saved". Me → Sync status says
    "Everything is saved" with the time.
 2. Airplane mode on → finish a lesson: Complete says "Will save when you're online"; Home already
    counts its minutes (a preview); Me → Sync status says "1 lesson waiting to be saved".
-3. Airplane mode off: within a few seconds (or pull down on Home) Me says "Everything is saved", and
-   in the dashboard `lesson_results` has the lesson with status `accepted`.
+3. Airplane mode off, then pull down on Home (or Me → Sync now, or switch away from the app and
+   back): Me says "Everything is saved", and in the dashboard `lesson_results` has the lesson with
+   status `accepted`. Without any of these it still saves on the next retry, at most 5 minutes later
+   (D62: no network listener until the next build).
 4. Open the app on the second phone with the same account: after it syncs (or a pull down on Home)
    both phones show the same streak and the same finished lessons.
 5. Change the phone's clock a day ahead and open the app: the official numbers don't move; the next
