@@ -297,10 +297,13 @@ When the server no longer knows a phone's session (the account was deleted on an
 the session was revoked), the phone ends that account at the next start as at sign-out. Only the
 server's answer that the session no longer exists counts (codes such as `refresh_token_not_found`
 or `session_not_found`, in `src/api/sessionErrors.ts`); offline, a rate limit or an odd reply
-change nothing. Ending the account: the account, the official snapshot, the judged lesson results,
-the settings and the native sign-in go, and the app returns to S01. Judged results go because they
-are never sent again, so a new account would refuse the next lessons as `locked`. Unsent results
-stay, stored with the user ID they were made under (`owner`):
+change nothing at that start. But when the token has already expired, auth-js drops the stored
+session after any refresh error other than a network one, so the next start finds no session and
+ends the account anyway; the kept unsent lessons (below) limit the harm, as they are sent when the
+same user signs in again. Ending the account: the account, the official snapshot, the judged lesson
+results, the settings and the native sign-in go, and the app returns to S01. Judged results go
+because they are never sent again, so a new account would refuse the next lessons as `locked`.
+Unsent results stay, stored with the user ID they were made under (`owner`):
 
 - After a later sign-in by the same user, they are sent as usual.
 - Another user never sees or sends them. After that sign-in, S11 asks "There are N unsaved lessons
