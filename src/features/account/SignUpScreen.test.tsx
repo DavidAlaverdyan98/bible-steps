@@ -16,6 +16,7 @@ function setup(overrides: Partial<SignUpScreenProps> = {}) {
     onOpenLink: jest.fn(),
     onDone: jest.fn(),
     otherAccountsLessons: jest.fn(() => 0),
+    unsavedBeforeCancel: jest.fn(() => 0),
     onDeleteOtherAccountsLessons: jest.fn(),
     ...overrides,
   };
@@ -135,5 +136,22 @@ describe('SignUpScreen (S11)', () => {
     await userEvent.press(screen.getByRole('button', { name: 'Keep it' }));
     expect(props.onDeleteOtherAccountsLessons).not.toHaveBeenCalled();
     expect(props.onDone).toHaveBeenCalled();
+  });
+
+  it('D57, D59: Cancel on new terms asks before losing unsaved lessons', async () => {
+    const props = setup({ mode: 'consent', unsavedBeforeCancel: jest.fn(() => 2) });
+    await render(<SignUpScreen {...props} />);
+    await userEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByText('2 lessons are not saved yet')).toBeOnTheScreen();
+    expect(props.onCancel).not.toHaveBeenCalled();
+    await userEvent.press(screen.getByRole('button', { name: 'Sign out and lose them' }));
+    expect(props.onCancel).toHaveBeenCalled();
+  });
+
+  it('D58: with nothing to lose, Cancel goes straight on', async () => {
+    const props = setup({ mode: 'consent' });
+    await render(<SignUpScreen {...props} />);
+    await userEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+    expect(props.onCancel).toHaveBeenCalled();
   });
 });

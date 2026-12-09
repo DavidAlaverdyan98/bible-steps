@@ -310,7 +310,9 @@ made under (`owner`):
 - A deleted account never comes back: signing in again with the same Apple or Google account makes
   a new user ID, so its kept lessons count as another account's (R28).
 
-Cancel on the checkboxes for new terms (D57, D58) clears the phone as at sign-out. Only Cancel on a
+Cancel on the checkboxes for new terms (D57, D58) clears the phone as at sign-out, and like
+sign-out it first asks "N lessons are not saved yet… Sign out and lose them" when it would lose
+unsent lessons (D59). Only Cancel on a
 brand-new account (D58) keeps the lessons made before it. Sign-out (D59) and deleting the account
 (R28) clear everything, other accounts' lessons included.
 

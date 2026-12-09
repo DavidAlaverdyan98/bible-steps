@@ -4,6 +4,7 @@ import type { SyncEngine, SyncOutcome } from '@/data/sync';
 import { TERMS_VERSION } from '@/domain/config.ts';
 import { consentNeeded } from '@/domain/consent.ts';
 import { fromOtherAccounts } from '@/domain/ownership.ts';
+import { isUnsent } from '@/domain/preview.ts';
 import type { LocalDate } from '@/domain/time.ts';
 import { log } from '@/lib/log';
 import { ok, type Result } from '@/lib/result';
@@ -80,6 +81,16 @@ export async function acceptConsent(deps: AccountDeps): Promise<Result<SignInOut
   account.getState().consentGiven();
   await afterConsent(deps, profile.value);
   return ok('done');
+}
+
+/**
+ * D59: the unsent lessons Cancel on the checkboxes would lose (the app asks first). A brand-new
+ * account's Cancel keeps this phone's lessons (D58), so it loses none.
+ */
+export function unsavedBeforeCancel(deps: AccountDeps): number {
+  const { account, progress } = deps.stores;
+  if (account.getState().consent === 'first') return 0;
+  return progress.getState().results.filter(isUnsent).length;
 }
 
 /**

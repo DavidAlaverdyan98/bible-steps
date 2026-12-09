@@ -13,6 +13,7 @@ import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
 import type { FlowError, SignInOutcome } from './accountFlow';
+import { LoseUnsavedSheet } from './LoseUnsavedSheet';
 import { OtherAccountsLessons } from './OtherAccountsLessons';
 
 /** sign_up: after the first lesson. sign_in: from S01. consent: signed in, boxes still needed. */
@@ -32,6 +33,8 @@ export type SignUpScreenProps = {
   /** D63: unsaved lessons from other accounts on this phone, read once signed in. */
   otherAccountsLessons: () => number;
   onDeleteOtherAccountsLessons: () => void;
+  /** D59: unsent lessons Cancel on the checkboxes would lose; above 0 it asks first. */
+  unsavedBeforeCancel: () => number;
 };
 
 type Checks = { data: boolean; terms: boolean; age: boolean };
@@ -44,6 +47,7 @@ export function SignUpScreen(props: SignUpScreenProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [others, setOthers] = useState(0);
+  const [losing, setLosing] = useState(0);
   const allChecked = checks.data && checks.terms && checks.age;
   const needsChecks = mode !== 'sign_in';
 
@@ -86,10 +90,17 @@ export function SignUpScreen(props: SignUpScreenProps) {
       setBusy(false);
     }
   };
-  const cancel = async () => {
+  const cancelNow = async () => {
+    setLosing(0);
     setBusy(true);
     await props.onCancel();
     setBusy(false);
+  };
+  // D59: Cancel signs out; if that loses unsent lessons, ask first.
+  const cancel = async () => {
+    const count = props.unsavedBeforeCancel();
+    if (count > 0) setLosing(count);
+    else await cancelNow();
   };
 
   const title = {
@@ -191,6 +202,11 @@ export function SignUpScreen(props: SignUpScreenProps) {
           {error}
         </Text>
       ) : null}
+      <LoseUnsavedSheet
+        count={losing}
+        onLose={() => void cancelNow()}
+        onBack={() => setLosing(0)}
+      />
       <OtherAccountsLessons
         count={others}
         onDelete={() => {

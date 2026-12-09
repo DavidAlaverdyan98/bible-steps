@@ -8,6 +8,7 @@ import {
   cancelConsent,
   deleteOtherAccountsLessons,
   signIn,
+  unsavedBeforeCancel,
   unsavedFromOtherAccounts,
 } from '@/features/account/accountFlow';
 import { accountDeps, appleAvailable } from '@/features/account/appAccount';
@@ -57,6 +58,7 @@ export default function SignUpRoute() {
       onDeleteOtherAccountsLessons={() => {
         if (deps) deleteOtherAccountsLessons(deps);
       }}
+      unsavedBeforeCancel={() => (deps ? unsavedBeforeCancel(deps) : 0)}
     />
   );
 }

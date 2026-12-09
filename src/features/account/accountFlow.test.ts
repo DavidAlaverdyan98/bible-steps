@@ -18,6 +18,7 @@ import {
   pushProfile,
   signIn,
   signOut,
+  unsavedBeforeCancel,
   unsavedBeforeSignOut,
   unsavedFromOtherAccounts,
   type AccountDeps,
@@ -227,6 +228,19 @@ describe('account flow', () => {
     expect(stores.account.getState().consent).toBe('new_terms');
     await cancelConsent(deps);
     expect([calls.deleted, calls.signedOut]).toEqual([0, 1]);
+  });
+
+  it('D57, D59: Cancel on new terms counts the unsent lessons it would lose; a new account loses none', async () => {
+    const old = await setup({ ...consented, termsVersion: '2025-01-01' });
+    old.stores.progress.getState().addResult(fakeResult());
+    await signIn(old.deps, 'google', 'sign_in');
+    expect(unsavedBeforeCancel(old.deps)).toBe(1);
+
+    const brandNew = await setup(fresh, { onboarded: false });
+    brandNew.stores.progress.getState().addResult(fakeResult());
+    await signIn(brandNew.deps, 'google', 'sign_in');
+    expect(brandNew.stores.account.getState().consent).toBe('first');
+    expect(unsavedBeforeCancel(brandNew.deps)).toBe(0);
   });
 
   it('D57, D63: Cancel on new terms also clears the old account numbers and lessons from this phone', async () => {
