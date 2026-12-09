@@ -11,12 +11,14 @@ import {
   type Feedback,
   type SessionState,
 } from '@/domain/lessonSession.ts';
+import { visibleTo } from '@/domain/ownership.ts';
 import { displayOrder, type Random } from '@/domain/shuffle.ts';
 import type { SessionLesson, SessionResult } from '@/domain/types.ts';
 import { deviceTimeZone, now } from '@/lib/clock';
 import { newId } from '@/lib/ids';
 import { log } from '@/lib/log';
 import { moments as appMoments, type MomentResult, type Moments } from '@/lib/moments';
+import { useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 
 import { isPlayable, responseFor, type PlayableExercise } from '../exercises/choice';
@@ -101,9 +103,10 @@ export function useLessonPlayer(entry: LessonEntry, options: PlayerOptions = {})
     if (!n.ok) return;
     if (n.value.phase !== 'complete') return update(exerciseStage(n.value, random));
     const lesson = entry.lesson;
-    const isRepeat = useProgress
-      .getState()
-      .results.some((r) => r.courseId === lesson.course && r.lessonId === lesson.id);
+    // D9, D63: only this user's lessons count; one kept from another account doesn't.
+    const isRepeat = visibleTo(useProgress.getState().results, useAccount.getState().userId).some(
+      (r) => r.courseId === lesson.course && r.lessonId === lesson.id,
+    );
     const done = finish(n.value, {
       finishedAt: now().toISOString(),
       clientResultId: newId(),

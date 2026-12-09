@@ -1,8 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { getLessons, type LessonEntry } from '@/content/loader';
+import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
+import { fakeResult } from '@/state/testing';
 
 import { choiceOf, isPlayable } from '../exercises/choice';
 import { LessonPlayer, LessonUnavailable } from './LessonPlayer';
@@ -44,6 +46,7 @@ describe('LessonPlayer', () => {
     seen.length = 0;
     useProgress.setState({ results: [] });
     useSettings.setState(DEFAULT_SETTINGS);
+    useAccount.setState({ ...SIGNED_OUT });
   });
 
   it('R15, R16, D26: one wrong answer comes back at the end; exactly one result is saved', async () => {
@@ -95,6 +98,17 @@ describe('LessonPlayer', () => {
     await press('Start');
     for (const text of ['Beta', 'True', 'Red', 'False', 'Three']) await answerWith(text);
     expect(useProgress.getState().results.map((r) => r.isRepeat)).toEqual([false, true]);
+  });
+
+  it('D9, D63: a lesson kept from another account is not counted as a repeat here', async () => {
+    useAccount.setState({ ...SIGNED_OUT, userId: 'user-b', consent: 'none' });
+    useProgress.setState({
+      results: [fakeResult({ courseId: 'fake-course', lessonId: 'fc-1-01', owner: 'user-a' })],
+    });
+    await play();
+    await press('Start');
+    for (const text of ['Beta', 'True', 'Red', 'False', 'Three']) await answerWith(text);
+    expect(useProgress.getState().results.map((r) => r.isRepeat)).toEqual([false, false]);
   });
 
   it('D38: "Three in a row!" after three right answers', async () => {
