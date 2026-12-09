@@ -393,7 +393,8 @@ changes on the server.
 
 ## Delete account (from Task 2.8)
 
-Nothing to deploy: `delete-account` was deployed with Task 2.6. Reload the app.
+Deploy the new version first (Task 2.8 changed it: a user who is already gone counts as deleted):
+`npx supabase functions deploy delete-account`. Then reload the app.
 
 1. Signed in, with a lesson or two done: Me → Account → Delete account. The first sheet lists what
    is deleted; Cancel deletes nothing.

@@ -1,6 +1,7 @@
 # Step 2 log
 
-NEXT: Task 2.9 (2.1 still waits for David's development builds and the Android SHA-1)
+NEXT: David runs docs/checklists/step-2-acceptance.md (Task 2.9); the agent fixes what fails
+(2.1 still waits for David's development builds and the Android SHA-1).
 
 ## Tasks
 
@@ -331,3 +332,39 @@ logged):
   exception (reporter set to null).
 - The error after the sheet closes is announced to screen readers; list bullets are hidden from
   them; Delete account waits while sign-out is running.
+
+## 2.9 Two-phone acceptance test ★
+
+Plan approved by David. `docs/checklists/step-2-acceptance.md`: the ten checks of the step file,
+each with steps, the expected result and a box per phone, plus read-only SQL for the dashboard
+(results, streak and days, time zone changes, duplicates) and a "Problems" table.
+
+Choices:
+
+- Order: checks 1–7 and 9 on day one; 8 (time zone, the account must be a day old, D3) and 10
+  (deletion) on day two, 10 last.
+- Check 4 expects `rejected` + `future_clock` (D10 clock sanity), shown only on Me (D61). Check 6
+  uses the developer panel's test lesson to reach ten accepted lessons within an hour. Check 7
+  moves the clock back 3 days offline: `progress_only`, no stored flag (`late` isn't stored, D45).
+- No "network is back" trigger in this build (D62): every check that goes online says to pull down
+  on Home or tap Sync now.
+- Correction to the 2.8 report: `delete-account` changed in its review fixes and must be redeployed;
+  `docs/sharing.md` and the checklist's "Before you start" say so.
+
+Reviewer fixes (it confirmed the flags, the 15 s, rate and 48 h rules, the D3 24-hour rule, the SQL
+column names and every quoted text):
+
+- Code fix: a phone whose session is gone (e.g. the account was deleted on the other phone) now
+  also drops the official snapshot, so Home stops showing the deleted account's streak and lessons
+  (`checkAccountAtStart`, with a test). Its own lessons stay, as before.
+- A lesson plan for the five lessons (check 4 needs a never-done lesson to show it turning back to
+  "current"; a refused repeat stays done), and one phone only for sign-up, the time zone check and
+  deletion.
+- Check 8: one phone, at least 24 hours after the last Q3 row; the switch back to automatic shows
+  up a day later as a row with a protected date. Check 9 proves the kill landed during the sync
+  (airplane mode before reopening; the row is on the server while the phone still waits). Check 6:
+  the real button name, only accepted lessons count, and it runs last on day one.
+- Settings paths for iPhone, Pixel and Samsung; Q1 adds `is_repeat` and sorts by arrival; Q5 for
+  courses; check 10 expects streak 0 and checks the new consent date.
+
+Open until David reports: the ten checks.
