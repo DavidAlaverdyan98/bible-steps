@@ -111,3 +111,65 @@ A Google Form with a few questions is enough, for example:
 Don't ask for names or email addresses, and turn off "Collect email addresses" in the form's
 settings: faith is sensitive, so tester feedback stays anonymous and collects only what helps fix
 the app.
+
+## Development builds (from Step 2)
+
+From Step 2 the app needs native sign-in, which Expo Go can't run (D35). A **development build** is
+your own version of Expo Go with this app's native code inside. You install it once per phone and
+build again only when native code changes (a new native package, or an `app.json` change); every
+code change still reloads at once from your PC.
+
+### Android
+
+```powershell
+npx eas-cli@latest build -p android --profile development
+```
+
+Open the link it gives you on the Android phone and install the app ("Bible Steps", with a
+development menu).
+
+### iPhone (needs the Apple Developer membership)
+
+1. Register your iPhone (once):
+
+   ```powershell
+   npx eas-cli@latest device:create
+   ```
+
+   Open the link on the iPhone and install the profile it offers (Settings → Profile Downloaded →
+   Install).
+2. Build:
+
+   ```powershell
+   npx eas-cli@latest build -p ios --profile development
+   ```
+
+   EAS asks to log in to your Apple account and creates the certificates; let it.
+3. Install from the link. Then turn on **Developer Mode**: Settings → Privacy & Security →
+   Developer Mode → on, and restart the phone when asked.
+
+### Running the app
+
+```powershell
+npx expo start --dev-client
+```
+
+Open the Bible Steps development build on the phone (same Wi-Fi as the PC). It lists the server
+running on your PC; tap it, or scan the QR code with the phone's camera. Edits reload as before.
+
+### The Android SHA-1 fingerprint (for Google sign-in)
+
+Google only lets an Android app sign in if it knows the fingerprint of the key that signed it.
+After the first Android build:
+
+```powershell
+npx eas-cli@latest credentials -p android
+```
+
+Choose the `development` profile → "Keystore: Manage everything needed to build your project" (or
+just read the summary at the top) and copy the **SHA1 Fingerprint**. The same key signs the
+`preview` builds.
+
+Then in Google Cloud Console → APIs & Services → Credentials → Create credentials → OAuth client
+ID → **Android**: package name `am.david.biblesteps`, and paste the SHA-1. (Store builds signed by
+Google Play get another fingerprint; that is added in Step 5.)

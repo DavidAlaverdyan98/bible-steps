@@ -93,7 +93,7 @@ guessing from memory.
 
 | Command | What it does |
 |---|---|
-| `npx expo start` | Run the app (Expo Go in Step 1, `--dev-client` from Step 2) |
+| `npx expo start --dev-client` | Run the app in its development build (from Step 2; Step 1 used Expo Go) |
 | `npm run verify` | typecheck + lint + tests + content check; must pass before every report |
 | `npm test -- <pattern>` | Run matching tests |
 | `npm run validate:content` | Check lessons against docs/content-format.md |
