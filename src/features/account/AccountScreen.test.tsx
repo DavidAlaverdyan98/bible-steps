@@ -96,14 +96,14 @@ describe('AccountScreen (S13)', () => {
     expect(props.onDeleted).not.toHaveBeenCalled();
   });
 
-  it('R28: with the sign-in ended, it says nothing was deleted and asks to sign in again', async () => {
+  it('R28: with the sign-in ended, it says the deletion is unconfirmed and asks to sign in again', async () => {
     const props = setup(0, err({ kind: 'unauthorized' }));
     await render(<AccountScreen {...props} />);
     await userEvent.press(screen.getByRole('button', { name: 'Delete account' }));
     await userEvent.press(screen.getByRole('button', { name: 'Continue' }));
     await userEvent.press(screen.getByRole('button', { name: 'Delete forever' }));
     expect(screen.getByRole('alert')).toHaveTextContent(
-      'Your sign-in has ended, so the account was not deleted. Sign out, sign in again, then delete it.',
+      "We couldn't confirm the deletion. Sign out, sign in again, then delete your account if it's still there.",
     );
     expect(props.onDeleted).not.toHaveBeenCalled();
   });

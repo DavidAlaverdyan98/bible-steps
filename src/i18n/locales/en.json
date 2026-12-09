@@ -241,7 +241,7 @@
     "deleteFinal": "Delete forever",
     "deleteOffline": "We could not reach the server. Try again when you are online.",
     "deleteFailed": "The account could not be deleted, and nothing was changed. Please try again.",
-    "deleteSignInAgain": "Your sign-in has ended, so the account was not deleted. Sign out, sign in again, then delete it.",
+    "deleteSignInAgain": "We couldn't confirm the deletion. Sign out, sign in again, then delete your account if it's still there.",
     "otherLessons_one": "There is {{count}} unsaved lesson from another account on this phone. Delete it?",
     "otherLessons_other": "There are {{count}} unsaved lessons from another account on this phone. Delete them?",
     "otherLessonsDelete_one": "Delete it",
