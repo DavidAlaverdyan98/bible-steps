@@ -49,6 +49,12 @@ export const SyncReplySchema = z.object({
 });
 export type SyncReply = z.infer<typeof SyncReplySchema>;
 
+/** A course change sent to the enrollment function (R5). */
+export type CourseAction = 'add' | 'remove';
+/** The user's courses after a change, as in the sync state. */
+export const CoursesReplySchema = z.object({ courses: ServerStateSchema.shape.courses });
+export type ServerCourses = z.infer<typeof CoursesReplySchema>['courses'];
+
 /** The fields the sync function accepts; it refuses any other (D55). */
 export type ResultPayload = Omit<SessionResult, 'sync' | 'flags' | 'owner'>;
 export type SyncRequest = { timeZone: string; appVersion: string; results: ResultPayload[] };
@@ -70,6 +76,8 @@ export type Backend = {
   updateProfile(update: ProfileUpdate): Promise<Result<Profile, ApiError>>;
   deleteAccount(): Promise<Result<true, ApiError>>;
   sync(request: SyncRequest): Promise<Result<SyncReply, ApiError>>;
+  /** Adds a course or removes it from the user's courses (progress kept, R5). */
+  enroll(courseId: string, action: CourseAction): Promise<Result<ServerCourses, ApiError>>;
   /** After a 401: gets a new access token once. `unauthorized` if the session is gone. */
   refreshSession(): Promise<Result<true, ApiError>>;
 };

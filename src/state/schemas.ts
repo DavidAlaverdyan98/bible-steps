@@ -72,6 +72,8 @@ export const ServerStateSchema = z.object({
     z.object({
       courseId: z.string(),
       active: z.boolean(),
+      /** Missing in snapshots saved before Step 3. */
+      addedAt: z.string().optional(),
       currentLessonId: z.string().nullable(),
       completedLessonIds: z.array(z.string()),
     }),

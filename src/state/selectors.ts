@@ -108,7 +108,7 @@ export function useLessonStates(courseId: string | null): LessonWithState[] {
 }
 
 /** R4, D41: the lesson "Continue" opens, or null when the course is finished. */
-export function useNextLesson(courseId: string): LessonEntry | null {
+export function useNextLesson(courseId: string | null): LessonEntry | null {
   const lessons = useLessonStates(courseId);
   return lessons.find((l) => l.state === 'current')?.entry ?? null;
 }

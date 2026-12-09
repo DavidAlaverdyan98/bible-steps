@@ -50,6 +50,7 @@ async function setup(opts: { session?: 'ok' | 'gone' | 'offline'; profile?: Prof
     deleteAccount: () => Promise.resolve(ok(true as const)),
     sync: () => Promise.resolve(ok({ verdicts: [], state: fakeServerState({ courses: [] }) })),
     refreshSession: () => Promise.resolve(ok(true as const)),
+    enroll: () => Promise.resolve(ok([])),
   };
   const deps: AccountDeps = {
     backend,

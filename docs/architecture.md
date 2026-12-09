@@ -258,7 +258,7 @@ as parameters so they can be tested.
 | `sync` | receives results and the phone's time zone, returns verdicts and the official state | 2 (review 3, challenges 4) |
 | `update-profile` | daily goal, language, consent; username, avatar, mute (Step 4) | 2 |
 | `delete-account` | deletes all the user's data and the auth user | 2 |
-| `enrollment` | add, pause or remove a course | 3 |
+| `enrollment` | add a course, or remove it from my courses (the progress stays, R5) | 3 |
 | `friends` | invites, exact username search, requests, remove, block, report | 4 |
 | `challenges` | create, invite, join, leave | 4 |
 
@@ -279,7 +279,7 @@ type SyncResponse = {
     todayMinutes: number; goalMetToday: boolean;
     streak: { current: number; longest: number; graceDays: number };
     days: { date: string; minutes: number; goalMinutes: number; goalMet: boolean; protected: boolean }[]; // last 35
-    courses: { courseId: string; active: boolean; currentLessonId: string; completedLessonIds: string[] }[];
+    courses: { courseId: string; active: boolean; addedAt: string; currentLessonId: string; completedLessonIds: string[] }[];
     reviewDueToday?: number;          // Step 3
     challenges?: ChallengeSummary[];  // Step 4
   };

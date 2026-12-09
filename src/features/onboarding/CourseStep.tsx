@@ -45,9 +45,12 @@ export function CourseStep({ onBack, onDone }: { onBack: () => void; onDone: () 
           </Card>
         );
       })}
-      <Text color="textMuted" align="center">
-        {t('onboarding.moreCourses')}
-      </Text>
+      {/* While the catalog has one course, say more are on their way (S02). */}
+      {courses.ok && courses.value.length === 1 ? (
+        <Text color="textMuted" align="center">
+          {t('onboarding.moreCourses')}
+        </Text>
+      ) : null}
     </Screen>
   );
 }

@@ -169,24 +169,56 @@ export async function saveEnrollment(
   userId: string,
   courseId: string,
   currentLessonId: string,
+  now: string,
 ): Promise<void> {
   await tx`
-    insert into public.course_enrollment (user_id, course_id, current_lesson_id)
-    values (${userId}, ${courseId}, ${currentLessonId})
+    insert into public.course_enrollment (user_id, course_id, current_lesson_id, added_at)
+    values (${userId}, ${courseId}, ${currentLessonId}, ${now})
     on conflict (user_id, course_id) do update set current_lesson_id = excluded.current_lesson_id
      where course_enrollment.user_id = ${userId}`;
+}
+
+/**
+ * R5: adds a course, or makes a removed one active again with a new added_at (D14: "most recently
+ * added"). Its current lesson is kept when the row exists.
+ */
+export async function addEnrollment(
+  tx: Tx,
+  userId: string,
+  courseId: string,
+  currentLessonId: string,
+  now: string,
+): Promise<void> {
+  await tx`
+    insert into public.course_enrollment (user_id, course_id, current_lesson_id, added_at, active)
+    values (${userId}, ${courseId}, ${currentLessonId}, ${now}, true)
+    on conflict (user_id, course_id) do update
+      set active = true,
+          added_at = case when course_enrollment.active then course_enrollment.added_at
+                          else excluded.added_at end
+     where course_enrollment.user_id = ${userId}`;
+}
+
+/** R5: removes a course from the user's courses; the row and every result stay. */
+export async function removeEnrollment(tx: Tx, userId: string, courseId: string): Promise<void> {
+  await tx`
+    update public.course_enrollment set active = false
+     where user_id = ${userId} and course_id = ${courseId}`;
 }
 
 export async function readEnrollments(
   tx: Tx,
   userId: string,
-): Promise<{ courseId: string; active: boolean; currentLessonId: string }[]> {
-  const rows = await tx<{ course_id: string; active: boolean; current_lesson_id: string }[]>`
-    select course_id, active, current_lesson_id from public.course_enrollment
+): Promise<{ courseId: string; active: boolean; addedAt: string; currentLessonId: string }[]> {
+  const rows = await tx<
+    { course_id: string; active: boolean; added_at: Date; current_lesson_id: string }[]
+  >`
+    select course_id, active, added_at, current_lesson_id from public.course_enrollment
      where user_id = ${userId} order by added_at, course_id`;
   return rows.map((r) => ({
     courseId: r.course_id,
     active: r.active,
+    addedAt: r.added_at.toISOString(),
     currentLessonId: r.current_lesson_id,
   }));
 }

@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import { DEFAULT_GOAL, type GoalMinutes } from '@/domain/config.ts';
+import { enroll, mergeServerCourses, type ServerCourse, unenroll } from '@/domain/enrollment.ts';
 import type { LocalDate } from '@/domain/time.ts';
 import type { Lang } from '@/domain/types.ts';
 import type { KeyValue } from '@/data/keyValue';
@@ -19,8 +20,12 @@ export type SettingsActions = {
   setUiLanguage: (language: Lang) => void;
   /** R1, D1: the goal applies from `today`; a second change on the same day replaces the first. */
   setDailyGoal: (minutes: GoalMinutes, today: LocalDate) => void;
-  /** Adds a course, or makes it active again. `addedAt` is an ISO instant. */
+  /** Adds a course, or makes it active again (R5). `addedAt` is an ISO instant. */
   addCourse: (courseId: string, addedAt: string) => void;
+  /** Removes a course from my courses; its progress is kept (R5). */
+  removeCourse: (courseId: string) => void;
+  /** The server's course list, except the courses whose change isn't sent yet (R29). */
+  applyServerCourses: (courses: readonly ServerCourse[], pending: readonly string[]) => void;
   completeOnboarding: () => void;
   /** D59: back to a new install (sign-out). */
   resetAll: () => void;
@@ -111,15 +116,11 @@ export function createSettingsStore(kv: KeyValue) {
             ],
           })),
         addCourse: (courseId, addedAt) =>
-          set((s) =>
-            s.activeCourses.some((c) => c.courseId === courseId)
-              ? {
-                  activeCourses: s.activeCourses.map((c) =>
-                    c.courseId === courseId ? { ...c, active: true } : c,
-                  ),
-                }
-              : { activeCourses: [...s.activeCourses, { courseId, addedAt, active: true }] },
-          ),
+          set((s) => ({ activeCourses: enroll(s.activeCourses, courseId, addedAt) })),
+        removeCourse: (courseId) =>
+          set((s) => ({ activeCourses: unenroll(s.activeCourses, courseId) })),
+        applyServerCourses: (courses, pending) =>
+          set((s) => ({ activeCourses: mergeServerCourses(s.activeCourses, courses, pending) })),
         completeOnboarding: () => set({ onboardingDone: true }),
         resetAll: () => set({ ...DEFAULT_SETTINGS }),
       }),

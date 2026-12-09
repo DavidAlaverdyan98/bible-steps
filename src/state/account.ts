@@ -15,6 +15,8 @@ import { reportHydration } from './hydrationErrors';
    client; this store keeps what the app needs to decide screens offline. */
 
 export type ProfileChange = { dailyGoal?: GoalMinutes; uiLanguage?: Lang };
+/** A course added or removed on this phone, not yet saved on the server (R5). */
+export type CourseChange = { courseId: string; action: 'add' | 'remove' };
 
 export type AccountData = {
   userId: string | null;
@@ -23,6 +25,8 @@ export type AccountData = {
   consent: ConsentNeed | null;
   /** A goal or language change not yet saved on the server (sent at the next chance). */
   profileToSend: ProfileChange | null;
+  /** Course changes not yet saved on the server, oldest first; one per course. */
+  coursesToSend: CourseChange[];
 };
 
 export type Account = AccountData & {
@@ -30,6 +34,10 @@ export type Account = AccountData & {
   consentGiven: () => void;
   queueProfile: (change: ProfileChange) => void;
   profileSent: (sent: ProfileChange) => void;
+  /** Signed in: the last change of a course replaces an earlier one that wasn't sent. */
+  queueCourse: (change: CourseChange) => void;
+  /** Saved, or refused for good: dropped unless the course changed again meanwhile. */
+  courseSent: (sent: CourseChange) => void;
   /** Signed out: forgets the account (D59). */
   resetAll: () => void;
 };
@@ -41,6 +49,7 @@ export const SIGNED_OUT: AccountData = {
   email: null,
   consent: null,
   profileToSend: null,
+  coursesToSend: [],
 };
 
 const AccountDataSchema = z.object({
@@ -56,6 +65,10 @@ const AccountDataSchema = z.object({
       uiLanguage: z.enum(['hy', 'en']).optional(),
     })
     .nullable(),
+  // Missing in accounts saved before Step 3.
+  coursesToSend: z
+    .array(z.object({ courseId: z.string().min(1), action: z.enum(['add', 'remove']) }))
+    .default([]),
 });
 
 /** D43: a saved account that fails the check counts as signed out (the next sign-in fixes it). */
@@ -101,6 +114,23 @@ export function createAccountStore(kv: KeyValue) {
             if (left.uiLanguage === sent.uiLanguage) delete left.uiLanguage;
             return { profileToSend: Object.keys(left).length > 0 ? left : null };
           }),
+        queueCourse: (change) =>
+          set((s) =>
+            s.userId === null
+              ? s
+              : {
+                  coursesToSend: [
+                    ...s.coursesToSend.filter((c) => c.courseId !== change.courseId),
+                    change,
+                  ],
+                },
+          ),
+        courseSent: (sent) =>
+          set((s) => ({
+            coursesToSend: s.coursesToSend.filter(
+              (c) => c.courseId !== sent.courseId || c.action !== sent.action,
+            ),
+          })),
         resetAll: () => set({ ...SIGNED_OUT }),
       }),
       {
@@ -108,11 +138,12 @@ export function createAccountStore(kv: KeyValue) {
         onRehydrateStorage: reportHydration('account'),
         version: ACCOUNT_VERSION,
         storage: jsonStorage<AccountData>(kv),
-        partialize: ({ userId, email, consent, profileToSend }) => ({
+        partialize: ({ userId, email, consent, profileToSend, coursesToSend }) => ({
           userId,
           email,
           consent,
           profileToSend,
+          coursesToSend,
         }),
         merge: mergeAccount,
       },

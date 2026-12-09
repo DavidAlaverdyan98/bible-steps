@@ -11,8 +11,8 @@ async function open(kv = memoryKeyValue()) {
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const data = (s: Awaited<ReturnType<typeof open>>) => {
-  const { userId, email, consent, profileToSend } = s.getState();
-  return { userId, email, consent, profileToSend };
+  const { userId, email, consent, profileToSend, coursesToSend } = s.getState();
+  return { userId, email, consent, profileToSend, coursesToSend };
 };
 
 describe('account store', () => {
@@ -52,6 +52,35 @@ describe('account store', () => {
     store.getState().resetAll();
     await flush();
     expect(data(await open(kv))).toEqual(SIGNED_OUT);
+  });
+
+  it('R5: course changes wait while signed in, also after a restart; the last change of a course wins', async () => {
+    const kv = memoryKeyValue();
+    const store = await open(kv);
+    store.getState().queueCourse({ courseId: 'a', action: 'add' }); // signed out: ignored
+    store.getState().signedIn('user-1', null, 'none');
+    store.getState().queueCourse({ courseId: 'a', action: 'add' });
+    store.getState().queueCourse({ courseId: 'b', action: 'add' });
+    store.getState().queueCourse({ courseId: 'a', action: 'remove' });
+    await flush();
+    const again = await open(kv);
+    expect(again.getState().coursesToSend).toEqual([
+      { courseId: 'b', action: 'add' },
+      { courseId: 'a', action: 'remove' },
+    ]);
+    again.getState().courseSent({ courseId: 'a', action: 'add' }); // an older change: kept
+    again.getState().courseSent({ courseId: 'b', action: 'add' });
+    expect(again.getState().coursesToSend).toEqual([{ courseId: 'a', action: 'remove' }]);
+  });
+
+  it('an account saved before Step 3 loads with no course changes waiting', async () => {
+    const kv = memoryKeyValue({
+      account: JSON.stringify({
+        state: { userId: 'u', email: null, consent: 'none', profileToSend: null },
+        version: ACCOUNT_VERSION,
+      }),
+    });
+    expect(data(await open(kv))).toEqual({ ...SIGNED_OUT, userId: 'u', consent: 'none' });
   });
 
   it('D43: a damaged saved account counts as signed out', async () => {

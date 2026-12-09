@@ -12,6 +12,7 @@ import type { createAccountStore } from '@/state/account';
 import type { createProgressStore } from '@/state/progress';
 import type { createServerStore } from '@/state/server';
 import type { createSettingsStore } from '@/state/settings';
+import { sendLocalCourses } from '../courses/courseFlow';
 
 /* Signing in, consent and signing out (R25–R27, D18, D34, D56–D59). The server, the native sign-in
    sheets, the clock and the stores are passed in, so tests can run every path with fakes. */
@@ -128,6 +129,8 @@ async function afterConsent(
   }
   // D18: what was done before the account is sent under it, with the normal checks.
   const reply = await syncPending(deps);
+  // R5: courses added on this phone before the account go to it too.
+  if (reply.ok) await sendLocalCourses(deps, reply.value.state.courses);
   if (restoring && reply.ok) {
     const at = deps.now().toISOString();
     const courses = reply.value.state.courses.filter((c) => c.active);

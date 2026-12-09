@@ -12,6 +12,7 @@ import { deviceKeyValue } from '@/data/storage';
 import { err, ok, type Result } from '@/lib/result';
 
 import {
+  CoursesReplySchema,
   ProfileSchema,
   SyncReplySchema,
   type ApiError,
@@ -168,6 +169,10 @@ export function supabaseBackend(config: SupabaseEnv): Backend {
     async updateProfile(update) {
       const reply = await call('update-profile', update, ProfileReplySchema);
       return reply.ok ? ok(reply.value.profile) : reply;
+    },
+    async enroll(courseId, action) {
+      const reply = await call('enrollment', { courseId, action }, CoursesReplySchema);
+      return reply.ok ? ok(reply.value.courses) : reply;
     },
     async deleteAccount() {
       const reply = await call(

@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import '@/config/env';
 import { accountDeps, startSyncTriggers } from '@/features/account/appAccount';
 import { checkAccountAtStart, followProfileChanges } from '@/features/account/upkeep';
+import { followServerCourses } from '@/features/courses/courseFlow';
 import { initI18n } from '@/i18n';
 import { useHydrated } from '@/state/hydration';
 import { followSavedLanguage } from '@/state/language';
@@ -35,9 +36,11 @@ export default function RootLayout() {
     if (!deps) return;
     void checkAccountAtStart(deps);
     const stopProfile = followProfileChanges(deps);
+    const stopCourses = followServerCourses(deps);
     const stopSync = startSyncTriggers(deps);
     return () => {
       stopProfile();
+      stopCourses();
       stopSync();
     };
   }, [ready]);

@@ -20,6 +20,8 @@ export type ButtonProps = {
   fullWidth?: boolean;
   /** Spoken extra help, such as what will happen. */
   hint?: string;
+  /** What screen readers say instead of the label, when the label alone is ambiguous ("Add" on a list of courses). */
+  spokenLabel?: string;
   /** A decorative icon before the label (the label is what screen readers say). */
   icon?: IconName;
   /** E.g. for a Sheet to move screen-reader focus to this button. */
@@ -52,6 +54,7 @@ export function Button({
   loading = false,
   fullWidth = false,
   hint,
+  spokenLabel,
   icon,
   ref,
 }: ButtonProps) {
@@ -63,7 +66,7 @@ export function Button({
     <Pressable3D
       ref={ref}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={spokenLabel ?? label}
       accessibilityHint={hint}
       accessibilityState={{ disabled: inactive, busy: loading }}
       disabled={inactive}

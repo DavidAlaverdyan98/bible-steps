@@ -1,6 +1,7 @@
 import { TERMS_VERSION } from '@/domain/config.ts';
 import { consentNeeded } from '@/domain/consent.ts';
 
+import { pushCourses } from '../courses/courseFlow';
 import { endAccountHere, pushProfile, syncPending, type AccountDeps } from './accountFlow';
 
 /**
@@ -29,6 +30,7 @@ export async function checkAccountAtStart(deps: AccountDeps): Promise<void> {
   account.getState().signedIn(user.userId, user.email, need);
   if (need !== 'none') return;
   await pushProfile(deps);
+  await pushCourses(deps);
   await syncPending(deps);
 }
 

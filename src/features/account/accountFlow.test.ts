@@ -59,6 +59,7 @@ function fakeBackend(profile: Profile, opts: FakeOpts = {}) {
     syncs: [] as SyncRequest[],
     deleted: 0,
     signedOut: 0,
+    enrolls: [] as [string, string][],
   };
   let held = { ...profile };
   const backend: Backend = {
@@ -97,6 +98,11 @@ function fakeBackend(profile: Profile, opts: FakeOpts = {}) {
       }
       if (opts.offline) return Promise.resolve(err({ kind: 'offline' as const }));
       return Promise.resolve(ok(true as const));
+    },
+    enroll: (courseId, action) => {
+      calls.enrolls.push([courseId, action]);
+      if (opts.offline) return Promise.resolve(err({ kind: 'offline' as const }));
+      return Promise.resolve(ok([]));
     },
     sync: (request) => {
       calls.syncs.push(request);
@@ -220,6 +226,16 @@ describe('account flow', () => {
     expect(await acceptConsent(deps)).toEqual(ok('done'));
     expect(calls.updates).toEqual([{ acceptConsent: true, dailyGoal: 20, uiLanguage: 'en' }]);
     expect(calls.syncs).toHaveLength(1);
+  });
+
+  it('R5, D18: courses added on this phone before sign-up are sent to the new account', async () => {
+    const { deps, stores, calls } = await setup(fresh);
+    stores.settings.getState().addCourse('deeper-bible', AT);
+    stores.settings.getState().addCourse('apologetics', AT);
+    stores.settings.getState().removeCourse('apologetics');
+    expect(await signIn(deps, 'apple', 'sign_up')).toEqual(ok('done'));
+    // Simple Bible is on the server already (the fake sync says so); a removed course isn't sent.
+    expect(calls.enrolls).toEqual([['deeper-bible', 'add']]);
   });
 
   it('D57: Cancel on new terms only signs out; nothing is deleted', async () => {

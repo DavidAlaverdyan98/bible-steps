@@ -1,11 +1,11 @@
 # Step 3 log
 
-NEXT: Task 3.2
+NEXT: Task 3.3
 
 ## Tasks
 
 - [x] 3.1 Match pairs, put events in order, fill the gap
-- [ ] 3.2 Course catalog and several courses
+- [x] 3.2 Course catalog and several courses
 - [ ] 3.3 One daily goal across courses
 - [ ] 3.4 Review queue and Practice ★
 - [ ] 3.5 Lessons downloaded as packs ★
@@ -60,3 +60,29 @@ Done. Choices made:
 - New design component `Tile` (added to docs/design.md).
 
 Questions for David: none.
+
+## 3.2 Course catalog and several courses
+
+Done. Choices made:
+
+- **Remove = pause.** `docs/architecture.md` said "add, pause or remove"; since removing already
+  keeps the progress (R5), there is one action, "Remove from my courses" (`active = false`). The
+  architecture table now says so.
+- **Adding a course again makes it "the most recently added"** (its `added_at` is set again, D14).
+  Adding a course that is already active changes nothing.
+- **Signed in, a change is a preview first**, queued in the account store (`coursesToSend`, one per
+  course, the last change wins) and sent to `enrollment`; the server's list then wins (R29),
+  except for changes still waiting. Each new sync snapshot brings changes made on the other phone.
+  Courses added before sign-up are sent right after it (D18).
+- **Home's course switcher** (tap the course name) lists the active courses and "All courses"; the
+  choice lasts until the app closes. With every course removed, Home says "Pick a course to keep
+  learning." and links to Courses.
+- **Starting a lesson of a course not in my courses adds it** (R3: every course is open).
+- `sync` now returns each course's `addedAt` (needed for D14 in Task 3.3).
+- Only Simple Bible exists in `content/` (Deeper Bible and Apologetics are David's content work),
+  so the Courses tab shows one card until they are added; the tests use two made-up courses.
+- The Armenian strings of Task 3.1 used the informal "you"; the app uses the formal one, so they
+  were changed (Լրացրեք, ընտրեք, Հպեք…).
+
+Deploy (David): `npx supabase functions deploy enrollment` and `npx supabase functions deploy sync`
+on the dev project. No migration.

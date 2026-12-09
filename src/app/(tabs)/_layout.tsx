@@ -8,7 +8,7 @@ import { useSettings } from '@/state/settings';
 import { useTheme } from '@/ui/theme';
 import { fontFamily } from '@/ui/tokens';
 
-/** Home and Me (Courses arrives in Step 3, Friends in Step 4). New users go to onboarding first. */
+/** Home, Courses and Me (Friends arrives in Step 4). New users go to onboarding first. */
 export default function TabsLayout() {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -37,6 +37,15 @@ export default function TabsLayout() {
           title: t('tabs.home'),
           tabBarIcon: ({ focused, size }) => (
             <Ionicons name="home" color={iconColor(focused)} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="courses"
+        options={{
+          title: t('tabs.courses'),
+          tabBarIcon: ({ focused, size }) => (
+            <Ionicons name="library" color={iconColor(focused)} size={size} />
           ),
         }}
       />

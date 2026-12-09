@@ -82,6 +82,7 @@ export type SyncResponse = {
     courses: {
       courseId: string;
       active: boolean;
+      addedAt: string;
       currentLessonId: string;
       completedLessonIds: string[];
     }[];

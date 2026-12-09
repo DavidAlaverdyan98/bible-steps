@@ -454,7 +454,8 @@
   "functions": {
     "sync": { "verify_jwt": false },
     "update-profile": { "verify_jwt": false },
-    "delete-account": { "verify_jwt": false }
+    "delete-account": { "verify_jwt": false },
+    "enrollment": { "verify_jwt": false }
   },
 
   "edge_runtime": {

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getCourses } from '@/content/loader';
-import { useCurrentCourseId } from '@/state/course';
+import { useActiveCourseIds, useCourseChoice, useCurrentCourseId } from '@/state/course';
 import {
   useContentLanguage,
   useFirstDay,
@@ -19,18 +19,22 @@ import { Screen } from '@/ui/Screen';
 import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
-import { courseColorId, radius, spacing } from '@/ui/tokens';
+import { courseColorId, radius, sizes, spacing } from '@/ui/tokens';
 
 import { CoursePath } from './CoursePath';
+import { CourseSwitcher } from './CourseSwitcher';
 import { StoneSheet } from './StoneSheet';
 import { TodayCard } from './TodayCard';
 
-/** S04: the course, the streak, today's ring, Continue and the path (R4, R8, R10). */
+/** S04: the course, the streak, today's ring, Continue and the path (R4, R8, R9, R10). */
 export function HomeScreen({
   onOpenLesson,
+  onOpenCourses,
   onRefresh,
 }: {
   onOpenLesson: (lessonId: string) => void;
+  /** The Courses tab (S14). */
+  onOpenCourses: () => void;
   /** Signed in: pull down to sync now (docs/architecture.md, "The phone's sync engine"). */
   onRefresh?: (() => Promise<unknown>) | undefined;
 }) {
@@ -56,8 +60,12 @@ export function HomeScreen({
       }
     : undefined;
   const [stone, setStone] = useState<LessonWithState | null>(null);
+  const [switching, setSwitching] = useState(false);
+  const activeIds = useActiveCourseIds();
+  const choose = useCourseChoice((s) => s.choose);
   const next = lessons.find((l) => l.state === 'current')?.entry.lesson;
-  const color = colorsOf(courseColorId(courseId));
+  const color = colorsOf(courseColorId(courseId ?? ''));
+  const title = course?.title[lang] ?? '';
 
   const open = (lessonId: string) => {
     setStone(null);
@@ -68,15 +76,33 @@ export function HomeScreen({
     <>
       <Screen scroll refresh={refresh}>
         <View style={styles.top}>
-          <View style={[styles.chip, { backgroundColor: color.fill }]}>
-            <Text variant="label" color={{ value: color.label }}>
-              {course?.title[lang] ?? ''}
-            </Text>
-          </View>
+          {course ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('home.switchCourse', { course: title })}
+              onPress={() => setSwitching(true)}
+              style={({ pressed }) => [
+                styles.chip,
+                { backgroundColor: color.fill },
+                pressed && styles.pressed,
+              ]}
+            >
+              <Text variant="label" color={{ value: color.label }}>
+                {title}
+              </Text>
+            </Pressable>
+          ) : (
+            <View />
+          )}
           <StreakChip days={streak.current} />
         </View>
         <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
-        {next ? (
+        {courseId === null ? (
+          <Card>
+            <Text align="center">{t('home.noCourse')}</Text>
+            <Button label={t('home.seeCourses')} onPress={onOpenCourses} fullWidth />
+          </Card>
+        ) : next ? (
           <Button
             label={t('home.continue', { title: next.title })}
             onPress={() => open(next.id)}
@@ -95,11 +121,32 @@ export function HomeScreen({
         ) : null}
       </Screen>
       <StoneSheet stone={stone} onStart={open} onClose={() => setStone(null)} />
+      <CourseSwitcher
+        visible={switching}
+        courseIds={activeIds}
+        currentId={courseId}
+        onChoose={(id) => {
+          choose(id);
+          setSwitching(false);
+        }}
+        onAllCourses={() => {
+          setSwitching(false);
+          onOpenCourses();
+        }}
+        onClose={() => setSwitching(false)}
+      />
     </>
   );
 }
 
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  chip: { borderRadius: radius.round, paddingHorizontal: spacing.l, paddingVertical: spacing.s },
+  chip: {
+    borderRadius: radius.round,
+    paddingHorizontal: spacing.l,
+    paddingVertical: spacing.s,
+    minHeight: sizes.touchTarget,
+    justifyContent: 'center',
+  },
+  pressed: { opacity: 0.8 },
 });

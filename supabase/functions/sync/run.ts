@@ -153,7 +153,7 @@ export async function runSync(
       .map((l) => l.lessonId);
     const done = completedNow.filter((c) => c.courseId === courseId).map((c) => c.lessonId);
     const current = highestUnlockedId(ordered, done);
-    if (current) await store.saveEnrollment(tx, userId, courseId, current);
+    if (current) await store.saveEnrollment(tx, userId, courseId, current, now);
   }
 
   // 6. Rebuild the touched days (D1, D49, D53) and replay the streak (D4).

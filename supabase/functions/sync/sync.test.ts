@@ -66,6 +66,7 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
           {
             courseId: 'fn-test',
             active: true,
+            addedAt: NOW,
             currentLessonId: lessonId(2),
             completedLessonIds: [lessonId(1)],
           },

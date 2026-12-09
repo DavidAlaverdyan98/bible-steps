@@ -81,7 +81,13 @@
     "allDone": "You've finished every lesson for now. New ones are coming.",
     "noLessons": "The first lessons of this course are on their way.",
     "start": "Start",
-    "repeat": "Repeat"
+    "repeat": "Repeat",
+    "switchCourse": "{{course}}. Switch course",
+    "yourCourses": "Your courses",
+    "current": "{{course}}, shown now",
+    "allCourses": "All courses",
+    "noCourse": "Pick a course to keep learning.",
+    "seeCourses": "See courses"
   },
   "dev": {
     "title": "Component gallery",
@@ -205,7 +211,8 @@
   },
   "tabs": {
     "home": "Home",
-    "me": "Me"
+    "me": "Me",
+    "courses": "Courses"
   },
   "me": {
     "title": "Me",
@@ -285,5 +292,21 @@
     "otherLessonsDelete_other": "Delete them",
     "otherLessonsKeep_one": "Keep it",
     "otherLessonsKeep_other": "Keep them"
+  },
+  "courses": {
+    "title": "Courses",
+    "add": "Add",
+    "addThis": "Add this course",
+    "continue": "Continue",
+    "remove": "Remove from my courses",
+    "removeHint": "Your progress is kept.",
+    "levels_one": "{{count}} level",
+    "levels_other": "{{count}} levels",
+    "progress": "{{done}} of {{total}} lessons done",
+    "back": "Back",
+    "notFound": "This course is not available.",
+    "addLabel": "Add {{course}}",
+    "continueLabel": "Continue {{course}}",
+    "removeLabel": "Remove {{course}} from my courses"
   }
 }
