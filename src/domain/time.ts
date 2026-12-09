@@ -80,13 +80,25 @@ export function msUntilLocalMidnight(instantIso: string, timeZone: string): numb
   return w ? MS_PER_DAY - w.ms : null;
 }
 
-/** Days since 1970-01-01 for a calendar date; a plain day count, with no time zone involved. */
-function dayNumber(date: LocalDate): number {
-  const [y, m, d] = date.split('-').map(Number) as [number, number, number];
-  return Date.UTC(y, m - 1, d) / MS_PER_DAY;
+/** Days since 1970-01-01 for a calendar date; a plain day count, with no time zone involved.
+    Fast date arithmetic for long replays (D4). */
+export function dayNumber(date: LocalDate): number {
+  // Reads the digits directly and uses integer arithmetic ("days from civil", H. Hinnant): no
+  // strings or Dates are made, which keeps a 2,000-day replay fast.
+  const digit = (i: number) => date.charCodeAt(i) - 48;
+  const year = digit(0) * 1000 + digit(1) * 100 + digit(2) * 10 + digit(3);
+  const month = digit(5) * 10 + digit(6);
+  const day = digit(8) * 10 + digit(9);
+  const y = month <= 2 ? year - 1 : year; // Years start in March here, so leap days come last.
+  const era = Math.floor(y / 400);
+  const yearOfEra = y - era * 400;
+  const dayOfYear = Math.floor((153 * ((month + 9) % 12) + 2) / 5) + day - 1;
+  const dayOfEra =
+    yearOfEra * 365 + Math.floor(yearOfEra / 4) - Math.floor(yearOfEra / 100) + dayOfYear;
+  return era * 146_097 + dayOfEra - 719_468;
 }
 
-function fromDayNumber(n: number): LocalDate {
+export function fromDayNumber(n: number): LocalDate {
   return new Date(n * MS_PER_DAY).toISOString().slice(0, 10) as LocalDate;
 }
 

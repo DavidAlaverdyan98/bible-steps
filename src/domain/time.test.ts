@@ -3,7 +3,9 @@ import * as fc from 'fast-check';
 import {
   addDays,
   compareLocalDate,
+  dayNumber,
   diffDays,
+  fromDayNumber,
   localDate,
   localDateFor,
   msUntilLocalMidnight,
@@ -100,6 +102,25 @@ describe('date arithmetic', () => {
         expect(addDays(addDays(date, n), -n)).toBe(date);
       }),
     );
+  });
+
+  it('D2: property: dayNumber agrees with the calendar (Date.UTC) and fromDayNumber undoes it', () => {
+    fc.assert(
+      fc.property(
+        fc.date({ min: new Date('1900-01-01'), max: new Date('2399-12-31'), noInvalidDate: true }),
+        (instant) => {
+          const date = localDate(instant.toISOString().slice(0, 10));
+          const expected =
+            Date.UTC(instant.getUTCFullYear(), instant.getUTCMonth(), instant.getUTCDate()) /
+            86_400_000;
+          expect(dayNumber(date)).toBe(expected);
+          expect(fromDayNumber(dayNumber(date))).toBe(date);
+        },
+      ),
+    );
+    expect(dayNumber(localDate('1970-01-01'))).toBe(0);
+    expect(dayNumber(localDate('2000-02-29'))).toBe(11_016);
+    expect(dayNumber(localDate('2100-03-01')) - dayNumber(localDate('2100-02-28'))).toBe(1);
   });
 
   it('D2: property: diffDays(d, addDays(d, n)) = n', () => {

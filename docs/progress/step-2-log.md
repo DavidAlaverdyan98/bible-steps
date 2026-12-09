@@ -1,12 +1,12 @@
 # Step 2 log
 
-NEXT: Task 2.3 (2.1 still waits for David's development builds and the Android SHA-1)
+NEXT: Task 2.4 (2.1 still waits for David's development builds and the Android SHA-1)
 
 ## Tasks
 
 - [ ] 2.1 Development builds
 - [x] 2.2 Supabase: local setup, tables, security and tests ★
-- [ ] 2.3 Server rules in the domain ★
+- [x] 2.3 Server rules in the domain ★
 - [ ] 2.4 Lesson catalog on the server
 - [ ] 2.5 The sync function ★★
 - [ ] 2.6 Sign in with Apple and Google, consent, profile ★
@@ -71,3 +71,38 @@ Choices:
 
 For David: link `bible-steps-dev` when ready (docs/sharing.md, "The Supabase database"). Pushing
 the migration to the cloud isn't needed until a later task uses it there.
+
+## 2.3 Server rules in the domain ★
+
+Plan approved by David with answers recorded as D45–D50 (Dec 9, 2026): `late` is a verdict flag but
+not a review flag (D45); an unknown lesson is `rejected` with `unknown_lesson`, and the catalog is
+published before lessons ship (D46, added to Task 2.4 item 3 and Task 6.4); no enrollment means
+only the first lesson is unlocked (D47); a batch is judged oldest first and each completed lesson
+unlocks the next before the next result (D48); official days use each result's stored date (D49);
+protected-date details (D50).
+
+Choices:
+
+- `computeStreak` returns a `Result` with a typed `duplicate_date` error in both modes. The Step 1
+  test "duplicates are fine" now expects that error (the task asks for it); the phone can't hit it,
+  because `dayRecords` gives one record per day.
+- The replay visits only recorded days and treats gaps as runs of missed days; `dayNumber` in
+  `time.ts` is now integer arithmetic. 2,000 days: about 1 ms (tsx), under 5 ms in Jest with
+  coverage. The timing test takes the best of 5 batches of 10 replays (the test clock is coarse and
+  other test files share the CPU).
+- `judgeResult` checks in this order: future clock and unknown/locked lesson (`rejected`), then
+  too fast, hourly limit and 48 hours (`progress_only`). Boundaries: exactly 5 minutes ahead,
+  exactly 48 hours old and exactly 15 s per exercise all still count. The hourly window is the 60
+  minutes up to and including this result's finish time.
+- The server decides `isRepeat` from completed lessons, never from the phone. `Verdict` gains
+  `isRepeat` (architecture updated). Practice minutes are `ceil(items / 3)` (D8).
+- `judgeBatch` also judges a `clientResultId` sent twice in one batch only once (D13).
+- `sync:domain` / `check:domain`: copies are committed; `verify` fails if any copy differs or is
+  extra.
+- Reviewer: one blocker, decided by David as D51 (the hourly limit counts the result itself, per
+  R30; the code already did this). David also chose D52 (an unreadable time rejects only that
+  result, flag `invalid_time`). Should-fix items done: tests for the rate window's edges (exactly
+  60 minutes; results finished later don't count), Task 6.4 now publishes the catalog first, the
+  `dailyActivity` signature fixed in the step and architecture. Nits done: an unreadable
+  `lastChangedAt` no longer blocks changes; a protected date while the streak is 0 doesn't start
+  the 7 days (D50 updated); generated copies are in `.prettierignore`.

@@ -1,7 +1,9 @@
-import { compareLocalDate, diffDays, type LocalDate } from './time.ts';
+import { GRACE_EARN_EVERY, MAX_GRACE_DAYS, PROTECTED_DATE_EVERY_DAYS } from './config.ts';
+import { err, ok, type Result } from './result.ts';
+import { dayNumber, fromDayNumber, type LocalDate } from './time.ts';
 
-/* The streak as a replay of the days (R10, D4). Grace days and protected dates arrive in Step 2;
-   the shape is already the final one. */
+/* The streak as a replay of the days (R10, D4). The server replays with grace days and protected
+   dates (R11–R13, D3, D5, D6, D50); the phone before sign-in replays without them (Step 1). */
 
 export type DayRecord = { date: LocalDate; goalMet: boolean; protected?: boolean };
 
@@ -9,39 +11,93 @@ export type StreakState = {
   current: number;
   longest: number;
   lastGoalDate: LocalDate | null;
-  /** Always 0 and [] in Step 1. */
+  /** Grace days held now (0 without grace days). */
   graceDays: number;
+  /** Missed days a grace day covered, oldest first. */
   graceUsedOn: LocalDate[];
 };
 
+export type StreakError = { kind: 'duplicate_date'; date: LocalDate };
+
 /**
- * A day counts when its goal was met. Today never breaks the streak before it has ended; any
- * earlier day without its goal sets the streak to 0. Days after `today` are ignored.
+ * Replays every calendar day from the first goal-met day to `today`:
+ * - goal met: the streak grows; at each multiple of 7 a grace day is earned, up to 2 (D6);
+ * - today, not met yet: nothing (D5: today is never missed before it has ended);
+ * - a protected date, not met: nothing (D3), at most one per 7 days (D50);
+ * - any other day: a grace day covers it, keeping the streak without growing it (D5);
+ *   with none left (or without grace days) the streak goes back to 0 (R11).
+ * Days after `today` are ignored. Two records for one date are an error.
  */
 export function computeStreak(
   days: readonly DayRecord[],
   today: LocalDate,
-  _opts: { graceDays: false },
-): StreakState {
-  const metDates = [
-    ...new Set(
-      days.filter((d) => d.goalMet && compareLocalDate(d.date, today) <= 0).map((d) => d.date),
-    ),
-  ].sort(compareLocalDate);
-
-  let longest = 0;
-  let run = 0;
-  let previous: LocalDate | null = null;
-  for (const date of metDates) {
-    run = previous !== null && diffDays(previous, date) === 1 ? run + 1 : 1;
-    longest = Math.max(longest, run);
-    previous = date;
+  opts: { graceDays: boolean },
+): Result<StreakState, StreakError> {
+  const seen = new Set<LocalDate>();
+  for (const day of days) {
+    if (seen.has(day.date)) return err({ kind: 'duplicate_date', date: day.date });
+    seen.add(day.date);
   }
 
-  const lastGoalDate = metDates.at(-1) ?? null;
-  // The run that ends today, or yesterday when today's goal isn't met yet.
-  const alive = lastGoalDate !== null && diffDays(lastGoalDate, today) <= 1;
-  const current = alive ? run : 0;
+  // Work on day numbers: one date parse per record keeps 2,000 days well under 5 ms (D4).
+  const todayN = dayNumber(today);
+  const sorted = days.map((day) => ({ day, n: dayNumber(day.date) })).filter((x) => x.n <= todayN);
+  // Day records usually arrive oldest first (dailyActivity); sort only when they don't.
+  if (sorted.some((x, i) => i > 0 && x.n < (sorted[i - 1]?.n ?? x.n))) {
+    sorted.sort((a, b) => a.n - b.n);
+  }
+  const firstMet = sorted.findIndex((x) => x.day.goalMet);
 
-  return { current, longest, lastGoalDate, graceDays: 0, graceUsedOn: [] };
+  const state: StreakState = {
+    current: 0,
+    longest: 0,
+    lastGoalDate: null,
+    graceDays: 0,
+    graceUsedOn: [],
+  };
+  if (firstMet === -1) return ok(state);
+
+  /** Days `from` … `to` (inclusive, before today) are missed. */
+  const missRun = (from: number, to: number) => {
+    for (let n = from; n <= to; n++) {
+      if (state.graceDays > 0 && state.current > 0) {
+        state.graceDays -= 1;
+        state.graceUsedOn.push(fromDayNumber(n));
+      } else {
+        state.current = 0;
+        return; // The rest of the run can't change anything more.
+      }
+    }
+  };
+
+  // Only recorded days are visited; the gaps between them are runs of missed days.
+  let lastProtected: number | null = null;
+  let previous: number | null = null;
+  for (const { day, n } of sorted.slice(firstMet)) {
+    if (previous !== null) missRun(previous + 1, n - 1);
+    previous = n;
+
+    if (day.goalMet) {
+      state.current += 1;
+      state.longest = Math.max(state.longest, state.current);
+      state.lastGoalDate = day.date;
+      if (opts.graceDays && state.current % GRACE_EARN_EVERY === 0) {
+        state.graceDays = Math.min(MAX_GRACE_DAYS, state.graceDays + 1);
+      }
+    } else if (n === todayN) {
+      // Not over yet.
+    } else if (
+      opts.graceDays &&
+      day.protected === true &&
+      state.current > 0 && // with no streak there is nothing to protect (D50)
+      (lastProtected === null || n - lastProtected >= PROTECTED_DATE_EVERY_DAYS)
+    ) {
+      lastProtected = n;
+    } else {
+      missRun(n, n);
+    }
+  }
+  // Days after the last record, up to yesterday (today is never missed).
+  if (previous !== null) missRun(previous + 1, todayN - 1);
+  return ok(state);
 }

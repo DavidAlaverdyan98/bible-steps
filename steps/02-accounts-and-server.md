@@ -113,8 +113,9 @@ All in `src/domain/`, tests first:
    protected date (R32, D3).
 3. `serverChecks.ts`: `judgeResult(input)` → `Verdict` per D9–D12: unlocked, duration, rate, clock
    sanity, the 48-hour window, repeats. One named test per path.
-4. `dailyGoal.ts`: `dailyActivity(acceptedResults, goalHistory, timeZone)` → day records with minutes,
-   goal and goal met.
+4. `dailyGoal.ts`: `dailyActivity(acceptedResults, goalHistory, protectedDates)` → day records with
+   minutes, goal, goal met and protected. Each result counts on its stored `local_date`, never
+   recomputed (D49).
 5. `scripts/sync-domain.ts` (`npm run sync:domain`): copies `src/domain` into
    `supabase/functions/_shared/domain/` with a "GENERATED – do not edit" header; `check:domain` joins
    `npm run verify` and fails if the copies differ (D23).
@@ -136,6 +137,9 @@ What to build:
 2. It reads the Supabase URL and secret key from `.env.server.local`, never from `EXPO_PUBLIC_*`, and
    refuses to run if the key is missing. It prints what it will change and asks for confirmation for
    `dev` and `prod`.
+3. In `docs/sharing.md`, add "publish the catalog first" to the build and update steps: a build
+   or update that ships new lessons goes out only after `catalog:publish` for that target, or the
+   server rejects those results as `unknown_lesson` (D46).
 
 Done when:
 

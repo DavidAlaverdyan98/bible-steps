@@ -154,11 +154,11 @@ pending; the phone keeps 60 days of synced results and prunes older ones (the se
 | `grading.ts` | `grade(exercise, response)` for all five types | R15 | 1 |
 | `shuffle.ts` | `displayOrder(exercise, random)` | D33 | 1 |
 | `lessonSession.ts` | `start`, `answer`, `next`, `progress`, `finish` | R8, R15, R16, D26 | 1 |
-| `dailyGoal.ts` | `dailyTotals`, `goalFor`, `goalMet`; `splitGoal`, `suggestCourse` | R7–R9, D14 | 1, 3 |
-| `streak.ts` | `computeStreak(days, today)`; grace days and protected dates | R10–R13, D4–D6 | 1, 2 |
+| `dailyGoal.ts` | `dailyTotals`, `goalFor`, `goalMet`; `dailyActivity` (server days); `splitGoal`, `suggestCourse` | R7–R9, D14, D49 | 1, 2, 3 |
+| `streak.ts` | `computeStreak(days, today, { graceDays })` → `Result`; grace days and protected dates | R10–R13, D3–D6, D50 | 1, 2 |
 | `unlock.ts` | `lessonStates`, `nextLessonId` | R4, D16 | 1 |
 | `timeZone.ts` | `applyTimeZoneReport(saved, lastChangedAt, reported, now)` | R13, R32, D3 | 2 |
-| `serverChecks.ts` | `judgeResult(input)` → accepted, progress_only or rejected, with flags | R30–R33, D9–D12 | 2 |
+| `serverChecks.ts` | `judgeResult(result, context)` → accepted, progress_only or rejected, with flags; `judgeBatch` (oldest first); `flagsForReview` | R30–R33, D9–D12, D45–D48, D51, D52 | 2 |
 | `review.ts` | `afterLessonAnswer`, `afterPracticeAnswer`, `dueItems`, `practiceSize`, `practiceMinutes` | R16–R20, D8, D15 | 3 |
 | `reminders.ts` | `reminderSchedule(now, settings, goalMetToday)` → next 7 reminders | R21 | 3 |
 | `username.ts` | `checkUsername(name, lists)` | R37, D19 | 4 |
@@ -170,15 +170,20 @@ Key shapes:
 type DayRecord = { date: LocalDate; goalMet: boolean; protected?: boolean };
 type StreakState = {
   current: number; longest: number; lastGoalDate: LocalDate | null;
-  graceDays: number; graceUsedOn: LocalDate[];       // always 0 and [] in Step 1
+  graceDays: number; graceUsedOn: LocalDate[];       // 0 and [] without grace days (the phone, Step 1)
 };
-function computeStreak(days: DayRecord[], today: LocalDate, opts: { graceDays: boolean }): StreakState;
+function computeStreak(days: DayRecord[], today: LocalDate, opts: { graceDays: boolean }):
+  Result<StreakState, { kind: 'duplicate_date'; date: LocalDate }>;
 
 type Verdict = {
   status: 'accepted' | 'progress_only' | 'rejected';
-  flags: ('too_fast' | 'rate_limit' | 'locked' | 'future_clock' | 'late')[];
-  localDate: LocalDate; minutes: number; countsForChallenge: boolean;
+  flags: ('future_clock' | 'invalid_time' | 'locked' | 'unknown_lesson' | 'too_fast' | 'rate_limit' | 'late')[];  // D45, D46, D52
+  localDate: LocalDate; minutes: number; isRepeat: boolean; countsForChallenge: boolean;
 };
+
+// D49: days come from each result's stored local date, never recomputed in today's time zone.
+function dailyActivity(accepted: { localDate: LocalDate; minutes: number }[], goalHistory: GoalChange[],
+  protectedDates: Iterable<LocalDate>): (DayRecord & { minutes: number; goalMinutes: number; protected: boolean })[];
 ```
 
 ### One lesson, step by step

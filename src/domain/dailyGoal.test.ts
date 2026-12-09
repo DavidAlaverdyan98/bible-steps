@@ -1,5 +1,12 @@
 import { DEFAULT_GOAL } from './config.ts';
-import { dailyTotals, dayRecords, goalFor, goalMet, type GoalChange } from './dailyGoal.ts';
+import {
+  dailyActivity,
+  dailyTotals,
+  dayRecords,
+  goalFor,
+  goalMet,
+  type GoalChange,
+} from './dailyGoal.ts';
 import { localDate as d } from './time.ts';
 
 const r = (date: string, estMinutes: number, isRepeat = false) => ({
@@ -71,5 +78,56 @@ describe('daily goal', () => {
     expect(dayRecords([r('2027-01-12', 5), r('2027-01-12', 5)], history)).toEqual([
       { date: '2027-01-12', goalMet: true },
     ]);
+  });
+});
+
+describe('dailyActivity (the server, Step 2)', () => {
+  const accepted = (date: string, minutes: number) => ({ localDate: d(date), minutes });
+  const goals: GoalChange[] = [
+    { from: d('2027-01-01'), minutes: 10 },
+    { from: d('2027-01-12'), minutes: 5 },
+  ];
+
+  it('R29, D7: one record per day from the server minutes, oldest first', () => {
+    expect(
+      dailyActivity(
+        [accepted('2027-01-12', 4), accepted('2027-01-11', 6), accepted('2027-01-11', 4)],
+        goals,
+        [],
+      ),
+    ).toEqual([
+      { date: '2027-01-11', minutes: 10, goalMinutes: 10, goalMet: true, protected: false },
+      { date: '2027-01-12', minutes: 4, goalMinutes: 5, goalMet: false, protected: false },
+    ]);
+  });
+
+  it('D1: each day keeps the goal that applied on it', () => {
+    const days = dailyActivity([accepted('2027-01-11', 5), accepted('2027-01-12', 5)], goals, []);
+    expect(days.map((x) => [x.goalMinutes, x.goalMet])).toEqual([
+      [10, false],
+      [5, true],
+    ]);
+  });
+
+  it('D49: a result counts on its stored date, whatever the time zone is now', () => {
+    // No time zone is involved: the date was fixed when the result was judged (D12).
+    expect(dailyActivity([accepted('2027-01-11', 10)], goals, [])[0]?.date).toBe('2027-01-11');
+  });
+
+  it('D3: a protected date gets a record even with no minutes, so the replay sees it', () => {
+    expect(
+      dailyActivity([accepted('2027-01-12', 5)], goals, [d('2027-01-13'), d('2027-01-12')]),
+    ).toEqual([
+      { date: '2027-01-12', minutes: 5, goalMinutes: 5, goalMet: true, protected: true },
+      { date: '2027-01-13', minutes: 0, goalMinutes: 5, goalMet: false, protected: true },
+    ]);
+  });
+
+  it('R10, D4: its records are valid streak input (no duplicate dates)', () => {
+    const days = dailyActivity([accepted('2027-01-12', 5), accepted('2027-01-12', 5)], goals, [
+      d('2027-01-12'),
+      d('2027-01-12'),
+    ]);
+    expect(days).toHaveLength(1);
   });
 });

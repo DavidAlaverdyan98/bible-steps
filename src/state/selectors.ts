@@ -43,10 +43,13 @@ export function useStreak(): StreakState {
   const today = useToday();
   const results = useProgress((s) => s.results);
   const history = useSettings((s) => s.goalHistory);
-  return useMemo(
-    () => computeStreak(dayRecords(results, history), today, { graceDays: false }),
-    [results, history, today],
-  );
+  return useMemo(() => {
+    // dayRecords gives one record per day, so the duplicate-date error can't happen here.
+    const r = computeStreak(dayRecords(results, history), today, { graceDays: false });
+    if (r.ok) return r.value;
+    log.warn(`Streak not computed: ${r.error.kind}`);
+    return { current: 0, longest: 0, lastGoalDate: null, graceDays: 0, graceUsedOn: [] };
+  }, [results, history, today]);
 }
 
 /** The language lessons are shown in: the app's language (R1). */

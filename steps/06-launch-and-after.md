@@ -69,8 +69,10 @@ Done when:
 ### Task 6.4 — Publish lessons with one command ★
 
 What to build: `npm run content:release -- --target prod`: validate on the production channel →
-build packs → upload → publish the catalog. A dry run first that prints every change; it stops on any
-error and never removes a published pack that phones may still use.
+publish the catalog → build packs → upload. A dry run first that prints every change; it stops on any
+error and never removes a published pack that phones may still use. The catalog is always published
+before a build or pack that ships its lessons, which is why it comes first here; otherwise the server
+rejects those results as `unknown_lesson` (D46).
 
 Done when:
 

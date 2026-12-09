@@ -160,6 +160,52 @@ crash the app. A missing or bad `EXPO_PUBLIC_FEEDBACK_URL` (not an `https://` li
 (production before any lesson is approved) shows "The first lessons of this course are on their
 way" on Home instead of "all done".
 
+**D45 — The `late` flag (D12)** · `CONFIRMED` (Dec 9, 2026)
+A result older than 48 hours gets `late` in its verdict's flags, so the phone can say why it added no
+minutes. `late` is not a review flag: `sync` doesn't store it in `lesson_results.flags`, so the
+developer review shows only suspicious results (`flagsForReview` in `src/domain/serverChecks.ts`).
+
+**D46 — A lesson the server's catalog doesn't know** · `CONFIRMED` (Dec 9, 2026)
+A lesson result whose lesson isn't in the server's catalog for its course is `rejected` with the flag
+`unknown_lesson` (not `locked`), so a publishing mistake doesn't look like cheating in the review.
+The phone rolls back its preview. To avoid it, the catalog is published before a build or content
+pack ships its lessons (Task 6.4 and the release steps).
+
+**D47 — A course with no enrollment yet (D16, D41)** · `CONFIRMED` (Dec 9, 2026)
+The server finds the unlocked lessons from the course's catalog order and the user's completed
+lessons, as the phone does (D41). With nothing completed, only the first lesson (level 1, position 1)
+is unlocked.
+
+**D48 — A batch is judged oldest first** · `CONFIRMED` (Dec 9, 2026)
+`sync` judges a batch in `finished_at` order. Each lesson judged `accepted` or `progress_only` counts
+as completed, and unlocks the next one, before the next result is judged. Each `accepted` result
+counts toward the hourly limit of the results after it. So a tester's offline history of several
+lessons uploads correctly after sign-up (`judgeBatch` in `src/domain/serverChecks.ts`).
+
+**D49 — Official days use each result's stored date (D12)** · `CONFIRMED` (Dec 9, 2026)
+The official day records are built from each result's `local_date`, fixed when it was judged. They
+are never recomputed in the current time zone, so travelling later doesn't move old results to
+other days.
+
+**D50 — Protected dates in the replay (D3)** · `CONFIRMED` (Dec 9, 2026)
+The protected date of a time zone change is today's date in the new zone when the change is saved.
+The first time zone saved has none (there is no streak yet). The streak replay enforces "at most one
+per 7 days": a protected date less than 7 days after the last one it applied counts as an ordinary
+day. A protected date while the streak is 0 has nothing to protect and doesn't start the 7 days.
+
+**D51 — The hourly limit counts the result itself (R30, D10)** · `CONFIRMED` (Dec 9, 2026)
+R30 is the rule: no more than 10 lessons in the past hour, this one included. So a lesson is
+`progress_only` with `rate_limit` when 10 accepted lessons already finished in the 60 minutes up to
+its own finish time (inclusive); the 11th in an hour is flagged. D10's "at most 10 … before this
+one" is read this way. Practice works the same with its own limit. Lessons accepted *after* this one
+finished never count toward its limit (an offline result arriving late).
+
+**D52 — A result with an unreadable time** · `CONFIRMED` (Dec 9, 2026)
+A result whose start or finish time can't be read is `rejected` on its own with the review flag
+`invalid_time`, dated today in the saved time zone, with 0 minutes. The rest of its batch is judged
+normally, and the phone gets a verdict, so it stops sending it. Only an unreadable server time or
+saved time zone stops the whole batch.
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`

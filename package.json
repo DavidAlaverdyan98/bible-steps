@@ -67,10 +67,12 @@
     "test": "jest",
     "validate:content": "tsx scripts/validate-content.ts",
     "bundle:content": "tsx scripts/bundle-content.ts",
+    "sync:domain": "tsx scripts/sync-domain.ts",
+    "check:domain": "tsx scripts/sync-domain.ts --check",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local --schema public > src/api/database.types.ts && prettier --write src/api/database.types.ts",
-    "verify": "npm run typecheck && npm run lint && npm test -- --ci --coverage && cross-env EXPO_PUBLIC_CONTENT_CHANNEL=development npm run validate:content"
+    "verify": "npm run typecheck && npm run lint && npm test -- --ci --coverage && cross-env EXPO_PUBLIC_CONTENT_CHANNEL=development npm run validate:content && npm run check:domain"
   },
   "private": true
 }

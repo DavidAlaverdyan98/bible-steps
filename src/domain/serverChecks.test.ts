@@ -1,0 +1,410 @@
+import {
+  flagsForReview,
+  judgeBatch,
+  judgeResult,
+  type CatalogLesson,
+  type JudgeContext,
+  type ResultToJudge,
+  type Verdict,
+} from './serverChecks.ts';
+
+const NOW = '2027-01-20T12:00:00.000Z';
+const at = (minutesBeforeNow: number) =>
+  new Date(Date.parse(NOW) - minutesBeforeNow * 60_000).toISOString();
+
+/** simple-bible: level 1 has 12 lessons (sb-1-01 … sb-1-12), level 2 has one (sb-2-01). */
+const catalog: CatalogLesson[] = [
+  ...Array.from({ length: 12 }, (_, i) => ({
+    lessonId: `sb-1-${String(i + 1).padStart(2, '0')}`,
+    courseId: 'simple-bible',
+    level: 1,
+    position: i + 1,
+    estMinutes: 4,
+    exerciseCount: 6,
+  })),
+  {
+    lessonId: 'sb-2-01',
+    courseId: 'simple-bible',
+    level: 2,
+    position: 1,
+    estMinutes: 5,
+    exerciseCount: 8,
+  },
+];
+
+/** A lesson finished `minutesAgo` before NOW, after `seconds` of work. */
+function lesson(lessonId: string, minutesAgo = 10, seconds = 300, id = lessonId): ResultToJudge {
+  const finishedAt = at(minutesAgo);
+  return {
+    clientResultId: id,
+    kind: 'lesson',
+    courseId: 'simple-bible',
+    lessonId,
+    startedAt: new Date(Date.parse(finishedAt) - seconds * 1000).toISOString(),
+    finishedAt,
+    exerciseCount: 6,
+  };
+}
+
+function practice(items: number, minutesAgo = 10, seconds = 300, id = 'p1'): ResultToJudge {
+  const finishedAt = at(minutesAgo);
+  return {
+    clientResultId: id,
+    kind: 'practice',
+    courseId: 'simple-bible',
+    lessonId: null,
+    startedAt: new Date(Date.parse(finishedAt) - seconds * 1000).toISOString(),
+    finishedAt,
+    exerciseCount: items,
+  };
+}
+
+const ctx = (over: Partial<JudgeContext> = {}): JudgeContext => ({
+  now: NOW,
+  timeZone: 'Asia/Yerevan',
+  catalog,
+  completedLessonIds: new Set<string>(),
+  recentAccepted: [],
+  ...over,
+});
+
+function judge(result: ResultToJudge, context: JudgeContext = ctx()): Verdict {
+  const r = judgeResult(result, context);
+  if (!r.ok) throw new Error(JSON.stringify(r.error));
+  return r.value;
+}
+
+const accepted = (kind: 'lesson' | 'practice', minutesAgo: number) => ({
+  kind,
+  finishedAt: at(minutesAgo),
+});
+
+describe('judgeResult', () => {
+  it('R30, D7: an unlocked lesson done at a normal pace is accepted, with the catalog minutes', () => {
+    expect(judge(lesson('sb-1-01'))).toEqual({
+      status: 'accepted',
+      flags: [],
+      localDate: '2027-01-20',
+      minutes: 4,
+      isRepeat: false,
+      countsForChallenge: true,
+    });
+  });
+
+  it('D12: the day is the finish time in the saved time zone, not UTC', () => {
+    // 21:30 UTC on Jan 19 is 01:30 on Jan 20 in Yerevan (UTC+4).
+    const r = {
+      ...lesson('sb-1-01'),
+      startedAt: '2027-01-19T21:20:00Z',
+      finishedAt: '2027-01-19T21:30:00Z',
+    };
+    expect(judge(r).localDate).toBe('2027-01-20');
+    expect(judge(r, ctx({ timeZone: 'Europe/London' })).localDate).toBe('2027-01-19');
+  });
+
+  it('D10, D11: a finish time more than 5 minutes in the future is rejected and flagged', () => {
+    expect(judge(lesson('sb-1-01', -6))).toMatchObject({
+      status: 'rejected',
+      flags: ['future_clock'],
+      minutes: 0,
+      countsForChallenge: false,
+    });
+  });
+
+  it('D10: a finish time exactly 5 minutes ahead is still fine', () => {
+    expect(judge(lesson('sb-1-01', -5)).status).toBe('accepted');
+  });
+
+  it('R30, D11: a locked lesson is rejected and flagged', () => {
+    expect(
+      judge(lesson('sb-1-03'), ctx({ completedLessonIds: new Set(['sb-1-01']) })),
+    ).toMatchObject({
+      status: 'rejected',
+      flags: ['locked'],
+      minutes: 0,
+    });
+  });
+
+  it('D47: with no enrollment yet, only the first lesson is unlocked', () => {
+    expect(judge(lesson('sb-1-01')).status).toBe('accepted');
+    expect(judge(lesson('sb-1-02'))).toMatchObject({ status: 'rejected', flags: ['locked'] });
+  });
+
+  it('D16, D41: every lesson up to the one after the highest finished is unlocked', () => {
+    const done = new Set(['sb-1-01', 'sb-1-03']);
+    expect(judge(lesson('sb-1-02'), ctx({ completedLessonIds: done })).status).toBe('accepted');
+    expect(judge(lesson('sb-1-04'), ctx({ completedLessonIds: done })).status).toBe('accepted');
+    expect(judge(lesson('sb-1-05'), ctx({ completedLessonIds: done })).status).toBe('rejected');
+  });
+
+  it('D16: finishing the last lesson of a level unlocks the first of the next', () => {
+    const done = new Set(catalog.filter((l) => l.level === 1).map((l) => l.lessonId));
+    expect(judge(lesson('sb-2-01', 10, 300), ctx({ completedLessonIds: done }))).toMatchObject({
+      status: 'accepted',
+      minutes: 5,
+    });
+  });
+
+  it('D46: a lesson the catalog does not know is rejected as unknown_lesson, not locked', () => {
+    expect(judge(lesson('sb-9-99'))).toMatchObject({
+      status: 'rejected',
+      flags: ['unknown_lesson'],
+    });
+  });
+
+  it('D46: a known lesson sent under another course is unknown too', () => {
+    expect(judge({ ...lesson('sb-1-01'), courseId: 'deeper-bible' })).toMatchObject({
+      status: 'rejected',
+      flags: ['unknown_lesson'],
+    });
+  });
+
+  it('D46: a lesson result without a lesson ID is unknown', () => {
+    expect(judge({ ...lesson('sb-1-01'), lessonId: null })).toMatchObject({
+      status: 'rejected',
+      flags: ['unknown_lesson'],
+    });
+  });
+
+  it('D11: a locked lesson with a future clock is rejected with both flags', () => {
+    expect(judge(lesson('sb-1-05', -10)).flags).toEqual(['future_clock', 'locked']);
+  });
+
+  it('R30, D10, D11: under 15 seconds per exercise is progress only and flagged', () => {
+    // The catalog says 6 exercises: at least 90 seconds. The phone's count is ignored.
+    expect(judge({ ...lesson('sb-1-01', 10, 89), exerciseCount: 1 })).toEqual({
+      status: 'progress_only',
+      flags: ['too_fast'],
+      localDate: '2027-01-20',
+      minutes: 0,
+      isRepeat: false,
+      countsForChallenge: false,
+    });
+  });
+
+  it('R30, D10: exactly 15 seconds per exercise is enough', () => {
+    expect(judge(lesson('sb-1-01', 10, 90)).status).toBe('accepted');
+  });
+
+  it('R30, D10: an 11th accepted lesson within the hour is progress only and flagged', () => {
+    const ten = Array.from({ length: 10 }, (_, i) => accepted('lesson', 15 + i * 4));
+    expect(judge(lesson('sb-1-01'), ctx({ recentAccepted: ten }))).toMatchObject({
+      status: 'progress_only',
+      flags: ['rate_limit'],
+    });
+  });
+
+  it('R30, D10: a 10th lesson within the hour is still accepted', () => {
+    const nine = Array.from({ length: 9 }, (_, i) => accepted('lesson', 15 + i * 4));
+    expect(judge(lesson('sb-1-01'), ctx({ recentAccepted: nine })).status).toBe('accepted');
+  });
+
+  it('D10: lessons more than 60 minutes before this one, and Practice, do not count toward the lesson limit', () => {
+    const recent = [
+      ...Array.from({ length: 9 }, (_, i) => accepted('lesson', 15 + i * 4)),
+      accepted('lesson', 71),
+      ...Array.from({ length: 5 }, () => accepted('practice', 20)),
+    ];
+    expect(judge(lesson('sb-1-01'), ctx({ recentAccepted: recent })).status).toBe('accepted');
+  });
+
+  it('D10: a lesson exactly 60 minutes before this one still counts toward the limit', () => {
+    // This lesson finished 10 minutes ago; the last one in the list, 70 minutes ago.
+    const recent = [
+      ...Array.from({ length: 9 }, (_, i) => accepted('lesson', 15 + i * 4)),
+      accepted('lesson', 70),
+    ];
+    expect(judge(lesson('sb-1-01'), ctx({ recentAccepted: recent }))).toMatchObject({
+      status: 'progress_only',
+      flags: ['rate_limit'],
+    });
+  });
+
+  it('D10, D48: accepted lessons that finished after this one do not count toward its limit', () => {
+    // An offline result arrives late: ten lessons were accepted after it finished.
+    const later = Array.from({ length: 10 }, (_, i) => accepted('lesson', 5 + i * 3));
+    expect(judge(lesson('sb-1-01', 40), ctx({ recentAccepted: later })).status).toBe('accepted');
+  });
+
+  it('R31, D12, D45: older than 48 hours is progress only with the late flag', () => {
+    expect(judge(lesson('sb-1-01', 48 * 60 + 1))).toMatchObject({
+      status: 'progress_only',
+      flags: ['late'],
+      minutes: 0,
+      countsForChallenge: false,
+    });
+  });
+
+  it('R31, D12: exactly 48 hours old still counts', () => {
+    expect(judge(lesson('sb-1-01', 48 * 60))).toMatchObject({ status: 'accepted', minutes: 4 });
+  });
+
+  it('D11: too fast and late together are progress only with both flags', () => {
+    expect(judge(lesson('sb-1-01', 49 * 60, 30)).flags).toEqual(['too_fast', 'late']);
+  });
+
+  it('D9, R39: a repeat counts its minutes but no challenge points', () => {
+    expect(judge(lesson('sb-1-01'), ctx({ completedLessonIds: new Set(['sb-1-01']) }))).toEqual({
+      status: 'accepted',
+      flags: [],
+      localDate: '2027-01-20',
+      minutes: 4,
+      isRepeat: true,
+      countsForChallenge: false,
+    });
+  });
+
+  it('D9: a repeat still has to pass the R30 checks', () => {
+    const done = ctx({ completedLessonIds: new Set(['sb-1-01']) });
+    expect(judge(lesson('sb-1-01', 10, 20), done)).toMatchObject({
+      status: 'progress_only',
+      flags: ['too_fast'],
+      isRepeat: true,
+    });
+  });
+
+  it('D8, D10, R39: Practice counts ceil(items / 3) minutes and challenge points', () => {
+    expect(judge(practice(7))).toEqual({
+      status: 'accepted',
+      flags: [],
+      localDate: '2027-01-20',
+      minutes: 3,
+      isRepeat: false,
+      countsForChallenge: true,
+    });
+  });
+
+  it('D10: Practice under 5 seconds per item is progress only and flagged', () => {
+    expect(judge(practice(12, 10, 59))).toMatchObject({
+      status: 'progress_only',
+      flags: ['too_fast'],
+    });
+    expect(judge(practice(12, 10, 60)).status).toBe('accepted');
+  });
+
+  it('D10: an 11th Practice session within the hour is flagged; lessons do not count', () => {
+    const tenPractice = Array.from({ length: 10 }, (_, i) => accepted('practice', 15 + i * 4));
+    expect(judge(practice(6), ctx({ recentAccepted: tenPractice }))).toMatchObject({
+      status: 'progress_only',
+      flags: ['rate_limit'],
+    });
+    const tenLessons = Array.from({ length: 10 }, (_, i) => accepted('lesson', 15 + i * 4));
+    expect(judge(practice(6), ctx({ recentAccepted: tenLessons })).status).toBe('accepted');
+  });
+
+  it('D52: a result with an unreadable time is rejected and flagged, dated today', () => {
+    const rejected = {
+      status: 'rejected',
+      flags: ['invalid_time'],
+      localDate: '2027-01-20',
+      minutes: 0,
+      isRepeat: false,
+      countsForChallenge: false,
+    };
+    expect(judge({ ...lesson('sb-1-01'), finishedAt: 'soon' })).toEqual(rejected);
+    expect(judge({ ...lesson('sb-1-01'), startedAt: 'earlier' })).toEqual(rejected);
+  });
+
+  it('D2: an unreadable server time or saved time zone is an error, not a verdict', () => {
+    expect(judgeResult(lesson('sb-1-01'), ctx({ now: 'now' }))).toEqual({
+      ok: false,
+      error: { kind: 'invalid_context' },
+    });
+    expect(judgeResult(lesson('sb-1-01'), ctx({ timeZone: 'Mars/Olympus' })).ok).toBe(false);
+  });
+});
+
+describe('flagsForReview', () => {
+  it('D45, D52: late is not a review flag; the others, invalid_time included, are', () => {
+    expect(flagsForReview(['too_fast', 'late'])).toEqual(['too_fast']);
+    expect(flagsForReview(['late'])).toEqual([]);
+    expect(
+      flagsForReview(['future_clock', 'invalid_time', 'locked', 'unknown_lesson', 'rate_limit']),
+    ).toEqual(['future_clock', 'invalid_time', 'locked', 'unknown_lesson', 'rate_limit']);
+  });
+});
+
+describe('judgeBatch', () => {
+  const verdictsOf = (results: ResultToJudge[], context = ctx()) => {
+    const r = judgeBatch(results, context);
+    if (!r.ok) throw new Error(JSON.stringify(r.error));
+    return r.value;
+  };
+
+  it('D48: an offline history of several lessons uploads in order after sign-up', () => {
+    // Sent newest first; three days old, two days ago, and today.
+    const history = [lesson('sb-1-03', 30), lesson('sb-1-02', 47 * 60), lesson('sb-1-01', 72 * 60)];
+    const out = verdictsOf(history);
+    expect(out.map((v) => [v.clientResultId, v.verdict.status, v.verdict.flags])).toEqual([
+      ['sb-1-01', 'progress_only', ['late']], // too old to count, but it still unlocks lesson 2
+      ['sb-1-02', 'accepted', []],
+      ['sb-1-03', 'accepted', []],
+    ]);
+    expect(out.map((v) => v.verdict.localDate)).toEqual(['2027-01-17', '2027-01-18', '2027-01-20']);
+  });
+
+  it('D48: a rejected lesson unlocks nothing', () => {
+    // Lesson 2 finished before lesson 1, so it was still locked when judged.
+    const out = verdictsOf([lesson('sb-1-01', 10), lesson('sb-1-02', 20)]);
+    expect(out.map((v) => [v.clientResultId, v.verdict.status])).toEqual([
+      ['sb-1-02', 'rejected'],
+      ['sb-1-01', 'accepted'],
+    ]);
+  });
+
+  it('D48, D9: a lesson finished twice in one batch is a repeat the second time', () => {
+    const out = verdictsOf([lesson('sb-1-01', 30, 300, 'a'), lesson('sb-1-01', 10, 300, 'b')]);
+    expect(
+      out.map((v) => [v.clientResultId, v.verdict.isRepeat, v.verdict.countsForChallenge]),
+    ).toEqual([
+      ['a', false, true],
+      ['b', true, false],
+    ]);
+  });
+
+  it('D48, R30: accepted results earlier in the batch count toward the hourly limit', () => {
+    // Eleven lessons, three minutes apart, all within the hour.
+    const eleven = Array.from({ length: 11 }, (_, i) =>
+      lesson(catalog[i]?.lessonId ?? '', 40 - i * 3, 150),
+    );
+    const out = verdictsOf(eleven);
+    expect(out.slice(0, 10).every((v) => v.verdict.status === 'accepted')).toBe(true);
+    expect(out[10]?.verdict).toMatchObject({ status: 'progress_only', flags: ['rate_limit'] });
+  });
+
+  it('D13: the same result twice in one batch gets the first verdict and counts once', () => {
+    const out = verdictsOf([lesson('sb-1-01', 10, 300, 'x'), lesson('sb-1-01', 10, 300, 'x')]);
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({
+      clientResultId: 'x',
+      verdict: { status: 'accepted', isRepeat: false },
+    });
+  });
+
+  it('D48: results with the same finish time keep the order they were sent in', () => {
+    const out = verdictsOf([lesson('sb-1-01', 10, 300, 'first'), practice(6, 10, 300, 'second')]);
+    expect(out.map((v) => v.clientResultId)).toEqual(['first', 'second']);
+  });
+
+  it('D52: one unreadable result is rejected on its own; the rest of the batch is judged', () => {
+    const out = verdictsOf([
+      { ...lesson('sb-1-01', 30, 300, 'bad'), finishedAt: 'x' },
+      lesson('sb-1-01', 20),
+      { ...lesson('sb-1-02', 15, 300, 'bad2'), startedAt: 'y' },
+      lesson('sb-1-02', 10),
+    ]);
+    expect(out.map((v) => [v.clientResultId, v.verdict.status, v.verdict.flags])).toEqual([
+      ['sb-1-01', 'accepted', []],
+      ['bad2', 'rejected', ['invalid_time']],
+      ['sb-1-02', 'accepted', []],
+      ['bad', 'rejected', ['invalid_time']],
+    ]);
+  });
+
+  it('D2: an unreadable saved time zone makes the batch an error', () => {
+    expect(judgeBatch([lesson('sb-1-01')], ctx({ timeZone: 'Mars/Olympus' }))).toEqual({
+      ok: false,
+      error: { kind: 'invalid_context' },
+    });
+  });
+});

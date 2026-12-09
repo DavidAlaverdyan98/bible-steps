@@ -39,3 +39,37 @@ export function dayRecords(
     .sort(([a], [b]) => compareLocalDate(a, b))
     .map(([date, minutes]) => ({ date, goalMet: goalMet(minutes, goalFor(history, date)) }));
 }
+
+/** A `daily_activity` row: the official total of one day (R29, D1, D3). */
+export type ActivityDay = DayRecord & {
+  minutes: number;
+  goalMinutes: number;
+  protected: boolean;
+};
+
+/**
+ * The server's day records, oldest first: minutes of accepted results on their stored date (D49),
+ * the goal that applied that day (D1), and protected dates (D3), which get a record even with no
+ * minutes so the streak replay sees them.
+ */
+export function dailyActivity(
+  accepted: readonly { localDate: LocalDate; minutes: number }[],
+  history: readonly GoalChange[],
+  protectedDates: Iterable<LocalDate>,
+): ActivityDay[] {
+  const totals = new Map<LocalDate, number>();
+  for (const r of accepted) totals.set(r.localDate, (totals.get(r.localDate) ?? 0) + r.minutes);
+  const isProtected = new Set(protectedDates);
+  const dates = [...new Set([...totals.keys(), ...isProtected])].sort(compareLocalDate);
+  return dates.map((date) => {
+    const minutes = totals.get(date) ?? 0;
+    const goalMinutes = goalFor(history, date);
+    return {
+      date,
+      minutes,
+      goalMinutes,
+      goalMet: goalMet(minutes, goalMinutes),
+      protected: isProtected.has(date),
+    };
+  });
+}
