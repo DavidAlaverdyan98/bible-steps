@@ -1,4 +1,9 @@
-import { AuthApiError, AuthRetryableFetchError, AuthUnknownError } from '@supabase/supabase-js';
+import {
+  AuthApiError,
+  AuthRetryableFetchError,
+  AuthSessionMissingError,
+  AuthUnknownError,
+} from '@supabase/supabase-js';
 
 import { readSessionError } from './sessionErrors';
 
@@ -6,12 +11,15 @@ describe('what a failed session refresh means (D63)', () => {
   it.each([
     'refresh_token_not_found',
     'refresh_token_already_used',
-    'session_not_found',
     'session_expired',
     'user_not_found',
     'user_banned',
   ])('D63: the server saying %s means the session is gone', (code) => {
     expect(readSessionError(new AuthApiError('gone', 400, code))).toBe('gone');
+  });
+
+  it('D63: a missing session (what auth-js raises for session_not_found, or a refresh with none stored) is gone', () => {
+    expect(readSessionError(new AuthSessionMissingError())).toBe('gone');
   });
 
   it('D63: an old-style 400 or 401 without a code means the session is gone', () => {
