@@ -79,3 +79,54 @@ export function allText(root: Node | Node[] | null): string[] {
   (Array.isArray(root) ? root : root ? [root] : []).forEach(visit);
   return out;
 }
+
+/** A made-up lesson with all five exercise types (R15), never Scripture. */
+export const fiveTypeExercises = (id: string) => [
+  {
+    id: `${id}-e1`,
+    type: 'multiple_choice',
+    prompt: 'Which colour is the fake sky?',
+    options: ['Green', 'Blue'],
+    answer: 1,
+    explain: 'Blue, in this test.',
+  },
+  {
+    id: `${id}-e2`,
+    type: 'true_false',
+    statement: 'Ants are small.',
+    answer: true,
+    explain: 'True in this test.',
+  },
+  {
+    id: `${id}-e3`,
+    type: 'match_pairs',
+    prompt: 'Match each animal with a word.',
+    pairs: [
+      { left: 'Ant', right: 'Small' },
+      { left: 'Elephant', right: 'Big' },
+      { left: 'Owl', right: 'Night' },
+    ],
+    explain: 'Made-up pairs for the test.',
+  },
+  {
+    id: `${id}-e4`,
+    type: 'order_events',
+    prompt: 'Put the morning in order.',
+    items: ['Wake up', 'Eat breakfast', 'Go to school'],
+    explain: 'A made-up morning.',
+  },
+  {
+    id: `${id}-e5`,
+    type: 'fill_gap',
+    text: 'Grass is ___ in spring.',
+    options: ['green', 'red', 'blue'],
+    answer: 0,
+    explain: 'Green, for the test.',
+  },
+];
+
+export function fiveTypeEntry(): LessonEntry {
+  return fakeEntry({
+    lesson: LessonSchema.parse(fakeLesson({ exercises: fiveTypeExercises('fc-1-01') })),
+  });
+}

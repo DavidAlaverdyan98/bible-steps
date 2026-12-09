@@ -9,6 +9,7 @@ import { ThemeOverride } from '@/ui/theme';
 import type { ColorScheme } from '@/ui/tokens';
 import { spacing } from '@/ui/tokens';
 
+import { ExerciseSamples } from './ExerciseSamples';
 import { HeroAndFeedback, Learning, TextAndButtons } from './GallerySections';
 
 export type GalleryTheme = ColorScheme | 'system';
@@ -55,6 +56,7 @@ function GalleryContent({ theme, onThemeChange }: Props) {
       </View>
       <TextAndButtons />
       <Learning />
+      <ExerciseSamples />
       <HeroAndFeedback />
     </Screen>
   );

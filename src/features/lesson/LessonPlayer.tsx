@@ -46,6 +46,7 @@ export function LessonPlayer({ entry, onExit, onFinished, random, moments }: Les
             stage={stage}
             progress={player.progress ?? { done: 0, total: 1 }}
             onSelect={player.select}
+            onMismatch={player.mismatch}
             onCheck={player.check}
             onContinue={player.proceed}
             onClose={() => setLeaving(true)}

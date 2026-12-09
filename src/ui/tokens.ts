@@ -167,6 +167,8 @@ export const motion = {
   select: 150,
   correct: 250,
   wrong: 300,
+  /** How long a wrong pair in match pairs stays on show before it clears. */
+  mismatchShow: 700,
   progress: 300,
   streak: 1000,
   banner: 1000,

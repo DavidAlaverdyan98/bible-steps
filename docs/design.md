@@ -208,6 +208,7 @@ app icon is designed with the hero (O1, O12).
 | `Button` | 3D: primary, secondary (white with `edge`), success, danger, ghost; loading and disabled; at least 52 high; full width at the bottom of a screen |
 | `Card` | surface, radius 16, border + 3D edge, optional press feedback |
 | `OptionCard` | answer option with radio semantics: role `radio`, checked state, label "<text>, option 2 of 4"; 3D; selected and right/wrong states |
+| `Tile` | match-pairs and put-in-order item: role `button`, selected state, a label that names its state in words (matched, right place, wrong place); 3D; shakes on a wrong pair (not with reduce motion) |
 | `PathStone` | a lesson on the path: done, current (pulse, "Start" bubble), locked, milestone; course colour |
 | `LevelBanner` | level title in the course colour |
 | `ProgressBar` | thick (16), rounded, in the course colour, spring fill with a shine; announces "3 of 7" |

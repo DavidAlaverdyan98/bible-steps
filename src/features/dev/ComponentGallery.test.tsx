@@ -39,12 +39,28 @@ describe('ComponentGallery (S25)', () => {
   it('lets you answer an option and check it', async () => {
     await render(<ComponentGallery theme="system" onThemeChange={() => {}} />);
     await userEvent.press(screen.getByRole('radio', { name: 'Nazareth, option 2 of 3' }));
-    await userEvent.press(screen.getByRole('button', { name: 'Check' }));
+    // The OptionCard section's Check comes first; the exercise samples have their own.
+    const [check] = screen.getAllByRole('button', { name: 'Check' });
+    if (!check) throw new Error('no Check');
+    await userEvent.press(check);
     expect(
       screen.getByRole('radio', { name: 'Nazareth, option 2 of 3, your answer, not right' }),
     ).toBeOnTheScreen();
     expect(
       screen.getByRole('radio', { name: 'Bethlehem, option 1 of 3, the right answer' }),
     ).toBeOnTheScreen();
+  });
+
+  it('R15: samples of match pairs, put in order and fill the gap', async () => {
+    await render(<ComponentGallery theme="system" onThemeChange={() => {}} />);
+    expect(screen.getByText('Match each animal with a word.')).toBeOnTheScreen();
+    expect(screen.getByText('Put the morning in order.')).toBeOnTheScreen();
+    await userEvent.press(screen.getByRole('radio', { name: /^green,/ }));
+    expect(screen.getByLabelText('Sentence: Grass is green in spring.')).toBeOnTheScreen();
+    const checks = screen.getAllByRole('button', { name: 'Check' });
+    const last = checks.at(-1);
+    if (!last) throw new Error('no Check');
+    await userEvent.press(last);
+    expect(screen.getByText('Right!')).toBeOnTheScreen();
   });
 });

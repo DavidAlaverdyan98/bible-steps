@@ -61,6 +61,11 @@ export function createMoments({ haptics, random, later }: MomentsDeps) {
       haptics.warning();
       return { mood: 'oops', line: { key: pick(random, HERO_LINES.wrong) }, confetti: false };
     },
+    /** A wrong pair in match pairs, cleared at once: a gentle tap, no line (graded at Check). */
+    mismatch(): MomentResult {
+      haptics.warning();
+      return { mood: 'idle', line: null, confetti: false };
+    },
     lessonComplete(minutes: number): MomentResult {
       celebrate();
       return {

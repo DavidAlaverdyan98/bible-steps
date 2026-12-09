@@ -2,15 +2,20 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import type { Response } from '@/domain/grading.ts';
+import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
 import { ProgressBar } from '@/ui/ProgressBar';
-import { Button } from '@/ui/Button';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
-import { choiceOf } from '../exercises/choice';
+import { questionOf, rightAnswerText } from '../exercises/answers';
+import { choiceOf, isChoice, responseFor } from '../exercises/choice';
 import { ChoiceExercise } from '../exercises/ChoiceExercise';
+import { FillGapExercise } from '../exercises/FillGapExercise';
+import { MatchPairsExercise } from '../exercises/MatchPairsExercise';
+import { OrderEventsExercise } from '../exercises/OrderEventsExercise';
 import { FeedbackSheet } from './FeedbackSheet';
 import type { PlayerStage } from './useLessonPlayer';
 
@@ -18,24 +23,85 @@ export type ExerciseViewProps = {
   stage: Extract<PlayerStage, { name: 'exercise' }>;
   progress: { done: number; total: number };
   onSelect: () => void;
-  onCheck: (index: number) => void;
+  onMismatch: () => void;
+  onCheck: (response: Response) => void;
   onContinue: () => void;
   onClose: () => void;
 };
 
-/** S07 with the S08 sheet. Give it a new `key` per exercise so the choice resets. */
+/** S07 with the S08 sheet, for all five types (R15). Give it a new `key` per exercise. */
 export function ExerciseView({
   stage,
   progress,
   onSelect,
+  onMismatch,
   onCheck,
   onContinue,
   onClose,
 }: ExerciseViewProps) {
   const { t } = useTranslation();
+  const { exercise, order } = stage;
+  // Pick-one types keep the chosen option; match and order report their whole answer.
   const [selected, setSelected] = useState<number | null>(null);
-  const choice = choiceOf(stage.exercise, { true: t('lesson.true'), false: t('lesson.false') });
+  const [built, setBuilt] = useState<Response | null>(null);
   const checked = stage.checked !== null;
+  const labels = { true: t('lesson.true'), false: t('lesson.false'), fillGap: t('lesson.fillGap') };
+  const response = isChoice(exercise)
+    ? selected === null
+      ? null
+      : responseFor(exercise, selected)
+    : built;
+  const choose = (index: number) => {
+    setSelected(index);
+    onSelect();
+  };
+
+  const body = () => {
+    switch (exercise.type) {
+      case 'multiple_choice':
+      case 'true_false':
+        return (
+          <ChoiceExercise
+            choice={choiceOf(exercise, labels)}
+            order={order}
+            selected={selected}
+            checked={checked}
+            onSelect={choose}
+          />
+        );
+      case 'fill_gap':
+        return (
+          <FillGapExercise
+            exercise={exercise}
+            order={order}
+            selected={selected}
+            checked={checked}
+            onSelect={choose}
+          />
+        );
+      case 'match_pairs':
+        return (
+          <MatchPairsExercise
+            exercise={exercise}
+            order={order}
+            checked={checked}
+            onAnswer={setBuilt}
+            onSelect={onSelect}
+            onMismatch={onMismatch}
+          />
+        );
+      case 'order_events':
+        return (
+          <OrderEventsExercise
+            exercise={exercise}
+            order={order}
+            checked={checked}
+            onAnswer={setBuilt}
+            onSelect={onSelect}
+          />
+        );
+    }
+  };
 
   return (
     <>
@@ -44,9 +110,9 @@ export function ExerciseView({
         footer={
           <Button
             label={t('common.check')}
-            disabled={selected === null || checked}
+            disabled={response === null || checked}
             onPress={() => {
-              if (selected !== null) onCheck(selected);
+              if (response !== null) onCheck(response);
             }}
             fullWidth
           />
@@ -59,22 +125,13 @@ export function ExerciseView({
           </View>
         </View>
         <Text variant="prompt" accessibilityRole="header">
-          {choice.question}
+          {questionOf(exercise, labels)}
         </Text>
-        <ChoiceExercise
-          choice={choice}
-          order={stage.order}
-          selected={selected}
-          checked={checked}
-          onSelect={(index) => {
-            setSelected(index);
-            onSelect();
-          }}
-        />
+        {body()}
       </Screen>
       <FeedbackSheet
         checked={stage.checked}
-        rightAnswer={choice.options[choice.correct] ?? ''}
+        rightAnswer={rightAnswerText(exercise, labels)}
         onContinue={onContinue}
       />
     </>

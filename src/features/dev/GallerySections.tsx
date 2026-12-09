@@ -25,7 +25,7 @@ import { spacing } from '@/ui/tokens';
 
 /* The component gallery's content (S25, development only). Section names are component names. */
 
-function Section({ name, children }: { name: string; children: ReactNode }) {
+export function Section({ name, children }: { name: string; children: ReactNode }) {
   return (
     <View style={styles.section}>
       <Text variant="caption" color="textMuted">

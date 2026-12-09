@@ -57,6 +57,12 @@ describe('moments', () => {
     expect(haptics.warning).toHaveBeenCalled();
   });
 
+  it('D37: a wrong pair in match pairs is a gentle warning only; the hero waits for Check', () => {
+    const { haptics, moments } = setup();
+    expect(moments.mismatch()).toEqual({ mood: 'idle', line: null, confetti: false });
+    expect(haptics.warning).toHaveBeenCalledTimes(1);
+  });
+
   it('D37: lesson complete celebrates with confetti, the minutes and a short success pattern', () => {
     const { haptics, later, moments } = setup(0);
     expect(moments.lessonComplete(4)).toEqual({

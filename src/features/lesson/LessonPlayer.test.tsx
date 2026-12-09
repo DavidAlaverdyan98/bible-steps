@@ -1,15 +1,15 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { getLessons, type LessonEntry } from '@/content/loader';
+import type { Exercise } from '@/domain/types.ts';
 import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 import { fakeResult } from '@/state/testing';
 
-import { choiceOf, isPlayable } from '../exercises/choice';
+import { choiceOf, isChoice } from '../exercises/choice';
 import { LessonPlayer, LessonUnavailable } from './LessonPlayer';
 import { allText, fakeEntry, quietMoments } from './testing';
-import { playableLesson } from './useLessonPlayer';
 
 jest.mock('expo-crypto', () => ({
   randomUUID: () => jest.requireActual<typeof import('node:crypto')>('node:crypto').randomUUID(),
@@ -166,7 +166,9 @@ describe('LessonPlayer', () => {
         await play(entry);
         await press('Start');
         const labels = { true: 'True', false: 'False' };
-        for (const exercise of playableLesson(entry).exercises.filter(isPlayable)) {
+        // The bundled Step 1 lessons use the pick-one types only.
+        const exercises: readonly Exercise[] = entry.lesson.exercises;
+        for (const exercise of exercises.filter(isChoice)) {
           const choice = choiceOf(exercise, labels);
           await answerWith(
             (choice.options[choice.correct] ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),

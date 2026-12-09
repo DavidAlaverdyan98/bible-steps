@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 
 import type { LessonEntry } from '@/content/loader';
+import type { Response } from '@/domain/grading.ts';
 import {
   answer,
   currentExercise,
@@ -13,7 +14,7 @@ import {
 } from '@/domain/lessonSession.ts';
 import { visibleTo } from '@/domain/ownership.ts';
 import { displayOrder, type Random } from '@/domain/shuffle.ts';
-import type { SessionLesson, SessionResult } from '@/domain/types.ts';
+import type { Exercise, SessionResult } from '@/domain/types.ts';
 import { deviceTimeZone, now } from '@/lib/clock';
 import { newId } from '@/lib/ids';
 import { log } from '@/lib/log';
@@ -21,20 +22,18 @@ import { moments as appMoments, type MomentResult, type Moments } from '@/lib/mo
 import { useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 
-import { isPlayable, responseFor, type PlayableExercise } from '../exercises/choice';
-
 /* One lesson from Intro to Complete (R8, R15, R16, D26). The session lives only in this hook's
    state: leaving the screen drops it, so nothing is saved (D31). */
 
-export type Checked = { feedback: Feedback; moment: MomentResult; chosen: number };
+export type Checked = { feedback: Feedback; moment: MomentResult };
 
 export type PlayerStage =
   | { name: 'intro' }
   | {
       name: 'exercise';
       session: SessionState;
-      exercise: PlayableExercise;
-      /** File indices in the order shown (D33). */
+      exercise: Exercise;
+      /** File indices in the order shown (D33): options, right-hand items or events. */
       order: number[];
       checked: Checked | null;
     }
@@ -43,18 +42,9 @@ export type PlayerStage =
 
 export type PlayerOptions = { random?: Random; moments?: Moments };
 
-/** The lesson as the session plays it: Step 1 keeps the exercise types it can show. */
-export function playableLesson({ lesson }: LessonEntry): SessionLesson {
-  const exercises = lesson.exercises.filter(isPlayable);
-  if (exercises.length < lesson.exercises.length) {
-    log.info(`${lesson.id}: skipping exercise types that arrive in Step 3`);
-  }
-  return { ...lesson, exercises };
-}
-
 function exerciseStage(session: SessionState, random: Random): PlayerStage {
   const exercise = currentExercise(session);
-  if (!exercise || !isPlayable(exercise)) return { name: 'failed' };
+  if (!exercise) return { name: 'failed' };
   return {
     name: 'exercise',
     session,
@@ -77,21 +67,21 @@ export function useLessonPlayer(entry: LessonEntry, options: PlayerOptions = {})
 
   const begin = () => {
     if (current.current.name !== 'intro') return;
-    const started = start(playableLesson(entry), now().toISOString());
+    const started = start(entry.lesson, now().toISOString());
     update(started.ok ? exerciseStage(started.value, random) : { name: 'failed' });
   };
 
-  /** Check: `chosen` is a lesson-file index. */
-  const check = (chosen: number) => {
+  /** Check: the answer in lesson-file indices (D33). */
+  const check = (response: Response) => {
     const s = current.current;
     if (s.name !== 'exercise' || s.checked) return;
-    const r = answer(s.session, responseFor(s.exercise, chosen));
+    const r = answer(s.session, response);
     if (!r.ok) return;
     const moment = r.value.feedback.correct ? moments.correct() : moments.wrong();
     update({
       ...s,
       session: r.value.state,
-      checked: { feedback: r.value.feedback, moment, chosen },
+      checked: { feedback: r.value.feedback, moment },
     });
   };
 
@@ -131,6 +121,7 @@ export function useLessonPlayer(entry: LessonEntry, options: PlayerOptions = {})
     check,
     proceed,
     select: () => moments.select(),
+    mismatch: () => moments.mismatch(),
     progress: stage.name === 'exercise' ? progress(stage.session) : null,
   };
 }
