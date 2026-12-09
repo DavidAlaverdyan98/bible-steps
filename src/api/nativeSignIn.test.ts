@@ -21,3 +21,18 @@ describe('native sign-out', () => {
     expect(GoogleSignin.signOut).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('native sign-out that fails', () => {
+  it('D59: a Google setup that throws never stops a sign-out', async () => {
+    jest.mocked(GoogleSignin.configure).mockImplementationOnce(() => {
+      throw new Error('bad client ID');
+    });
+    // A fresh copy of the module, as after an app start: Google isn't set up yet.
+    let fresh: typeof nativeSignOut = () => Promise.reject(new Error('not loaded'));
+    jest.isolateModules(() => {
+      fresh = jest.requireActual<typeof import('./nativeSignIn')>('./nativeSignIn').nativeSignOut;
+    });
+    await expect(fresh()).resolves.toBeUndefined();
+    expect(GoogleSignin.configure).toHaveBeenCalled();
+  });
+});

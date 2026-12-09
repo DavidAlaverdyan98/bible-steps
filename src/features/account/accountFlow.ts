@@ -110,7 +110,7 @@ export async function cancelConsent(deps: AccountDeps): Promise<void> {
     log.warn('The new account could not be deleted');
     await deps.backend.signOut();
   }
-  await deps.signOutNative();
+  await signOutNativeSafely(deps);
   account.getState().resetAll();
 }
 
@@ -176,8 +176,8 @@ export async function unsavedBeforeSignOut(deps: AccountDeps): Promise<number> {
 /** D59, step 2: signs out and clears this phone's data; the app goes back to S01. */
 export async function signOut(deps: AccountDeps): Promise<void> {
   await deps.backend.signOut();
-  await deps.signOutNative();
   clearPhone(deps);
+  await signOutNativeSafely(deps);
 }
 
 /**
@@ -193,7 +193,7 @@ export async function endAccountHere(deps: AccountDeps): Promise<void> {
   if (userId === null) progress.getState().resetAll();
   else progress.getState().endAccount(userId);
   settings.getState().resetAll();
-  await deps.signOutNative();
+  await signOutNativeSafely(deps);
 }
 
 /** D63: unsent lessons kept from other accounts; after sign-in the app offers to delete them. */
@@ -207,6 +207,15 @@ export function unsavedFromOtherAccounts(deps: AccountDeps): number {
 export function deleteOtherAccountsLessons(deps: AccountDeps): void {
   const userId = deps.stores.account.getState().userId;
   if (userId !== null) deps.stores.progress.getState().deleteFromOtherAccounts(userId);
+}
+
+/** The native Apple or Google sign-out; it never stops the phone from being cleared. */
+async function signOutNativeSafely(deps: AccountDeps): Promise<void> {
+  try {
+    await deps.signOutNative();
+  } catch {
+    log.warn('Native sign-out failed');
+  }
 }
 
 /** Clears this phone after sign-out or deletion. */
@@ -237,7 +246,7 @@ export async function deleteAccount(deps: AccountDeps): Promise<Result<true, Api
   if (!deleted.ok) return deleted;
   // The user is gone on the server; ending the session here can only fail harmlessly.
   await deps.backend.signOut();
-  await deps.signOutNative();
   clearPhone(deps);
+  await signOutNativeSafely(deps);
   return deleted;
 }

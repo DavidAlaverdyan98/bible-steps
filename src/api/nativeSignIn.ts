@@ -91,5 +91,10 @@ export function nativeIdToken(provider: Provider): Promise<Result<IdToken, SignI
  * too: after an app restart nothing has set it up yet, and signing out would be skipped.
  */
 export async function nativeSignOut(): Promise<void> {
-  if (configureGoogle()) await GoogleSignin.signOut().catch(() => undefined);
+  try {
+    if (configureGoogle()) await GoogleSignin.signOut();
+  } catch {
+    // Never stops a sign-out: the phone is cleared either way.
+    log.warn('Google sign-out failed');
+  }
 }

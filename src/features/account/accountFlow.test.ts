@@ -321,6 +321,21 @@ describe('account flow', () => {
     expect(stores.settings.getState().onboardingDone).toBe(true);
   });
 
+  it('D59, R28: a native sign-out that fails never stops clearing the phone', async () => {
+    const out = await setup(consented);
+    await signIn(out.deps, 'google', 'sign_in');
+    out.deps.signOutNative = () => Promise.reject(new Error('native'));
+    await signOut(out.deps);
+    expect(out.stores.account.getState().userId).toBeNull();
+
+    const del = await setup(consented);
+    await signIn(del.deps, 'google', 'sign_in');
+    del.stores.progress.getState().addResult(fakeResult({ clientResultId: 'x' }));
+    del.deps.signOutNative = () => Promise.reject(new Error('native'));
+    expect(await deleteAccount(del.deps)).toEqual(ok(true));
+    expect(del.stores.progress.getState().results).toEqual([]);
+  });
+
   it('R28: an expired token is refreshed once, then the account is deleted', async () => {
     const { deps, stores, calls } = await setup(consented, { deleteRefused: true });
     await signIn(deps, 'google', 'sign_in');
