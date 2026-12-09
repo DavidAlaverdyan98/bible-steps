@@ -164,6 +164,11 @@ export async function unsavedBeforeSignOut(deps: AccountDeps): Promise<number> {
 export async function signOut(deps: AccountDeps): Promise<void> {
   await deps.backend.signOut();
   await deps.signOutNative();
+  clearPhone(deps);
+}
+
+/** Clears this phone after sign-out or deletion. */
+function clearPhone(deps: AccountDeps): void {
   const { account, progress, settings, server } = deps.stores;
   deps.sync.reset();
   // The account first, so clearing the settings sends no profile change (D1).
@@ -171,4 +176,26 @@ export async function signOut(deps: AccountDeps): Promise<void> {
   server.getState().resetAll();
   progress.getState().resetAll();
   settings.getState().resetAll();
+}
+
+/**
+ * R28: deletes the account on the server (every row goes with it), then signs out and clears this
+ * phone; the app goes back to S01. If the server can't be reached or refuses, nothing changes here.
+ * A refused token is refreshed once; if the session is gone (e.g. the account was deleted but the
+ * reply was lost), this phone is signed out and cleared, as nothing can be done from it any more.
+ */
+export async function deleteAccount(deps: AccountDeps): Promise<Result<true, ApiError>> {
+  let deleted = await deps.backend.deleteAccount();
+  if (!deleted.ok && deleted.error.kind === 'unauthorized') {
+    const fresh = await deps.backend.refreshSession();
+    if (fresh.ok) deleted = await deps.backend.deleteAccount();
+    else if (fresh.error.kind === 'unauthorized') deleted = ok(true);
+    else return fresh;
+  }
+  if (!deleted.ok) return deleted;
+  // The user is gone on the server; ending the session here can only fail harmlessly.
+  await deps.backend.signOut();
+  await deps.signOutNative();
+  clearPhone(deps);
+  return deleted;
 }

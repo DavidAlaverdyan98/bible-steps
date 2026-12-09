@@ -42,6 +42,9 @@ membership, free text of any kind except an optional report note (Step 4).
   daily activity, streak, review items, enrollments, friendships, invites, challenge memberships,
   push tokens. Blocks are deleted. Reports this user made about others are kept with the reporter's ID
   removed (set to null), for moderation history.
+- **Apple:** an account made with Sign in with Apple must also have its Apple token revoked when it
+  is deleted (Apple's rule). Not built yet: open item O13, due before the first real Apple sign-in
+  by any iPhone tester.
 - **On the web** (Step 5, required by Google): a page explaining how to delete in the app, and a form
   or email address for people who no longer have the app. David deletes within 30 days and replies.
 - Sign-out (not deletion) clears this phone's data only.

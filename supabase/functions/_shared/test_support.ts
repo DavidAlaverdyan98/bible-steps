@@ -46,8 +46,10 @@ export async function seedCatalog(): Promise<void> {
 const created: string[] = [];
 
 /** A signed-in test user; with `consent` (the default) the profile has accepted the terms (R27). */
-export async function newUser({ consent = true } = {}): Promise<{ id: string; token: string }> {
-  const email = `sync-test-${crypto.randomUUID()}@test.local`;
+export async function newUser({
+  consent = true,
+  email = `sync-test-${crypto.randomUUID()}@test.local`,
+}: { consent?: boolean; email?: string } = {}): Promise<{ id: string; token: string }> {
   const password = crypto.randomUUID();
   const { data, error } = await admin.auth.admin.createUser({
     email,

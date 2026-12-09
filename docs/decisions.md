@@ -409,3 +409,4 @@ update the entry above.
 | O10 | Domain for invite links and the website | buy one (about $11 a year) | Step 4 |
 | O11 | Who reviews lessons, and how | two reviewers, ideally from different churches | Gate 2 |
 | O12 | The hero: which character (D36) | a small oil lamp whose flame is the streak; other ideas: an open book, a stork, an apricot | before Step 3 (the placeholder works until then) |
+| O13 | Revoke the Apple token when an account is deleted (Apple's App Store rule for Sign in with Apple, R28) | decided Dec 9, 2026: save Apple's authorization code at sign-in, revoke it in `delete-account` (needs a new Apple key as a server secret) | before the first real Apple sign-in by any iPhone tester, not only before App Store review (Step 5): accounts made before it can't be revoked |

@@ -13,6 +13,7 @@ import { fakeResult, fakeServerState, hydrated } from '@/state/testing';
 import {
   acceptConsent,
   cancelConsent,
+  deleteAccount,
   pushProfile,
   signIn,
   signOut,
@@ -39,7 +40,15 @@ const fresh: Profile = {
 };
 
 /** A fake server that records calls. `profile` is what it holds; sync accepts everything. */
-function fakeBackend(profile: Profile, opts: { offline?: boolean } = {}) {
+type FakeOpts = {
+  offline?: boolean;
+  /** The first delete-account answer is a refused token. */
+  deleteRefused?: boolean;
+  /** What a session refresh answers. */
+  refresh?: 'ok' | 'gone';
+};
+
+function fakeBackend(profile: Profile, opts: FakeOpts = {}) {
   const calls = {
     updates: [] as ProfileUpdate[],
     syncs: [] as SyncRequest[],
@@ -48,7 +57,10 @@ function fakeBackend(profile: Profile, opts: { offline?: boolean } = {}) {
   };
   let held = { ...profile };
   const backend: Backend = {
-    refreshSession: () => Promise.resolve(ok(true as const)),
+    refreshSession: () =>
+      Promise.resolve(
+        opts.refresh === 'gone' ? err({ kind: 'unauthorized' as const }) : ok(true as const),
+      ),
     currentUser: () => Promise.resolve(ok({ userId: 'user-1', email: 'a@example.com' })),
     signIn: () => Promise.resolve(ok({ userId: 'user-1', email: 'a@example.com' })),
     signOut: () => {
@@ -74,6 +86,10 @@ function fakeBackend(profile: Profile, opts: { offline?: boolean } = {}) {
     },
     deleteAccount: () => {
       calls.deleted++;
+      if (opts.deleteRefused && calls.deleted === 1) {
+        return Promise.resolve(err({ kind: 'unauthorized' as const }));
+      }
+      if (opts.offline) return Promise.resolve(err({ kind: 'offline' as const }));
       return Promise.resolve(ok(true as const));
     },
     sync: (request) => {
@@ -106,7 +122,7 @@ function fakeBackend(profile: Profile, opts: { offline?: boolean } = {}) {
   return { backend, calls };
 }
 
-async function setup(profile: Profile, opts: { offline?: boolean; onboarded?: boolean } = {}) {
+async function setup(profile: Profile, opts: FakeOpts & { onboarded?: boolean } = {}) {
   const stores = {
     account: createAccountStore(memoryKeyValue()),
     progress: createProgressStore(memoryKeyValue()),
@@ -248,5 +264,51 @@ describe('account flow', () => {
     expect(stores.settings.getState().onboardingDone).toBe(false);
     expect(stores.server.getState().snapshot).toBeNull();
     expect(stores.account.getState().userId).toBeNull();
+  });
+
+  it('R28: deleting the account clears this phone and signs out everywhere it was signed in here', async () => {
+    const { deps, stores, calls, nativeSignOut } = await setup(consented);
+    await signIn(deps, 'google', 'sign_in');
+    stores.progress.getState().addResult(fakeResult());
+    expect(stores.server.getState().snapshot).not.toBeNull();
+    expect(await deleteAccount(deps)).toEqual(ok(true));
+    expect([calls.deleted, calls.signedOut]).toEqual([1, 1]);
+    expect(nativeSignOut).toHaveBeenCalled();
+    expect(stores.account.getState().userId).toBeNull();
+    expect(stores.server.getState().snapshot).toBeNull();
+    expect(stores.progress.getState().results).toEqual([]);
+    expect(stores.settings.getState().onboardingDone).toBe(false);
+  });
+
+  it('R28: offline, nothing is deleted and this phone keeps everything', async () => {
+    const { deps, stores, calls } = await setup(consented, { offline: true });
+    await signIn(deps, 'google', 'sign_in');
+    stores.progress.getState().addResult(fakeResult());
+    expect(await deleteAccount(deps)).toEqual(err({ kind: 'offline' }));
+    expect(calls.signedOut).toBe(0);
+    expect(stores.account.getState().userId).toBe('user-1');
+    expect(stores.progress.getState().results).toHaveLength(1);
+    expect(stores.settings.getState().onboardingDone).toBe(true);
+  });
+
+  it('R28: an expired token is refreshed once, then the account is deleted', async () => {
+    const { deps, stores, calls } = await setup(consented, { deleteRefused: true });
+    await signIn(deps, 'google', 'sign_in');
+    expect(await deleteAccount(deps)).toEqual(ok(true));
+    expect(calls.deleted).toBe(2);
+    expect(stores.account.getState().userId).toBeNull();
+  });
+
+  it('R28: deleted, but the reply was lost: the retry finds the session gone and clears the phone', async () => {
+    const { deps, stores, calls } = await setup(consented, {
+      deleteRefused: true,
+      refresh: 'gone',
+    });
+    await signIn(deps, 'google', 'sign_in');
+    stores.progress.getState().addResult(fakeResult());
+    expect(await deleteAccount(deps)).toEqual(ok(true));
+    expect(calls.deleted).toBe(1);
+    expect(stores.account.getState().userId).toBeNull();
+    expect(stores.progress.getState().results).toEqual([]);
   });
 });

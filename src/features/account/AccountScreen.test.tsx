@@ -1,13 +1,18 @@
 import { render, screen, userEvent } from '@testing-library/react-native';
 
+import type { ApiError } from '@/api/backend';
+import { err, ok, type Result } from '@/lib/result';
+
 import { AccountScreen } from './AccountScreen';
 
-function setup(unsaved: number) {
+function setup(unsaved: number, deleted: Result<true, ApiError> = ok(true)) {
   return {
     email: 'a@example.com',
     unsavedCount: jest.fn(() => Promise.resolve(unsaved)),
     signOut: jest.fn(() => Promise.resolve()),
     onSignedOut: jest.fn(),
+    deleteAccount: jest.fn(() => Promise.resolve(deleted)),
+    onDeleted: jest.fn(),
   };
 }
 
@@ -44,5 +49,50 @@ describe('AccountScreen (S13)', () => {
     await userEvent.press(screen.getByRole('button', { name: 'Sign out and lose them' }));
     expect(props.signOut).toHaveBeenCalled();
     expect(props.onSignedOut).toHaveBeenCalled();
+  });
+
+  it('R28: Delete account lists what goes, asks twice, then deletes and goes back to the start', async () => {
+    const props = setup(0);
+    await render(<AccountScreen {...props} />);
+    await userEvent.press(screen.getByRole('button', { name: 'Delete account' }));
+    expect(screen.getByText('Delete your account?')).toBeOnTheScreen();
+    for (const item of [
+      'Your account and your consent',
+      'Every finished lesson and its minutes',
+      'Your streak and your daily history',
+      'Your courses and where you are in them',
+    ]) {
+      expect(screen.getByText(item)).toBeOnTheScreen();
+    }
+    await userEvent.press(screen.getByRole('button', { name: 'Continue' }));
+    expect(props.deleteAccount).not.toHaveBeenCalled(); // one confirmation is not enough
+    expect(screen.getByText('Delete your account for good?')).toBeOnTheScreen();
+    await userEvent.press(screen.getByRole('button', { name: 'Delete forever' }));
+    expect(props.deleteAccount).toHaveBeenCalledTimes(1);
+    expect(props.onDeleted).toHaveBeenCalled();
+  });
+
+  it('R28: Cancel at either question deletes nothing', async () => {
+    const props = setup(0);
+    await render(<AccountScreen {...props} />);
+    await userEvent.press(screen.getByRole('button', { name: 'Delete account' }));
+    await userEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+    await userEvent.press(screen.getByRole('button', { name: 'Delete account' }));
+    await userEvent.press(screen.getByRole('button', { name: 'Continue' }));
+    await userEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+    expect(props.deleteAccount).not.toHaveBeenCalled();
+    expect(props.onDeleted).not.toHaveBeenCalled();
+  });
+
+  it('R28: offline, it says nothing was deleted and stays on the screen', async () => {
+    const props = setup(0, err({ kind: 'offline' }));
+    await render(<AccountScreen {...props} />);
+    await userEvent.press(screen.getByRole('button', { name: 'Delete account' }));
+    await userEvent.press(screen.getByRole('button', { name: 'Continue' }));
+    await userEvent.press(screen.getByRole('button', { name: 'Delete forever' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'We could not reach the server. Try again when you are online.',
+    );
+    expect(props.onDeleted).not.toHaveBeenCalled();
   });
 });

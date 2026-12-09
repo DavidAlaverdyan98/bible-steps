@@ -1,6 +1,6 @@
 # Step 2 log
 
-NEXT: Task 2.8 (2.1 still waits for David's development builds and the Android SHA-1)
+NEXT: Task 2.9 (2.1 still waits for David's development builds and the Android SHA-1)
 
 ## Tasks
 
@@ -11,8 +11,17 @@ NEXT: Task 2.8 (2.1 still waits for David's development builds and the Android S
 - [x] 2.5 The sync function ★★
 - [x] 2.6 Sign in with Apple and Google, consent, profile ★
 - [x] 2.7 The phone's sync engine ★★
-- [ ] 2.8 Delete account in the app ★
+- [x] 2.8 Delete account in the app ★
 - [ ] 2.9 Two-phone acceptance test ★
+
+## Deferred iPhone items
+
+To build before the first real Apple sign-in by any iPhone tester, not only before App Store
+review:
+
+1. Apple token storage and revocation (O13): save Apple's authorization code at sign-in, and revoke
+   the token in `delete-account` (a new Apple key as a server secret). Accounts made before this
+   can't be revoked, so until then Apple sign-in is for David's own test accounts only.
 
 Step 1 left open when Step 2 started (Dec 9, 2026): 1.9 (new preview build after the crash fix, a
 friend installs it, a test update) and 1.10 (David's check of the Armenian lessons). The Step 1
@@ -290,3 +299,35 @@ crashed at start ("Cannot find native module 'ExpoNetwork'"). No new build now: 
 listener is off (D62), and all sync event sources are in `src/data/syncSources.ts`, where
 expo-network plugs in with the next build. A failed request counts as offline and is retried on the
 backoff timer, on foreground, after each lesson, on pull-to-refresh and Me → Sync now.
+
+## 2.8 Delete account in the app ★
+
+Plan approved by David with: Apple token revocation left for later as O13, but due before the
+first real Apple sign-in by any iPhone tester, and listed under "Deferred iPhone items" above.
+
+Choices:
+
+- `deleteAccount` in `accountFlow.ts`: the server deletes first; only when it confirms does the
+  phone sign out (also from Apple or Google) and clear every store (shared with sign-out). Offline
+  or refused: nothing changes, and the screen says nothing was deleted.
+- S13: a red Delete account button; the first sheet lists what is deleted (account and consent,
+  finished lessons and minutes, streak and daily history, courses) and says it can't be undone; the
+  second asks "for good?". Friends and challenges are not listed: they don't exist until Step 4.
+- `delete_account.test.ts` now finds every public table that points at a user from the database's
+  foreign keys, checks each is empty after deleting, checks every `user_id` column deletes with its
+  user (so a new table can't be missed), and that signing up again with the same email starts from
+  zero. `newUser` in the test helpers accepts an email.
+
+Reviewer fixes (no blockers; it confirmed the phone wipes only after the server confirms, Cancel at
+either question deletes nothing, focus starts on Cancel, all texts in both languages, nothing
+logged):
+
+- A lost reply can no longer leave the phone stuck as a deleted user: `delete-account` treats a user
+  who is already gone as deleted (a retry gets 200, not 500), and the phone refreshes a refused
+  token once; if the session is gone, it signs out and clears. The offline text no longer claims
+  "nothing was deleted". Tests for both paths, and for deleting twice on the server.
+- The server test now requires a row in every linked table before deleting (a new table fails until
+  the test fills it) and also follows foreign keys to `profiles`; a note marks Step 4's reports
+  exception (reporter set to null).
+- The error after the sheet closes is announced to screen readers; list bullets are hidden from
+  them; Delete account waits while sign-out is running.

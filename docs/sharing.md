@@ -390,3 +390,21 @@ changes on the server.
    both phones show the same streak and the same finished lessons.
 5. Change the phone's clock a day ahead and open the app: the official numbers don't move; the next
    sync corrects whatever the preview showed.
+
+## Delete account (from Task 2.8)
+
+Nothing to deploy: `delete-account` was deployed with Task 2.6. Reload the app.
+
+1. Signed in, with a lesson or two done: Me → Account → Delete account. The first sheet lists what
+   is deleted; Cancel deletes nothing.
+2. Delete account → Continue → Delete forever: the app goes back to the first screen (S01).
+3. Dashboard → Authentication → Users: the user is gone. Table Editor: no row with that user's ID in
+   `profiles`, `lesson_results`, `course_enrollment`, `daily_activity`, `streaks`,
+   `time_zone_changes`.
+4. Sign up again with the same Google (or Apple) account: the boxes ask again, and Home starts from
+   zero: no finished lessons, streak 0.
+5. Airplane mode → Delete account → Delete forever: "We could not reach the server. Try again when
+   you are online." The phone stays signed in with everything.
+
+Not yet: revoking the Apple token on deletion (O13). Use Apple sign-in only on your own test
+accounts until it is built.

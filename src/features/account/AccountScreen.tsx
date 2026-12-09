@@ -8,18 +8,27 @@ import { Screen } from '@/ui/Screen';
 import { Sheet } from '@/ui/Sheet';
 import { Text } from '@/ui/Text';
 
+import { DeleteAccount, type DeleteAccountProps } from './DeleteAccount';
+
 export type AccountScreenProps = {
   email: string | null;
   /** D59: tries one sync, then says how many results would be lost. */
   unsavedCount: () => Promise<number>;
   signOut: () => Promise<void>;
   onSignedOut: () => void;
-};
+} & DeleteAccountProps;
 
 type Open = { kind: 'confirm' } | { kind: 'unsaved'; count: number } | null;
 
-/** S13: who is signed in, and Sign out (Task 2.8 adds Delete account). */
-export function AccountScreen({ email, unsavedCount, signOut, onSignedOut }: AccountScreenProps) {
+/** S13: who is signed in, Sign out (D59) and Delete account (R28). */
+export function AccountScreen({
+  email,
+  unsavedCount,
+  signOut,
+  onSignedOut,
+  deleteAccount,
+  onDeleted,
+}: AccountScreenProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState<Open>(null);
   const [busy, setBusy] = useState(false);
@@ -52,6 +61,7 @@ export function AccountScreen({ email, unsavedCount, signOut, onSignedOut }: Acc
           loading={busy && open === null}
           fullWidth
         />
+        <DeleteAccount deleteAccount={deleteAccount} onDeleted={onDeleted} disabled={busy} />
       </Screen>
       <Sheet visible={open?.kind === 'confirm'} onRequestClose={close} focusRef={cancelRef}>
         <Text variant="heading">{t('account.signOutTitle')}</Text>
