@@ -74,8 +74,9 @@ All thresholds live in `src/domain/config.ts`.
 R30 says "accepts only if", R33 says "flag, don't block". Reading:
 - Lesson **not unlocked**, or clock in the future → `rejected`: nothing is saved except the flagged
   row; the phone rolls back its preview.
-- Duration or rate check fails → `progress_only`: completion, unlocks and review items are kept; no
-  minutes, streak days or challenge points; the row is flagged.
+- Duration or rate check fails, or a Practice session is over 30 items (`too_long`, D8, D10) →
+  `progress_only`: completion, unlocks and review items are kept; no minutes, streak days or
+  challenge points; the row is flagged.
 - Everything passes → `accepted`.
 
 **D12 — The 48-hour window (R31)** · `DEFAULT`
