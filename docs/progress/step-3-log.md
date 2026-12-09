@@ -1,12 +1,12 @@
 # Step 3 log
 
-NEXT: Task 3.3
+NEXT: Task 3.4 ★ (plan first, wait for David's OK)
 
 ## Tasks
 
 - [x] 3.1 Match pairs, put events in order, fill the gap
 - [x] 3.2 Course catalog and several courses
-- [ ] 3.3 One daily goal across courses
+- [x] 3.3 One daily goal across courses
 - [ ] 3.4 Review queue and Practice ★
 - [ ] 3.5 Lessons downloaded as packs ★
 - [ ] 3.6 Gentle reminders
@@ -86,3 +86,17 @@ Done. Choices made:
 
 Deploy (David): `npx supabase functions deploy enrollment` and `npx supabase functions deploy sync`
 on the dev project. No migration.
+
+## 3.3 One daily goal across courses
+
+Done. Choices made:
+
+- `splitGoal`, `suggestCourse` and `minutesByCourse` in `src/domain/dailyGoal.ts`. "Most recently
+  added" uses each course's `addedAt` (set again when a removed course is added back, Task 3.2).
+- "Progress today" per course is the minutes of today's lessons on this phone; the server's
+  snapshot has only the day's total, and a suggestion doesn't need more (D14).
+- Home shows the suggested course unless the user picked one in the switcher (until the app
+  closes); the switcher lists the suggested course first. After a lesson the suggestion can move
+  to another course, by design (R9).
+- The hint ("About 4 min of Simple Bible today") appears only with two or more active courses; the
+  ring, the streak and the official total still use the overall goal (R10, D14).

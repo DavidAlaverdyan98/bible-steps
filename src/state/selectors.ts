@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { env } from '@/config/env';
 import { getLessons, type LessonEntry } from '@/content/loader';
-import { dailyTotals, dayRecords, goalFor, goalMet } from '@/domain/dailyGoal.ts';
+import { dailyTotals, dayRecords, goalFor, goalMet, minutesByCourse } from '@/domain/dailyGoal.ts';
 import { computeStreak, type StreakState } from '@/domain/streak.ts';
 import { visibleTo } from '@/domain/ownership.ts';
 import { doneLessonIds, isUnsent, previewMinutes, previewStreak } from '@/domain/preview.ts';
@@ -39,6 +39,13 @@ export function useTodayMinutes(): number {
       snapshot ? previewMinutes(snapshot, results, today) : (dailyTotals(results).get(today) ?? 0),
     [results, snapshot, today],
   );
+}
+
+/** R9: today's minutes per course, from this phone's lessons (a suggestion only, D14). */
+export function useTodayByCourse(): ReadonlyMap<string, number> {
+  const today = useToday();
+  const results = useMyResults();
+  return useMemo(() => minutesByCourse(results, today), [results, today]);
 }
 
 /** R10: today's goal is met (the goal that applies today, D1). */

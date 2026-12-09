@@ -87,7 +87,9 @@
     "current": "{{course}}, shown now",
     "allCourses": "All courses",
     "noCourse": "Pick a course to keep learning.",
-    "seeCourses": "See courses"
+    "seeCourses": "See courses",
+    "split_one": "About {{count}} min of {{course}} today",
+    "split_other": "About {{count}} min of {{course}} today"
   },
   "dev": {
     "title": "Component gallery",

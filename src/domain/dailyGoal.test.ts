@@ -5,6 +5,9 @@ import {
   dayRecords,
   goalFor,
   goalMet,
+  minutesByCourse,
+  splitGoal,
+  suggestCourse,
   type GoalChange,
 } from './dailyGoal.ts';
 import { localDate as d } from './time.ts';
@@ -129,5 +132,95 @@ describe('dailyActivity (the server, Step 2)', () => {
       d('2027-01-12'),
     ]);
     expect(days).toHaveLength(1);
+  });
+});
+
+describe('one goal across courses', () => {
+  const course = (courseId: string, addedAt: string) => ({ courseId, addedAt });
+  const sb = course('simple-bible', '2027-01-01T10:00:00.000Z');
+  const db = course('deeper-bible', '2027-01-03T10:00:00.000Z');
+  const ap = course('apologetics', '2027-01-02T10:00:00.000Z');
+
+  it('R7, D14: the goal splits evenly; the remainder goes to the most recently added course', () => {
+    expect(splitGoal(10, [sb, db])).toEqual(
+      new Map([
+        ['simple-bible', 5],
+        ['deeper-bible', 5],
+      ]),
+    );
+    // 10 / 3 = 3 each, remainder 1 to Deeper Bible (added last), whatever the list order.
+    expect(splitGoal(10, [db, sb, ap])).toEqual(
+      new Map([
+        ['deeper-bible', 4],
+        ['simple-bible', 3],
+        ['apologetics', 3],
+      ]),
+    );
+    expect(splitGoal(5, [sb, db, ap])).toEqual(
+      new Map([
+        ['simple-bible', 1],
+        ['deeper-bible', 3],
+        ['apologetics', 1],
+      ]),
+    );
+    expect(splitGoal(15, [sb])).toEqual(new Map([['simple-bible', 15]]));
+    expect(splitGoal(10, [])).toEqual(new Map());
+  });
+
+  it('R7: the split always adds up to the goal', () => {
+    for (const goal of [5, 10, 15, 20]) {
+      for (const courses of [[sb], [sb, db], [sb, db, ap]]) {
+        const total = [...splitGoal(goal, courses).values()].reduce((a, b) => a + b, 0);
+        expect(total).toBe(goal);
+      }
+    }
+  });
+
+  it('R9: the suggestion is the course with the least progress today', () => {
+    const today = new Map([
+      ['simple-bible', 8],
+      ['deeper-bible', 4],
+    ]);
+    // Apologetics has nothing today.
+    expect(suggestCourse([sb, db, ap], today)).toBe('apologetics');
+    expect(suggestCourse([sb, db], today)).toBe('deeper-bible');
+    expect(suggestCourse([], today)).toBeNull();
+  });
+
+  it('R9, D14: a tie goes to the most recently added course', () => {
+    expect(suggestCourse([sb, db, ap], new Map())).toBe('deeper-bible');
+    expect(
+      suggestCourse(
+        [sb, ap],
+        new Map([
+          ['apologetics', 4],
+          ['simple-bible', 4],
+        ]),
+      ),
+    ).toBe('apologetics');
+  });
+
+  it("R9: today's minutes per course count only today's results", () => {
+    const res = (courseId: string, date: string, estMinutes: number) => ({
+      courseId,
+      localDate: d(date),
+      estMinutes,
+    });
+    expect(
+      minutesByCourse(
+        [
+          res('simple-bible', '2027-01-11', 4),
+          res('simple-bible', '2027-01-11', 3),
+          res('deeper-bible', '2027-01-10', 5),
+          res('deeper-bible', '2027-01-11', 2),
+        ],
+        d('2027-01-11'),
+      ),
+    ).toEqual(
+      new Map([
+        ['simple-bible', 7],
+        ['deeper-bible', 2],
+      ]),
+    );
   });
 });

@@ -3,7 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getCourses } from '@/content/loader';
-import { useActiveCourseIds, useCourseChoice, useCurrentCourseId } from '@/state/course';
+import {
+  useActiveCourseIds,
+  useCourseChoice,
+  useCurrentCourseId,
+  useGoalSplit,
+} from '@/state/course';
 import {
   useContentLanguage,
   useFirstDay,
@@ -62,6 +67,9 @@ export function HomeScreen({
   const [stone, setStone] = useState<LessonWithState | null>(null);
   const [switching, setSwitching] = useState(false);
   const activeIds = useActiveCourseIds();
+  // R7, D14: with several courses, this course's share of the goal, as a hint only.
+  const split = useGoalSplit();
+  const share = courseId === null || split.size < 2 ? undefined : split.get(courseId);
   const choose = useCourseChoice((s) => s.choose);
   const next = lessons.find((l) => l.state === 'current')?.entry.lesson;
   const color = colorsOf(courseColorId(courseId ?? ''));
@@ -97,6 +105,11 @@ export function HomeScreen({
           <StreakChip days={streak.current} />
         </View>
         <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
+        {share !== undefined ? (
+          <Text color="textMuted" align="center">
+            {t('home.split', { count: share, course: title })}
+          </Text>
+        ) : null}
         {courseId === null ? (
           <Card>
             <Text align="center">{t('home.noCourse')}</Text>
