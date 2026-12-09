@@ -1,0 +1,237 @@
+import type { Backend, Profile, ProfileUpdate, SyncRequest } from '@/api/backend';
+import { memoryKeyValue } from '@/data/keyValue';
+import { TERMS_VERSION } from '@/domain/config.ts';
+import { localDate } from '@/domain/time.ts';
+import { err, ok } from '@/lib/result';
+import { createAccountStore } from '@/state/account';
+import { createProgressStore } from '@/state/progress';
+import { createSettingsStore } from '@/state/settings';
+import { fakeResult, hydrated } from '@/state/testing';
+
+import {
+  acceptConsent,
+  cancelConsent,
+  pushProfile,
+  signIn,
+  signOut,
+  unsavedBeforeSignOut,
+  type AccountDeps,
+} from './accountFlow';
+
+const AT = '2027-01-11T09:00:00.000Z';
+const consented: Profile = {
+  dailyGoal: 15,
+  uiLanguage: 'hy',
+  consentLearningDataAt: AT,
+  termsVersion: TERMS_VERSION,
+  termsAcceptedAt: AT,
+  ageConfirmedAt: AT,
+};
+const fresh: Profile = {
+  dailyGoal: 10,
+  uiLanguage: null,
+  consentLearningDataAt: null,
+  termsVersion: null,
+  termsAcceptedAt: null,
+  ageConfirmedAt: null,
+};
+
+/** A fake server that records calls. `profile` is what it holds; sync accepts everything. */
+function fakeBackend(profile: Profile, opts: { offline?: boolean } = {}) {
+  const calls = {
+    updates: [] as ProfileUpdate[],
+    syncs: [] as SyncRequest[],
+    deleted: 0,
+    signedOut: 0,
+  };
+  let held = { ...profile };
+  const backend: Backend = {
+    currentUser: () => Promise.resolve(ok({ userId: 'user-1', email: 'a@example.com' })),
+    signIn: () => Promise.resolve(ok({ userId: 'user-1', email: 'a@example.com' })),
+    signOut: () => {
+      calls.signedOut++;
+      return Promise.resolve();
+    },
+    readProfile: () => Promise.resolve(ok(held)),
+    updateProfile: (u) => {
+      calls.updates.push(u);
+      if (opts.offline) return Promise.resolve(err({ kind: 'offline' as const }));
+      held = {
+        ...held,
+        ...(u.dailyGoal !== undefined && { dailyGoal: u.dailyGoal }),
+        ...(u.uiLanguage !== undefined && { uiLanguage: u.uiLanguage }),
+        ...(u.acceptConsent && {
+          consentLearningDataAt: AT,
+          termsVersion: TERMS_VERSION,
+          termsAcceptedAt: AT,
+          ageConfirmedAt: AT,
+        }),
+      };
+      return Promise.resolve(ok(held));
+    },
+    deleteAccount: () => {
+      calls.deleted++;
+      return Promise.resolve(ok(true as const));
+    },
+    sync: (request) => {
+      calls.syncs.push(request);
+      if (opts.offline) return Promise.resolve(err({ kind: 'offline' as const }));
+      return Promise.resolve(
+        ok({
+          verdicts: request.results.map((r) => ({
+            clientResultId: r.clientResultId,
+            status: 'accepted' as const,
+            flags: [],
+            localDate: r.localDate,
+            minutes: r.estMinutes,
+          })),
+          state: {
+            dailyGoal: held.dailyGoal,
+            courses: [
+              {
+                courseId: 'simple-bible',
+                active: true,
+                currentLessonId: 'sb-1-02',
+                completedLessonIds: ['sb-1-01'],
+              },
+            ],
+          },
+        }),
+      );
+    },
+  };
+  return { backend, calls };
+}
+
+async function setup(profile: Profile, opts: { offline?: boolean; onboarded?: boolean } = {}) {
+  const stores = {
+    account: createAccountStore(memoryKeyValue()),
+    progress: createProgressStore(memoryKeyValue()),
+    settings: createSettingsStore(memoryKeyValue()),
+  };
+  await Promise.all(Object.values(stores).map(hydrated));
+  if (opts.onboarded !== false) {
+    stores.settings.getState().addCourse('simple-bible', AT);
+    stores.settings.getState().completeOnboarding();
+  }
+  const { backend, calls } = fakeBackend(profile, opts);
+  const nativeSignOut = jest.fn(() => Promise.resolve());
+  const deps: AccountDeps = {
+    backend,
+    idToken: (provider) => Promise.resolve(ok({ provider, token: 'id-token' })),
+    signOutNative: nativeSignOut,
+    stores,
+    now: () => new Date('2027-01-11T10:00:00.000Z'),
+    today: () => localDate('2027-01-11'),
+    timeZone: () => 'Asia/Yerevan',
+    appVersion: '1.0.0',
+  };
+  return { deps, stores, calls, nativeSignOut };
+}
+
+describe('account flow', () => {
+  it('R25, R27, D18: sign-up after the first lesson saves consent and sends that lesson', async () => {
+    const { deps, stores, calls } = await setup(fresh);
+    stores.progress.getState().addResult(fakeResult());
+    expect(await signIn(deps, 'google', 'sign_up')).toEqual(ok('done'));
+    expect(calls.updates).toEqual([{ acceptConsent: true, dailyGoal: 10 }]);
+    expect(calls.syncs[0]?.results.map((r) => r.clientResultId)).toEqual([
+      fakeResult().clientResultId,
+    ]);
+    // Only the fields the server accepts are sent (D55).
+    expect(Object.keys(calls.syncs[0]?.results[0] ?? {})).not.toContain('sync');
+    expect(stores.progress.getState().results[0]?.sync).toBe('accepted');
+    expect(stores.account.getState()).toMatchObject({ userId: 'user-1', consent: 'none' });
+  });
+
+  it('D57: an account with old terms that signs up again accepts the new ones, keeping its goal', async () => {
+    const { deps, calls, stores } = await setup({ ...consented, termsVersion: '2025-01-01' });
+    expect(await signIn(deps, 'apple', 'sign_up')).toEqual(ok('done'));
+    expect(calls.updates).toEqual([{ acceptConsent: true }]);
+    // D58: the phone takes the account's goal and language.
+    expect([stores.settings.getState().dailyGoal, stores.settings.getState().uiLanguage]).toEqual([
+      15,
+      'hy',
+    ]);
+  });
+
+  it('R25: signing in on a new phone restores the goal, language and courses', async () => {
+    const { deps, stores, calls } = await setup(consented, { onboarded: false });
+    expect(await signIn(deps, 'google', 'sign_in')).toEqual(ok('done'));
+    expect(calls.updates).toEqual([]);
+    const s = stores.settings.getState();
+    expect([s.dailyGoal, s.uiLanguage, s.onboardingDone]).toEqual([15, 'hy', true]);
+    expect(s.activeCourses.map((c) => c.courseId)).toEqual(['simple-bible']);
+  });
+
+  it('D58: "I already have an account" without consent asks first; Cancel deletes the new account', async () => {
+    const { deps, stores, calls, nativeSignOut } = await setup(fresh, { onboarded: false });
+    stores.progress.getState().addResult(fakeResult());
+    expect(await signIn(deps, 'google', 'sign_in')).toEqual(ok('consent'));
+    expect(calls.syncs).toEqual([]); // nothing is sent before consent
+    await cancelConsent(deps);
+    expect(calls.deleted).toBe(1);
+    expect(nativeSignOut).toHaveBeenCalled();
+    expect(stores.account.getState().userId).toBeNull();
+    // This phone's own lesson stays.
+    expect(stores.progress.getState().results).toHaveLength(1);
+  });
+
+  it("D58: accepting after sign-in saves consent with this phone's goal, then syncs", async () => {
+    const { deps, stores, calls } = await setup(fresh, { onboarded: false });
+    stores.settings.getState().setDailyGoal(20, localDate('2027-01-11'));
+    stores.settings.getState().setUiLanguage('en');
+    await signIn(deps, 'apple', 'sign_in');
+    expect(await acceptConsent(deps)).toEqual(ok('done'));
+    expect(calls.updates).toEqual([{ acceptConsent: true, dailyGoal: 20, uiLanguage: 'en' }]);
+    expect(calls.syncs).toHaveLength(1);
+  });
+
+  it('D57: Cancel on new terms only signs out; nothing is deleted', async () => {
+    const { deps, stores, calls } = await setup({ ...consented, termsVersion: '2025-01-01' });
+    expect(await signIn(deps, 'google', 'sign_in')).toEqual(ok('consent'));
+    expect(stores.account.getState().consent).toBe('new_terms');
+    await cancelConsent(deps);
+    expect([calls.deleted, calls.signedOut]).toEqual([0, 1]);
+  });
+
+  it('R25: a cancelled Apple or Google sheet changes nothing', async () => {
+    const { deps, stores, calls } = await setup(fresh);
+    deps.idToken = () => Promise.resolve(err({ kind: 'cancelled' as const }));
+    expect(await signIn(deps, 'apple', 'sign_up')).toEqual(err({ kind: 'cancelled' }));
+    expect(stores.account.getState().userId).toBeNull();
+    expect(calls.updates).toEqual([]);
+  });
+
+  it('D1: a goal changed on the phone is sent once, then forgotten', async () => {
+    const { deps, stores, calls } = await setup(consented);
+    await signIn(deps, 'google', 'sign_in');
+    stores.account.getState().queueProfile({ dailyGoal: 5 });
+    await pushProfile(deps);
+    await pushProfile(deps);
+    expect(calls.updates).toEqual([{ dailyGoal: 5 }]);
+    expect(stores.account.getState().profileToSend).toBeNull();
+  });
+
+  it('D18, D59: a lesson finished after sign-in is sent; sign-out then has nothing left', async () => {
+    const { deps, stores, calls } = await setup(consented);
+    await signIn(deps, 'google', 'sign_in');
+    // As the lesson player saves it: 'local'.
+    stores.progress.getState().addResult(fakeResult());
+    expect(await unsavedBeforeSignOut(deps)).toBe(0);
+    expect(calls.syncs.at(-1)?.results).toHaveLength(1);
+  });
+
+  it('D59: offline, sign-out reports the unsaved results, and signing out clears the phone', async () => {
+    const { deps, stores, calls } = await setup(consented, { offline: true });
+    await signIn(deps, 'google', 'sign_in');
+    stores.progress.getState().addResult(fakeResult());
+    stores.progress.getState().addResult(fakeResult({ clientResultId: 'id-2' }));
+    expect(await unsavedBeforeSignOut(deps)).toBe(2);
+    await signOut(deps);
+    expect(calls.signedOut).toBe(1);
+    expect(stores.progress.getState().results).toEqual([]);
+    expect(stores.settings.getState().onboardingDone).toBe(false);
+    expect(stores.account.getState().userId).toBeNull();
+  });
+});

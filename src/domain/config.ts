@@ -39,3 +39,8 @@ export const FUTURE_CLOCK_TOLERANCE_MINUTES = 5;
 export const LATE_WINDOW_HOURS = 48;
 /** D8: Practice items answered per minute counted. */
 export const PRACTICE_ITEMS_PER_MINUTE = 3;
+
+/** D22: the minimum age to make an account, until the legal check (O7) sets the real one. */
+export const MIN_ACCOUNT_AGE = 16;
+/** D57: the version of the terms people accept at sign-up; a new one asks again. */
+export const TERMS_VERSION = '2026-12-09';

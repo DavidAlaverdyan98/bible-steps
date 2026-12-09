@@ -51,21 +51,39 @@ function stop(child: ChildProcess): void {
   else process.kill(-child.pid, 'SIGTERM');
 }
 
-/** Waits until the sync function answers (401 without a token means it is up). */
+const FUNCTIONS = ['sync', 'update-profile', 'delete-account'];
+
+/**
+ * Waits until `supabase functions serve` says it is serving (a runtime left from an earlier run may
+ * still answer before it is replaced), then until every function answers 401 without a token.
+ */
 async function waitForFunctions(url: string, child: ChildProcess): Promise<void> {
   const deadline = Date.now() + 120_000;
+  let serving = false;
+  const watch = (chunk: Buffer) => {
+    if (chunk.toString().includes('Serving functions on')) serving = true;
+  };
+  child.stdout?.on('data', watch);
+  child.stderr?.on('data', watch);
   while (Date.now() < deadline) {
     if (child.exitCode !== null) fail('`supabase functions serve` stopped before it was ready.');
-    try {
-      const res = await fetch(`${url}/sync`, { method: 'POST', body: '{}' });
-      await res.body?.cancel();
-      if (res.status === 401) return;
-    } catch {
-      // Not up yet.
-    }
+    if (serving && (await allAnswer(url))) return;
     await new Promise((r) => setTimeout(r, 1000));
   }
   fail('The functions did not start within 2 minutes.');
+}
+
+async function allAnswer(url: string): Promise<boolean> {
+  for (const name of FUNCTIONS) {
+    try {
+      const res = await fetch(`${url}/${name}`, { method: 'POST', body: '{}' });
+      await res.body?.cancel();
+      if (res.status !== 401) return false;
+    } catch {
+      return false; // Not up yet.
+    }
+  }
+  return true;
 }
 
 async function main() {
@@ -76,7 +94,7 @@ async function main() {
   if (deno(['lint', ...config, 'supabase/functions']) !== 0) fail('deno lint failed.');
 
   const serve = spawn('npx supabase functions serve', {
-    stdio: ['ignore', 'ignore', 'inherit'],
+    stdio: ['ignore', 'pipe', 'pipe'],
     shell: true,
     detached: !isWindows,
   });

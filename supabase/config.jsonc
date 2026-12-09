@@ -452,7 +452,9 @@
   // The functions verify the user's token themselves (getClaims), which also works with the new
   // asymmetric signing keys; the gateway's legacy check is off for them.
   "functions": {
-    "sync": { "verify_jwt": false }
+    "sync": { "verify_jwt": false },
+    "update-profile": { "verify_jwt": false },
+    "delete-account": { "verify_jwt": false }
   },
 
   "edge_runtime": {

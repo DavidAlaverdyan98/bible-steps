@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 
 import { hasFailed, onFailure } from './hydrationErrors';
+import { useAccount } from './account';
 import { useProgress } from './progress';
 import { useSettings } from './settings';
 
-const stores = [useSettings, useProgress];
+const stores = [useSettings, useProgress, useAccount];
 const allHydrated = () =>
   stores.every((s) => s.persist.hasHydrated() || hasFailed(s.persist.getOptions().name ?? ''));
 

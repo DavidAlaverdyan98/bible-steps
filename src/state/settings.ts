@@ -22,6 +22,8 @@ export type SettingsActions = {
   /** Adds a course, or makes it active again. `addedAt` is an ISO instant. */
   addCourse: (courseId: string, addedAt: string) => void;
   completeOnboarding: () => void;
+  /** D59: back to a new install (sign-out). */
+  resetAll: () => void;
 };
 
 export type Settings = SettingsData & SettingsActions;
@@ -119,6 +121,7 @@ export function createSettingsStore(kv: KeyValue) {
               : { activeCourses: [...s.activeCourses, { courseId, addedAt, active: true }] },
           ),
         completeOnboarding: () => set({ onboardingDone: true }),
+        resetAll: () => set({ ...DEFAULT_SETTINGS }),
       }),
       {
         name: 'settings',

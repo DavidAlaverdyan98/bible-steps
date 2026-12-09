@@ -1,0 +1,171 @@
+import {
+  createClient,
+  FunctionsFetchError,
+  FunctionsHttpError,
+  isAuthRetryableFetchError,
+  type SupabaseClient,
+} from '@supabase/supabase-js';
+import { AppState } from 'react-native';
+import { z } from 'zod';
+
+import type { SupabaseEnv } from '@/config/env';
+import { deviceKeyValue } from '@/data/storage';
+import { err, ok, type Result } from '@/lib/result';
+
+import {
+  ProfileSchema,
+  SyncReplySchema,
+  type ApiError,
+  type Backend,
+  type Profile,
+  type User,
+} from './backend';
+import type { Database } from './database.types';
+
+/** The Supabase client, its session saved in the phone's key-value store (architecture, "auth"). */
+function client(config: SupabaseEnv): SupabaseClient<Database> {
+  const supabase = createClient<Database>(config.url, config.publishableKey, {
+    auth: {
+      storage: deviceKeyValue,
+      autoRefreshToken: true,
+      persistSession: true,
+      detectSessionInUrl: false,
+    },
+  });
+  // Supabase's advice for React Native: refresh the token only while the app is in front.
+  AppState.addEventListener('change', (state) => {
+    if (state === 'active') void supabase.auth.startAutoRefresh();
+    else void supabase.auth.stopAutoRefresh();
+  });
+  return supabase;
+}
+
+const ProfileRowSchema = z.object({
+  daily_goal_minutes: z.number(),
+  ui_language: z.string().nullable(),
+  consent_learning_data_at: z.string().nullable(),
+  terms_version: z.string().nullable(),
+  terms_accepted_at: z.string().nullable(),
+  age_confirmed_at: z.string().nullable(),
+});
+
+const ProfileReplySchema = z.object({ profile: ProfileSchema });
+
+function parse<T>(schema: z.ZodType<T>, value: unknown): Result<T, ApiError> {
+  const parsed = schema.safeParse(value);
+  return parsed.success ? ok(parsed.data) : err({ kind: 'invalid_reply' });
+}
+
+async function functionError(error: unknown): Promise<ApiError> {
+  if (error instanceof FunctionsFetchError) return { kind: 'offline' };
+  if (error instanceof FunctionsHttpError) {
+    const response = error.context as Response;
+    if (response.status === 401) return { kind: 'unauthorized' };
+    let code: string | undefined;
+    try {
+      const body: unknown = await response.json();
+      const parsed = z.object({ error: z.object({ code: z.string() }) }).safeParse(body);
+      if (parsed.success) code = parsed.data.error.code;
+    } catch {
+      // No JSON body.
+    }
+    return { kind: 'server', status: response.status, ...(code !== undefined && { code }) };
+  }
+  return { kind: 'server' };
+}
+
+export function supabaseBackend(config: SupabaseEnv): Backend {
+  const supabase = client(config);
+
+  async function call<T>(name: string, body: Record<string, unknown>, schema: z.ZodType<T>) {
+    try {
+      const { data, error } = await supabase.functions.invoke<unknown>(name, { body });
+      if (error) return err(await functionError(error));
+      return parse(schema, data);
+    } catch {
+      return err<ApiError>({ kind: 'offline' });
+    }
+  }
+
+  const toUser = (u: { id: string; email?: string | undefined }): User => ({
+    userId: u.id,
+    email: u.email ?? null,
+  });
+
+  async function currentUser(): Promise<Result<User | null, ApiError>> {
+    try {
+      const { data, error } = await supabase.auth.getSession();
+      // An expired token that couldn't be refreshed offline: not signed out, just not checked.
+      if (error && isAuthRetryableFetchError(error)) return err({ kind: 'offline' });
+      return ok(data.session ? toUser(data.session.user) : null);
+    } catch {
+      return err({ kind: 'offline' });
+    }
+  }
+
+  return {
+    currentUser,
+    async signIn({ provider, token, nonce }) {
+      try {
+        const { data, error } = await supabase.auth.signInWithIdToken({
+          provider,
+          token,
+          ...(nonce !== undefined && { nonce }),
+        });
+        if (error || !data.user)
+          return err({ kind: 'server', ...(error?.status && { status: error.status }) });
+        return ok(toUser(data.user));
+      } catch {
+        return err({ kind: 'offline' });
+      }
+    },
+    async signOut() {
+      // Local scope: this phone only; other phones stay signed in.
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
+    },
+    async readProfile(): Promise<Result<Profile, ApiError>> {
+      const current = await currentUser();
+      if (!current.ok) return current;
+      const user = current.value;
+      if (!user) return err({ kind: 'unauthorized' });
+      try {
+        const { data, error } = await supabase
+          .from('profiles')
+          .select(
+            'daily_goal_minutes, ui_language, consent_learning_data_at, terms_version, terms_accepted_at, age_confirmed_at',
+          )
+          .eq('user_id', user.userId)
+          .single();
+        if (error) return err({ kind: 'server' });
+        const row = ProfileRowSchema.safeParse(data);
+        if (!row.success) return err({ kind: 'invalid_reply' });
+        const r = row.data;
+        return parse(ProfileSchema, {
+          dailyGoal: r.daily_goal_minutes,
+          uiLanguage: r.ui_language,
+          consentLearningDataAt: r.consent_learning_data_at,
+          termsVersion: r.terms_version,
+          termsAcceptedAt: r.terms_accepted_at,
+          ageConfirmedAt: r.age_confirmed_at,
+        });
+      } catch {
+        return err({ kind: 'offline' });
+      }
+    },
+    async updateProfile(update) {
+      const reply = await call('update-profile', update, ProfileReplySchema);
+      return reply.ok ? ok(reply.value.profile) : reply;
+    },
+    async deleteAccount() {
+      const reply = await call(
+        'delete-account',
+        { confirm: 'delete' },
+        z.object({ deleted: z.literal(true) }),
+      );
+      return reply.ok ? ok(true as const) : reply;
+    },
+    sync(request) {
+      return call('sync', request, SyncReplySchema);
+    },
+  };
+}

@@ -1,0 +1,69 @@
+import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+
+import AccountRoute from '@/app/account';
+import LessonScreen from '@/app/lesson/[lessonId]';
+import LanguageScreen from '@/app/onboarding/index';
+import SignUpRoute from '@/app/sign-up';
+import { i18n } from '@/i18n';
+import { SIGNED_OUT, useAccount } from '@/state/account';
+import { useProgress } from '@/state/progress';
+import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
+import { fakeResult } from '@/state/testing';
+
+// A build with accounts on (the values are never called: the routes only decide where to go).
+jest.mock('@/config/env', () => ({
+  ...jest.requireActual<typeof import('@/config/env')>('@/config/env'),
+  env: {
+    contentChannel: 'development',
+    feedbackUrl: undefined,
+    supabase: { url: 'http://127.0.0.1:54321', publishableKey: 'test-key' },
+    googleWebClientId: undefined,
+    googleIosClientId: undefined,
+    privacyUrl: 'https://example.com/privacy',
+    termsUrl: 'https://example.com/terms',
+  },
+}));
+
+const routes = {
+  'onboarding/index': LanguageScreen,
+  'lesson/[lessonId]': LessonScreen,
+  'sign-up': SignUpRoute,
+  account: AccountRoute,
+};
+
+describe('sign-up routes', () => {
+  beforeEach(async () => {
+    useAccount.setState(SIGNED_OUT);
+    useProgress.setState({ results: [] });
+    useSettings.setState({ ...DEFAULT_SETTINGS, onboardingDone: true });
+    await i18n.changeLanguage('en');
+  });
+
+  it('R25: the first lesson opens without an account', async () => {
+    await renderRouter(routes, { initialUrl: '/lesson/sb-1-01' });
+    expect(screen).toHavePathname('/lesson/sb-1-01');
+  });
+
+  it('D34: after the first lesson, another one opens S11 instead', async () => {
+    useProgress.setState({ results: [fakeResult()] });
+    await renderRouter(routes, { initialUrl: '/lesson/sb-1-02' });
+    expect(screen).toHavePathname('/sign-up');
+    expect(screen.getByRole('header', { name: 'Save your progress' })).toBeOnTheScreen();
+  });
+
+  it('D34: signed in, the next lesson opens', async () => {
+    useAccount.setState({ ...SIGNED_OUT, userId: 'user-1', consent: 'none' });
+    useProgress.setState({ results: [fakeResult()] });
+    await renderRouter(routes, { initialUrl: '/lesson/sb-1-02' });
+    expect(screen).toHavePathname('/lesson/sb-1-02');
+  });
+
+  it('R25: S01 offers "I already have an account", which opens S11 to sign in', async () => {
+    useSettings.setState(DEFAULT_SETTINGS);
+    await renderRouter(routes, { initialUrl: '/onboarding' });
+    await fireEvent.press(screen.getByRole('button', { name: 'I already have an account' }));
+    expect(screen).toHavePathname('/sign-up');
+    expect(screen.getByRole('header', { name: 'Welcome back' })).toBeOnTheScreen();
+    expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
+  });
+});

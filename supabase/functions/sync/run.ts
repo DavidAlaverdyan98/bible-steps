@@ -13,7 +13,7 @@ import { addDays, localDate, localDateFor, type LocalDate } from '../_shared/dom
 import { applyTimeZoneReport } from '../_shared/domain/timeZone.ts';
 import { highestUnlockedId } from '../_shared/domain/unlock.ts';
 import type { SyncRequest, SyncResponse, VerdictOut } from './schema.ts';
-import * as store from './store.ts';
+import * as store from '../_shared/store.ts';
 
 /* One sync, inside one transaction locked on the user (docs/architecture.md, "Sync API"). */
 
@@ -47,6 +47,9 @@ export async function runSync(
   await store.lockUser(tx, userId);
   const profile = await store.readProfile(tx, userId);
   if (!profile) return { ok: false, status: 404, code: 'no_profile', message: 'No profile.' };
+  if (!profile.consented) {
+    return { ok: false, status: 403, code: 'consent_required', message: 'Accept the terms first.' };
+  }
 
   // 1. The time zone report (R32, D3, D50).
   const zone = applyTimeZoneReport(

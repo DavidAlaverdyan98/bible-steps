@@ -107,4 +107,14 @@ describe('settings store', () => {
       expect(data(await open(memoryKeyValue({ settings: text })))).toEqual(DEFAULT_SETTINGS);
     }
   });
+  it('D59: sign-out clears every setting, also after a restart', async () => {
+    const kv = memoryKeyValue();
+    const store = await open(kv);
+    store.getState().setUiLanguage('hy');
+    store.getState().setDailyGoal(20, d('2027-01-11'));
+    store.getState().completeOnboarding();
+    store.getState().resetAll();
+    await flush();
+    expect(data(await open(kv))).toEqual(DEFAULT_SETTINGS);
+  });
 });

@@ -1,0 +1,96 @@
+import type { Backend, Profile, ProfileUpdate } from '@/api/backend';
+import { memoryKeyValue } from '@/data/keyValue';
+import { TERMS_VERSION } from '@/domain/config.ts';
+import { localDate } from '@/domain/time.ts';
+import { err, ok } from '@/lib/result';
+import { createAccountStore } from '@/state/account';
+import { createProgressStore } from '@/state/progress';
+import { createSettingsStore } from '@/state/settings';
+import { hydrated } from '@/state/testing';
+
+import type { AccountDeps } from './accountFlow';
+import { checkAccountAtStart, followProfileChanges } from './upkeep';
+
+const AT = '2027-01-11T09:00:00.000Z';
+const profile: Profile = {
+  dailyGoal: 10,
+  uiLanguage: 'en',
+  consentLearningDataAt: AT,
+  termsVersion: TERMS_VERSION,
+  termsAcceptedAt: AT,
+  ageConfirmedAt: AT,
+};
+
+async function setup(opts: { session?: 'ok' | 'gone' | 'offline'; profile?: Profile } = {}) {
+  const stores = {
+    account: createAccountStore(memoryKeyValue()),
+    progress: createProgressStore(memoryKeyValue()),
+    settings: createSettingsStore(memoryKeyValue()),
+  };
+  await Promise.all(Object.values(stores).map(hydrated));
+  stores.account.getState().signedIn('user-1', null, 'none');
+  const updates: ProfileUpdate[] = [];
+  const backend: Backend = {
+    currentUser: () =>
+      Promise.resolve(
+        opts.session === 'offline'
+          ? err({ kind: 'offline' as const })
+          : ok(opts.session === 'gone' ? null : { userId: 'user-1', email: null }),
+      ),
+    signIn: () => Promise.reject(new Error('not used')),
+    signOut: () => Promise.resolve(),
+    readProfile: () => Promise.resolve(ok(opts.profile ?? profile)),
+    updateProfile: (u) => {
+      updates.push(u);
+      return Promise.resolve(ok(profile));
+    },
+    deleteAccount: () => Promise.resolve(ok(true as const)),
+    sync: () => Promise.resolve(ok({ verdicts: [], state: { dailyGoal: 10, courses: [] } })),
+  };
+  const deps: AccountDeps = {
+    backend,
+    idToken: () => Promise.reject(new Error('not used')),
+    signOutNative: () => Promise.resolve(),
+    stores,
+    now: () => new Date(AT),
+    today: () => localDate('2027-01-11'),
+    timeZone: () => 'Asia/Yerevan',
+    appVersion: '1.0.0',
+  };
+  return { deps, stores, updates };
+}
+
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+describe('account upkeep', () => {
+  it('D57: a new terms version asks again at the next start', async () => {
+    const { deps, stores } = await setup({ profile: { ...profile, termsVersion: '2025-01-01' } });
+    await checkAccountAtStart(deps);
+    expect(stores.account.getState().consent).toBe('new_terms');
+  });
+
+  it('a session that is gone signs this phone out', async () => {
+    const { deps, stores } = await setup({ session: 'gone' });
+    await checkAccountAtStart(deps);
+    expect(stores.account.getState().userId).toBeNull();
+  });
+
+  it('D34: starting offline with an expired token keeps the phone signed in', async () => {
+    const { deps, stores } = await setup({ session: 'offline' });
+    await checkAccountAtStart(deps);
+    expect(stores.account.getState()).toMatchObject({ userId: 'user-1', consent: 'none' });
+  });
+
+  it('D1: a goal or language changed on the phone is sent to the server', async () => {
+    const { deps, stores, updates } = await setup();
+    const stop = followProfileChanges(deps);
+    stores.settings.getState().setDailyGoal(20, localDate('2027-01-11'));
+    stores.settings.getState().setUiLanguage('hy');
+    await flush();
+    stop();
+    stores.settings.getState().setDailyGoal(5, localDate('2027-01-11'));
+    await flush();
+    // Both changes were made before the first request left: one request carries both.
+    expect(updates).toEqual([{ dailyGoal: 20, uiLanguage: 'hy' }]);
+  });
+});

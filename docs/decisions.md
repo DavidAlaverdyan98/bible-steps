@@ -236,9 +236,31 @@ account, with the normal checks, including the 48-hour window (D12).
 `MIN_ACCOUNT_AGE = 16` in config, with an age confirmation at sign-up, until the legal check (O7) sets
 the real value.
 
-**D34 — When sign-up is required** · `DEFAULT`
+**D34 — When sign-up is required** · `CONFIRMED` (Dec 9, 2026)
 After the first lesson's Complete screen the app asks the user to sign up. Starting the second lesson
-needs an account. (Open question O6: allow "Not now".)
+needs an account. There is no "Not now" (O6, decided).
+
+**D56 — Nonce checks at sign-in (R25)** · `CONFIRMED` (Dec 9, 2026)
+Apple sign-in uses a nonce: Apple gets its SHA-256 hash, Supabase the raw value. The free Google
+sign-in library can't pass a nonce, so the Google provider has "Skip nonce check" on (Google only).
+The token's signature, audience and expiry are still checked; only replay protection is lost for
+Google.
+
+**D57 — Terms version (R27)** · `CONFIRMED` (Dec 9, 2026)
+`TERMS_VERSION = '2026-12-09'` in `src/domain/config.ts`. `update-profile` stores it with the
+acceptance time. When the profile's version differs (a new version, or no consent yet), the app shows
+the three checkboxes again at the next start before anything syncs.
+
+**D58 — Cancelling consent after sign-in (R25, R28)** · `CONFIRMED` (Dec 9, 2026)
+Someone who signs in through "I already have an account" but has no consent yet sees the checkboxes;
+Cancel deletes that new account with `delete-account` (built in Task 2.6; Task 2.8 adds the Delete
+account screen) and signs out. For an existing account with an old terms version, Cancel only signs
+out. A new account takes this phone's goal and language; an account that already exists keeps its
+own, and the phone takes them at sign-in.
+
+**D59 — Sign-out with unsynced results** · `CONFIRMED` (Dec 9, 2026)
+Sign-out first tries one sync. If results are still pending afterwards, the app says how many and
+offers "Cancel" or "Sign out and lose them". Sign-out then clears this phone's data.
 
 ## Friends and challenges
 
@@ -352,7 +374,7 @@ update the entry above.
 | O3 | Armenian form of address in the app | polite «Դուք» | Task 1.2 |
 | O4 | Bible versions for "Read the passage" | English NIV (111), Armenian New Etchmiadzin (2860) | Task 1.3 |
 | O5 | Show the right answer on the first wrong answer (D26) | yes | Task 1.4 |
-| O6 | Sign-up after the first lesson required, or allow "Not now" (D34) | required | Step 2 |
+| O6 | Sign-up after the first lesson required, or allow "Not now" (D34) | decided Dec 9, 2026: required | Step 2 |
 | O7 | Legal check in Armenia: consent text, minimum age (D22), notifying the data-protection agency, privacy policy | to do with a lawyer | before Step 2 reaches testers |
 | O8 | Crash reports with no personal data on by default, or only after consent | on by default, with a switch in Settings | Step 5 |
 | O9 | Declare learning progress as sensitive "religious beliefs" data in Apple's and Google's privacy forms | yes (the safe choice) | Step 5 |

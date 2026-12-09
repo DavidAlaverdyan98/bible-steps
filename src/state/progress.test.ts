@@ -101,4 +101,30 @@ describe('progress store', () => {
       expect(store.getState().results).toEqual([]);
     }
   });
+  it('D18: after sign-up, results made without an account become pending', async () => {
+    const store = await open();
+    store.getState().addResult(fakeResult());
+    store.getState().addResult(fakeResult({ clientResultId: 'id-2', sync: 'accepted' }));
+    store.getState().markLocalPending();
+    expect(store.getState().results.map((r) => r.sync)).toEqual(['pending', 'accepted']);
+    expect(
+      store
+        .getState()
+        .pendingResults()
+        .map((r) => r.clientResultId),
+    ).toEqual([fakeResult().clientResultId]);
+  });
+
+  it('R29, D13: verdicts from the server are saved on their results', async () => {
+    const store = await open();
+    store.getState().addResult(fakeResult({ sync: 'pending' }));
+    store.getState().addResult(fakeResult({ clientResultId: 'id-2', sync: 'pending' }));
+    store.getState().applyVerdicts([
+      { clientResultId: fakeResult().clientResultId, status: 'progress_only', flags: ['too_fast'] },
+      { clientResultId: 'unknown', status: 'accepted', flags: [] },
+    ]);
+    const [first, second] = store.getState().results;
+    expect([first?.sync, first?.flags]).toEqual(['progress_only', ['too_fast']]);
+    expect([second?.sync, second?.flags]).toEqual(['pending', undefined]);
+  });
 });

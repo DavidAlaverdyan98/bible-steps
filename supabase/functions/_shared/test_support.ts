@@ -1,7 +1,7 @@
-import { supabaseAuthenticator } from '../_shared/auth.ts';
-import { createClient, postgres } from '../_shared/deps.ts';
-import type { SyncDeps } from './handler.ts';
-import type { ResultPayload, SyncResponse } from './schema.ts';
+import { supabaseAuthenticator } from './auth.ts';
+import { createClient, postgres } from './deps.ts';
+import type { SyncDeps } from '../sync/handler.ts';
+import type { ResultPayload, SyncResponse } from '../sync/schema.ts';
 
 /* Helpers for the sync tests. They run against the local Supabase (D55); npm run functions:test
    passes its URL and the local stack's standard demo keys. Test users and the test course are
@@ -15,7 +15,7 @@ function env(name: string): string {
 
 export const SUPABASE_URL = env('SUPABASE_URL');
 export const ANON_KEY = env('SUPABASE_ANON_KEY');
-const SECRET_KEY = env('SUPABASE_SERVICE_ROLE_KEY');
+export const SECRET_KEY = env('SUPABASE_SERVICE_ROLE_KEY');
 
 export const sql = postgres(env('SUPABASE_DB_URL'), { max: 4, prepare: false });
 const admin = createClient(SUPABASE_URL, SECRET_KEY, {
@@ -45,7 +45,8 @@ export async function seedCatalog(): Promise<void> {
 
 const created: string[] = [];
 
-export async function newUser(): Promise<{ id: string; token: string }> {
+/** A signed-in test user; with `consent` (the default) the profile has accepted the terms (R27). */
+export async function newUser({ consent = true } = {}): Promise<{ id: string; token: string }> {
   const email = `sync-test-${crypto.randomUUID()}@test.local`;
   const password = crypto.randomUUID();
   const { data, error } = await admin.auth.admin.createUser({
@@ -55,6 +56,10 @@ export async function newUser(): Promise<{ id: string; token: string }> {
   });
   if (error || !data.user) throw new Error(`createUser failed: ${error?.message}`);
   created.push(data.user.id);
+  if (consent) {
+    await sql`update public.profiles set consent_learning_data_at = now(), terms_version = '2026-12-09',
+        terms_accepted_at = now(), age_confirmed_at = now() where user_id = ${data.user.id}`;
+  }
   const client = createClient(SUPABASE_URL, ANON_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });

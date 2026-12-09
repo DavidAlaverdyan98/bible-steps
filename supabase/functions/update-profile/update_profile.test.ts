@@ -1,0 +1,191 @@
+import { assertEquals } from 'jsr:@std/assert@1.0.19';
+
+import { TERMS_VERSION } from '../_shared/domain/config.ts';
+import { handleAuthenticated } from '../_shared/endpoint.ts';
+import {
+  body,
+  cleanUp,
+  deps,
+  newUser,
+  NOW,
+  ok,
+  request,
+  result,
+  seedCatalog,
+  sql,
+} from '../_shared/test_support.ts';
+import { handleSync } from '../sync/handler.ts';
+import { runUpdateProfile, UpdateProfileSchema, type UpdateProfileResponse } from './run.ts';
+
+/* update-profile against the local database with an injected clock (D55). */
+
+const opts = { sanitizeOps: false, sanitizeResources: false };
+const hoursAfter = (iso: string, h: number) =>
+  new Date(Date.parse(iso) + h * 3_600_000).toISOString();
+
+const update = (token: string | null, payload: unknown, now: string = NOW, method = 'POST') => {
+  const req = request(token, payload);
+  return handleAuthenticated(
+    method === 'POST' ? req : new Request(req.url, { method, headers: req.headers }),
+    deps(now),
+    UpdateProfileSchema,
+    runUpdateProfile,
+  );
+};
+const sync = (token: string, payload: unknown, now: string = NOW) =>
+  handleSync(request(token, payload), deps(now));
+
+async function profileOf(res: Response): Promise<UpdateProfileResponse['profile']> {
+  if (res.status !== 200) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+  return ((await res.json()) as UpdateProfileResponse).profile;
+}
+
+async function days(userId: string) {
+  // A plain array: postgres returns its own Result type.
+  return [
+    ...(await sql<{ d: string; minutes: number; goal: number; met: boolean }[]>`
+    select local_date::text as d, minutes, goal_minutes as goal, goal_met as met
+      from public.daily_activity where user_id = ${userId} order by local_date`),
+  ];
+}
+
+Deno.test({ name: 'update-profile', ...opts }, async (t) => {
+  await seedCatalog();
+  try {
+    await t.step(
+      'R27, D22, D57: consent is stamped with the server time and terms version',
+      async () => {
+        const u = await newUser({ consent: false });
+        const p = await profileOf(await update(u.token, { acceptConsent: true }));
+        assertEquals(p.consentLearningDataAt, NOW);
+        assertEquals(p.termsAcceptedAt, NOW);
+        assertEquals(p.ageConfirmedAt, NOW);
+        assertEquals(p.termsVersion, TERMS_VERSION);
+        assertEquals(p.dailyGoal, 10);
+      },
+    );
+
+    await t.step('R27: without consent, nothing but the consent is saved (403)', async () => {
+      const u = await newUser({ consent: false });
+      const res = await update(u.token, { dailyGoal: 20, uiLanguage: 'hy' });
+      assertEquals(res.status, 403);
+      assertEquals((await res.json()).error.code, 'consent_required');
+      const rows = await sql<{ goal: number; lang: string | null; consent: Date | null }[]>`
+        select daily_goal_minutes as goal, ui_language as lang, consent_learning_data_at as consent
+          from public.profiles where user_id = ${u.id}`;
+      assertEquals(
+        rows.map((r) => [r.goal, r.lang, r.consent]),
+        [[10, null, null]],
+      );
+      // With the consent in the same request, the goal and language are saved too.
+      const p = await profileOf(
+        await update(u.token, { acceptConsent: true, dailyGoal: 20, uiLanguage: 'hy' }),
+      );
+      assertEquals([p.dailyGoal, p.uiLanguage, p.termsVersion], [20, 'hy', TERMS_VERSION]);
+    });
+
+    await t.step('D1: a goal set before the first sync changes the profile only', async () => {
+      const u = await newUser();
+      const p = await profileOf(await update(u.token, { dailyGoal: 15 }));
+      assertEquals(p.dailyGoal, 15);
+      assertEquals((await days(u.id)).length, 0);
+    });
+
+    await t.step(
+      "D1, D53: a goal change writes today's row, with 0 minutes if needed",
+      async () => {
+        const u = await newUser();
+        await ok(await sync(u.token, body([])));
+        await profileOf(await update(u.token, { dailyGoal: 20 }));
+        assertEquals(await days(u.id), [{ d: '2027-01-20', minutes: 0, goal: 20, met: false }]);
+      },
+    );
+
+    await t.step(
+      'D1, D4: lowering the goal can meet today at once, and the streak follows',
+      async () => {
+        const u = await newUser();
+        // Two lessons today: 8 minutes, below the goal of 10.
+        const two = [result(1, { minutesAgo: 40 }), result(2, { minutesAgo: 20 })];
+        const before = await ok(await sync(u.token, body(two)));
+        assertEquals(before.state.streak.current, 0);
+        await profileOf(await update(u.token, { dailyGoal: 5 }));
+        assertEquals(await days(u.id), [{ d: '2027-01-20', minutes: 8, goal: 5, met: true }]);
+        const streak = await sql<{ current: number }[]>`
+        select current from public.streaks where user_id = ${u.id}`;
+        assertEquals(
+          streak.map((s) => s.current),
+          [1],
+        );
+      },
+    );
+
+    await t.step('D1: sending the same goal again writes no row', async () => {
+      const u = await newUser();
+      await ok(await sync(u.token, body([])));
+      await profileOf(await update(u.token, { dailyGoal: 10 }));
+      assertEquals((await days(u.id)).length, 0);
+    });
+
+    await t.step(
+      "D53: a late result gets the goal of the nearest earlier day, not today's",
+      async () => {
+        const u = await newUser();
+        await ok(await sync(u.token, body([])));
+        await profileOf(await update(u.token, { dailyGoal: 5 })); // 2027-01-20: goal 5
+        const day3 = hoursAfter(NOW, 48);
+        await profileOf(await update(u.token, { dailyGoal: 20 }, day3)); // 2027-01-22: goal 20
+        // A lesson finished on 2027-01-21, uploaded on 2027-01-22.
+        const late = result(1, { now: day3, minutesAgo: 20 * 60 });
+        await ok(await sync(u.token, body([late]), day3));
+        assertEquals(
+          (await days(u.id)).map((d) => [d.d, d.goal, d.met]),
+          [
+            ['2027-01-20', 5, false],
+            ['2027-01-21', 5, false],
+            ['2027-01-22', 20, false],
+          ],
+        );
+      },
+    );
+
+    await t.step('D55: a user changes only their own profile', async () => {
+      const a = await newUser();
+      const b = await newUser({ consent: false });
+      await profileOf(await update(a.token, { dailyGoal: 20, acceptConsent: true }));
+      const rows = await sql<{ goal: number; consent: Date | null }[]>`
+        select daily_goal_minutes as goal, consent_learning_data_at as consent
+          from public.profiles where user_id = ${b.id}`;
+      assertEquals(
+        rows.map((r) => [r.goal, r.consent]),
+        [[10, null]],
+      );
+    });
+
+    await t.step(
+      'limits: bad values, unknown fields, nothing to change, auth, method',
+      async () => {
+        const u = await newUser();
+        for (const bad of [
+          {},
+          { dailyGoal: 7 },
+          { uiLanguage: 'fr' },
+          { acceptConsent: false },
+          { termsVersion: 'x' },
+        ]) {
+          const res = await update(u.token, bad);
+          assertEquals(res.status, 400, JSON.stringify(bad));
+          assertEquals((await res.json()).error.code, 'invalid_request');
+        }
+        const anon = await update(null, { dailyGoal: 5 });
+        assertEquals(anon.status, 401);
+        await anon.body?.cancel();
+        const get = await update(u.token, { dailyGoal: 5 }, NOW, 'GET');
+        assertEquals(get.status, 405);
+        await get.body?.cancel();
+      },
+    );
+  } finally {
+    await cleanUp();
+  }
+});

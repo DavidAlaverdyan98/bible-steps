@@ -14,11 +14,24 @@ import { SessionResultSchema } from './schemas';
 
 export type ProgressData = { results: SessionResult[] };
 
+/** What the server decided about one result (docs/architecture.md, "Sync API"). */
+export type Verdict = {
+  clientResultId: string;
+  status: 'accepted' | 'progress_only' | 'rejected';
+  flags: string[];
+};
+
 export type Progress = ProgressData & {
   /** Saves a finished session. A result already saved (same clientResultId) is ignored. */
   addResult: (result: SessionResult) => void;
   /** Deletes every result (Me → reset progress, and tests). */
   resetAll: () => void;
+  /** D18: results saved without an account (`local`) are sent under the new one. */
+  markLocalPending: () => void;
+  /** R29: saves each server verdict on its result (unknown IDs are ignored). */
+  applyVerdicts: (verdicts: Verdict[]) => void;
+  /** Results waiting to be sent, oldest first. */
+  pendingResults: () => SessionResult[];
 };
 
 export const PROGRESS_VERSION = 1;
@@ -69,8 +82,25 @@ export function mergeProgress(saved: unknown, current: Progress): Progress {
 export function createProgressStore(kv: KeyValue) {
   return create<Progress>()(
     persist(
-      (set) => ({
+      (set, get) => ({
         results: [],
+        markLocalPending: () =>
+          set((s) => ({
+            results: s.results.map((r) => (r.sync === 'local' ? { ...r, sync: 'pending' } : r)),
+          })),
+        applyVerdicts: (verdicts) => {
+          const byId = new Map(verdicts.map((v) => [v.clientResultId, v]));
+          set((s) => ({
+            results: s.results.map((r) => {
+              const v = byId.get(r.clientResultId);
+              return v ? { ...r, sync: v.status, flags: v.flags } : r;
+            }),
+          }));
+        },
+        pendingResults: () =>
+          get()
+            .results.filter((r) => r.sync === 'pending')
+            .sort((a, b) => a.finishedAt.localeCompare(b.finishedAt)),
         addResult: (result) =>
           set((s) =>
             s.results.some((r) => r.clientResultId === result.clientResultId)

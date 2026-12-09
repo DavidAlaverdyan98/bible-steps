@@ -15,5 +15,24 @@ jest.mock('expo-sqlite/kv-store', () => {
   return { __esModule: true, default: memoryKeyValue() };
 });
 
+// The native sign-in sheets don't exist in Jest. Screens get sign-in through props; tests pass fakes.
+jest.mock('@react-native-google-signin/google-signin', () => ({
+  GoogleSignin: {
+    configure: jest.fn(),
+    hasPlayServices: jest.fn(),
+    signIn: jest.fn(),
+    signOut: jest.fn(),
+  },
+  isCancelledResponse: () => false,
+  isErrorWithCode: () => false,
+  isSuccessResponse: () => false,
+  statusCodes: {},
+}));
+jest.mock('expo-apple-authentication', () => ({
+  isAvailableAsync: () => Promise.resolve(false),
+  signInAsync: jest.fn(),
+  AppleAuthenticationScope: { FULL_NAME: 0, EMAIL: 1 },
+}));
+
 setUpTests();
 initI18n('en');

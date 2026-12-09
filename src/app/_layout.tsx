@@ -5,6 +5,8 @@ import { useEffect } from 'react';
 
 // Imported for its side effect: a wrong EXPO_PUBLIC_* value stops the app at startup (D27).
 import '@/config/env';
+import { accountDeps } from '@/features/account/appAccount';
+import { checkAccountAtStart, followProfileChanges } from '@/features/account/upkeep';
 import { initI18n } from '@/i18n';
 import { useHydrated } from '@/state/hydration';
 import { followSavedLanguage } from '@/state/language';
@@ -24,6 +26,14 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
+  }, [ready]);
+
+  // Signed in: check the session and the terms version, send what waits, follow goal changes.
+  useEffect(() => {
+    const deps = ready ? accountDeps() : null;
+    if (!deps) return;
+    void checkAccountAtStart(deps);
+    return followProfileChanges(deps);
   }, [ready]);
 
   if (!ready) return null;

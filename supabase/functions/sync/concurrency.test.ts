@@ -11,7 +11,7 @@ import {
   result,
   seedCatalog,
   sql,
-} from './test_support.ts';
+} from '../_shared/test_support.ts';
 
 /* Two phones of the same user syncing at the same moment (docs/architecture.md, "One
    transaction per sync"): the per-user lock makes the second wait, so nothing counts twice and

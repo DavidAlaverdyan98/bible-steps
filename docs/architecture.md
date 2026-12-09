@@ -139,6 +139,7 @@ type SessionResult = {
 | `session` | no | the lesson in progress (leaving discards it) |
 | `server` | yes, Step 2 | the last official snapshot from `sync` |
 | auth | yes, Step 2 | the Supabase session, stored through the same kv-store adapter |
+| `account` | yes, Step 2 | userId, email, what consent is still needed (D57, D58), a goal or language change waiting to be sent |
 
 Each saved store has a `version` and a `migrate` function, tested with an old snapshot. Selector
 hooks compute today's minutes, goal met, the streak, lesson states and the next lesson with

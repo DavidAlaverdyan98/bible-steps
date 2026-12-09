@@ -1,7 +1,7 @@
 import { assertEquals } from 'jsr:@std/assert@1.0.19';
 
 import { body, cleanUp, newUser, result, seedCatalog } from './test_support.ts';
-import type { SyncResponse } from './schema.ts';
+import type { SyncResponse } from '../sync/schema.ts';
 
 /* End to end over HTTP through `supabase functions serve` with a real user token (D55): covers
    index.ts, the environment Supabase provides and the gateway settings. Uses the real clock. */
@@ -9,7 +9,7 @@ import type { SyncResponse } from './schema.ts';
 const opts = { sanitizeOps: false, sanitizeResources: false };
 const FUNCTIONS_URL = Deno.env.get('FUNCTIONS_URL');
 
-Deno.test({ name: 'sync over HTTP', ...opts }, async (t) => {
+Deno.test({ name: 'functions over HTTP', ...opts }, async (t) => {
   if (!FUNCTIONS_URL) throw new Error('FUNCTIONS_URL is not set: run npm run functions:test');
   await seedCatalog();
   try {
@@ -40,6 +40,27 @@ Deno.test({ name: 'sync over HTTP', ...opts }, async (t) => {
       });
       assertEquals(res.status, 401);
       assertEquals((await res.json()).error.code, 'unauthorized');
+    });
+
+    await t.step('R27, R28: update-profile and delete-account answer over HTTP', async () => {
+      const u = await newUser();
+      const headers = { Authorization: `Bearer ${u.token}`, 'Content-Type': 'application/json' };
+      const upd = await fetch(`${FUNCTIONS_URL}/update-profile`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ acceptConsent: true, dailyGoal: 15 }),
+      });
+      assertEquals(upd.status, 200);
+      const { profile } = await upd.json();
+      assertEquals(profile.dailyGoal, 15);
+      assertEquals(typeof profile.consentLearningDataAt, 'string');
+      const del = await fetch(`${FUNCTIONS_URL}/delete-account`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ confirm: 'delete' }),
+      });
+      assertEquals(del.status, 200);
+      assertEquals(await del.json(), { deleted: true });
     });
   } finally {
     await cleanUp();

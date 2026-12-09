@@ -1,0 +1,186 @@
+import type { ApiError, Backend, IdToken, Provider, SyncReply } from '@/api/backend';
+import { toPayload } from '@/api/backend';
+import type { SignInError } from '@/api/nativeSignIn';
+import { TERMS_VERSION } from '@/domain/config.ts';
+import { consentNeeded } from '@/domain/consent.ts';
+import type { LocalDate } from '@/domain/time.ts';
+import { log } from '@/lib/log';
+import { err, ok, type Result } from '@/lib/result';
+import type { createAccountStore } from '@/state/account';
+import type { createProgressStore } from '@/state/progress';
+import type { createSettingsStore } from '@/state/settings';
+
+/* Signing in, consent and signing out (R25–R27, D18, D34, D56–D59). The server, the native sign-in
+   sheets, the clock and the stores are passed in, so tests can run every path with fakes. */
+
+export type AccountDeps = {
+  backend: Backend;
+  idToken: (provider: Provider) => Promise<Result<IdToken, SignInError>>;
+  signOutNative: () => Promise<void>;
+  stores: {
+    account: ReturnType<typeof createAccountStore>;
+    progress: ReturnType<typeof createProgressStore>;
+    settings: ReturnType<typeof createSettingsStore>;
+  };
+  now: () => Date;
+  today: () => LocalDate;
+  timeZone: () => string;
+  appVersion: string;
+};
+
+export type FlowError = SignInError | ApiError;
+
+/** 'done': signed in with consent. 'consent': S11 must show the checkboxes first (D57, D58). */
+export type SignInOutcome = 'done' | 'consent';
+
+/** At most 50 results per sync call (docs/architecture.md, "Sync API"). */
+const BATCH = 50;
+
+/**
+ * S11's Apple or Google button. In 'sign_up' mode the three boxes were ticked on this screen, so
+ * consent is saved at once; in 'sign_in' mode (S01) an account without consent asks first.
+ */
+export async function signIn(
+  deps: AccountDeps,
+  provider: Provider,
+  mode: 'sign_up' | 'sign_in',
+): Promise<Result<SignInOutcome, FlowError>> {
+  const token = await deps.idToken(provider);
+  if (!token.ok) return token;
+  const user = await deps.backend.signIn(token.value);
+  if (!user.ok) return user;
+  const profile = await deps.backend.readProfile();
+  if (!profile.ok) {
+    await deps.backend.signOut();
+    return profile;
+  }
+  const need = consentNeeded(profile.value, TERMS_VERSION);
+  const { account } = deps.stores;
+  account.getState().signedIn(user.value.userId, user.value.email, need);
+  if (need === 'none') {
+    await afterConsent(deps, profile.value);
+    return ok('done');
+  }
+  if (mode === 'sign_up') return acceptConsent(deps);
+  return ok('consent');
+}
+
+/** The three boxes ticked after sign-in (or on S11 in sign-up mode): saved on the server (R27). */
+export async function acceptConsent(deps: AccountDeps): Promise<Result<SignInOutcome, FlowError>> {
+  const { account, settings } = deps.stores;
+  const first = account.getState().consent === 'first';
+  const s = settings.getState();
+  // D58: a new account takes this phone's goal and language; an existing one keeps its own.
+  const profile = await deps.backend.updateProfile({
+    acceptConsent: true,
+    ...(first && { dailyGoal: s.dailyGoal }),
+    ...(first && s.uiLanguage !== null && { uiLanguage: s.uiLanguage }),
+  });
+  if (!profile.ok) return profile;
+  account.getState().consentGiven();
+  await afterConsent(deps, profile.value);
+  return ok('done');
+}
+
+/**
+ * Cancel on the checkboxes (D58): a new account that never consented is deleted; an existing one
+ * with old terms is only signed out. This phone's own data is kept.
+ */
+export async function cancelConsent(deps: AccountDeps): Promise<void> {
+  const { account } = deps.stores;
+  if (account.getState().consent === 'first') {
+    const deleted = await deps.backend.deleteAccount();
+    if (!deleted.ok) {
+      // Offline: the empty account stays (it holds no data); deleting it needs the server.
+      log.warn('The new account could not be deleted');
+      await deps.backend.signOut();
+    }
+  } else {
+    await deps.backend.signOut();
+  }
+  await deps.signOutNative();
+  account.getState().resetAll();
+}
+
+async function afterConsent(
+  deps: AccountDeps,
+  profile: { dailyGoal: 5 | 10 | 15 | 20; uiLanguage: 'hy' | 'en' | null },
+): Promise<void> {
+  const { settings } = deps.stores;
+  const restoring = !settings.getState().onboardingDone;
+  // D58: the account's goal and language win (for a new account they are this phone's anyway).
+  const s = settings.getState();
+  if (s.dailyGoal !== profile.dailyGoal) s.setDailyGoal(profile.dailyGoal, deps.today());
+  if (profile.uiLanguage !== null && s.uiLanguage !== profile.uiLanguage) {
+    s.setUiLanguage(profile.uiLanguage);
+  }
+  // D18: what was done before the account is sent under it, with the normal checks.
+  const reply = await syncPending(deps);
+  if (restoring && reply.ok) {
+    const at = deps.now().toISOString();
+    const courses = reply.value.state.courses.filter((c) => c.active);
+    for (const c of courses) settings.getState().addCourse(c.courseId, at);
+    if (courses.length > 0) settings.getState().completeOnboarding();
+  }
+}
+
+/**
+ * Sends pending results, oldest first, and saves each verdict (R29). One call of at most 50;
+ * Task 2.7's sync engine adds the retries and triggers.
+ */
+export async function syncPending(deps: AccountDeps): Promise<Result<SyncReply, FlowError>> {
+  if (deps.stores.account.getState().consent !== 'none') return err({ kind: 'unauthorized' });
+  // D18: a lesson is saved as `local`; signed in with consent, every one of them is sent.
+  deps.stores.progress.getState().markLocalPending();
+  const pending = deps.stores.progress.getState().pendingResults().slice(0, BATCH);
+  const reply = await deps.backend.sync({
+    timeZone: deps.timeZone(),
+    appVersion: deps.appVersion,
+    results: pending.map(toPayload),
+  });
+  if (reply.ok) deps.stores.progress.getState().applyVerdicts(reply.value.verdicts);
+  return reply;
+}
+
+const pushing = new WeakMap<AccountDeps, Promise<void>>();
+
+/**
+ * D1: a goal or language change made on this phone is saved on the server when possible. One
+ * request at a time; a change made meanwhile goes in the next one.
+ */
+export function pushProfile(deps: AccountDeps): Promise<void> {
+  const running = pushing.get(deps);
+  const next = (running ?? Promise.resolve()).then(() => sendProfile(deps));
+  pushing.set(deps, next);
+  return next;
+}
+
+async function sendProfile(deps: AccountDeps): Promise<void> {
+  const { account } = deps.stores;
+  const change = account.getState().profileToSend;
+  if (!change || account.getState().consent !== 'none') return;
+  const reply = await deps.backend.updateProfile(change);
+  if (reply.ok) account.getState().profileSent(change);
+}
+
+/**
+ * D59, step 1: tries one sync, then counts the results that would be lost. 0 means sign out at
+ * once; otherwise the app asks "Cancel" or "Sign out and lose them".
+ */
+export async function unsavedBeforeSignOut(deps: AccountDeps): Promise<number> {
+  await syncPending(deps);
+  return deps.stores.progress
+    .getState()
+    .results.filter((r) => r.sync === 'pending' || r.sync === 'local').length;
+}
+
+/** D59, step 2: signs out and clears this phone's data; the app goes back to S01. */
+export async function signOut(deps: AccountDeps): Promise<void> {
+  await deps.backend.signOut();
+  await deps.signOutNative();
+  const { account, progress, settings } = deps.stores;
+  // The account first, so clearing the settings sends no profile change (D1).
+  account.getState().resetAll();
+  progress.getState().resetAll();
+  settings.getState().resetAll();
+}

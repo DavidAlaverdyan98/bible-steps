@@ -13,6 +13,7 @@
     "ios": {
       "icon": "./assets/expo.icon",
       "bundleIdentifier": "am.david.biblesteps",
+      "usesAppleSignIn": true,
       "infoPlist": {}
     },
     "android": {
@@ -41,7 +42,8 @@
       ],
       "expo-localization",
       "expo-sqlite",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-apple-authentication"
     ],
     "experiments": {
       "typedRoutes": true,

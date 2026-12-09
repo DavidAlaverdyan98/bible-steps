@@ -24,7 +24,14 @@ import { LanguageOptions } from '../onboarding/LanguageOptions';
 type Open = 'language' | 'goal' | 'reset' | 'resetSure' | null;
 
 /** S10, Step 1 part: language, goal, feedback, About and (not in store builds) Reset progress. */
-export function MeScreen({ devTools }: { devTools?: ReactNode }) {
+export function MeScreen({
+  devTools,
+  onOpenAccount,
+}: {
+  devTools?: ReactNode;
+  /** Signed in: Me → Account (S13). */
+  onOpenAccount?: (() => void) | undefined;
+}) {
   const { t } = useTranslation();
   const lang = useContentLanguage();
   const goal = useSettings((s) => s.dailyGoal);
@@ -47,6 +54,7 @@ export function MeScreen({ devTools }: { devTools?: ReactNode }) {
       <Screen scroll>
         <Text variant="title">{t('me.title')}</Text>
         <View>
+          {onOpenAccount ? <ListItem title={t('me.account')} onPress={onOpenAccount} /> : null}
           <ListItem
             title={t('me.language')}
             subtitle={t(`common.languageName.${lang}`)}

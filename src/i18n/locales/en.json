@@ -160,7 +160,8 @@
       "15": "Serious",
       "20": "Intense"
     },
-    "startFirst": "Start the first lesson"
+    "startFirst": "Start the first lesson",
+    "haveAccount": "I already have an account"
   },
   "tabs": {
     "home": "Home",
@@ -182,6 +183,38 @@
     "resetSureTitle": "Are you sure?",
     "resetSureBody": "This can't be undone.",
     "resetFinal": "Yes, delete my progress",
-    "developer": "Development"
+    "developer": "Development",
+    "account": "Account"
+  },
+  "account": {
+    "title": "Save your progress",
+    "body": "Keep your streak, learn on any phone, add friends later.",
+    "signInTitle": "Welcome back",
+    "signInBody": "Sign in with the account you used before.",
+    "consentTitle": "One more step",
+    "consentBody": "Please confirm these before we save your progress.",
+    "agreeData": "I agree that Bible Steps stores my learning progress.",
+    "privacy": "Privacy policy",
+    "agreeTerms": "I accept the terms",
+    "terms": "Terms",
+    "age": "I am {{age}} or older",
+    "faithNote": "Progress in a Bible app can show interest in faith. We keep it private.",
+    "apple": "Sign in with Apple",
+    "google": "Sign in with Google",
+    "checkAll": "Tick all three boxes to continue.",
+    "offline": "No connection. Try again when you are online.",
+    "failed": "Signing in did not work. Please try again.",
+    "unavailable": "This way of signing in is not available on this phone.",
+    "accountTitle": "Account",
+    "signedInAs": "Signed in as {{email}}",
+    "signedIn": "Signed in",
+    "signOut": "Sign out",
+    "signOutTitle": "Sign out?",
+    "signOutBody": "Your progress stays in your account. This phone forgets it until you sign in again.",
+    "unsavedTitle_one": "{{count}} lesson is not saved yet",
+    "unsavedTitle_other": "{{count}} lessons are not saved yet",
+    "unsavedBody": "They could not reach the server. If you sign out now, they are lost.",
+    "signOutLose": "Sign out and lose them",
+    "consentFailed": "Your choice could not be saved. Please try again."
   }
 }

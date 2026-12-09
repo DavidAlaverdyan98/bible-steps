@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next';
 
 import { DevProgressPanel } from '@/features/dev/DevProgressPanel';
 import { MeScreen } from '@/features/me/MeScreen';
+import { useAccount } from '@/state/account';
 import { Button } from '@/ui/Button';
 
 export default function MeTab() {
   const { t } = useTranslation();
+  const signedIn = useAccount((s) => s.consent === 'none');
   return (
     <MeScreen
+      onOpenAccount={signedIn ? () => router.push('/account') : undefined}
       devTools={
         __DEV__ ? (
           <>

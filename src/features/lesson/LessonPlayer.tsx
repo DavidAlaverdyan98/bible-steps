@@ -12,10 +12,15 @@ import { LessonComplete } from './LessonComplete';
 import { LessonIntro } from './LessonIntro';
 import { useLessonPlayer, type PlayerOptions } from './useLessonPlayer';
 
-export type LessonPlayerProps = PlayerOptions & { entry: LessonEntry; onExit: () => void };
+export type LessonPlayerProps = PlayerOptions & {
+  entry: LessonEntry;
+  onExit: () => void;
+  /** Continue on the Complete screen; leaving like any other exit when not given. */
+  onFinished?: () => void;
+};
 
 /** Intro → exercises with feedback → Complete. × and Android back ask before leaving a lesson. */
-export function LessonPlayer({ entry, onExit, random, moments }: LessonPlayerProps) {
+export function LessonPlayer({ entry, onExit, onFinished, random, moments }: LessonPlayerProps) {
   const player = useLessonPlayer(entry, { random, moments });
   const [leaving, setLeaving] = useState(false);
   const { stage } = player;
@@ -54,7 +59,7 @@ export function LessonPlayer({ entry, onExit, random, moments }: LessonPlayerPro
           result={stage.result}
           moment={stage.moment}
           reflection={entry.lesson.reflection}
-          onContinue={onExit}
+          onContinue={onFinished ?? onExit}
         />
       );
     case 'failed':

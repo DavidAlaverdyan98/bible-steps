@@ -298,3 +298,78 @@ Invoke-RestMethod -Method Post -Uri "$url/functions/v1/sync" -Headers $headers `
 The second answer should show the verdict `accepted` with 4 minutes, `todayMinutes` 4, and the
 course with `currentLessonId` `sb-1-02`. Delete the test user in the dashboard afterwards (its rows
 go with it). Never paste the token or keys into a chat.
+
+## Sign-in with Apple and Google (from Task 2.6)
+
+Everything below is done once, by you, for `bible-steps-dev`. None of these values is secret except
+where it says so; the app only ever gets public ones.
+
+### 1. Google Cloud: three OAuth client IDs
+
+Google Cloud Console → APIs & Services → Credentials (the same project as the Android client):
+
+1. **Web application** client (Create credentials → OAuth client ID → Web application). No
+   redirect URIs are needed for the app. Copy its **client ID** and its **client secret**.
+2. **iOS** client: bundle ID `am.david.biblesteps`. Copy its client ID.
+3. **Android** client: already made with the SHA-1 (above).
+
+### 2. Supabase dashboard (`bible-steps-dev`)
+
+Authentication → Sign In / Providers:
+
+- **Google**: enable. *Client IDs*: the Web client ID **first**, then the iOS and Android client
+  IDs, separated by commas. *Client secret*: the Web client's secret (this one is secret: paste it
+  only in the dashboard). Turn **Skip nonce check** on (D56: the free Google library can't send a
+  nonce).
+- **Apple**: enable. *Client IDs*: `am.david.biblesteps`. Nothing else is needed for sign-in from
+  the app (no secret key); leave "Skip nonce check" off.
+
+Apple also needs the capability on the App ID: developer.apple.com → Identifiers →
+`am.david.biblesteps` → tick **Sign In with Apple** → Save. EAS turns it on in the build because
+`app.json` has `ios.usesAppleSignIn`.
+
+### 3. The app's settings
+
+On your PC, in `.env.local` (copy the new lines from `.env.example`):
+
+| Variable | Where to find it |
+|---|---|
+| `EXPO_PUBLIC_SUPABASE_URL` | Dashboard → Project Settings → API: Project URL |
+| `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Dashboard → Project Settings → API Keys: the **publishable** key (never the secret one) |
+| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Google Cloud: the Web client ID |
+| `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` | Google Cloud: the iOS client ID |
+| `EXPO_PUBLIC_PRIVACY_URL`, `EXPO_PUBLIC_TERMS_URL` | any https page for now (real ones in Step 5) |
+
+For the builds, add the same six to the EAS `development` environment, for example:
+
+```powershell
+npx eas-cli@latest env:create --environment development --name EXPO_PUBLIC_SUPABASE_URL --value "https://<ref>.supabase.co" --visibility plaintext
+```
+
+(one command per variable; `plaintext` is right for all six: they are public values). Add them to
+`preview` as well when testers should sign in.
+
+Two new native packages came in this task, so **make new development builds** (Android and iPhone)
+before trying sign-in. The iOS client ID also goes into the build itself (`app.config.ts` turns it
+into Google's URL scheme), so set it in EAS before building.
+
+### 4. The two new functions
+
+```powershell
+npx supabase functions deploy update-profile
+npx supabase functions deploy delete-account
+```
+
+`supabase/config.jsonc` turns off the gateway's own token check for them, as for `sync`.
+
+### 5. Checks
+
+1. Fresh install → lesson 1 → Continue on Complete → S11. The buttons stay grey until the three
+   boxes are ticked. Sign in with Google (Android) or Apple (iPhone).
+2. Dashboard → Table Editor → `profiles`: your row has `consent_learning_data_at`,
+   `terms_version` `2026-12-09`, `terms_accepted_at` and `age_confirmed_at`.
+   `lesson_results` has lesson 1 with status `accepted`.
+3. Second phone → "I already have an account" → sign in with the same account → Home, with your
+   goal, language and course. (The finished lessons and the official streak appear on the second
+   phone with Task 2.7's sync engine.)
+4. Me → Account → Sign out: the phone goes back to the first screen.

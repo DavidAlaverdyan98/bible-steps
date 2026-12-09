@@ -1,7 +1,7 @@
-import type { TransactionSql } from '../_shared/deps.ts';
-import type { CatalogLesson } from '../_shared/domain/serverChecks.ts';
+import type { TransactionSql } from './deps.ts';
+import type { CatalogLesson } from './domain/serverChecks.ts';
 
-/* Every SQL statement of `sync`, in one place for review. The connection bypasses RLS (D55), so
+/* Every SQL statement of the Edge Functions, in one place for review. The connection bypasses RLS (D55), so
    each statement that touches user data has `user_id = ${userId}`, the ID from the verified
    token. The only exception is the lesson catalog, which belongs to no user. */
 
@@ -12,11 +12,19 @@ export async function lockUser(tx: Tx, userId: string): Promise<void> {
   await tx`select pg_advisory_xact_lock(hashtextextended(${userId}::text, 0))`;
 }
 
-export type Profile = { timeZone: string | null; timeZoneChangedAt: string | null; goal: number };
+export type Profile = {
+  timeZone: string | null;
+  timeZoneChangedAt: string | null;
+  goal: number;
+  /** R27: learning data is stored only after this consent. */
+  consented: boolean;
+};
 
 export async function readProfile(tx: Tx, userId: string): Promise<Profile | null> {
-  const rows = await tx<{ time_zone: string | null; changed: Date | null; goal: number }[]>`
-    select time_zone, time_zone_changed_at as changed, daily_goal_minutes as goal
+  const rows = await tx<
+    { time_zone: string | null; changed: Date | null; goal: number; consented: boolean }[]
+  >`select time_zone, time_zone_changed_at as changed, daily_goal_minutes as goal,
+       consent_learning_data_at is not null as consented
       from public.profiles where user_id = ${userId}`;
   const row = rows[0];
   if (!row) return null;
@@ -24,6 +32,7 @@ export async function readProfile(tx: Tx, userId: string): Promise<Profile | nul
     timeZone: row.time_zone,
     timeZoneChangedAt: row.changed ? row.changed.toISOString() : null,
     goal: row.goal,
+    consented: row.consented,
   };
 }
 
@@ -242,4 +251,65 @@ export async function saveStreak(
       grace_days = excluded.grace_days, last_goal_date = excluded.last_goal_date,
       computed_at = excluded.computed_at
      where streaks.user_id = ${userId}`;
+}
+
+export type Account = {
+  dailyGoal: number;
+  uiLanguage: string | null;
+  timeZone: string | null;
+  consentLearningDataAt: string | null;
+  termsVersion: string | null;
+  termsAcceptedAt: string | null;
+  ageConfirmedAt: string | null;
+};
+
+const iso = (d: Date | null) => (d === null ? null : d.toISOString());
+
+export async function readAccount(tx: Tx, userId: string): Promise<Account | null> {
+  const rows = await tx<
+    {
+      goal: number;
+      lang: string | null;
+      zone: string | null;
+      consent: Date | null;
+      terms_version: string | null;
+      terms: Date | null;
+      age: Date | null;
+    }[]
+  >`select daily_goal_minutes as goal, ui_language as lang, time_zone as zone,
+       consent_learning_data_at as consent, terms_version, terms_accepted_at as terms,
+       age_confirmed_at as age
+      from public.profiles where user_id = ${userId}`;
+  const r = rows[0];
+  if (!r) return null;
+  return {
+    dailyGoal: r.goal,
+    uiLanguage: r.lang,
+    timeZone: r.zone,
+    consentLearningDataAt: iso(r.consent),
+    termsVersion: r.terms_version,
+    termsAcceptedAt: iso(r.terms),
+    ageConfirmedAt: iso(r.age),
+  };
+}
+
+export async function saveGoal(tx: Tx, userId: string, goal: number): Promise<void> {
+  await tx`update public.profiles set daily_goal_minutes = ${goal} where user_id = ${userId}`;
+}
+
+export async function saveLanguage(tx: Tx, userId: string, lang: string): Promise<void> {
+  await tx`update public.profiles set ui_language = ${lang} where user_id = ${userId}`;
+}
+
+/** R27, D22, D57: the three checkboxes, stamped with the server's time and terms version. */
+export async function saveConsent(
+  tx: Tx,
+  userId: string,
+  at: string,
+  termsVersion: string,
+): Promise<void> {
+  await tx`
+    update public.profiles set consent_learning_data_at = ${at}, terms_version = ${termsVersion},
+      terms_accepted_at = ${at}, age_confirmed_at = ${at}
+     where user_id = ${userId}`;
 }

@@ -14,7 +14,7 @@ import {
   result,
   seedCatalog,
   sql,
-} from './test_support.ts';
+} from '../_shared/test_support.ts';
 
 /* Every path of the sync function against the local database, with an injected clock (D55).
    Docker and `npx supabase start` must be running; run with npm run functions:test. */
@@ -364,6 +364,19 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
       assertEquals(res.state.courses, []);
       assertEquals((await rows(b.id)).length, 0);
       assertEquals((await rows(a.id)).length, 1);
+    });
+
+    await t.step('R27: an account without consent can send nothing (403)', async () => {
+      const u = await newUser({ consent: false });
+      const res = await sync(u.token, body([result(1)]));
+      assertEquals(res.status, 403);
+      assertEquals((await res.json()).error.code, 'consent_required');
+      assertEquals((await rows(u.id)).length, 0);
+      const zone = await sql`select time_zone from public.profiles where user_id = ${u.id}`;
+      assertEquals(
+        zone.map((z) => z.time_zone),
+        [null],
+      );
     });
 
     await t.step('auth: a missing, invalid or anonymous token is refused', async () => {

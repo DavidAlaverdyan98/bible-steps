@@ -3,6 +3,7 @@ import { Redirect } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 
+import { useAccount } from '@/state/account';
 import { useSettings } from '@/state/settings';
 import { useTheme } from '@/ui/theme';
 import { fontFamily } from '@/ui/tokens';
@@ -12,7 +13,12 @@ export default function TabsLayout() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const onboardingDone = useSettings((s) => s.onboardingDone);
+  const consent = useAccount((s) => s.consent);
   if (!onboardingDone) return <Redirect href="/onboarding" />;
+  // D57, D58: signed in without (current) consent: the boxes come before anything else.
+  if (consent === 'first' || consent === 'new_terms') {
+    return <Redirect href={{ pathname: '/sign-up', params: { mode: 'consent' } }} />;
+  }
   const iconColor = (focused: boolean) => (focused ? colors.primaryText : colors.textMuted);
   return (
     <Tabs

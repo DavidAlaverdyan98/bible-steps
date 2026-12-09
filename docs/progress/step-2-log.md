@@ -1,6 +1,6 @@
 # Step 2 log
 
-NEXT: Task 2.6 (2.1 still waits for David's development builds and the Android SHA-1)
+NEXT: Task 2.7 (2.1 still waits for David's development builds and the Android SHA-1)
 
 ## Tasks
 
@@ -9,7 +9,7 @@ NEXT: Task 2.6 (2.1 still waits for David's development builds and the Android S
 - [x] 2.3 Server rules in the domain ★
 - [x] 2.4 Lesson catalog on the server
 - [x] 2.5 The sync function ★★
-- [ ] 2.6 Sign in with Apple and Google, consent, profile ★
+- [x] 2.6 Sign in with Apple and Google, consent, profile ★
 - [ ] 2.7 The phone's sync engine ★★
 - [ ] 2.8 Delete account in the app ★
 - [ ] 2.9 Two-phone acceptance test ★
@@ -179,3 +179,64 @@ excepted, and that the ID can only come from the token):
   pinned (D55). Anonymous tokens are refused explicitly; the body is read in chunks and cut at
   256 KB even without a Content-Length; the HTTP test passes just after midnight; Jest ignores only
   `supabase/functions/`.
+
+## 2.6 Sign in with Apple and Google, consent, profile ★
+
+Plan approved by David with: sign-up required, no "Not now" (O6 closed, D34 confirmed);
+`delete-account` built now (D58), Task 2.8 adds its screen; Google with "Skip nonce check", Apple
+with a full nonce (D56); `TERMS_VERSION = '2026-12-09'` (D57); and his addition: sign-out first
+tries a sync and warns about unsaved results (D59).
+
+Choices:
+
+- Packages: `expo-apple-authentication`, `@react-native-google-signin/google-signin` (the free
+  "original" API). Only the email scope is asked from Apple: no name is stored (R26), unlike
+  Supabase's example.
+- `app.config.ts` adds the Google plugin with its iOS URL scheme, made from
+  `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` (`src/config/googleScheme.ts`, imported with its `.ts`
+  extension because Expo's config loader needs it). `app.json` gets `ios.usesAppleSignIn` and the
+  Apple plugin; identifiers unchanged.
+- App settings: Supabase URL and publishable key, the two Google client IDs, privacy and terms
+  links. A missing or bad Supabase setting turns accounts off with a warning (D44), so the app
+  still runs without them (and tests run without them).
+- Server: `update-profile` (goal, language, consent; a goal change writes today's
+  `daily_activity` row and replays the streak, D1/D53) and `delete-account` (admin API, body
+  `{"confirm":"delete"}`). Both share `_shared/endpoint.ts`; `store.ts` and the test helpers moved to
+  `_shared/`. `functions:test` now waits for `supabase functions serve` to say it is ready: a
+  runtime left from the previous run could answer first and then disappear (502s).
+- App: `src/api/backend.ts` (interface, Zod-checked replies), `supabaseBackend.ts`,
+  `nativeSignIn.ts`; `src/features/account/accountFlow.ts` holds every path and is tested with a
+  fake server; screens get their actions as props (S11 `SignUpScreen`, S13 `AccountScreen`).
+- The phone sends a sync right after consent and at app start (one call of up to 50 results);
+  Task 2.7 adds the real engine. On a new phone, sign-in restores the goal, language and active
+  courses; finished lessons and the official streak show once 2.7 keeps the server snapshot.
+- The D34 gate is read once when a lesson opens and again on Complete's Continue, so finishing the
+  first lesson doesn't throw the user out of its Complete screen.
+- Goal and language changes (Me or onboarding) are queued in the `account` store and sent one
+  request at a time; app start re-checks the session and the terms version (D57).
+
+For David: setup and checks in docs/sharing.md ("Sign-in with Apple and Google"); new development
+builds are needed (two native packages).
+
+Reviewer fixes (it confirmed: every SQL statement filtered by the token's user ID; delete-account
+only deletes the caller; the Apple nonce is right; only the email scope; identifiers unchanged):
+
+- Blocker: lessons finished after sign-in stayed `local` and were never sent (and D59 would always
+  warn). Every sync now turns `local` into `pending` first when consent is given; the tests use
+  results as the lesson player saves them.
+- Blocker: starting the app offline with an expired token signed the phone out. `currentUser` now
+  returns a Result: offline keeps everything; only a session that is gone signs out.
+- The server refuses learning data without consent: `sync` and profile changes answer 403
+  `consent_required` (consent itself, alone or with a goal, is accepted). Test users get consent by
+  default; the tests about accounts without it say so.
+- `update-profile` uses the domain's `goalMet`; a failed streak replay throws, so the transaction
+  rolls back and the answer is 500, as from sync.
+- D58 wording extended: an existing account keeps its goal and language, and the phone takes them.
+- Accounts are off (with a warning) without both document links (R27) or when the "publishable" key
+  is a secret one (`sb_secret_…` or a service-role JWT). Google on iPhone without the iOS client ID
+  answers "not available" instead of crashing.
+- Nits: a failed delete on Cancel is logged; sign-out clears the account before the settings; a
+  failed Continue on the boxes says the choice wasn't saved.
+
+Done when, item 3 ("signing in on the second phone restores the progress"): goal, language and
+courses come back now; finished lessons and the official streak need Task 2.7's server snapshot.
