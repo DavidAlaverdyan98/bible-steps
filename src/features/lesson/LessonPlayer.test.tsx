@@ -140,26 +140,32 @@ describe('LessonPlayer', () => {
     expect(seen.filter((s) => VERSE_NUMBER.test(s))).toEqual([]);
   });
 
-  it('R14: no chapter and verse numbers in the bundled Simple Bible lessons', async () => {
-    const lessons = getLessons('simple-bible', 'en', 'development');
-    if (!lessons.ok) throw new Error('bundle');
-    for (const entry of lessons.value) {
-      useProgress.setState({ results: [] });
-      await play(entry);
-      await press('Start');
-      const labels = { true: 'True', false: 'False' };
-      for (const exercise of playableLesson(entry).exercises.filter(isPlayable)) {
-        const choice = choiceOf(exercise, labels);
-        await answerWith(
-          (choice.options[choice.correct] ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
-        );
+  // The app's own strings are checked in both languages by the content validator (rules.test.ts);
+  // here the lesson text of each language is played on screen.
+  it.each(['en', 'hy'] as const)(
+    'R14: no chapter and verse numbers in the bundled Simple Bible lessons (%s)',
+    async (lang) => {
+      const lessons = getLessons('simple-bible', lang, 'development');
+      if (!lessons.ok) throw new Error('bundle');
+      for (const entry of lessons.value) {
+        useProgress.setState({ results: [] });
+        await play(entry);
+        await press('Start');
+        const labels = { true: 'True', false: 'False' };
+        for (const exercise of playableLesson(entry).exercises.filter(isPlayable)) {
+          const choice = choiceOf(exercise, labels);
+          await answerWith(
+            (choice.options[choice.correct] ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+          );
+        }
+        remember();
+        expect(entry.lesson.lang).toBe(lang);
+        expect(useProgress.getState().results).toHaveLength(1);
+        await screen.unmount();
       }
-      remember();
-      expect(useProgress.getState().results).toHaveLength(1);
-      await screen.unmount();
-    }
-    expect(seen.filter((s) => VERSE_NUMBER.test(s))).toEqual([]);
-  });
+      expect(seen.filter((s) => VERSE_NUMBER.test(s))).toEqual([]);
+    },
+  );
 
   it('a lesson that is not available offers the way back Home', async () => {
     const onHome = jest.fn();
