@@ -57,11 +57,12 @@ export function useContentLanguage(): Lang {
 
 export type LessonWithState = { entry: LessonEntry; state: LessonState };
 
-/** R4, D16, D41: a course's lessons in order, each done, current or locked. */
-export function useLessonStates(courseId: string): LessonWithState[] {
+/** R4, D16, D41: a course's lessons in order, each done, current or locked; none for null. */
+export function useLessonStates(courseId: string | null): LessonWithState[] {
   const lang = useContentLanguage();
   const results = useProgress((s) => s.results);
   const entries = useMemo(() => {
+    if (courseId === null) return [];
     const r = getLessons(courseId, lang, env.contentChannel);
     if (!r.ok) {
       log.warn(`No lessons for ${courseId}: ${r.error.kind}`);
