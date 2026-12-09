@@ -1,13 +1,14 @@
-import type { ApiError, Backend, IdToken, Provider, SyncReply } from '@/api/backend';
-import { toPayload } from '@/api/backend';
+import type { ApiError, Backend, IdToken, Provider } from '@/api/backend';
 import type { SignInError } from '@/api/nativeSignIn';
+import type { SyncEngine, SyncOutcome } from '@/data/sync';
 import { TERMS_VERSION } from '@/domain/config.ts';
 import { consentNeeded } from '@/domain/consent.ts';
 import type { LocalDate } from '@/domain/time.ts';
 import { log } from '@/lib/log';
-import { err, ok, type Result } from '@/lib/result';
+import { ok, type Result } from '@/lib/result';
 import type { createAccountStore } from '@/state/account';
 import type { createProgressStore } from '@/state/progress';
+import type { createServerStore } from '@/state/server';
 import type { createSettingsStore } from '@/state/settings';
 
 /* Signing in, consent and signing out (R25–R27, D18, D34, D56–D59). The server, the native sign-in
@@ -21,20 +22,18 @@ export type AccountDeps = {
     account: ReturnType<typeof createAccountStore>;
     progress: ReturnType<typeof createProgressStore>;
     settings: ReturnType<typeof createSettingsStore>;
+    server: ReturnType<typeof createServerStore>;
   };
+  /** The sync engine (src/data/sync.ts), built on the same stores and server. */
+  sync: Pick<SyncEngine, 'syncNow' | 'reset'>;
   now: () => Date;
   today: () => LocalDate;
-  timeZone: () => string;
-  appVersion: string;
 };
 
 export type FlowError = SignInError | ApiError;
 
 /** 'done': signed in with consent. 'consent': S11 must show the checkboxes first (D57, D58). */
 export type SignInOutcome = 'done' | 'consent';
-
-/** At most 50 results per sync call (docs/architecture.md, "Sync API"). */
-const BATCH = 50;
 
 /**
  * S11's Apple or Google button. In 'sign_up' mode the three boxes were ticked on this screen, so
@@ -124,22 +123,9 @@ async function afterConsent(
   }
 }
 
-/**
- * Sends pending results, oldest first, and saves each verdict (R29). One call of at most 50;
- * Task 2.7's sync engine adds the retries and triggers.
- */
-export async function syncPending(deps: AccountDeps): Promise<Result<SyncReply, FlowError>> {
-  if (deps.stores.account.getState().consent !== 'none') return err({ kind: 'unauthorized' });
-  // D18: a lesson is saved as `local`; signed in with consent, every one of them is sent.
-  deps.stores.progress.getState().markLocalPending();
-  const pending = deps.stores.progress.getState().pendingResults().slice(0, BATCH);
-  const reply = await deps.backend.sync({
-    timeZone: deps.timeZone(),
-    appVersion: deps.appVersion,
-    results: pending.map(toPayload),
-  });
-  if (reply.ok) deps.stores.progress.getState().applyVerdicts(reply.value.verdicts);
-  return reply;
+/** Sends what waits now and saves the verdicts and the official snapshot (R29). */
+export function syncPending(deps: AccountDeps): Promise<SyncOutcome> {
+  return deps.sync.syncNow();
 }
 
 const pushing = new WeakMap<AccountDeps, Promise<void>>();
@@ -178,9 +164,11 @@ export async function unsavedBeforeSignOut(deps: AccountDeps): Promise<number> {
 export async function signOut(deps: AccountDeps): Promise<void> {
   await deps.backend.signOut();
   await deps.signOutNative();
-  const { account, progress, settings } = deps.stores;
+  const { account, progress, settings, server } = deps.stores;
+  deps.sync.reset();
   // The account first, so clearing the settings sends no profile change (D1).
   account.getState().resetAll();
+  server.getState().resetAll();
   progress.getState().resetAll();
   settings.getState().resetAll();
 }

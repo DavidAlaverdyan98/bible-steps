@@ -1,6 +1,8 @@
 import { localDate } from '@/domain/time.ts';
 import type { SessionResult } from '@/domain/types.ts';
 
+import type { ServerState } from './schemas';
+
 /** A finished lesson for tests; override any field. */
 export function fakeResult(overrides: Partial<SessionResult> = {}): SessionResult {
   return {
@@ -34,4 +36,27 @@ export function hydrated(store: {
       resolve();
     });
   });
+}
+
+/** An official snapshot for tests (docs/architecture.md, "Sync API"); override any field. */
+export function fakeServerState(overrides: Partial<ServerState> = {}): ServerState {
+  return {
+    serverTime: '2027-01-11T10:00:00.000Z',
+    timeZone: 'Asia/Yerevan',
+    today: localDate('2027-01-11'),
+    dailyGoal: 10,
+    todayMinutes: 0,
+    goalMetToday: false,
+    streak: { current: 0, longest: 0, graceDays: 0 },
+    days: [],
+    courses: [
+      {
+        courseId: 'simple-bible',
+        active: true,
+        currentLessonId: 'sb-1-01',
+        completedLessonIds: [],
+      },
+    ],
+    ...overrides,
+  };
 }

@@ -6,7 +6,8 @@ import { localDate } from '@/domain/time.ts';
 import { setClockForTests } from '@/lib/clock';
 import { useProgress } from '@/state/progress';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
-import { fakeResult } from '@/state/testing';
+import { useServer } from '@/state/server';
+import { fakeResult, fakeServerState } from '@/state/testing';
 
 import { HomeScreen } from './HomeScreen';
 
@@ -113,5 +114,34 @@ describe('Home', () => {
     ).toBeOnTheScreen();
     expect(screen.queryByText(/finished every lesson/)).toBeNull();
     expect(screen.queryByRole('button', { name: /^Continue/ })).toBeNull();
+  });
+
+  it('R29: pulling down syncs now; the numbers then come from the server', async () => {
+    useServer.setState({ snapshot: null });
+    const onRefresh = jest.fn(() => {
+      useServer.getState().saveSnapshot(
+        fakeServerState({
+          today: localDate('2027-01-11'),
+          todayMinutes: 6,
+          streak: { current: 5, longest: 5, graceDays: 0 },
+          days: [
+            {
+              date: localDate('2027-01-11'),
+              minutes: 6,
+              goalMinutes: 10,
+              goalMet: false,
+              protected: false,
+            },
+          ],
+        }),
+        '2027-01-11T15:00:00.000Z',
+      );
+      return Promise.resolve();
+    });
+    await render(<HomeScreen onOpenLesson={jest.fn()} onRefresh={onRefresh} />);
+    await fireEvent(screen.getByLabelText('0 of 10 min today'), 'refresh');
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+    expect(screen.getByLabelText('6 of 10 min today')).toBeOnTheScreen();
+    useServer.setState({ snapshot: null });
   });
 });

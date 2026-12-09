@@ -1,12 +1,14 @@
 import type { Backend, Profile, ProfileUpdate, SyncRequest } from '@/api/backend';
 import { memoryKeyValue } from '@/data/keyValue';
+import { createSyncEngine } from '@/data/sync';
 import { TERMS_VERSION } from '@/domain/config.ts';
 import { localDate } from '@/domain/time.ts';
 import { err, ok } from '@/lib/result';
 import { createAccountStore } from '@/state/account';
 import { createProgressStore } from '@/state/progress';
+import { createServerStore } from '@/state/server';
 import { createSettingsStore } from '@/state/settings';
-import { fakeResult, hydrated } from '@/state/testing';
+import { fakeResult, fakeServerState, hydrated } from '@/state/testing';
 
 import {
   acceptConsent,
@@ -46,6 +48,7 @@ function fakeBackend(profile: Profile, opts: { offline?: boolean } = {}) {
   };
   let held = { ...profile };
   const backend: Backend = {
+    refreshSession: () => Promise.resolve(ok(true as const)),
     currentUser: () => Promise.resolve(ok({ userId: 'user-1', email: 'a@example.com' })),
     signIn: () => Promise.resolve(ok({ userId: 'user-1', email: 'a@example.com' })),
     signOut: () => {
@@ -85,7 +88,7 @@ function fakeBackend(profile: Profile, opts: { offline?: boolean } = {}) {
             localDate: r.localDate,
             minutes: r.estMinutes,
           })),
-          state: {
+          state: fakeServerState({
             dailyGoal: held.dailyGoal,
             courses: [
               {
@@ -95,7 +98,7 @@ function fakeBackend(profile: Profile, opts: { offline?: boolean } = {}) {
                 completedLessonIds: ['sb-1-01'],
               },
             ],
-          },
+          }),
         }),
       );
     },
@@ -108,6 +111,7 @@ async function setup(profile: Profile, opts: { offline?: boolean; onboarded?: bo
     account: createAccountStore(memoryKeyValue()),
     progress: createProgressStore(memoryKeyValue()),
     settings: createSettingsStore(memoryKeyValue()),
+    server: createServerStore(memoryKeyValue()),
   };
   await Promise.all(Object.values(stores).map(hydrated));
   if (opts.onboarded !== false) {
@@ -123,8 +127,15 @@ async function setup(profile: Profile, opts: { offline?: boolean; onboarded?: bo
     stores,
     now: () => new Date('2027-01-11T10:00:00.000Z'),
     today: () => localDate('2027-01-11'),
-    timeZone: () => 'Asia/Yerevan',
-    appVersion: '1.0.0',
+    sync: createSyncEngine({
+      backend,
+      stores,
+      now: () => new Date(AT),
+      timeZone: () => 'Asia/Yerevan',
+      appVersion: '1.0.0',
+      random: () => 0.5,
+      timers: { set: () => 0, clear: () => {} },
+    }),
   };
   return { deps, stores, calls, nativeSignOut };
 }
@@ -162,6 +173,8 @@ describe('account flow', () => {
     const s = stores.settings.getState();
     expect([s.dailyGoal, s.uiLanguage, s.onboardingDone]).toEqual([15, 'hy', true]);
     expect(s.activeCourses.map((c) => c.courseId)).toEqual(['simple-bible']);
+    // Finished lessons and the official streak come from the saved snapshot (R29).
+    expect(stores.server.getState().snapshot?.courses[0]?.completedLessonIds).toEqual(['sb-1-01']);
   });
 
   it('D58: "I already have an account" without consent asks first; Cancel deletes the new account', async () => {
@@ -228,10 +241,12 @@ describe('account flow', () => {
     stores.progress.getState().addResult(fakeResult());
     stores.progress.getState().addResult(fakeResult({ clientResultId: 'id-2' }));
     expect(await unsavedBeforeSignOut(deps)).toBe(2);
+    stores.server.getState().saveSnapshot(fakeServerState(), AT); // from an earlier sync
     await signOut(deps);
     expect(calls.signedOut).toBe(1);
     expect(stores.progress.getState().results).toEqual([]);
     expect(stores.settings.getState().onboardingDone).toBe(false);
+    expect(stores.server.getState().snapshot).toBeNull();
     expect(stores.account.getState().userId).toBeNull();
   });
 });

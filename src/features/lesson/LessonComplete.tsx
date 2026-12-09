@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { SessionResult } from '@/domain/types.ts';
 import type { MomentResult } from '@/lib/moments';
-import { useStreak, useTodayGoal, useTodayMinutes } from '@/state/selectors';
+import { useSaveState, useStreak, useTodayGoal, useTodayMinutes } from '@/state/selectors';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { Confetti } from '@/ui/Confetti';
@@ -16,6 +16,12 @@ import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { sizes, spacing } from '@/ui/tokens';
+
+const SAVE_TEXT = {
+  saved: 'lesson.saved',
+  saving: 'lesson.saving',
+  later: 'lesson.saveLater',
+} as const;
 
 export type LessonCompleteProps = {
   result: SessionResult;
@@ -31,6 +37,7 @@ export function LessonComplete({ result, moment, reflection, onContinue }: Lesso
   const minutes = useTodayMinutes();
   const goal = useTodayGoal();
   const streak = useStreak();
+  const save = useSaveState(result.clientResultId);
   const met = minutes >= goal;
 
   return (
@@ -67,6 +74,12 @@ export function LessonComplete({ result, moment, reflection, onContinue }: Lesso
             </View>
           ) : null}
           <StreakChip days={streak.current} />
+          {save ? (
+            // D61: said quietly; a screen reader hears the change.
+            <Text variant="caption" color="textMuted" accessibilityLiveRegion="polite">
+              {t(SAVE_TEXT[save])}
+            </Text>
+          ) : null}
         </View>
       </View>
       {reflection ? (

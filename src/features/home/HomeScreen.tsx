@@ -4,9 +4,9 @@ import { StyleSheet, View } from 'react-native';
 
 import { getCourses } from '@/content/loader';
 import { useCurrentCourseId } from '@/state/course';
-import { useProgress } from '@/state/progress';
 import {
   useContentLanguage,
+  useFirstDay,
   useLessonStates,
   useStreak,
   useTodayGoal,
@@ -26,7 +26,14 @@ import { StoneSheet } from './StoneSheet';
 import { TodayCard } from './TodayCard';
 
 /** S04: the course, the streak, today's ring, Continue and the path (R4, R8, R10). */
-export function HomeScreen({ onOpenLesson }: { onOpenLesson: (lessonId: string) => void }) {
+export function HomeScreen({
+  onOpenLesson,
+  onRefresh,
+}: {
+  onOpenLesson: (lessonId: string) => void;
+  /** Signed in: pull down to sync now (docs/architecture.md, "The phone's sync engine"). */
+  onRefresh?: (() => Promise<unknown>) | undefined;
+}) {
   const { t } = useTranslation();
   const { course: colorsOf } = useTheme();
   const lang = useContentLanguage();
@@ -37,7 +44,17 @@ export function HomeScreen({ onOpenLesson }: { onOpenLesson: (lessonId: string) 
   const minutes = useTodayMinutes();
   const goal = useTodayGoal();
   const streak = useStreak();
-  const firstDay = useProgress((s) => s.results.length === 0);
+  const firstDay = useFirstDay();
+  const [refreshing, setRefreshing] = useState(false);
+  const refresh = onRefresh
+    ? {
+        refreshing,
+        onRefresh: () => {
+          setRefreshing(true);
+          void onRefresh().finally(() => setRefreshing(false));
+        },
+      }
+    : undefined;
   const [stone, setStone] = useState<LessonWithState | null>(null);
   const next = lessons.find((l) => l.state === 'current')?.entry.lesson;
   const color = colorsOf(courseColorId(courseId));
@@ -49,7 +66,7 @@ export function HomeScreen({ onOpenLesson }: { onOpenLesson: (lessonId: string) 
 
   return (
     <>
-      <Screen scroll>
+      <Screen scroll refresh={refresh}>
         <View style={styles.top}>
           <View style={[styles.chip, { backgroundColor: color.fill }]}>
             <Text variant="label" color={{ value: color.label }}>

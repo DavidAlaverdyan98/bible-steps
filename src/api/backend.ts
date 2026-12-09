@@ -4,6 +4,7 @@ import type { ConsentRecord } from '@/domain/consent.ts';
 import type { GoalMinutes } from '@/domain/config.ts';
 import type { Lang, SessionResult } from '@/domain/types.ts';
 import type { Result } from '@/lib/result';
+import { ServerStateSchema } from '@/state/schemas';
 
 /* What the app needs from the server (docs/architecture.md). The Supabase version is in
    supabaseBackend.ts; tests pass a fake. Every reply is checked with Zod before it is used. */
@@ -41,20 +42,10 @@ const VerdictSchema = z.object({
   minutes: z.number(),
 });
 
-/** The parts of the sync reply the app uses so far; Task 2.7 keeps the whole snapshot. */
+/** The sync reply: a verdict per result sent and the official snapshot (R29). */
 export const SyncReplySchema = z.object({
   verdicts: z.array(VerdictSchema),
-  state: z.object({
-    dailyGoal: z.number(),
-    courses: z.array(
-      z.object({
-        courseId: z.string(),
-        active: z.boolean(),
-        currentLessonId: z.string().nullable(),
-        completedLessonIds: z.array(z.string()),
-      }),
-    ),
-  }),
+  state: ServerStateSchema,
 });
 export type SyncReply = z.infer<typeof SyncReplySchema>;
 
@@ -68,7 +59,6 @@ export function toPayload(r: SessionResult): ResultPayload {
 }
 
 export type Backend = {
-  /** The user of the session saved on this phone, if any. */
   /**
    * The user of the session saved on this phone: null when there is none or the server refused it;
    * an error when it couldn't be checked (offline), which must not sign the phone out.
@@ -80,4 +70,6 @@ export type Backend = {
   updateProfile(update: ProfileUpdate): Promise<Result<Profile, ApiError>>;
   deleteAccount(): Promise<Result<true, ApiError>>;
   sync(request: SyncRequest): Promise<Result<SyncReply, ApiError>>;
+  /** After a 401: gets a new access token once. `unauthorized` if the session is gone. */
+  refreshSession(): Promise<Result<true, ApiError>>;
 };

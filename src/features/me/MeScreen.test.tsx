@@ -2,7 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { env } from '@/config/env';
 import { i18n } from '@/i18n';
+import { localDate } from '@/domain/time.ts';
+import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
+import { useServer } from '@/state/server';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 import { fakeResult } from '@/state/testing';
 
@@ -51,5 +54,44 @@ describe('Me', () => {
     await render(<MeScreen />);
     expect(screen.queryByRole('button', { name: /^Reset progress/ })).toBeNull();
     expect(screen.getByText(/production/)).toBeOnTheScreen();
+  });
+
+  it('D61: signed in, Sync status says what waits, the last save, and quietly what was refused', async () => {
+    useAccount.setState({ ...SIGNED_OUT });
+    await render(<MeScreen />);
+    expect(screen.queryByText('Sync status')).toBeNull();
+
+    useAccount.getState().signedIn('user-1', null, 'none');
+    useProgress.setState({
+      results: [fakeResult({ sync: 'pending' })],
+      rejected: [{ lessonId: 'sb-1-02', localDate: localDate('2027-01-11'), flags: ['locked'] }],
+    });
+    useServer.setState({ lastSyncAt: null });
+    await render(<MeScreen />);
+    expect(screen.getByText('Sync status')).toBeOnTheScreen();
+    expect(
+      screen.getByText("1 lesson waiting to be saved\nNot saved yet\n1 lesson couldn't be saved"),
+    ).toBeOnTheScreen();
+    useAccount.setState({ ...SIGNED_OUT });
+    useProgress.setState({ rejected: [] });
+  });
+
+  it('D61: with everything sent it says so, with the time of the last save', async () => {
+    useAccount.getState().signedIn('user-1', null, 'none');
+    useProgress.setState({ results: [fakeResult({ sync: 'accepted' })], rejected: [] });
+    useServer.setState({ lastSyncAt: '2027-01-11T10:00:00.000Z' });
+    await render(<MeScreen />);
+    expect(screen.getByText(/^Everything is saved\s+Last saved: \w/)).toBeOnTheScreen();
+    useAccount.setState({ ...SIGNED_OUT });
+    useServer.setState({ lastSyncAt: null });
+  });
+
+  it('R29: Sync now syncs at once (the screen-reader way to pull down on Home)', async () => {
+    useAccount.getState().signedIn('user-1', null, 'none');
+    const onSyncNow = jest.fn(() => Promise.resolve());
+    await render(<MeScreen onSyncNow={onSyncNow} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Sync now' }));
+    expect(onSyncNow).toHaveBeenCalledTimes(1);
+    useAccount.setState({ ...SIGNED_OUT });
   });
 });

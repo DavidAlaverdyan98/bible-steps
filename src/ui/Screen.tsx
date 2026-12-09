@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   useWindowDimensions,
@@ -18,10 +19,12 @@ export type ScreenProps = {
   scroll?: boolean;
   /** Sticks to the bottom, outside the scroll area: the screen's main button. */
   footer?: ReactNode;
+  /** With `scroll`: pull down to refresh (Home syncs). */
+  refresh?: { refreshing: boolean; onRefresh: () => void };
 };
 
 /** Every screen: safe area, background, padding, at most 560 wide on tablets, keyboard-aware. */
-export function Screen({ children, scroll = false, footer }: ScreenProps) {
+export function Screen({ children, scroll = false, footer, refresh }: ScreenProps) {
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
   const padding = width >= sizes.tabletMinWidth ? sizes.screenPaddingTablet : sizes.screenPadding;
@@ -34,7 +37,21 @@ export function Screen({ children, scroll = false, footer }: ScreenProps) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         {scroll ? (
-          <ScrollView contentContainerStyle={[column, styles.scrollContent]}>{children}</ScrollView>
+          <ScrollView
+            contentContainerStyle={[column, styles.scrollContent]}
+            refreshControl={
+              refresh ? (
+                <RefreshControl
+                  refreshing={refresh.refreshing}
+                  onRefresh={refresh.onRefresh}
+                  tintColor={colors.primaryText}
+                  colors={[colors.primaryText]}
+                />
+              ) : undefined
+            }
+          >
+            {children}
+          </ScrollView>
         ) : (
           <View style={[column, styles.fill]}>{children}</View>
         )}

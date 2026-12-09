@@ -74,12 +74,19 @@ async function functionError(error: unknown): Promise<ApiError> {
   return { kind: 'server' };
 }
 
+/** How long a function call may take before it counts as offline. */
+const REQUEST_TIMEOUT_MS = 30_000;
+
 export function supabaseBackend(config: SupabaseEnv): Backend {
   const supabase = client(config);
 
   async function call<T>(name: string, body: Record<string, unknown>, schema: z.ZodType<T>) {
     try {
-      const { data, error } = await supabase.functions.invoke<unknown>(name, { body });
+      const { data, error } = await supabase.functions.invoke<unknown>(name, {
+        body,
+        // A half-dead connection must not hang a sync forever (it is retried as offline).
+        timeout: REQUEST_TIMEOUT_MS,
+      });
       if (error) return err(await functionError(error));
       return parse(schema, data);
     } catch {
@@ -166,6 +173,15 @@ export function supabaseBackend(config: SupabaseEnv): Backend {
     },
     sync(request) {
       return call('sync', request, SyncReplySchema);
+    },
+    async refreshSession() {
+      try {
+        const { data, error } = await supabase.auth.refreshSession();
+        if (error && isAuthRetryableFetchError(error)) return err({ kind: 'offline' });
+        return error || !data.session ? err({ kind: 'unauthorized' }) : ok(true as const);
+      } catch {
+        return err({ kind: 'offline' });
+      }
     },
   };
 }

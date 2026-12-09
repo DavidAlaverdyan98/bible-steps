@@ -1,6 +1,6 @@
 # Step 2 log
 
-NEXT: Task 2.7 (2.1 still waits for David's development builds and the Android SHA-1)
+NEXT: Task 2.8 (2.1 still waits for David's development builds and the Android SHA-1)
 
 ## Tasks
 
@@ -10,7 +10,7 @@ NEXT: Task 2.7 (2.1 still waits for David's development builds and the Android S
 - [x] 2.4 Lesson catalog on the server
 - [x] 2.5 The sync function ★★
 - [x] 2.6 Sign in with Apple and Google, consent, profile ★
-- [ ] 2.7 The phone's sync engine ★★
+- [x] 2.7 The phone's sync engine ★★
 - [ ] 2.8 Delete account in the app ★
 - [ ] 2.9 Two-phone acceptance test ★
 
@@ -240,3 +240,47 @@ only deletes the caller; the Apple nonce is right; only the email scope; identif
 
 Done when, item 3 ("signing in on the second phone restores the progress"): goal, language and
 courses come back now; finished lessons and the official streak need Task 2.7's server snapshot.
+
+## 2.7 The phone's sync engine ★★
+
+Plan approved by David with: the simpler preview (D60); a third Complete text, "Saving…" (D61);
+rejected results removed as D11 says, with a small note shown only on Me → Sync status (D61).
+
+Choices:
+
+- `expo-network` added (listed in the architecture for Step 2): new development builds needed.
+- `src/data/sync.ts`: one sync at a time; a request during a sync starts exactly one more pass
+  afterwards. Batches of 50, oldest first, until nothing pending is left (it stops if the server
+  answers without judging a batch, so it can't loop). Network trouble, 5xx and 429 retry after
+  1 s × 2ⁿ with jitter (half to all of it), capped at 5 min; a success starts over. 401 refreshes
+  the session once (`Backend.refreshSession`); other 4xx and missing consent don't retry. A reply
+  that arrives after sign-out is dropped.
+- Triggers (`src/data/syncTriggers.ts`): a new `local` result, the app coming to the front, the
+  network coming back (offline → online), sign-in (the account flow calls the engine), app start
+  (upkeep) and pull-to-refresh on Home.
+- New `server` store: the full snapshot (checked with Zod), the time of the last sync, and the
+  sync status (not saved). Sign-out clears it.
+- Preview rules in `src/domain/preview.ts`; `computeStreak` gained an optional starting state,
+  tested to give the same result as one replay. Selectors use the preview when a snapshot exists,
+  and the Step 1 rules otherwise (signed out).
+- Finished lessons come from the snapshot plus the phone, so a second phone now gets them back
+  (Task 2.6's "Done when" item 3), and pruning old results never loses an unlock.
+- `src/api/testing.ts`: a fake sync function that remembers verdicts (D13) and replays the streak
+  with the domain code, for the engine tests.
+
+Reviewer fixes (no blockers; it confirmed the one-at-a-time logic, the single retry timer, the
+refresh-once rule, late replies after sign-out, rejected results leaving minutes, streak and unlocks,
+pruning, and that the preview carries on exactly from the server's replay point):
+
+- A reply that never comes no longer blocks every later sync: the Supabase call gives up after
+  30 s, and the engine itself treats 45 s without an answer as offline and retries (tested with a
+  held fake reply).
+- "The server corrects the streak" now shows a real correction: the preview counts an unsent
+  lesson, then the server's `progress_only` verdict takes the day back.
+- A token that expires between two batches is refreshed again; sign-in is rechecked before each
+  call; every engine test name starts with a rule ID; a refused lesson turning back to "current" is
+  tested on the path; D60 notes the protected-date (D50) limit.
+- Me gets "Sync now": the same as pulling down on Home, reachable with a screen reader.
+- Not changed: the D4 speed test (2,000 days under 5 ms) failed once while the whole suite ran in
+  parallel. The new code is not slower (about 0.6 ms against 0.7 ms before, measured alone), and the
+  test was left as it is.

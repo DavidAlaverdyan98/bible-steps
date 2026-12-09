@@ -140,7 +140,10 @@
     "leave": "Leave",
     "stay": "Stay",
     "notFound": "This lesson isn't available.",
-    "backHome": "Back to Home"
+    "backHome": "Back to Home",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "saveLater": "Will save when you're online"
   },
   "onboarding": {
     "hello": "Hi! Let's learn the Bible together, a few minutes a day.",
@@ -184,7 +187,16 @@
     "resetSureBody": "This can't be undone.",
     "resetFinal": "Yes, delete my progress",
     "developer": "Development",
-    "account": "Account"
+    "account": "Account",
+    "sync": "Sync status",
+    "syncWaiting_one": "{{count}} lesson waiting to be saved",
+    "syncWaiting_other": "{{count}} lessons waiting to be saved",
+    "syncAllSaved": "Everything is saved",
+    "syncLast": "Last saved: {{time}}",
+    "syncNever": "Not saved yet",
+    "syncNotSaved_one": "{{count}} lesson couldn't be saved",
+    "syncNotSaved_other": "{{count}} lessons couldn't be saved",
+    "syncNow": "Sync now"
   },
   "account": {
     "title": "Save your progress",

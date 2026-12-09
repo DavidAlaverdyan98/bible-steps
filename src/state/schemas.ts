@@ -44,3 +44,44 @@ export const SettingsDataSchema = z.object({
 });
 
 export type SettingsData = z.infer<typeof SettingsDataSchema>;
+
+/** The official snapshot from the sync reply (docs/architecture.md, "Sync API"). */
+export const ServerStateSchema = z.object({
+  serverTime: z.string(),
+  timeZone: z.string(),
+  today: LocalDateSchema,
+  dailyGoal: z.number(),
+  todayMinutes: z.number(),
+  goalMetToday: z.boolean(),
+  streak: z.object({
+    current: z.int().nonnegative(),
+    longest: z.int().nonnegative(),
+    graceDays: z.int().nonnegative(),
+  }),
+  days: z.array(
+    z.object({
+      date: LocalDateSchema,
+      minutes: z.number().nonnegative(),
+      goalMinutes: z.number().positive(),
+      goalMet: z.boolean(),
+      protected: z.boolean(),
+    }),
+  ),
+  courses: z.array(
+    z.object({
+      courseId: z.string(),
+      active: z.boolean(),
+      currentLessonId: z.string().nullable(),
+      completedLessonIds: z.array(z.string()),
+    }),
+  ),
+});
+export type ServerState = z.infer<typeof ServerStateSchema>;
+
+/** D11, D61: a result the server refused, kept only to say so quietly on Me. */
+export const RejectedNoteSchema = z.object({
+  lessonId: z.string().nullable(),
+  localDate: LocalDateSchema,
+  flags: z.array(z.string()),
+});
+export type RejectedNote = z.infer<typeof RejectedNoteSchema>;

@@ -262,6 +262,26 @@ own, and the phone takes them at sign-in.
 Sign-out first tries one sync. If results are still pending afterwards, the app says how many and
 offers "Cancel" or "Sign out and lose them". Sign-out then clears this phone's data.
 
+**D60 — The phone's preview after sign-in (R29)** · `CONFIRMED` (Dec 9, 2026)
+Signed in, Home and Complete show the last official snapshot plus the results not yet judged
+(`local` or `pending`). Minutes: the official minutes of the day plus the unsent ones. Streak: carried
+on from the official streak with the same replay as the server: the snapshot's `today` counts if its
+goal was met, otherwise it is replayed with the unsent minutes; later days use the goal history;
+days missed since the snapshot use grace days or end the streak. An unsent result from before the
+snapshot's day only adds minutes to that day, never a streak day, until the server answers (rare: a
+lesson finished while a sync was running just before midnight). The preview also doesn't know when
+the server last used a protected date (D50), so in the rare case of two time-zone changes within 7
+days it may keep a streak the server then corrects. Finished lessons are the server's
+list plus those on the phone. Synced results older than 60 days are pruned on the phone; unsent ones
+never are.
+
+**D61 — Saving, said quietly** · `CONFIRMED` (Dec 9, 2026)
+Signed in, Complete says "Saving…" while a sync runs, "Saved" once the server judged the result, and
+"Will save when you're online" otherwise; without an account it says nothing. A `rejected` result is
+removed from progress (D11) with a small note (lesson ID, date, flags; the last 20). Only Me → Sync
+status mentions it ("1 lesson couldn't be saved"); Home and Complete say nothing. Sign-out clears the
+notes.
+
 ## Friends and challenges
 
 **D19 — Usernames (R37)** · `DEFAULT`

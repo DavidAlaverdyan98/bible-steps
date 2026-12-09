@@ -22,7 +22,7 @@ const today = d('2027-01-20');
 function streak(
   days: readonly DayRecord[],
   on: LocalDate,
-  options: { graceDays: boolean },
+  options: Parameters<typeof computeStreak>[2],
 ): StreakState {
   const r = computeStreak(days, on, options);
   if (!r.ok) throw new Error(JSON.stringify(r.error));
@@ -333,5 +333,66 @@ describe('computeStreak with grace days (the server, Step 2)', () => {
       return (performance.now() - t0) / 10;
     };
     expect(Math.min(...Array.from({ length: 5 }, batch))).toBeLessThan(5);
+  });
+
+  describe('carrying on from a known state (D60)', () => {
+    it('D60: a met day after the start grows the carried streak and earns grace at 7', () => {
+      const s = streak(met('2027-01-20'), today, {
+        ...grace,
+        start: { after: d('2027-01-19'), current: 6, longest: 9, graceDays: 0 },
+      });
+      expect([s.current, s.longest, s.graceDays]).toEqual([7, 9, 1]);
+    });
+
+    it('D60: days missed since the start use a grace day, then end the streak', () => {
+      const start = { after: d('2027-01-17'), current: 5, longest: 5, graceDays: 1 };
+      // The 18th is covered by the grace day; the 19th has none left.
+      expect(streak([], today, { ...grace, start })).toMatchObject({ current: 0, longest: 5 });
+      expect(streak([], d('2027-01-19'), { ...grace, start })).toMatchObject({
+        current: 5,
+        graceDays: 0,
+      });
+    });
+
+    it('D60: records on or before the start are ignored', () => {
+      const start = { after: d('2027-01-19'), current: 3, longest: 3, graceDays: 0 };
+      const s = streak([...met('2027-01-19'), missed('2027-01-18')], today, { ...grace, start });
+      expect(s.current).toBe(3);
+    });
+
+    it('D60: property: replaying in two parts gives the same streak as one replay', () => {
+      fc.assert(
+        fc.property(
+          fc.uniqueArray(fc.integer({ min: 0, max: 60 }), { maxLength: 40 }),
+          fc.integer({ min: 0, max: 59 }),
+          fc.array(fc.boolean(), { minLength: 61, maxLength: 61 }),
+          (offsets, split, metOn) => {
+            const base = d('2026-11-20');
+            const days = offsets.map((o) => ({
+              date: addDays(base, o),
+              goalMet: metOn[o] ?? true,
+            }));
+            const end = addDays(base, 60);
+            const at = addDays(base, split);
+            const first = streak(
+              days.filter((x) => x.date <= at),
+              addDays(at, 1),
+              grace,
+            );
+            const whole = streak(days, end, grace);
+            const parts = streak(
+              days.filter((x) => x.date > at),
+              end,
+              { ...grace, start: { after: at, ...first } },
+            );
+            expect([parts.current, parts.longest, parts.graceDays]).toEqual([
+              whole.current,
+              whole.longest,
+              whole.graceDays,
+            ]);
+          },
+        ),
+      );
+    });
   });
 });

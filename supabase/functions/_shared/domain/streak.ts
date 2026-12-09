@@ -23,6 +23,12 @@ export type StreakState = {
 export type StreakError = { kind: 'duplicate_date'; date: LocalDate };
 
 /**
+ * A known state at the end of `after`, to carry on from (D60: the phone continues the server's
+ * streak). Records on or before `after` are then ignored.
+ */
+export type StreakStart = { after: LocalDate; current: number; longest: number; graceDays: number };
+
+/**
  * Replays every calendar day from the first goal-met day to `today`:
  * - goal met: the streak grows; at each multiple of 7 a grace day is earned, up to 2 (D6);
  * - today, not met yet: nothing (D5: today is never missed before it has ended);
@@ -34,7 +40,7 @@ export type StreakError = { kind: 'duplicate_date'; date: LocalDate };
 export function computeStreak(
   days: readonly DayRecord[],
   today: LocalDate,
-  opts: { graceDays: boolean },
+  opts: { graceDays: boolean; start?: StreakStart },
 ): Result<StreakState, StreakError> {
   const seen = new Set<LocalDate>();
   for (const day of days) {
@@ -44,18 +50,23 @@ export function computeStreak(
 
   // Work on day numbers: one date parse per record keeps 2,000 days well under 5 ms (D4).
   const todayN = dayNumber(today);
-  const sorted = days.map((day) => ({ day, n: dayNumber(day.date) })).filter((x) => x.n <= todayN);
+  const start = opts.start;
+  const startN = start ? dayNumber(start.after) : null;
+  const sorted = days
+    .map((day) => ({ day, n: dayNumber(day.date) }))
+    .filter((x) => x.n <= todayN && (startN === null || x.n > startN));
   // Day records usually arrive oldest first (dailyActivity); sort only when they don't.
   if (sorted.some((x, i) => i > 0 && x.n < (sorted[i - 1]?.n ?? x.n))) {
     sorted.sort((a, b) => a.n - b.n);
   }
-  const firstMet = sorted.findIndex((x) => x.day.goalMet);
+  // From a known state every later day counts; from nothing, the first goal-met day starts it.
+  const firstMet = start ? 0 : sorted.findIndex((x) => x.day.goalMet);
 
   const state: StreakState = {
-    current: 0,
-    longest: 0,
+    current: start?.current ?? 0,
+    longest: start?.longest ?? 0,
     lastGoalDate: null,
-    graceDays: 0,
+    graceDays: start?.graceDays ?? 0,
     graceUsedOn: [],
   };
   if (firstMet === -1) return ok(state);
@@ -75,7 +86,7 @@ export function computeStreak(
 
   // Only recorded days are visited; the gaps between them are runs of missed days.
   let lastProtected: number | null = null;
-  let previous: number | null = null;
+  let previous: number | null = startN;
   for (const { day, n } of sorted.slice(firstMet)) {
     if (previous !== null) missRun(previous + 1, n - 1);
     previous = n;

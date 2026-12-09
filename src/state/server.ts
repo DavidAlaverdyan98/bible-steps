@@ -1,0 +1,70 @@
+import { z } from 'zod';
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+import type { KeyValue } from '@/data/keyValue';
+import { deviceKeyValue, jsonStorage } from '@/data/storage';
+import { log } from '@/lib/log';
+
+import { reportHydration } from './hydrationErrors';
+import { ServerStateSchema, type ServerState } from './schemas';
+
+/* The last official snapshot from the sync function (R29, docs/architecture.md, "Data on the
+   phone"). Home shows it plus the results not sent yet (D60). */
+
+/** What the sync engine is doing now; not saved. 'waiting': it failed and will try again. */
+export type SyncStatus = 'idle' | 'syncing' | 'waiting';
+
+export type ServerData = { snapshot: ServerState | null; lastSyncAt: string | null };
+
+export type Server = ServerData & {
+  status: SyncStatus;
+  /** Saves the official state of a successful sync and when it arrived. */
+  saveSnapshot: (snapshot: ServerState, at: string) => void;
+  setStatus: (status: SyncStatus) => void;
+  /** Sign-out: the next account starts without this one's numbers. */
+  resetAll: () => void;
+};
+
+export const SERVER_VERSION = 1;
+const EMPTY: ServerData = { snapshot: null, lastSyncAt: null };
+
+const ServerDataSchema = z.object({
+  snapshot: ServerStateSchema.nullable(),
+  lastSyncAt: z.iso.datetime().nullable(),
+});
+
+/** D43: a saved snapshot that fails the check is dropped; the next sync brings a new one. */
+export function mergeServer(saved: unknown, current: Server): Server {
+  if (saved === undefined) return current;
+  const parsed = ServerDataSchema.safeParse(saved);
+  if (!parsed.success) {
+    log.warn('Saved server snapshot failed the check; waiting for the next sync (D43)');
+    return current;
+  }
+  return { ...current, ...parsed.data };
+}
+
+export function createServerStore(kv: KeyValue) {
+  return create<Server>()(
+    persist(
+      (set) => ({
+        ...EMPTY,
+        status: 'idle',
+        saveSnapshot: (snapshot, at) => set({ snapshot, lastSyncAt: at }),
+        setStatus: (status) => set({ status }),
+        resetAll: () => set({ ...EMPTY, status: 'idle' }),
+      }),
+      {
+        name: 'server',
+        onRehydrateStorage: reportHydration('server'),
+        version: SERVER_VERSION,
+        storage: jsonStorage<ServerData>(kv),
+        partialize: ({ snapshot, lastSyncAt }) => ({ snapshot, lastSyncAt }),
+        merge: mergeServer,
+      },
+    ),
+  );
+}
+
+export const useServer = createServerStore(deviceKeyValue);

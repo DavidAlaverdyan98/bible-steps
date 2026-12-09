@@ -44,3 +44,5 @@ export const PRACTICE_ITEMS_PER_MINUTE = 3;
 export const MIN_ACCOUNT_AGE = 16;
 /** D57: the version of the terms people accept at sign-up; a new one asks again. */
 export const TERMS_VERSION = '2026-12-09';
+/** D60: synced results kept on the phone, in days; the server keeps them all. */
+export const KEEP_SYNCED_DAYS = 60;

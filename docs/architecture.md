@@ -135,9 +135,9 @@ type SessionResult = {
 | Store | Saved | Holds |
 |---|---|---|
 | `settings` | yes | uiLanguage, dailyGoal, goalHistory `[{ from: LocalDate, minutes }]`, onboardingDone, activeCourses `[{ courseId, addedAt, active }]`; reminders (3); analyticsConsent, crashReports, installId (5) |
-| `progress` | yes | `results: SessionResult[]` |
+| `progress` | yes | `results: SessionResult[]`; from Step 2 also `rejected`: short notes of refused results (D61) |
 | `session` | no | the lesson in progress (leaving discards it) |
-| `server` | yes, Step 2 | the last official snapshot from `sync` |
+| `server` | yes, Step 2 | the last official snapshot from `sync` and when it arrived; the sync status (not saved) |
 | auth | yes, Step 2 | the Supabase session, stored through the same kv-store adapter |
 | `account` | yes, Step 2 | userId, email, what consent is still needed (D57, D58), a goal or language change waiting to be sent |
 
@@ -326,6 +326,8 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 - A result stays pending until it gets a final verdict. The phone never drops a result for being old;
   the server decides (D12).
 - `rejected` results are removed from local progress and their unlocks recomputed.
+- Code: `src/data/sync.ts` (the engine) and `src/data/syncTriggers.ts`; the preview rules are in
+  `src/domain/preview.ts` (D60).
 
 ## Notifications
 

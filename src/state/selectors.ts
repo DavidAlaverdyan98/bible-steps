@@ -5,22 +5,31 @@ import { env } from '@/config/env';
 import { getLessons, type LessonEntry } from '@/content/loader';
 import { dailyTotals, dayRecords, goalFor, goalMet } from '@/domain/dailyGoal.ts';
 import { computeStreak, type StreakState } from '@/domain/streak.ts';
+import { doneLessonIds, isUnsent, previewMinutes, previewStreak } from '@/domain/preview.ts';
 import { lessonStates, type LessonState } from '@/domain/unlock.ts';
 import type { Lang } from '@/domain/types.ts';
 import { useToday } from '@/lib/clock';
 import { log } from '@/lib/log';
 
+import { useAccount } from './account';
 import { useProgress } from './progress';
+import { useServer } from './server';
 import { useSettings } from './settings';
 
 /* What Home shows, computed from saved results with the src/domain rules (D31). Each hook reads
-   whole store slices that only change when something is saved, then derives with useMemo. */
+   whole store slices that only change when something is saved, then derives with useMemo. With an
+   official snapshot from the server (R29) they show it plus the results not sent yet (D60). */
 
 /** R8: minutes counted today. */
 export function useTodayMinutes(): number {
   const today = useToday();
   const results = useProgress((s) => s.results);
-  return useMemo(() => dailyTotals(results).get(today) ?? 0, [results, today]);
+  const snapshot = useServer((s) => s.snapshot);
+  return useMemo(
+    () =>
+      snapshot ? previewMinutes(snapshot, results, today) : (dailyTotals(results).get(today) ?? 0),
+    [results, snapshot, today],
+  );
 }
 
 /** R10: today's goal is met (the goal that applies today, D1). */
@@ -43,13 +52,16 @@ export function useStreak(): StreakState {
   const today = useToday();
   const results = useProgress((s) => s.results);
   const history = useSettings((s) => s.goalHistory);
+  const snapshot = useServer((s) => s.snapshot);
   return useMemo(() => {
-    // dayRecords gives one record per day, so the duplicate-date error can't happen here.
-    const r = computeStreak(dayRecords(results, history), today, { graceDays: false });
+    // One record per day either way, so the duplicate-date error can't happen here.
+    const r = snapshot
+      ? previewStreak(snapshot, results, today, history)
+      : computeStreak(dayRecords(results, history), today, { graceDays: false });
     if (r.ok) return r.value;
     log.warn(`Streak not computed: ${r.error.kind}`);
     return { current: 0, longest: 0, lastGoalDate: null, graceDays: 0, graceUsedOn: [] };
-  }, [results, history, today]);
+  }, [results, history, snapshot, today]);
 }
 
 /** The language lessons are shown in: the app's language (R1). */
@@ -64,6 +76,7 @@ export type LessonWithState = { entry: LessonEntry; state: LessonState };
 export function useLessonStates(courseId: string | null): LessonWithState[] {
   const lang = useContentLanguage();
   const results = useProgress((s) => s.results);
+  const snapshot = useServer((s) => s.snapshot);
   const entries = useMemo(() => {
     if (courseId === null) return [];
     const r = getLessons(courseId, lang, env.contentChannel);
@@ -74,9 +87,7 @@ export function useLessonStates(courseId: string | null): LessonWithState[] {
     return r.value;
   }, [courseId, lang]);
   return useMemo(() => {
-    const done = results.flatMap((r) =>
-      r.kind === 'lesson' && r.courseId === courseId && r.lessonId ? [r.lessonId] : [],
-    );
+    const done = courseId === null ? [] : doneLessonIds(snapshot, results, courseId);
     const states = new Map(
       lessonStates(
         entries.map((e) => e.lesson.id),
@@ -84,11 +95,51 @@ export function useLessonStates(courseId: string | null): LessonWithState[] {
       ).map((s) => [s.id, s.state]),
     );
     return entries.map((entry) => ({ entry, state: states.get(entry.lesson.id) ?? 'locked' }));
-  }, [entries, results, courseId]);
+  }, [entries, results, snapshot, courseId]);
 }
 
 /** R4, D41: the lesson "Continue" opens, or null when the course is finished. */
 export function useNextLesson(courseId: string): LessonEntry | null {
   const lessons = useLessonStates(courseId);
   return lessons.find((l) => l.state === 'current')?.entry ?? null;
+}
+
+/** S04: nothing done yet, on this phone or (signed in) on the account. */
+export function useFirstDay(): boolean {
+  const none = useProgress((s) => s.results.length === 0);
+  const serverHasSome = useServer(
+    (s) =>
+      s.snapshot !== null &&
+      (s.snapshot.days.length > 0 ||
+        s.snapshot.courses.some((c) => c.completedLessonIds.length > 0)),
+  );
+  return none && !serverHasSome;
+}
+
+/** Signed in with consent: results are sent (R27). */
+function useSyncing(): boolean {
+  return useAccount((s) => s.userId !== null && s.consent === 'none');
+}
+
+/** D61: what Complete says about a result; null when not signed in or the result is gone. */
+export type SaveState = 'saved' | 'saving' | 'later' | null;
+
+export function useSaveState(clientResultId: string): SaveState {
+  const syncing = useSyncing();
+  const sync = useProgress((s) => s.results.find((r) => r.clientResultId === clientResultId)?.sync);
+  const status = useServer((s) => s.status);
+  if (!syncing || sync === undefined) return null;
+  if (sync === 'accepted' || sync === 'progress_only') return 'saved';
+  return status === 'syncing' ? 'saving' : 'later';
+}
+
+/** S10, D61: Me's sync status; null when not signed in. */
+export type SyncSummary = { waiting: number; lastSyncAt: string | null; notSaved: number };
+
+export function useSyncSummary(): SyncSummary | null {
+  const syncing = useSyncing();
+  const waiting = useProgress((s) => s.results.filter(isUnsent).length);
+  const notSaved = useProgress((s) => s.rejected.length);
+  const lastSyncAt = useServer((s) => s.lastSyncAt);
+  return syncing ? { waiting, lastSyncAt, notSaved } : null;
 }

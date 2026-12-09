@@ -370,6 +370,22 @@ npx supabase functions deploy delete-account
    `terms_version` `2026-12-09`, `terms_accepted_at` and `age_confirmed_at`.
    `lesson_results` has lesson 1 with status `accepted`.
 3. Second phone → "I already have an account" → sign in with the same account → Home, with your
-   goal, language and course. (The finished lessons and the official streak appear on the second
-   phone with Task 2.7's sync engine.)
+   goal, language, course, finished lessons and official streak.
 4. Me → Account → Sign out: the phone goes back to the first screen.
+
+## The phone's sync engine (from Task 2.7)
+
+Task 2.7 adds `expo-network`, a native package: make new development builds for both phones
+(`npx eas-cli@latest build --profile development --platform all`) before these checks. Nothing changes on
+the server.
+
+1. Signed in, finish a lesson online: Complete says "Saving…", then "Saved". Me → Sync status says
+   "Everything is saved" with the time.
+2. Airplane mode on → finish a lesson: Complete says "Will save when you're online"; Home already
+   counts its minutes (a preview); Me → Sync status says "1 lesson waiting to be saved".
+3. Airplane mode off: within a few seconds (or pull down on Home) Me says "Everything is saved", and
+   in the dashboard `lesson_results` has the lesson with status `accepted`.
+4. Open the app on the second phone with the same account: after it syncs (or a pull down on Home)
+   both phones show the same streak and the same finished lessons.
+5. Change the phone's clock a day ahead and open the app: the official numbers don't move; the next
+   sync corrects whatever the preview showed.

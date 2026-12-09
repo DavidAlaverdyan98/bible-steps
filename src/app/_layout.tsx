@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 
 // Imported for its side effect: a wrong EXPO_PUBLIC_* value stops the app at startup (D27).
 import '@/config/env';
-import { accountDeps } from '@/features/account/appAccount';
+import { accountDeps, startSyncTriggers } from '@/features/account/appAccount';
 import { checkAccountAtStart, followProfileChanges } from '@/features/account/upkeep';
 import { initI18n } from '@/i18n';
 import { useHydrated } from '@/state/hydration';
@@ -28,12 +28,18 @@ export default function RootLayout() {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
 
-  // Signed in: check the session and the terms version, send what waits, follow goal changes.
+  // Signed in: check the session and the terms version, send what waits, follow goal changes,
+  // and sync when a lesson ends, the app comes to the front or the network comes back.
   useEffect(() => {
     const deps = ready ? accountDeps() : null;
     if (!deps) return;
     void checkAccountAtStart(deps);
-    return followProfileChanges(deps);
+    const stopProfile = followProfileChanges(deps);
+    const stopSync = startSyncTriggers(deps);
+    return () => {
+      stopProfile();
+      stopSync();
+    };
   }, [ready]);
 
   if (!ready) return null;

@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import * as WebBrowser from 'expo-web-browser';
 import { useRef, useState, type ReactNode } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, type HostInstance } from 'react-native';
 
@@ -9,7 +10,7 @@ import type { Lang } from '@/domain/types.ts';
 import { today } from '@/lib/clock';
 import { log } from '@/lib/log';
 import { useProgress } from '@/state/progress';
-import { useContentLanguage } from '@/state/selectors';
+import { useContentLanguage, useSyncSummary, type SyncSummary } from '@/state/selectors';
 import { useSettings } from '@/state/settings';
 import { Button } from '@/ui/Button';
 import { ListItem } from '@/ui/ListItem';
@@ -21,20 +22,44 @@ import { spacing } from '@/ui/tokens';
 import { GoalOptions } from '../onboarding/GoalOptions';
 import { LanguageOptions } from '../onboarding/LanguageOptions';
 
+/**
+ * D61: Me's quiet sync status: what waits, when it last saved, and how many lessons the server
+ * refused (no alarm anywhere else).
+ */
+function syncLines(sync: SyncSummary, t: TFunction, lang: Lang): string {
+  const lines = [
+    sync.waiting > 0 ? t('me.syncWaiting', { count: sync.waiting }) : t('me.syncAllSaved'),
+    sync.lastSyncAt
+      ? t('me.syncLast', {
+          time: new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(
+            new Date(sync.lastSyncAt),
+          ),
+        })
+      : t('me.syncNever'),
+  ];
+  if (sync.notSaved > 0) lines.push(t('me.syncNotSaved', { count: sync.notSaved }));
+  return lines.join('\n');
+}
+
 type Open = 'language' | 'goal' | 'reset' | 'resetSure' | null;
 
 /** S10, Step 1 part: language, goal, feedback, About and (not in store builds) Reset progress. */
 export function MeScreen({
   devTools,
   onOpenAccount,
+  onSyncNow,
 }: {
   devTools?: ReactNode;
   /** Signed in: Me → Account (S13). */
   onOpenAccount?: (() => void) | undefined;
+  /** Signed in: sync at once (the same as pulling down on Home, for screen-reader users too). */
+  onSyncNow?: (() => Promise<unknown>) | undefined;
 }) {
   const { t } = useTranslation();
   const lang = useContentLanguage();
   const goal = useSettings((s) => s.dailyGoal);
+  const sync = useSyncSummary();
+  const [syncing, setSyncing] = useState(false);
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
   const cancelRef = useRef<HostInstance>(null);
@@ -55,6 +80,18 @@ export function MeScreen({
         <Text variant="title">{t('me.title')}</Text>
         <View>
           {onOpenAccount ? <ListItem title={t('me.account')} onPress={onOpenAccount} /> : null}
+          {sync ? <ListItem title={t('me.sync')} subtitle={syncLines(sync, t, lang)} /> : null}
+          {sync && onSyncNow ? (
+            <Button
+              label={t('me.syncNow')}
+              variant="ghost"
+              disabled={syncing}
+              onPress={() => {
+                setSyncing(true);
+                void onSyncNow().finally(() => setSyncing(false));
+              }}
+            />
+          ) : null}
           <ListItem
             title={t('me.language')}
             subtitle={t(`common.languageName.${lang}`)}

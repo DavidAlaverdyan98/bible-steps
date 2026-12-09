@@ -4,17 +4,22 @@ import { localDate as d } from '@/domain/time.ts';
 import { i18n } from '@/i18n';
 import { setClockForTests } from '@/lib/clock';
 
+import { SIGNED_OUT, useAccount } from './account';
 import { followSavedLanguage } from './language';
 import { useProgress } from './progress';
 import {
+  useFirstDay,
   useGoalMet,
   useLessonStates,
   useNextLesson,
+  useSaveState,
   useStreak,
+  useSyncSummary,
   useTodayMinutes,
 } from './selectors';
+import { useServer } from './server';
 import { DEFAULT_SETTINGS, useSettings } from './settings';
-import { fakeResult } from './testing';
+import { fakeResult, fakeServerState } from './testing';
 
 // The bundled lessons are drafts, which only development and preview builds show (D27).
 jest.mock('@/config/env', () => ({
@@ -47,8 +52,10 @@ describe('selectors', () => {
   beforeEach(() => {
     jest.useFakeTimers({ now: new Date('2027-01-11T19:58:00.000Z') }); // 23:58 in Yerevan
     setClockForTests({ timeZone: () => 'Asia/Yerevan' });
-    useProgress.setState({ results: [] });
+    useProgress.setState({ results: [], rejected: [] });
     useSettings.setState(DEFAULT_SETTINGS);
+    useServer.setState({ snapshot: null, lastSyncAt: null, status: 'idle' });
+    useAccount.setState({ ...SIGNED_OUT });
   });
   afterEach(() => {
     setClockForTests(null);
@@ -141,5 +148,115 @@ describe('selectors', () => {
     expect(i18n.language).toBe('hy');
     stop();
     await i18n.changeLanguage('en');
+  });
+
+  describe('with an official snapshot (R29, D60)', () => {
+    const snapshot = fakeServerState({
+      today: d('2027-01-11'),
+      streak: { current: 3, longest: 5, graceDays: 0 },
+      days: [
+        { date: d('2027-01-10'), minutes: 10, goalMinutes: 10, goalMet: true, protected: false },
+        { date: d('2027-01-11'), minutes: 6, goalMinutes: 10, goalMet: false, protected: false },
+      ],
+      courses: [
+        {
+          courseId: 'simple-bible',
+          active: true,
+          currentLessonId: 'sb-1-03',
+          completedLessonIds: ['sb-1-01', 'sb-1-02'],
+        },
+      ],
+    });
+    const AT = '2027-01-11T19:00:00.000Z';
+
+    it('R29, D60: Home shows the official numbers plus the lessons not sent yet', async () => {
+      useServer.getState().saveSnapshot(snapshot, AT);
+      useProgress.setState({
+        results: [
+          { ...finished('2027-01-11T08:00:00Z', '2027-01-11', 'sb-1-01', 6), sync: 'accepted' },
+          { ...finished('2027-01-11T19:00:00Z', '2027-01-11', 'sb-1-02', 4), sync: 'pending' },
+        ],
+      });
+      const { result } = await home();
+      // The accepted 6 minutes are already in the official 6.
+      expect(result.current).toMatchObject({ minutes: 10, goalMet: true });
+      expect(result.current.streak).toMatchObject({ current: 4, longest: 5 });
+    });
+
+    it('R29: when the server corrects the numbers, Home just follows', async () => {
+      useServer.getState().saveSnapshot(snapshot, AT);
+      const { result } = await home();
+      expect(result.current.streak.current).toBe(3);
+      await act(async () => {
+        useServer
+          .getState()
+          .saveSnapshot({ ...snapshot, streak: { current: 9, longest: 9, graceDays: 1 } }, AT);
+      });
+      expect(result.current.streak).toMatchObject({ current: 9, longest: 9 });
+    });
+
+    it('R4, D16: lessons finished on another phone unlock the path here', async () => {
+      useServer.getState().saveSnapshot(snapshot, AT);
+      const { result } = await renderHook(() => ({
+        next: useNextLesson('simple-bible'),
+        first: useFirstDay(),
+      }));
+      expect([result.current.next?.lesson.id, result.current.first]).toEqual(['sb-1-03', false]);
+    });
+  });
+
+  it('D61: Complete says saving, saved, or later; nothing when not signed in', async () => {
+    const r = finished('2027-01-11T19:00:00Z', '2027-01-11');
+    useProgress.setState({ results: [{ ...r, sync: 'pending' }] });
+    const { result } = await renderHook(() => useSaveState(r.clientResultId));
+    expect(result.current).toBeNull();
+    await act(async () => {
+      useAccount.getState().signedIn('user-1', null, 'none');
+      useServer.getState().setStatus('syncing');
+    });
+    expect(result.current).toBe('saving');
+    await act(async () => useServer.getState().setStatus('waiting'));
+    expect(result.current).toBe('later');
+    await act(async () =>
+      useProgress
+        .getState()
+        .applyVerdicts([{ clientResultId: r.clientResultId, status: 'accepted', flags: [] }]),
+    );
+    expect(result.current).toBe('saved');
+  });
+
+  it('D61: Me counts the lessons waiting and the ones the server refused', async () => {
+    const a = finished('2027-01-11T18:00:00Z', '2027-01-11');
+    const b = finished('2027-01-11T19:00:00Z', '2027-01-11');
+    useProgress.setState({ results: [a, { ...b, sync: 'pending' }] });
+    const { result } = await renderHook(() => useSyncSummary());
+    expect(result.current).toBeNull();
+    await act(async () => {
+      useAccount.getState().signedIn('user-1', null, 'none');
+      useProgress
+        .getState()
+        .applyVerdicts([
+          { clientResultId: b.clientResultId, status: 'rejected', flags: ['locked'] },
+        ]);
+    });
+    expect(result.current).toEqual({ waiting: 1, lastSyncAt: null, notSaved: 1 });
+  });
+
+  it('D11: a lesson the server refuses turns back to "current" on the path', async () => {
+    useProgress.setState({
+      results: [
+        { ...finished('2027-01-11T08:00:00Z', '2027-01-11', 'sb-1-01'), sync: 'accepted' },
+        { ...finished('2027-01-11T09:00:00Z', '2027-01-11', 'sb-1-02'), sync: 'pending' },
+      ],
+    });
+    const { result } = await renderHook(() => useNextLesson('simple-bible'));
+    expect(result.current?.lesson.id).toBe('sb-1-03');
+    const refused = useProgress.getState().results[1]?.clientResultId ?? '';
+    await act(async () =>
+      useProgress
+        .getState()
+        .applyVerdicts([{ clientResultId: refused, status: 'rejected', flags: [] }]),
+    );
+    expect(result.current?.lesson.id).toBe('sb-1-02');
   });
 });

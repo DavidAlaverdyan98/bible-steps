@@ -1,12 +1,14 @@
 import type { Backend, Profile, ProfileUpdate } from '@/api/backend';
 import { memoryKeyValue } from '@/data/keyValue';
+import { createSyncEngine } from '@/data/sync';
 import { TERMS_VERSION } from '@/domain/config.ts';
 import { localDate } from '@/domain/time.ts';
 import { err, ok } from '@/lib/result';
 import { createAccountStore } from '@/state/account';
 import { createProgressStore } from '@/state/progress';
+import { createServerStore } from '@/state/server';
 import { createSettingsStore } from '@/state/settings';
-import { hydrated } from '@/state/testing';
+import { fakeServerState, hydrated } from '@/state/testing';
 
 import type { AccountDeps } from './accountFlow';
 import { checkAccountAtStart, followProfileChanges } from './upkeep';
@@ -26,6 +28,7 @@ async function setup(opts: { session?: 'ok' | 'gone' | 'offline'; profile?: Prof
     account: createAccountStore(memoryKeyValue()),
     progress: createProgressStore(memoryKeyValue()),
     settings: createSettingsStore(memoryKeyValue()),
+    server: createServerStore(memoryKeyValue()),
   };
   await Promise.all(Object.values(stores).map(hydrated));
   stores.account.getState().signedIn('user-1', null, 'none');
@@ -45,7 +48,8 @@ async function setup(opts: { session?: 'ok' | 'gone' | 'offline'; profile?: Prof
       return Promise.resolve(ok(profile));
     },
     deleteAccount: () => Promise.resolve(ok(true as const)),
-    sync: () => Promise.resolve(ok({ verdicts: [], state: { dailyGoal: 10, courses: [] } })),
+    sync: () => Promise.resolve(ok({ verdicts: [], state: fakeServerState({ courses: [] }) })),
+    refreshSession: () => Promise.resolve(ok(true as const)),
   };
   const deps: AccountDeps = {
     backend,
@@ -54,8 +58,15 @@ async function setup(opts: { session?: 'ok' | 'gone' | 'offline'; profile?: Prof
     stores,
     now: () => new Date(AT),
     today: () => localDate('2027-01-11'),
-    timeZone: () => 'Asia/Yerevan',
-    appVersion: '1.0.0',
+    sync: createSyncEngine({
+      backend,
+      stores,
+      now: () => new Date(AT),
+      timeZone: () => 'Asia/Yerevan',
+      appVersion: '1.0.0',
+      random: () => 0.5,
+      timers: { set: () => 0, clear: () => {} },
+    }),
   };
   return { deps, stores, updates };
 }

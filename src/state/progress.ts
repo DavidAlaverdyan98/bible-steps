@@ -1,6 +1,8 @@
+import { z } from 'zod';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+import { keepResult } from '@/domain/preview.ts';
 import type { SessionResult } from '@/domain/types.ts';
 import type { KeyValue } from '@/data/keyValue';
 import { deviceKeyValue, jsonStorage } from '@/data/storage';
@@ -8,11 +10,18 @@ import { log } from '@/lib/log';
 
 import { reportHydration } from './hydrationErrors';
 
-import { SessionResultSchema } from './schemas';
+import { RejectedNoteSchema, SessionResultSchema, type RejectedNote } from './schemas';
 
 /* Finished lessons (D31). Results are only ever added; Home computes everything from them. */
 
-export type ProgressData = { results: SessionResult[] };
+export type ProgressData = {
+  results: SessionResult[];
+  /** D11, D61: results the server refused (removed from `results`), newest last, at most 20. */
+  rejected: RejectedNote[];
+};
+
+/** D61: how many refused results are remembered for Me. */
+export const MAX_REJECTED_NOTES = 20;
 
 /** What the server decided about one result (docs/architecture.md, "Sync API"). */
 export type Verdict = {
@@ -28,10 +37,15 @@ export type Progress = ProgressData & {
   resetAll: () => void;
   /** D18: results saved without an account (`local`) are sent under the new one. */
   markLocalPending: () => void;
-  /** R29: saves each server verdict on its result (unknown IDs are ignored). */
+  /**
+   * R29: saves each server verdict on its result (unknown IDs are ignored). D11: a `rejected` result
+   * is removed, so its minutes and unlock go away; a short note of it is kept (D61).
+   */
   applyVerdicts: (verdicts: Verdict[]) => void;
   /** Results waiting to be sent, oldest first. */
   pendingResults: () => SessionResult[];
+  /** D60: drops synced results older than 60 days (the server has them); never unsent ones. */
+  prune: (now: Date) => void;
 };
 
 export const PROGRESS_VERSION = 1;
@@ -44,6 +58,7 @@ export function migrateProgress(saved: unknown, version: number): unknown {
   if (version >= PROGRESS_VERSION || typeof saved !== 'object' || saved === null) return saved;
   const results: unknown = (saved as { results?: unknown }).results;
   return {
+    rejected: [],
     results: Array.isArray(results)
       ? results.map((r: unknown) => ({ sync: 'local', ...(r as object) }))
       : [],
@@ -71,7 +86,11 @@ export function mergeProgress(saved: unknown, current: Progress): Progress {
   }
   const dropped = raw.length - results.length;
   if (dropped > 0) log.warn(`Dropped ${dropped} saved result(s) that failed the check (D43)`);
-  return { ...current, results };
+  // Saved before notes existed (Task 2.7), or damaged: no notes.
+  const notes = z
+    .array(RejectedNoteSchema)
+    .safeParse((saved as { rejected?: unknown }).rejected ?? []);
+  return { ...current, results, rejected: notes.success ? notes.data : [] };
 }
 
 /**
@@ -84,18 +103,27 @@ export function createProgressStore(kv: KeyValue) {
     persist(
       (set, get) => ({
         results: [],
+        rejected: [],
         markLocalPending: () =>
           set((s) => ({
             results: s.results.map((r) => (r.sync === 'local' ? { ...r, sync: 'pending' } : r)),
           })),
         applyVerdicts: (verdicts) => {
           const byId = new Map(verdicts.map((v) => [v.clientResultId, v]));
-          set((s) => ({
-            results: s.results.map((r) => {
+          set((s) => {
+            const results: SessionResult[] = [];
+            const notes: RejectedNote[] = [];
+            for (const r of s.results) {
               const v = byId.get(r.clientResultId);
-              return v ? { ...r, sync: v.status, flags: v.flags } : r;
-            }),
-          }));
+              if (v?.status === 'rejected') {
+                notes.push({ lessonId: r.lessonId, localDate: r.localDate, flags: v.flags });
+              } else {
+                results.push(v ? { ...r, sync: v.status, flags: v.flags } : r);
+              }
+            }
+            if (notes.length === 0) return { results };
+            return { results, rejected: [...s.rejected, ...notes].slice(-MAX_REJECTED_NOTES) };
+          });
         },
         pendingResults: () =>
           get()
@@ -107,14 +135,19 @@ export function createProgressStore(kv: KeyValue) {
               ? s
               : { results: [...s.results, result] },
           ),
-        resetAll: () => set({ results: [] }),
+        prune: (now) =>
+          set((s) => {
+            const results = s.results.filter((r) => keepResult(r, now));
+            return results.length === s.results.length ? s : { results };
+          }),
+        resetAll: () => set({ results: [], rejected: [] }),
       }),
       {
         name: 'progress',
         onRehydrateStorage: reportHydration('progress'),
         version: PROGRESS_VERSION,
         storage: jsonStorage<ProgressData>(kv),
-        partialize: (s) => ({ results: s.results }),
+        partialize: (s) => ({ results: s.results, rejected: s.rejected }),
         migrate: (saved, version) => migrateProgress(saved, version) as ProgressData,
         merge: mergeProgress,
       },

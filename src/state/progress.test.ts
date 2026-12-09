@@ -127,4 +127,52 @@ describe('progress store', () => {
     expect([first?.sync, first?.flags]).toEqual(['progress_only', ['too_fast']]);
     expect([second?.sync, second?.flags]).toEqual(['pending', undefined]);
   });
+
+  it('D11, D61: a rejected result is removed, with a short note that survives a restart', async () => {
+    const kv = memoryKeyValue();
+    const store = await open(kv);
+    store.getState().addResult(fakeResult({ sync: 'pending' }));
+    store.getState().addResult(fakeResult({ clientResultId: 'id-2', sync: 'pending' }));
+    store.getState().applyVerdicts([
+      { clientResultId: 'id-2', status: 'rejected', flags: ['locked'] },
+      { clientResultId: fakeResult().clientResultId, status: 'accepted', flags: [] },
+    ]);
+    expect(store.getState().results.map((r) => r.clientResultId)).toEqual([
+      fakeResult().clientResultId,
+    ]);
+    await flush();
+    expect((await open(kv)).getState().rejected).toEqual([
+      { lessonId: 'sb-1-01', localDate: '2027-01-11', flags: ['locked'] },
+    ]);
+  });
+
+  it('D61: at most 20 notes are kept, the newest', async () => {
+    const store = await open();
+    for (let i = 0; i < 25; i++) {
+      store.getState().addResult(fakeResult({ clientResultId: `id-${i}`, lessonId: `l-${i}` }));
+      store
+        .getState()
+        .applyVerdicts([{ clientResultId: `id-${i}`, status: 'rejected', flags: [] }]);
+    }
+    const notes = store.getState().rejected;
+    expect([notes.length, notes[0]?.lessonId, notes.at(-1)?.lessonId]).toEqual([20, 'l-5', 'l-24']);
+  });
+
+  it('D60: prune drops synced results older than 60 days and keeps unsent ones', async () => {
+    const store = await open();
+    const old = { finishedAt: '2026-10-01T08:00:00.000Z' };
+    store.getState().addResult(fakeResult({ clientResultId: 'a', sync: 'accepted', ...old }));
+    store.getState().addResult(fakeResult({ clientResultId: 'b', sync: 'pending', ...old }));
+    store.getState().addResult(fakeResult({ clientResultId: 'c', sync: 'accepted' }));
+    store.getState().prune(new Date('2027-01-20T00:00:00.000Z'));
+    expect(store.getState().results.map((r) => r.clientResultId)).toEqual(['b', 'c']);
+  });
+
+  it('D43: progress saved before notes existed loads with none', async () => {
+    const kv = memoryKeyValue({
+      progress: JSON.stringify({ state: { results: [fakeResult()] }, version: 1 }),
+    });
+    const store = await open(kv);
+    expect([store.getState().results.length, store.getState().rejected]).toEqual([1, []]);
+  });
 });
