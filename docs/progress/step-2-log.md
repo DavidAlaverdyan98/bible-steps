@@ -1,11 +1,11 @@
 # Step 2 log
 
-NEXT: David runs docs/checklists/step-2-acceptance.md (Task 2.9); the agent fixes what fails
-(2.1 still waits for David's development builds and the Android SHA-1).
+NEXT: Step 3, starting with the Follow-ups below. Step 2 is done on Android (Dec 9, 2026); the
+iPhone checks are deferred (see "Deferred iPhone items").
 
 ## Tasks
 
-- [ ] 2.1 Development builds
+- [x] 2.1 Development builds (Android; iPhone deferred)
 - [x] 2.2 Supabase: local setup, tables, security and tests ★
 - [x] 2.3 Server rules in the domain ★
 - [x] 2.4 Lesson catalog on the server
@@ -13,7 +13,7 @@ NEXT: David runs docs/checklists/step-2-acceptance.md (Task 2.9); the agent fixe
 - [x] 2.6 Sign in with Apple and Google, consent, profile ★
 - [x] 2.7 The phone's sync engine ★★
 - [x] 2.8 Delete account in the app ★
-- [ ] 2.9 Two-phone acceptance test ★
+- [x] 2.9 Two-phone acceptance test ★ (Android; iPhone deferred)
 
 ## Deferred iPhone items
 
@@ -23,6 +23,30 @@ review:
 1. Apple token storage and revocation (O13): save Apple's authorization code at sign-in, and revoke
    the token in `delete-account` (a new Apple key as a server secret). Accounts made before this
    can't be revoked, so until then Apple sign-in is for David's own test accounts only.
+
+Also deferred: the iPhone development build and the acceptance checks on the iPhone
+(`docs/checklists/step-2-acceptance.md`, iPhone column).
+
+## Follow-ups (do at the start of Step 3)
+
+From the third review (the seven second-round commits; no blockers):
+
+1. Should fix: treat `AuthSessionMissingError` (what auth-js raises for `session_not_found`, and
+   for a refresh with no stored session) as gone in `readSessionError`
+   (`src/api/sessionErrors.ts:17`), with a library test and a sync-engine test.
+2. Should fix: stale comments say Cancel on new terms keeps lessons (`src/domain/ownership.ts:6`,
+   `src/features/account/accountFlow.ts:184`); check 10 step 4 says nothing is left, but unsent
+   lessons stay (`docs/checklists/step-2-acceptance.md:247`).
+3. Nit: D63 says a rate limit "changes nothing", but auth-js drops the session, so the next start
+   ends the account; say so (`docs/decisions.md:299`).
+4. Nit: the phone's repeat hint counts other accounts' lessons; filter with `visibleTo`
+   (`src/features/lesson/useLessonPlayer.ts:106`).
+5. Nit: the other-account question should be a heading for screen readers
+   (`src/features/account/OtherAccountsLessons.tsx:25`).
+6. Nit: reuse `LoseUnsavedSheet` instead of the inline copy in
+   `src/features/account/AccountScreen.tsx:83`.
+7. Nit: the `configure` assertion passes from an earlier test; count the calls instead
+   (`src/api/nativeSignIn.test.ts:36`).
 
 Step 1 left open when Step 2 started (Dec 9, 2026): 1.9 (new preview build after the crash fix, a
 friend installs it, a test update) and 1.10 (David's check of the Armenian lessons). The Step 1
