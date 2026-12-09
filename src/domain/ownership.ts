@@ -3,8 +3,9 @@ import type { SessionResult } from './types.ts';
 
 /* D63, D18: whose unsent lessons are whose on a phone that more than one account has used.
    A lesson without an owner was made before any sign-up and goes to the first account (D18). An
-   owner is set when an account ends on the phone (deleted elsewhere, or new terms cancelled) while
-   the lesson is still unsent; only that account may send it later. */
+   owner is set when an account ends on the phone (deleted elsewhere, or its session revoked) while
+   the lesson is still unsent; only that account may send it later. Sign-out and Cancel on new
+   terms clear everything instead (D59, D63). */
 
 type Owned = Pick<SessionResult, 'sync'> & { owner?: string };
 

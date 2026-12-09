@@ -181,8 +181,8 @@ export async function signOut(deps: AccountDeps): Promise<void> {
 }
 
 /**
- * D63: the account ended on this phone without a sign-out (deleted elsewhere, or new terms
- * cancelled). Like sign-out, but its unsent lessons stay, marked as its own: only it can send them.
+ * D63: the account ended on this phone without a sign-out (deleted elsewhere, or its session
+ * revoked). Like sign-out, but its unsent lessons stay, marked as its own: only it can send them.
  */
 export async function endAccountHere(deps: AccountDeps): Promise<void> {
   const { account, progress, settings, server } = deps.stores;

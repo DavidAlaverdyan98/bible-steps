@@ -244,8 +244,8 @@ Start at least 24 hours after that row (sign-up in check 1).
    any goal); Q3's `consent_learning_data_at` is from today. Home: only lesson 1 done.
 4. iPhone, still signed in to the deleted account: its token stays valid for up to an hour, and its
    syncs fail meanwhile. After an hour, close it fully and open it: it clears itself as at sign-out
-   (D63) and opens the first screen; nothing of the deleted account is left on it. Nothing reaches
-   the server. Sign in again with the same Google account: the iPhone shows the new account's
+   (D63) and opens the first screen; nothing of the deleted account is left on it except its
+   unsent lessons, kept under its old user ID and hidden. Nothing reaches the server. Sign in again with the same Google account: the iPhone shows the new account's
    progress (only lesson 1), and its next new lesson is accepted. If the iPhone had lessons waiting
    when the account was deleted, it first asks "There are N unsaved lessons from another account on
    this phone. Delete them?" (they belong to the deleted account, D63).
