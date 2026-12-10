@@ -311,7 +311,13 @@ Done, except the phone checks. Choices made:
   `HeroStreakBridge`; without it (gallery, tests) the flame is a 3-day one.
 - **Size `xl` removed** (nothing used it; the spec has 48, 96 and 160).
 - The old placeholder (`LampFigure.tsx`) is gone.
-- `@rive-app/react-native` and `react-native-nitro-modules` are unused now: remove before the store
-  build (it needs a new development build).
+- `@rive-app/react-native` and `react-native-nitro-modules` were unused; removed afterwards (below).
 
 Questions for David: none.
+
+Follow-up (David, Dec 11, 2026): the phone's development build from Step 2 crashed on the Step 3
+native modules (ExpoPushTokenManager, ExpoSharing). One new Android development build will carry
+them all. David kept expo-sharing and react-native-view-shot (approved; a no-native share would be
+text only) and asked to remove `@rive-app/react-native` and `react-native-nitro-modules` before
+that build: removed, no code or `app.json` plugin used them. D36, architecture.md and AGENTS.md
+updated. Build command for David: `eas build --profile development --platform android`.

@@ -565,8 +565,8 @@ happy, cheer, oops, thinking, reading, sleepy. Screens use it only as `<Hero moo
   not in view or the app is in the background.
 - It is never a person from the Bible, a saint, an angel or Christ, has no religious symbol as its
   body, and resembles no other app's mascot.
-- `@rive-app/react-native` (and its peer `react-native-nitro-modules`) is now unused: remove both
-  before the store build (that needs a new development build).
+- `@rive-app/react-native` and its peer `react-native-nitro-modules` were removed (Dec 11, 2026),
+  before the Step 3 development build, so no build carries them.
 
 **D37 — Animation and sound** · `DEFAULT` (Dec 8, 2026)
 UI motion, confetti and the hero (D36) use react-native-reanimated (with react-native-svg for the

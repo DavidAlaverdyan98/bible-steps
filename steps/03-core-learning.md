@@ -231,8 +231,7 @@ What to build:
    right size, nothing covered. Measure on the cheap Android phone: the hero must not push the lesson
    screens over the performance budgets.
 6. Later, if wanted: the hero in the app icon and the splash screen (O1).
-7. Before the store build: remove the unused `@rive-app/react-native` and
-   `react-native-nitro-modules` (needs a new development build).
+7. `@rive-app/react-native` and `react-native-nitro-modules` are removed (done Dec 11, 2026).
 
 Done when:
 

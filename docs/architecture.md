@@ -47,7 +47,7 @@ flowchart LR
 | Font | `@expo-google-fonts/noto-sans-armenian` + expo-font (D28) | Step 1 |
 | UI | react-native-svg, react-native-reanimated, expo-haptics, `@expo/vector-icons`, react-native-safe-area-context | Step 1 |
 | Game feel | Reanimated for motion and confetti; every reaction through `src/lib/moments.ts` (D37) | Step 1 |
-| Hero | the App lamp, drawn with react-native-svg and moved with Reanimated (D36). `@rive-app/react-native` and `react-native-nitro-modules` are installed but unused: remove them before the store build | Step 1, Step 3 |
+| Hero | the App lamp, drawn with react-native-svg and moved with Reanimated (D36); no Rive | Step 1, Step 3 |
 | Sound effects | expo-audio (with its native peer expo-asset; no microphone, no background playback) | Step 3 |
 | Reader link | expo-web-browser (D25) | Step 1 |
 | IDs | expo-crypto `randomUUID()` | Step 1 |
@@ -357,8 +357,9 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
   the second day (S17), never at launch. Inexact (no exact-alarm permission); a tap opens Home (D66).
   Code: `src/domain/reminders.ts` (the schedule), `src/data/reminderSync.ts` (cancel and schedule
   through a port), `src/data/appReminders.ts` (when), `src/lib/notifications.ts` (expo-notifications).
-  All the Step 3 native packages (expo-notifications, Rive (now unused, D36), expo-audio, expo-network) are in one
-  development build, made in Task 3.6.
+  All the Step 3 native packages (expo-notifications, expo-audio, expo-network, expo-sharing,
+  react-native-view-shot) are in one development build, made after Task 3.10. Rive was removed
+  before it (D36).
 - **Push (Step 4, R40):** Expo push tokens saved in `push_tokens` after permission; Edge Functions send
   through the Expo push API when a friend joins a challenge or the group reaches its target, unless the
   user muted challenge notifications. Receipts are checked and dead tokens deleted. Android needs FCM
