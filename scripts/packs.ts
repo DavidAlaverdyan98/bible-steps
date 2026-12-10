@@ -48,9 +48,10 @@ export function buildPacks(
     };
     const text = JSON.stringify(pack);
     const hash = sha256Hex(text);
-    const title = courses
+    const levelInfo = courses
       .find((c) => c.id === first.course)
-      ?.levels.find((l) => l.level === first.level)?.title;
+      ?.levels.find((l) => l.level === first.level);
+    const title = levelInfo?.title;
     // validate:content asks for every level in course.json; never write a manifest phones refuse.
     if (!title) throw new Error(`Level ${first.level} is not in ${first.course}/course.json`);
     const path = `packs/${first.course}/${first.lang}/level-${first.level}-${hash.slice(0, 16)}.json`;
@@ -65,6 +66,7 @@ export function buildPacks(
       lessons: group.length,
       bytes: Buffer.byteLength(text, 'utf8'),
       title,
+      ...(levelInfo?.about ? { about: levelInfo.about } : {}),
     });
   }
   const manifest: Manifest = { format: PACK_FORMAT, packs: entries };

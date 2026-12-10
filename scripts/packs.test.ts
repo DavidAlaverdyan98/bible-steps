@@ -18,6 +18,7 @@ const course = CourseSchema.parse(
     levels: [1, 2, 3].map((level) => ({
       level,
       title: { hy: `Մակարդակ ${level}`, en: `Level ${level}` },
+      ...(level === 2 ? { about: { hy: 'Մի նախադասություն։', en: 'What level two is about.' } } : {}),
     })),
   }),
 );
@@ -45,6 +46,9 @@ describe('buildPacks', () => {
     expect(manifest.path).toBe('packs/manifest.json');
     // The level's title travels with the pack: course.json ships inside the app.
     expect(parsed.packs[0]?.title).toEqual({ hy: 'Մակարդակ 2', en: 'Level 2' });
+    // D67: and its "about" sentence, when course.json has one.
+    expect(parsed.packs[0]?.about?.en).toBe('What level two is about.');
+    expect(parsed.packs[1]?.about).toBeUndefined();
   });
 
   it('R24: the manifest lists each file with the sha256 of its exact text', () => {

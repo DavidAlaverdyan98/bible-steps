@@ -50,6 +50,19 @@ describe('validateContent', () => {
       },
     );
 
+    it('R14, D67: a level\'s "about" sentence is checked like any other text; it is optional', () => {
+      const about = (en: string) =>
+        fakeCourse({
+          levels: [
+            { level: 1, title: { hy: 'Առաջին', en: 'First' }, about: { hy: 'Մի նախադասություն։', en } },
+          ],
+        });
+      expect(check([fakeLesson()], { courses: [about('Stories of the early church.')] }).errors).toEqual([]);
+      expect(check([fakeLesson()], { courses: [about('Read 3:16 first.')] }).errors).toEqual([
+        expect.stringContaining('levels.0.about.en: looks like a chapter and verse number'),
+      ]);
+    });
+
     it('R14: passageLabel has no digits at all', () => {
       expect(errorsWith({ passageLabel: 'The fake story in part 2' })).toEqual([
         expect.stringContaining('passageLabel: must describe the passage in words, without digits'),

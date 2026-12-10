@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackHandler } from 'react-native';
 
-import type { LessonEntry } from '@/content/loader';
+import { getCourses, type LessonEntry } from '@/content/loader';
 import { EmptyState } from '@/ui/EmptyState';
 import { Screen } from '@/ui/Screen';
+
+import { CourseComplete } from '../milestones/CourseComplete';
+import { LevelComplete } from '../milestones/LevelComplete';
 
 import { ExerciseView } from './ExerciseView';
 import { LeaveSheet } from './LeaveSheet';
@@ -19,12 +22,23 @@ export type LessonPlayerProps = PlayerOptions & {
   onFinished?: () => void;
 };
 
-/** Intro → exercises with feedback → Complete. × and Android back ask before leaving a lesson. */
+/** The course's title in the lesson's language, for S16. */
+function courseTitle(courseId: string, lang: LessonEntry['lesson']['lang']): string {
+  const courses = getCourses();
+  return (courses.ok ? courses.value.find((c) => c.id === courseId)?.title[lang] : null) ?? '';
+}
+
+/**
+ * Intro → exercises with feedback → Complete → (S16 when a level or the course was just completed).
+ * × and Android back ask before leaving a lesson.
+ */
 export function LessonPlayer({ entry, onExit, onFinished, random, moments }: LessonPlayerProps) {
   const player = useLessonPlayer(entry, { random, moments });
   const [leaving, setLeaving] = useState(false);
   const { stage } = player;
   const inLesson = stage.name === 'exercise';
+  const done = onFinished ?? onExit;
+  const { lesson } = entry;
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -60,7 +74,30 @@ export function LessonPlayer({ entry, onExit, onFinished, random, moments }: Les
           result={stage.result}
           moment={stage.moment}
           reflection={entry.lesson.reflection}
-          onContinue={onFinished ?? onExit}
+          onContinue={() => {
+            if (!player.toMilestone()) done();
+          }}
+        />
+      );
+    case 'milestone':
+      return stage.completion.kind === 'course' ? (
+        <CourseComplete
+          courseId={lesson.course}
+          courseTitle={courseTitle(lesson.course, lesson.lang)}
+          date={stage.result.localDate}
+          lang={lesson.lang}
+          moment={stage.moment}
+          onContinue={done}
+        />
+      ) : (
+        <LevelComplete
+          courseId={lesson.course}
+          courseTitle={courseTitle(lesson.course, lesson.lang)}
+          level={stage.completion.level}
+          nextLevel={stage.completion.nextLevel}
+          lang={lesson.lang}
+          moment={stage.moment}
+          onContinue={done}
         />
       );
     case 'failed':

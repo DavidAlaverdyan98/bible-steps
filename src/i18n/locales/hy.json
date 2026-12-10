@@ -66,6 +66,9 @@
     },
     "levelComplete": {
       "1": "Մակարդակն ավարտված է։ Ի՜նչ ճանապարհ։"
+    },
+    "courseComplete": {
+      "1": "Դուք ավարտեցիք ամբողջ դասընթացը։ Ապրե՛ք։"
     }
   },
   "home": {
@@ -345,5 +348,19 @@
     "offerYes": "Այո, հիշեցրեք",
     "offerNo": "Ոչ հիմա",
     "offerNote": "Սա կարող եք փոխել ցանկացած պահի «Ես» բաժնում։"
+  },
+  "milestone": {
+    "levelTitle": "Ավարտեցիք մակարդակ {{number}}-ը",
+    "levelOf": "{{course}} · {{level}}",
+    "nextLevel": "Հաջորդը՝ մակարդակ {{number}} · {{title}}",
+    "courseTitle": "Դասընթացն ավարտված է",
+    "certificateBrand": "Bible Steps",
+    "certificateHeading": "Դասընթացն ավարտված է",
+    "certificateLabel": "Վկայական՝ {{course}}, դասընթացն ավարտված է, {{date}}",
+    "share": "Կիսվել վկայականով",
+    "shareDialog": "Կիսվեք Ձեր վկայականով",
+    "shareFailed": "Չհաջողվեց կիսվել վկայականով։ Խնդրում ենք կրկին փորձել։",
+    "othersTitle": "Փորձեք նաև այս դասընթացները",
+    "added": "Ավելացված է"
   }
 }

@@ -395,6 +395,25 @@ Practice offline, so `sync` sends them, incrementally:
   placeholder icon (`assets/images/notification-icon.png`) tinted with primary `#1C7ED6`; the final
   icon comes with the hero (O12).
 
+**D67 — Level and course complete (S16)** · `CONFIRMED` (Dec 10, 2026)
+- **When.** After the Complete screen of a lesson that is finished for the first time and that
+  finishes its level: "Level N complete". If it also finishes the course: "Course complete" instead
+  (not both). The course is complete when every level it has is on the phone and done; a level
+  listed only in the pack manifest (not downloaded yet) keeps it open (R22).
+- **Once, with nothing saved.** "Done before" is read from this phone's results and the server's
+  snapshot, so repeating the last lesson, or finishing it on a second phone after the first, shows
+  nothing. Two phones finishing it offline at the same time may each show it once.
+- **Level complete is calm:** the hero's line, a tick, the course and level, and the next level with
+  its `about` sentence (or "This level downloads when you're online."). No confetti.
+- **Course complete is the celebration:** confetti, the date (the lesson's local date, written out
+  with `Intl` for `hy-AM` and `en`), a certificate card and "Other courses to try" with Add.
+- **The certificate** shows the app's name, "Course complete", the course title and the date in gold.
+  No person's name (the app holds none, R26) and no sacred imagery. Share captures it as a PNG
+  (react-native-view-shot) and opens the phone's share sheet (expo-sharing); the app sends nothing
+  itself. expo-sharing's config plugin is not used: it is only for receiving shares.
+- **Content:** each level in `course.json` may have `about` (`hy` and `en`, one sentence, checked like
+  other texts); the pack manifest carries it with the title.
+
 ## Friends and challenges
 
 **D19 — Usernames (R37)** · `DEFAULT`

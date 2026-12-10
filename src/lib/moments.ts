@@ -14,6 +14,7 @@ export const HERO_LINES = {
   goalMet: ['hero.goalMet.1'],
   streakExtended: ['hero.streakExtended.1'],
   levelComplete: ['hero.levelComplete.1'],
+  courseComplete: ['hero.courseComplete.1'],
 } as const;
 
 type LineKey = (typeof HERO_LINES)[keyof typeof HERO_LINES][number];
@@ -86,11 +87,21 @@ export function createMoments({ haptics, random, later }: MomentsDeps) {
         confetti: false,
       };
     },
+    /** S16: calm; a single gentle tap, no confetti. */
     levelComplete(): MomentResult {
+      haptics.success();
+      return {
+        mood: 'happy',
+        line: { key: pick(random, HERO_LINES.levelComplete) },
+        confetti: false,
+      };
+    },
+    /** S16: the whole course; the one big celebration. */
+    courseComplete(): MomentResult {
       celebrate();
       return {
         mood: 'cheer',
-        line: { key: pick(random, HERO_LINES.levelComplete) },
+        line: { key: pick(random, HERO_LINES.courseComplete) },
         confetti: true,
       };
     },

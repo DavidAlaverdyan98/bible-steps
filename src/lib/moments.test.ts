@@ -79,7 +79,17 @@ describe('moments', () => {
     const { moments } = setup();
     expect(moments.goalMet().mood).toBe('happy');
     expect(moments.streakExtended().line?.key).toBe('hero.streakExtended.1');
-    expect(moments.levelComplete().confetti).toBe(true);
+    // S16, D67: a level ends calmly (a line, no confetti); the course is the big celebration.
+    expect(moments.levelComplete()).toEqual({
+      mood: 'happy',
+      line: { key: 'hero.levelComplete.1' },
+      confetti: false,
+    });
+    expect(moments.courseComplete()).toEqual({
+      mood: 'cheer',
+      line: { key: 'hero.courseComplete.1' },
+      confetti: true,
+    });
   });
 
   it('picks every variant across the range of random values', () => {

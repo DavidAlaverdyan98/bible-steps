@@ -36,6 +36,8 @@ export const ManifestEntrySchema = z.strictObject({
   bytes: z.int().positive(),
   /** The level's title from course.json, which ships inside the app: a new level needs it here. */
   title: z.strictObject({ hy: z.string().min(1), en: z.string().min(1) }),
+  /** The level's "about" sentence from course.json, when it has one (S16, D67). */
+  about: z.strictObject({ hy: z.string().min(1), en: z.string().min(1) }).optional(),
 });
 export type ManifestEntry = z.infer<typeof ManifestEntrySchema>;
 

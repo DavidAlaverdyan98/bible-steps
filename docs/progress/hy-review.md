@@ -24,3 +24,21 @@ turns this list into the full report and clears it. Keys are in `src/i18n/locale
 | `me.openSettings` | Բացել կարգավորումները | Open settings | to check |
 
 Questions are marked with ՞ on the stressed word and no "?" at the end; statements end with ։.
+
+## Task 3.7 Level and course complete (Dec 10, 2026)
+
+| Key | Armenian | English | Status |
+|---|---|---|---|
+| `hero.courseComplete.1` | Դուք ավարտեցիք ամբողջ դասընթացը։ Ապրե՛ք։ | You finished the whole course. Well done! | to check |
+| `milestone.levelTitle` | Ավարտեցիք մակարդակ {{number}}-ը | Level {{number}} complete | to check |
+| `milestone.nextLevel` | Հաջորդը՝ մակարդակ {{number}} · {{title}} | Next: Level {{number}} · {{title}} | to check |
+| `milestone.courseTitle` | Դասընթացն ավարտված է | Course complete | to check |
+| `milestone.certificateHeading` | Դասընթացն ավարտված է | Course complete (on the certificate) | to check |
+| `milestone.certificateLabel` | Վկայական՝ {{course}}, դասընթացն ավարտված է, {{date}} | Certificate: {{course}}, course complete, {{date}} (screen reader) | to check |
+| `milestone.share` | Կիսվել վկայականով | Share the certificate | to check |
+| `milestone.shareDialog` | Կիսվեք Ձեր վկայականով | Share your certificate | to check |
+| `milestone.shareFailed` | Չհաջողվեց կիսվել վկայականով։ Խնդրում ենք կրկին փորձել։ | The certificate couldn't be shared. Please try again. | to check |
+| `milestone.othersTitle` | Փորձեք նաև այս դասընթացները | Other courses to try | to check |
+| `milestone.added` | Ավելացված է | Added | to check |
+
+Also check how the date reads in Armenian on the certificate (`Intl` with `hy-AM`, long style).

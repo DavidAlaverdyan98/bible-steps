@@ -66,6 +66,9 @@
     },
     "levelComplete": {
       "1": "Level complete. What a journey!"
+    },
+    "courseComplete": {
+      "1": "You finished the whole course. Well done!"
     }
   },
   "home": {
@@ -345,5 +348,19 @@
     "offerYes": "Yes, remind me",
     "offerNo": "Not now",
     "offerNote": "You can change this any time in Me."
+  },
+  "milestone": {
+    "levelTitle": "Level {{number}} complete",
+    "levelOf": "{{course}} · {{level}}",
+    "nextLevel": "Next: Level {{number}} · {{title}}",
+    "courseTitle": "Course complete",
+    "certificateBrand": "Bible Steps",
+    "certificateHeading": "Course complete",
+    "certificateLabel": "Certificate: {{course}}, course complete, {{date}}",
+    "share": "Share the certificate",
+    "shareDialog": "Share your certificate",
+    "shareFailed": "The certificate couldn't be shared. Please try again.",
+    "othersTitle": "Other courses to try",
+    "added": "Added"
   }
 }

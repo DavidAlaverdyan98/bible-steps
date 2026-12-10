@@ -63,7 +63,7 @@ flowchart LR
 | Function database access | `npm:postgres` with a direct connection, for transactions | Step 2 |
 | Files | not used: lesson packs live in the SQLite key-value store (D65) | Step 3 |
 | Notifications | expo-notifications (local reminders, inexact, D66; push in Step 4) | Step 3 |
-| Sharing | expo-sharing, react-native-view-shot (certificate), react-native-qrcode-svg (invites) | Steps 3–4 |
+| Sharing | expo-sharing and react-native-view-shot (the S16 certificate, D67; in the Task 3.6 development build), react-native-qrcode-svg (invites) | Steps 3–4 |
 | Analytics | posthog-react-native, EU hosting, after consent (R41) | Step 5 |
 | Crash reports | `@sentry/react-native`, no personal data | Step 5 |
 

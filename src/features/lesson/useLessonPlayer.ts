@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 
+import type { Completion } from '@/domain/completion.ts';
 import type { Response } from '@/domain/grading.ts';
 import {
   answer,
@@ -22,6 +23,8 @@ import { moments as appMoments, type MomentResult, type Moments } from '@/lib/mo
 import { useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 
+import { completionFor } from '../milestones/completion';
+
 /* One lesson from Intro to Complete (R8, R15, R16, D26), or one Practice session (R19, D8): no
    Intro, no repeats, and a `practice` result. The session lives only in this hook's state: leaving
    the screen drops it, so nothing is saved (D31). */
@@ -38,7 +41,14 @@ export type PlayerStage =
       order: number[];
       checked: Checked | null;
     }
-  | { name: 'complete'; result: SessionResult; moment: MomentResult }
+  | {
+      name: 'complete';
+      result: SessionResult;
+      moment: MomentResult;
+      /** S16: the level or course this lesson just completed (D67). */
+      completion: Completion | null;
+    }
+  | { name: 'milestone'; result: SessionResult; completion: Completion; moment: MomentResult }
   | { name: 'failed' };
 
 export type PlayerOptions = {
@@ -123,12 +133,25 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
       log.warn(`Finishing the lesson failed: ${done.error.kind}`);
       return update({ name: 'failed' });
     }
+    // Read before the result is saved: only a first finish completes a level (D67).
+    const completion = practice ? null : completionFor(lesson);
     useProgress.getState().addResult(done.value);
     update({
       name: 'complete',
       result: done.value,
       moment: moments.lessonComplete(done.value.estMinutes),
+      completion,
     });
+  };
+
+  /** Continue on Complete: S16 when a level or the course was just completed; false if none. */
+  const toMilestone = (): boolean => {
+    const s = current.current;
+    if (s.name !== 'complete' || !s.completion) return false;
+    const moment =
+      s.completion.kind === 'course' ? moments.courseComplete() : moments.levelComplete();
+    update({ name: 'milestone', result: s.result, completion: s.completion, moment });
+    return true;
   };
 
   return {
@@ -136,6 +159,7 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
     start: begin,
     check,
     proceed,
+    toMilestone,
     select: () => moments.select(),
     mismatch: () => moments.mismatch(),
     progress: stage.name === 'exercise' ? progress(stage.session) : null,

@@ -32,6 +32,10 @@ R22), then `npm run validate:content`.
 }
 ```
 
+Each level may also have `about`: one sentence in `hy` and `en` on what the level is about, shown
+when the level before it ends (S16, D67), e.g. `"about": { "hy": "…", "en": "How the first churches grew." }`.
+It is checked like any other text (no chapter and verse numbers) and travels in the pack manifest.
+
 | Field | Rule |
 |---|---|
 | `id` | equals the folder name **(rule)** |

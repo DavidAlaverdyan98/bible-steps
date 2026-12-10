@@ -39,7 +39,14 @@ export const CourseSchema = z.strictObject({
   description: localized,
   order: positiveInt,
   levels: z
-    .array(z.strictObject({ level: positiveInt, title: localized }))
+    .array(
+      z.strictObject({
+        level: positiveInt,
+        title: localized,
+        /** S16, D67: one sentence on what the level is about, shown when the level before ends. */
+        about: localized.optional(),
+      }),
+    )
     .min(1, 'needs at least one level')
     .refine((levels) => levels.every((l, i) => l.level === i + 1), {
       message: 'must be numbered 1, 2, 3… without gaps',

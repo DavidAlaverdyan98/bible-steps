@@ -35,6 +35,12 @@ export const userTexts = {
       ...course.levels.flatMap((l, i) => [
         { field: `levels.${i}.title.hy`, value: l.title.hy },
         { field: `levels.${i}.title.en`, value: l.title.en },
+        ...(l.about
+          ? [
+              { field: `levels.${i}.about.hy`, value: l.about.hy },
+              { field: `levels.${i}.about.en`, value: l.about.en },
+            ]
+          : []),
       ]),
     ];
   },

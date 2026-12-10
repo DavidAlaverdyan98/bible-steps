@@ -1,6 +1,6 @@
 # Step 3 log
 
-NEXT: Task 3.7 Level and course complete
+NEXT: Task 3.8 Armenian and English, complete
 
 ## Tasks
 
@@ -10,7 +10,7 @@ NEXT: Task 3.7 Level and course complete
 - [x] 3.4 Review queue and Practice ★
 - [x] 3.5 Lessons downloaded as packs ★
 - [x] 3.6 Gentle reminders
-- [ ] 3.7 Level and course complete
+- [x] 3.7 Level and course complete
 - [ ] 3.8 Armenian and English, complete
 - [ ] 3.9 Polish, accessibility and speed
 - [ ] 3.10 The animated hero
@@ -212,3 +212,25 @@ Done. Choices made:
 Questions for David: none. Warning in the report: `runtimeVersion` is `appVersion`, so an EAS
 Update from this commit would reach the old builds and crash them (they lack the new native
 modules).
+
+## 3.7 Level and course complete
+
+Plan approved by David, with react-native-view-shot and expo-sharing added now so they go into the
+same development build as Task 3.6's packages (he had not run `eas build` yet). Recorded as D67.
+
+Done. Choices made:
+
+- **Shown once without saving a flag:** only a first finish completes a level, judged against this
+  phone's results and the server snapshot (`src/domain/completion.ts`, read before the result is
+  saved).
+- **Level complete is calm.** The `levelComplete` moment lost its confetti (one test changed with
+  it, to the new expectation); the new `courseComplete` moment has it.
+- **The next level's `about`** is a new optional field per level in course.json, validated and
+  carried in the pack manifest. Simple Bible has only level 1, so nothing uses it yet; add it with
+  level 2.
+- **Certificate:** no name, no sacred imagery; gold border and a ribbon icon. Share uses the
+  phone's share sheet.
+- expo-sharing's config plugin (a share extension for receiving) is not added.
+- New Armenian strings added to `docs/progress/hy-review.md`.
+
+Questions for David: none.
