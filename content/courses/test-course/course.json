@@ -1,0 +1,22 @@
+{
+  "id": "test-course",
+  "code": "tst",
+  "title": {
+    "hy": "TEST – do not ship",
+    "en": "TEST – do not ship"
+  },
+  "description": {
+    "hy": "Փորձնական դասընթաց՝ միայն մշակման համար։ Իրական բովանդակություն չունի։",
+    "en": "A made-up course for testing on the development channel only. It has no real content."
+  },
+  "order": 99,
+  "levels": [
+    {
+      "level": 1,
+      "title": {
+        "hy": "Փորձնական մակարդակ",
+        "en": "Test level"
+      }
+    }
+  ]
+}

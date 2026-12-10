@@ -98,6 +98,7 @@ guessing from memory.
 | `npm test -- <pattern>` | Run matching tests |
 | `npm run validate:content` | Check lessons against docs/content-format.md |
 | `npm run check:strings` | Check the hy and en UI strings (missing, TODO-HY, plurals, number formats) |
+| `npm run check:release-bundle` | Export the preview and production bundles and check the test course isn't in them (D69) |
 | `npm run strings:report` | Rewrite docs/progress/hy-review.md: Armenian strings to check, by screen |
 | `npm run bundle:content` | Regenerate the bundled-lesson index after adding or moving lessons |
 

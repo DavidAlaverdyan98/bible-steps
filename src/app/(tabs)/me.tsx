@@ -1,11 +1,16 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { env } from '@/config/env';
 import { accountDeps } from '@/features/account/appAccount';
 import { DevProgressPanel } from '@/features/dev/DevProgressPanel';
+import { SpeedPanel } from '@/features/dev/SpeedPanel';
 import { MeScreen } from '@/features/me/MeScreen';
 import { useAccount } from '@/state/account';
 import { Button } from '@/ui/Button';
+
+// D70: the speed readout also shows in --no-dev runs and preview builds; never in a store build.
+const showSpeed = env.contentChannel !== 'production';
 
 export default function MeTab() {
   const { t } = useTranslation();
@@ -16,14 +21,19 @@ export default function MeTab() {
       onOpenAccount={signedIn ? () => router.push('/account') : undefined}
       onSyncNow={sync ? () => sync.syncNow() : undefined}
       devTools={
-        __DEV__ ? (
+        __DEV__ || showSpeed ? (
           <>
-            <Button
-              label={t('home.devGallery')}
-              variant="secondary"
-              onPress={() => router.push('/dev/components')}
-            />
-            <DevProgressPanel />
+            {__DEV__ ? (
+              <>
+                <Button
+                  label={t('home.devGallery')}
+                  variant="secondary"
+                  onPress={() => router.push('/dev/components')}
+                />
+                <DevProgressPanel />
+              </>
+            ) : null}
+            {showSpeed ? <SpeedPanel /> : null}
           </>
         ) : undefined
       }

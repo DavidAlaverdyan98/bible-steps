@@ -263,3 +263,20 @@ describe('validateContent', () => {
     });
   });
 });
+
+describe('D69: the test course', () => {
+  const testCourse = fakeCourse({ id: 'test-course', code: 'tst' });
+  const lesson = fakeLesson({ id: 'tst-1-01', course: 'test-course' });
+
+  it('D69: is allowed on the development channel', () => {
+    expect(check([lesson], { courses: [testCourse] }).errors).toEqual([]);
+  });
+
+  it.each(['preview', 'production'] as const)('D69: is an error on the %s channel', (channel) => {
+    const { errors } = check([lesson], { courses: [testCourse], channel });
+    expect(errors).toContain(
+      `content/courses/test-course/course.json: the test course must never be on the ${channel} channel (D69)`,
+    );
+    expect(errors.filter((e) => e.includes('(D69)'))).toHaveLength(2);
+  });
+});

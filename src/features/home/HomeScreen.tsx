@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getCourses } from '@/content/loader';
+import { afterPaint, speed } from '@/lib/speed';
 import {
   useActiveCourseIds,
   useCourseChoice,
@@ -60,6 +61,8 @@ export function HomeScreen({
   const firstDay = useFirstDay();
   const due = useDueItems().length;
   const [refreshing, setRefreshing] = useState(false);
+  // D70: the first time Home is on screen ends the start-time measurement.
+  useEffect(() => afterPaint(() => speed.homeShown()), []);
   const refresh = onRefresh
     ? {
         refreshing,

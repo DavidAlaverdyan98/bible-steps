@@ -150,7 +150,14 @@
     "sampleGapOptions3": "կարմիր",
     "sampleRight": "Ճի՛շտ է",
     "sampleWrong": "Այնքան էլ ճիշտ չէ։ Պատասխանը՝ {{answer}}",
-    "sampleAgain": "Նորից փորձել"
+    "sampleAgain": "Նորից փորձել",
+    "speedTitle": "Արագություն",
+    "speedStart": "Գործարկում → Գլխավոր՝ {{ms, number}} մվ (սահմանը՝ {{budget, number}} մվ)",
+    "speedCodeToHome": "Կոդի մեկնարկ → Գլխավոր՝ {{ms, number}} մվ",
+    "speedNoStartMark": "Այս հեռախոսը չի հայտնում գործարկման պահը։ Չափեք մեկնարկը էկրանի տեսագրությամբ։",
+    "speedNext": "Շարունակել → հաջորդ վարժություն՝ վերջինը {{last, number}} մվ, ամենադանդաղը {{slowest, number}} մվ (սահմանը՝ {{budget, number}} մվ)",
+    "speedNotYet": "Դեռ չափված չէ։ Ամբողջովին փակեք հավելվածը, բացեք այն, ապա անցեք մի դաս։",
+    "speedOver": "Գերազանցում է սահմանը"
   },
   "lesson": {
     "readPassage": "Կարդալ հատվածը",

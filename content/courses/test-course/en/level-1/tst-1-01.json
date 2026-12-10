@@ -1,0 +1,89 @@
+{
+  "id": "tst-1-01",
+  "course": "test-course",
+  "lang": "en",
+  "level": 1,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Test lesson 1",
+  "passageLabel": "A test passage, not real content",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 1,
+    "verses": "1"
+  },
+  "estMinutes": 3,
+  "summary": "This is a made-up lesson for testing the app. It has no real content.",
+  "exercises": [
+    {
+      "id": "tst-1-01-e1",
+      "type": "multiple_choice",
+      "prompt": "Which word is the second one in the list?",
+      "options": [
+        "Alpha",
+        "Beta",
+        "Gamma",
+        "Delta"
+      ],
+      "answer": 1,
+      "explain": "This is a test explanation."
+    },
+    {
+      "id": "tst-1-01-e2",
+      "type": "true_false",
+      "statement": "This lesson is only for testing.",
+      "answer": true,
+      "explain": "This is a test explanation."
+    },
+    {
+      "id": "tst-1-01-e3",
+      "type": "match_pairs",
+      "prompt": "Match each colour with its shape.",
+      "pairs": [
+        {
+          "left": "Red",
+          "right": "Circle"
+        },
+        {
+          "left": "Green",
+          "right": "Square"
+        },
+        {
+          "left": "Blue",
+          "right": "Triangle"
+        }
+      ],
+      "explain": "This is a test explanation."
+    },
+    {
+      "id": "tst-1-01-e4",
+      "type": "order_events",
+      "prompt": "Put the steps in order.",
+      "items": [
+        "First step",
+        "Second step",
+        "Third step",
+        "Fourth step"
+      ],
+      "explain": "This is a test explanation."
+    },
+    {
+      "id": "tst-1-01-e5",
+      "type": "fill_gap",
+      "text": "A test lesson has ___ real content.",
+      "options": [
+        "no",
+        "some",
+        "all"
+      ],
+      "answer": 0,
+      "explain": "This is a test explanation."
+    }
+  ],
+  "reflection": "This is a test reflection.",
+  "meta": {
+    "author": "Test course for development only (D69)",
+    "reviewedBy": []
+  }
+}

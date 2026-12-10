@@ -1,5 +1,5 @@
 import { approvedMeta, fakeCourse, fakeLesson } from './fixtures';
-import { createContentLoader, getCourses, getLessons } from './loader';
+import { bundleFor, createContentLoader, getCourses, getLessons } from './loader';
 import { LessonSchema } from './schema';
 
 const approved = (overrides: Record<string, unknown>) =>
@@ -129,5 +129,25 @@ describe('content loader', () => {
     const merged = createContentLoader({ courses: [fakeCourse()], lessons: [] });
     merged.setDownloaded([LessonSchema.parse(fakeLesson({ id: 'fc-2-01', level: 2 }))]);
     expect(summary(merged.getLessons('fake-course', 'en', 'production'))).toEqual([]);
+  });
+});
+
+describe('D69: the test course in the app', () => {
+  const app = { courses: ['app course'], lessons: ['app lesson'] };
+  const test = { courses: ['test course'], lessons: ['test lesson'] };
+
+  it('D69: joins the app bundle on the development channel only', () => {
+    expect(bundleFor('development', app, test)).toEqual({
+      courses: ['app course', 'test course'],
+      lessons: ['app lesson', 'test lesson'],
+    });
+    expect(bundleFor('preview', app, test)).toEqual(app);
+    expect(bundleFor('production', app, test)).toEqual(app);
+  });
+
+  it('D69: is not among the courses here (Jest runs as production)', () => {
+    const courses = getCourses();
+    expect(courses.ok).toBe(true);
+    expect(courses.ok ? courses.value.map((c) => c.id) : []).not.toContain('test-course');
   });
 });

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BackHandler } from 'react-native';
 
 import { getCourses, type LessonEntry } from '@/content/loader';
+import { speed } from '@/lib/speed';
 import { EmptyState } from '@/ui/EmptyState';
 import { Screen } from '@/ui/Screen';
 
@@ -48,6 +49,11 @@ export function LessonPlayer({ entry, onExit, onFinished, random, moments }: Les
     });
     return () => subscription.remove();
   }, [inLesson, onExit]);
+
+  // D70: after the last exercise, Continue leads elsewhere: nothing to time.
+  useEffect(() => {
+    if (!inLesson) speed.cancel();
+  }, [inLesson]);
 
   switch (stage.name) {
     case 'intro':

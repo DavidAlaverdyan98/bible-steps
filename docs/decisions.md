@@ -432,6 +432,36 @@ Practice offline, so `sync` sends them, incrementally:
   changed since `step-1-done`, grouped by screen, keeping each row's status while its Armenian is
   unchanged.
 
+**D69 — The test course (development channel only)** · `CONFIRMED` (Dec 10, 2026)
+- **What.** `content/courses/test-course/`, titled "TEST – do not ship" (code `tst`): one level,
+  two short lessons in `hy` and `en` with placeholder exercises (one of each type) and no Bible
+  text. It exists so two courses can be tested on a phone before the real second course is written.
+- **Only on the development channel.** `npm run bundle:content` puts it in its own file,
+  `src/content/generated/devBundled.ts`. `metro.config.js` swaps that file for an empty twin
+  (`devBundled.empty.ts`) whenever `EXPO_PUBLIC_CONTENT_CHANNEL` is not exactly `development`
+  (unset counts as production, as in D30), so preview and store bundles don't contain it. The
+  loader adds it only on the development channel, as a second lock.
+- **Never in production data.** `validate:content` and `catalog:publish` see it only on the
+  development channel (`catalog:publish -- --target dev` and `local` include it, so a signed-in
+  phone can add it; `prod` never does). Packs never include it, on any target, because preview
+  builds read the dev project's packs too.
+- **Checks.** `validate:content` fails on a preview or production run if `bundled.ts` imports the
+  test course or the Metro rule would bundle it; the validator itself fails if test-course files
+  reach a non-development channel; Jest tests cover the Metro rule and the loader (both in
+  `verify`). `npm run check:release-bundle` exports the real Android bundle for preview and
+  production and fails if the test course is in it (run it before every preview or store build;
+  it takes about a minute).
+- **Before the store.** Delete the folder once real second courses exist; nothing else depends on
+  it.
+
+**D70 — The speed readout (Task 3.9)** · `CONFIRMED` (Dec 10, 2026)
+- `src/lib/speed.ts` measures app start → Home (from React Native's own launch mark when the phone
+  reports it, else from the moment the app's code starts) and Continue → next exercise (last and
+  slowest), against the budgets in `docs/architecture.md`. It only measures, keeps the numbers in
+  memory and sends nothing.
+- A "Speed" card on Me shows them on every channel except production, so it works in
+  `--no-dev --minify` runs and preview builds; store builds never show it.
+
 ## Friends and challenges
 
 **D19 — Usernames (R37)** · `DEFAULT`

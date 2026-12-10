@@ -1,7 +1,9 @@
-import type { ContentChannel } from '@/config/parseEnv';
+import { env, type ContentChannel } from '@/config/env';
 import { err, ok, type Result } from '@/lib/result';
 
+import { showsTestCourse } from './devOnly';
 import { bundledCourses, bundledLessons } from './generated/bundled';
+import * as testCourse from './generated/devBundled';
 import {
   CourseSchema,
   LessonSchema,
@@ -123,7 +125,21 @@ export function createContentLoader(bundle: Bundle) {
   return api;
 }
 
-const bundled = createContentLoader({ courses: bundledCourses, lessons: bundledLessons });
+/**
+ * D69: the made-up test course joins only on the development channel. Outside development Metro
+ * bundles an empty file in its place (metro.config.js); this check is the second lock.
+ */
+export function bundleFor(
+  channel: ContentChannel,
+  app: Bundle = { courses: bundledCourses, lessons: bundledLessons },
+  test: Bundle = { courses: testCourse.bundledCourses, lessons: testCourse.bundledLessons },
+): Bundle {
+  return showsTestCourse(channel)
+    ? { courses: [...app.courses, ...test.courses], lessons: [...app.lessons, ...test.lessons] }
+    : app;
+}
+
+const bundled = createContentLoader(bundleFor(env.contentChannel));
 
 export const getCourses = bundled.getCourses;
 export const getLessons = bundled.getLessons;

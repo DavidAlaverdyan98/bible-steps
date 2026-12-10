@@ -1,6 +1,6 @@
 # Step 3 log
 
-NEXT: Task 3.8 (waiting for David to check the Armenian report), then Task 3.9 Polish, accessibility and speed
+NEXT: David fills in docs/checklists/step-3-device.md (Task 3.9) and checks the Armenian report (Task 3.8); then fixes, one commit each
 
 ## Tasks
 
@@ -12,7 +12,7 @@ NEXT: Task 3.8 (waiting for David to check the Armenian report), then Task 3.9 P
 - [x] 3.6 Gentle reminders
 - [x] 3.7 Level and course complete
 - [ ] 3.8 Armenian and English, complete (built; ticked once David has checked the Armenian)
-- [ ] 3.9 Polish, accessibility and speed
+- [ ] 3.9 Polish, accessibility and speed (checklist and speed readout built; waiting for the phone checks)
 - [ ] 3.10 The animated hero
 - [ ] 3.11 Sounds and the game-feel pass
 
@@ -256,3 +256,31 @@ Done, except David's check of the Armenian. Choices made:
   (content-format).
 
 Questions for David: please check the report and mark rows `checked` or write corrections.
+
+## 3.9 Polish, accessibility and speed
+
+Plan approved by David, with: a made-up test course on the development channel only, a check that
+it can't reach any other channel (D69); the iPhone column marked "later (no Apple account yet)";
+dev-client speed numbers only a guide, repeated on a preview build at the Step 3 Gate; an optional
+low-end Android column for speed and largest text.
+
+Done so far. Choices made:
+
+- **Code check first:** the screens added since Step 1 were checked against the accessibility
+  checklist in the code (roles, labels, 48-point targets, reduced motion, colours from tokens,
+  locked stones). Nothing needed fixing; the shared components already carry it. The phone checks
+  may still find things.
+- **Test course (D69):** `content/courses/test-course/`, "TEST – do not ship", two lessons. Kept
+  out of other channels by a Metro rule (new `metro.config.js`), the loader, the validator and the
+  catalog and pack scripts. `npm run check:release-bundle` exported the real bundles: development
+  has it, preview and production don't. With no variable in the shell, the `.env` files make the
+  local Metro bundle the development one, so `npx expo start` shows it. A shell variable wins
+  over `.env.local`.
+- **Speed readout (D70):** a Speed card on Me (every channel except production) with start → Home
+  and Continue → next exercise. Whether the phone reports React Native's launch mark is checked
+  on the phone; without it the card says so and the start is timed with a screen recording.
+- **Checklist:** `docs/checklists/step-3-device.md`. Pack checks wait for a real level 2 (the test
+  course is never in packs).
+- **Cloud (David):** to test the test course signed in, `npm run catalog:publish -- --target dev`.
+
+Questions for David: none.

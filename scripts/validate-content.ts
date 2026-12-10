@@ -1,6 +1,12 @@
 import { parseEnv } from '../src/config/parseEnv';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { filesForChannel } from '../src/content/devOnly';
 import { formatIssue, validateContent } from '../src/content/rules';
-import { jsonPaths, readJsonFiles } from './content-files';
+import { BUNDLE_PATH, jsonPaths, readJsonFiles, ROOT } from './content-files';
+import { bundlesTestCourse } from './metro-dev-content';
+import { testCourseLeaks } from './test-course';
 
 // npm run validate:content — checks content/ against docs/content-format.md. Exit 1 on errors.
 
@@ -11,12 +17,16 @@ if (!env.ok) {
 }
 const channel = env.value.env.contentChannel;
 
-const content = readJsonFiles(jsonPaths('content/courses'));
+// D69: the channel's own view of content/ (the test course only on development), then a check
+// that nothing would bundle it anywhere else.
+const read = readJsonFiles(jsonPaths('content/courses'));
+const content = { ...read, files: filesForChannel(read.files, channel) };
 const locales = readJsonFiles(jsonPaths('src/i18n/locales'));
 const issues = validateContent({ files: content.files, locales: locales.files, channel });
 
 const errors = [
   ...content.errors,
+  ...testCourseLeaks(channel, readFileSync(join(ROOT, BUNDLE_PATH), 'utf8'), bundlesTestCourse),
   ...locales.errors,
   ...issues.filter((i) => i.level === 'error').map(formatIssue),
 ];

@@ -150,7 +150,14 @@
     "sampleGapOptions3": "red",
     "sampleRight": "Right!",
     "sampleWrong": "Not quite. The answer: {{answer}}",
-    "sampleAgain": "Try again"
+    "sampleAgain": "Try again",
+    "speedTitle": "Speed",
+    "speedStart": "App start → Home: {{ms, number}} ms (budget {{budget, number}} ms)",
+    "speedCodeToHome": "Code start → Home: {{ms, number}} ms",
+    "speedNoStartMark": "This phone does not report its launch time. Time the start with a screen recording.",
+    "speedNext": "Continue → next exercise: last {{last, number}} ms, slowest {{slowest, number}} ms (budget {{budget, number}} ms)",
+    "speedNotYet": "Not measured yet. Close the app fully, open it, then play a lesson.",
+    "speedOver": "Over budget"
   },
   "lesson": {
     "readPassage": "Read the passage",

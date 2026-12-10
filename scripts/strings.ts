@@ -14,6 +14,10 @@ export const NUMBER_PLACEHOLDERS = [
   'age',
   'days',
   'lessons',
+  'ms',
+  'budget',
+  'last',
+  'slowest',
 ] as const;
 
 /** Armenian strings that rightly have no Armenian letters: names and pure layouts. */

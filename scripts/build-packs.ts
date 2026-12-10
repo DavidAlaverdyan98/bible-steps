@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 
 import { z } from 'zod';
 
+import { isTestCourseFile } from '../src/content/devOnly';
 import { formatIssue, validateContent } from '../src/content/rules';
 import { CourseSchema, LessonSchema, type Course, type Lesson } from '../src/content/schema';
 import type { CatalogTarget } from './catalog';
@@ -32,7 +33,9 @@ export function targetFromArgs(usage: string): CatalogTarget {
 /** The lessons as the target's channel sees them, checked like validate:content (D27). */
 export function contentFor(target: CatalogTarget): { lessons: Lesson[]; courses: Course[] } {
   const channel = target === 'prod' ? 'production' : 'development';
-  const content = readJsonFiles(jsonPaths('content/courses'));
+  // D69: never the test course, on any target: preview builds read the dev project's packs too.
+  const read = readJsonFiles(jsonPaths('content/courses'));
+  const content = { ...read, files: read.files.filter((f) => !isTestCourseFile(f.path)) };
   const locales = readJsonFiles(jsonPaths('src/i18n/locales'));
   const errors = [
     ...content.errors,

@@ -6,6 +6,7 @@ import { env } from '@/config/env';
 import { getLesson } from '@/content/loader';
 import { practiceSize, type ReviewItem } from '@/domain/review.ts';
 import type { Exercise } from '@/domain/types.ts';
+import { speed } from '@/lib/speed';
 import { usePacks } from '@/state/packs';
 import { useDueItems } from '@/state/review';
 import { useContentLanguage, useTodayGoal, useTodayMinutes } from '@/state/selectors';
@@ -88,6 +89,11 @@ function PracticeSession({
     });
     return () => subscription.remove();
   }, [inSession, onExit]);
+
+  // D70: after the last exercise, Continue leads elsewhere: nothing to time.
+  useEffect(() => {
+    if (!inSession) speed.cancel();
+  }, [inSession]);
 
   switch (stage.name) {
     case 'intro':

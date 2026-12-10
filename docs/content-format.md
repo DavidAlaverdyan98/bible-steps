@@ -135,6 +135,8 @@ Example of each:
    languages (D32).
 7. No `TODO-HY` placeholder on the production channel (D30).
 8. `passageLabel` has no digits; `summary` has 2–3 sentences (in Armenian, `։` ends a sentence).
+9. The made-up test course (`content/courses/test-course/`) exists on the development channel only
+   (D69): a preview or production run fails if it would reach that channel.
 
 ## Writing lessons
 

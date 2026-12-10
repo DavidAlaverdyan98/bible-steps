@@ -3,6 +3,7 @@ import { createInterface } from 'node:readline/promises';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 
+import { filesForChannel } from '../src/content/devOnly';
 import { formatIssue, validateContent } from '../src/content/rules';
 import { LessonSchema, type Lesson } from '../src/content/schema';
 import { catalogChanges, catalogRows, type CatalogTarget, type ServerRow } from './catalog';
@@ -26,7 +27,9 @@ const target: CatalogTarget = parsedTarget.data;
 
 // 1. The lessons, checked as the app's channel would see them (D27).
 const channel = target === 'prod' ? 'production' : 'development';
-const content = readJsonFiles(jsonPaths('content/courses'));
+// D69: the test course goes to local and dev (so a signed-in phone can add it), never to prod.
+const read = readJsonFiles(jsonPaths('content/courses'));
+const content = { ...read, files: filesForChannel(read.files, channel) };
 const locales = readJsonFiles(jsonPaths('src/i18n/locales'));
 const errors = [
   ...content.errors,

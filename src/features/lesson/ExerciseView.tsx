@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { Response } from '@/domain/grading.ts';
+import { afterPaint, speed } from '@/lib/speed';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
 import { ProgressBar } from '@/ui/ProgressBar';
@@ -60,6 +61,12 @@ export function ExerciseView({
   const choose = (index: number) => {
     setSelected(index);
     onSelect();
+  };
+  // D70: Continue → this exercise on screen (each exercise is a new ExerciseView).
+  useEffect(() => afterPaint(() => speed.exerciseShown()), []);
+  const next = () => {
+    speed.continuePressed();
+    onContinue();
   };
 
   const body = () => {
@@ -143,7 +150,7 @@ export function ExerciseView({
       <FeedbackSheet
         checked={stage.checked}
         rightAnswer={rightAnswerText(exercise, labels)}
-        onContinue={onContinue}
+        onContinue={next}
       />
     </>
   );

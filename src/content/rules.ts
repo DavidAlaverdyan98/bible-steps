@@ -2,6 +2,7 @@ import type { z } from 'zod';
 
 import type { ContentChannel } from '@/config/parseEnv';
 
+import { isTestCourseFile, showsTestCourse } from './devOnly';
 import { CourseSchema, LessonSchema, type Course, type Lesson } from './schema';
 import { userTexts, type FieldText } from './texts';
 
@@ -115,6 +116,13 @@ export function validateContent({ files, locales, channel }: ValidateInput): Iss
 
   checkPositions(lessons, error);
   checkLanguages(byLangAndId, channel, error);
+
+  // D69: the made-up test course exists on the development channel only.
+  if (!showsTestCourse(channel)) {
+    for (const file of files.filter((f) => isTestCourseFile(f.path))) {
+      error(file.path, '', `the test course must never be on the ${channel} channel (D69)`);
+    }
+  }
 
   // Rule 7 (D30): placeholders block production only.
   for (const file of [...files, ...locales]) {

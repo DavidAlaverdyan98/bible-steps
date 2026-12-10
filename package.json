@@ -79,6 +79,7 @@
     "test": "jest",
     "validate:content": "tsx scripts/validate-content.ts",
     "check:strings": "tsx scripts/check-strings.ts",
+    "check:release-bundle": "tsx scripts/check-release-bundle.ts",
     "strings:report": "tsx scripts/strings-report.ts",
     "bundle:content": "tsx scripts/bundle-content.ts",
     "catalog:publish": "tsx scripts/publish-catalog.ts",
