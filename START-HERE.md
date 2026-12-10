@@ -150,9 +150,10 @@ To undo the whole run: `git reset --hard before-auto-run-step-1`.
 - **Lessons.** Edit the five English drafts and check every claim against the passage. The agent can
   draft the Armenian versions (Task 1.10); you correct them. Two reviewers approve each lesson before
   it reaches a store build. Rules: `docs/content-format.md`.
-- **The hero.** Choose the character (O12) before Step 3 and get it drawn and animated in Rive
-  (rive.app), yourself or with a freelance animator; check which Rive plan you need to export files
-  for an app. The placeholder works until then. Rules for the hero: `docs/design.md`, "The hero".
+- **The hero.** Decided: the App lamp (D36). Its drawings and specification are in `docs/hero/`
+  (`HERO-SPEC.md`, one SVG per mood, the flame at four streak lengths, `hero-overview.png`); the app
+  draws and animates it in code, so no animation files or tools are needed. To change the hero,
+  change those drawings and the spec. Rules for the hero: `docs/design.md`, "The hero".
 - **People.** Friends for Gate 1, five new testers and two reviewers for Gate 2, at least 12 testers
   for the Google Play beta.
 - **Money.** About $135 in year 1 at minimum: Apple Developer $99 a year, Google Play $25 once, a
