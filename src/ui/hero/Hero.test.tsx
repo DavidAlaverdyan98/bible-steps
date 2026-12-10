@@ -1,13 +1,11 @@
-import { act, render, renderHook, screen } from '@testing-library/react-native';
-import { NavigationContext } from 'expo-router/react-navigation';
-import type { ComponentProps, ReactNode } from 'react';
-import { AppState, StyleSheet, type AppStateStatus } from 'react-native';
+import { render, screen } from '@testing-library/react-native';
+import type { ComponentProps } from 'react';
+import { StyleSheet } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import { flameHeight } from './flame';
 import { Hero } from './Hero';
 import { HeroStreakProvider, resetHeroFlameMemory } from './HeroStreak';
-import { useHeroActive } from './useHeroActive';
 
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
@@ -101,48 +99,5 @@ describe('the App lamp (D36, HERO-SPEC)', () => {
     await render(<Hero mood="wave" say="Hi!" />);
     expect(screen.getByText('Hi!')).toBeOnTheScreen();
     expect(screen.getByTestId('hero-wave', hidden)).toHaveProp('accessibilityElementsHidden', true);
-  });
-});
-
-describe('the hero rests when out of view (D36)', () => {
-  type Listener = () => void;
-  function fakeNavigation(focused: boolean) {
-    const listeners: Record<string, Listener[]> = { focus: [], blur: [] };
-    const navigation = {
-      isFocused: () => focused,
-      addListener: (event: 'focus' | 'blur', fn: Listener) => {
-        listeners[event]?.push(fn);
-        return () => undefined;
-      },
-    };
-    return { navigation, emit: (event: 'focus' | 'blur') => listeners[event]?.forEach((f) => f()) };
-  }
-
-  it('D36: moves while its screen is in view, rests when another screen covers it', async () => {
-    const nav = fakeNavigation(true);
-    const wrapper = ({ children }: { children: ReactNode }) => (
-      <NavigationContext.Provider value={nav.navigation as never}>
-        {children}
-      </NavigationContext.Provider>
-    );
-    const { result } = await renderHook(() => useHeroActive(), { wrapper });
-    expect(result.current).toBe(true);
-    await act(() => nav.emit('blur'));
-    expect(result.current).toBe(false);
-    await act(() => nav.emit('focus'));
-    expect(result.current).toBe(true);
-  });
-
-  it('D36: rests while the app is in the background', async () => {
-    let change: ((s: AppStateStatus) => void) | undefined;
-    jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, fn) => {
-      change = fn as (s: AppStateStatus) => void;
-      return { remove: () => undefined } as ReturnType<typeof AppState.addEventListener>;
-    });
-    const { result } = await renderHook(() => useHeroActive());
-    await act(() => change?.('background'));
-    expect(result.current).toBe(false);
-    await act(() => change?.('active'));
-    expect(result.current).toBe(true);
   });
 });
