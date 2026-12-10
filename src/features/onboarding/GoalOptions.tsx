@@ -16,7 +16,7 @@ export function GoalOptions({ value, onChange }: GoalOptionsProps) {
         <OptionCard
           key={minutes}
           text={t('onboarding.goalOption', {
-            count: minutes,
+            minutes,
             word: t(`onboarding.goalWord.${minutes}`),
           })}
           position={i + 1}

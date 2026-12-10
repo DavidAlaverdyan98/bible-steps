@@ -97,6 +97,8 @@ guessing from memory.
 | `npm run verify` | typecheck + lint + tests + content check; must pass before every report |
 | `npm test -- <pattern>` | Run matching tests |
 | `npm run validate:content` | Check lessons against docs/content-format.md |
+| `npm run check:strings` | Check the hy and en UI strings (missing, TODO-HY, plurals, number formats) |
+| `npm run strings:report` | Rewrite docs/progress/hy-review.md: Armenian strings to check, by screen |
 | `npm run bundle:content` | Regenerate the bundled-lesson index after adding or moving lessons |
 
 Step 2 adds `db:test`, `db:types`, `sync:domain`, `functions:test` and `catalog:publish`.

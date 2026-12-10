@@ -414,6 +414,24 @@ Practice offline, so `sync` sends them, incrementally:
 - **Content:** each level in `course.json` may have `about` (`hy` and `en`, one sentence, checked like
   other texts); the pack manifest carries it with the title.
 
+**D68 — Plurals, numbers, dates and times (Task 3.8)** · `CONFIRMED` (Dec 10, 2026)
+- **Plurals.** `count` is used only for real plurals: every key with `{{count}}` has `_one` and
+  `_other` forms in both languages (Armenian has the same two categories; its noun usually stays
+  singular after a number, so both forms are often the same). A number shown after a label
+  ("Minutes today: 3") uses a named placeholder instead.
+- **Numbers** in strings use i18next's built-in `{{name, number}}` (`Intl.NumberFormat` in the
+  current language). The placeholders that hold numbers are listed in `scripts/strings.ts`.
+- **Dates and times** go through `src/i18n/format.ts`, with the locale `hy-AM` or `en`. English
+  shows a 12-hour clock ("7:00 PM"), Armenian a 24-hour clock ("19:00"). Reminder times are still
+  stored as `HH:MM`.
+- **`npm run check:strings`** (part of `verify`) fails on a key missing in either language, an
+  empty string, `TODO-HY`, placeholders that differ, an Armenian string with no Armenian letters
+  (except a short list of names and layouts), a `{{count}}` without plural forms, or a number
+  placeholder without `, number`.
+- **`npm run strings:report`** rewrites `docs/progress/hy-review.md`: every Armenian string new or
+  changed since `step-1-done`, grouped by screen, keeping each row's status while its Armenian is
+  unchanged.
+
 ## Friends and challenges
 
 **D19 — Usernames (R37)** · `DEFAULT`

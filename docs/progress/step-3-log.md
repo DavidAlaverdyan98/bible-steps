@@ -1,6 +1,6 @@
 # Step 3 log
 
-NEXT: Task 3.8 Armenian and English, complete
+NEXT: Task 3.8 (waiting for David to check the Armenian report), then Task 3.9 Polish, accessibility and speed
 
 ## Tasks
 
@@ -11,7 +11,7 @@ NEXT: Task 3.8 Armenian and English, complete
 - [x] 3.5 Lessons downloaded as packs ★
 - [x] 3.6 Gentle reminders
 - [x] 3.7 Level and course complete
-- [ ] 3.8 Armenian and English, complete
+- [ ] 3.8 Armenian and English, complete (built; ticked once David has checked the Armenian)
 - [ ] 3.9 Polish, accessibility and speed
 - [ ] 3.10 The animated hero
 - [ ] 3.11 Sounds and the game-feel pass
@@ -234,3 +234,25 @@ Done. Choices made:
 - New Armenian strings added to `docs/progress/hy-review.md`.
 
 Questions for David: none.
+
+## 3.8 Armenian and English, complete
+
+Plan approved by David, including a 12-hour clock in English. Recorded as D68.
+
+Done, except David's check of the Armenian. Choices made:
+
+- **Already clean before the task:** `validate:content` passed on the production channel, there
+  was no `TODO-HY`, and `hy` and `en` had the same keys and placeholders.
+- **`npm run check:strings`** now guards all of that (and plurals and number formats) in `verify`.
+- **Plurals:** "Add a test lesson (N minutes)" got its forms; four "label: number" strings
+  (`onboarding.goalOption` and three in the developer panel) switched from `count` to named
+  placeholders, so they show as "changed" in the report even though only the placeholder moved.
+- **Numbers** in 47 strings per language now use `{{…, number}}`.
+- **Dates and times:** `src/i18n/format.ts` replaces the S16 date helper and the inline format on
+  Me ("Last saved"); reminder times show as "7:00 PM" in English and "19:00" in Armenian. Two
+  reminder tests were updated to the English 12-hour form.
+- **Report:** `docs/progress/hy-review.md` now lists all 169 Armenian strings new or changed since
+  Step 1, by screen. Lesson texts are not in it: lessons carry their own review status
+  (content-format).
+
+Questions for David: please check the report and mark rows `checked` or write corrections.

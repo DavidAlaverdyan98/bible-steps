@@ -3,8 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { Linking, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { reminderTimeOptions } from '@/domain/reminders.ts';
+import { formatTime } from '@/i18n/format';
 import { askNotificationPermission } from '@/lib/notifications';
 import { log } from '@/lib/log';
+import { useContentLanguage } from '@/state/selectors';
 import { useSettings } from '@/state/settings';
 import { Button } from '@/ui/Button';
 import { ListItem } from '@/ui/ListItem';
@@ -20,6 +22,7 @@ const TIMES = reminderTimeOptions();
 /** S10, Step 3 (R21): Reminders on or off, and their time (default 19:00). */
 export function ReminderSettings() {
   const { t } = useTranslation();
+  const lang = useContentLanguage();
   const reminders = useSettings((s) => s.reminders);
   const { permission, refresh } = useNotificationPermission();
   const [choosing, setChoosing] = useState(false);
@@ -57,7 +60,7 @@ export function ReminderSettings() {
       {reminders.enabled && permission !== 'denied' ? (
         <ListItem
           title={t('me.reminderTime')}
-          subtitle={reminders.time}
+          subtitle={formatTime(reminders.time, lang)}
           onPress={() => setChoosing(true)}
         />
       ) : null}
@@ -75,7 +78,7 @@ export function ReminderSettings() {
             {TIMES.map((time, i) => (
               <OptionCard
                 key={time}
-                text={time}
+                text={formatTime(time, lang)}
                 position={i + 1}
                 total={TIMES.length}
                 state={time === reminders.time ? 'selected' : 'idle'}

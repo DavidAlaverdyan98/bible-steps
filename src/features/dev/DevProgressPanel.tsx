@@ -48,9 +48,9 @@ export function DevProgressPanel() {
     <Card>
       <View style={styles.stack}>
         <Text variant="heading">{t('dev.progressTitle')}</Text>
-        <Text>{t('dev.minutesToday', { count: minutes })}</Text>
-        <Text>{t('dev.streakDays', { count: streak.current })}</Text>
-        <Text>{t('dev.savedLessons', { count })}</Text>
+        <Text>{t('dev.minutesToday', { minutes })}</Text>
+        <Text>{t('dev.streakDays', { days: streak.current })}</Text>
+        <Text>{t('dev.savedLessons', { lessons: count })}</Text>
         <Button
           label={t('dev.addTestLesson', { count: TEST_MINUTES })}
           variant="secondary"

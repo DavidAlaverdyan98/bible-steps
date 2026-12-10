@@ -7,6 +7,7 @@ import { StyleSheet, View, type HostInstance } from 'react-native';
 
 import { env } from '@/config/env';
 import type { Lang } from '@/domain/types.ts';
+import { formatDateTime } from '@/i18n/format';
 import { today } from '@/lib/clock';
 import { log } from '@/lib/log';
 import { useProgress } from '@/state/progress';
@@ -32,9 +33,7 @@ function syncLines(sync: SyncSummary, t: TFunction, lang: Lang): string {
     sync.waiting > 0 ? t('me.syncWaiting', { count: sync.waiting }) : t('me.syncAllSaved'),
     sync.lastSyncAt
       ? t('me.syncLast', {
-          time: new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(
-            new Date(sync.lastSyncAt),
-          ),
+          time: formatDateTime(sync.lastSyncAt, lang),
         })
       : t('me.syncNever'),
   ];

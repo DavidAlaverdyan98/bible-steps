@@ -5,6 +5,7 @@ import { StyleSheet, View, type HostInstance } from 'react-native';
 import { getCourses } from '@/content/loader';
 import type { ContentLanguage } from '@/content/schema';
 import type { LocalDate } from '@/domain/time.ts';
+import { formatLongDate } from '@/i18n/format';
 import { log } from '@/lib/log';
 import type { MomentResult } from '@/lib/moments';
 import { shareViewAsImage } from '@/lib/shareImage';
@@ -19,7 +20,6 @@ import { spacing } from '@/ui/tokens';
 
 import { useCourseActions } from '../courses/useCourseActions';
 import { Certificate } from './Certificate';
-import { formatLongDate } from './formatDate';
 
 export type CourseCompleteProps = {
   courseId: string;

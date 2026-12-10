@@ -20,7 +20,7 @@ jest.mock('@/lib/notifications', () => ({
 
 const day1 = fakeResult({ clientResultId: 'a', localDate: localDate('2027-01-11') });
 const day2 = fakeResult({ clientResultId: 'b', localDate: localDate('2027-01-12') });
-const OFFER = "Want a gentle reminder at 19:00 if you haven't reached your goal?";
+const OFFER = /^Want a gentle reminder at 7:00\sPM if you haven't reached your goal\?$/;
 
 describe('S17 reminder offer (R21, D66)', () => {
   beforeEach(async () => {
@@ -100,15 +100,15 @@ describe('Me → Reminders (S10, R21)', () => {
     await i18n.changeLanguage('en');
   });
 
-  it('R21: turning reminders on asks the phone; then the time can be changed (default 19:00)', async () => {
+  it('R21: turning reminders on asks the phone; then the time can be changed (default 19:00, shown as 7:00 PM in English, D68)', async () => {
     mockAsk.mockResolvedValue(true);
     await render(<ReminderSettings />);
     await fireEvent(screen.getByRole('switch', { name: 'Reminders' }), 'valueChange', true);
     expect(useSettings.getState().reminders.enabled).toBe(true);
-    await fireEvent.press(screen.getByRole('button', { name: 'Reminder time, 19:00' }));
-    await fireEvent.press(screen.getByRole('radio', { name: /^07:30,/ }));
+    await fireEvent.press(screen.getByRole('button', { name: /^Reminder time, 7:00\sPM$/ }));
+    await fireEvent.press(screen.getByRole('radio', { name: /^7:30\sAM,/ }));
     expect(useSettings.getState().reminders.time).toBe('07:30');
-    expect(screen.getByRole('button', { name: 'Reminder time, 07:30' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: /^Reminder time, 7:30\sAM$/ })).toBeOnTheScreen();
   });
 
   it('R21: turning them off needs no question', async () => {

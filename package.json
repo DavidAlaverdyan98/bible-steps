@@ -78,6 +78,8 @@
     "format": "prettier --write .",
     "test": "jest",
     "validate:content": "tsx scripts/validate-content.ts",
+    "check:strings": "tsx scripts/check-strings.ts",
+    "strings:report": "tsx scripts/strings-report.ts",
     "bundle:content": "tsx scripts/bundle-content.ts",
     "catalog:publish": "tsx scripts/publish-catalog.ts",
     "packs:build": "tsx scripts/build-packs.ts",
@@ -88,7 +90,7 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local --schema public > src/api/database.types.ts && prettier --write src/api/database.types.ts",
-    "verify": "npm run typecheck && npm run lint && npm test -- --ci --coverage && cross-env EXPO_PUBLIC_CONTENT_CHANNEL=development npm run validate:content && npm run check:domain"
+    "verify": "npm run typecheck && npm run lint && npm test -- --ci --coverage && cross-env EXPO_PUBLIC_CONTENT_CHANNEL=development npm run validate:content && npm run check:strings && npm run check:domain"
   },
   "private": true
 }

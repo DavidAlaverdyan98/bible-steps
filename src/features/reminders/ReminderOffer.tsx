@@ -4,8 +4,9 @@ import type { HostInstance } from 'react-native';
 
 import { shouldOfferReminders } from '@/domain/reminders.ts';
 import type { SessionResult } from '@/domain/types.ts';
+import { formatTime } from '@/i18n/format';
 import { askNotificationPermission } from '@/lib/notifications';
-import { useMyResults } from '@/state/selectors';
+import { useContentLanguage, useMyResults } from '@/state/selectors';
 import { useSettings } from '@/state/settings';
 import { Button } from '@/ui/Button';
 import { Sheet } from '@/ui/Sheet';
@@ -17,6 +18,7 @@ import { Text } from '@/ui/Text';
  */
 export function ReminderOffer({ result }: { result: SessionResult }) {
   const { t } = useTranslation();
+  const lang = useContentLanguage();
   const results = useMyResults();
   const reminders = useSettings((s) => s.reminders);
   const [offer] = useState(
@@ -42,7 +44,7 @@ export function ReminderOffer({ result }: { result: SessionResult }) {
   return (
     <Sheet visible={offer && !reminders.asked} onRequestClose={notNow} focusRef={yesRef}>
       <Text variant="heading" accessibilityRole="header">
-        {t('reminders.offerTitle', { time: reminders.time })}
+        {t('reminders.offerTitle', { time: formatTime(reminders.time, lang) })}
       </Text>
       <Text color="textMuted">{t('reminders.offerNote')}</Text>
       <Button
