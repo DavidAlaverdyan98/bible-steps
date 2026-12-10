@@ -347,6 +347,28 @@ Practice offline, so `sync` sends them, incrementally:
   exercise isn't on the phone (its lesson not downloaded) is skipped and stays due.
 - **Due today** (R20) counts items of active courses only; a removed course's items stay queued.
 
+**D65 — Lesson packs on the phone (R22, R24)** · `CONFIRMED` (Dec 10, 2026: the storage; the rest `DEFAULT`)
+- **No expo-file-system** (it has native code and would need a new development build). Each pack's
+  text is kept under its own key in the phone's SQLite key-value store
+  (`pack:<course>/<lang>/<level>@<sha256>`), outside any persisted Zustand store. The list of
+  installed packs (`packs:installed`) and the last manifest (`packs:manifest`) are kept apart.
+- **Checked before use.** A download counts only if its sha256 (expo-crypto) matches the manifest
+  and it parses as the pack the manifest names. It is saved under its new key first; then the
+  installed list points at it; then the old pack's key is removed. Any failure on the way leaves the
+  old pack in use (R24).
+- **Where.** The public Storage bucket `content` of the app's own Supabase project
+  (`<EXPO_PUBLIC_SUPABASE_URL>/storage/v1/object/public/content/packs/manifest.json`), so no new
+  setting is needed. A pack's file name carries its hash, so it never changes and may be cached for
+  a long time; the manifest is cached for a minute and uploaded last.
+- **When.** At start (the installed packs first, offline), each time the app comes to the front
+  and when the network comes back (once D62's listener exists); no account needed. A pack damaged
+  on the phone downloads again; a pack the manifest no longer lists is removed (R23). Every pack in the manifest is downloaded (packs are small), so a level
+  is there in airplane mode even before the user reaches it.
+- **Titles.** `course.json` ships inside the app, so the manifest carries each level's title; a
+  level in the manifest but not on the phone yet says "This level downloads when you're online."
+- **Order of publishing.** `packs:upload` runs `catalog:publish` first, so the server knows a
+  lesson before any phone can download it (D46).
+
 ## Friends and challenges
 
 **D19 — Usernames (R37)** · `DEFAULT`

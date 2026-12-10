@@ -323,5 +323,8 @@
     "close": "Close Practice",
     "leaveTitle": "Leave Practice?",
     "leaveBody": "This session's answers won't be saved."
+  },
+  "path": {
+    "notDownloaded": "This level downloads when you're online."
   }
 }

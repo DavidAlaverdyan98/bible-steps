@@ -1,5 +1,3 @@
-import { execSync } from 'node:child_process';
-import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 
 import { createClient } from '@supabase/supabase-js';
@@ -8,12 +6,12 @@ import { z } from 'zod';
 import { formatIssue, validateContent } from '../src/content/rules';
 import { LessonSchema, type Lesson } from '../src/content/schema';
 import { catalogChanges, catalogRows, type CatalogTarget, type ServerRow } from './catalog';
-import { jsonPaths, readJsonFiles, ROOT } from './content-files';
+import { connectionFor } from './connection';
+import { jsonPaths, readJsonFiles } from './content-files';
 
 // npm run catalog:publish -- --target local|dev|prod
-// Publishes the lesson catalog to a Supabase database (D7). `local` uses the local stack's
-// standard demo key from `supabase status`; `dev` and `prod` read their URL and secret key from
-// .env.server.local only (never EXPO_PUBLIC_*). Rows are added or updated, never deleted (D46).
+// Publishes the lesson catalog to a Supabase database (D7); where and with which key: see
+// scripts/connection.ts. Rows are added or updated, never deleted (D46).
 
 function fail(message: string): never {
   process.stderr.write(`${message}\n`);
@@ -46,58 +44,7 @@ const built = catalogRows(lessons, target);
 if (!built.ok) fail(`${built.errors.join('\n')}\nThe language versions of a lesson must agree.`);
 
 // 2. Where to publish.
-type Connection = { url: string; key: string };
-
-function localConnection(): Connection {
-  let status: unknown;
-  try {
-    status = JSON.parse(
-      execSync('npx supabase status -o json', {
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'ignore'],
-      }),
-    );
-  } catch {
-    fail('The local Supabase is not running. Start it with: npx supabase start');
-  }
-  const s = z
-    .object({ API_URL: z.string().url(), SECRET_KEY: z.string().min(1) })
-    .safeParse(status);
-  if (!s.success) fail('Could not read the local Supabase URL and key from `supabase status`.');
-  return { url: s.data.API_URL, key: s.data.SECRET_KEY };
-}
-
-function cloudConnection(which: 'DEV' | 'PROD'): Connection {
-  const file = join(ROOT, '.env.server.local');
-  const env: Record<string, string | undefined> = {};
-  try {
-    // Loads only this file's variables into a private object, not into process.env.
-    const before = { ...process.env };
-    process.loadEnvFile(file);
-    for (const name of [`SUPABASE_${which}_URL`, `SUPABASE_${which}_SECRET_KEY`]) {
-      env[name] = process.env[name];
-      if (before[name] === undefined) delete process.env[name];
-      else process.env[name] = before[name];
-    }
-  } catch {
-    fail(
-      `Missing .env.server.local. Create it and set SUPABASE_${which}_URL and SUPABASE_${which}_SECRET_KEY (docs/sharing.md).`,
-    );
-  }
-  const url = env[`SUPABASE_${which}_URL`];
-  const key = env[`SUPABASE_${which}_SECRET_KEY`];
-  if (!url || !/^https:\/\/\S+$/.test(url)) {
-    fail(`SUPABASE_${which}_URL in .env.server.local is missing or not an https:// address.`);
-  }
-  if (!key) fail(`SUPABASE_${which}_SECRET_KEY in .env.server.local is missing.`);
-  if (key.startsWith('sb_publishable_')) {
-    fail(`SUPABASE_${which}_SECRET_KEY is a publishable key; the catalog needs the secret key.`);
-  }
-  return { url, key };
-}
-
-const connection =
-  target === 'local' ? localConnection() : cloudConnection(target === 'dev' ? 'DEV' : 'PROD');
+const connection = connectionFor(target, 'the catalog');
 const db = createClient(connection.url, connection.key, {
   auth: { persistSession: false, autoRefreshToken: false },
 });

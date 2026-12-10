@@ -1,5 +1,6 @@
 import { approvedMeta, fakeCourse, fakeLesson } from './fixtures';
 import { createContentLoader, getCourses, getLessons } from './loader';
+import { LessonSchema } from './schema';
 
 const approved = (overrides: Record<string, unknown>) =>
   fakeLesson({ status: 'approved', meta: approvedMeta, ...overrides });
@@ -99,5 +100,34 @@ describe('content loader', () => {
     expect(courses.ok && courses.value.map((c) => c.id)).toEqual(['simple-bible']);
     const r = getLessons('simple-bible', 'en', 'development');
     expect(r.ok && r.value.map((e) => e.lesson.id)).toEqual(['sb-1-01', 'sb-1-02', 'sb-1-03', 'sb-1-04', 'sb-1-05']);
+  });
+
+  it('R22: downloaded levels join the bundled level 1, in order; the bundle wins on a clash', () => {
+    const merged = createContentLoader({
+      courses: [fakeCourse()],
+      lessons: [fakeLesson({ id: 'fc-1-01' })],
+    });
+    merged.setDownloaded([
+      LessonSchema.parse(fakeLesson({ id: 'fc-2-02', level: 2, position: 2 })),
+      LessonSchema.parse(fakeLesson({ id: 'fc-2-01', level: 2, position: 1 })),
+      // A level-1 lesson in a pack is ignored: level 1 ships inside the app.
+      LessonSchema.parse(fakeLesson({ id: 'fc-1-01', title: 'Not this one' })),
+    ]);
+    const r = merged.getLessons('fake-course', 'en', 'development');
+    expect(r.ok && r.value.map((e) => `${e.lesson.id}:${e.lesson.title}`)).toEqual([
+      'fc-1-01:A fake lesson',
+      'fc-2-01:A fake lesson',
+      'fc-2-02:A fake lesson',
+    ]);
+    const one = merged.getLesson('fc-2-02', 'en', 'development');
+    expect(one.ok && one.value.lesson.level).toBe(2);
+    merged.setDownloaded([]);
+    expect(merged.getLesson('fc-2-02', 'en', 'development').ok).toBe(false);
+  });
+
+  it('R23: production hides downloaded drafts too', () => {
+    const merged = createContentLoader({ courses: [fakeCourse()], lessons: [] });
+    merged.setDownloaded([LessonSchema.parse(fakeLesson({ id: 'fc-2-01', level: 2 }))]);
+    expect(summary(merged.getLessons('fake-course', 'en', 'production'))).toEqual([]);
   });
 });

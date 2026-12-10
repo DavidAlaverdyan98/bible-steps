@@ -73,6 +73,8 @@
     "validate:content": "tsx scripts/validate-content.ts",
     "bundle:content": "tsx scripts/bundle-content.ts",
     "catalog:publish": "tsx scripts/publish-catalog.ts",
+    "packs:build": "tsx scripts/build-packs.ts",
+    "packs:upload": "tsx scripts/upload-packs.ts",
     "functions:test": "tsx scripts/functions-test.ts",
     "sync:domain": "tsx scripts/sync-domain.ts",
     "check:domain": "tsx scripts/sync-domain.ts --check",

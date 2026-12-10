@@ -6,6 +6,7 @@ import { env } from '@/config/env';
 import { getLesson } from '@/content/loader';
 import { practiceSize, type ReviewItem } from '@/domain/review.ts';
 import type { Exercise } from '@/domain/types.ts';
+import { usePacks } from '@/state/packs';
 import { useDueItems } from '@/state/review';
 import { useContentLanguage, useTodayGoal, useTodayMinutes } from '@/state/selectors';
 import { EmptyState } from '@/ui/EmptyState';
@@ -34,6 +35,7 @@ export function PracticeScreen({ onExit, random, moments }: PracticeScreenProps)
   const lang = useContentLanguage();
   const due = useDueItems();
   const left = useTodayGoal() - useTodayMinutes();
+  const packsRevision = usePacks((s) => s.revision);
   const planned = useMemo(() => {
     // The exercise in the app language, as this build's channel shows its lesson (R23, D32).
     const find = (item: ReviewItem): Exercise | null => {
@@ -42,8 +44,9 @@ export function PracticeScreen({ onExit, random, moments }: PracticeScreenProps)
         ? (entry.value.lesson.exercises.find((e) => e.id === item.exerciseId) ?? null)
         : null;
     };
+    void packsRevision; // a dependency only (R22): downloaded lessons can hold due exercises
     return planPractice(due, practiceSize(left), lang, find);
-  }, [due, left, lang]);
+  }, [due, left, lang, packsRevision]);
   // Frozen when the screen opens: answering changes the queue, not this session.
   const [plan] = useState(planned);
 

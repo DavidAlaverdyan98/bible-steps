@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 
 // Imported for its side effect: a wrong EXPO_PUBLIC_* value stops the app at startup (D27).
 import '@/config/env';
+import { startPacks } from '@/data/appPacks';
 import { accountDeps, startSyncTriggers } from '@/features/account/appAccount';
 import { checkAccountAtStart, followProfileChanges } from '@/features/account/upkeep';
 import { followServerCourses } from '@/features/courses/courseFlow';
@@ -28,6 +29,9 @@ export default function RootLayout() {
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
+
+  // R22, R24: downloaded lesson packs, with or without an account.
+  useEffect(() => (ready ? startPacks() : undefined), [ready]);
 
   // Signed in: check the session and the terms version, send what waits, follow goal changes,
   // and sync when a lesson ends, the app comes to the front or the network comes back.

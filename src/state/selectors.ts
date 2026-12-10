@@ -13,6 +13,7 @@ import { useToday } from '@/lib/clock';
 import { log } from '@/lib/log';
 
 import { useAccount } from './account';
+import { usePacks } from './packs';
 import { useProgress } from './progress';
 import { useServer } from './server';
 import { useSettings } from './settings';
@@ -93,7 +94,10 @@ export function useLessonStates(courseId: string | null): LessonWithState[] {
   const lang = useContentLanguage();
   const results = useMyResults();
   const snapshot = useServer((s) => s.snapshot);
+  // R22: recomputed when downloaded packs change.
+  const packsRevision = usePacks((s) => s.revision);
   const entries = useMemo(() => {
+    void packsRevision; // a dependency only: getLessons reads the packs it stands for
     if (courseId === null) return [];
     const r = getLessons(courseId, lang, env.contentChannel);
     if (!r.ok) {
@@ -101,7 +105,7 @@ export function useLessonStates(courseId: string | null): LessonWithState[] {
       return [];
     }
     return r.value;
-  }, [courseId, lang]);
+  }, [courseId, lang, packsRevision]);
   return useMemo(() => {
     const done = courseId === null ? [] : doneLessonIds(snapshot, results, courseId);
     const states = new Map(

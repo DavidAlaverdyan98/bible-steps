@@ -26,9 +26,13 @@ export type ContentError =
 type Bundle = { courses: readonly unknown[]; lessons: readonly unknown[] };
 type Parsed = { courses: Course[]; lessons: Lesson[] };
 
-/** A loader over a set of course and lesson files (the bundle in the app, fixtures in tests). */
+/**
+ * A loader over a set of course and lesson files (the bundle in the app, fixtures in tests), plus
+ * the lessons of downloaded packs (R22): levels 2 and up, already checked when they were saved.
+ */
 export function createContentLoader(bundle: Bundle) {
   let parsed: Result<Parsed, ContentError> | null = null;
+  let downloaded: readonly Lesson[] = [];
 
   // Checked once, on first use. The validator stops bad files before a build; this is the backstop.
   function load(): Result<Parsed, ContentError> {
@@ -49,7 +53,21 @@ export function createContentLoader(bundle: Bundle) {
     return (parsed = ok({ courses, lessons }));
   }
 
+  /** The bundled lessons, then downloaded ones of level 2+ that the bundle doesn't have. */
+  function allLessons(bundled: readonly Lesson[]): Lesson[] {
+    const has = new Set(bundled.map((l) => `${l.id}/${l.lang}`));
+    return [
+      ...bundled,
+      ...downloaded.filter((l) => l.level >= 2 && !has.has(`${l.id}/${l.lang}`)),
+    ];
+  }
+
   const api = {
+    /** R22: the lessons of the installed packs; replaces the previous set. */
+    setDownloaded(lessons: readonly Lesson[]): void {
+      downloaded = lessons;
+    },
+
     /** Every course, in catalog order. */
     getCourses(): Result<Course[], ContentError> {
       const all = load();
@@ -72,7 +90,9 @@ export function createContentLoader(bundle: Bundle) {
         return err({ kind: 'unknown-course', courseId });
       }
       const visible = (l: Lesson) => channel !== 'production' || l.status === 'approved';
-      const ofCourse = all.value.lessons.filter((l) => l.course === courseId && visible(l));
+      const ofCourse = allLessons(all.value.lessons).filter(
+        (l) => l.course === courseId && visible(l),
+      );
       const entries: LessonEntry[] = [];
       for (const id of new Set(ofCourse.map((l) => l.id))) {
         const own = ofCourse.find((l) => l.id === id && l.lang === lang);
@@ -93,7 +113,7 @@ export function createContentLoader(bundle: Bundle) {
     ): Result<LessonEntry, ContentError> {
       const all = load();
       if (!all.ok) return all;
-      const courseId = all.value.lessons.find((l) => l.id === lessonId)?.course;
+      const courseId = allLessons(all.value.lessons).find((l) => l.id === lessonId)?.course;
       const lessons = courseId ? api.getLessons(courseId, lang, channel) : null;
       if (lessons && !lessons.ok) return lessons;
       const entry = lessons?.value.find((e) => e.lesson.id === lessonId);
@@ -108,3 +128,5 @@ const bundled = createContentLoader({ courses: bundledCourses, lessons: bundledL
 export const getCourses = bundled.getCourses;
 export const getLessons = bundled.getLessons;
 export const getLesson = bundled.getLesson;
+/** R22: makes the installed packs' lessons visible (src/state/packs.ts calls it). */
+export const setDownloadedLessons = bundled.setDownloaded;

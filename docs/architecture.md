@@ -137,6 +137,7 @@ type SessionResult = {
 | `settings` | yes | uiLanguage, dailyGoal, goalHistory `[{ from: LocalDate, minutes }]`, onboardingDone, activeCourses `[{ courseId, addedAt, active }]`; reminders (3); analyticsConsent, crashReports, installId (5) |
 | `progress` | yes | `results: SessionResult[]`; from Step 2 also `rejected`: short notes of refused results (D61) |
 | `session` | no | the lesson in progress (leaving discards it) |
+| packs | yes, Step 3 | not a Zustand store: each downloaded pack under its own key, the installed list and the last manifest (D65); `usePacks` (not saved) tells screens when they change |
 | `server` | yes, Step 2 | the last official snapshot from `sync` and when it arrived; from Step 3 the official review queue and its cursor (D64); the sync status (not saved) |
 | auth | yes, Step 2 | the Supabase session, stored through the same kv-store adapter |
 | `account` | yes, Step 2 | userId, email, what consent is still needed (D57, D58), a goal or language change waiting to be sent |
@@ -219,6 +220,17 @@ flowchart TB
 Production builds include only approved lessons; development and preview builds also show drafts
 with a "Draft" badge (R23, D27). The bundled index is generated because Metro, the bundler, only
 includes files named in static imports.
+
+**Packs (Step 3, D65).** `npm run packs:build -- --target local|dev|prod` writes one JSON file per
+course, language and level (2+) to `dist/packs/<target>/`, plus `packs/manifest.json` with each
+file's sha256, version, size and level title (`prod`: approved lessons only). `npm run packs:upload
+-- --target …` runs `catalog:publish`, builds, and uploads to the bucket `content` (the manifest
+last) with the secret key from `.env.server.local`. The app reads
+`<EXPO_PUBLIC_SUPABASE_URL>/storage/v1/object/public/content/packs/manifest.json` at start and when
+it comes to the front, downloads new or changed packs, checks each hash and contents, and keeps
+each pack under its own key in the SQLite key-value store; a failure keeps the old pack (R24).
+Code: `scripts/packs.ts`, `scripts/build-packs.ts`, `scripts/upload-packs.ts`,
+`src/content/packFormat.ts`, `src/content/packs.ts`, `src/data/packSync.ts`.
 
 ## Server (from Step 2)
 

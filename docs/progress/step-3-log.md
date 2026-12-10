@@ -1,6 +1,6 @@
 # Step 3 log
 
-NEXT: Task 3.5 ★ (plan approved together with 3.4; build it)
+NEXT: Task 3.6 Gentle reminders
 
 ## Tasks
 
@@ -8,7 +8,7 @@ NEXT: Task 3.5 ★ (plan approved together with 3.4; build it)
 - [x] 3.2 Course catalog and several courses
 - [x] 3.3 One daily goal across courses
 - [x] 3.4 Review queue and Practice ★
-- [ ] 3.5 Lessons downloaded as packs ★
+- [x] 3.5 Lessons downloaded as packs ★
 - [ ] 3.6 Gentle reminders
 - [ ] 3.7 Level and course complete
 - [ ] 3.8 Armenian and English, complete
@@ -135,5 +135,36 @@ Done. Choices made:
 Deploy (David, after the commit): the migration on the dev project first, then the `sync` and
 `enrollment` functions (both read the new catalog column) and the catalog; the commands are in
 the report.
+
+Questions for David: none.
+
+## 3.5 Lessons downloaded as packs ★
+
+Plan approved by David together with 3.4. His answer (no expo-file-system: each pack under its own
+key in the SQLite key-value store, the manifest apart) is D65.
+
+Done. Choices made:
+
+- **No new setting.** The packs live in the bucket `content` of the app's own Supabase project, so
+  the address comes from `EXPO_PUBLIC_SUPABASE_URL` (the plan had proposed
+  `EXPO_PUBLIC_CONTENT_BASE_URL`; not needed). A build without Supabase keeps level 1 only.
+- **The bucket is made by a migration** (`20261210130000_step3_content_bucket.sql`): public to
+  read, JSON only, 5 MB per file, and no client can write (pgTAP `07_content_bucket`).
+- **File names carry the hash** (`level-2-<16 hex>.json`), so a cached old file can't pass for a new
+  one; the manifest is cached for a minute and uploaded last; old files stay for phones mid-download.
+- **The manifest carries each level's title**, because `course.json` ships inside the app: a new
+  level shows its title without an app update. David still adds the level to `course.json` (the
+  validator asks for it).
+- **Every pack in the manifest is downloaded** (they are small), at start and when the app comes to
+  the front, with or without an account. A level in the manifest but not on the phone yet shows its
+  banner and "This level downloads when you're online."
+- `packs:upload` runs `catalog:publish` first, so the server knows a lesson before a phone can
+  play it (D46).
+- Checked against the local stack: the uploaded file downloads through the public URL with the
+  same sha256 (Armenian text included), with the right headers, and an anonymous upload is refused.
+- After the review: a pack damaged or missing on the phone downloads again; a pack the manifest
+  no longer lists is removed (R23); packs are also checked when the network comes back (once D62's
+  listener exists); a level missing from course.json stops packs:build.
+- There is no level 2 in `content/` yet, so a real build has 0 packs; the phone checks wait for it.
 
 Questions for David: none.
