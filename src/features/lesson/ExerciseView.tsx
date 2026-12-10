@@ -125,7 +125,11 @@ export function ExerciseView({
         }
       >
         <View style={styles.topBar}>
-          <IconButton icon="close" label={closeLabel ?? t('lesson.closeLesson')} onPress={onClose} />
+          <IconButton
+            icon="close"
+            label={closeLabel ?? t('lesson.closeLesson')}
+            onPress={onClose}
+          />
           <View style={styles.bar}>
             <ProgressBar done={progress.done} total={progress.total} />
           </View>
