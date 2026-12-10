@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-import { DEFAULT_GOAL, type GoalMinutes } from '@/domain/config.ts';
+import { DEFAULT_GOAL, DEFAULT_REMINDER_TIME, type GoalMinutes } from '@/domain/config.ts';
 import { enroll, mergeServerCourses, type ServerCourse, unenroll } from '@/domain/enrollment.ts';
 import type { LocalDate } from '@/domain/time.ts';
 import type { Lang } from '@/domain/types.ts';
@@ -27,6 +27,12 @@ export type SettingsActions = {
   /** The server's course list, except the courses whose change isn't sent yet (R29). */
   applyServerCourses: (courses: readonly ServerCourse[], pending: readonly string[]) => void;
   completeOnboarding: () => void;
+  /** R21: turns reminders on or off; either way S17 counts as asked. */
+  setRemindersEnabled: (enabled: boolean) => void;
+  /** R21: the reminder time, HH:MM. */
+  setReminderTime: (time: string) => void;
+  /** D66: S17 was answered with "Not now". */
+  markRemindersAsked: () => void;
   /** D59: back to a new install (sign-out). */
   resetAll: () => void;
 };
@@ -39,9 +45,10 @@ export const DEFAULT_SETTINGS: SettingsData = {
   goalHistory: [],
   onboardingDone: false,
   activeCourses: [],
+  reminders: { enabled: false, time: DEFAULT_REMINDER_TIME, asked: false },
 };
 
-export const SETTINGS_VERSION = 1;
+export const SETTINGS_VERSION = 2;
 
 /** The date given to a goal that was saved before goal history existed (D40 makes any date work). */
 const FIRST_DAY = '2000-01-01';
@@ -52,16 +59,20 @@ const FIRST_DAY = '2000-01-01';
  */
 export function migrateSettings(saved: unknown, version: number): unknown {
   if (version >= SETTINGS_VERSION || typeof saved !== 'object' || saved === null) return saved;
-  const old = saved as Partial<Record<keyof SettingsData, unknown>>;
-  const goal = old.dailyGoal ?? DEFAULT_GOAL;
-  return {
-    ...DEFAULT_SETTINGS,
-    ...old,
-    goalHistory: old.goalHistory ?? [{ from: FIRST_DAY, minutes: goal }],
-    activeCourses: Array.isArray(old.activeCourses)
-      ? old.activeCourses.map((c: unknown) => ({ active: true, ...(c as object) }))
-      : [],
-  };
+  let old = saved as Partial<Record<keyof SettingsData, unknown>>;
+  if (version < 1) {
+    const goal = old.dailyGoal ?? DEFAULT_GOAL;
+    old = {
+      ...DEFAULT_SETTINGS,
+      ...old,
+      goalHistory: old.goalHistory ?? [{ from: FIRST_DAY, minutes: goal }],
+      activeCourses: Array.isArray(old.activeCourses)
+        ? old.activeCourses.map((c: unknown) => ({ active: true, ...(c as object) }))
+        : [],
+    };
+  }
+  // Version 2 (Step 3): reminders, off until the user says yes (R21, D66).
+  return { ...old, reminders: old.reminders ?? DEFAULT_SETTINGS.reminders };
 }
 
 /** D43: each saved field is checked on its own; a damaged one goes back to its default. */
@@ -85,6 +96,7 @@ export function mergeSettings(saved: unknown, current: Settings): Settings {
     goalHistory: field('goalHistory'),
     onboardingDone: field('onboardingDone'),
     activeCourses: field('activeCourses'),
+    reminders: field('reminders'),
   };
   // Field names only, never their values.
   if (damaged.length > 0) log.warn(`Saved settings: reset ${damaged.join(', ')} (D43)`);
@@ -92,8 +104,8 @@ export function mergeSettings(saved: unknown, current: Settings): Settings {
 }
 
 function dataOf(s: Settings): SettingsData {
-  const { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses } = s;
-  return { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses };
+  const { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses, reminders } = s;
+  return { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses, reminders };
 }
 
 /**
@@ -122,6 +134,10 @@ export function createSettingsStore(kv: KeyValue) {
         applyServerCourses: (courses, pending) =>
           set((s) => ({ activeCourses: mergeServerCourses(s.activeCourses, courses, pending) })),
         completeOnboarding: () => set({ onboardingDone: true }),
+        setRemindersEnabled: (enabled) =>
+          set((s) => ({ reminders: { ...s.reminders, enabled, asked: true } })),
+        setReminderTime: (time) => set((s) => ({ reminders: { ...s.reminders, time } })),
+        markRemindersAsked: () => set((s) => ({ reminders: { ...s.reminders, asked: true } })),
         resetAll: () => set({ ...DEFAULT_SETTINGS }),
       }),
       {

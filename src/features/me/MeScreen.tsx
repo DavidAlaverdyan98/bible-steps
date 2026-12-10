@@ -20,6 +20,7 @@ import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
 import { GoalOptions } from '../onboarding/GoalOptions';
+import { ReminderSettings } from '../reminders/ReminderSettings';
 import { LanguageOptions } from '../onboarding/LanguageOptions';
 
 /**
@@ -102,6 +103,7 @@ export function MeScreen({
             subtitle={t('me.goalValue', { count: goal })}
             onPress={() => setOpen('goal')}
           />
+          <ReminderSettings />
           {env.feedbackUrl ? (
             <ListItem
               title={t('me.feedback')}

@@ -244,7 +244,12 @@
     "syncNever": "Not saved yet",
     "syncNotSaved_one": "{{count}} lesson couldn't be saved",
     "syncNotSaved_other": "{{count}} lessons couldn't be saved",
-    "syncNow": "Sync now"
+    "syncNow": "Sync now",
+    "reminders": "Reminders",
+    "remindersNote": "One gentle reminder a day, only if your goal isn't met yet",
+    "reminderTime": "Reminder time",
+    "remindersBlocked": "Notifications for Bible Steps are off in your phone's settings.",
+    "openSettings": "Open settings"
   },
   "account": {
     "title": "Save your progress",
@@ -326,5 +331,19 @@
   },
   "path": {
     "notDownloaded": "This level downloads when you're online."
+  },
+  "reminders": {
+    "title": "Bible Steps",
+    "channel": "Reminders",
+    "lines": {
+      "0": "A few minutes with the Bible today?",
+      "1": "Your next step is ready whenever you are.",
+      "2": "A short lesson takes just a few minutes. Shall we?",
+      "3": "Today's step is here for you."
+    },
+    "offerTitle": "Want a gentle reminder at {{time}} if you haven't reached your goal?",
+    "offerYes": "Yes, remind me",
+    "offerNo": "Not now",
+    "offerNote": "You can change this any time in Me."
   }
 }

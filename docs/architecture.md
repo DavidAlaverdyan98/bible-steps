@@ -47,8 +47,8 @@ flowchart LR
 | Font | `@expo-google-fonts/noto-sans-armenian` + expo-font (D28) | Step 1 |
 | UI | react-native-svg, react-native-reanimated, expo-haptics, `@expo/vector-icons`, react-native-safe-area-context | Step 1 |
 | Game feel | Reanimated for motion and confetti; every reaction through `src/lib/moments.ts` (D37) | Step 1 |
-| Hero | a placeholder drawn with react-native-svg + Reanimated; then Rive (`@rive-app/react-native`), which needs a development build (D36) | Step 1, Step 3 |
-| Sound effects | expo-audio | Step 3 |
+| Hero | a placeholder drawn with react-native-svg + Reanimated; then Rive (`@rive-app/react-native` with its native peer `react-native-nitro-modules`), which needs a development build (D36) | Step 1, Step 3 |
+| Sound effects | expo-audio (with its native peer expo-asset; no microphone, no background playback) | Step 3 |
 | Reader link | expo-web-browser (D25) | Step 1 |
 | IDs | expo-crypto `randomUUID()` | Step 1 |
 | Tests | jest-expo, `@testing-library/react-native`, fast-check | Step 1 |
@@ -61,8 +61,8 @@ flowchart LR
 | Network status | expo-network | Step 2 |
 | Database tests | pgTAP via `supabase test db` | Step 2 |
 | Function database access | `npm:postgres` with a direct connection, for transactions | Step 2 |
-| Files | expo-file-system (lesson packs) | Step 3 |
-| Notifications | expo-notifications (local reminders; push in Step 4) | Step 3 |
+| Files | not used: lesson packs live in the SQLite key-value store (D65) | Step 3 |
+| Notifications | expo-notifications (local reminders, inexact, D66; push in Step 4) | Step 3 |
 | Sharing | expo-sharing, react-native-view-shot (certificate), react-native-qrcode-svg (invites) | Steps 3–4 |
 | Analytics | posthog-react-native, EU hosting, after consent (R41) | Step 5 |
 | Crash reports | `@sentry/react-native`, no personal data | Step 5 |
@@ -354,7 +354,11 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 - **Reminders (Step 3, R21):** local notifications, no server. Schedule one-off reminders for the next
   7 days at the chosen time (default 19:00), cancel today's once the goal is met, and reschedule each
   time the app opens. Android channel "Reminders". Permission is asked only after the first lesson of
-  the second day (S17), never at launch.
+  the second day (S17), never at launch. Inexact (no exact-alarm permission); a tap opens Home (D66).
+  Code: `src/domain/reminders.ts` (the schedule), `src/data/reminderSync.ts` (cancel and schedule
+  through a port), `src/data/appReminders.ts` (when), `src/lib/notifications.ts` (expo-notifications).
+  All the Step 3 native packages (expo-notifications, Rive, expo-audio, expo-network) are in one
+  development build, made in Task 3.6.
 - **Push (Step 4, R40):** Expo push tokens saved in `push_tokens` after permission; Edge Functions send
   through the Expo push API when a friend joins a challenge or the group reaches its target, unless the
   user muted challenge notifications. Receipts are checked and dead tokens deleted. Android needs FCM

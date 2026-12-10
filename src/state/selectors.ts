@@ -6,7 +6,14 @@ import { getLessons, type LessonEntry } from '@/content/loader';
 import { dailyTotals, dayRecords, goalFor, goalMet, minutesByCourse } from '@/domain/dailyGoal.ts';
 import { computeStreak, type StreakState } from '@/domain/streak.ts';
 import { visibleTo } from '@/domain/ownership.ts';
-import { doneLessonIds, isUnsent, previewMinutes, previewStreak } from '@/domain/preview.ts';
+import {
+  doneLessonIds,
+  isUnsent,
+  type OfficialState,
+  previewMinutes,
+  previewStreak,
+} from '@/domain/preview.ts';
+import type { LocalDate } from '@/domain/time.ts';
 import { lessonStates, type LessonState } from '@/domain/unlock.ts';
 import type { Lang, SessionResult } from '@/domain/types.ts';
 import { useToday } from '@/lib/clock';
@@ -30,16 +37,21 @@ export function useMyResults(): SessionResult[] {
   return useMemo(() => visibleTo(results, userId), [results, userId]);
 }
 
+/** R8, R29: a day's minutes: the official ones and the unsent results, or this phone's alone. */
+export function minutesOn(
+  results: readonly SessionResult[],
+  snapshot: OfficialState | null,
+  date: LocalDate,
+): number {
+  return snapshot ? previewMinutes(snapshot, results, date) : (dailyTotals(results).get(date) ?? 0);
+}
+
 /** R8: minutes counted today. */
 export function useTodayMinutes(): number {
   const today = useToday();
   const results = useMyResults();
   const snapshot = useServer((s) => s.snapshot);
-  return useMemo(
-    () =>
-      snapshot ? previewMinutes(snapshot, results, today) : (dailyTotals(results).get(today) ?? 0),
-    [results, snapshot, today],
-  );
+  return useMemo(() => minutesOn(results, snapshot, today), [results, snapshot, today]);
 }
 
 /** R9: today's minutes per course, from this phone's lessons (a suggestion only, D14). */

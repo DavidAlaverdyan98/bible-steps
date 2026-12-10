@@ -117,3 +117,29 @@ export function diffDays(from: LocalDate, to: LocalDate): number {
 export function compareLocalDate(a: LocalDate, b: LocalDate): -1 | 0 | 1 {
   return a < b ? -1 : a > b ? 1 : 0;
 }
+
+/**
+ * The instant at which the wall clock in `timeZone` shows `date` and `minuteOfDay` (minutes since
+ * midnight); null for an unknown zone. A time skipped by a clock change (spring forward) lands as
+ * far after the change as it would have been after midnight's offset, e.g. 02:30 → 03:30. A time
+ * that happens twice (fall back) gives the first one.
+ */
+export function zonedInstant(
+  date: LocalDate,
+  minuteOfDay: number,
+  timeZone: string,
+): string | null {
+  const wanted = dayNumber(date) * MS_PER_DAY + minuteOfDay * 60_000;
+  const offsetAt = (t: number): number | null => {
+    const w = wallClock(new Date(t).toISOString(), timeZone);
+    if (!w) return null;
+    return Date.UTC(w.year, w.month - 1, w.day) + w.ms - t;
+  };
+  // The zone's offsets a day before and a day after: equal on most days, different across a change.
+  const before = offsetAt(wanted - MS_PER_DAY);
+  const after = offsetAt(wanted + MS_PER_DAY);
+  if (before === null || after === null) return null;
+  const candidates = [wanted - before, wanted - after].sort((x, y) => x - y);
+  const exact = candidates.find((t) => offsetAt(t) === wanted - t);
+  return new Date(exact ?? wanted - Math.min(before, after)).toISOString();
+}

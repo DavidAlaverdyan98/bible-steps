@@ -43,6 +43,13 @@ export const SettingsDataSchema = z.object({
   activeCourses: z.array(
     z.object({ courseId: z.string().min(1), addedAt: z.iso.datetime(), active: z.boolean() }),
   ),
+  /** R21, D66: kept on this phone only; never sent to the server. */
+  reminders: z.object({
+    enabled: z.boolean(),
+    time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+    /** S17 has been shown (Yes or Not now): it is never shown again. */
+    asked: z.boolean(),
+  }),
 });
 
 export type SettingsData = z.infer<typeof SettingsDataSchema>;

@@ -17,6 +17,8 @@ import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { sizes, spacing } from '@/ui/tokens';
 
+import { ReminderOffer } from '../reminders/ReminderOffer';
+
 const SAVE_TEXT = {
   saved: 'lesson.saved',
   saving: 'lesson.saving',
@@ -106,6 +108,7 @@ export function LessonComplete({
         </Card>
       ) : null}
       <Confetti burstKey={moment.confetti ? 1 : 0} />
+      <ReminderOffer result={result} />
     </Screen>
   );
 }

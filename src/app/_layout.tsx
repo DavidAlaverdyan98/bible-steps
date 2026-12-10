@@ -6,12 +6,14 @@ import { useEffect } from 'react';
 // Imported for its side effect: a wrong EXPO_PUBLIC_* value stops the app at startup (D27).
 import '@/config/env';
 import { startPacks } from '@/data/appPacks';
+import { startReminders } from '@/data/appReminders';
 import { accountDeps, startSyncTriggers } from '@/features/account/appAccount';
 import { checkAccountAtStart, followProfileChanges } from '@/features/account/upkeep';
 import { followServerCourses } from '@/features/courses/courseFlow';
 import { initI18n } from '@/i18n';
 import { useHydrated } from '@/state/hydration';
 import { followSavedLanguage } from '@/state/language';
+import { useReminderTaps } from '@/lib/notifications';
 import { useAppFonts } from '@/ui/fonts';
 import { useTheme } from '@/ui/theme';
 
@@ -32,6 +34,10 @@ export default function RootLayout() {
 
   // R22, R24: downloaded lesson packs, with or without an account.
   useEffect(() => (ready ? startPacks() : undefined), [ready]);
+
+  // R21: gentle reminders, kept in step with the goal and the settings; a tap opens Home.
+  useEffect(() => (ready ? startReminders() : undefined), [ready]);
+  useReminderTaps();
 
   // Signed in: check the session and the terms version, send what waits, follow goal changes,
   // and sync when a lesson ends, the app comes to the front or the network comes back.

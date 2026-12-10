@@ -369,6 +369,32 @@ Practice offline, so `sync` sends them, incrementally:
 - **Order of publishing.** `packs:upload` runs `catalog:publish` first, so the server knows a
   lesson before any phone can download it (D46).
 
+**D66 — Gentle reminders (R21)** · `CONFIRMED` (Dec 10, 2026)
+- **Local only.** The phone schedules one-off reminders for the next 7 days at the chosen time
+  (default 19:00, local wall clock), at most one per local day. Today's is skipped once the goal is
+  met (by the same numbers Home shows) or once the time has passed. They are rescheduled at start,
+  when the app comes to the front, after each lesson or Practice, when the server's numbers arrive,
+  and when the goal, the language or the reminder settings change. If the app isn't opened for a
+  week, the reminders run out; the next opening schedules them again.
+- **Inexact.** No `SCHEDULE_EXACT_ALARM` or `USE_EXACT_ALARM`: Android may deliver a reminder a few
+  minutes late, which is fine.
+- **Clock changes.** A reminder keeps its wall-clock time across daylight-saving changes; a time
+  the clock skips comes an hour later, a time that happens twice comes the first time.
+- **S17** is offered once, on the Complete screen of a lesson (not Practice) when this phone has
+  finished lessons on two or more local days. Yes asks the system permission; reminders turn on only
+  if it is given. Not now (or back) turns nothing on and S17 never comes back; Me → Reminders can
+  turn them on later.
+- **Me → Reminders:** on/off and a time chosen from every 30 minutes, 06:00–22:30 (no native time
+  picker). If the phone blocks notifications, Me says so and opens the phone's settings.
+- **Stays on the phone.** The reminder settings are not sent to the server (R26) and are cleared at
+  sign-out with the other settings (D59).
+- **Kind words, a different line each day** (by date, no randomness); never guilt. Tapping a
+  reminder opens Home, unless a lesson, Practice, onboarding or sign-up is open, so nothing in
+  progress is lost.
+- **Android:** channel "Reminders" (named in the app's language); a white-on-transparent
+  placeholder icon (`assets/images/notification-icon.png`) tinted with primary `#1C7ED6`; the final
+  icon comes with the hero (O12).
+
 ## Friends and challenges
 
 **D19 — Usernames (R37)** · `DEFAULT`

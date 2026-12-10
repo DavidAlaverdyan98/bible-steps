@@ -12,8 +12,9 @@ async function open(kv = memoryKeyValue()) {
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const data = (s: ReturnType<typeof createSettingsStore>) => {
-  const { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses } = s.getState();
-  return { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses };
+  const { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses, reminders } =
+    s.getState();
+  return { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses, reminders };
 };
 
 describe('settings store', () => {
@@ -39,6 +40,7 @@ describe('settings store', () => {
       activeCourses: [
         { courseId: 'simple-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
       ],
+      reminders: DEFAULT_SETTINGS.reminders,
     });
   });
 
@@ -81,6 +83,7 @@ describe('settings store', () => {
       activeCourses: [
         { courseId: 'simple-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
       ],
+      reminders: { enabled: false, time: '19:00', asked: false },
     });
     await flush();
     expect(JSON.parse(kv.snapshot().settings ?? '').version).toBe(SETTINGS_VERSION);
@@ -94,11 +97,36 @@ describe('settings store', () => {
         goalHistory: [{ from: '2027-01-11', minutes: 15 }],
         onboardingDone: true,
         activeCourses: [{ courseId: 'simple-bible', addedAt: 'yesterday', active: true }],
+        reminders: { enabled: true, time: '07:30', asked: true },
       },
       version: SETTINGS_VERSION,
     };
     const store = await open(memoryKeyValue({ settings: JSON.stringify(saved) }));
     expect(data(store)).toEqual({ ...saved.state, activeCourses: [] });
+  });
+
+  it('D66: version-1 settings get reminders, off and not asked yet; the rest is kept', async () => {
+    const { reminders: _unused, ...v1 } = {
+      ...DEFAULT_SETTINGS,
+      uiLanguage: 'hy' as const,
+      onboardingDone: true,
+    };
+    const kv = memoryKeyValue({ settings: JSON.stringify({ state: v1, version: 1 }) });
+    expect(data(await open(kv))).toEqual({
+      ...v1,
+      reminders: { enabled: false, time: '19:00', asked: false },
+    });
+  });
+
+  it('R21, D66: reminders can be turned on or off and their time changed; S17 counts as asked', async () => {
+    const kv = memoryKeyValue();
+    const store = await open(kv);
+    store.getState().markRemindersAsked();
+    expect(store.getState().reminders).toEqual({ enabled: false, time: '19:00', asked: true });
+    store.getState().setRemindersEnabled(true);
+    store.getState().setReminderTime('07:30');
+    await flush();
+    expect(data(await open(kv)).reminders).toEqual({ enabled: true, time: '07:30', asked: true });
   });
 
   it('D43: settings that fail the check give the defaults instead of a crash', async () => {

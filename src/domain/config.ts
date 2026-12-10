@@ -57,3 +57,16 @@ export const REVIEW_INTERVAL_DAYS = [1, 3, 7, 14, 30] as const;
 export const REVIEW_MAX_LEVEL = 5;
 /** D8: the smallest Practice session (also the size once the goal is met). */
 export const PRACTICE_MIN_ITEMS = 6;
+
+/* Reminders (R21, D66). */
+
+/** R21: the default reminder time, local wall clock. */
+export const DEFAULT_REMINDER_TIME = '19:00';
+/** D66: reminders are scheduled this many days ahead, and again each time the app opens. */
+export const REMINDER_DAYS_AHEAD = 7;
+/** D66: the time chooser offers times in steps of this many minutes… */
+export const REMINDER_STEP_MINUTES = 30;
+/** D66: …from this time… */
+export const REMINDER_EARLIEST = '06:00';
+/** D66: …to this time. */
+export const REMINDER_LATEST = '22:30';

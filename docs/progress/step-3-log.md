@@ -1,6 +1,6 @@
 # Step 3 log
 
-NEXT: Task 3.6 Gentle reminders
+NEXT: Task 3.7 Level and course complete
 
 ## Tasks
 
@@ -9,7 +9,7 @@ NEXT: Task 3.6 Gentle reminders
 - [x] 3.3 One daily goal across courses
 - [x] 3.4 Review queue and Practice ★
 - [x] 3.5 Lessons downloaded as packs ★
-- [ ] 3.6 Gentle reminders
+- [x] 3.6 Gentle reminders
 - [ ] 3.7 Level and course complete
 - [ ] 3.8 Armenian and English, complete
 - [ ] 3.9 Polish, accessibility and speed
@@ -176,3 +176,39 @@ Questions for David: none.
 - The skills installer had installed vercel-react-native-skills for every agent (about 50 tool
   folders, `skills/`, `data/`, `skills-lock.json`); all removed. David reinstalls it for Claude Code
   only, in `.claude/skills/`.
+
+## 3.6 Gentle reminders
+
+Plan approved by David with changes (Dec 10, 2026): all Step 3 native packages in one go
+(expo-notifications, `@rive-app/react-native`, expo-audio, expo-network) so one development build
+covers the rest of the step; no exact-alarm permission; a placeholder notification icon in white
+with the primary colour; a tap opens Home; his Armenian main line. Recorded as D66.
+
+Done. Choices made:
+
+- **Native batch.** expo-notifications, `@rive-app/react-native` and expo-audio added
+  (expo-network was already in package.json). Their required native peers came too:
+  `react-native-nitro-modules` (Rive) and expo-asset (expo-audio, flagged by expo-doctor).
+  react-native went from 0.88.1 to 0.88.2, the version SDK 58 expects, in the same build.
+  expo-doctor: 20/20. Android and iOS bundles build; `expo prebuild` applies every plugin. Rive and
+  expo-audio stay unused until Tasks 3.10 and 3.11; expo-network's listener waits for David's go
+  (`src/data/syncSources.ts` says how).
+- **expo-audio without the microphone.** Its plugin adds RECORD_AUDIO and background playback by
+  default; both are off in app.json (`microphonePermission`, `recordAudioAndroid`,
+  `enableBackgroundPlayback` false). We only play short sounds.
+- **No exact alarms:** no SCHEDULE_EXACT_ALARM or USE_EXACT_ALARM in any manifest; reminders are
+  "best effort" and may come a few minutes late (D66).
+- **Notification icon:** `assets/images/notification-icon.png` (96×96, white on transparent,
+  three rising steps), tinted #1C7ED6. **Placeholder: the final icon comes with the hero (O12,
+  Task 3.10).**
+- **Settings version 2:** `reminders { enabled, time, asked }`, off until the user says yes;
+  older settings migrate with reminders off.
+- **Only this app's reminders are touched** (IDs `reminder-<date>`), so Step 4's push
+  notifications won't be cancelled by a reschedule.
+- **A tap opens Home**, except in a lesson, Practice, onboarding or sign-up, where it stays so
+  nothing is lost.
+- **New Armenian strings** are listed in `docs/progress/hy-review.md` for David's check (Task 3.8).
+
+Questions for David: none. Warning in the report: `runtimeVersion` is `appVersion`, so an EAS
+Update from this commit would reach the old builds and crash them (they lack the new native
+modules).
