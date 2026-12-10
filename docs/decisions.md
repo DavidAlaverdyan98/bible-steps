@@ -552,7 +552,9 @@ happy, cheer, oops, thinking, reading, sleepy. Screens use it only as `<Hero moo
   flame flaring) is only for completions: lesson complete, goal met, level complete, course
   complete. `oops` for a wrong answer; `thinking` for Practice and loading.
 - **The flame is the streak:** height `14 + 78 × min(1, ln(1 + streak) / ln(101))` (an ember at 0
-  days, full from 100); shapes in between are blended from the four streak drawings. A grace day
+  days, full from 100); shapes in between are blended from the four streak drawings. The formula
+  wins over the drawings: `hero-streak-30.svg` is drawn at height 62 but a 30-day flame is 72
+  (David, Dec 11, 2026). A grace day
   showing (a missed day covered, no goal met since) makes it a little dimmer. cheer ×1.25 and oops
   ×0.8 with a lean for a moment; sleepy ×0.4 while sleepy. Every size change springs. When a lesson
   adds a streak day, the Complete screen's hero grows the flame from the old size to the new one:

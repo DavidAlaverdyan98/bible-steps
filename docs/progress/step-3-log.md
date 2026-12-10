@@ -301,7 +301,7 @@ Done, except the phone checks. Choices made:
 - **The flame:** the spec's formula for the height; the shapes are blended from the four streak
   drawings (a test checks the paths equal those drawings). Note for David: `hero-streak-30.svg` is
   drawn at height 62, but the formula gives 72 for 30 days; the code follows the formula, so a 30-day
-  flame is a little bigger than that drawing.
+  flame is a little bigger than that drawing. David: keep the formula (D36).
 - **The streak moment:** the first hero on a screen in view after the streak goes up grows the flame
   from the size last shown, once. In a lesson that is the Complete screen's hero (Home's hero, out of
   view underneath, doesn't use it up). A test plays a lesson that meets the goal and checks it.
