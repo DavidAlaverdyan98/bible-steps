@@ -34,10 +34,8 @@ Friends, challenges and push (Step 4) · analytics, crash reports, store release
 - Write level 2 of Simple Bible to test downloadable packs.
 - Decide the Armenian words for "streak", "grace day" and "Practice" with your reviewers
   (`content/glossary-hy.md`).
-- **The hero (before Task 3.10):** choose the character (O12) and get it drawn and animated in Rive,
-  yourself in the Rive editor or with a freelance animator. The file must follow the contract in
-  `docs/design.md`, "The hero": a `Main` state machine, a `mood` input with the eight moods, and the
-  `tap` and `jump` triggers.
+- **The hero (before Task 3.10):** done Dec 11, 2026: the App lamp, drawn in `docs/hero/` (D36). It is
+  built in code; no Rive file is needed.
 - **Sounds (before Task 3.11):** collect short sound effects you may use in an app (CC0 or bought).
 
 ## How to run a task
@@ -215,24 +213,31 @@ Done when:
 
 ### Task 3.10 — The animated hero
 
-**Docs:** design ("The hero", "Motion") · **Decisions:** D36, D37
+**Docs:** design ("The hero", "Motion"), `docs/hero/HERO-SPEC.md` · **Decisions:** D36, D37
 
 What to build:
 
-1. Add `@rive-app/react-native` (it needs the development build) and David's `assets/hero/hero.riv`.
-2. Inside `src/ui/hero/`, a Rive version of `Hero` with the same props: it sets the `mood` input and
-   fires `jump` or `tap`. The placeholder stays as the fallback when the file can't load or reduce
-   motion asks for still poses. No screen changes.
-3. Check every moment in the hero table of `docs/design.md` on both phones: right mood, right line,
-   right size, nothing covered.
-4. Measure on the cheap Android phone: the hero must not push the lesson screens over the performance
-   budgets.
-5. If David's design allows, use the hero in the app icon and the splash screen (O1).
+1. The App lamp in code (react-native-svg + Reanimated, not Rive): the groups of the drawings in
+   `docs/hero/` as components in `src/ui/hero/`, with the same coordinates so the parts line up.
+   The same `<Hero mood size say />`; reactions only from `src/lib/moments.ts`.
+2. The eight moods and their motions, the blink, and the flame sized by the streak (formula in
+   HERO-SPEC.md), every size change with a spring. When a lesson adds a streak day, the Complete
+   screen's hero grows the flame from the old size to the new one.
+3. Reduce motion: still poses and cross-fades only. Below 64 px, no extras. The loops rest while
+   the hero's screen is not in view or the app is in the background.
+4. Moods for moments: a right answer is `happy`; `cheer` only for completions (lesson, goal, level,
+   course).
+5. Check every moment in the hero table of `docs/design.md` on the phone: right mood, right line,
+   right size, nothing covered. Measure on the cheap Android phone: the hero must not push the lesson
+   screens over the performance budgets.
+6. Later, if wanted: the hero in the app icon and the splash screen (O1).
+7. Before the store build: remove the unused `@rive-app/react-native` and
+   `react-native-nitro-modules` (needs a new development build).
 
 Done when:
 
-- [ ] The animated hero appears in every moment of the table on both phones, and no code outside
-      `src/ui/hero/` changed for it.
+- [ ] The hero appears in every moment of the table on the phone, and no screen changed for it
+      except to pass its mood.
 - [ ] With reduce motion on, the hero shows still poses.
 
 ### Task 3.11 — Sounds and the game-feel pass

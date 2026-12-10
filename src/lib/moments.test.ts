@@ -37,10 +37,10 @@ describe('moments', () => {
     expect(haptics.selection).toHaveBeenCalledTimes(1);
   });
 
-  it('D37: a right answer cheers with a success haptic', () => {
+  it('D36, D37: a right answer is happy (a small hop) with a success haptic', () => {
     const { haptics, moments } = setup(0);
     expect(moments.correct()).toEqual({
-      mood: 'cheer',
+      mood: 'happy',
       line: { key: 'hero.correct.1' },
       confetti: false,
     });
@@ -75,13 +75,14 @@ describe('moments', () => {
     expect(haptics.light).toHaveBeenCalledTimes(1);
   });
 
-  it('D37: goal met, streak extended and level complete', () => {
+  it('D36, D37: completions cheer: goal met, streak extended, level and course complete', () => {
     const { moments } = setup();
-    expect(moments.goalMet().mood).toBe('happy');
+    expect(moments.goalMet().mood).toBe('cheer');
+    expect(moments.streakExtended().mood).toBe('cheer');
     expect(moments.streakExtended().line?.key).toBe('hero.streakExtended.1');
-    // S16, D67: a level ends calmly (a line, no confetti); the course is the big celebration.
+    // S16, D67: a level is a big moment (the hero cheers) but has no confetti; the course has.
     expect(moments.levelComplete()).toEqual({
-      mood: 'happy',
+      mood: 'cheer',
       line: { key: 'hero.levelComplete.1' },
       confetti: false,
     });

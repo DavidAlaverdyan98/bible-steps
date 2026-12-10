@@ -115,3 +115,13 @@ export function computeStreak(
   if (previous !== null) missRun(previous + 1, todayN - 1);
   return ok(state);
 }
+
+/**
+ * R11, D36: a grace day covered a missed day and no goal has been met since. The hero's flame then
+ * keeps its size but burns a little dimmer, until the next goal met.
+ */
+export function graceDayShowing(state: StreakState): boolean {
+  const lastCovered = state.graceUsedOn.at(-1);
+  if (lastCovered === undefined || state.current === 0) return false;
+  return state.lastGoalDate === null || lastCovered > state.lastGoalDate;
+}

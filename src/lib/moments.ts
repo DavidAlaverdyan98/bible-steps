@@ -54,9 +54,10 @@ export function createMoments({ haptics, random, later }: MomentsDeps) {
       haptics.selection();
       return { mood: 'idle', line: null, confetti: false };
     },
+    /** A right answer: a small hop (happy). Cheer is kept for completions (HERO-SPEC). */
     correct(): MomentResult {
       haptics.success();
-      return { mood: 'cheer', line: { key: pick(random, HERO_LINES.correct) }, confetti: false };
+      return { mood: 'happy', line: { key: pick(random, HERO_LINES.correct) }, confetti: false };
     },
     wrong(): MomentResult {
       haptics.warning();
@@ -77,7 +78,7 @@ export function createMoments({ haptics, random, later }: MomentsDeps) {
     },
     goalMet(): MomentResult {
       haptics.success();
-      return { mood: 'happy', line: { key: pick(random, HERO_LINES.goalMet) }, confetti: false };
+      return { mood: 'cheer', line: { key: pick(random, HERO_LINES.goalMet) }, confetti: false };
     },
     streakExtended(): MomentResult {
       haptics.success();
@@ -87,11 +88,11 @@ export function createMoments({ haptics, random, later }: MomentsDeps) {
         confetti: false,
       };
     },
-    /** S16: calm; a single gentle tap, no confetti. */
+    /** S16: a big moment, so the hero cheers; a single gentle tap, and no confetti (D67). */
     levelComplete(): MomentResult {
       haptics.success();
       return {
-        mood: 'happy',
+        mood: 'cheer',
         line: { key: pick(random, HERO_LINES.levelComplete) },
         confetti: false,
       };

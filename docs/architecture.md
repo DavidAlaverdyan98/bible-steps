@@ -47,7 +47,7 @@ flowchart LR
 | Font | `@expo-google-fonts/noto-sans-armenian` + expo-font (D28) | Step 1 |
 | UI | react-native-svg, react-native-reanimated, expo-haptics, `@expo/vector-icons`, react-native-safe-area-context | Step 1 |
 | Game feel | Reanimated for motion and confetti; every reaction through `src/lib/moments.ts` (D37) | Step 1 |
-| Hero | a placeholder drawn with react-native-svg + Reanimated; then Rive (`@rive-app/react-native` with its native peer `react-native-nitro-modules`), which needs a development build (D36) | Step 1, Step 3 |
+| Hero | the App lamp, drawn with react-native-svg and moved with Reanimated (D36). `@rive-app/react-native` and `react-native-nitro-modules` are installed but unused: remove them before the store build | Step 1, Step 3 |
 | Sound effects | expo-audio (with its native peer expo-asset; no microphone, no background playback) | Step 3 |
 | Reader link | expo-web-browser (D25) | Step 1 |
 | IDs | expo-crypto `randomUUID()` | Step 1 |
@@ -88,7 +88,7 @@ src/
   api/                      Supabase client, typed function calls, database types (Step 2)
   features/                 onboarding, home, lesson, exercises, settings, account, catalog,
                             practice, friends, challenges
-  ui/                       tokens, theme, components; hero/ (placeholder now, Rive in Step 3)
+  ui/                       tokens, theme, components; hero/ (the App lamp, D36)
   i18n/                     setup, locales/en.json, locales/hy.json
   lib/                      clock, ids, log, moments (haptics, sounds, hero reactions); notifications (3);
                             analytics, crash (5)
@@ -357,7 +357,7 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
   the second day (S17), never at launch. Inexact (no exact-alarm permission); a tap opens Home (D66).
   Code: `src/domain/reminders.ts` (the schedule), `src/data/reminderSync.ts` (cancel and schedule
   through a port), `src/data/appReminders.ts` (when), `src/lib/notifications.ts` (expo-notifications).
-  All the Step 3 native packages (expo-notifications, Rive, expo-audio, expo-network) are in one
+  All the Step 3 native packages (expo-notifications, Rive (now unused, D36), expo-audio, expo-network) are in one
   development build, made in Task 3.6.
 - **Push (Step 4, R40):** Expo push tokens saved in `push_tokens` after permission; Edge Functions send
   through the Expo push API when a friend joins a challenge or the group reaches its target, unless the

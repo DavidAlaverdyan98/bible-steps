@@ -158,6 +158,27 @@ How to measure:
 | Scrolling Courses, the path and the reminder time sheet is smooth | [ ] | [ ] | later |
 | **Step 3 Gate:** repeat the start and next-exercise checks on a preview build (`eas build --profile preview --platform android`) | [ ] | [ ] | later |
 
+## 11. The hero (the App lamp)
+
+Compare with `docs/hero/hero-overview.png`. Me → Developer → component gallery shows every mood and
+the flame at 0, 3, 30 and 100 days.
+
+| Check | Android | Low-end Android (optional) | iPhone |
+|---|---|---|---|
+| Every mood looks like its drawing; the parts line up (no gaps between arms, body and flame) | [ ] | — | later |
+| Language screen: wave (the arm swings three times); Goal: happy | [ ] | — | later |
+| Lesson intro: reading (eyes drift, blink); right answer: a small hop; wrong: a shake and the flame dips | [ ] | — | later |
+| Lesson complete: cheer (jump, sparkles, the flame flares and settles) | [ ] | — | later |
+| The first lesson that meets the goal today: on Complete, the flame grows from the old streak size to the new | [ ] | — | later |
+| Level and course complete: cheer | [ ] | — | later |
+| Practice: thinking, the dots appear one by one | [ ] | — | later |
+| Home: the flame matches the streak (an ember at 0 days); a little dimmer after a grace day | [ ] | — | later |
+| Size s (Sign up, the feedback sheet): no dots, zzz, sparkles or wave lines | [ ] | — | later |
+| Reduce motion: still poses; moods change with a short fade; the flame change on Complete is a fade | [ ] | — | later |
+| Dark mode: the lamp keeps its colours; the shadow is light | [ ] | — | later |
+| The hero never covers a question, an answer or a button | [ ] | — | later |
+| Speed: with the hero on screen, Continue → next exercise stays under 100 ms (Speed card) | [ ] | [ ] | later |
+
 ## Problems
 
 | # | Phone | Screen | What happened |

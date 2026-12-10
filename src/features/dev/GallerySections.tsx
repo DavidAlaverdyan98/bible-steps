@@ -9,6 +9,7 @@ import { Card } from '@/ui/Card';
 import { Confetti } from '@/ui/Confetti';
 import { EmptyState } from '@/ui/EmptyState';
 import { Hero } from '@/ui/hero/Hero';
+import { HeroStreakProvider } from '@/ui/hero/HeroStreak';
 import { HERO_MOODS } from '@/ui/hero/moods';
 import { IconButton } from '@/ui/IconButton';
 import { LevelBanner } from '@/ui/LevelBanner';
@@ -192,6 +193,19 @@ export function HeroAndFeedback() {
           ))}
         </View>
         <Hero mood="wave" size="l" say={t('hero.wave.1')} />
+        {/* D36: the flame at 0, 3, 30 and 100 streak days (docs/hero/hero-streak-*.svg). */}
+        <View style={styles.wrap}>
+          {[0, 3, 30, 100].map((days) => (
+            <View key={days} style={styles.mood}>
+              <HeroStreakProvider value={{ streak: days, dimmed: false }}>
+                <Hero mood="idle" size="m" />
+              </HeroStreakProvider>
+              <Text variant="caption" color="textMuted">
+                {days}
+              </Text>
+            </View>
+          ))}
+        </View>
       </Section>
       <Section name="SpeechBubble · EmptyState">
         <SpeechBubble text={t('hero.correct.1')} />

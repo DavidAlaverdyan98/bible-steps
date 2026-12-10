@@ -403,8 +403,9 @@ Practice offline, so `sync` sends them, incrementally:
 - **Once, with nothing saved.** "Done before" is read from this phone's results and the server's
   snapshot, so repeating the last lesson, or finishing it on a second phone after the first, shows
   nothing. Two phones finishing it offline at the same time may each show it once.
-- **Level complete is calm:** the hero's line, a tick, the course and level, and the next level with
-  its `about` sentence (or "This level downloads when you're online."). No confetti.
+- **Level complete:** the hero cheers (a big moment, D36, changed Dec 11, 2026) with its line, a
+  tick, the course and level, and the next level with its `about` sentence (or "This level
+  downloads when you're online."). No confetti.
 - **Course complete is the celebration:** confetti, the date (the lesson's local date, written out
   with `Intl` for `hy-AM` and `en`), a certificate card and "Other courses to try" with Add.
 - **The certificate** shows the app's name, "Course complete", the course title and the date in gold.
@@ -539,18 +540,35 @@ development build, not in Expo Go.
 
 ## Game design
 
-**D36 — The hero** · `DEFAULT` (Dec 8, 2026)
-The app has a hero character (its design is O12) that guides and cheers, with eight moods: idle,
-wave, happy, cheer, oops, thinking, reading, sleepy. Screens use it only as `<Hero mood size say />`
-from `src/ui/hero/`. Step 1 ships a simple placeholder drawn in code; Step 3 swaps in the animated
-character (a Rive file with a `Main` state machine, a `mood` number input and `tap` and `jump`
-triggers) without changing any screen. Where it appears and what it says: `docs/design.md`, "The
-hero". It is never a person from the Bible, a saint, an angel or Christ, and never resembles another
-app's mascot.
+**D36 — The hero: the App lamp** · `CONFIRMED` (Dec 11, 2026: the character and code instead of Rive; closes O12)
+The hero is the "App lamp" (`docs/hero/HERO-SPEC.md` and the drawings in `docs/hero/`): a small blue
+oil lamp with a face, whose flame is the streak. It guides and cheers, with eight moods: idle, wave,
+happy, cheer, oops, thinking, reading, sleepy. Screens use it only as `<Hero mood size say />` from
+`src/ui/hero/`; reactions come only from `src/lib/moments.ts`.
+- **Built in code**, with react-native-svg + Reanimated, not Rive (there is no `.riv` file). Each
+  group of the drawings is a component with the same coordinates (viewBox `-10 0 220 215`), drawn in
+  its own layer so it can move on its own as a native view transform.
+- **Moods for moments:** a right answer is `happy` (a small hop); `cheer` (jump, sparkles, the
+  flame flaring) is only for completions: lesson complete, goal met, level complete, course
+  complete. `oops` for a wrong answer; `thinking` for Practice and loading.
+- **The flame is the streak:** height `14 + 78 × min(1, ln(1 + streak) / ln(101))` (an ember at 0
+  days, full from 100); shapes in between are blended from the four streak drawings. A grace day
+  showing (a missed day covered, no goal met since) makes it a little dimmer. cheer ×1.25 and oops
+  ×0.8 with a lean for a moment; sleepy ×0.4 while sleepy. Every size change springs. When a lesson
+  adds a streak day, the Complete screen's hero grows the flame from the old size to the new one:
+  the first hero on a screen in view after the change does it, once.
+- **Reduce motion:** no loops, hops or shakes; still poses, and cross-fades between moods and flame
+  sizes. Below 64 px (size `s`) the extras (thought dots, zzz, sparkles, wave lines) are left out.
+- **Resting:** the loops (flicker, breathing, blink, reading's eyes) stop while the hero's screen is
+  not in view or the app is in the background.
+- It is never a person from the Bible, a saint, an angel or Christ, has no religious symbol as its
+  body, and resembles no other app's mascot.
+- `@rive-app/react-native` (and its peer `react-native-nitro-modules`) is now unused: remove both
+  before the store build (that needs a new development build).
 
 **D37 — Animation and sound** · `DEFAULT` (Dec 8, 2026)
-UI motion and confetti use react-native-reanimated (works in Expo Go). The hero uses Rive
-(`@rive-app/react-native`) from Step 3, because Rive needs a development build. Sound effects use
+UI motion, confetti and the hero (D36) use react-native-reanimated (with react-native-svg for the
+hero's drawing). Sound effects use
 expo-audio (Step 3). Every reaction (haptic, sound, hero mood, confetti) is fired from one module,
 `src/lib/moments.ts` (`moments.correct()`, `moments.wrong()`, `moments.lessonComplete()` …), so
 adding sounds or the animated hero later changes that module only. Reduce motion and the Sound
@@ -580,6 +598,6 @@ update the entry above.
 | O9 | Declare learning progress as sensitive "religious beliefs" data in Apple's and Google's privacy forms | yes (the safe choice) | Step 5 |
 | O10 | Domain for invite links and the website | buy one (about $11 a year) | Step 4 |
 | O11 | Who reviews lessons, and how | two reviewers, ideally from different churches | Gate 2 |
-| O12 | The hero: which character (D36) | a small oil lamp whose flame is the streak; other ideas: an open book, a stork, an apricot | before Step 3 (the placeholder works until then) |
+| O12 | The hero: which character (D36) | decided Dec 11, 2026: the App lamp (`docs/hero/`), built in code | done |
 | O13 | Revoke the Apple token when an account is deleted (Apple's App Store rule for Sign in with Apple, R28) | decided Dec 9, 2026: save Apple's authorization code at sign-in, revoke it in `delete-account` (needs a new Apple key as a server secret) | before the first real Apple sign-in by any iPhone tester, not only before App Store review (Step 5): accounts made before it can't be revoked |
 | O14 | Before friends and challenges ship, do Practice minutes need stronger checks (e.g. item IDs must belong to lessons the user has finished)? Requiring items to be due in the queue was rejected (Dec 10, 2026): it would lose real practice (offline, the other phone, a stale queue, extra practice) | D10 as it is: 5 s per item, at most 10 sessions an hour, at most 30 items | Step 4 (before challenge points count Practice) |

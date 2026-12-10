@@ -1,6 +1,6 @@
 # Step 3 log
 
-NEXT: David fills in docs/checklists/step-3-device.md (Task 3.9) and checks the Armenian report (Task 3.8); then fixes, one commit each
+NEXT: Task 3.11 Sounds and the game-feel pass, when David's sound files are in assets/sounds/. Waiting on David: the Armenian report (3.8), the device checklist (3.9, now with the hero in section 11)
 
 ## Tasks
 
@@ -13,7 +13,7 @@ NEXT: David fills in docs/checklists/step-3-device.md (Task 3.9) and checks the 
 - [x] 3.7 Level and course complete
 - [ ] 3.8 Armenian and English, complete (built; ticked once David has checked the Armenian)
 - [ ] 3.9 Polish, accessibility and speed (checklist and speed readout built; waiting for the phone checks)
-- [ ] 3.10 The animated hero
+- [ ] 3.10 The animated hero (built in code; waiting for the phone checks)
 - [ ] 3.11 Sounds and the game-feel pass
 
 Constraint from David: no new package with native code without asking first.
@@ -282,5 +282,36 @@ Done so far. Choices made:
 - **Checklist:** `docs/checklists/step-3-device.md`. Pack checks wait for a real level 2 (the test
   course is never in packs).
 - **Cloud (David):** to test the test course signed in, `npm run catalog:publish -- --target dev`.
+
+Questions for David: none.
+
+## 3.10 The animated hero
+
+David decided the hero (Dec 11, 2026, closes O12): the App lamp in `docs/hero/`, built in code
+with react-native-svg + Reanimated instead of Rive. D36 rewritten; design.md, D37, D67,
+architecture.md, AGENTS.md and the task updated. Also decided: a right answer is `happy`; `cheer`
+only for completions, including level complete. Two additions: the streak moment on Complete, and
+the loops resting off screen and in the background.
+
+Done, except the phone checks. Choices made:
+
+- **Layers, not one drawing:** each part is its own full-size SVG layer with the drawings' viewBox,
+  so parts line up exactly and move as native view transforms (cheaper on the cheap Android than
+  redrawing the SVG every frame).
+- **The flame:** the spec's formula for the height; the shapes are blended from the four streak
+  drawings (a test checks the paths equal those drawings). Note for David: `hero-streak-30.svg` is
+  drawn at height 62, but the formula gives 72 for 30 days; the code follows the formula, so a 30-day
+  flame is a little bigger than that drawing.
+- **The streak moment:** the first hero on a screen in view after the streak goes up grows the flame
+  from the size last shown, once. In a lesson that is the Complete screen's hero (Home's hero, out of
+  view underneath, doesn't use it up). A test plays a lesson that meets the goal and checks it.
+- **Dimmer flame:** `graceDayShowing` in `src/domain/streak.ts` (a grace day covered a missed day,
+  no goal met since).
+- **The streak reaches the hero** through `HeroStreakProvider`, set at the app's root by
+  `HeroStreakBridge`; without it (gallery, tests) the flame is a 3-day one.
+- **Size `xl` removed** (nothing used it; the spec has 48, 96 and 160).
+- The old placeholder (`LampFigure.tsx`) is gone.
+- `@rive-app/react-native` and `react-native-nitro-modules` are unused now: remove before the store
+  build (it needs a new development build).
 
 Questions for David: none.

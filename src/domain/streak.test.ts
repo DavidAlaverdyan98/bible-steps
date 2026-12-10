@@ -1,6 +1,6 @@
 import * as fc from 'fast-check';
 
-import { computeStreak, type DayRecord, type StreakState } from './streak.ts';
+import { computeStreak, graceDayShowing, type DayRecord, type StreakState } from './streak.ts';
 import { addDays, localDate as d, type LocalDate } from './time.ts';
 
 const met = (...dates: string[]): DayRecord[] =>
@@ -397,5 +397,36 @@ describe('computeStreak with grace days (the server, Step 2)', () => {
         ),
       );
     });
+  });
+});
+
+describe('graceDayShowing (the dimmer flame)', () => {
+  const state = (s: Partial<StreakState>): StreakState => ({
+    current: 4,
+    longest: 4,
+    lastGoalDate: d('2027-01-18'),
+    graceDays: 1,
+    graceUsedOn: [],
+    ...s,
+  });
+
+  it('R11, D36: a grace day covered a missed day and no goal was met since: dimmer', () => {
+    expect(graceDayShowing(state({ graceUsedOn: [d('2027-01-19')] }))).toBe(true);
+  });
+
+  it('R11, D36: a goal met after the covered day: full brightness again', () => {
+    const s = state({ graceUsedOn: [d('2027-01-17')], lastGoalDate: d('2027-01-18') });
+    expect(graceDayShowing(s)).toBe(false);
+  });
+
+  it('R11, D36: no grace day used, or no streak left: not dimmer', () => {
+    expect(graceDayShowing(state({}))).toBe(false);
+    expect(graceDayShowing(state({ current: 0, graceUsedOn: [d('2027-01-19')] }))).toBe(false);
+  });
+
+  it('R11, D36: from the real computation: yesterday missed and covered', () => {
+    const s = streak(run('2027-01-12', 7), today, grace);
+    expect(s.graceUsedOn).toHaveLength(1);
+    expect(graceDayShowing(s)).toBe(true);
   });
 });

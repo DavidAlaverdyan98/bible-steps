@@ -81,9 +81,9 @@ Expo (latest SDK) + React Native + TypeScript (strict) · Expo Router, routes in
 persisted in `expo-sqlite/kv-store` · Zod · i18next + react-i18next + expo-localization · Noto Sans
 Armenian · Reanimated, expo-haptics · Jest (jest-expo), React Native Testing Library, fast-check.
 From Step 2: Supabase (Auth with Apple and Google, Postgres with RLS, Edge Functions in Deno) and
-development builds with EAS. EAS Update arrives in Task 1.9. Step 3 adds the animated hero (Rive,
-`@rive-app/react-native`), sound effects (expo-audio) and expo-notifications; Step 5 adds PostHog and
-Sentry.
+development builds with EAS. EAS Update arrives in Task 1.9. Step 3 adds the animated hero (the App
+lamp, react-native-svg + Reanimated, D36), sound effects (expo-audio) and expo-notifications; Step 5
+adds PostHog and Sentry.
 
 Install Expo and React Native packages with `npx expo install <package>` so versions match the SDK.
 When unsure about an Expo API, read the docs for the SDK in `package.json` (docs.expo.dev) instead of

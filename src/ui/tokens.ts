@@ -157,8 +157,32 @@ export const sizes = {
   screenPaddingTablet: 24,
   tabletMinWidth: 600,
   /** Hero sizes (docs/design.md, "The hero"). */
-  hero: { s: 48, m: 96, l: 160, xl: 220 },
+  hero: { s: 48, m: 96, l: 160 },
+  /** Below this, the hero leaves out its extras (dots, zzz, sparkles, wave lines). */
+  heroExtrasMin: 64,
   confettiPiece: 10,
+} as const;
+
+/**
+ * The hero's own colours (docs/hero/HERO-SPEC.md). It is a character, not UI: the same in light
+ * and dark mode, except its shadow.
+ */
+export const heroColors = {
+  body: '#1C7ED6',
+  edge: '#1864AB',
+  highlight: '#4DABF7',
+  gold: '#FAB005',
+  goldDark: '#E8A200',
+  ink: '#10233B',
+  brow: '#0B3C6E',
+  eye: '#FFFFFF',
+  tongue: '#F06A5A',
+  flameOuter: '#FF922B',
+  flameMiddle: '#FAB005',
+  flameCore: '#FFF3BF',
+  paper: '#FFF8E6',
+  paperLines: '#C9B48A',
+  shadow: { light: { color: '#000000', opacity: 0.1 }, dark: { color: '#FFFFFF', opacity: 0.16 } },
 } as const;
 
 /** Durations in ms (docs/design.md, "Motion"). */
@@ -175,17 +199,41 @@ export const motion = {
   lessonComplete: 1500,
   levelComplete: 1500,
   fade: 150,
-  blinkEvery: 3500,
-  blink: 120,
   maxBlockContinue: 1000,
   selectScale: 1.03,
   shakeDistance: 8,
+} as const;
+
+/** The hero's motions (docs/hero/HERO-SPEC.md), in ms unless named otherwise. */
+export const heroMotion = {
+  blink: 120,
+  blinkEveryMin: 3000,
+  blinkEveryMax: 6000,
+  flicker: 1200,
+  breathe: 3000,
+  breatheSleepy: 4500,
+  waveSwing: 280,
+  waveDegrees: 15,
+  hop: 320,
+  hopHeight: 8,
+  jumpHeight: 18,
+  shake: 70,
+  shakeDistance: 4,
+  flare: 1000,
+  sparkles: 900,
+  thoughtDot: 350,
+  drift: 2600,
+  driftDistance: 3,
+  zzz: 2400,
+  crossFade: 200,
 } as const;
 
 export const springs = {
   sheet: { damping: 18, stiffness: 180 },
   progress: { damping: 16, stiffness: 140 },
   pop: { damping: 10, stiffness: 220 },
+  /** The hero's size and its flame growing with the streak. */
+  hero: { damping: 14, stiffness: 120 },
 } as const;
 
 /** A course's colour id; courses without their own colour use Simple Bible's. */

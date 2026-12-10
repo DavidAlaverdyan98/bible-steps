@@ -124,13 +124,13 @@ All motion uses react-native-reanimated, and every reaction is triggered through
 |---|---|---|
 | Press | button or option drops 4 px onto its edge | 100 ms |
 | Select | option pops slightly (scale 1 → 1.03 → 1) | 150 ms |
-| Right answer | check icon pops in; sheet slides up with a spring; hero cheers | 250 ms |
+| Right answer | check icon pops in; sheet slides up with a spring; hero hops (happy) | 250 ms |
 | Wrong answer | the chosen option shakes (3 small moves); sheet slides up; hero "oops" | 300 ms |
 | Progress | the bar fills with a spring and a light shine | 300 ms |
 | Three right in a row | a short "Three in a row!" banner above the bar (nothing saved) | 1 s |
-| Lesson complete | confetti burst, "+4" counts up, today's ring fills, hero celebrates | 1.5 s |
+| Lesson complete | confetti burst, "+4" counts up, today's ring fills, hero cheers; if a streak day was added, the hero's flame grows from the old size to the new | 1.5 s |
 | Goal met / streak extended | the flame grows and the streak number flips up | 1 s |
-| Level complete | the milestone stone lights up; hero jumps | 1.5 s |
+| Level complete | the milestone stone lights up; hero cheers (jumps) | 1.5 s |
 
 With "reduce motion" on: no shaking, bouncing or confetti; short fades only; the hero shows a still
 pose. Celebrations never block the Continue button for more than 1 second.
@@ -150,18 +150,26 @@ Light tap on selection, "success" on a right answer, gentle "warning" on a wrong
 
 ## The hero (D36)
 
-Bible Steps has a hero: a friendly character who guides, cheers and keeps people company. It is a
-companion, never a judge.
+Bible Steps has a hero: the **App lamp**, a small blue oil lamp with a face whose flame is the streak.
+It guides, cheers and keeps people company: a companion, never a judge. The full specification and
+the drawings are in `docs/hero/` (`HERO-SPEC.md`, one SVG per mood, the flame at four streak
+lengths, and `hero-overview.png`).
 
-- **Character:** chosen by David (O12). Rules: an original character; never a person from the Bible,
-  a saint, an angel or Christ; no religious symbol as its body; not resembling any other app's
-  mascot. The default idea is a small oil lamp whose flame is the streak ("a lamp to my feet",
-  Bible Steps lighting the path).
-- **Moods** (the same list for the placeholder and the final animation): `idle`, `wave`, `happy`,
-  `cheer`, `oops`, `thinking`, `reading`, `sleepy`.
-- **Sizes:** `s` 48, `m` 96, `l` 160, `xl` 220.
+- **Rules:** an original character; never a person from the Bible, a saint, an angel or Christ; no
+  religious symbol as its body; not resembling any other app's mascot.
+- **Moods:** `idle`, `wave`, `happy`, `cheer`, `oops`, `thinking`, `reading`, `sleepy`. Motions:
+  `docs/hero/HERO-SPEC.md`. All moods blink every 3–6 s, except cheer and sleepy.
+- **The flame is the streak:** an ember at 0 days, full from 100 (formula in D36), a little dimmer
+  while a grace day shows. Moods change it for a moment (cheer flares, oops dips and leans; sleepy
+  stays small). Every change springs.
+- **Sizes:** `s` 48, `m` 96, `l` 160. Below 64 px the extras (thought dots, zzz, sparkles, wave
+  lines) are left out.
+- **Colours:** its own (`heroColors` in `tokens.ts`), the same in dark mode; only the shadow gets
+  lighter.
 - **Speech bubble:** short lines (under 60 characters) from the translation files, a few variants per
-  moment picked at random. Also read by screen readers.
+  moment picked at random. Also read by screen readers; the drawing itself is decorative.
+- **Reduce motion:** still poses, and cross-fades between moods. The loops rest while the hero's
+  screen is not in view or the app is in the background.
 - **Never:** crying or sad faces, guilt ("I'm disappointed"), covering a question or an answer, more
   than one hero on a screen.
 
@@ -172,32 +180,32 @@ companion, never a judge.
 | Home, lesson waiting | next to the current stone | `idle` | — |
 | Home, goal met | next to the current stone | `happy` | "Goal met. See you tomorrow!" |
 | Lesson intro | S06, small | `reading` | — |
-| Right answer | S08, small | `cheer` | "You got it!" |
+| Right answer | S08, small | `happy` | "You got it!" |
 | Wrong answer | S08, small | `oops` | "Close! Here's the answer." |
 | Lesson complete | S09, large | `cheer` | "Great work. 4 minutes well spent." |
+| Goal met | S09 | `cheer` | "Goal met. See you tomorrow!" |
+| Level complete | S16 | `cheer` | "Level complete. What a journey!" |
+| Course complete | S16 | `cheer` | "You finished the whole course. Well done!" |
 | Practice start | S15 | `thinking` | "Let's go over a few tricky ones." |
 | Loading, sync | anywhere | `thinking` | — |
 | Late evening, goal not met | Home | `sleepy` | "There's still time for a short lesson." |
 | Challenge goal reached | S23 | `cheer` | "Your group did it!" |
 | Empty states and errors | any | `idle` / `oops` | "Nothing to practise today. Nice." |
 
-**Technical contract** (so nothing is reworked later):
+**Technical contract:**
 
 - Screens only ever use `<Hero mood size say />` from `src/ui/hero/`. They never import an animation
-  library directly.
-- Step 1: `Hero` draws a simple placeholder (react-native-svg + Reanimated: blink, bounce, wiggle per
-  mood). It works in Expo Go.
-- Step 3: the same component plays `assets/hero/hero.riv` with Rive (`@rive-app/react-native`, needs
-  the development build from Step 2). The Rive file has one state machine named `Main` with a number
-  input `mood` (0 idle, 1 wave, 2 happy, 3 cheer, 4 oops, 5 thinking, 6 reading, 7 sleepy) and
-  triggers `tap` and `jump`. Screens don't change.
+  library directly, and reactions (mood, line, haptics, sounds) come only from `src/lib/moments.ts`.
+- The hero is drawn in code (react-native-svg + Reanimated): each `<g id>` of the drawings is a
+  component with the same coordinates, in its own layer, so the parts line up and move as native
+  view transforms. The streak reaches it through `HeroStreakProvider`, set once at the app's root.
 
 ## Icons
 
 Ionicons from `@expo/vector-icons`, filled style for the game feel. Streak: `flame`. Read the
 passage: `book`. Lesson states: `checkmark`, `star` (current), `lock-closed`. Practice: `barbell`.
 Friends: `people`. Challenge: `flag`. Settings: `settings`. No religious imagery drawn by AI. The
-app icon is designed with the hero (O1, O12).
+app icon is designed with the hero (O1; the hero is decided, D36).
 
 ## Components (`src/ui/`)
 

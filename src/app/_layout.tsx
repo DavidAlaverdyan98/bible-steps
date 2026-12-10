@@ -10,6 +10,7 @@ import { startReminders } from '@/data/appReminders';
 import { accountDeps, startSyncTriggers } from '@/features/account/appAccount';
 import { checkAccountAtStart, followProfileChanges } from '@/features/account/upkeep';
 import { followServerCourses } from '@/features/courses/courseFlow';
+import { HeroStreakBridge } from '@/features/hero/HeroStreakBridge';
 import { initI18n } from '@/i18n';
 import { useHydrated } from '@/state/hydration';
 import { followSavedLanguage } from '@/state/language';
@@ -57,11 +58,11 @@ export default function RootLayout() {
 
   if (!ready) return null;
   return (
-    <>
+    <HeroStreakBridge>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <Stack
         screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
       />
-    </>
+    </HeroStreakBridge>
   );
 }

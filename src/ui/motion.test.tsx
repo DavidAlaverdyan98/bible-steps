@@ -6,7 +6,7 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { Confetti } from './Confetti';
 import { EmptyState } from './EmptyState';
 import { Hero } from './hero/Hero';
-import { HERO_MOODS, heroMoodIndex } from './hero/moods';
+import { HERO_MOODS } from './hero/moods';
 import { Sheet } from './Sheet';
 
 jest.mock('react-native-reanimated', () => ({
@@ -23,7 +23,7 @@ describe('Hero', () => {
     await render(<Hero mood={mood} size="s" />);
     expect(screen.getByTestId(`hero-${mood}`, { includeHiddenElements: true })).toBeOnTheScreen();
     reduceMotion(true);
-    await render(<Hero mood={mood} size="xl" />);
+    await render(<Hero mood={mood} size="l" />);
     expect(screen.getByTestId(`hero-${mood}`, { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
@@ -34,12 +34,6 @@ describe('Hero', () => {
       'accessibilityElementsHidden',
       true,
     );
-  });
-
-  it('D36: mood numbers match the Rive input (0 idle … 7 sleepy)', () => {
-    expect(heroMoodIndex('idle')).toBe(0);
-    expect(heroMoodIndex('oops')).toBe(4);
-    expect(heroMoodIndex('sleepy')).toBe(7);
   });
 });
 
