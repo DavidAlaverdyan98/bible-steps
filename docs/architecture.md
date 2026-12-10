@@ -137,7 +137,7 @@ type SessionResult = {
 | `settings` | yes | uiLanguage, dailyGoal, goalHistory `[{ from: LocalDate, minutes }]`, onboardingDone, activeCourses `[{ courseId, addedAt, active }]`; reminders (3); analyticsConsent, crashReports, installId (5) |
 | `progress` | yes | `results: SessionResult[]`; from Step 2 also `rejected`: short notes of refused results (D61) |
 | `session` | no | the lesson in progress (leaving discards it) |
-| `server` | yes, Step 2 | the last official snapshot from `sync` and when it arrived; the sync status (not saved) |
+| `server` | yes, Step 2 | the last official snapshot from `sync` and when it arrived; from Step 3 the official review queue and its cursor (D64); the sync status (not saved) |
 | auth | yes, Step 2 | the Supabase session, stored through the same kv-store adapter |
 | `account` | yes, Step 2 | userId, email, what consent is still needed (D57, D58), a goal or language change waiting to be sent |
 
@@ -154,13 +154,13 @@ pending; the phone keeps 60 days of synced results and prunes older ones (the se
 | `time.ts` | `LocalDate`, `localDateFor(instant, timeZone)`, `addDays`, `diffDays`, `compareLocalDate` | D2 | 1 |
 | `grading.ts` | `grade(exercise, response)` for all five types | R15 | 1 |
 | `shuffle.ts` | `displayOrder(exercise, random)` | D33 | 1 |
-| `lessonSession.ts` | `start`, `answer`, `next`, `progress`, `finish` | R8, R15, R16, D26 | 1 |
+| `lessonSession.ts` | `start`, `answer`, `next`, `progress`, `finish`; `finishPractice` (Step 3) | R8, R15, R16, R19, D26 | 1, 3 |
 | `dailyGoal.ts` | `dailyTotals`, `goalFor`, `goalMet`; `dailyActivity` (server days); `splitGoal`, `suggestCourse` | R7–R9, D14, D49 | 1, 2, 3 |
 | `streak.ts` | `computeStreak(days, today, { graceDays })` → `Result`; grace days and protected dates | R10–R13, D3–D6, D50 | 1, 2 |
 | `unlock.ts` | `lessonStates`, `nextLessonId` | R4, D16 | 1 |
 | `timeZone.ts` | `applyTimeZoneReport(saved, lastChangedAt, reported, now)` | R13, R32, D3 | 2 |
 | `serverChecks.ts` | `judgeResult(result, context)` → accepted, progress_only or rejected, with flags; `judgeBatch` (oldest first); `flagsForReview` | R30–R33, D9–D12, D45–D48, D51, D52 | 2 |
-| `review.ts` | `afterLessonAnswer`, `afterPracticeAnswer`, `dueItems`, `practiceSize`, `practiceMinutes` | R16–R20, D8, D15 | 3 |
+| `review.ts` | `afterLessonAnswer`, `afterPracticeAnswer`, `applyResult`, `dueItems`, `practiceSize`, `practiceMinutes`, `practiceCourse`, `removedExercises`; `mergeReview`, `previewReview` (phone) | R16–R20, D8, D15, D17, D64 | 3 |
 | `reminders.ts` | `reminderSchedule(now, settings, goalMetToday)` → next 7 reminders | R21 | 3 |
 | `username.ts` | `checkUsername(name, lists)` | R37, D19 | 4 |
 | `challenge.ts` | `pointsFor(result, challenge, member)`, `challengeWindow` | R38, R39, D21 | 4 |
@@ -231,13 +231,13 @@ Every table has RLS on. Clients may only `SELECT` their own rows (friends' data 
 | Table | Key columns | Step |
 |---|---|---|
 | `profiles` | `user_id` PK, `time_zone`, `time_zone_changed_at`, `daily_goal_minutes`, `ui_language`, `consent_learning_data_at`, `terms_version`, `terms_accepted_at`, `age_confirmed_at`, `created_at`; Step 4 adds `username` (citext, unique), `avatar_id`, `challenge_push_muted` | 2, 4 |
-| `lessons_catalog` | `lesson_id` PK, `course_id`, `level`, `position`, `est_minutes`, `exercise_count`, `version`, `status` (written only by `catalog:publish`; readable when signed in) | 2 |
+| `lessons_catalog` | `lesson_id` PK, `course_id`, `level`, `position`, `est_minutes`, `exercise_count`, `version`, `status`; Step 3 adds `exercise_ids text[]` (D17, D64) (written only by `catalog:publish`; readable when signed in) | 2, 3 |
 | `course_enrollment` | PK (`user_id`, `course_id`), `added_at`, `active`, `current_lesson_id` | 2 |
 | `lesson_results` | `id`, `user_id`, `client_result_id`, `kind`, `lesson_id`, `course_id`, `started_at`, `finished_at`, `received_at`, `local_date`, `minutes`, `exercise_count`, `mistakes`, `is_repeat`, `status`, `flags text[]`; UNIQUE (`user_id`, `client_result_id`) | 2 |
 | `daily_activity` | PK (`user_id`, `local_date`), `minutes`, `goal_minutes`, `goal_met`, `protected` | 2 |
 | `streaks` | `user_id` PK, `current`, `longest`, `grace_days`, `last_goal_date`, `computed_at` (a cache of the replay, D4) | 2 |
 | `time_zone_changes` | `user_id`, `changed_at`, `from_tz`, `to_tz` | 2 |
-| `review_items` | PK (`user_id`, `exercise_id`), `course_id`, `lesson_id`, `level` 1–5, `due_date`, `last_reviewed_at` | 3 |
+| `review_items` | PK (`user_id`, `exercise_id`), `course_id`, `lesson_id`, `level` 1–5, `due_date`, `last_reviewed_at`, `rev` (the user's change number), `deleted` (D17, D64) | 3 |
 | `friendships` | PK (`user_a`, `user_b`) with `user_a < user_b`, `status`, `requested_by`, `created_at`, `responded_at` | 4 |
 | `invites` | `code` PK, `user_id`, `expires_at`, `uses`, `max_uses`, `revoked_at` | 4 |
 | `blocks_reports` | `id`, `reporter_id` (`ON DELETE SET NULL`, so reports outlive the reporter's account), `target_id`, `kind` (block or report), `reason`, `note`, `created_at`, `handled_at`; blocks are deleted with either account | 4 |
@@ -270,17 +270,24 @@ type SyncRequest = {
   timeZone: string;                 // phone's IANA zone (D3)
   appVersion: string;
   results: SessionResultPayload[];  // at most 50, oldest first; SessionResult without `sync` and `flags`
+  reviewCursor?: number;            // Step 3 (D64): the last review change the phone has; none = whole queue
 };
 type SyncResponse = {
   verdicts: { clientResultId: string; status: 'accepted' | 'progress_only' | 'rejected';
               flags: string[]; localDate: string; minutes: number }[];
+  review: {                         // Step 3 (D64)
+    cursor: number;                 // the phone sends it back next time
+    full: boolean;                  // true: `items` is the whole queue; false: only the changes
+    items: { exerciseId: string; courseId: string; lessonId: string; level: number; dueDate: string }[];
+    deleted: string[];              // exercise IDs removed from the queue (D17)
+  };
   state: {
     serverTime: string; timeZone: string; today: string; dailyGoal: number;
     todayMinutes: number; goalMetToday: boolean;
     streak: { current: number; longest: number; graceDays: number };
     days: { date: string; minutes: number; goalMinutes: number; goalMet: boolean; protected: boolean }[]; // last 35
     courses: { courseId: string; active: boolean; addedAt: string; currentLessonId: string; completedLessonIds: string[] }[];
-    reviewDueToday?: number;          // Step 3
+    reviewDueToday: number;           // Step 3: due today in active courses (R20)
     challenges?: ChallengeSummary[];  // Step 4
   };
 };
@@ -303,6 +310,7 @@ sequenceDiagram
     F->>F: judgeResult (D10 to D12)
     F->>D: insert lesson_results, update enrollment
   end
+  F->>D: update review_items (Step 3, D64)
   F->>F: rebuild touched days, replay the streak (D4)
   F->>D: write daily_activity and streaks, COMMIT
   F-->>P: verdicts and official state

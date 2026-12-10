@@ -41,12 +41,25 @@ export const ResultPayloadSchema = z
   .refine((r) => r.kind !== 'lesson' || r.lessonId !== null, {
     path: ['lessonId'],
     message: 'A lesson result needs its lesson ID.',
-  });
+  })
+  // D8: a Practice session's size is its number of answers; the two must agree.
+  .refine((r) => r.kind !== 'practice' || r.practiceAnswers?.length === r.exerciseCount, {
+    path: ['practiceAnswers'],
+    message: 'A Practice result needs one answer per item.',
+  })
+  .refine(
+    (r) =>
+      new Set(r.practiceAnswers?.map((a) => a.exerciseId)).size ===
+      (r.practiceAnswers?.length ?? 0),
+    { path: ['practiceAnswers'], message: 'Each item is answered once.' },
+  );
 
 export const SyncRequestSchema = z.strictObject({
   timeZone: z.string().max(64).refine(isTimeZone, 'must be an IANA time zone'),
   appVersion: z.string().min(1).max(32),
   results: z.array(ResultPayloadSchema).max(MAX_RESULTS),
+  /** D64: the last review change this phone has; without it the whole queue comes back. */
+  reviewCursor: z.int().min(0).optional(),
 });
 
 export type ResultPayload = z.infer<typeof ResultPayloadSchema>;
@@ -68,8 +81,25 @@ export type DayOut = {
   protected: boolean;
 };
 
+export type ReviewItemOut = {
+  exerciseId: string;
+  courseId: string;
+  lessonId: string;
+  level: number;
+  dueDate: string;
+};
+
+/** D64: the whole queue (`full`) or the changes after the phone's cursor. */
+export type ReviewOut = {
+  cursor: number;
+  full: boolean;
+  items: ReviewItemOut[];
+  deleted: string[];
+};
+
 export type SyncResponse = {
   verdicts: VerdictOut[];
+  review: ReviewOut;
   state: {
     serverTime: string;
     timeZone: string;
@@ -86,5 +116,7 @@ export type SyncResponse = {
       currentLessonId: string;
       completedLessonIds: string[];
     }[];
+    /** R20: items due today in active courses, never the queue's total. */
+    reviewDueToday: number;
   };
 };

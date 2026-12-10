@@ -4,7 +4,7 @@ import type { ConsentRecord } from '@/domain/consent.ts';
 import type { GoalMinutes } from '@/domain/config.ts';
 import type { Lang, SessionResult } from '@/domain/types.ts';
 import type { Result } from '@/lib/result';
-import { ServerStateSchema } from '@/state/schemas';
+import { ReviewDeltaSchema, ServerStateSchema } from '@/state/schemas';
 
 /* What the app needs from the server (docs/architecture.md). The Supabase version is in
    supabaseBackend.ts; tests pass a fake. Every reply is checked with Zod before it is used. */
@@ -45,6 +45,8 @@ const VerdictSchema = z.object({
 /** The sync reply: a verdict per result sent and the official snapshot (R29). */
 export const SyncReplySchema = z.object({
   verdicts: z.array(VerdictSchema),
+  /** D64: missing only from a server older than Task 3.4. */
+  review: ReviewDeltaSchema.optional(),
   state: ServerStateSchema,
 });
 export type SyncReply = z.infer<typeof SyncReplySchema>;
@@ -57,7 +59,13 @@ export type ServerCourses = z.infer<typeof CoursesReplySchema>['courses'];
 
 /** The fields the sync function accepts; it refuses any other (D55). */
 export type ResultPayload = Omit<SessionResult, 'sync' | 'flags' | 'owner'>;
-export type SyncRequest = { timeZone: string; appVersion: string; results: ResultPayload[] };
+export type SyncRequest = {
+  timeZone: string;
+  appVersion: string;
+  results: ResultPayload[];
+  /** D64: the last review change this phone has; left out to get the whole queue. */
+  reviewCursor?: number;
+};
 
 export function toPayload(r: SessionResult): ResultPayload {
   const { sync: _sync, flags: _flags, owner: _owner, ...payload } = r;

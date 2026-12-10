@@ -112,7 +112,9 @@ describe('switching course on Home (S04)', () => {
   it('R9: Home shows the suggested course and switches to another active one', async () => {
     useSettings.getState().addCourse('simple-bible', T1);
     useSettings.getState().addCourse('deeper-bible', '2027-01-02T10:00:00.000Z');
-    await render(<HomeScreen onOpenLesson={() => {}} onOpenCourses={() => {}} />);
+    await render(
+      <HomeScreen onOpenLesson={() => {}} onOpenPractice={() => {}} onOpenCourses={() => {}} />,
+    );
     // Nothing done today: the tie goes to the most recently added course (D14).
     expect(screen.getByRole('button', { name: 'Continue: Fake deeper lesson' })).toBeOnTheScreen();
     await press('Deeper Bible. Switch course');
@@ -127,7 +129,9 @@ describe('switching course on Home (S04)', () => {
     useSettings.getState().addCourse('simple-bible', T1);
     useSettings.getState().addCourse('deeper-bible', '2027-01-02T10:00:00.000Z');
     useProgress.setState({ results: [today('deeper-bible', 'db-1-01')] });
-    await render(<HomeScreen onOpenLesson={() => {}} onOpenCourses={() => {}} />);
+    await render(
+      <HomeScreen onOpenLesson={() => {}} onOpenPractice={() => {}} onOpenCourses={() => {}} />,
+    );
     expect(screen.getByRole('button', { name: 'Simple Bible. Switch course' })).toBeOnTheScreen();
     expect(screen.getByText('About 5 min of Simple Bible today')).toBeOnTheScreen();
   });
@@ -139,7 +143,9 @@ describe('switching course on Home (S04)', () => {
     useProgress.setState({
       results: [today('simple-bible', 'sb-1-01'), today('apologetics', 'ap-1-01')],
     });
-    await render(<HomeScreen onOpenLesson={() => {}} onOpenCourses={() => {}} />);
+    await render(
+      <HomeScreen onOpenLesson={() => {}} onOpenPractice={() => {}} onOpenCourses={() => {}} />,
+    );
     // 10 minutes: 3, 3 and 4 for Deeper Bible, the newest and least done today.
     expect(screen.getByText('About 4 min of Deeper Bible today')).toBeOnTheScreen();
     await press('Deeper Bible. Switch course');
@@ -154,7 +160,9 @@ describe('switching course on Home (S04)', () => {
 
   it('R10, D14: one course shows no split; the goal stays the overall one', async () => {
     useSettings.getState().addCourse('simple-bible', T1);
-    await render(<HomeScreen onOpenLesson={() => {}} onOpenCourses={() => {}} />);
+    await render(
+      <HomeScreen onOpenLesson={() => {}} onOpenPractice={() => {}} onOpenCourses={() => {}} />,
+    );
     expect(screen.queryByText(/min of Simple Bible today/)).toBeNull();
     expect(screen.getByLabelText('0 of 10 min today')).toBeOnTheScreen();
   });
@@ -163,7 +171,13 @@ describe('switching course on Home (S04)', () => {
     useSettings.getState().addCourse('simple-bible', T1);
     useSettings.getState().removeCourse('simple-bible');
     const onOpenCourses = jest.fn();
-    await render(<HomeScreen onOpenLesson={() => {}} onOpenCourses={onOpenCourses} />);
+    await render(
+      <HomeScreen
+        onOpenLesson={() => {}}
+        onOpenPractice={() => {}}
+        onOpenCourses={onOpenCourses}
+      />,
+    );
     expect(screen.getByText('Pick a course to keep learning.')).toBeOnTheScreen();
     await press('See courses');
     expect(onOpenCourses).toHaveBeenCalled();

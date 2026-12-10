@@ -102,6 +102,8 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
           timeZone: deps.timeZone(),
           appVersion: deps.appVersion,
           results: batch.map(toPayload),
+          // D64: only the review changes since the last sync; the whole queue the first time.
+          reviewCursor: server.getState().review?.cursor,
         }),
       );
       if (!reply.ok) {
@@ -122,6 +124,7 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
       const before = progress.getState().pendingResults().length;
       progress.getState().applyVerdicts(reply.value.verdicts);
       progress.getState().prune(deps.now());
+      if (reply.value.review) server.getState().saveReview(reply.value.review);
       server.getState().saveSnapshot(reply.value.state, deps.now().toISOString());
       const left = progress.getState().pendingResults().length;
       // Done, or the server answered without judging them (never loop on that).

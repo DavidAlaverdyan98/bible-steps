@@ -13,6 +13,8 @@ export type CatalogRow = {
   position: number;
   est_minutes: number;
   exercise_count: number;
+  /** D17: the lesson's exercise IDs, sorted; sync deletes review items of removed ones. */
+  exercise_ids: string[];
   version: number;
   status: LessonStatus;
 };
@@ -30,10 +32,11 @@ const FIELDS = [
 
 /**
  * One row per lesson ID, merging its language versions. The languages must agree on course,
- * place, minutes and number of exercises (the server counts one number for everyone, D7). The
- * status is the least advanced of the languages; the version, the highest. `prod` keeps only
- * lessons approved in every language they exist in (D27, D39); `local` and `dev` keep all, so
- * development and preview builds never send a lesson the server doesn't know (D46).
+ * place, minutes, number of exercises and exercise IDs (the server counts one number for
+ * everyone, D7). The status is the least advanced of the languages; the version, the highest.
+ * `prod` keeps only lessons approved in every language they exist in (D27, D39); `local` and
+ * `dev` keep all, so development and preview builds never send a lesson the server doesn't know
+ * (D46).
  */
 export function catalogRows(
   lessons: readonly Lesson[],
@@ -54,6 +57,7 @@ export function catalogRows(
       position: first.position,
       est_minutes: first.estMinutes,
       exercise_count: first.exercises.length,
+      exercise_ids: exerciseIds(first),
       version: Math.max(...versions.map((v) => v.version)),
       status: versions
         .map((v) => v.status)
@@ -65,6 +69,7 @@ export function catalogRows(
       if (other.level !== first.level || other.position !== first.position) differs.push('place');
       if (other.estMinutes !== first.estMinutes) differs.push('estMinutes');
       if (other.exercises.length !== first.exercises.length) differs.push('number of exercises');
+      else if (exerciseIds(other).join() !== row.exercise_ids.join()) differs.push('exercise IDs');
       if (differs.length > 0) {
         errors.push(`${id}: ${first.lang} and ${other.lang} differ in ${differs.join(', ')}`);
       }
@@ -72,6 +77,10 @@ export function catalogRows(
     if (target !== 'prod' || row.status === 'approved') rows.push(row);
   }
   return errors.length > 0 ? { ok: false, errors } : { ok: true, rows };
+}
+
+function exerciseIds(lesson: Lesson): string[] {
+  return lesson.exercises.map((e) => e.id).sort();
 }
 
 export type CatalogChanges = {
@@ -82,9 +91,12 @@ export type CatalogChanges = {
   serverOnly: string[];
 };
 
+/** A row as the server has it: published before Task 3.4, it may lack the exercise IDs. */
+export type ServerRow = Omit<CatalogRow, 'exercise_ids'> & { exercise_ids?: string[] | null };
+
 export function catalogChanges(
   rows: readonly CatalogRow[],
-  server: readonly CatalogRow[],
+  server: readonly ServerRow[],
 ): CatalogChanges {
   const onServer = new Map(server.map((r) => [r.lesson_id, r]));
   const changes: CatalogChanges = { added: [], changed: [], unchanged: 0, serverOnly: [] };
@@ -95,6 +107,11 @@ export function catalogChanges(
       continue;
     }
     const fields = FIELDS.filter((f) => old[f] !== row[f]).map((f) => `${f} ${old[f]} → ${row[f]}`);
+    // Rows published before Task 3.4 have no list yet (D17).
+    const oldIds = old.exercise_ids ?? [];
+    if (oldIds.join() !== row.exercise_ids.join()) {
+      fields.push(`exercise_ids ${oldIds.length} → ${row.exercise_ids.length}`);
+    }
     if (fields.length > 0) changes.changed.push({ row, fields });
     else changes.unchanged += 1;
   }

@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 import { formatIssue, validateContent } from '../src/content/rules';
 import { LessonSchema, type Lesson } from '../src/content/schema';
-import { catalogChanges, catalogRows, type CatalogRow, type CatalogTarget } from './catalog';
+import { catalogChanges, catalogRows, type CatalogTarget, type ServerRow } from './catalog';
 import { jsonPaths, readJsonFiles, ROOT } from './content-files';
 
 // npm run catalog:publish -- --target local|dev|prod
@@ -106,7 +106,7 @@ const db = createClient(connection.url, connection.key, {
 async function main() {
   const { data, error } = await db.from('lessons_catalog').select('*');
   if (error) fail(`Could not read lessons_catalog: ${error.message}`);
-  const server = (data ?? []) as CatalogRow[];
+  const server = (data ?? []) as ServerRow[];
   if (!built.ok) return;
   const changes = catalogChanges(built.rows, server);
 

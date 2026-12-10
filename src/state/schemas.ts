@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { GOAL_OPTIONS } from '@/domain/config.ts';
 import { parseLocalDate, type LocalDate } from '@/domain/time.ts';
+import type { ReviewDelta, ReviewItem, ReviewQueue } from '@/domain/review.ts';
 import type { SessionResult } from '@/domain/types.ts';
 
 /* What a saved store may contain. Saved data is checked with these when the app starts (D43). */
@@ -78,8 +79,32 @@ export const ServerStateSchema = z.object({
       completedLessonIds: z.array(z.string()),
     }),
   ),
+  /** R20: items due today on the server; missing before Step 3. */
+  reviewDueToday: z.int().nonnegative().optional(),
 });
 export type ServerState = z.infer<typeof ServerStateSchema>;
+
+export const ReviewItemSchema: z.ZodType<ReviewItem> = z.object({
+  exerciseId: z.string().min(1),
+  courseId: z.string().min(1),
+  lessonId: z.string().min(1),
+  level: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
+  dueDate: LocalDateSchema,
+});
+
+/** D64: the sync reply's review part: the whole queue, or what changed after the cursor. */
+export const ReviewDeltaSchema: z.ZodType<ReviewDelta> = z.object({
+  cursor: z.int().nonnegative(),
+  full: z.boolean(),
+  items: z.array(ReviewItemSchema),
+  deleted: z.array(z.string()),
+});
+
+/** The official review queue saved on the phone, with the cursor of its last change (D64). */
+export const ReviewQueueSchema: z.ZodType<ReviewQueue> = z.object({
+  cursor: z.int().nonnegative(),
+  items: z.array(ReviewItemSchema),
+});
 
 /** D11, D61: a result the server refused, kept only to say so quietly on Me. */
 export const RejectedNoteSchema = z.object({

@@ -1,6 +1,7 @@
 import { MAX_REPEATS } from './config.ts';
 import { correctResponse, grade, type Response } from './grading.ts';
 import { err, ok, type Result } from './result.ts';
+import { practiceMinutes } from './review.ts';
 import { localDateFor } from './time.ts';
 import type { Exercise, SessionLesson, SessionResult } from './types.ts';
 
@@ -34,6 +35,8 @@ export type SessionState = {
   readonly mistakes: number;
   readonly wrongExerciseIds: readonly string[];
   readonly rightInARow: number;
+  /** How many times a wrong exercise comes back: D26 in lessons, none in Practice. */
+  readonly maxRepeats: number;
 };
 
 export type SessionError =
@@ -45,6 +48,7 @@ export type SessionError =
 export function start(
   lesson: SessionLesson,
   startedAt: string,
+  options: { maxRepeats?: number } = {},
 ): Result<SessionState, SessionError> {
   if (lesson.exercises.length === 0) return err({ kind: 'empty-lesson' });
   return ok({
@@ -57,6 +61,7 @@ export function start(
     mistakes: 0,
     wrongExerciseIds: [],
     rightInARow: 0,
+    maxRepeats: options.maxRepeats ?? MAX_REPEATS,
   });
 }
 
@@ -77,7 +82,7 @@ export function answer(
     return err({ kind: 'wrong-phase', action: 'answer', phase: state.phase });
   }
   const correct = grade(exercise, response);
-  const willRepeat = !correct && item.repeat < MAX_REPEATS;
+  const willRepeat = !correct && item.repeat < state.maxRepeats;
   const rightInARow = correct ? state.rightInARow + 1 : 0;
   const repeatItem = { exerciseIndex: item.exerciseIndex, repeat: item.repeat + 1 };
   return ok({
@@ -154,6 +159,48 @@ export function finish(
     mistakes: state.mistakes,
     wrongExerciseIds: [...state.wrongExerciseIds],
     isRepeat: input.isRepeat,
+    sync: 'local',
+  });
+}
+
+export type PracticeFinishInput = Omit<FinishInput, 'isRepeat'> & {
+  /** D64: the course with the most items in the session. */
+  courseId: string;
+};
+
+/**
+ * The one result a finished Practice session saves (R19, D8): one answer per item, its minutes
+ * from the items answered. Start the session with `maxRepeats: 0`, so each item is asked once.
+ */
+export function finishPractice(
+  state: SessionState,
+  input: PracticeFinishInput,
+): Result<SessionResult, SessionError> {
+  if (state.phase !== 'complete')
+    return err({ kind: 'wrong-phase', action: 'finish', phase: state.phase });
+  const localDate = localDateFor(input.finishedAt, input.timeZone);
+  if (!localDate)
+    return err({ kind: 'bad-time', finishedAt: input.finishedAt, timeZone: input.timeZone });
+  const items = state.lesson.exercises;
+  return ok({
+    clientResultId: input.clientResultId,
+    kind: 'practice',
+    courseId: input.courseId,
+    lessonId: null,
+    lang: state.lesson.lang,
+    startedAt: state.startedAt,
+    finishedAt: input.finishedAt,
+    timeZone: input.timeZone,
+    localDate,
+    estMinutes: practiceMinutes(items.length),
+    exerciseCount: items.length,
+    mistakes: state.mistakes,
+    wrongExerciseIds: [...state.wrongExerciseIds],
+    isRepeat: false,
+    practiceAnswers: items.map((e) => ({
+      exerciseId: e.id,
+      correct: !state.wrongExerciseIds.includes(e.id),
+    })),
     sync: 'local',
   });
 }

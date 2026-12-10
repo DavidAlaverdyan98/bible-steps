@@ -1,4 +1,5 @@
 import { memoryKeyValue } from '@/data/keyValue';
+import { localDate } from '@/domain/time.ts';
 
 import { createServerStore, SERVER_VERSION } from './server';
 import { fakeServerState, hydrated } from './testing';
@@ -11,6 +12,13 @@ async function open(kv = memoryKeyValue()) {
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const AT = '2027-01-20T10:00:00.000Z';
+const ITEM = {
+  exerciseId: 'sb-1-01-e2',
+  courseId: 'simple-bible',
+  lessonId: 'sb-1-01',
+  level: 1 as const,
+  dueDate: localDate('2027-01-21'),
+};
 
 describe('server store', () => {
   it('R29: the official snapshot and the sync time survive a restart; the status does not', async () => {
@@ -38,10 +46,34 @@ describe('server store', () => {
     expect((await open(kv)).getState().snapshot).toBeNull();
   });
 
-  it('D59: sign-out clears the snapshot', async () => {
+  it('D59: sign-out clears the snapshot and the review queue', async () => {
     const store = await open();
     store.getState().saveSnapshot(fakeServerState(), AT);
+    store.getState().saveReview({ cursor: 3, full: true, items: [ITEM], deleted: [] });
     store.getState().resetAll();
-    expect([store.getState().snapshot, store.getState().lastSyncAt]).toEqual([null, null]);
+    expect([
+      store.getState().snapshot,
+      store.getState().lastSyncAt,
+      store.getState().review,
+    ]).toEqual([null, null, null]);
+  });
+
+  it('D64: the review queue and its cursor survive a restart', async () => {
+    const kv = memoryKeyValue();
+    const store = await open(kv);
+    store.getState().saveReview({ cursor: 3, full: true, items: [ITEM], deleted: [] });
+    await flush();
+    expect((await open(kv)).getState().review).toEqual({ cursor: 3, items: [ITEM] });
+  });
+
+  it('D43: a snapshot saved before Step 3 loads with no review queue', async () => {
+    const kv = memoryKeyValue({
+      server: JSON.stringify({
+        state: { snapshot: fakeServerState(), lastSyncAt: AT },
+        version: SERVER_VERSION,
+      }),
+    });
+    const state = (await open(kv)).getState();
+    expect([state.snapshot, state.review]).toEqual([fakeServerState(), null]);
   });
 });

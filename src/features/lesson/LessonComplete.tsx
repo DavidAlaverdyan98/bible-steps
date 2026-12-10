@@ -27,11 +27,19 @@ export type LessonCompleteProps = {
   result: SessionResult;
   moment: MomentResult;
   reflection?: string;
+  /** Practice: "4 items strengthened" (S15). */
+  summary?: string;
   onContinue: () => void;
 };
 
 /** S09: the minutes earned, today's ring, the streak and the reflection question (R8, R10). */
-export function LessonComplete({ result, moment, reflection, onContinue }: LessonCompleteProps) {
+export function LessonComplete({
+  result,
+  moment,
+  reflection,
+  summary,
+  onContinue,
+}: LessonCompleteProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const minutes = useTodayMinutes();
@@ -55,6 +63,11 @@ export function LessonComplete({ result, moment, reflection, onContinue }: Lesso
           color="primaryText"
           align="center"
         />
+        {summary ? (
+          <Text variant="heading" align="center">
+            {summary}
+          </Text>
+        ) : null}
       </View>
       <View style={styles.today}>
         <ProgressRing minutes={minutes} goal={goal} />

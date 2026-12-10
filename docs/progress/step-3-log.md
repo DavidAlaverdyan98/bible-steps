@@ -1,13 +1,13 @@
 # Step 3 log
 
-NEXT: Task 3.4 ★ (plan first, wait for David's OK)
+NEXT: Task 3.5 ★ (plan approved together with 3.4; build it)
 
 ## Tasks
 
 - [x] 3.1 Match pairs, put events in order, fill the gap
 - [x] 3.2 Course catalog and several courses
 - [x] 3.3 One daily goal across courses
-- [ ] 3.4 Review queue and Practice ★
+- [x] 3.4 Review queue and Practice ★
 - [ ] 3.5 Lessons downloaded as packs ★
 - [ ] 3.6 Gentle reminders
 - [ ] 3.7 Level and course complete
@@ -100,3 +100,40 @@ Done. Choices made:
   to another course, by design (R9).
 - The hint ("About 4 min of Simple Bible today") appears only with two or more active courses; the
   ring, the streak and the official total still use the overall goal (R10, D14).
+
+## 3.4 Review queue and Practice ★
+
+Plan approved by David (together with 3.5). His answers are recorded as D64: sync sends the review
+queue incrementally (a cursor), a Practice result belongs to the course with the most items, and
+`lessons_catalog` gets `exercise_ids`.
+
+Done. Choices made:
+
+- **Server.** Migration `20261210120000_step3_review.sql`: `review_items` (RLS, own rows readable,
+  no client writes) and `lessons_catalog.exercise_ids`. Each change takes the user's next `rev`; a
+  removed exercise's row stays, marked `deleted`, so a phone that missed it still hears about it.
+  `sync` applies the results that weren't rejected, oldest first, deletes the items of removed
+  exercises (D17), and answers `review` (the whole queue or the changes) and
+  `state.reviewDueToday`.
+- **A Practice result must list one answer per item** (`practiceAnswers.length ===
+  exerciseCount`), or sync refuses the request (400). Its minutes come from that count (D8).
+- **A lesson's wrong IDs** count only if they are that lesson's exercises (once its list is
+  published), so a phone can't fill the queue with made-up IDs.
+- **Phone.** The `server` store keeps the official queue and its cursor; Home and Practice show it
+  plus the unsent results, with the same domain code. Signed out, the queue comes from the phone's
+  own results, so Practice works without an account too.
+- **Practice (S15)** asks each item once (no repeats at the end), weakest first, sized by D8. It
+  reuses the lesson player (a `practice` option: no Intro, no repeats, `finishPractice`), the
+  exercise view (with a header: the hero's line on the first item, then "Practice · N due today")
+  and the Complete screen (with "N items strengthened"). Leaving asks "Leave Practice?".
+- A due item whose lesson isn't on this phone (not downloaded yet, Task 3.5) is skipped and stays
+  due. "Due today" counts active courses only.
+- Home shows "Practice · N due" (a secondary button under Continue) only when N > 0.
+- After the review: a Practice answer counts once per item and only for an item due that day
+  (R19); sync refuses a result that answers an item twice.
+
+Deploy (David, after the commit): the migration on the dev project first, then the `sync` and
+`enrollment` functions (both read the new catalog column) and the catalog; the commands are in
+the report.
+
+Questions for David: none.

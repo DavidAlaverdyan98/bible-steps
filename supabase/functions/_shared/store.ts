@@ -1,5 +1,7 @@
 import type { TransactionSql } from './deps.ts';
+import type { ReviewItem, ReviewLevel } from './domain/review.ts';
 import type { CatalogLesson } from './domain/serverChecks.ts';
+import { localDate } from './domain/time.ts';
 
 /* Every SQL statement of the Edge Functions, in one place for review. The connection bypasses RLS (D55), so
    each statement that touches user data has `user_id = ${userId}`, the ID from the verified
@@ -49,8 +51,11 @@ export async function saveTimeZone(
     values (${userId}, ${change.at}, ${change.from}, ${change.to})`;
 }
 
+/** A catalog lesson with its exercise IDs (D17; empty when published before Task 3.4). */
+export type CatalogEntry = CatalogLesson & { exerciseIds: string[] };
+
 /** Not user data: every signed-in user reads the same catalog. */
-export async function readCatalog(tx: Tx): Promise<CatalogLesson[]> {
+export async function readCatalog(tx: Tx): Promise<CatalogEntry[]> {
   const rows = await tx<
     {
       lesson_id: string;
@@ -59,8 +64,9 @@ export async function readCatalog(tx: Tx): Promise<CatalogLesson[]> {
       position: number;
       est_minutes: number;
       exercise_count: number;
+      exercise_ids: string[];
     }[]
-  >`select lesson_id, course_id, level, position, est_minutes, exercise_count
+  >`select lesson_id, course_id, level, position, est_minutes, exercise_count, exercise_ids
       from public.lessons_catalog`;
   return rows.map((r) => ({
     lessonId: r.lesson_id,
@@ -69,6 +75,7 @@ export async function readCatalog(tx: Tx): Promise<CatalogLesson[]> {
     position: r.position,
     estMinutes: r.est_minutes,
     exerciseCount: r.exercise_count,
+    exerciseIds: r.exercise_ids,
   }));
 }
 
@@ -344,4 +351,90 @@ export async function saveConsent(
     update public.profiles set consent_learning_data_at = ${at}, terms_version = ${termsVersion},
       terms_accepted_at = ${at}, age_confirmed_at = ${at}
      where user_id = ${userId}`;
+}
+
+/* The review queue (R16–R20, D15, D17, D64). Each change takes the user's next `rev`; sync holds
+   the user's lock, so the numbers only grow. A removed exercise's row stays, marked deleted. */
+
+type ReviewRow = {
+  exercise_id: string;
+  course_id: string;
+  lesson_id: string;
+  level: number;
+  due_date: string;
+  deleted: boolean;
+};
+
+function toItem(r: ReviewRow): ReviewItem {
+  return {
+    exerciseId: r.exercise_id,
+    courseId: r.course_id,
+    lessonId: r.lesson_id,
+    // The table's check keeps the level between 1 and 5.
+    level: r.level as ReviewLevel,
+    dueDate: localDate(r.due_date),
+  };
+}
+
+/** The user's queue (not deleted), sorted by exercise ID. */
+export async function readReviewItems(tx: Tx, userId: string): Promise<ReviewItem[]> {
+  const rows = await tx<ReviewRow[]>`
+    select exercise_id, course_id, lesson_id, level, due_date::text as due_date, deleted
+      from public.review_items
+     where user_id = ${userId} and not deleted order by exercise_id`;
+  return rows.map(toItem);
+}
+
+/** The highest change number so far; 0 before the first item. */
+export async function readReviewRev(tx: Tx, userId: string): Promise<number> {
+  const [row] = await tx<{ rev: string | null }[]>`
+    select max(rev)::text as rev from public.review_items where user_id = ${userId}`;
+  return Number(row?.rev ?? 0);
+}
+
+export async function saveReviewItem(
+  tx: Tx,
+  userId: string,
+  item: ReviewItem,
+  rev: number,
+  now: string,
+): Promise<void> {
+  await tx`
+    insert into public.review_items
+      (user_id, exercise_id, course_id, lesson_id, level, due_date, last_reviewed_at, rev, deleted)
+    values (${userId}, ${item.exerciseId}, ${item.courseId}, ${item.lessonId}, ${item.level},
+      ${item.dueDate}, ${now}, ${rev}, false)
+    on conflict (user_id, exercise_id) do update
+      set course_id = excluded.course_id, lesson_id = excluded.lesson_id, level = excluded.level,
+          due_date = excluded.due_date, last_reviewed_at = excluded.last_reviewed_at,
+          rev = excluded.rev, deleted = false
+     where review_items.user_id = ${userId}`;
+}
+
+/** D17: the item of a removed exercise is marked deleted, so every phone hears about it. */
+export async function deleteReviewItem(
+  tx: Tx,
+  userId: string,
+  exerciseId: string,
+  rev: number,
+): Promise<void> {
+  await tx`
+    update public.review_items set deleted = true, rev = ${rev}
+     where user_id = ${userId} and exercise_id = ${exerciseId}`;
+}
+
+/** D64: what changed after a phone's cursor: items changed, and the IDs of items deleted. */
+export async function readReviewChanges(
+  tx: Tx,
+  userId: string,
+  afterRev: number,
+): Promise<{ items: ReviewItem[]; deleted: string[] }> {
+  const rows = await tx<ReviewRow[]>`
+    select exercise_id, course_id, lesson_id, level, due_date::text as due_date, deleted
+      from public.review_items
+     where user_id = ${userId} and rev > ${afterRev} order by exercise_id`;
+  return {
+    items: rows.filter((r) => !r.deleted).map(toItem),
+    deleted: rows.filter((r) => r.deleted).map((r) => r.exercise_id),
+  };
 }

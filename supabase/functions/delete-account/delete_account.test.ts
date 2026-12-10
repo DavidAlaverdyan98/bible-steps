@@ -13,6 +13,7 @@ import {
   sql,
   SUPABASE_URL,
   ANON_KEY,
+  exerciseId,
 } from '../_shared/test_support.ts';
 import { supabaseAuthenticator } from '../_shared/auth.ts';
 import { handleSync } from '../sync/handler.ts';
@@ -82,7 +83,9 @@ Deno.test({ name: 'delete-account', ...opts }, async (t) => {
 
     await t.step('R28: deleting removes the user and every row of theirs', async () => {
       const u = await newUser();
-      await ok(await handleSync(request(u.token, body([result(1)])), deps()));
+      // A wrong answer fills review_items too (Step 3).
+      const lesson = result(1, { wrong: [exerciseId(1, 1)] });
+      await ok(await handleSync(request(u.token, body([lesson])), deps()));
       // Every linked table must hold a row first, or "none left" would prove nothing for it: a new
       // table fails here until this test fills it.
       const before = await counts(u.id);

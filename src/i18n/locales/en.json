@@ -89,7 +89,9 @@
     "noCourse": "Pick a course to keep learning.",
     "seeCourses": "See courses",
     "split_one": "About {{count}} min of {{course}} today",
-    "split_other": "About {{count}} min of {{course}} today"
+    "split_other": "About {{count}} min of {{course}} today",
+    "practice_one": "Practice · {{count}} due",
+    "practice_other": "Practice · {{count}} due"
   },
   "dev": {
     "title": "Component gallery",
@@ -310,5 +312,16 @@
     "addLabel": "Add {{course}}",
     "continueLabel": "Continue {{course}}",
     "removeLabel": "Remove {{course}} from my courses"
+  },
+  "practice": {
+    "header_one": "Practice · {{count}} due today",
+    "header_other": "Practice · {{count}} due today",
+    "start": "Let's go over a few tricky ones.",
+    "strengthened_one": "{{count}} item strengthened",
+    "strengthened_other": "{{count}} items strengthened",
+    "empty": "Nothing to practise today. Nice.",
+    "close": "Close Practice",
+    "leaveTitle": "Leave Practice?",
+    "leaveBody": "This session's answers won't be saved."
   }
 }

@@ -23,7 +23,7 @@ import { useSettings } from './settings';
    the signed-in user's results count: lessons kept from another account are hidden (D63). */
 
 /** D63: the results that belong to whoever is signed in (or to nobody yet, D18). */
-function useMyResults(): SessionResult[] {
+export function useMyResults(): SessionResult[] {
   const results = useProgress((s) => s.results);
   const userId = useAccount((s) => s.userId);
   return useMemo(() => visibleTo(results, userId), [results, userId]);

@@ -3,11 +3,12 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import type { KeyValue } from '@/data/keyValue';
+import { mergeReview, type ReviewDelta, type ReviewQueue } from '@/domain/review.ts';
 import { deviceKeyValue, jsonStorage } from '@/data/storage';
 import { log } from '@/lib/log';
 
 import { reportHydration } from './hydrationErrors';
-import { ServerStateSchema, type ServerState } from './schemas';
+import { ReviewQueueSchema, ServerStateSchema, type ServerState } from './schemas';
 
 /* The last official snapshot from the sync function (R29, docs/architecture.md, "Data on the
    phone"). Home shows it plus the results not sent yet (D60). */
@@ -15,23 +16,32 @@ import { ServerStateSchema, type ServerState } from './schemas';
 /** What the sync engine is doing now; not saved. 'waiting': it failed and will try again. */
 export type SyncStatus = 'idle' | 'syncing' | 'waiting';
 
-export type ServerData = { snapshot: ServerState | null; lastSyncAt: string | null };
+export type ServerData = {
+  snapshot: ServerState | null;
+  lastSyncAt: string | null;
+  /** The official review queue and its cursor (D64); null until the first sync that sends it. */
+  review: ReviewQueue | null;
+};
 
 export type Server = ServerData & {
   status: SyncStatus;
   /** Saves the official state of a successful sync and when it arrived. */
   saveSnapshot: (snapshot: ServerState, at: string) => void;
+  /** Applies the review part of a sync reply (D64). */
+  saveReview: (delta: ReviewDelta) => void;
   setStatus: (status: SyncStatus) => void;
   /** Sign-out: the next account starts without this one's numbers. */
   resetAll: () => void;
 };
 
 export const SERVER_VERSION = 1;
-const EMPTY: ServerData = { snapshot: null, lastSyncAt: null };
+const EMPTY: ServerData = { snapshot: null, lastSyncAt: null, review: null };
 
 const ServerDataSchema = z.object({
   snapshot: ServerStateSchema.nullable(),
   lastSyncAt: z.iso.datetime().nullable(),
+  /** Missing in data saved before Step 3. */
+  review: ReviewQueueSchema.nullable().default(null),
 });
 
 /** D43: a saved snapshot that fails the check is dropped; the next sync brings a new one. */
@@ -48,10 +58,11 @@ export function mergeServer(saved: unknown, current: Server): Server {
 export function createServerStore(kv: KeyValue) {
   return create<Server>()(
     persist(
-      (set) => ({
+      (set, get) => ({
         ...EMPTY,
         status: 'idle',
         saveSnapshot: (snapshot, at) => set({ snapshot, lastSyncAt: at }),
+        saveReview: (delta) => set({ review: mergeReview(get().review, delta) }),
         setStatus: (status) => set({ status }),
         resetAll: () => set({ ...EMPTY, status: 'idle' }),
       }),
@@ -60,7 +71,7 @@ export function createServerStore(kv: KeyValue) {
         onRehydrateStorage: reportHydration('server'),
         version: SERVER_VERSION,
         storage: jsonStorage<ServerData>(kv),
-        partialize: ({ snapshot, lastSyncAt }) => ({ snapshot, lastSyncAt }),
+        partialize: ({ snapshot, lastSyncAt, review }) => ({ snapshot, lastSyncAt, review }),
         merge: mergeServer,
       },
     ),

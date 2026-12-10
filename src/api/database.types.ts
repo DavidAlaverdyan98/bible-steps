@@ -119,6 +119,7 @@ export type Database = {
           course_id: string;
           est_minutes: number;
           exercise_count: number;
+          exercise_ids: string[];
           lesson_id: string;
           level: number;
           position: number;
@@ -130,6 +131,7 @@ export type Database = {
           course_id: string;
           est_minutes: number;
           exercise_count: number;
+          exercise_ids?: string[];
           lesson_id: string;
           level: number;
           position: number;
@@ -140,6 +142,7 @@ export type Database = {
           course_id?: string;
           est_minutes?: number;
           exercise_count?: number;
+          exercise_ids?: string[];
           lesson_id?: string;
           level?: number;
           position?: number;
@@ -184,6 +187,43 @@ export type Database = {
           time_zone?: string | null;
           time_zone_changed_at?: string | null;
           ui_language?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      review_items: {
+        Row: {
+          course_id: string;
+          deleted: boolean;
+          due_date: string;
+          exercise_id: string;
+          last_reviewed_at: string;
+          lesson_id: string;
+          level: number;
+          rev: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          course_id: string;
+          deleted?: boolean;
+          due_date: string;
+          exercise_id: string;
+          last_reviewed_at: string;
+          lesson_id: string;
+          level: number;
+          rev: number;
+          user_id: string;
+        };
+        Update: {
+          course_id?: string;
+          deleted?: boolean;
+          due_date?: string;
+          exercise_id?: string;
+          last_reviewed_at?: string;
+          lesson_id?: string;
+          level?: number;
+          rev?: number;
           user_id?: string;
         };
         Relationships: [];

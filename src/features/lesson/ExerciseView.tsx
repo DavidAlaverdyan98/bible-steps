@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -27,6 +27,10 @@ export type ExerciseViewProps = {
   onCheck: (response: Response) => void;
   onContinue: () => void;
   onClose: () => void;
+  /** Above the question: Practice's hero line and "Practice · 12 due today" (S15). */
+  header?: ReactNode;
+  /** The × button's label; "Close the lesson" when not given. */
+  closeLabel?: string;
 };
 
 /** S07 with the S08 sheet, for all five types (R15). Give it a new `key` per exercise. */
@@ -38,6 +42,8 @@ export function ExerciseView({
   onCheck,
   onContinue,
   onClose,
+  header,
+  closeLabel,
 }: ExerciseViewProps) {
   const { t } = useTranslation();
   const { exercise, order } = stage;
@@ -119,11 +125,12 @@ export function ExerciseView({
         }
       >
         <View style={styles.topBar}>
-          <IconButton icon="close" label={t('lesson.closeLesson')} onPress={onClose} />
+          <IconButton icon="close" label={closeLabel ?? t('lesson.closeLesson')} onPress={onClose} />
           <View style={styles.bar}>
             <ProgressBar done={progress.done} total={progress.total} />
           </View>
         </View>
+        {header}
         <Text variant="prompt" accessibilityRole="header">
           {questionOf(exercise, labels)}
         </Text>

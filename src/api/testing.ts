@@ -1,4 +1,5 @@
 import { dailyActivity } from '@/domain/dailyGoal.ts';
+import { applyResult, type ReviewDelta, type ReviewItem } from '@/domain/review.ts';
 import { computeStreak } from '@/domain/streak.ts';
 import { localDate, type LocalDate } from '@/domain/time.ts';
 import { err, ok, type Result } from '@/lib/result';
@@ -7,7 +8,8 @@ import type { ServerState } from '@/state/schemas';
 import type { ApiError, Backend, ResultPayload, SyncReply, SyncRequest } from './backend';
 
 /* A fake sync function for tests. Like the real one it remembers each verdict (D13), counts
-   accepted minutes per day and replays the streak with the domain code. Tests can take it
+   accepted minutes per day, replays the streak and keeps the review queue (with change numbers,
+   D64) with the domain code. Tests can take it
    offline, make it fail, hold a reply, or decide verdicts. */
 
 type Status = 'accepted' | 'progress_only' | 'rejected';
@@ -34,6 +36,17 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
     goal: 10,
   };
   let waiting: (() => void)[] = [];
+  let queue: ReviewItem[] = [];
+  let rev = 0;
+  const changedAt = new Map<string, number>();
+
+  function review(cursor: number | undefined): ReviewDelta {
+    if (cursor === undefined || cursor > rev) {
+      return { cursor: rev, full: true, items: queue, deleted: [] };
+    }
+    const items = queue.filter((i) => (changedAt.get(i.exerciseId) ?? 0) > cursor);
+    return { cursor: rev, full: false, items, deleted: [] };
+  }
 
   function state(): ServerState {
     const accepted = [...verdicts.values()]
@@ -86,6 +99,15 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
     if (status !== 'rejected' && r.lessonId) {
       completed.set(r.courseId, (completed.get(r.courseId) ?? new Set()).add(r.lessonId));
     }
+    if (status !== 'rejected') {
+      const before = new Map(queue.map((i) => [i.exerciseId, i]));
+      queue = applyResult(queue, { ...r, localDate: localDate(r.localDate) });
+      for (const i of queue) {
+        if (JSON.stringify(before.get(i.exerciseId)) !== JSON.stringify(i)) {
+          changedAt.set(i.exerciseId, ++rev);
+        }
+      }
+    }
     return v;
   }
 
@@ -95,7 +117,8 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
       if (control.hold) await new Promise<void>((resolve) => waiting.push(resolve));
       const failure = control.failures.shift();
       if (failure) return err(failure);
-      const reply = { verdicts: request.results.map(judge), state: state() };
+      const verdictsOut = request.results.map(judge);
+      const reply = { verdicts: verdictsOut, review: review(request.reviewCursor), state: state() };
       if (control.loseNextReply) {
         control.loseNextReply = false;
         return err({ kind: 'offline' });

@@ -8,11 +8,17 @@ import {
   type Flag,
   type ResultToJudge,
 } from '../_shared/domain/serverChecks.ts';
+import {
+  applyResult,
+  dueItems,
+  removedExercises,
+  type ReviewItem,
+} from '../_shared/domain/review.ts';
 import { computeStreak, type DayRecord } from '../_shared/domain/streak.ts';
 import { addDays, localDate, localDateFor, type LocalDate } from '../_shared/domain/time.ts';
 import { applyTimeZoneReport } from '../_shared/domain/timeZone.ts';
 import { highestUnlockedId } from '../_shared/domain/unlock.ts';
-import type { SyncRequest, SyncResponse, VerdictOut } from './schema.ts';
+import type { ReviewOut, SyncRequest, SyncResponse, VerdictOut } from './schema.ts';
 import * as store from '../_shared/store.ts';
 
 /* One sync, inside one transaction locked on the user (docs/architecture.md, "Sync API"). */
@@ -145,7 +151,33 @@ export async function runSync(
     });
   }
 
-  // 5. Enrollment points at the highest unlocked lesson (D16, D41).
+  // 5. The review queue (R16–R18, D11, D15, D17): every result that wasn't rejected, oldest first.
+  const before = await store.readReviewItems(tx, userId);
+  let queue: ReviewItem[] = before;
+  const exercisesOf = new Map(catalog.map((l) => [l.lessonId, new Set(l.exerciseIds)]));
+  for (const { clientResultId, verdict } of judged.value) {
+    const p = payloadById.get(clientResultId);
+    if (!p || verdict.status === 'rejected') continue;
+    // Only exercises of that lesson, once its list is published (D17).
+    const listed = p.lessonId === null ? undefined : exercisesOf.get(p.lessonId);
+    const wrong =
+      listed && listed.size > 0
+        ? p.wrongExerciseIds.filter((id) => listed.has(id))
+        : p.wrongExerciseIds;
+    queue = applyResult(queue, {
+      kind: p.kind,
+      courseId: p.courseId,
+      lessonId: p.lessonId,
+      localDate: verdict.localDate,
+      wrongExerciseIds: wrong,
+      practiceAnswers: p.practiceAnswers,
+    });
+  }
+  const removed = new Set(removedExercises(queue, catalog));
+  queue = queue.filter((i) => !removed.has(i.exerciseId));
+  const review = await saveReview(tx, userId, before, queue, removed, now, request.reviewCursor);
+
+  // 6. Enrollment points at the highest unlocked lesson (D16, D41).
   for (const courseId of touchedCourses) {
     const ordered = catalog
       .filter((l) => l.courseId === courseId)
@@ -156,7 +188,7 @@ export async function runSync(
     if (current) await store.saveEnrollment(tx, userId, courseId, current, now);
   }
 
-  // 6. Rebuild the touched days (D1, D49, D53) and replay the streak (D4).
+  // 7. Rebuild the touched days (D1, D49, D53) and replay the streak (D4).
   const days = new Map((await store.readDays(tx, userId)).map((d) => [d.date, d]));
   if (touchedDates.size > 0) {
     // Each recorded day is a goal "change" on that date; today always uses the current goal.
@@ -196,17 +228,19 @@ export async function runSync(
   if (!replay.ok) return { ok: false, status: 500, code: 'internal', message: 'Try again later.' };
   await store.saveStreak(tx, userId, replay.value, now);
 
-  // 7. The official state.
+  // 8. The official state.
   const enrollments = await store.readEnrollments(tx, userId);
   const todayRow = days.get(today);
   const todayMinutes = todayRow?.minutes ?? 0;
   const firstShown = addDays(today, -(STATE_DAYS - 1));
+  const activeCourses = new Set(enrollments.filter((e) => e.active).map((e) => e.courseId));
   return {
     ok: true,
     response: {
       verdicts: request.results
         .map((r) => storedById.get(r.clientResultId) ?? newVerdicts.get(r.clientResultId))
         .filter((v, i, all): v is VerdictOut => v !== undefined && all.indexOf(v) === i),
+      review,
       state: {
         serverTime: now,
         timeZone,
@@ -230,7 +264,48 @@ export async function runSync(
             ),
           ].sort(),
         })),
+        reviewDueToday: dueItems(queue, today).filter((i) => activeCourses.has(i.courseId)).length,
       },
     },
   };
+}
+
+const sameItem = (a: ReviewItem, b: ReviewItem) =>
+  a.level === b.level &&
+  a.dueDate === b.dueDate &&
+  a.courseId === b.courseId &&
+  a.lessonId === b.lessonId;
+
+/**
+ * Writes what changed in the queue, each change with the next number, and answers the phone (D64):
+ * the whole queue without a cursor (or with one the server never gave), else only the changes
+ * after it.
+ */
+async function saveReview(
+  tx: TransactionSql,
+  userId: string,
+  before: readonly ReviewItem[],
+  after: readonly ReviewItem[],
+  removed: ReadonlySet<string>,
+  now: string,
+  cursor: number | undefined,
+): Promise<ReviewOut> {
+  const old = new Map(before.map((i) => [i.exerciseId, i]));
+  let rev = await store.readReviewRev(tx, userId);
+  for (const item of after) {
+    const was = old.get(item.exerciseId);
+    if (was && sameItem(was, item)) continue;
+    rev += 1;
+    await store.saveReviewItem(tx, userId, item, rev, now);
+  }
+  for (const exerciseId of removed) {
+    // Only rows that exist: an item added and removed in this same sync was never written.
+    if (!old.has(exerciseId)) continue;
+    rev += 1;
+    await store.deleteReviewItem(tx, userId, exerciseId, rev);
+  }
+  if (cursor === undefined || cursor > rev) {
+    return { cursor: rev, full: true, items: [...after], deleted: [] };
+  }
+  return { cursor: rev, full: false, ...(await store.readReviewChanges(tx, userId, cursor)) };
 }

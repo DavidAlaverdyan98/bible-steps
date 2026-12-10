@@ -26,20 +26,26 @@ const authenticate = supabaseAuthenticator(SUPABASE_URL, ANON_KEY);
 export const NOW = '2027-01-20T12:00:00.000Z';
 export const COURSE = 'fn-test';
 export const lessonId = (n: number) => `ft-1-${String(n).padStart(2, '0')}`;
+/** Exercise `e` (1–6) of lesson `n`. */
+export const exerciseId = (n: number, e: number) => `${lessonId(n)}-e${e}`;
+const EXERCISES = [1, 2, 3, 4, 5, 6];
 
 /** Deps with a fixed clock (or a moving one). */
 export function deps(now: string | (() => string) = NOW): SyncDeps {
   return { now: () => new Date(typeof now === 'string' ? now : now()), authenticate, sql };
 }
 
-/** Twelve lessons of 4 minutes and 6 exercises in a test course. */
+/** Twelve lessons of 4 minutes and 6 exercises (with their IDs, D17) in a test course. */
 export async function seedCatalog(): Promise<void> {
   for (let n = 1; n <= 12; n++) {
+    const ids = EXERCISES.map((e) => exerciseId(n, e));
     await sql`
       insert into public.lessons_catalog
-        (lesson_id, course_id, level, position, est_minutes, exercise_count, version, status)
-      values (${lessonId(n)}, ${COURSE}, 1, ${n}, 4, 6, 1, 'approved')
-      on conflict (lesson_id) do update set est_minutes = 4, exercise_count = 6`;
+        (lesson_id, course_id, level, position, est_minutes, exercise_count, exercise_ids, version,
+         status)
+      values (${lessonId(n)}, ${COURSE}, 1, ${n}, 4, 6, ${ids}::text[], 1, 'approved')
+      on conflict (lesson_id) do update
+        set est_minutes = 4, exercise_count = 6, exercise_ids = excluded.exercise_ids`;
   }
 }
 
@@ -82,7 +88,13 @@ const minutesBefore = (iso: string, minutes: number) =>
 /** A lesson result finished `minutesAgo` before `now`, after `seconds` of work. */
 export function result(
   n: number,
-  opts: { minutesAgo?: number; seconds?: number; now?: string; id?: string } = {},
+  opts: {
+    minutesAgo?: number;
+    seconds?: number;
+    now?: string;
+    id?: string;
+    wrong?: string[];
+  } = {},
 ): ResultPayload {
   const finishedAt = minutesBefore(opts.now ?? NOW, opts.minutesAgo ?? 10);
   return {
@@ -98,8 +110,34 @@ export function result(
     estMinutes: 4,
     exerciseCount: 6,
     mistakes: 1,
-    wrongExerciseIds: [],
+    wrongExerciseIds: opts.wrong ?? [],
     isRepeat: false,
+  };
+}
+
+/** A Practice session (R19) with these answers, finished 10 minutes before `now`. */
+export function practice(
+  answers: { exerciseId: string; correct: boolean }[],
+  opts: { now?: string; seconds?: number } = {},
+): ResultPayload {
+  const finishedAt = minutesBefore(opts.now ?? NOW, 10);
+  const wrong = answers.filter((a) => !a.correct).map((a) => a.exerciseId);
+  return {
+    clientResultId: crypto.randomUUID(),
+    kind: 'practice',
+    courseId: COURSE,
+    lessonId: null,
+    lang: 'en',
+    startedAt: new Date(Date.parse(finishedAt) - (opts.seconds ?? 120) * 1000).toISOString(),
+    finishedAt,
+    timeZone: 'Asia/Yerevan',
+    localDate: finishedAt.slice(0, 10),
+    estMinutes: Math.ceil(answers.length / 3),
+    exerciseCount: answers.length,
+    mistakes: wrong.length,
+    wrongExerciseIds: wrong,
+    isRepeat: false,
+    practiceAnswers: answers,
   };
 }
 
@@ -113,10 +151,15 @@ export function request(token: string | null, body: unknown): Request {
   });
 }
 
-export const body = (results: ResultPayload[], timeZone = 'Asia/Yerevan') => ({
+export const body = (
+  results: ResultPayload[],
+  timeZone = 'Asia/Yerevan',
+  reviewCursor?: number,
+) => ({
   timeZone,
   appVersion: '1.0.0',
   results,
+  ...(reviewCursor === undefined ? {} : { reviewCursor }),
 });
 
 export async function ok(res: Response): Promise<SyncResponse> {

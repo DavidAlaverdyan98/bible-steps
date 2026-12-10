@@ -79,14 +79,14 @@ select is(
   'R28: the other user''s rows are untouched'
 );
 
--- The 6 user tables are exactly the ones that reference auth.users with ON DELETE CASCADE.
+-- The 7 user tables (Step 3 adds review_items) are exactly the ones that reference auth.users with ON DELETE CASCADE.
 select is(
   (select array_agg(c.conrelid::regclass::text order by c.conrelid::regclass::text)
      from pg_constraint c
     where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.confdeltype = 'c'
       and c.connamespace = 'public'::regnamespace),
-  array['course_enrollment', 'daily_activity', 'lesson_results', 'profiles', 'streaks',
-        'time_zone_changes'],
+  array['course_enrollment', 'daily_activity', 'lesson_results', 'profiles', 'review_items',
+        'streaks', 'time_zone_changes'],
   'R28: every user table cascades from auth.users'
 );
 

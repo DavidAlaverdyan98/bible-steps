@@ -75,6 +75,36 @@ async function setup(opts: { consent?: boolean } = {}) {
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('sync engine', () => {
+  it('D64: the first sync gets the whole review queue, later ones only what changed', async () => {
+    const { stores, fake, engine, finish } = await setup();
+    finish('3b2c7a8e-0000-4000-8000-00000000000a', { wrongExerciseIds: ['sb-1-01-e2'] });
+    await engine.syncNow();
+    expect(fake.control.requests[0]?.reviewCursor).toBeUndefined();
+    expect(stores.server.getState().review).toEqual({
+      cursor: 1,
+      items: [
+        {
+          exerciseId: 'sb-1-01-e2',
+          courseId: 'simple-bible',
+          lessonId: 'sb-1-01',
+          level: 1,
+          dueDate: '2027-01-12',
+        },
+      ],
+    });
+    finish('3b2c7a8e-0000-4000-8000-00000000000b', {
+      lessonId: 'sb-1-02',
+      wrongExerciseIds: ['sb-1-02-e1'],
+    });
+    await engine.syncNow();
+    expect(fake.control.requests[1]?.reviewCursor).toBe(1);
+    expect(stores.server.getState().review?.items.map((i) => i.exerciseId)).toEqual([
+      'sb-1-01-e2',
+      'sb-1-02-e1',
+    ]);
+    expect(stores.server.getState().review?.cursor).toBe(2);
+  });
+
   it('R29, R31: offline, a lesson waits; back online it is accepted and the snapshot saved', async () => {
     const { stores, fake, clock, engine, finish, syncOf } = await setup();
     finish('a');

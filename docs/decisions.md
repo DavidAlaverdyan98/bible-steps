@@ -319,6 +319,34 @@ unsent lessons (D59). Only Cancel on a
 brand-new account (D58) keeps the lessons made before it. Sign-out (D59) and deleting the account
 (R28) clear everything, other accounts' lessons included.
 
+**D64 — The review queue on the phone (R16–R20, D17, D60)** · `CONFIRMED` (Dec 10, 2026)
+The server keeps the official queue (`review_items`); the phone needs the items to start
+Practice offline, so `sync` sends them, incrementally:
+
+- Each change to a user's item (added, moved, deleted) takes the user's next change number
+  (`rev`). The phone sends the last number it has as `reviewCursor`. Without one (first sync,
+  or after sign-out), or with one the server never gave, the reply has the whole queue
+  (`full: true`); otherwise only the items changed after the cursor and the IDs of deleted ones.
+  A deleted item's row stays on the server, marked `deleted`, so a phone that missed the change
+  still hears about it.
+- The phone shows the official queue plus its results not judged yet, applied in the order they
+  were finished, with the same `src/domain/review.ts` code (as D60 does for minutes). Without an
+  account the queue comes from the phone's own results.
+- Results `accepted` or `progress_only` change the queue; `rejected` ones don't (D11). A
+  lesson's wrong IDs count only if they belong to that lesson, once its list is published.
+- **Exercise lists (D17).** `lessons_catalog.exercise_ids` lists each lesson's exercises, written
+  by `catalog:publish`. An item is deleted when its lesson leaves the catalog, or when its lesson
+  has a list and no lesson lists the exercise. Rows published before the column have `'{}'` and
+  delete nothing until the next publish.
+- **Practice's course.** A session can mix courses, but a result names one: the course with the
+  most items in the session; ties go to the first item's course.
+- **Practice asks each item once** (no repeats at the end, unlike D26); its result lists one answer
+  per item (`practiceAnswers`, as many as `exerciseCount`, each ID once, checked by `sync`).
+  An answer moves only an item due that day (R19); one already moved (e.g. practised on the other
+  phone first) stays as it is. A due item whose
+  exercise isn't on the phone (its lesson not downloaded) is skipped and stays due.
+- **Due today** (R20) counts items of active courses only; a removed course's items stay queued.
+
 ## Friends and challenges
 
 **D19 — Usernames (R37)** · `DEFAULT`

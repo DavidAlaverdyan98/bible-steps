@@ -39,7 +39,9 @@ function finishedToday(count: number) {
 
 async function home() {
   const onOpenLesson = jest.fn();
-  await render(<HomeScreen onOpenLesson={onOpenLesson} onOpenCourses={() => {}} />);
+  await render(
+    <HomeScreen onOpenLesson={onOpenLesson} onOpenPractice={() => {}} onOpenCourses={() => {}} />,
+  );
   return onOpenLesson;
 }
 
@@ -139,7 +141,12 @@ describe('Home', () => {
       return Promise.resolve();
     });
     await render(
-      <HomeScreen onOpenLesson={jest.fn()} onOpenCourses={() => {}} onRefresh={onRefresh} />,
+      <HomeScreen
+        onOpenLesson={jest.fn()}
+        onOpenPractice={() => {}}
+        onOpenCourses={() => {}}
+        onRefresh={onRefresh}
+      />,
     );
     await fireEvent(screen.getByLabelText('0 of 10 min today'), 'refresh');
     expect(onRefresh).toHaveBeenCalledTimes(1);

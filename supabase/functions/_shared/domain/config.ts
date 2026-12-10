@@ -51,3 +51,12 @@ export const MIN_ACCOUNT_AGE = 16;
 export const TERMS_VERSION = '2026-12-09';
 /** D60: synced results kept on the phone, in days; the server keeps them all. */
 export const KEEP_SYNCED_DAYS = 60;
+
+/* Review and Practice (R16–R20, D8, D15). */
+
+/** R18: days until an item at level 1, 2, 3, 4 or 5 comes due again. */
+export const REVIEW_INTERVAL_DAYS = [1, 3, 7, 14, 30] as const;
+/** R17: the highest strength level. */
+export const REVIEW_MAX_LEVEL = 5;
+/** D8: the smallest Practice session (also the size once the goal is met). */
+export const PRACTICE_MIN_ITEMS = 6;

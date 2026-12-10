@@ -9,6 +9,7 @@ import {
   useCurrentCourseId,
   useGoalSplit,
 } from '@/state/course';
+import { useDueItems } from '@/state/review';
 import {
   useContentLanguage,
   useFirstDay,
@@ -31,13 +32,16 @@ import { CourseSwitcher } from './CourseSwitcher';
 import { StoneSheet } from './StoneSheet';
 import { TodayCard } from './TodayCard';
 
-/** S04: the course, the streak, today's ring, Continue and the path (R4, R8, R9, R10). */
+/** S04: the course, the streak, today's ring, Continue, Practice and the path (R4, R8–R10, R20). */
 export function HomeScreen({
   onOpenLesson,
   onOpenCourses,
+  onOpenPractice,
   onRefresh,
 }: {
   onOpenLesson: (lessonId: string) => void;
+  /** S15, shown only when items are due today (R20). */
+  onOpenPractice: () => void;
   /** The Courses tab (S14). */
   onOpenCourses: () => void;
   /** Signed in: pull down to sync now (docs/architecture.md, "The phone's sync engine"). */
@@ -54,6 +58,7 @@ export function HomeScreen({
   const goal = useTodayGoal();
   const streak = useStreak();
   const firstDay = useFirstDay();
+  const due = useDueItems().length;
   const [refreshing, setRefreshing] = useState(false);
   const refresh = onRefresh
     ? {
@@ -129,6 +134,15 @@ export function HomeScreen({
             </Text>
           </Card>
         )}
+        {due > 0 ? (
+          <Button
+            label={t('home.practice', { count: due })}
+            icon="barbell-outline"
+            variant="secondary"
+            onPress={onOpenPractice}
+            fullWidth
+          />
+        ) : null}
         {course ? (
           <CoursePath course={course} lang={lang} lessons={lessons} onStone={setStone} />
         ) : null}

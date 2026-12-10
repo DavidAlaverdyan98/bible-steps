@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
 
-import type { LessonEntry } from '@/content/loader';
 import type { Response } from '@/domain/grading.ts';
 import {
   answer,
   currentExercise,
   finish,
+  finishPractice,
   next,
   progress,
   start,
@@ -14,7 +14,7 @@ import {
 } from '@/domain/lessonSession.ts';
 import { visibleTo } from '@/domain/ownership.ts';
 import { displayOrder, type Random } from '@/domain/shuffle.ts';
-import type { Exercise, SessionResult } from '@/domain/types.ts';
+import type { Exercise, SessionLesson, SessionResult } from '@/domain/types.ts';
 import { deviceTimeZone, now } from '@/lib/clock';
 import { newId } from '@/lib/ids';
 import { log } from '@/lib/log';
@@ -22,8 +22,9 @@ import { moments as appMoments, type MomentResult, type Moments } from '@/lib/mo
 import { useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 
-/* One lesson from Intro to Complete (R8, R15, R16, D26). The session lives only in this hook's
-   state: leaving the screen drops it, so nothing is saved (D31). */
+/* One lesson from Intro to Complete (R8, R15, R16, D26), or one Practice session (R19, D8): no
+   Intro, no repeats, and a `practice` result. The session lives only in this hook's state: leaving
+   the screen drops it, so nothing is saved (D31). */
 
 export type Checked = { feedback: Feedback; moment: MomentResult };
 
@@ -40,7 +41,12 @@ export type PlayerStage =
   | { name: 'complete'; result: SessionResult; moment: MomentResult }
   | { name: 'failed' };
 
-export type PlayerOptions = { random?: Random; moments?: Moments };
+export type PlayerOptions = {
+  random?: Random;
+  moments?: Moments;
+  /** A Practice session, saved under this course (D64); it starts at once. */
+  practice?: { courseId: string };
+};
 
 function exerciseStage(session: SessionState, random: Random): PlayerStage {
   const exercise = currentExercise(session);
@@ -54,10 +60,18 @@ function exerciseStage(session: SessionState, random: Random): PlayerStage {
   };
 }
 
-export function useLessonPlayer(entry: LessonEntry, options: PlayerOptions = {}) {
+function startStage(lesson: SessionLesson, practice: boolean, random: Random): PlayerStage {
+  const started = start(lesson, now().toISOString(), practice ? { maxRepeats: 0 } : {});
+  return started.ok ? exerciseStage(started.value, random) : { name: 'failed' };
+}
+
+export function useLessonPlayer(entry: { lesson: SessionLesson }, options: PlayerOptions = {}) {
   const random = options.random ?? Math.random;
   const moments = options.moments ?? appMoments;
-  const [stage, setStage] = useState<PlayerStage>({ name: 'intro' });
+  const practice = options.practice;
+  const [stage, setStage] = useState<PlayerStage>(() =>
+    practice ? startStage(entry.lesson, true, random) : { name: 'intro' },
+  );
   // Handlers read the latest stage from here, so a quick double tap can't act twice (or save twice).
   const current = useRef<PlayerStage>(stage);
   const update = (next: PlayerStage) => {
@@ -67,8 +81,7 @@ export function useLessonPlayer(entry: LessonEntry, options: PlayerOptions = {})
 
   const begin = () => {
     if (current.current.name !== 'intro') return;
-    const started = start(entry.lesson, now().toISOString());
-    update(started.ok ? exerciseStage(started.value, random) : { name: 'failed' });
+    update(startStage(entry.lesson, false, random));
   };
 
   /** Check: the answer in lesson-file indices (D33). */
@@ -93,16 +106,19 @@ export function useLessonPlayer(entry: LessonEntry, options: PlayerOptions = {})
     if (!n.ok) return;
     if (n.value.phase !== 'complete') return update(exerciseStage(n.value, random));
     const lesson = entry.lesson;
-    // D9, D63: only this user's lessons count; one kept from another account doesn't.
-    const isRepeat = visibleTo(useProgress.getState().results, useAccount.getState().userId).some(
-      (r) => r.courseId === lesson.course && r.lessonId === lesson.id,
-    );
-    const done = finish(n.value, {
+    const input = {
       finishedAt: now().toISOString(),
       clientResultId: newId(),
       timeZone: deviceTimeZone(),
-      isRepeat,
-    });
+    };
+    // D9, D63: only this user's lessons count; one kept from another account doesn't.
+    const isRepeat = () =>
+      visibleTo(useProgress.getState().results, useAccount.getState().userId).some(
+        (r) => r.courseId === lesson.course && r.lessonId === lesson.id,
+      );
+    const done = practice
+      ? finishPractice(n.value, { ...input, courseId: practice.courseId })
+      : finish(n.value, { ...input, isRepeat: isRepeat() });
     if (!done.ok) {
       log.warn(`Finishing the lesson failed: ${done.error.kind}`);
       return update({ name: 'failed' });

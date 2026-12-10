@@ -5,6 +5,7 @@ import {
   answer,
   currentExercise,
   finish,
+  finishPractice,
   next,
   progress,
   start,
@@ -232,5 +233,70 @@ describe('lesson session', () => {
         },
       ),
     );
+  });
+});
+
+describe('Practice session', () => {
+  function practice(count: number): SessionState {
+    const r = start(lesson(count), '2027-01-11T21:26:00Z', { maxRepeats: 0 });
+    if (!r.ok) throw new Error('start failed');
+    return r.value;
+  }
+  const practiceInput = {
+    finishedAt: '2027-01-11T21:30:00Z',
+    clientResultId: '3b2c7a8e-0000-4000-8000-000000000002',
+    timeZone: 'Asia/Yerevan',
+    courseId: 'fake-course',
+  };
+
+  it('R19: in Practice a wrong item is not asked again at the end', () => {
+    let s = practice(2);
+    const first = step(s, WRONG);
+    expect(first.feedback.willRepeat).toBe(false);
+    s = step(first.state, RIGHT).state;
+    expect(s.phase).toBe('complete');
+    expect(progress(s)).toEqual({ done: 2, total: 2 });
+  });
+
+  it('R17, D8: the result has one answer per item and minutes = items ÷ 3, rounded up', () => {
+    let s = practice(4);
+    s = step(s, RIGHT).state;
+    s = step(s, WRONG).state;
+    s = step(s, RIGHT).state;
+    s = step(s, RIGHT).state;
+    const r = finishPractice(s, practiceInput);
+    expect(r).toEqual({
+      ok: true,
+      value: {
+        clientResultId: practiceInput.clientResultId,
+        kind: 'practice',
+        courseId: 'fake-course',
+        lessonId: null,
+        lang: 'en',
+        startedAt: '2027-01-11T21:26:00Z',
+        finishedAt: practiceInput.finishedAt,
+        timeZone: 'Asia/Yerevan',
+        localDate: '2027-01-12',
+        estMinutes: 2,
+        exerciseCount: 4,
+        mistakes: 1,
+        wrongExerciseIds: ['x-1-01-e2'],
+        isRepeat: false,
+        practiceAnswers: [
+          { exerciseId: 'x-1-01-e1', correct: true },
+          { exerciseId: 'x-1-01-e2', correct: false },
+          { exerciseId: 'x-1-01-e3', correct: true },
+          { exerciseId: 'x-1-01-e4', correct: true },
+        ],
+        sync: 'local',
+      },
+    });
+  });
+
+  it('R19: an unfinished Practice session saves nothing', () => {
+    expect(finishPractice(practice(2), practiceInput)).toEqual({
+      ok: false,
+      error: { kind: 'wrong-phase', action: 'finish', phase: 'answering' },
+    });
   });
 });

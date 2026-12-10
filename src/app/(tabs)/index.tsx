@@ -13,6 +13,7 @@ export default function HomeTab() {
         router.push({ pathname: '/lesson/[lessonId]', params: { lessonId } })
       }
       onOpenCourses={() => router.navigate('/courses')}
+      onOpenPractice={() => router.push('/practice')}
       onRefresh={sync ? () => sync.syncNow() : undefined}
     />
   );

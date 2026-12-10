@@ -13,6 +13,7 @@ const row = (overrides: Partial<CatalogRow> = {}): CatalogRow => ({
   position: 1,
   est_minutes: 4,
   exercise_count: 5,
+  exercise_ids: ['fc-1-01-e1', 'fc-1-01-e2', 'fc-1-01-e3', 'fc-1-01-e4', 'fc-1-01-e5'],
   version: 1,
   status: 'draft',
   ...overrides,
@@ -86,6 +87,27 @@ describe('catalogRows', () => {
       ['fc-1-01', 'draft'],
       ['fc-1-02', 'draft'],
     ]);
+  });
+});
+
+describe('catalog exercise IDs', () => {
+  it('D17: each row lists its exercise IDs; the languages must have the same ones', () => {
+    const other = fakeExercises('fc-1-01').map((e, i) =>
+      i === 0 ? { ...e, id: 'fc-1-01-e9' } : e,
+    );
+    expect(catalogRows([lesson(), lesson({ lang: 'hy', exercises: other })], 'local')).toEqual({
+      ok: false,
+      errors: ['fc-1-01: en and hy differ in exercise IDs'],
+    });
+  });
+
+  it('D17: a row published without exercise IDs is changed to list them', () => {
+    const { exercise_ids: _ids, ...old } = row();
+    const changes = catalogChanges(
+      [row()],
+      [old, { ...row({ lesson_id: 'fc-1-02' }), exercise_ids: null }],
+    );
+    expect(changes.changed).toEqual([{ row: row(), fields: ['exercise_ids 0 → 5'] }]);
   });
 });
 
