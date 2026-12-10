@@ -168,3 +168,11 @@ Done. Choices made:
 - There is no level 2 in `content/` yet, so a real build has 0 packs; the phone checks wait for it.
 
 Questions for David: none.
+
+## After 3.5
+
+- David decided (Dec 10, 2026): Practice minutes keep D10's checks only; whether they need
+  stronger ones before friends and challenges ship is open question O14 (Step 4).
+- The skills installer had installed vercel-react-native-skills for every agent (about 50 tool
+  folders, `skills/`, `data/`, `skills-lock.json`); all removed. David reinstalls it for Claude Code
+  only, in `.claude/skills/`.
