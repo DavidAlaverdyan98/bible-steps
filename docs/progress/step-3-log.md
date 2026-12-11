@@ -1,6 +1,6 @@
 # Step 3 log
 
-NEXT: Task 3.11 Sounds and the game-feel pass, when David's sound files are in assets/sounds/. Waiting on David: the Armenian report (3.8), the device checklist (3.9, now with the hero in section 11)
+NEXT: Task 3.11 Sounds and the game-feel pass, when David's sound files are in assets/sounds/. Waiting on David: the device checklist (3.9, now with the hero in section 11)
 
 ## Tasks
 
@@ -11,7 +11,7 @@ NEXT: Task 3.11 Sounds and the game-feel pass, when David's sound files are in a
 - [x] 3.5 Lessons downloaded as packs ★
 - [x] 3.6 Gentle reminders
 - [x] 3.7 Level and course complete
-- [ ] 3.8 Armenian and English, complete (built; ticked once David has checked the Armenian)
+- [x] 3.8 Armenian and English, complete
 - [ ] 3.9 Polish, accessibility and speed (checklist and speed readout built; waiting for the phone checks)
 - [ ] 3.10 The animated hero (built in code; waiting for the phone checks)
 - [ ] 3.11 Sounds and the game-feel pass
@@ -256,6 +256,18 @@ Done, except David's check of the Armenian. Choices made:
   (content-format).
 
 Questions for David: please check the report and mark rows `checked` or write corrections.
+
+**Armenian checked (Dec 12, 2026).** David went through a first pass by Claude and chose:
+
+- Grammar: singular noun after a number (`account.otherLessons_other`), ը → ն before a vowel
+  (`account.signOutBody`, `account.deleteSureTitle`), formal Ձեր in `lesson.yourOrder`, and a
+  capital Ձեր in five account-deletion strings.
+- Wording: `lesson.item` («3-ը 5-ից»), `lesson.placeHint`, `account.body`, `account.faithNote`,
+  `account.deleteSureBody`, `me.remindersNote`.
+- Words, now in `content/glossary-hy.md`: streak «անընդմեջ օրեր», Practice «Վարժանք», Sync
+  «Սինխրոնիզացիա» (`me.sync`, `me.syncNow` changed). Grace day is still to decide: no UI shows it yet.
+- The report now lists 176 strings (strings added by 3.9 and 3.10 too); all are `checked`, and
+  `reminders.lines.0` keeps "given by David". `validate:content` passes on production.
 
 ## 3.9 Polish, accessibility and speed
 

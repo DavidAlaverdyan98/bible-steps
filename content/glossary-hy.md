@@ -41,11 +41,13 @@ the most widely understood one and note the others.
 | course | դասընթաց | |
 | level | մակարդակ | |
 | daily goal | օրվա նպատակ | |
-| streak | to decide with reviewers | for example «անընդմեջ օրեր» |
+| streak | անընդմեջ օրեր | chosen by David, Dec 12, 2026 |
 | grace day | to decide | |
-| Practice | to decide | for example «Կրկնություն» |
+| Practice | Վարժանք | chosen by David, Dec 12, 2026 (not «Կրկնություն») |
 | Read the passage | Կարդալ հատվածը | |
 | Check | Ստուգել | |
 | Continue | Շարունակել | |
 | Correct! | Ճի՛շտ է | chosen by David, Dec 9, 2026 |
 | Not quite | Այնքան էլ ճիշտ չէ | |
+| Sync | Սինխրոնիզացիա | verb: սինխրոնիզացնել («Սինխրոնիզացնել հիմա»); chosen by David, Dec 12, 2026 |
+| you, your (formal) | Դուք, Ձեր | always formal and capitalised in the app, never «քո» |
