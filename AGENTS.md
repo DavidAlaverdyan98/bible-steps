@@ -75,6 +75,10 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
    with the task ID: `feat(1.6): lesson player`, `fix(2.7): retry after network loss`.
 8. **One task per session.** After a task is committed, David starts a fresh session (clears the
    context) before the next one.
+9. **Collect bugs and improvements in one file.** Whenever a review, test or task turns up a bug,
+   should-fix item or improvement that is not fixed right away, add it to
+   `docs/progress/backlog.md` (with file, line, why it matters and a short fix) so David can review
+   everything in one list. Mark items done with their commit hash when fixed.
 
 ## Stop and ask before you
 
