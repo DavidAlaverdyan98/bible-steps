@@ -47,18 +47,6 @@ mark an item `[x]` with its commit hash once fixed.
   lacked `expo-network`. Once the Step 3 native build (which includes `expo-network`) is on both
   phones, plug `Network.addNetworkStateListener(whenBack(run))` back in. *(Step 2 / D62)*
 
-- [ ] **A challenge error fails the whole sync** (`supabase/functions/sync/run.ts:157` `recountPoints`,
-  `:283` `summariesFor`) — Both run in the same transaction as results, streak and daily totals,
-  with no savepoint. Any SQL error in challenge code (a detected deadlock, a future bug) rolls back
-  the accepted results and the phone gets a 500, so lessons stop syncing. *Fix:* wrap both in
-  `tx.savepoint(...)` inside try/catch, log only the error code, omit `challenges` on failure; add a
-  Deno test that forces a failure. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
-- [ ] **One bad challenge summary makes the phone drop the whole sync reply** (`src/api/backend.ts:70`)
-  — `challenges: z.array(ChallengeSummarySchema).optional()` is strict, so a later server change (a
-  new status such as `'ended'`) fails `SyncReplySchema` and the phone throws away verdicts, snapshot
-  and review; an old JS bundle stays live through EAS Update. *Fix:* parse as
-  `z.array(z.unknown()).optional()` and `safeParse` each item in `src/data/sync.ts`, dropping invalid
-  ones. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
 - [ ] **Opposite lock order can deadlock account deletion with `leave`**
   (`supabase/migrations/20261217120000_step4_challenges.sql:37-40`) — The
   `handle_challenge_member_deleted` trigger locks the challenge after the member row is deleted;
@@ -168,6 +156,8 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Done
 
+- [x] **One bad challenge summary makes the phone drop the whole sync reply** — fixed in `96d938c` *(Tasks 4.4–4.5 review, Dec 16, 2026)*
+- [x] **A challenge error fails the whole sync** — fixed in `34f620e` *(Tasks 4.4–4.5 review, Dec 16, 2026)*
 - [x] **Reject empty Practice results on the server (R10/D71, R30/D10)** — fixed in `245a50b`
   (`src/domain/serverChecks.ts`, `supabase/functions/sync/schema.ts`). *(Step 3 review blocker, Dec 15, 2026)*
 - [x] **Home course switcher chip contrast (4.5:1 / 3:1 large bold) & 200% text wrapping** — fixed
