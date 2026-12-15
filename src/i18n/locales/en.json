@@ -264,7 +264,8 @@
     "reminderTime": "Reminder time",
     "remindersBlocked": "Notifications for Bible Steps are off in your phone's settings.",
     "openSettings": "Open settings",
-    "soundEffects": "Sound effects"
+    "soundEffects": "Sound effects",
+    "blocked": "Blocked users"
   },
   "account": {
     "title": "Save your progress",
@@ -416,7 +417,94 @@
     "title": "Friends",
     "signInPrompt": "Sign in to pick a username and learn with friends.",
     "signInAction": "Sign in",
-    "profileReady": "Your profile is ready for friends.",
-    "comingSoon": "Friend invites and weekly group challenges are coming next."
+    "addFriend": "Add friend",
+    "requests": "Requests",
+    "yourFriends": "Your friends",
+    "accept": "Accept",
+    "decline": "Decline",
+    "cancelRequest": "Cancel request",
+    "acceptLabel": "Accept the request from {{username}}",
+    "declineLabel": "Decline the request from {{username}}",
+    "cancelLabel": "Cancel your request to {{username}}",
+    "asked": "Waiting for them to accept",
+    "empty": "Friends see each other’s streak and courses. Send an invite link to start.",
+    "noCourses": "No course yet",
+    "streak_one": "{{count, number}} day streak",
+    "streak_other": "{{count, number}} day streak",
+    "loadFailed": "Couldn’t load your friends.",
+    "retry": "Try again",
+    "errors": {
+      "offline": "No connection. Try again when you’re online.",
+      "not_found": "No one has that exact username.",
+      "invite_invalid": "This invite link has expired or no longer works. Ask your friend for a new one.",
+      "own_invite": "This is your own invite link. Share it with a friend.",
+      "rate_limited": "That’s a lot of tries. Please wait a little and try again.",
+      "already_friends": "You’re already friends.",
+      "already_asked": "A request is already waiting.",
+      "signed_out": "Please sign in again.",
+      "failed": "Something went wrong. Please try again."
+    },
+    "add": {
+      "title": "Add friend",
+      "back": "Back",
+      "inviteTitle": "Invite a friend",
+      "inviteBody": "Your link works for 7 days, for up to 5 people. You accept each request.",
+      "share": "Share invite link",
+      "showQr": "Show QR code",
+      "hideQr": "Hide QR code",
+      "qrLabel": "QR code of your invite link",
+      "newLink": "Make a new link",
+      "newLinkDone": "New link ready. The old one no longer works.",
+      "validUntil": "Works until {{date}}",
+      "shareMessage": "Learn the Bible with me on Bible Steps: {{url}}",
+      "findTitle": "Find by username",
+      "findBody": "Type their exact username.",
+      "usernameLabel": "Username",
+      "find": "Find",
+      "sendRequest": "Send friend request",
+      "sent": "Request sent. You’ll be friends when they accept.",
+      "nowFriends": "You’re friends now!"
+    },
+    "profile": {
+      "back": "Back",
+      "courses": "Courses",
+      "remove": "Remove friend",
+      "block": "Block",
+      "report": "Report",
+      "removeTitle": "Remove {{username}} from your friends?",
+      "removeBody": "You’ll no longer see each other’s streak and courses.",
+      "blockTitle": "Block {{username}}?",
+      "blockBody": "You won’t be friends any more, and they can’t find you, invite you or send you requests. You can unblock them in Me → Blocked users.",
+      "reportTitle": "Report {{username}}",
+      "reportBody": "Tell us what’s wrong. We’ll look at it.",
+      "reasons": {
+        "offensive_username": "Offensive username",
+        "spam": "Spam",
+        "other": "Something else"
+      },
+      "noteLabel": "More details (optional)",
+      "noteCount": "{{length, number}} of {{max, number}}",
+      "sendReport": "Send report",
+      "reported": "Thank you. We’ll look at your report.",
+      "notFound": "This person is no longer in your friends."
+    },
+    "invite": {
+      "title": "Friend invite",
+      "someone": "A friend invited you to learn the Bible together on Bible Steps.",
+      "invitedBy": "{{username}} invited you to learn the Bible together.",
+      "needAccount": "Sign up to send a friend request. It only takes a moment.",
+      "signUp": "Sign up",
+      "signIn": "I already have an account",
+      "send": "Send friend request",
+      "sent": "Request sent! When {{username}} accepts, you’ll see each other in Friends.",
+      "toFriends": "Go to Friends",
+      "later": "Not now"
+    },
+    "blocked": {
+      "title": "Blocked users",
+      "empty": "You haven’t blocked anyone.",
+      "unblock": "Unblock",
+      "unblockLabel": "Unblock {{username}}"
+    }
   }
 }

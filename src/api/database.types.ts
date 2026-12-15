@@ -502,6 +502,23 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      get_blocked_users: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar_id: string;
+          user_id: string;
+          username: string;
+        }[];
+      };
+      get_friend_requests: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar_id: string;
+          direction: string;
+          user_id: string;
+          username: string;
+        }[];
+      };
       get_friends: {
         Args: Record<PropertyKey, never>;
         Returns: {

@@ -12,6 +12,7 @@ import {
   unsavedFromOtherAccounts,
 } from '@/features/account/accountFlow';
 import { accountDeps, appleAvailable } from '@/features/account/appAccount';
+import { takePendingInvite } from '@/features/friends/friendsFlow';
 import { SignUpScreen, type SignUpMode } from '@/features/account/SignUpScreen';
 import { log } from '@/lib/log';
 import { err } from '@/lib/result';
@@ -19,8 +20,16 @@ import { useSettings } from '@/state/settings';
 
 const MODES: readonly SignUpMode[] = ['sign_up', 'sign_in', 'consent'];
 
-/** Where to go once signed in: Home, or the rest of onboarding on a new phone. */
+/**
+ * Where to go once signed in: back to the invite that sent you here (S22, D77), else Home, or the
+ * rest of onboarding on a new phone.
+ */
 function done() {
+  const invite = takePendingInvite();
+  if (invite) {
+    router.dismissTo({ pathname: '/invite/[code]', params: { code: invite } });
+    return;
+  }
   router.replace(useSettings.getState().onboardingDone ? '/' : '/onboarding/course');
 }
 
@@ -46,6 +55,7 @@ export default function SignUpRoute() {
       onAccept={() => (deps ? acceptConsent(deps) : unavailable())}
       onCancel={async () => {
         if (deps) await cancelConsent(deps);
+        takePendingInvite();
         router.replace(useSettings.getState().onboardingDone ? '/' : '/onboarding');
       }}
       onOpenLink={(url) => {

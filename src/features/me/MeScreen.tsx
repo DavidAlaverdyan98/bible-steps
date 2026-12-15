@@ -50,6 +50,7 @@ export function MeScreen({
   username,
   onOpenProfile,
   onOpenAccount,
+  onOpenBlocked,
   onSyncNow,
 }: {
   devTools?: ReactNode;
@@ -59,6 +60,8 @@ export function MeScreen({
   onOpenProfile?: (() => void) | undefined;
   /** Signed in: Me → Account (S13). */
   onOpenAccount?: (() => void) | undefined;
+  /** Signed in: Me → Blocked users (R36). */
+  onOpenBlocked?: (() => void) | undefined;
   /** Signed in: sync at once (the same as pulling down on Home, for screen-reader users too). */
   onSyncNow?: (() => Promise<unknown>) | undefined;
 }) {
@@ -99,6 +102,7 @@ export function MeScreen({
             />
           ) : null}
           {onOpenAccount ? <ListItem title={t('me.account')} onPress={onOpenAccount} /> : null}
+          {onOpenBlocked ? <ListItem title={t('me.blocked')} onPress={onOpenBlocked} /> : null}
           {sync ? <ListItem title={t('me.sync')} subtitle={syncLines(sync, t, lang)} /> : null}
           {sync && onSyncNow ? (
             <Button

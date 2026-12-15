@@ -9,6 +9,7 @@ import { startPacks } from '@/data/appPacks';
 import { startReminders } from '@/data/appReminders';
 import { accountDeps, startSyncTriggers } from '@/features/account/appAccount';
 import { checkAccountAtStart, followProfileChanges } from '@/features/account/upkeep';
+import { followAccountForFriends } from '@/features/friends/appFriends';
 import { followServerCourses } from '@/features/courses/courseFlow';
 import { HeroStreakBridge } from '@/features/hero/HeroStreakBridge';
 import { initI18n } from '@/i18n';
@@ -55,10 +56,13 @@ export default function RootLayout() {
     const stopProfile = followProfileChanges(deps);
     const stopCourses = followServerCourses(deps);
     const stopSync = startSyncTriggers(deps);
+    // Another account, or none: forget the friends list and the saved invite (D59, D77).
+    const stopFriends = followAccountForFriends();
     return () => {
       stopProfile();
       stopCourses();
       stopSync();
+      stopFriends();
     };
   }, [ready]);
 

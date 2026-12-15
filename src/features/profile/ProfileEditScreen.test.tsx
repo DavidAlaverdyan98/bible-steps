@@ -7,6 +7,7 @@ import { i18n } from '@/i18n';
 import { err, ok } from '@/lib/result';
 import { createAccountStore } from '@/state/account';
 import { hydrated } from '@/state/testing';
+import { Text } from '@/ui/Text';
 
 import { FriendsGateScreen } from './FriendsGateScreen';
 import { ProfileEditScreen } from './ProfileEditScreen';
@@ -31,7 +32,9 @@ describe('S18: ProfileEditScreen', () => {
 
   it('D19, R37: shows live validation feedback for length, characters, dots, offensive and reserved', async () => {
     const onSave = jest.fn(() => Promise.resolve({ ok: true as const }));
-    await render(<ProfileEditScreen initialUsername={null} initialAvatarId={null} onSave={onSave} />);
+    await render(
+      <ProfileEditScreen initialUsername={null} initialAvatarId={null} onSave={onSave} />,
+    );
 
     const input = screen.getByLabelText('Username');
     const saveButton = screen.getByRole('button', { name: 'Save' });
@@ -91,7 +94,9 @@ describe('S18: ProfileEditScreen', () => {
 
   it('D19: displays server "taken" error and clears it when the user edits the name', async () => {
     const onSave = jest.fn(() => Promise.resolve({ ok: false as const, error: 'taken' as const }));
-    await render(<ProfileEditScreen initialUsername={null} initialAvatarId={null} onSave={onSave} />);
+    await render(
+      <ProfileEditScreen initialUsername={null} initialAvatarId={null} onSave={onSave} />,
+    );
 
     const input = screen.getByLabelText('Username');
     await fireEvent.changeText(input, 'Armen');
@@ -108,7 +113,9 @@ describe('S18: ProfileEditScreen', () => {
     const onSave = jest.fn(() =>
       Promise.resolve({ ok: false as const, error: 'offline' as const }),
     );
-    await render(<ProfileEditScreen initialUsername="David" initialAvatarId="waves" onSave={onSave} />);
+    await render(
+      <ProfileEditScreen initialUsername="David" initialAvatarId="waves" onSave={onSave} />,
+    );
     await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
     expect(screen.getByText("No connection. Try again when you're online.")).toBeOnTheScreen();
   });
@@ -166,15 +173,15 @@ describe('FriendsGateScreen (Task 4.1 first visit)', () => {
         onRefreshProfile={onRefreshProfile}
         onSignUp={() => {}}
         onSaveProfile={() => Promise.resolve({ ok: true })}
-        onEditProfile={() => {}}
-      />,
+      >
+        <Text>S19</Text>
+      </FriendsGateScreen>,
     );
     expect(screen.getByText('Set up your profile')).toBeOnTheScreen();
     expect(onRefreshProfile).toHaveBeenCalledTimes(1);
   });
 
-  it('shows the ready profile card once username is set', async () => {
-    const onEditProfile = jest.fn();
+  it('R34: shows the Friends screen (S19) once the username is set', async () => {
     await render(
       <FriendsGateScreen
         signedIn
@@ -182,12 +189,12 @@ describe('FriendsGateScreen (Task 4.1 first visit)', () => {
         avatarId="hills"
         onSignUp={() => {}}
         onSaveProfile={() => Promise.resolve({ ok: true })}
-        onEditProfile={onEditProfile}
-      />,
+      >
+        <Text>S19</Text>
+      </FriendsGateScreen>,
     );
-    expect(screen.getByText('@David_2026')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Edit profile' }));
-    expect(onEditProfile).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('S19')).toBeOnTheScreen();
+    expect(screen.queryByText('Set up your profile')).toBeNull();
   });
 
   it('prompts signed-out visitors to sign in', async () => {
@@ -199,8 +206,9 @@ describe('FriendsGateScreen (Task 4.1 first visit)', () => {
         avatarId={null}
         onSignUp={onSignUp}
         onSaveProfile={() => Promise.resolve({ ok: true })}
-        onEditProfile={() => {}}
-      />,
+      >
+        <Text>S19</Text>
+      </FriendsGateScreen>,
     );
     await fireEvent.press(screen.getByRole('button', { name: 'Sign in' }));
     expect(onSignUp).toHaveBeenCalledTimes(1);

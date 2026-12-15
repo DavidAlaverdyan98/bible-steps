@@ -381,10 +381,11 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` | 2 | Google sign-in |
 | `EXPO_PUBLIC_PRIVACY_URL`, `EXPO_PUBLIC_TERMS_URL` | 2 | placeholders until Step 5 |
 | `EXPO_PUBLIC_CONTENT_BASE_URL` | 3 | public bucket for lesson packs |
-| `EXPO_PUBLIC_INVITE_DOMAIN` | 4 | domain for invite links (O10) |
 | `EXPO_PUBLIC_POSTHOG_KEY`, `EXPO_PUBLIC_POSTHOG_HOST`, `EXPO_PUBLIC_SENTRY_DSN` | 5 | |
 
 - `src/config/env.ts` validates every variable at startup with Zod; nothing else reads `process.env`.
+- The invite-link domain (O10) is not a variable: it is the constant `INVITE_DOMAIN` in
+  `src/config/inviteDomain.ts`, read by `app.config.ts` and the app (D77).
 - `.env.local` (gitignored) holds David's development values. EAS environment variables hold build
   values per profile.
 - **Secrets never go into the app.** The Supabase secret (service-role) key is used only by Edge

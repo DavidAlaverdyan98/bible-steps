@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  Bible Steps: the invite page (Task 4.4, D20, D77).
+  GitHub Pages has no routing, so every unknown path lands here. For /i/<code> this page is what
+  people WITHOUT the app see: with the app installed, the phone opens the app instead and this
+  page never loads. No trackers, no outside files, and the code is never sent anywhere.
+-->
+<html lang="hy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Bible Steps</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --text: #1b2333;
+        --muted: #5a6275;
+        --primary: #1c7ed6;
+        --on-primary: #ffffff;
+        --border: #dde3ee;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121a2b;
+          --text: #f1f4fa;
+          --muted: #b6bfd0;
+          --primary: #4dabf7;
+          --on-primary: #0b1220;
+          --border: #2c3954;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 18px/1.5 system-ui, -apple-system, 'Segoe UI', 'Noto Sans Armenian', sans-serif;
+      }
+      main {
+        max-width: 32rem;
+        margin: 0 auto;
+        padding: 3rem 1.25rem;
+      }
+      h1 {
+        font-size: 1.75rem;
+        margin: 0 0 0.5rem;
+      }
+      p {
+        margin: 0 0 1rem;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .lang {
+        border-top: 2px solid var(--border);
+        margin-top: 2rem;
+        padding-top: 2rem;
+      }
+      a.button {
+        display: block;
+        text-align: center;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 16px;
+        padding: 0.9rem 1rem;
+        margin: 0.75rem 0;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+      }
+      a.button.primary {
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+      a.button:focus-visible {
+        outline: 3px solid var(--text);
+        outline-offset: 2px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="invite" hidden>
+        <div lang="hy">
+          <h1>Ընկերը Ձեզ հրավիրում է</h1>
+          <p>Սովորենք Աստվածաշունչը միասին՝ օրական մի քանի րոպե։</p>
+          <a class="button primary" data-open href="#">Բացել Bible Steps-ում</a>
+          <p class="muted">Դեռ չունե՞ք հավելվածը։ Տեղադրեք այն, ապա նորից բացեք այս հղումը։</p>
+          <a class="button" data-store="ios" href="#">App Store</a>
+          <a class="button" data-store="android" href="#">Google Play</a>
+        </div>
+        <div lang="en" class="lang">
+          <h1>A friend invited you</h1>
+          <p>Learn the Bible together, a few minutes a day.</p>
+          <a class="button primary" data-open href="#">Open in Bible Steps</a>
+          <p class="muted">Don’t have the app yet? Install it, then open this link again.</p>
+          <a class="button" data-store="ios" href="#">App Store</a>
+          <a class="button" data-store="android" href="#">Google Play</a>
+        </div>
+      </section>
+
+      <section id="missing">
+        <div lang="hy">
+          <h1>Էջը չի գտնվել</h1>
+          <p><a href="/">Bible Steps</a></p>
+        </div>
+        <div lang="en" class="lang">
+          <h1>Page not found</h1>
+          <p><a href="/">Bible Steps</a></p>
+        </div>
+      </section>
+    </main>
+    <script>
+      (function () {
+        // Store pages. Fill in the App Store ID once the app is listed (Step 5).
+        var STORES = {
+          ios: 'https://apps.apple.com/app/idAPP_STORE_ID',
+          android: 'https://play.google.com/store/apps/details?id=am.david.biblesteps',
+        };
+        // The same code pattern the app and the friends function accept (D20).
+        var match = /^\/i\/([A-Za-z0-9_-]{1,64})\/?$/.exec(window.location.pathname);
+        if (!match) return;
+        var code = match[1];
+        document.getElementById('missing').hidden = true;
+        document.getElementById('invite').hidden = false;
+        document.title = 'Bible Steps: friend invite';
+        document.querySelectorAll('[data-open]').forEach(function (a) {
+          a.href = 'biblesteps://invite/' + code;
+        });
+        document.querySelectorAll('[data-store]').forEach(function (a) {
+          a.href = STORES[a.getAttribute('data-store')];
+        });
+      })();
+    </script>
+  </body>
+</html>

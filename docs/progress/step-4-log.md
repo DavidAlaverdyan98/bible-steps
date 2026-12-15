@@ -87,3 +87,36 @@ Done:
 - **Rate limits & directional cooldowns (D76):** 20 requests/hr (`send_request` + `open_invite`), 20 searches/hr (`search` + `preview_invite`), 10 reports/hr; 7-day directional cooldown after B declines A, 24-hour directional cooldown after A cancels, with B always able to request A.
 - **Combined 4.2–4.3 review (`f3fba04` & `d3c8543`):** fixed 1 blocker in `3d3aca2` (lowercasing uppercase UUIDs across `canonicalPair`, `FriendsSchema`, `lockSocialPair`/`lockSocialUser`, and `_shared/auth.ts` so uppercase `targetUserId` cannot break `block` cleanup, lock keys, or self-checks); logged remaining non-blocking should-fix items in `docs/progress/backlog.md`.
 - **Tests:** 301/301 pgTAP assertions (`npm run db:test`), 9/9 Deno suites / 78 steps (`npm run functions:test`, including updated `delete_account.test.ts` and live HTTP `e2e.test.ts`), and full `npm run verify` (97 suites, 932 tests).
+
+## 4.4 Friends screens and invite links
+
+Plan approved by David (Dec 15, 2026, recommendations 1–3); choices recorded as **D77** in
+`docs/decisions.md`. Local Supabase only. The domain is a placeholder (`biblesteps.example`) until O10.
+
+Done:
+
+- **Local Supabase:** migration `20261216120000_step4_friend_lists.sql` adds `get_friend_requests()`
+  and `get_blocked_users()` (read-only, `SECURITY DEFINER`, `search_path = ''`, `authenticated` only),
+  with pgTAP tests in `11_friend_requests_and_blocked.test.sql`. Both files were found untracked
+  from an earlier attempt, checked and kept. `src/api/database.types.ts` regenerated.
+- **Domain:** `src/domain/inviteLink.ts` (`inviteUrl`, `inviteCodeFromLink`, `isInviteCode`), tests
+  first, with a round-trip property test.
+- **Domain name in one place:** `src/config/inviteDomain.ts` (`INVITE_DOMAIN`, `inviteLinkConfig`);
+  `app.config.ts` adds `ios.associatedDomains` and the Android `autoVerify` intent filter from it.
+  `src/app/+native-intent.tsx` maps incoming links to `/invite/<code>`.
+- **API:** `src/api/friendsApi.ts` (Zod-checked lists and friends-function actions) on the same
+  Supabase client; a fake in `src/api/testingFriends.ts`.
+- **Screens** (`src/features/friends/`): S19 `FriendsScreen` (requests with Accept / Decline /
+  Cancel, friends with streak and courses, empty state), S20 `AddFriendScreen` (share sheet, QR code
+  with `react-native-qrcode-svg`, "Make a new link", exact username search), S21
+  `FriendProfileScreen` (Remove, Block, Report with confirmations), S22 `InviteLandingScreen`,
+  Me → `BlockedUsersScreen`. Logic in `friendsFlow.ts` (errors, 401 refresh, the saved invite, the
+  invite remembered through sign-up). Routes `friends/add`, `friends/[userId]`, `invite/[code]`,
+  `settings/blocked`.
+- **Website** (`website/`): `.nojekyll`, `.well-known/apple-app-site-association`,
+  `.well-known/assetlinks.json` (Team ID and key fingerprints are placeholders), `404.html` (the
+  `/i/<code>` page for people without the app), `index.html`, and a README with David's steps.
+- **Strings:** hy and en for every new screen; `docs/progress/hy-review.md` regenerated.
+
+Needs David: a new development build (associated domain and intent filter are native config); the
+https link can only open the app after O10 (domain, website, Team ID, fingerprints, new build).

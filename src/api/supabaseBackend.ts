@@ -21,6 +21,7 @@ import {
   type User,
 } from './backend';
 import type { Database } from './database.types';
+import { friendsApiOver, type FriendsApi } from './friendsApi';
 import { readSessionError } from './sessionErrors';
 
 /** The Supabase client, its session saved in the phone's key-value store (architecture, "auth"). */
@@ -81,7 +82,10 @@ async function functionError(error: unknown): Promise<ApiError> {
 /** How long a function call may take before it counts as offline. */
 const REQUEST_TIMEOUT_MS = 30_000;
 
-export function supabaseBackend(config: SupabaseEnv): Backend {
+/** The read-only lists the Friends screens use (D75, D77). */
+type FriendListFunction = 'get_friends' | 'get_friend_requests' | 'get_blocked_users';
+
+export function supabaseBackend(config: SupabaseEnv): Backend & { friends: FriendsApi } {
   const supabase = client(config);
 
   async function call<T>(name: string, body: Record<string, unknown>, schema: z.ZodType<T>) {
@@ -95,6 +99,16 @@ export function supabaseBackend(config: SupabaseEnv): Backend {
       return parse(schema, data);
     } catch {
       return err<ApiError>({ kind: 'offline' });
+    }
+  }
+
+  async function list<T>(fn: string, row: z.ZodType<T>): Promise<Result<T[], ApiError>> {
+    try {
+      const { data, error } = await supabase.rpc(fn as FriendListFunction);
+      if (error) return err({ kind: error.code ? 'server' : 'offline' });
+      return parse(z.array(row), data);
+    } catch {
+      return err({ kind: 'offline' });
     }
   }
 
@@ -121,6 +135,7 @@ export function supabaseBackend(config: SupabaseEnv): Backend {
   }
 
   return {
+    friends: friendsApiOver(call, list),
     currentUser,
     async signIn({ provider, token, nonce }) {
       try {

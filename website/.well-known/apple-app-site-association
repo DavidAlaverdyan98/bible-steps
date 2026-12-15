@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["APPLE_TEAM_ID.am.david.biblesteps"],
+        "components": [{ "/": "/i/*", "comment": "Friend invite links (D20, D77)" }]
+      }
+    ]
+  }
+}

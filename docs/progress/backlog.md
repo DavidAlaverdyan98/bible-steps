@@ -109,3 +109,13 @@ mark an item `[x]` with its commit hash once fixed.
 - [x] **Normalize uppercase UUIDs in `friends` and `auth` (R34, R36, D75)** — fixed in `3d3aca2`
   (`src/domain/friends.ts`, `supabase/functions/friends/{schema,store}.ts`,
   `supabase/functions/_shared/auth.ts`). *(Tasks 4.2–4.3 review blocker, Dec 15, 2026)*
+- [ ] **Forget the remembered invite when sign-up is left with Back** (`src/app/sign-up.tsx`,
+  `src/features/friends/friendsFlow.ts`) — The code from S22 is cleared on Cancel and after sign-up,
+  but leaving sign-up with the back gesture keeps it in memory, so a later sign-up in the same app
+  session returns to that invite. *Fix:* take it in an unmount cleanup of the sign-up route, or
+  give it a 30-minute life. *(Task 4.4, Dec 15, 2026)*
+- [ ] **Check the website's link files once the domain is live** (`website/.well-known/`) — GitHub
+  Pages serves `apple-app-site-association` without a JSON content type and `/i/<code>` with HTTP
+  status 404 (from `404.html`). Both usually work (Apple fetches through its CDN; browsers show the
+  page), but check with Apple's and Google's validators after O10. *Fix if needed:* host the
+  site on Cloudflare Pages or Netlify, which allow headers and rewrites. *(Task 4.4, Dec 15, 2026)*

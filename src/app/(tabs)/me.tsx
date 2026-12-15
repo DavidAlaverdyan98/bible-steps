@@ -22,6 +22,7 @@ export default function MeTab() {
       username={signedIn ? username : undefined}
       onOpenProfile={signedIn ? () => router.push('/profile/edit') : undefined}
       onOpenAccount={signedIn ? () => router.push('/account') : undefined}
+      onOpenBlocked={signedIn ? () => router.push('/settings/blocked') : undefined}
       onSyncNow={sync ? () => sync.syncNow() : undefined}
       devTools={
         __DEV__ || showSpeed ? (

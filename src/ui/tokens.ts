@@ -162,6 +162,10 @@ export const sizes = {
   heroExtrasMin: 64,
   /** Preset avatar sizes (Task 4.1). */
   avatar: { s: 36, m: 56, l: 80 },
+  /** The invite QR code on S20 (Task 4.4): big enough to scan from another phone. */
+  qrCode: 220,
+  /** The quiet zone around a QR code, which scanners need. */
+  qrQuietZone: 16,
   confettiPiece: 10,
 } as const;
 

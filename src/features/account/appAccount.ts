@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 
+import type { FriendsApi } from '@/api/friendsApi';
 import { appleAvailable, nativeIdToken, nativeSignOut } from '@/api/nativeSignIn';
 import { supabaseBackend } from '@/api/supabaseBackend';
 import { env } from '@/config/env';
@@ -19,6 +20,7 @@ import type { AccountDeps } from './accountFlow';
    are off). */
 
 let deps: AccountDeps | null | undefined;
+let friends: FriendsApi | null = null;
 
 export function accountDeps(): AccountDeps | null {
   if (deps === undefined) {
@@ -27,6 +29,7 @@ export function accountDeps(): AccountDeps | null {
       return deps;
     }
     const backend = supabaseBackend(env.supabase);
+    friends = backend.friends;
     const stores = {
       account: useAccount,
       progress: useProgress,
@@ -55,6 +58,12 @@ export function accountDeps(): AccountDeps | null {
     };
   }
   return deps;
+}
+
+/** The friends API (R34–R36), on the same Supabase session; null when accounts are off. */
+export function friendsApi(): FriendsApi | null {
+  accountDeps();
+  return friends;
 }
 
 /**

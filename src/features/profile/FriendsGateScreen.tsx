@@ -1,15 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
-import { DEFAULT_AVATAR_ID, type AvatarId } from '@/domain/avatars.ts';
-import { Avatar } from '@/ui/Avatar';
-import { Button } from '@/ui/Button';
-import { Card } from '@/ui/Card';
+import type { AvatarId } from '@/domain/avatars.ts';
 import { EmptyState } from '@/ui/EmptyState';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
-import { spacing } from '@/ui/tokens';
 
 import { ProfileEditScreen } from './ProfileEditScreen';
 import type { ProfileSaveResult } from './saveProfile';
@@ -21,12 +16,13 @@ export type FriendsGateProps = {
   onRefreshProfile?: () => Promise<void>;
   onSignUp: () => void;
   onSaveProfile: (values: { username: string; avatarId: AvatarId }) => Promise<ProfileSaveResult>;
-  onEditProfile: () => void;
+  /** What to show once the user has a username: S19 (Task 4.4). */
+  children: ReactNode;
 };
 
 /**
- * Task 4.1 entry on the Friends tab: asks for username & avatar (S18) the first time a signed-in
- * user opens Friends. Once saved, shows a calm profile-ready screen until Task 4.4 builds S19.
+ * The way into Friends (Task 4.1): signed out, an invitation to sign in; signed in without a
+ * username, S18 the first time; then the Friends screen itself.
  */
 export function FriendsGateScreen({
   signedIn,
@@ -35,7 +31,7 @@ export function FriendsGateScreen({
   onRefreshProfile,
   onSignUp,
   onSaveProfile,
-  onEditProfile,
+  children,
 }: FriendsGateProps) {
   const { t } = useTranslation();
   const checkedRef = useRef(false);
@@ -71,38 +67,5 @@ export function FriendsGateScreen({
     );
   }
 
-  const shownAvatar = avatarId ?? DEFAULT_AVATAR_ID;
-
-  return (
-    <Screen scroll>
-      <Text variant="title">{t('friends.title')}</Text>
-      <Card>
-        <View style={styles.profileRow}>
-          <Avatar
-            id={shownAvatar}
-            size="m"
-            accessibilityLabel={t(`profile.avatars.${shownAvatar}`)}
-          />
-          <View style={styles.profileText}>
-            <Text variant="heading">@{username}</Text>
-            <Text variant="caption" color="textMuted">
-              {t('friends.profileReady')}
-            </Text>
-          </View>
-        </View>
-        <Button
-          label={t('profile.editAction')}
-          variant="secondary"
-          onPress={onEditProfile}
-          fullWidth
-        />
-      </Card>
-      <EmptyState mood="idle" line={t('friends.comingSoon')} />
-    </Screen>
-  );
+  return children;
 }
-
-const styles = StyleSheet.create({
-  profileRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.m },
-  profileText: { flex: 1, gap: spacing.xs / 2 },
-});
