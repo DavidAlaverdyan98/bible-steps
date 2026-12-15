@@ -4,7 +4,12 @@ import { visibleTo } from '@/domain/ownership.ts';
 import { i18n } from '@/i18n';
 import { deviceTimeZone, now, today } from '@/lib/clock';
 import { log } from '@/lib/log';
-import { expoReminderPort, setReminderChannel, setUpNotifications } from '@/lib/notifications';
+import {
+  expoReminderPort,
+  setChallengeChannel,
+  setReminderChannel,
+  setUpNotifications,
+} from '@/lib/notifications';
 import { useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 import { useServer } from '@/state/server';
@@ -48,6 +53,10 @@ export function startReminders(): () => void {
     if (!result.ok && result.error === 'failed') log.warn('Reminders could not be scheduled');
   });
   const run = () => {
+    // R40: the challenge channel is named here too, so both follow the app language.
+    void setChallengeChannel(i18n.t('push.channel')).catch(() =>
+      log.warn('The challenge channel could not be set'),
+    );
     void setReminderChannel(i18n.t('reminders.channel'))
       .catch(() => log.warn('The reminder channel could not be set'))
       .then(scheduler.run);

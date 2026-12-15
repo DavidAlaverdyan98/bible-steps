@@ -37,6 +37,14 @@ export type AccountData = {
   profileToSend: ProfileChange | null;
   /** Course changes not yet saved on the server, oldest first; one per course. */
   coursesToSend: CourseChange[];
+  /** R40, D79: notifications were offered after a first challenge (asked once per sign-in). */
+  pushAsked: boolean;
+  /** R40, D79: this phone's Expo push token as saved on the server; forgotten at sign-out. */
+  pushToken: string | null;
+  /** When `pushToken` was last saved, so it is sent again once a day (D79). */
+  pushTokenSavedAt: string | null;
+  /** D79: a token a sign-out couldn't forget (offline); the next account on this phone forgets it. */
+  pushToForget: string | null;
 };
 
 export type Account = AccountData & {
@@ -49,6 +57,10 @@ export type Account = AccountData & {
   queueCourse: (change: CourseChange) => void;
   /** Saved, or refused for good: dropped unless the course changed again meanwhile. */
   courseSent: (sent: CourseChange) => void;
+  markPushAsked: () => void;
+  pushTokenSaved: (token: string | null, at?: string) => void;
+  /** Kept through sign-out: set after `resetAll`, cleared once forgotten. */
+  rememberPushToForget: (token: string | null) => void;
   /** Signed out: forgets the account (D59). */
   resetAll: () => void;
 };
@@ -64,6 +76,10 @@ export const SIGNED_OUT: AccountData = {
   challengePushMuted: false,
   profileToSend: null,
   coursesToSend: [],
+  pushAsked: false,
+  pushToken: null,
+  pushTokenSavedAt: null,
+  pushToForget: null,
 };
 
 const AccountDataSchema = z.object({
@@ -86,6 +102,11 @@ const AccountDataSchema = z.object({
   coursesToSend: z
     .array(z.object({ courseId: z.string().min(1), action: z.enum(['add', 'remove']) }))
     .default([]),
+  // Missing in accounts saved before Task 4.6.
+  pushAsked: z.boolean().default(false),
+  pushToken: z.string().nullable().default(null),
+  pushTokenSavedAt: z.string().nullable().default(null),
+  pushToForget: z.string().nullable().default(null),
 });
 
 /** D31: upgrades a v1 account snapshot (before Step 4 usernames/avatars) without losing data. */
@@ -164,6 +185,14 @@ export function createAccountStore(kv: KeyValue) {
               (c) => c.courseId !== sent.courseId || c.action !== sent.action,
             ),
           })),
+        markPushAsked: () => set((s) => (s.userId === null ? s : { pushAsked: true })),
+        pushTokenSaved: (token, at) =>
+          set((s) =>
+            s.userId === null
+              ? s
+              : { pushToken: token, pushTokenSavedAt: token ? (at ?? null) : null },
+          ),
+        rememberPushToForget: (token) => set({ pushToForget: token }),
         resetAll: () => set({ ...SIGNED_OUT }),
       }),
       {
@@ -181,6 +210,10 @@ export function createAccountStore(kv: KeyValue) {
           challengePushMuted,
           profileToSend,
           coursesToSend,
+          pushAsked,
+          pushToken,
+          pushTokenSavedAt,
+          pushToForget,
         }) => ({
           userId,
           email,
@@ -190,6 +223,10 @@ export function createAccountStore(kv: KeyValue) {
           challengePushMuted,
           profileToSend,
           coursesToSend,
+          pushAsked,
+          pushToken,
+          pushTokenSavedAt,
+          pushToForget,
         }),
         merge: mergeAccount,
       },

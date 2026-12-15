@@ -22,6 +22,7 @@ import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
 import { GoalOptions } from '../onboarding/GoalOptions';
+import { ChallengePushSetting, type ChallengePushSettingProps } from '../push/ChallengePushSetting';
 import { ReminderSettings } from '../reminders/ReminderSettings';
 import { LanguageOptions } from '../onboarding/LanguageOptions';
 
@@ -52,6 +53,7 @@ export function MeScreen({
   onOpenAccount,
   onOpenBlocked,
   onSyncNow,
+  challengePush,
 }: {
   devTools?: ReactNode;
   /** Signed in: the user's username, or null when not chosen yet (R26, Step 4). */
@@ -64,6 +66,8 @@ export function MeScreen({
   onOpenBlocked?: (() => void) | undefined;
   /** Signed in: sync at once (the same as pulling down on Home, for screen-reader users too). */
   onSyncNow?: (() => Promise<unknown>) | undefined;
+  /** Signed in: Me → Challenge notifications (R40). */
+  challengePush?: ChallengePushSettingProps | undefined;
 }) {
   const { t } = useTranslation();
   const lang = useContentLanguage();
@@ -126,6 +130,7 @@ export function MeScreen({
             onPress={() => setOpen('goal')}
           />
           <ReminderSettings />
+          {challengePush ? <ChallengePushSetting {...challengePush} /> : null}
           <ListItem
             title={t('me.soundEffects')}
             toggle={{ value: soundEffects, onChange: toggleSounds }}

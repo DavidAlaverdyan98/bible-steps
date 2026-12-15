@@ -13,6 +13,7 @@ import type { createProgressStore } from '@/state/progress';
 import type { createServerStore } from '@/state/server';
 import type { createSettingsStore } from '@/state/settings';
 import { sendLocalCourses } from '../courses/courseFlow';
+import { forgetPushToken } from '../push/pushFlow';
 
 /* Signing in, consent and signing out (R25–R27, D18, D34, D56–D59). The server, the native sign-in
    sheets, the clock and the stores are passed in, so tests can run every path with fakes. */
@@ -180,8 +181,12 @@ export async function unsavedBeforeSignOut(deps: AccountDeps): Promise<number> {
 
 /** D59, step 2: signs out and clears this phone's data; the app goes back to S01. */
 export async function signOut(deps: AccountDeps): Promise<void> {
+  // R40, D79: while the session still works, so this phone stops getting challenge notifications.
+  const left = await forgetPushToken({ backend: deps.backend, account: deps.stores.account });
   await deps.backend.signOut();
   clearPhone(deps);
+  // Offline: the next account on this phone forgets it (D79).
+  deps.stores.account.getState().rememberPushToForget(left);
   await signOutNativeSafely(deps);
 }
 
@@ -192,8 +197,11 @@ export async function signOut(deps: AccountDeps): Promise<void> {
 export async function endAccountHere(deps: AccountDeps): Promise<void> {
   const { account, progress, settings, server } = deps.stores;
   const userId = account.getState().userId;
+  const pushToken = account.getState().pushToken;
   deps.sync.reset();
   account.getState().resetAll();
+  // D79: the session is gone, so the next account on this phone forgets the token.
+  account.getState().rememberPushToForget(pushToken);
   server.getState().resetAll();
   if (userId === null) progress.getState().resetAll();
   else progress.getState().endAccount(userId);

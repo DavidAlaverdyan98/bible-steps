@@ -175,6 +175,10 @@ Deno.test({ name: 'challenge points', ...opts }, async (t) => {
             await tx`select 1 / 0`;
             return [];
           },
+          notices: async (tx) => {
+            await tx`select 1 / 0`;
+            return [];
+          },
           summaries: async (tx) => {
             await tx`select 1 / 0`;
             return [];

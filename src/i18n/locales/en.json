@@ -573,5 +573,11 @@
       "noFriends": "Add a friend first, then start a challenge together.",
       "max": "You can pick up to 4 friends."
     }
+  },
+  "push": {
+    "channel": "Challenges",
+    "setting": "Challenge notifications",
+    "settingNote": "When a friend joins your challenge or your group reaches its target",
+    "saveFailed": "Couldn't save this setting. Please try again."
   }
 }

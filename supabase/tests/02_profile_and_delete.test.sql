@@ -87,7 +87,8 @@ select is(
     where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.confdeltype = 'c'
       and c.connamespace = 'public'::regnamespace),
   array['blocks_reports', 'challenge_members', 'course_enrollment', 'daily_activity',
-        'friendships', 'invites', 'lesson_results', 'profiles', 'push_tokens', 'review_items',
+        'friendships', 'invites', 'lesson_results', 'profiles', 'push_tickets', 'push_tokens',
+        'review_items',
         'social_rate_events', 'streaks', 'time_zone_changes'],
   'R28: every user table cascades from auth.users'
 );

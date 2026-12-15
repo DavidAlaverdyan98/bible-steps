@@ -154,6 +154,21 @@ mark an item `[x]` with its commit hash once fixed.
   the "first completion". At most one point per lesson; follows D9/D13 and D78 as written. *Fix only
   if David wants:* judge "first completion" by `finished_at`. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
 
+- [ ] **Armenian push texts are outside hy-review** (`src/domain/push.ts`, `MESSAGES.hy`) — the four
+  notification lines are server-side, so `npm run strings:report` doesn't list them for review.
+  *Fix:* David checks the two titles and two bodies with a native speaker; if more server texts come,
+  teach `strings:report` to read them. *(Task 4.6, Dec 16, 2026)*
+- [ ] **iOS push: APNs key** — no Apple Developer account yet, so iOS gets no push token.
+  *Fix:* once the account exists, `eas credentials -p ios` → Push Notifications → add an APNs key,
+  then an iOS development build; no code changes (D79). *(Task 4.6, Dec 16, 2026)*
+- [ ] **A push lost when Expo is down is not retried** (`supabase/functions/_shared/push.ts`) — chosen
+  for v1 (D79). *Fix if it matters later:* an outbox table drained by a scheduled function.
+  *(Task 4.6, Dec 16, 2026)*
+- [ ] **Two files over ~300 lines** (`supabase/functions/sync/run.ts` 342, already over before Task 4.6;
+  `supabase/functions/challenges/push.test.ts` ~320). *Fix:* move step 4b (recount and notices) into
+  `sync/challenge_steps.ts`; split the delivery/receipt steps into `_shared/push.test.ts`.
+  *(Task 4.6 review, Dec 16, 2026)*
+
 ## Done
 
 - [x] **One bad challenge summary makes the phone drop the whole sync reply** — fixed in `96d938c` *(Tasks 4.4–4.5 review, Dec 16, 2026)*

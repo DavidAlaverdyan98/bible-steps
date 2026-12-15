@@ -21,11 +21,13 @@ import { highestUnlockedId } from '../_shared/domain/unlock.ts';
 import type { ReviewOut, SyncRequest, SyncResponse, VerdictOut } from './schema.ts';
 import * as store from '../_shared/store.ts';
 import { CHALLENGE_STEPS, optionalStep, type ChallengeSteps } from './challenge_steps.ts';
+import type { PushOut } from '../_shared/push.ts';
 
 /* One sync, inside one transaction locked on the user (docs/architecture.md, "Sync API"). */
 
 export type RunOutcome =
-  | { ok: true; response: SyncResponse }
+  /** `pushes`: target-reached notifications, sent after the commit (R40, D79). */
+  | { ok: true; response: SyncResponse; pushes: PushOut[] }
   | { ok: false; status: number; code: string; message: string };
 
 const MS_PER_HOUR = 3_600_000;
@@ -155,7 +157,14 @@ export async function runSync(
 
   // 4b. Challenge points, recounted on every sync while a joined challenge still counts, so a
   // join made during an earlier sync is never missed (R39, D78). A failure here never fails the sync.
-  await optionalStep(tx, 'recount', (sp) => challengeSteps.recount(sp, userId, now));
+  const reached = await optionalStep(tx, 'recount', (sp) =>
+    challengeSteps.recount(sp, userId, now),
+  );
+  // R40: the single target-reached notice, for challenges this sync moved to `completed` (D78).
+  const pushes =
+    reached && reached.length > 0
+      ? ((await optionalStep(tx, 'notices', (sp) => challengeSteps.notices(sp, reached))) ?? [])
+      : [];
 
   // 5. The review queue (R16–R18, D11, D15, D17): every result that wasn't rejected, oldest first.
   const before = await store.readReviewItems(tx, userId);
@@ -256,6 +265,7 @@ export async function runSync(
   );
   return {
     ok: true,
+    pushes,
     response: {
       verdicts: request.results
         .map((r) => storedById.get(r.clientResultId) ?? newVerdicts.get(r.clientResultId))

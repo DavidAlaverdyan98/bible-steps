@@ -45,6 +45,8 @@ export function challengesError(error: ApiError): ChallengesError {
 export type ChallengesDeps = {
   api: ChallengesApi;
   refresh: () => Promise<Result<true, ApiError>>;
+  /** R40, D79: after a challenge was created or joined (offers notifications the first time). */
+  onJoined?: () => void;
 };
 
 /** After a 401, gets a new access token once and tries again. */
@@ -126,10 +128,26 @@ export const createChallenge = (
   target: ChallengeTarget,
   friendIds: string[],
   store: Store = useChallenges,
-) => changed(deps, store, () => deps.api.create(target, friendIds));
+) =>
+  joined(
+    deps,
+    changed(deps, store, () => deps.api.create(target, friendIds)),
+  );
 
 export const joinChallenge = (deps: ChallengesDeps, id: string, store: Store = useChallenges) =>
-  changed(deps, store, () => deps.api.join(id));
+  joined(
+    deps,
+    changed(deps, store, () => deps.api.join(id)),
+  );
+
+async function joined<T>(
+  deps: ChallengesDeps,
+  reply: Promise<Result<T, ChallengesError>>,
+): Promise<Result<T, ChallengesError>> {
+  const done = await reply;
+  if (done.ok) deps.onJoined?.();
+  return done;
+}
 
 export const inviteToChallenge = (
   deps: ChallengesDeps,

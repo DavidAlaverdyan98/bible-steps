@@ -15,7 +15,7 @@ Rules for this step:
 - [x] 4.3 The friends function ★
 - [x] 4.4 Friends screens and invite links
 - [x] 4.5 Weekly group challenges ★
-- [ ] 4.6 Push notifications ★
+- [x] 4.6 Push notifications ★
 - [ ] 4.7 Moderation for one person
 - [ ] 4.8 Three-account acceptance test ★
 
@@ -51,7 +51,32 @@ Rules for this step:
    ```powershell
    npx supabase functions deploy challenges friends sync
    ```
-3. Build a new development build (associated domain and Android intent filter from Task 4.4).
+3. The new development build is combined with Task 4.6's: see "One Step 4 development build" below.
+
+### After Task 4.6
+1. Push migration `supabase/migrations/20261218120000_step4_push.sql`:
+   ```powershell
+   npx supabase db push
+   ```
+2. Deploy every function that uses the shared endpoint or push code (`_shared/endpoint.ts`,
+   `_shared/push.ts`):
+   ```powershell
+   npx supabase functions deploy challenges sync update-profile friends enrollment
+   ```
+3. Optional, only if you turn on "Enhanced push security" for the project on expo.dev: create an
+   Expo access token there and store it as a Supabase secret (type it in the terminal, never in chat):
+   ```powershell
+   npx supabase secrets set EXPO_ACCESS_TOKEN=<paste-in-the-terminal-only>
+   ```
+
+### One Step 4 development build (Tasks 4.4 + 4.6, Android only for now)
+Needs first: the Firebase project, `GOOGLE_SERVICES_JSON` as an EAS file variable, and the FCM V1
+key uploaded with `eas credentials` (steps in the Task 4.6 report). Then:
+```powershell
+eas build --profile development --platform android
+```
+iOS waits for the Apple Developer account (APNs key with `eas credentials -p ios`, then
+`eas build --profile development --platform ios`).
 
 ## 4.1 Usernames and preset avatars
 
@@ -169,3 +194,34 @@ Done:
 - **Strings:** hy and en for every new screen; `docs/progress/hy-review.md` regenerated.
 - **Review before commit:** follow-ups logged in `docs/progress/backlog.md` (invite list offers
   people who left, "lessons" wording, post-dated results, file length, slow UI tests).
+
+## 4.6 Push notifications ★
+
+Plan approved by David (Dec 16, 2026: generic text without usernames, join push to the creator only,
+no retry in v1); choices recorded as **D79** in `docs/decisions.md`. Local Supabase only. Android
+only for now; APNs is a TODO until the Apple Developer account.
+
+Done:
+
+- **Domain (`src/domain/push.ts`, tests first):** `joinNoticeRecipients`, `targetNoticeRecipients`,
+  `pushMessage` (hy/en, generic), `deadTokens`, `receiptsDue`; synced to the functions.
+- **Migration `20261218120000_step4_push.sql`:** server-only `push_tickets` (RLS on, no policies, no
+  client privileges, cascades with the account). pgTAP `13_push_tickets.test.sql`; table lists in
+  `01` and `02` updated.
+- **Functions:** `_shared/push.ts` (collect notices, send through Expo after the commit, tickets,
+  receipts, dead tokens; never throws) and `_shared/push_store.ts`. `handleAuthenticated` and the sync
+  handler send collected `pushes` after the commit. `challenges` join → creator notice; `sync` →
+  target notice through a new `notices` challenge step. `update-profile` accepts `pushToken` and
+  `forgetPushToken`. Deno tests in `challenges/push.test.ts` and `update_profile.test.ts`.
+- **Phone:** `src/features/push/pushFlow.ts` (ask once after the first create/join, save, resend a
+  changed token at start, forget at sign-out, the Me switch), `appPush.ts`,
+  `ChallengePushSetting.tsx` on Me; `src/lib/notifications.ts` gets the token, the "Challenges"
+  channel and `useNotificationTaps` (reminders → Home, challenge → S23). Account store keeps
+  `pushAsked` and `pushToken` (cleared at sign-out).
+- **Config:** `app.config.ts` adds `android.googleServicesFile` from `GOOGLE_SERVICES_JSON` or a local
+  gitignored `google-services.json`.
+- **Strings:** hy and en (`push.*`); the four notification texts live in `src/domain/push.ts`
+  (Armenian to check, listed in the backlog).
+
+Needs David: Firebase + FCM V1 credentials, then the one Step 4 development build. The "Done when"
+check on two phones waits for that build.

@@ -12,10 +12,18 @@ import {
   type UsernameReason,
 } from '../_shared/domain/username.ts';
 import type { Outcome } from '../_shared/endpoint.ts';
+import * as pushStore from '../_shared/push_store.ts';
 import * as store from '../_shared/store.ts';
 
 /* POST /functions/v1/update-profile: daily goal (D1), language, consent (R27, D22, D57),
-   username and preset avatar (R26, R37, D19, D74), and challenge push mute (R40). */
+   username and preset avatar (R26, R37, D19, D74), challenge push mute and this phone's push token
+   (R40, D79). */
+
+/** An Expo push token: `ExponentPushToken[…]` (or the older `ExpoPushToken[…]`). */
+const PushTokenSchema = z
+  .string()
+  .max(512)
+  .regex(/^Expo(nent)?PushToken\[[A-Za-z0-9_-]{1,200}\]$/);
 
 const USERNAME_LISTS: UsernameLists = {
   offensive: offensiveData,
@@ -31,6 +39,11 @@ export const UpdateProfileSchema = z
     username: z.string().optional(),
     avatarId: z.enum(AVATAR_IDS).optional(),
     challengePushMuted: z.boolean().optional(),
+    // R40, D79: saved after the phone allowed notifications; forgotten at sign-out.
+    pushToken: z
+      .strictObject({ token: PushTokenSchema, platform: z.enum(['ios', 'android']) })
+      .optional(),
+    forgetPushToken: PushTokenSchema.optional(),
   })
   .refine((b) => Object.keys(b).length > 0, { message: 'Nothing to change.' });
 
@@ -118,6 +131,14 @@ export async function runUpdateProfile(
   if (input.avatarId !== undefined) await store.saveAvatar(tx, userId, input.avatarId);
   if (input.challengePushMuted !== undefined) {
     await store.saveChallengePushMuted(tx, userId, input.challengePushMuted);
+  }
+
+  if (input.forgetPushToken !== undefined) {
+    await pushStore.deletePushToken(tx, input.forgetPushToken);
+  }
+  if (input.pushToken !== undefined) {
+    const { token, platform } = input.pushToken;
+    await pushStore.savePushToken(tx, userId, token, platform, now);
   }
 
   const account = await store.readAccount(tx, userId);

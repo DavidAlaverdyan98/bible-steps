@@ -15,6 +15,7 @@ const mockPhone = fakeReminderPort();
 jest.mock('@/lib/notifications', () => ({
   setUpNotifications: () => undefined,
   setReminderChannel: () => Promise.resolve(),
+  setChallengeChannel: () => Promise.resolve(),
   get expoReminderPort() {
     return mockPhone.port;
   },

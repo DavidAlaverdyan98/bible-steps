@@ -1,4 +1,6 @@
 import { accountDeps, challengesApi } from '@/features/account/appAccount';
+import { appPushDeps } from '@/features/push/appPush';
+import { offerChallengePush } from '@/features/push/pushFlow';
 
 import type { ChallengesDeps } from './challengesFlow';
 
@@ -11,7 +13,18 @@ export function appChallengesDeps(): ChallengesDeps | null {
   if (deps === undefined) {
     const account = accountDeps();
     const api = challengesApi();
-    deps = account && api ? { api, refresh: () => account.backend.refreshSession() } : null;
+    deps =
+      account && api
+        ? {
+            api,
+            refresh: () => account.backend.refreshSession(),
+            // R40: the first challenge asks for notifications (D79).
+            onJoined: () => {
+              const push = appPushDeps();
+              if (push) void offerChallengePush(push);
+            },
+          }
+        : null;
   }
   return deps;
 }

@@ -253,6 +253,7 @@ Every table has RLS on. Clients may only `SELECT` their own rows (friends' data 
 | `challenges` | `id`, `created_by`, `target_points`, `starts_at`, `ends_at` (exactly 7 × 24 h later, D78), `status` (`active` until the group reaches the target, then `completed` once); deleted when no joined member is left | 4 |
 | `challenge_members` | PK (`challenge_id`, `user_id`), `status` (invited, joined, left), `joined_at`, `invited_at`, `points` (recounted by `sync`, D78) | 4 |
 | `push_tokens` | PK (`user_id`, `token`), `platform`, `updated_at` | 4 |
+| `push_tickets` | `ticket_id` PK, `user_id`, `token`, `created_at`; server-only, kept until the receipt is checked (24 h at most, D79) | 4 |
 
 ### Edge Functions
 
@@ -372,10 +373,16 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
   All the Step 3 native packages (expo-notifications, expo-audio, expo-network, expo-sharing,
   react-native-view-shot) are in one development build, made after Task 3.10. Rive was removed
   before it (D36).
-- **Push (Step 4, R40):** Expo push tokens saved in `push_tokens` after permission; Edge Functions send
-  through the Expo push API when a friend joins a challenge or the group reaches its target, unless the
-  user muted challenge notifications. Receipts are checked and dead tokens deleted. Android needs FCM
-  credentials and iOS an APNs key, both stored in EAS.
+- **Push (Step 4, R40, D79):** permission is asked after the first challenge created or joined; the Expo
+  push token is saved in `push_tokens` through `update-profile` and forgotten at sign-out. The
+  `challenges` (join) and `sync` (target reached) functions collect the notices in their
+  transaction and send them through the Expo push API after the commit
+  (`supabase/functions/_shared/push.ts`), unless the user muted challenge notifications. Tickets wait
+  in `push_tickets`; their receipts are checked on later sends and dead tokens deleted. Android
+  channel "Challenges"; a tap opens S23. Code: `src/domain/push.ts` (who and what),
+  `src/features/push/` (the phone), `src/lib/notifications.ts`. Android needs FCM V1 credentials
+  (`google-services.json` as the EAS file variable `GOOGLE_SERVICES_JSON`, the service-account key
+  in EAS credentials); iOS needs an APNs key in EAS (TODO until the Apple Developer account).
 
 ## Analytics and monitoring (Step 5)
 

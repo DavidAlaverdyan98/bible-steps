@@ -20,6 +20,10 @@ const data = (s: Awaited<ReturnType<typeof open>>) => {
     challengePushMuted,
     profileToSend,
     coursesToSend,
+    pushAsked,
+    pushToken,
+    pushTokenSavedAt,
+    pushToForget,
   } = s.getState();
   return {
     userId,
@@ -30,6 +34,10 @@ const data = (s: Awaited<ReturnType<typeof open>>) => {
     challengePushMuted,
     profileToSend,
     coursesToSend,
+    pushAsked,
+    pushToken,
+    pushTokenSavedAt,
+    pushToForget,
   };
 };
 
@@ -94,7 +102,9 @@ describe('account store', () => {
   it('R26, D31: username, avatar and push mute persist across restarts and clear on resetAll', async () => {
     const kv = memoryKeyValue();
     const store = await open(kv);
-    store.getState().setProfile({ username: 'ignored', avatarId: 'sunrise', challengePushMuted: true });
+    store
+      .getState()
+      .setProfile({ username: 'ignored', avatarId: 'sunrise', challengePushMuted: true });
     expect(store.getState().username).toBeNull(); // signed out: ignored
     store.getState().signedIn('user-1', 'a@example.com', 'none');
     store
@@ -149,5 +159,32 @@ describe('account store', () => {
       account: JSON.stringify({ state: { userId: 5, consent: 'maybe' }, version: ACCOUNT_VERSION }),
     });
     expect(data(await open(kv))).toEqual(SIGNED_OUT);
+  });
+
+  it('R40, D79: an account saved before Task 4.6 loads with no push token and not asked yet', async () => {
+    const kv = memoryKeyValue({
+      account: JSON.stringify({
+        state: {
+          userId: 'u',
+          email: null,
+          consent: 'none',
+          profileToSend: null,
+          coursesToSend: [],
+        },
+        version: ACCOUNT_VERSION,
+      }),
+    });
+    const store = await open(kv);
+    expect([store.getState().pushAsked, store.getState().pushToken]).toEqual([false, null]);
+    store.getState().markPushAsked();
+    store.getState().pushTokenSaved('ExponentPushToken[x]');
+    await flush();
+    const again = await open(kv);
+    expect([again.getState().pushAsked, again.getState().pushToken]).toEqual([
+      true,
+      'ExponentPushToken[x]',
+    ]);
+    again.getState().resetAll();
+    expect([again.getState().pushAsked, again.getState().pushToken]).toEqual([false, null]);
   });
 });

@@ -5,6 +5,7 @@ import { canHoldAnother, challengeWindow, hasRoomFor } from '../_shared/domain/c
 import { MAX_CHALLENGE_ACTIONS_PER_HOUR } from '../_shared/domain/config.ts';
 import { isRateLimited } from '../_shared/domain/friends.ts';
 import type { Outcome } from '../_shared/endpoint.ts';
+import { joinNotices, noticesSafely } from '../_shared/push.ts';
 import * as sharedStore from '../_shared/store.ts';
 import type { ChallengesRequest, ChallengesResponse } from './schema.ts';
 
@@ -155,7 +156,11 @@ async function join(tx: Tx, userId: string, challengeId: string, now: string): R
   if (!canHoldAnother(await cs.countActive(tx, userId, now))) return TOO_MANY;
 
   await cs.setJoined(tx, challengeId, userId, now);
-  return withSummary(tx, userId, challengeId, now);
+  const reply = await withSummary(tx, userId, challengeId, now);
+  // R40: one notice to the creator, sent after the commit; joining twice never gets here (D79).
+  if (!reply.ok) return reply;
+  const pushes = await noticesSafely(tx, (sp) => joinNotices(sp, challengeId, c.createdBy, userId));
+  return { ...reply, pushes };
 }
 
 /** Leave, or decline an invitation (D78): points stay in the total; no way back in. */

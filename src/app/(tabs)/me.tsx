@@ -6,6 +6,8 @@ import { accountDeps } from '@/features/account/appAccount';
 import { DevProgressPanel } from '@/features/dev/DevProgressPanel';
 import { SpeedPanel } from '@/features/dev/SpeedPanel';
 import { MeScreen } from '@/features/me/MeScreen';
+import { appPushDeps } from '@/features/push/appPush';
+import { setChallengePush } from '@/features/push/pushFlow';
 import { useAccount } from '@/state/account';
 import { Button } from '@/ui/Button';
 
@@ -16,7 +18,9 @@ export default function MeTab() {
   const { t } = useTranslation();
   const signedIn = useAccount((s) => s.consent === 'none');
   const username = useAccount((s) => s.username);
+  const muted = useAccount((s) => s.challengePushMuted);
   const sync = signedIn ? accountDeps()?.sync : undefined;
+  const push = signedIn ? appPushDeps() : null;
   return (
     <MeScreen
       username={signedIn ? username : undefined}
@@ -24,6 +28,7 @@ export default function MeTab() {
       onOpenAccount={signedIn ? () => router.push('/account') : undefined}
       onOpenBlocked={signedIn ? () => router.push('/settings/blocked') : undefined}
       onSyncNow={sync ? () => sync.syncNow() : undefined}
+      challengePush={push ? { muted, onChange: (on) => setChallengePush(push, on) } : undefined}
       devTools={
         __DEV__ || showSpeed ? (
           <>

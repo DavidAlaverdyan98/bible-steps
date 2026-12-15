@@ -17,6 +17,7 @@ the legal texts themselves are drafted in Step 5 and checked by a lawyer (O7).
 | Username and preset avatar | server, Step 4 | friends can find and recognise you | changed or account deleted | your friends only |
 | Friends, blocks, reports, challenges | server, Step 4 | the social features | account deleted (reports: see below) | the people involved |
 | Push token | server, Step 4 | challenge notifications | sign-out, dead token, or account deleted | Expo, Apple, Google (delivery) |
+| Push tickets (ticket ID and token) | server, Step 4 | find dead tokens (D79) | receipt checked, 24 hours at most, or account deleted | — |
 | Usage events with a random install ID | PostHog (EU), Step 5 | improve the app | 1 year | PostHog (processor) |
 | Crash reports without personal data | Sentry, Step 5 | fix crashes | 90 days | Sentry (processor) |
 
@@ -59,6 +60,8 @@ membership, free text of any kind except an optional report note (Step 4).
   batch sizes and request rates; errors never leak SQL or stack traces.
 - Secrets: the secret (service-role) key, Sentry token and push credentials never enter the app, Git
   or chat (AGENTS.md #6).
+- Push notifications carry generic words and a challenge ID only, never a username or anything
+  about faith or progress, because Expo and Google see them (D79). Tokens and texts are never logged.
 - The official totals can't be faked from the phone (R29–R33): server time, server catalog minutes,
   unlock and speed checks, idempotent results, flags for review.
 - The phone stores the Supabase session in app storage (kv-store); nothing sensitive is written to

@@ -10,12 +10,14 @@ import { startReminders } from '@/data/appReminders';
 import { accountDeps, startSyncTriggers } from '@/features/account/appAccount';
 import { checkAccountAtStart, followProfileChanges } from '@/features/account/upkeep';
 import { followAccountForFriends } from '@/features/friends/appFriends';
+import { appPushDeps, followSignInForPush } from '@/features/push/appPush';
+import { refreshPushToken } from '@/features/push/pushFlow';
 import { followServerCourses } from '@/features/courses/courseFlow';
 import { HeroStreakBridge } from '@/features/hero/HeroStreakBridge';
 import { initI18n } from '@/i18n';
 import { useHydrated } from '@/state/hydration';
 import { followSavedLanguage } from '@/state/language';
-import { useReminderTaps } from '@/lib/notifications';
+import { useNotificationTaps } from '@/lib/notifications';
 import { prepareSounds } from '@/lib/sounds';
 import { useAppFonts } from '@/ui/fonts';
 import { useTheme } from '@/ui/theme';
@@ -44,25 +46,32 @@ export default function RootLayout() {
   useEffect(() => (ready ? startPacks() : undefined), [ready]);
 
   // R21: gentle reminders, kept in step with the goal and the settings; a tap opens Home.
+  // R40: a tapped challenge notification opens that challenge.
   useEffect(() => (ready ? startReminders() : undefined), [ready]);
-  useReminderTaps();
+  useNotificationTaps();
 
   // Signed in: check the session and the terms version, send what waits, follow goal changes,
   // and sync when a lesson ends, the app comes to the front or the network comes back.
   useEffect(() => {
     const deps = ready ? accountDeps() : null;
     if (!deps) return;
-    void checkAccountAtStart(deps);
+    // R40: once the account is checked, a changed push token is saved again (D79).
+    void checkAccountAtStart(deps).then(() => {
+      const push = appPushDeps();
+      if (push) void refreshPushToken(push);
+    });
     const stopProfile = followProfileChanges(deps);
     const stopCourses = followServerCourses(deps);
     const stopSync = startSyncTriggers(deps);
     // Another account, or none: forget the friends list and the saved invite (D59, D77).
     const stopFriends = followAccountForFriends();
+    const stopPush = followSignInForPush();
     return () => {
       stopProfile();
       stopCourses();
       stopSync();
       stopFriends();
+      stopPush();
     };
   }, [ready]);
 

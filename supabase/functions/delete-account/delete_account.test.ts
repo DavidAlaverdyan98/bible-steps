@@ -119,6 +119,8 @@ Deno.test({ name: 'delete-account', ...opts }, async (t) => {
                        (${ch!.id}, ${other.id}, 'joined', now())`;
       await sql`insert into public.push_tokens (user_id, token, platform)
                 values (${u.id}, ${`ExponentPushToken[${u.id}]`}, 'ios')`;
+      await sql`insert into public.push_tickets (ticket_id, user_id, token)
+                values (${crypto.randomUUID()}, ${u.id}, ${`ExponentPushToken[${u.id}]`})`;
       await sql`insert into public.social_rate_events (user_id, kind, target_id)
                 values (${u.id}, 'request', ${other.id})`;
 

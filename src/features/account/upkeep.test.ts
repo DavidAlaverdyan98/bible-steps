@@ -78,6 +78,14 @@ async function setup(opts: { session?: 'ok' | 'gone' | 'offline'; profile?: Prof
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('account upkeep', () => {
+  it('D79: a session gone elsewhere leaves the push token for the next account to forget', async () => {
+    const { deps, stores } = await setup({ session: 'gone' });
+    stores.account.getState().pushTokenSaved('ExponentPushToken[abc]', AT);
+    await checkAccountAtStart(deps);
+    expect(stores.account.getState().userId).toBeNull();
+    expect(stores.account.getState().pushToForget).toBe('ExponentPushToken[abc]');
+  });
+
   it('D57: a new terms version asks again at the next start', async () => {
     const { deps, stores } = await setup({ profile: { ...profile, termsVersion: '2025-01-01' } });
     await checkAccountAtStart(deps);

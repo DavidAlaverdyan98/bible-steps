@@ -51,6 +51,10 @@ export type ProfileUpdate = {
   username?: string;
   avatarId?: AvatarId;
   challengePushMuted?: boolean;
+  /** R40, D79: this phone's Expo push token, after the user allowed notifications. */
+  pushToken?: { token: string; platform: 'ios' | 'android' };
+  /** R40, D79: at sign-out, so this phone stops getting the account's notifications. */
+  forgetPushToken?: string;
 };
 
 const VerdictSchema = z.object({

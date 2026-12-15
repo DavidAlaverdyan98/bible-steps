@@ -72,6 +72,19 @@ describe('the challenges list in memory', () => {
     expect(store.getState().challenges.map((c) => c.id)).not.toContain('a');
   });
 
+  it('R40, D79: creating or joining offers notifications; a refused one does not', async () => {
+    const fake = fakeChallengesApi([summary({ id: 'a', myStatus: 'invited', myJoinedAt: null })]);
+    const onJoined = jest.fn();
+    const deps = { api: fake.api, refresh, onJoined };
+    const store = createChallengesStore();
+    await joinChallenge(deps, 'a', store);
+    await createChallenge(deps, 20, ['f1'], store);
+    expect(onJoined).toHaveBeenCalledTimes(2);
+    fake.failures.push({ kind: 'offline' });
+    await joinChallenge(deps, 'a', store);
+    expect(onJoined).toHaveBeenCalledTimes(2);
+  });
+
   it('R29: a failed load keeps what was shown and says why', async () => {
     const fake = fakeChallengesApi([summary()]);
     const deps = { api: fake.api, refresh };
@@ -90,12 +103,12 @@ describe('the preview (R29)', () => {
 
   it('R39, D78: unsent first completions and Practice of 6+ items add to my number', () => {
     expect(previewPoints(c, [pending()])).toBe(1);
-    expect(previewPoints(c, [pending({ kind: 'practice', lessonId: null, exerciseCount: 6 })])).toBe(
-      1,
-    );
-    expect(previewPoints(c, [pending({ kind: 'practice', lessonId: null, exerciseCount: 5 })])).toBe(
-      0,
-    );
+    expect(
+      previewPoints(c, [pending({ kind: 'practice', lessonId: null, exerciseCount: 6 })]),
+    ).toBe(1);
+    expect(
+      previewPoints(c, [pending({ kind: 'practice', lessonId: null, exerciseCount: 5 })]),
+    ).toBe(0);
     expect(previewPoints(c, [pending({ isRepeat: true })])).toBe(0);
   });
 

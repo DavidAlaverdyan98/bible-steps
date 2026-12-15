@@ -44,3 +44,8 @@ example
 
 # tests
 coverage/
+
+# Firebase config for Android push (R40, D79): uploaded to EAS as the file variable
+# GOOGLE_SERVICES_JSON. The FCM service-account key never goes in this folder.
+google-services.json
+GoogleService-Info.plist

@@ -318,6 +318,28 @@ describe('account flow', () => {
     expect(stores.account.getState().userId).toBeNull();
   });
 
+  it('R40, D79: sign-out forgets this phone’s push token before the session ends', async () => {
+    const { deps, stores, calls } = await setup(consented);
+    await signIn(deps, 'google', 'sign_in');
+    stores.account.getState().pushTokenSaved('ExponentPushToken[abc]');
+    await signOut(deps);
+    expect(calls.updates.at(-1)).toEqual({ forgetPushToken: 'ExponentPushToken[abc]' });
+    expect(calls.signedOut).toBe(1);
+    expect(stores.account.getState().pushToken).toBeNull();
+    expect(stores.account.getState().pushToForget).toBeNull();
+  });
+
+  it('R40, D79: offline, sign-out still signs out and clears the token here', async () => {
+    const { deps, stores, calls } = await setup(consented, { offline: true });
+    await signIn(deps, 'google', 'sign_in');
+    stores.account.getState().pushTokenSaved('ExponentPushToken[abc]');
+    await signOut(deps);
+    expect(calls.signedOut).toBe(1);
+    expect(stores.account.getState().pushToken).toBeNull();
+    // D79: kept, so the next account on this phone forgets it on the server.
+    expect(stores.account.getState().pushToForget).toBe('ExponentPushToken[abc]');
+  });
+
   it('R28: deleting the account clears this phone and signs out everywhere it was signed in here', async () => {
     const { deps, stores, calls, nativeSignOut } = await setup(consented);
     await signIn(deps, 'google', 'sign_in');

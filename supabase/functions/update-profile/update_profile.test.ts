@@ -227,6 +227,41 @@ Deno.test({ name: 'update-profile', ...opts }, async (t) => {
       },
     );
 
+    await t.step('R40, D79: saves and forgets this phone’s push token', async () => {
+      const a = await newUser();
+      const b = await newUser();
+      const token = `ExponentPushToken[${a.id.slice(0, 18)}]`;
+      const tokens = async () =>
+        (
+          await sql<{ user_id: string; platform: string }[]>`
+          select user_id, platform from public.push_tokens where token = ${token}`
+        ).map((r) => `${r.user_id}:${r.platform}`);
+
+      await profileOf(await update(a.token, { pushToken: { token, platform: 'android' } }));
+      assertEquals(await tokens(), [`${a.id}:android`]);
+      // Saving it again is harmless.
+      await profileOf(await update(a.token, { pushToken: { token, platform: 'android' } }));
+      assertEquals(await tokens(), [`${a.id}:android`]);
+
+      // The phone signs in to another account: the token moves, A no longer gets B's pushes.
+      await profileOf(await update(b.token, { pushToken: { token, platform: 'android' } }));
+      assertEquals(await tokens(), [`${b.id}:android`]);
+
+      // Forgetting it removes it wherever it is: it is this phone's token, and the next account
+      // forgets one an offline sign-out left behind (D79).
+      await profileOf(await update(a.token, { forgetPushToken: token }));
+      assertEquals(await tokens(), []);
+
+      for (const bad of [
+        { pushToken: { token: 'not-a-token', platform: 'android' } },
+        { pushToken: { token, platform: 'web' } },
+        { pushToken: { token } },
+        { forgetPushToken: 'ExponentPushToken[]' },
+      ]) {
+        assertEquals((await update(a.token, bad)).status, 400, JSON.stringify(bad));
+      }
+    });
+
     await t.step(
       'limits: bad values, unknown fields, nothing to change, auth, method',
       async () => {

@@ -1,9 +1,18 @@
 import { recountPoints, summariesFor } from '../_shared/challenges.ts';
 import type { TransactionSql } from '../_shared/deps.ts';
+import { targetNotices } from '../_shared/push.ts';
 
-/** The two challenge steps of a sync (D78); passed in so a test can make them fail. */
-export type ChallengeSteps = { recount: typeof recountPoints; summaries: typeof summariesFor };
-export const CHALLENGE_STEPS: ChallengeSteps = { recount: recountPoints, summaries: summariesFor };
+/** The challenge steps of a sync (D78, D79); passed in so a test can make them fail. */
+export type ChallengeSteps = {
+  recount: typeof recountPoints;
+  notices: typeof targetNotices;
+  summaries: typeof summariesFor;
+};
+export const CHALLENGE_STEPS: ChallengeSteps = {
+  recount: recountPoints,
+  notices: targetNotices,
+  summaries: summariesFor,
+};
 
 /**
  * Runs a challenge step in a savepoint: if it fails, only its own writes are undone and the sync

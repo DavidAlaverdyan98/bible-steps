@@ -1,13 +1,15 @@
 import type { Authenticate } from '../_shared/auth.ts';
 import type { Sql } from '../_shared/deps.ts';
 import { errorResponse, json, readJsonBody } from '../_shared/http.ts';
+import { afterReply, type Deliver } from '../_shared/push.ts';
 import { runSync, type RunOutcome } from './run.ts';
 import { MAX_RESULTS, SyncRequestSchema } from './schema.ts';
 
 /* POST /functions/v1/sync (docs/architecture.md, "Sync API"). Time, auth and the database are
    passed in, so tests can inject a clock and a real local database (D55). */
 
-export type SyncDeps = { now: () => Date; authenticate: Authenticate; sql: Sql };
+/** `deliver` sends the target-reached notifications after the sync commits (R40, D79). */
+export type SyncDeps = { now: () => Date; authenticate: Authenticate; sql: Sql; deliver?: Deliver };
 
 export async function handleSync(req: Request, deps: SyncDeps): Promise<Response> {
   if (req.method !== 'POST') return errorResponse(405, 'method_not_allowed', 'Use POST.');
@@ -41,6 +43,9 @@ export async function handleSync(req: Request, deps: SyncDeps): Promise<Response
     const code = (e as { code?: unknown } | null)?.code;
     console.error('sync failed', typeof code === 'string' ? code : 'unknown');
     return errorResponse(500, 'internal', 'Something went wrong. Try again later.');
+  }
+  if (outcome.ok && outcome.pushes.length > 0 && deps.deliver) {
+    await afterReply(deps.deliver(outcome.pushes));
   }
   return outcome.ok
     ? json(200, outcome.response)
