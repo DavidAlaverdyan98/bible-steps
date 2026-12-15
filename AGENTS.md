@@ -38,7 +38,8 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
    random install ID (R41). Never log or send emails, usernames, answers or reflections.
 6. **Secrets.** Never put a Supabase secret (service-role) key or any other secret in app code, in
    `EXPO_PUBLIC_*` variables, in Git, in logs or in chat. App config is read only through
-   `src/config/env.ts`.
+   `src/config/env.ts`. Never open, print or edit `.env.local`, `.env.server.local` or any other
+   secret file; when a secret is needed, tell David which variable to set and where.
 7. **No scope creep.** No feed, chat, posts, comments, public leaderboards, payments or ads (see
    "v1 non-goals" in `docs/product.md`). Build what the task asks, nothing more.
 8. **Every user-facing string is translated** (`hy` and `en`) and every screen is accessible:
@@ -48,6 +49,9 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
    character: never a person from the Bible, a saint, an angel or Christ, and never like another
    app's mascot. No AI-generated images of Christ, saints or sacred scenes. Never criticise any
    church.
+10. **David runs anything that leaves this PC.** Never push to Git, deploy, run a migration on a
+    cloud Supabase project, or publish a build or update (EAS Build, EAS Update, store uploads).
+    Give David the exact commands instead.
 
 ## How to do a task
 
@@ -56,23 +60,30 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
    told you to go ahead (auto run, see START-HERE.md).
 3. **Tests first** for anything in `src/domain/`. Then build in small steps.
 4. **Verify**: `npm run verify` must pass (from Task 1.1 on). Fix failures. Never weaken, skip or
-   delete a test; no `@ts-ignore`, no `eslint-disable`, no `any`.
-5. **Report**, briefly:
+   delete a test; no `@ts-ignore`, no `eslint-disable`, no `any`. Run it again just before you
+   report, and show only its summary lines.
+5. **Review ★ tasks**: for a task marked ★ in a step file, have the change reviewed with fresh eyes
+   (a separate review pass that hasn't seen your reasoning) against the task's "Done when" list
+   before you report, and fix every blocker it finds.
+6. **Report**, briefly:
    - files changed;
    - rule → test mapping;
    - numbered checks David must do on his phone;
    - the commit message;
    - "What to know": two to four sentences teaching the one idea in this change that matters most.
-6. Commit only when David asks, or when the auto-run rules say so. Messages use Conventional Commits
+7. Commit only when David asks, or when the auto-run rules say so. Messages use Conventional Commits
    with the task ID: `feat(1.6): lesson player`, `fix(2.7): retry after network loss`.
+8. **One task per session.** After a task is committed, David starts a fresh session (clears the
+   context) before the next one.
 
 ## Stop and ask before you
 
 - change the meaning of a rule or decision, or the shape of a table that already holds data on a
   cloud project;
 - add a dependency that `docs/architecture.md` doesn't list;
-- touch a cloud Supabase project, run a migration on it, deploy anything, or publish a build or update
-  (give David the command instead);
+- add any new package with native code (one that needs a new development build), even one
+  `docs/architecture.md` lists;
+- touch a cloud Supabase project in any other way (non-negotiable 10 lists what you never do);
 - change `app.json` identifiers (`ios.bundleIdentifier`, `android.package`, `scheme`);
 - delete user data, or any file you didn't create in this task.
 
