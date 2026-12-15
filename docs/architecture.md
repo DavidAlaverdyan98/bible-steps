@@ -151,30 +151,27 @@ pending; the phone keeps 60 days of synced results and prunes older ones (the se
 
 | Module | Main functions | Rules | Step |
 |---|---|---|---|
-| `config.ts` | every tunable number (goals, repeats, R30/R31 thresholds, grace-day cap, intervals) | R33 | 1 |
+| `config.ts` | every tunable number (goals, repeats, R30/R31 thresholds, protected-date window, intervals) | R33 | 1 |
 | `time.ts` | `LocalDate`, `localDateFor(instant, timeZone)`, `addDays`, `diffDays`, `compareLocalDate` | D2 | 1 |
 | `grading.ts` | `grade(exercise, response)` for all five types | R15 | 1 |
 | `shuffle.ts` | `displayOrder(exercise, random)` | D33 | 1 |
 | `lessonSession.ts` | `start`, `answer`, `next`, `progress`, `finish`; `finishPractice` (Step 3) | R8, R15, R16, R19, D26 | 1, 3 |
-| `dailyGoal.ts` | `dailyTotals`, `goalFor`, `goalMet`; `dailyActivity` (server days); `splitGoal`, `suggestCourse` | R7–R9, D14, D49 | 1, 2, 3 |
-| `streak.ts` | `computeStreak(days, today, { graceDays })` → `Result`; grace days and protected dates | R10–R13, D3–D6, D50 | 1, 2 |
+| `dailyGoal.ts` | `dailyTotals`, `goalFor`, `goalMet`; `dayRecords` (the phone's streak days); `dailyActivity` (server days, with `sessions`); `splitGoal`, `suggestCourse` | R7–R10, D14, D49, D71 | 1, 2, 3 |
+| `streak.ts` | `computeStreak(days, today, { start? })` → `Result`; a day counts with one finished lesson or Practice; protected dates | R10, R11, R13, D3, D4, D50, D71 | 1, 2 |
 | `unlock.ts` | `lessonStates`, `nextLessonId` | R4, D16 | 1 |
 | `timeZone.ts` | `applyTimeZoneReport(saved, lastChangedAt, reported, now)` | R13, R32, D3 | 2 |
 | `serverChecks.ts` | `judgeResult(result, context)` → accepted, progress_only or rejected, with flags; `judgeBatch` (oldest first); `flagsForReview` | R30–R33, D9–D12, D45–D48, D51, D52 | 2 |
 | `review.ts` | `afterLessonAnswer`, `afterPracticeAnswer`, `applyResult`, `dueItems`, `practiceSize`, `practiceMinutes`, `practiceCourse`, `removedExercises`; `mergeReview`, `previewReview` (phone) | R16–R20, D8, D15, D17, D64 | 3 |
-| `reminders.ts` | `reminderSchedule(now, settings, goalMetToday)` → next 7 reminders | R21 | 3 |
+| `reminders.ts` | `reminderSchedule(now, settings, studiedToday)` → next 7 reminders | R21, D71 | 3 |
 | `username.ts` | `checkUsername(name, lists)` | R37, D19 | 4 |
 | `challenge.ts` | `pointsFor(result, challenge, member)`, `challengeWindow` | R38, R39, D21 | 4 |
 
 Key shapes:
 
 ```ts
-type DayRecord = { date: LocalDate; goalMet: boolean; protected?: boolean };
-type StreakState = {
-  current: number; longest: number; lastGoalDate: LocalDate | null;
-  graceDays: number; graceUsedOn: LocalDate[];       // 0 and [] without grace days (the phone, Step 1)
-};
-function computeStreak(days: DayRecord[], today: LocalDate, opts: { graceDays: boolean }):
+type DayRecord = { date: LocalDate; studied: boolean; protected?: boolean };  // studied: 1+ session (D71)
+type StreakState = { current: number; longest: number; lastStreakDate: LocalDate | null };
+function computeStreak(days: DayRecord[], today: LocalDate, opts?: { start?: StreakStart }):
   Result<StreakState, { kind: 'duplicate_date'; date: LocalDate }>;
 
 type Verdict = {
@@ -246,8 +243,8 @@ Every table has RLS on. Clients may only `SELECT` their own rows (friends' data 
 | `lessons_catalog` | `lesson_id` PK, `course_id`, `level`, `position`, `est_minutes`, `exercise_count`, `version`, `status`; Step 3 adds `exercise_ids text[]` (D17, D64) (written only by `catalog:publish`; readable when signed in) | 2, 3 |
 | `course_enrollment` | PK (`user_id`, `course_id`), `added_at`, `active`, `current_lesson_id` | 2 |
 | `lesson_results` | `id`, `user_id`, `client_result_id`, `kind`, `lesson_id`, `course_id`, `started_at`, `finished_at`, `received_at`, `local_date`, `minutes`, `exercise_count`, `mistakes`, `is_repeat`, `status`, `flags text[]`; UNIQUE (`user_id`, `client_result_id`) | 2 |
-| `daily_activity` | PK (`user_id`, `local_date`), `minutes`, `goal_minutes`, `goal_met`, `protected` | 2 |
-| `streaks` | `user_id` PK, `current`, `longest`, `grace_days`, `last_goal_date`, `computed_at` (a cache of the replay, D4) | 2 |
+| `daily_activity` | PK (`user_id`, `local_date`), `minutes`, `sessions` (accepted sessions; 1+ is a streak day, D71), `goal_minutes`, `goal_met` (the goal only), `protected` | 2 |
+| `streaks` | `user_id` PK, `current`, `longest`, `grace_days` (always 0 since D71; to drop), `last_goal_date` (the last streak day since D71; to rename), `computed_at` (a cache of the replay, D4) | 2 |
 | `time_zone_changes` | `user_id`, `changed_at`, `from_tz`, `to_tz` | 2 |
 | `review_items` | PK (`user_id`, `exercise_id`), `course_id`, `lesson_id`, `level` 1–5, `due_date`, `last_reviewed_at`, `rev` (the user's change number), `deleted` (D17, D64) | 3 |
 | `friendships` | PK (`user_a`, `user_b`) with `user_a < user_b`, `status`, `requested_by`, `created_at`, `responded_at` | 4 |
@@ -296,8 +293,8 @@ type SyncResponse = {
   state: {
     serverTime: string; timeZone: string; today: string; dailyGoal: number;
     todayMinutes: number; goalMetToday: boolean;
-    streak: { current: number; longest: number; graceDays: number };
-    days: { date: string; minutes: number; goalMinutes: number; goalMet: boolean; protected: boolean }[]; // last 35
+    streak: { current: number; longest: number; graceDays: 0 };  // graceDays: always 0, for older phones (D71)
+    days: { date: string; minutes: number; sessions: number; goalMinutes: number; goalMet: boolean; protected: boolean }[]; // last 35
     courses: { courseId: string; active: boolean; addedAt: string; currentLessonId: string; completedLessonIds: string[] }[];
     reviewDueToday: number;           // Step 3: due today in active courses (R20)
     challenges?: ChallengeSummary[];  // Step 4

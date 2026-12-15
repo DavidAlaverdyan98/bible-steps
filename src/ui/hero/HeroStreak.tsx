@@ -5,12 +5,10 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 
 export type HeroStreak = {
   streak: number;
-  /** A grace day covered a missed day and no goal was met since: the flame is a little dimmer. */
-  dimmed: boolean;
 };
 
 /** Without a provider (the component gallery, tests): a 3-day flame. */
-const DEFAULT: HeroStreak = { streak: 3, dimmed: false };
+const DEFAULT: HeroStreak = { streak: 3 };
 const Context = createContext<HeroStreak>(DEFAULT);
 
 export function HeroStreakProvider({
@@ -42,7 +40,7 @@ export type FlameStreak = HeroStreak & {
  * screen after a lesson). Heroes on screens out of view don't count, so they don't use it up.
  */
 export function useFlameStreak(active: boolean): FlameStreak {
-  const { streak, dimmed } = useContext(Context);
+  const { streak } = useContext(Context);
   const [from, setFrom] = useState<number | null>(() =>
     active && lastShown !== null && lastShown !== streak ? lastShown : null,
   );
@@ -58,5 +56,5 @@ export function useFlameStreak(active: boolean): FlameStreak {
     lastShown = streak;
   }, [active, streak]);
 
-  return { streak, dimmed, from: from !== null && from !== streak ? from : null };
+  return { streak, from: from !== null && from !== streak ? from : null };
 }

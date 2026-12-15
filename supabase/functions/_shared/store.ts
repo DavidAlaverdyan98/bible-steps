@@ -233,6 +233,8 @@ export async function readEnrollments(
 export type DayRow = {
   date: string;
   minutes: number;
+  /** Accepted lessons and Practice sessions that day: 1 or more makes a streak day (D71). */
+  sessions: number;
   goalMinutes: number;
   goalMet: boolean;
   protected: boolean;
@@ -241,19 +243,27 @@ export type DayRow = {
 /** Every day of this user, oldest first: the streak replays them all (D4). */
 export async function readDays(tx: Tx, userId: string): Promise<DayRow[]> {
   const rows = await tx<
-    { d: string; minutes: number; goal_minutes: number; goal_met: boolean; protected: boolean }[]
-  >`select local_date::text as d, minutes, goal_minutes, goal_met, protected
+    {
+      d: string;
+      minutes: number;
+      sessions: number;
+      goal_minutes: number;
+      goal_met: boolean;
+      protected: boolean;
+    }[]
+  >`select local_date::text as d, minutes, sessions, goal_minutes, goal_met, protected
       from public.daily_activity where user_id = ${userId} order by local_date`;
   return rows.map((r) => ({
     date: r.d,
     minutes: r.minutes,
+    sessions: r.sessions,
     goalMinutes: r.goal_minutes,
     goalMet: r.goal_met,
     protected: r.protected,
   }));
 }
 
-/** Accepted minutes of this user on the given dates (D49: each result's stored date). */
+/** Accepted results of this user on the given dates, one row each (D49: each result's stored date). */
 export async function readAcceptedMinutes(
   tx: Tx,
   userId: string,
@@ -266,13 +276,32 @@ export async function readAcceptedMinutes(
   return rows.map((r) => ({ localDate: r.d, minutes: r.minutes }));
 }
 
+/**
+ * D71, for the deploy: a `sync` from before D71 that ran after the migration wrote day rows with
+ * `sessions = 0` despite accepted results. Recount this user's days still at 0 from their accepted
+ * results (D49: stored dates). Remove with the cleanup migration that drops `streaks.grace_days`.
+ */
+export async function healSessions(tx: Tx, userId: string): Promise<void> {
+  await tx`
+    update public.daily_activity a
+       set sessions = c.n
+      from (
+        select local_date, count(*)::smallint as n
+          from public.lesson_results
+         where user_id = ${userId} and status = 'accepted'
+         group by local_date
+      ) c
+     where a.user_id = ${userId} and a.local_date = c.local_date and a.sessions = 0`;
+}
+
 export async function saveDay(tx: Tx, userId: string, day: DayRow): Promise<void> {
   await tx`
-    insert into public.daily_activity (user_id, local_date, minutes, goal_minutes, goal_met, protected)
-    values (${userId}, ${day.date}, ${day.minutes}, ${day.goalMinutes}, ${day.goalMet},
-      ${day.protected})
+    insert into public.daily_activity
+      (user_id, local_date, minutes, sessions, goal_minutes, goal_met, protected)
+    values (${userId}, ${day.date}, ${day.minutes}, ${day.sessions}, ${day.goalMinutes},
+      ${day.goalMet}, ${day.protected})
     on conflict (user_id, local_date) do update set minutes = excluded.minutes,
-      goal_minutes = excluded.goal_minutes, goal_met = excluded.goal_met,
+      sessions = excluded.sessions, goal_minutes = excluded.goal_minutes, goal_met = excluded.goal_met,
       protected = excluded.protected
      where daily_activity.user_id = ${userId}`;
 }
@@ -280,14 +309,16 @@ export async function saveDay(tx: Tx, userId: string, day: DayRow): Promise<void
 export async function saveStreak(
   tx: Tx,
   userId: string,
-  s: { current: number; longest: number; graceDays: number; lastGoalDate: string | null },
+  s: { current: number; longest: number; lastStreakDate: string | null },
   computedAt: string,
 ): Promise<void> {
+  // D71: no grace days. grace_days stays 0 and last_goal_date holds the last streak day until a
+  // later migration drops and renames them (docs/architecture.md).
   await tx`
     insert into public.streaks (user_id, current, longest, grace_days, last_goal_date, computed_at)
-    values (${userId}, ${s.current}, ${s.longest}, ${s.graceDays}, ${s.lastGoalDate}, ${computedAt})
+    values (${userId}, ${s.current}, ${s.longest}, 0, ${s.lastStreakDate}, ${computedAt})
     on conflict (user_id) do update set current = excluded.current, longest = excluded.longest,
-      grace_days = excluded.grace_days, last_goal_date = excluded.last_goal_date,
+      grace_days = 0, last_goal_date = excluded.last_goal_date,
       computed_at = excluded.computed_at
      where streaks.user_id = ${userId}`;
 }

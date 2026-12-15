@@ -18,9 +18,6 @@ export const MOOD_FLAME = {
   sleepy: { scale: 0.4, lean: 0, holds: true },
 } as const;
 
-/** A grace day covered a missed day and no goal was met since: slightly dimmer (spec). */
-export const DIM_FLAME_OPACITY = 0.85;
-
 // One teardrop: tip, shoulder control (a, y1), half width hw, side control y2, the bottom arc
 // (centre yc, radius ry). Measured from the four streak drawings in docs/hero/.
 type Drop = [tip: number, a: number, y1: number, hw: number, y2: number, yc: number, ry: number];

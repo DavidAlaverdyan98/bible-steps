@@ -1,4 +1,4 @@
--- The database refuses values the rules don't allow, even from an Edge Function (D1, D6, D11, D13).
+-- The database refuses values the rules don't allow, even from an Edge Function (D1, D11, D13, D71).
 begin;
 create extension if not exists pgtap with schema extensions;
 
@@ -31,9 +31,9 @@ select throws_ok(
   '23514', null, 'D1: a day keeps a goal of 5, 10, 15 or 20 only');
 
 select throws_ok(
-  $$insert into public.streaks (user_id, grace_days)
-    values ('11111111-1111-1111-1111-111111111111', 3)$$,
-  '23514', null, 'D6: nobody holds more than 2 grace days');
+  $$insert into public.daily_activity (user_id, local_date, minutes, sessions, goal_minutes)
+    values ('11111111-1111-1111-1111-111111111111', '2026-12-09', 4, -1, 10)$$,
+  '23514', null, 'D71: a day never has fewer than 0 sessions');
 
 select throws_ok(
   $$insert into public.lessons_catalog

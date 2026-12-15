@@ -14,12 +14,8 @@ export const MAX_REPEATS = 2;
 /** D38: the "Three in a row!" banner. */
 export const RIGHT_IN_A_ROW_BANNER = 3;
 
-/* Grace days and protected dates (R11–R13, D3, D5, D6). */
+/* Protected dates (R13, D3, D50). There are no grace days (D71). */
 
-/** R12, D6: the most grace days a user can hold. */
-export const MAX_GRACE_DAYS = 2;
-/** R12, D6: one grace day is earned each time the streak reaches a multiple of this. */
-export const GRACE_EARN_EVERY = 7;
 /** D3, D50: at most one protected date per this many days. */
 export const PROTECTED_DATE_EVERY_DAYS = 7;
 /** R32, D3: the saved time zone changes at most once in this many hours. */

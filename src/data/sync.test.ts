@@ -189,7 +189,7 @@ describe('sync engine', () => {
     const streakNow = () => {
       const snapshot = stores.server.getState().snapshot;
       if (!snapshot) throw new Error('no snapshot');
-      const s = previewStreak(snapshot, stores.progress.getState().results, TODAY, []);
+      const s = previewStreak(snapshot, stores.progress.getState().results, TODAY);
       return s.ok ? s.value.current : -1;
     };
     await engine.syncNow(); // the app-open call: nothing done yet
@@ -200,7 +200,7 @@ describe('sync engine', () => {
     await engine.syncNow();
     expect(streakNow()).toBe(0);
     // And a correction from elsewhere (another phone) just replaces the numbers.
-    fake.control.streak = { current: 12, longest: 30, graceDays: 2 };
+    fake.control.streak = { current: 12, longest: 30 };
     await engine.syncNow();
     expect(streakNow()).toBe(12);
   });

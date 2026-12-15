@@ -15,14 +15,14 @@ const YEREVAN = 'Asia/Yerevan'; // UTC+4, no clock changes
 const d = localDate;
 
 describe('reminderSchedule', () => {
-  it('R21: with the goal unmet, one reminder today at the set time, then one a day for a week', () => {
+  it('R21, D71: with no lesson or Practice yet today, one reminder today at the set time, then one a day for a week', () => {
     const slots = reminderSchedule('2027-01-11T10:00:00Z', YEREVAN, ON, false);
     expect(slots).toHaveLength(REMINDER_DAYS_AHEAD);
     expect(slots[0]).toEqual({ date: '2027-01-11', at: '2027-01-11T15:00:00.000Z' });
     expect(slots[6]).toEqual({ date: '2027-01-17', at: '2027-01-17T15:00:00.000Z' });
   });
 
-  it('R21: with the goal met today, none today; the week starts tomorrow', () => {
+  it('R21, D71: once a lesson or Practice is finished today, none today; the week starts tomorrow', () => {
     const slots = reminderSchedule('2027-01-11T10:00:00Z', YEREVAN, ON, true);
     expect(slots.map((s) => s.date)).toEqual([
       '2027-01-12',

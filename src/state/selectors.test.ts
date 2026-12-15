@@ -62,7 +62,7 @@ describe('selectors', () => {
     jest.useRealTimers();
   });
 
-  it('R8, R10: minutes today, goal met and streak', async () => {
+  it('R8, R10, D71: minutes today, goal met and streak', async () => {
     useSettings.getState().setDailyGoal(5, d('2027-01-09'));
     useProgress.setState({
       results: [
@@ -73,7 +73,8 @@ describe('selectors', () => {
     const { result } = await home();
     expect(result.current.minutes).toBe(4);
     expect(result.current.goalMet).toBe(false);
-    expect(result.current.streak).toMatchObject({ current: 1, longest: 1 }); // today isn't over
+    // D71: today counts already, with the goal not met yet.
+    expect(result.current.streak).toMatchObject({ current: 2, lastStreakDate: '2027-01-11' });
 
     await act(async () => {
       useProgress
@@ -82,7 +83,8 @@ describe('selectors', () => {
     });
     expect(result.current.minutes).toBe(7);
     expect(result.current.goalMet).toBe(true);
-    expect(result.current.streak).toMatchObject({ current: 2, lastGoalDate: '2027-01-11' });
+    // Meeting the goal adds nothing to the streak.
+    expect(result.current.streak).toMatchObject({ current: 2, lastStreakDate: '2027-01-11' });
   });
 
   it('D63: lessons kept from another account count only for that account', async () => {
@@ -169,10 +171,25 @@ describe('selectors', () => {
   describe('with an official snapshot (R29, D60)', () => {
     const snapshot = fakeServerState({
       today: d('2027-01-11'),
-      streak: { current: 3, longest: 5, graceDays: 0 },
+      // Today has an accepted lesson, so the official streak counts it already (D71).
+      streak: { current: 3, longest: 5 },
       days: [
-        { date: d('2027-01-10'), minutes: 10, goalMinutes: 10, goalMet: true, protected: false },
-        { date: d('2027-01-11'), minutes: 6, goalMinutes: 10, goalMet: false, protected: false },
+        {
+          date: d('2027-01-10'),
+          minutes: 10,
+          sessions: 2,
+          goalMinutes: 10,
+          goalMet: true,
+          protected: false,
+        },
+        {
+          date: d('2027-01-11'),
+          minutes: 6,
+          sessions: 1,
+          goalMinutes: 10,
+          goalMet: false,
+          protected: false,
+        },
       ],
       courses: [
         {
@@ -196,7 +213,8 @@ describe('selectors', () => {
       const { result } = await home();
       // The accepted 6 minutes are already in the official 6.
       expect(result.current).toMatchObject({ minutes: 10, goalMet: true });
-      expect(result.current.streak).toMatchObject({ current: 4, longest: 5 });
+      // D71: today already counts officially; the unsent lesson adds minutes, not a second day.
+      expect(result.current.streak).toMatchObject({ current: 3, longest: 5 });
     });
 
     it('R29: when the server corrects the numbers, Home just follows', async () => {
@@ -204,9 +222,7 @@ describe('selectors', () => {
       const { result } = await home();
       expect(result.current.streak.current).toBe(3);
       await act(async () => {
-        useServer
-          .getState()
-          .saveSnapshot({ ...snapshot, streak: { current: 9, longest: 9, graceDays: 1 } }, AT);
+        useServer.getState().saveSnapshot({ ...snapshot, streak: { current: 9, longest: 9 } }, AT);
       });
       expect(result.current.streak).toMatchObject({ current: 9, longest: 9 });
     });

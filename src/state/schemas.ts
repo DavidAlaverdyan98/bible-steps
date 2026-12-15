@@ -62,19 +62,24 @@ export const ServerStateSchema = z.object({
   dailyGoal: z.number(),
   todayMinutes: z.number(),
   goalMetToday: z.boolean(),
+  // The server still sends graceDays: 0 for older phones; it is dropped here (D71).
   streak: z.object({
     current: z.int().nonnegative(),
     longest: z.int().nonnegative(),
-    graceDays: z.int().nonnegative(),
   }),
   days: z.array(
-    z.object({
-      date: LocalDateSchema,
-      minutes: z.number().nonnegative(),
-      goalMinutes: z.number().positive(),
-      goalMet: z.boolean(),
-      protected: z.boolean(),
-    }),
+    z
+      .object({
+        date: LocalDateSchema,
+        minutes: z.number().nonnegative(),
+        /** D71. Missing in snapshots saved, or sent by a server, before D71. */
+        sessions: z.int().nonnegative().optional(),
+        goalMinutes: z.number().positive(),
+        goalMet: z.boolean(),
+        protected: z.boolean(),
+      })
+      // Before D71 only accepted sessions added minutes: minutes then mean at least one session.
+      .transform((d) => ({ ...d, sessions: d.sessions ?? (d.minutes > 0 ? 1 : 0) })),
   ),
   courses: z.array(
     z.object({

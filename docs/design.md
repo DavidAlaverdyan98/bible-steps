@@ -159,8 +159,8 @@ lengths, and `hero-overview.png`).
   religious symbol as its body; not resembling any other app's mascot.
 - **Moods:** `idle`, `wave`, `happy`, `cheer`, `oops`, `thinking`, `reading`, `sleepy`. Motions:
   `docs/hero/HERO-SPEC.md`. All moods blink every 3–6 s, except cheer and sleepy.
-- **The flame is the streak:** an ember at 0 days, full from 100 (formula in D36), a little dimmer
-  while a grace day shows. Moods change it for a moment (cheer flares, oops dips and leans; sleepy
+- **The flame is the streak:** an ember at 0 days, full from 100 (formula in D36), always at full
+  brightness (no grace days, D71). One finished lesson or Practice a day grows it. Moods change it for a moment (cheer flares, oops dips and leans; sleepy
   stays small). Every change springs.
 - **Sizes:** `s` 48, `m` 96, `l` 160. Below 64 px the extras (thought dots, zzz, sparkles, wave
   lines) are left out.
@@ -237,8 +237,8 @@ Screens use these components only. A new visual pattern becomes a component firs
 
 - Short, warm and upbeat. "Not quite" instead of "Wrong!". "Welcome back" instead of "You missed a
   day". Cheers are short and varied ("Nice!", "You got it!", "Great!").
-- Never guilt: no "Your streak is in danger!". Grace days are a gift: "A grace day covered
-  yesterday."
+- Never guilt: no "Your streak is in danger!". A streak that ended is a fresh start, never a loss:
+  "Welcome back. One lesson starts a new streak."
 - Celebrate effort, not perfection: "4 minutes well spent."
 - Faith language stays humble and shared by all churches; no preaching in the interface.
 - Every string lives in `src/i18n/locales/en.json` and `hy.json`, keys grouped by screen

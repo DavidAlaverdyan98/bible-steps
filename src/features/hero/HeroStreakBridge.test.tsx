@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { addDays } from '@/domain/time.ts';
 import { today } from '@/lib/clock';
 import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
@@ -31,8 +32,8 @@ describe('the streak moment on the Complete screen (D36)', () => {
     resetHeroFlameMemory();
     useSettings.setState(DEFAULT_SETTINGS); // goal: 10 minutes
     useAccount.setState({ ...SIGNED_OUT });
-    // 8 minutes already today: this 4-minute lesson meets the goal and starts the streak.
-    const date = today();
+    // Two lessons the day before yesterday: the streak is 0 now, and this lesson starts it (D71).
+    const date = addDays(today(), -2);
     useProgress.setState({
       results: [
         fakeResult({ clientResultId: 'a', lessonId: 'fc-1-02', localDate: date }),

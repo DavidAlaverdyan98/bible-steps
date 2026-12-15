@@ -35,6 +35,7 @@ export type Database = {
           local_date: string;
           minutes: number;
           protected: boolean;
+          sessions: number;
           user_id: string;
         };
         ComputedFields: never;
@@ -44,6 +45,7 @@ export type Database = {
           local_date: string;
           minutes?: number;
           protected?: boolean;
+          sessions?: number;
           user_id: string;
         };
         Update: {
@@ -52,6 +54,7 @@ export type Database = {
           local_date?: string;
           minutes?: number;
           protected?: boolean;
+          sessions?: number;
           user_id?: string;
         };
         Relationships: [];

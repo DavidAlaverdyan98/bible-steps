@@ -20,9 +20,9 @@ const opacityOf = (id: string) =>
 const flameId = (from: number, to: number) =>
   `hero-flame-${Math.round(flameHeight(from))}-${Math.round(flameHeight(to))}`;
 
-function withStreak(streak: number, props: ComponentProps<typeof Hero>, dimmed = false) {
+function withStreak(streak: number, props: ComponentProps<typeof Hero>) {
   return (
-    <HeroStreakProvider value={{ streak, dimmed }}>
+    <HeroStreakProvider value={{ streak }}>
       <Hero {...props} />
     </HeroStreakProvider>
   );
@@ -59,9 +59,9 @@ describe('the App lamp (D36, HERO-SPEC)', () => {
     expect(screen.getByTestId(flameId(days, days), hidden)).toBeOnTheScreen();
   });
 
-  it('D36: a grace day showing makes the flame a little dimmer', async () => {
-    await render(withStreak(5, { mood: 'idle' }, true));
-    expect(opacityOf(flameId(5, 5))).toBe(0.85);
+  it('D36, D71: the flame always burns at full brightness (no grace days)', async () => {
+    await render(withStreak(5, { mood: 'idle' }));
+    expect(opacityOf(flameId(5, 5))).toBe(1);
   });
 
   it('D36: when the streak goes up, the flame grows from the old size, once', async () => {

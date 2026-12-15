@@ -12,7 +12,7 @@ const input = (overrides: Partial<ReminderInput> = {}): ReminderInput => ({
   now: new Date('2027-01-11T10:00:00Z'), // 14:00 in Yerevan
   timeZone: 'Asia/Yerevan',
   settings: { enabled: true, time: '19:00' },
-  goalMetToday: false,
+  studiedToday: false,
   text: (date) => ({ title: 'Bible Steps', body: `line for ${date}` }),
   ...overrides,
 });
@@ -31,10 +31,10 @@ describe('rescheduleReminders', () => {
     expect(notes.filter((n) => n.id.endsWith('2027-01-11'))).toHaveLength(1);
   });
 
-  it("R21: goal met: today's reminder is cancelled, the next days stay", async () => {
+  it("R21, D71: a lesson finished today: today's reminder is cancelled, the next days stay", async () => {
     const fake = fakeReminderPort();
     await rescheduleReminders(fake.port, input());
-    await rescheduleReminders(fake.port, input({ goalMetToday: true }));
+    await rescheduleReminders(fake.port, input({ studiedToday: true }));
     const ids = fake.notes().map((n) => n.id);
     expect(ids).not.toContain(`${REMINDER_PREFIX}2027-01-11`);
     expect(ids[0]).toBe(`${REMINDER_PREFIX}2027-01-12`);
@@ -75,7 +75,7 @@ describe('createReminderScheduler', () => {
     const fake = fakeReminderPort();
     let met = false;
     const done = jest.fn();
-    const scheduler = createReminderScheduler(fake.port, () => input({ goalMetToday: met }), done);
+    const scheduler = createReminderScheduler(fake.port, () => input({ studiedToday: met }), done);
     const first = scheduler.run();
     met = true;
     void scheduler.run();

@@ -22,7 +22,8 @@ export type ReminderInput = {
   now: Date;
   timeZone: string;
   settings: ReminderSettings;
-  goalMetToday: boolean;
+  /** D71: today already has a finished lesson or Practice. */
+  studiedToday: boolean;
   text: (date: LocalDate) => { title: string; body: string };
 };
 
@@ -45,7 +46,7 @@ export async function rescheduleReminders(
       input.now.toISOString(),
       input.timeZone,
       input.settings,
-      input.goalMetToday,
+      input.studiedToday,
     );
     for (const slot of slots) {
       await port.schedule({

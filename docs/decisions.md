@@ -24,10 +24,10 @@ Step 2 there is no server, so the phone uses its own time zone and stores each r
 - The phone reports its IANA time zone on every sync. The server saves it only if the last change was
   more than 24 hours ago; otherwise it keeps the old one and returns it.
 - Every change is recorded in `time_zone_changes`.
-- The date on which a change takes effect is **protected**: if the goal wasn't met that day, it is
-  neither a miss nor a grace-day use. At most one protected date per 7 days.
+- The date on which a change takes effect is **protected**: if nothing was finished that day, it
+  is not a missed day (D71). At most one protected date per 7 days.
 
-## Streak and grace days
+## Streak
 
 **D4 — The streak is a replay, not a counter** · `DEFAULT`
 The official streak is the output of a pure function that replays the daily records (and protected
@@ -35,15 +35,38 @@ dates) from the first active date up to today in the user's time zone. The `stre
 caches that output and is rewritten after every accepted result, so late results and goal changes
 can never leave the streak inconsistent. Replaying 2,000 days must take under 5 ms.
 
-**D5 — Missed days and grace days (R11)** · `DEFAULT`
-- Today is never a missed day until it has ended.
-- Each missed day uses one grace day; the streak is **kept but not increased** for that day.
-- Several missed days in a row use several grace days. When none are left, the streak becomes 0 on
-  the first uncovered missed day.
+**D5 — Missed days and grace days (R11)** · `CHANGED` (Dec 15, 2026: replaced by D71)
+Only one part stays: today is never a missed day until it has ended. There are no grace days.
 
-**D6 — Earning grace days (R12)** · `DEFAULT`
-+1 grace day each time the current streak reaches a multiple of 7 (7, 14, 21…), unless the user
-already holds 2. A day covered by a grace day doesn't count toward the next multiple of 7.
+**D6 — Earning grace days (R12)** · `CHANGED` (Dec 15, 2026: replaced by D71)
+Removed with R12: no grace days are earned or held.
+
+**D71 — A streak day is one finished lesson or Practice (R10, R11, R19, R21)** · `CONFIRMED` (Dec 15, 2026, David)
+- **What counts.** A day (D2) counts when the user finished at least one lesson or Practice session
+  on it; each such day adds 1. A repeated lesson counts (D9). The daily goal plays no part: it
+  stays a personal target (the ring and the goal-met moment, R7, R8).
+- **Practice counts.** A finished Practice session is a streak day too, as R19 promised: real study
+  between courses or on a review backlog keeps the streak. (Practice checks before Step 4: O14.)
+- **Only accepted results.** On the server a day counts only with an `accepted` result. A
+  `progress_only` result (too fast, over the hourly limit, `too_long`, or older than 48 hours, D11,
+  D12, R31) and a `rejected` one add no streak day. The phone's preview counts unsent results and
+  skips those the server didn't accept.
+- **A missed day ends it.** A day with nothing finished sets the streak to 0. There are no grace
+  days: none are earned, held or used, and the hero's flame has no "dimmer" look (D36).
+- **Travel still protects (R13).** A protected date (D3, D50) is still not a missed day, at most
+  once per 7 days.
+- **Reminders (R21, D66).** Today's reminder is skipped once a lesson or Practice was finished today,
+  not when the goal is met.
+- **Storage.** `daily_activity.sessions` counts each day's accepted sessions (1 or more is a streak
+  day); it is a count, not `minutes > 0`, because a result may have 0 minutes. `goal_met` stays for
+  the goal. `streaks.grace_days` is always 0 and `streaks.last_goal_date` holds the last streak
+  day; a later migration drops and renames them, once every function writes the new way. Until
+  then `sync` recounts `sessions` for a user's days still at 0 before each replay, which repairs
+  rows a pre-D71 `sync` wrote between the migration and the new functions. The sync
+  reply still sends `streak.graceDays: 0` for phones from before this change, and each day's
+  `sessions`. A phone snapshot without `sessions` reads it as 1 if the day had minutes.
+- **Existing streaks.** Each user's streak is replayed with this rule at their next sync, so it may
+  go up (days under the goal now count) or down (a day a grace day covered now ends it).
 
 ## Minutes and results
 
@@ -92,9 +115,9 @@ first verdict and never counts twice.
 ## Courses, lessons and review
 
 **D14 — The daily goal split (R7) is a suggestion** · `DEFAULT`
-The per-course split is shown as guidance ("about 4 min of Simple Bible today"). The streak and the
-official total use only the overall total (R10). Remainder minutes go to the most recently *added*
-course.
+The per-course split is shown as guidance ("about 4 min of Simple Bible today"). The goal and the
+official total use only the overall total (the streak uses neither, D71). Remainder minutes go to
+the most recently *added* course.
 
 **D15 — Review items (R16–R18)** · `DEFAULT`
 - An exercise enters the review queue at level 1, due tomorrow, the first time it is answered wrong
@@ -267,9 +290,9 @@ offers "Cancel" or "Sign out and lose them". Sign-out then clears this phone's d
 **D60 — The phone's preview after sign-in (R29)** · `CONFIRMED` (Dec 9, 2026)
 Signed in, Home and Complete show the last official snapshot plus the results not yet judged
 (`local` or `pending`). Minutes: the official minutes of the day plus the unsent ones. Streak: carried
-on from the official streak with the same replay as the server: the snapshot's `today` counts if its
-goal was met, otherwise it is replayed with the unsent minutes; later days use the goal history;
-days missed since the snapshot use grace days or end the streak. An unsent result from before the
+on from the official streak with the same replay as the server: the snapshot's `today` counts if it
+had an accepted session, otherwise it is replayed with the unsent results; a later day counts if it
+has an unsent result; a day missed since the snapshot ends the streak (D71). An unsent result from before the
 snapshot's day only adds minutes to that day, never a streak day, until the server answers (rare: a
 lesson finished while a sync was running just before midnight). The preview also doesn't know when
 the server last used a protected date (D50), so in the rare case of two time-zone changes within 7
@@ -371,8 +394,8 @@ Practice offline, so `sync` sends them, incrementally:
 
 **D66 — Gentle reminders (R21)** · `CONFIRMED` (Dec 10, 2026)
 - **Local only.** The phone schedules one-off reminders for the next 7 days at the chosen time
-  (default 19:00, local wall clock), at most one per local day. Today's is skipped once the goal is
-  met (by the same numbers Home shows) or once the time has passed. They are rescheduled at start,
+  (default 19:00, local wall clock), at most one per local day. Today's is skipped once a lesson or
+  Practice was finished today (D71; by the same results Home counts) or once the time has passed. They are rescheduled at start,
   when the app comes to the front, after each lesson or Practice, when the server's numbers arrive,
   and when the goal, the language or the reminder settings change. If the app isn't opened for a
   week, the reminders run out; the next opening schedules them again.
@@ -554,8 +577,8 @@ happy, cheer, oops, thinking, reading, sleepy. Screens use it only as `<Hero moo
 - **The flame is the streak:** height `14 + 78 × min(1, ln(1 + streak) / ln(101))` (an ember at 0
   days, full from 100); shapes in between are blended from the four streak drawings. The formula
   wins over the drawings: `hero-streak-30.svg` is drawn at height 62 but a 30-day flame is 72
-  (David, Dec 11, 2026). A grace day
-  showing (a missed day covered, no goal met since) makes it a little dimmer. cheer ×1.25 and oops
+  (David, Dec 11, 2026). The flame always burns at full brightness: the dimmer "grace day" look
+  was removed with grace days (D71, Dec 15, 2026). cheer ×1.25 and oops
   ×0.8 with a lean for a moment; sleepy ×0.4 while sleepy. Every size change springs. When a lesson
   adds a streak day, the Complete screen's hero grows the flame from the old size to the new one:
   the first hero on a screen in view after the change does it, once.
@@ -577,7 +600,7 @@ adding sounds or the animated hero later changes that module only. Reduce motion
 effects switch are respected there.
 
 **D38 — Game mechanics in v1** · `DEFAULT` (Dec 8, 2026)
-In: the path of stepping stones, the daily goal, the streak with grace days, celebrations, the hero,
+In: the path of stepping stones, the daily goal, the streak (no grace days, D71), celebrations, the hero,
 sounds, a "Three in a row!" banner inside a lesson (nothing saved), cooperative challenges. Out:
 hearts or lives, gems, coins or a shop, leagues or rankings, and anything that punishes mistakes or
 compares people. Adding one of these needs a new decision.

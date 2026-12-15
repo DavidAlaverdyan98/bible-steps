@@ -76,6 +76,8 @@ export type VerdictOut = {
 export type DayOut = {
   date: string;
   minutes: number;
+  /** Accepted lessons and Practice sessions that day: 1 or more makes a streak day (D71). */
+  sessions: number;
   goalMinutes: number;
   goalMet: boolean;
   protected: boolean;
@@ -107,7 +109,8 @@ export type SyncResponse = {
     dailyGoal: number;
     todayMinutes: number;
     goalMetToday: boolean;
-    streak: { current: number; longest: number; graceDays: number };
+    /** graceDays is always 0 (D71); sent until phones without D71 are gone. */
+    streak: { current: number; longest: number; graceDays: 0 };
     days: DayOut[];
     courses: {
       courseId: string;

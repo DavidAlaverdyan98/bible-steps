@@ -20,7 +20,7 @@ jest.mock('@/lib/notifications', () => ({
 
 const day1 = fakeResult({ clientResultId: 'a', localDate: localDate('2027-01-11') });
 const day2 = fakeResult({ clientResultId: 'b', localDate: localDate('2027-01-12') });
-const OFFER = /^Want a gentle reminder at 7:00\sPM if you haven't reached your goal\?$/;
+const OFFER = /^Want a gentle reminder at 7:00\sPM on days you haven't studied yet\?$/;
 
 describe('S17 reminder offer (R21, D66)', () => {
   beforeEach(async () => {

@@ -33,43 +33,58 @@ export function goalMet(minutes: number, goal: number): boolean {
   return minutes >= goal;
 }
 
-/** One record per day with minutes, oldest first: was that day's own goal met? (R10) */
-export function dayRecords(
-  results: readonly Minutes[],
-  history: readonly GoalChange[],
-): DayRecord[] {
-  return [...dailyTotals(results)]
-    .sort(([a], [b]) => compareLocalDate(a, b))
-    .map(([date, minutes]) => ({ date, goalMet: goalMet(minutes, goalFor(history, date)) }));
+/** A result that never counts for the streak: the server didn't accept it (D11, D71). */
+function notAccepted(r: Partial<Pick<SessionResult, 'sync'>>): boolean {
+  return r.sync === 'progress_only' || r.sync === 'rejected';
 }
 
-/** A `daily_activity` row: the official total of one day (R29, D1, D3). */
+/**
+ * R10, D71: one record per day with a finished lesson or Practice, oldest first, for the phone's
+ * own streak (no account yet). The daily goal plays no part.
+ */
+export function dayRecords(
+  results: readonly (Pick<SessionResult, 'localDate'> & Partial<Pick<SessionResult, 'sync'>>)[],
+): DayRecord[] {
+  const dates = new Set(results.filter((r) => !notAccepted(r)).map((r) => r.localDate));
+  return [...dates].sort(compareLocalDate).map((date) => ({ date, studied: true }));
+}
+
+/** A `daily_activity` row: the official total of one day (R29, D1, D3, D71). */
 export type ActivityDay = DayRecord & {
   minutes: number;
+  /** Accepted lessons and Practice sessions that day (D71); 1 or more makes a streak day. */
+  sessions: number;
   goalMinutes: number;
+  /** R7: the personal target only; it plays no part in the streak (D71). */
+  goalMet: boolean;
   protected: boolean;
 };
 
 /**
- * The server's day records, oldest first: minutes of accepted results on their stored date (D49),
- * the goal that applied that day (D1), and protected dates (D3), which get a record even with no
- * minutes so the streak replay sees them.
+ * The server's day records, oldest first, from its accepted results on their stored date (D49):
+ * minutes and sessions, the goal that applied that day (D1), and protected dates (D3), which get a
+ * record even with no sessions so the streak replay sees them.
  */
 export function dailyActivity(
   accepted: readonly { localDate: LocalDate; minutes: number }[],
   history: readonly GoalChange[],
   protectedDates: Iterable<LocalDate>,
 ): ActivityDay[] {
-  const totals = new Map<LocalDate, number>();
-  for (const r of accepted) totals.set(r.localDate, (totals.get(r.localDate) ?? 0) + r.minutes);
+  const totals = new Map<LocalDate, { minutes: number; sessions: number }>();
+  for (const r of accepted) {
+    const t = totals.get(r.localDate) ?? { minutes: 0, sessions: 0 };
+    totals.set(r.localDate, { minutes: t.minutes + r.minutes, sessions: t.sessions + 1 });
+  }
   const isProtected = new Set(protectedDates);
   const dates = [...new Set([...totals.keys(), ...isProtected])].sort(compareLocalDate);
   return dates.map((date) => {
-    const minutes = totals.get(date) ?? 0;
+    const { minutes, sessions } = totals.get(date) ?? { minutes: 0, sessions: 0 };
     const goalMinutes = goalFor(history, date);
     return {
       date,
       minutes,
+      sessions,
+      studied: sessions > 0,
       goalMinutes,
       goalMet: goalMet(minutes, goalMinutes),
       protected: isProtected.has(date),

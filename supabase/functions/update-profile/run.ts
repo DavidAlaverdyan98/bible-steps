@@ -2,8 +2,7 @@ import type { TransactionSql } from '../_shared/deps.ts';
 import { z } from '../_shared/deps.ts';
 import { TERMS_VERSION } from '../_shared/domain/config.ts';
 import { goalMet } from '../_shared/domain/dailyGoal.ts';
-import { computeStreak } from '../_shared/domain/streak.ts';
-import { localDate, localDateFor } from '../_shared/domain/time.ts';
+import { localDateFor } from '../_shared/domain/time.ts';
 import type { Outcome } from '../_shared/endpoint.ts';
 import * as store from '../_shared/store.ts';
 
@@ -42,7 +41,7 @@ export async function runUpdateProfile(
     // D1, D53: the new goal applies to today at once, and today's row keeps it, so a late result
     // finds the right goal. Without a saved time zone (no sync yet) there is no day to write.
     const today = profile.timeZone === null ? null : localDateFor(now, profile.timeZone);
-    if (today !== null) await saveTodaysGoal(tx, userId, today, input.dailyGoal, now);
+    if (today !== null) await saveTodaysGoal(tx, userId, today, input.dailyGoal);
   }
   if (input.uiLanguage !== undefined) await store.saveLanguage(tx, userId, input.uiLanguage);
 
@@ -56,28 +55,17 @@ async function saveTodaysGoal(
   userId: string,
   today: string,
   goal: number,
-  now: string,
 ): Promise<void> {
   const days = await store.readDays(tx, userId);
   const row = days.find((d) => d.date === today) ?? {
     date: today,
     minutes: 0,
+    sessions: 0,
     goalMinutes: goal,
     goalMet: false,
     protected: false,
   };
   const updated = { ...row, goalMinutes: goal, goalMet: goalMet(row.minutes, goal) };
+  // The goal is a personal target only: it can't change the streak, so no replay (D71).
   await store.saveDay(tx, userId, updated);
-  // Today's goal_met may have changed: replay the streak (D4).
-  const records = [...days.filter((d) => d.date !== today), updated].map((d) => ({
-    date: localDate(d.date),
-    goalMet: d.goalMet,
-    protected: d.protected,
-  }));
-  const replay = computeStreak(records, localDate(today), { graceDays: true });
-  // A failed replay (an impossible duplicate day) throws, so the whole transaction rolls back and
-  // the caller gets 500 'internal', as from sync.
-  if (!replay.ok)
-    throw Object.assign(new Error('streak replay failed'), { code: replay.error.kind });
-  await store.saveStreak(tx, userId, replay.value, now);
 }

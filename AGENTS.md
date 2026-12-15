@@ -43,10 +43,11 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
    "v1 non-goals" in `docs/product.md`). Build what the task asks, nothing more.
 8. **Every user-facing string is translated** (`hy` and `en`) and every screen is accessible:
    screen-reader labels and roles, text up to 200%, contrast at least 4.5:1, reduced motion respected.
-9. **Playful, never guilt.** A bright, game-like design with the hero and celebrations, but grace
-   days, gentle reminders, cooperative challenges and no guilt. The hero is an original character:
-   never a person from the Bible, a saint, an angel or Christ, and never like another app's mascot.
-   No AI-generated images of Christ, saints or sacred scenes. Never criticise any church.
+9. **Playful, never guilt.** A bright, game-like design with the hero and celebrations, but a
+   forgiving tone, gentle reminders, cooperative challenges and no guilt. The hero is an original
+   character: never a person from the Bible, a saint, an angel or Christ, and never like another
+   app's mascot. No AI-generated images of Christ, saints or sacred scenes. Never criticise any
+   church.
 
 ## How to do a task
 

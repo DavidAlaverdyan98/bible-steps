@@ -2,7 +2,7 @@
 // Change the source file, then run `npm run sync:domain`.
 
 import { KEEP_SYNCED_DAYS } from './config.ts';
-import { dailyTotals, goalFor, goalMet, type GoalChange } from './dailyGoal.ts';
+import { dailyTotals, dayRecords } from './dailyGoal.ts';
 import { ok, type Result } from './result.ts';
 import { computeStreak, type DayRecord, type StreakError, type StreakState } from './streak.ts';
 import { addDays, compareLocalDate, type LocalDate } from './time.ts';
@@ -14,6 +14,8 @@ import type { SessionResult } from './types.ts';
 export type OfficialDay = {
   date: LocalDate;
   minutes: number;
+  /** Accepted lessons and Practice sessions that day: 1 or more makes a streak day (D71). */
+  sessions: number;
   goalMinutes: number;
   goalMet: boolean;
   protected: boolean;
@@ -22,7 +24,7 @@ export type OfficialDay = {
 /** The parts of the sync reply's `state` the preview needs (docs/architecture.md, "Sync API"). */
 export type OfficialState = {
   today: LocalDate;
-  streak: { current: number; longest: number; graceDays: number };
+  streak: { current: number; longest: number };
   days: readonly OfficialDay[];
   courses: readonly { courseId: string; completedLessonIds: readonly string[] }[];
 };
@@ -49,43 +51,58 @@ export function previewMinutes(
 }
 
 /**
- * R10, R29, D60: the streak carries on from the official one. The server's `today` counts already
- * if its goal was met; if not, it is replayed with the unsent minutes. Later days come from the
- * unsent results and the goal history; days missed since the snapshot use grace days or end the
- * streak, as on the server. Unsent results from before the snapshot's day add no streak day (the
- * server corrects it).
+ * R10, R29, D60, D71: the streak carries on from the official one. The server's `today` counts
+ * already if it had an accepted session; if not, it is replayed with the unsent results (and its
+ * protected date). Later days count when they have an unsent result; a day missed since the
+ * snapshot ends the streak, as on the server. Unsent results from before the snapshot's day add no
+ * streak day (the server corrects it).
  */
 export function previewStreak(
   official: OfficialState,
   results: readonly Unsent[],
   today: LocalDate,
-  history: readonly GoalChange[],
 ): Result<StreakState, StreakError> {
   const t0 = official.today;
-  const lastMet = official.days.filter((x) => x.goalMet).at(-1)?.date ?? null;
+  const { current, longest } = official.streak;
+  const lastStudied = official.days.filter((x) => x.sessions > 0).at(-1)?.date ?? null;
   if (compareLocalDate(today, t0) < 0) {
     // The phone's clock is behind the server's: nothing to add.
-    return ok({ ...official.streak, lastGoalDate: lastMet, graceUsedOn: [] });
+    return ok({ current, longest, lastStreakDate: lastStudied });
   }
   const t0Day = official.days.find((x) => x.date === t0);
-  const after = t0Day?.goalMet ? t0 : addDays(t0, -1);
-  const totals = unsentTotals(results);
-  const dates = new Set<LocalDate>(
-    [...totals.keys()].filter((x) => compareLocalDate(x, after) > 0),
+  const after = (t0Day?.sessions ?? 0) > 0 ? t0 : addDays(t0, -1);
+  const unsent = new Set(
+    results
+      .filter(isUnsent)
+      .map((r) => r.localDate)
+      .filter((x) => compareLocalDate(x, after) > 0),
   );
+  const dates = new Set(unsent);
   if (compareLocalDate(t0, after) > 0) dates.add(t0);
-  const records: DayRecord[] = [...dates].sort(compareLocalDate).map((date) => {
-    const officialDay = date === t0 ? t0Day : undefined;
-    const minutes = (officialDay?.minutes ?? 0) + (totals.get(date) ?? 0);
-    const goal = officialDay?.goalMinutes ?? goalFor(history, date);
-    return { date, goalMet: goalMet(minutes, goal), protected: officialDay?.protected ?? false };
-  });
-  const replay = computeStreak(records, today, {
-    graceDays: true,
-    start: { after, ...official.streak },
-  });
+  const records: DayRecord[] = [...dates].sort(compareLocalDate).map((date) => ({
+    date,
+    studied: unsent.has(date),
+    protected: date === t0 ? (t0Day?.protected ?? false) : false,
+  }));
+  // The server's last protected date isn't in the snapshot: in the rare case of two time-zone
+  // changes within 7 days, t0 may be protected here and not there; the next sync corrects it (D60).
+  const replay = computeStreak(records, today, { start: { after, current, longest } });
   if (!replay.ok) return replay;
-  return ok({ ...replay.value, lastGoalDate: replay.value.lastGoalDate ?? lastMet });
+  return ok({ ...replay.value, lastStreakDate: replay.value.lastStreakDate ?? lastStudied });
+}
+
+/**
+ * R21, D71: the day already counts for the streak: the server accepted a session that day, or a
+ * result not judged yet was finished then. With no snapshot, any result the server didn't refuse.
+ */
+export function studiedOn(
+  official: Pick<OfficialState, 'days'> | null,
+  results: readonly Pick<SessionResult, 'localDate' | 'sync'>[],
+  date: LocalDate,
+): boolean {
+  if ((official?.days.find((x) => x.date === date)?.sessions ?? 0) > 0) return true;
+  const mine = official ? results.filter(isUnsent) : results;
+  return dayRecords(mine).some((x) => x.date === date);
 }
 
 type Done = Pick<SessionResult, 'courseId' | 'lessonId'> & Partial<Pick<SessionResult, 'kind'>>;

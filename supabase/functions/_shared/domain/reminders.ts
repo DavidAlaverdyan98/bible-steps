@@ -42,14 +42,14 @@ export function reminderTimeOptions(): string[] {
 
 /**
  * R21, D66: the next reminders, at most one per local day, for `REMINDER_DAYS_AHEAD` days. Today
- * is included only if the goal isn't met and the time is still ahead; otherwise the days start
- * tomorrow. Off, a bad time or an unknown zone: none.
+ * is included only if no lesson or Practice was finished today (D71) and the time is still ahead;
+ * otherwise the days start tomorrow. Off, a bad time or an unknown zone: none.
  */
 export function reminderSchedule(
   nowIso: string,
   timeZone: string,
   settings: ReminderSettings,
-  goalMetToday: boolean,
+  studiedToday: boolean,
 ): ReminderSlot[] {
   const minute = minuteOfDay(settings.time);
   const today = localDateFor(nowIso, timeZone);
@@ -58,7 +58,7 @@ export function reminderSchedule(
   const slots: ReminderSlot[] = [];
   for (let i = 0; slots.length < REMINDER_DAYS_AHEAD && i <= REMINDER_DAYS_AHEAD; i += 1) {
     const date = addDays(today, i);
-    if (i === 0 && goalMetToday) continue;
+    if (i === 0 && studiedToday) continue;
     const at = zonedInstant(date, minute, timeZone);
     if (!at) return [];
     if (new Date(at).getTime() <= now) continue;

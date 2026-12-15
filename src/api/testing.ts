@@ -57,13 +57,9 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
       [{ from: localDate('2027-01-01'), minutes: control.goal }],
       [],
     );
-    const replay = computeStreak(days, today, { graceDays: true });
+    const replay = computeStreak(days, today);
     const streak = replay.ok
-      ? {
-          current: replay.value.current,
-          longest: replay.value.longest,
-          graceDays: replay.value.graceDays,
-        }
+      ? { current: replay.value.current, longest: replay.value.longest, graceDays: 0 }
       : { current: 0, longest: 0, graceDays: 0 };
     const todayMinutes = days.find((d) => d.date === today)?.minutes ?? 0;
     return {
@@ -74,7 +70,7 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
       todayMinutes,
       goalMetToday: todayMinutes >= control.goal,
       streak: control.streak ?? streak,
-      days,
+      days: days.map(({ studied: _studied, ...day }) => day),
       courses: [...completed].map(([courseId, ids]) => ({
         courseId,
         active: true,
