@@ -45,6 +45,23 @@ export const ChallengeSummarySchema = z.object({
 });
 export type ChallengeSummary = z.infer<typeof ChallengeSummarySchema>;
 
+/**
+ * The summaries riding along in the sync reply (R29, D78): a summary this app can't read is
+ * dropped, and a list of the wrong shape counts as missing, so they never make the phone throw
+ * away the verdicts, the snapshot or the review of a sync.
+ */
+export const SyncChallengesSchema = z
+  .array(z.unknown())
+  .optional()
+  .catch(undefined)
+  .transform((items) =>
+    items?.flatMap((item) => {
+      const parsed = ChallengeSummarySchema.safeParse(item);
+      return parsed.success ? [parsed.data] : [];
+    }),
+  )
+  .optional();
+
 const ListReplySchema = z.object({ challenges: z.array(ChallengeSummarySchema) });
 const OneReplySchema = z.object({ challenge: ChallengeSummarySchema });
 const LeftReplySchema = z.object({ left: z.literal(true) });
