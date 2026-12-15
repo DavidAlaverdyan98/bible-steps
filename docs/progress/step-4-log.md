@@ -199,7 +199,7 @@ Done:
 
 Plan approved by David (Dec 16, 2026: generic text without usernames, join push to the creator only,
 no retry in v1); choices recorded as **D79** in `docs/decisions.md`. Local Supabase only. Android
-only for now; APNs is a TODO until the Apple Developer account.
+only for now; APNs is a TODO until the Apple Developer account. Committed in `6e03eff`.
 
 Done:
 
