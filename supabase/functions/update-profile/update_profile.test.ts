@@ -102,13 +102,13 @@ Deno.test({ name: 'update-profile', ...opts }, async (t) => {
     );
 
     await t.step(
-      'D1, D4: lowering the goal can meet today at once, and the streak follows',
+      'D1, D71: lowering the goal can meet today at once; the streak is not touched',
       async () => {
         const u = await newUser();
-        // Two lessons today: 8 minutes, below the goal of 10.
+        // Two lessons today: 8 minutes, below the goal of 10, already a streak day (D71).
         const two = [result(1, { minutesAgo: 40 }), result(2, { minutesAgo: 20 })];
         const before = await ok(await sync(u.token, body(two)));
-        assertEquals(before.state.streak.current, 0);
+        assertEquals(before.state.streak.current, 1);
         await profileOf(await update(u.token, { dailyGoal: 5 }));
         assertEquals(await days(u.id), [{ d: '2027-01-20', minutes: 8, goal: 5, met: true }]);
         const streak = await sql<{ current: number }[]>`

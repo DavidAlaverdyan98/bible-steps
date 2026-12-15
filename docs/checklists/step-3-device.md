@@ -172,7 +172,7 @@ the flame at 0, 3, 30 and 100 days.
 | The first lesson that meets the goal today: on Complete, the flame grows from the old streak size to the new | [ ] | — | later |
 | Level and course complete: cheer | [ ] | — | later |
 | Practice: thinking, the dots appear one by one | [ ] | — | later |
-| Home: the flame matches the streak (an ember at 0 days); a little dimmer after a grace day | [ ] | — | later |
+| Home: the flame matches the streak (an ember at 0 days), always at full brightness (D71) | [ ] | — | later |
 | Size s (Sign up, the feedback sheet): no dots, zzz, sparkles or wave lines | [ ] | — | later |
 | Reduce motion: still poses; moods change with a short fade; the flame change on Complete is a fade | [ ] | — | later |
 | Dark mode: the lamp keeps its colours; the shadow is light | [ ] | — | later |

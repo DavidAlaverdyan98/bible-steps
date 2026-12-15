@@ -1,9 +1,9 @@
-import { DEFAULT_GOAL } from './config.ts';
 import {
   doneLessonIds,
   keepResult,
   previewMinutes,
   previewStreak,
+  studiedOn,
   type OfficialState,
 } from './preview.ts';
 import { localDate as d } from './time.ts';
@@ -19,17 +19,21 @@ const r = (date: string, minutes: number, sync: SessionResult['sync'] = 'pending
   finishedAt: `${date}T10:00:00.000Z`,
 });
 
-const history = [{ from: d('2027-01-01'), minutes: 10 }];
+const day = (date: string, minutes: number, sessions: number, protectedDate = false) => ({
+  date: d(date),
+  minutes,
+  sessions,
+  goalMinutes: 10,
+  goalMet: minutes >= 10,
+  protected: protectedDate,
+});
 
 /** The server's snapshot on the 20th: 6 days in a row up to the 19th, nothing yet today. */
 function official(overrides: Partial<OfficialState> = {}): OfficialState {
   return {
     today: d('2027-01-20'),
-    streak: { current: 6, longest: 6, graceDays: 0 },
-    days: [
-      { date: d('2027-01-19'), minutes: 12, goalMinutes: 10, goalMet: true, protected: false },
-      { date: d('2027-01-20'), minutes: 4, goalMinutes: 10, goalMet: false, protected: false },
-    ],
+    streak: { current: 6, longest: 6 },
+    days: [day('2027-01-19', 12, 3), day('2027-01-20', 0, 0)],
     courses: [{ courseId: 'simple-bible', completedLessonIds: ['sb-1-01', 'sb-1-02'] }],
     ...overrides,
   };
@@ -43,13 +47,14 @@ function streakOf(...args: Parameters<typeof previewStreak>) {
 
 describe('preview: the official snapshot plus what is not sent yet (R29, D60)', () => {
   it("R29: today's minutes are the official ones plus the unsent results", () => {
+    const o = official({ days: [day('2027-01-20', 4, 1)] });
     const results = [
       r('2027-01-20', 3),
       r('2027-01-20', 5, 'local'),
       r('2027-01-20', 9, 'accepted'),
     ];
     // The accepted 9 minutes are already in the official 4.
-    expect(previewMinutes(official(), results, d('2027-01-20'))).toBe(12);
+    expect(previewMinutes(o, results, d('2027-01-20'))).toBe(12);
   });
 
   it('R29: a day the snapshot does not hold yet starts from 0', () => {
@@ -57,51 +62,71 @@ describe('preview: the official snapshot plus what is not sent yet (R29, D60)', 
   });
 
   it('R29: with nothing unsent, the streak is the official one', () => {
-    expect(streakOf(official(), [], d('2027-01-20'), history)).toMatchObject({
+    expect(streakOf(official(), [], d('2027-01-20'))).toEqual({
       current: 6,
       longest: 6,
-      graceDays: 0,
+      lastStreakDate: '2027-01-19',
     });
   });
 
-  it("R29: an unsent lesson that meets today's goal grows the streak (and earns grace at 7)", () => {
-    const s = streakOf(official(), [r('2027-01-20', 6)], d('2027-01-20'), history);
-    expect([s.current, s.graceDays]).toEqual([7, 1]);
+  it('R10, D71: one unsent lesson today grows the streak, however short', () => {
+    const s = streakOf(official(), [r('2027-01-20', 3)], d('2027-01-20'));
+    expect([s.current, s.lastStreakDate]).toEqual([7, '2027-01-20']);
   });
 
-  it('R29: a day already met officially is not counted twice', () => {
+  it('D71: today already counted officially is not counted twice', () => {
     const o = official({
-      streak: { current: 7, longest: 7, graceDays: 1 },
-      days: [
-        { date: d('2027-01-20'), minutes: 10, goalMinutes: 10, goalMet: true, protected: false },
-      ],
+      streak: { current: 7, longest: 7 },
+      days: [day('2027-01-20', 3, 1)],
     });
-    expect(streakOf(o, [r('2027-01-20', 5)], d('2027-01-20'), history).current).toBe(7);
+    expect(streakOf(o, [r('2027-01-20', 5)], d('2027-01-20')).current).toBe(7);
   });
 
-  it('R11, D60: an old snapshot and days missed since then end the streak in the preview', () => {
-    // The phone is on the 22nd; the 20th and 21st were not met and there is no grace day.
-    expect(streakOf(official(), [], d('2027-01-22'), history).current).toBe(0);
+  it('D71: a day with official minutes but no session does not count', () => {
+    // Not reachable today (minutes come only from sessions), but the replay reads sessions.
+    const o = official({ days: [day('2027-01-20', 12, 0)] });
+    expect(streakOf(o, [], d('2027-01-21')).current).toBe(0);
   });
 
-  it("D1, D60: a new day's goal comes from the goal history", () => {
-    const h = [...history, { from: d('2027-01-21'), minutes: 5 }];
-    const o = official({
-      days: [
-        { date: d('2027-01-20'), minutes: 10, goalMinutes: 10, goalMet: true, protected: false },
-      ],
-      streak: { current: 7, longest: 7, graceDays: 1 },
-    });
-    expect(streakOf(o, [r('2027-01-21', 5)], d('2027-01-21'), h).current).toBe(8);
+  it('R11, D60: one day missed since the snapshot ends the streak in the preview', () => {
+    // The phone is on the 21st; nothing was finished on the 20th.
+    expect(streakOf(official(), [], d('2027-01-21')).current).toBe(0);
+    expect(streakOf(official(), [r('2027-01-21', 4)], d('2027-01-21')).current).toBe(1);
+  });
+
+  it("R13, D60: the snapshot day's protected date still protects it", () => {
+    const o = official({ days: [day('2027-01-19', 12, 3), day('2027-01-20', 0, 0, true)] });
+    expect(streakOf(o, [r('2027-01-21', 4)], d('2027-01-21')).current).toBe(7);
   });
 
   it('D60: an unsent result from before the snapshot day adds no streak day', () => {
-    const s = streakOf(official(), [r('2027-01-18', 20)], d('2027-01-20'), history);
+    const s = streakOf(official(), [r('2027-01-18', 20)], d('2027-01-20'));
+    expect(s.current).toBe(6);
+  });
+
+  it("D11, D71: a result the server didn't accept adds no streak day", () => {
+    const s = streakOf(official(), [r('2027-01-20', 4, 'progress_only')], d('2027-01-20'));
     expect(s.current).toBe(6);
   });
 
   it('D60: a phone clock behind the server shows the official streak', () => {
-    expect(streakOf(official(), [r('2027-01-19', 20)], d('2027-01-19'), history).current).toBe(6);
+    expect(streakOf(official(), [r('2027-01-19', 20)], d('2027-01-19')).current).toBe(6);
+  });
+
+  it('R21, D71: today counts once the server accepted a session or one is waiting to be sent', () => {
+    const on = d('2027-01-20');
+    expect(studiedOn(official(), [], on)).toBe(false);
+    expect(studiedOn(official({ days: [day('2027-01-20', 3, 1)] }), [], on)).toBe(true);
+    expect(studiedOn(official(), [r('2027-01-20', 3, 'local')], on)).toBe(true);
+    // Judged results are in the snapshot already; a refused one never counts.
+    expect(studiedOn(official(), [r('2027-01-20', 3, 'accepted')], on)).toBe(false);
+    expect(studiedOn(official(), [r('2027-01-20', 3, 'progress_only')], on)).toBe(false);
+    expect(studiedOn(official(), [r('2027-01-19', 3, 'pending')], on)).toBe(false);
+  });
+
+  it('R21, D71: without an account, any finished lesson or Practice today counts', () => {
+    expect(studiedOn(null, [r('2027-01-20', 3, 'local')], d('2027-01-20'))).toBe(true);
+    expect(studiedOn(null, [], d('2027-01-20'))).toBe(false);
   });
 
   it('D16: finished lessons are the server list plus the ones on the phone', () => {
@@ -131,9 +156,8 @@ describe('preview: the official snapshot plus what is not sent yet (R29, D60)', 
     expect(keepResult(r('2026-01-01', 4, 'local'), now)).toBe(true);
   });
 
-  it('D40: with no goal history the default goal applies', () => {
-    const o = official({ days: [], streak: { current: 0, longest: 0, graceDays: 0 } });
-    const s = streakOf(o, [r('2027-01-20', DEFAULT_GOAL)], d('2027-01-20'), []);
-    expect(s.current).toBe(1);
+  it('R10: with no streak yet, the first unsent lesson starts it', () => {
+    const o = official({ days: [], streak: { current: 0, longest: 0 } });
+    expect(streakOf(o, [r('2027-01-20', 3)], d('2027-01-20')).current).toBe(1);
   });
 });

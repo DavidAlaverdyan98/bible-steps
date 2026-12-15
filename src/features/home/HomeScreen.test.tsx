@@ -74,11 +74,12 @@ describe('Home', () => {
     expect(open).toHaveBeenCalledWith(lessons[0]?.id);
   });
 
-  it('R8, R10: mid-course it shows the minutes still needed and the streak', async () => {
+  it('R8, R10, D71: mid-course it shows the minutes still needed and the streak', async () => {
     finishedToday(1);
     await home();
     expect(screen.getByText("6 more minutes to reach today's goal")).toBeOnTheScreen();
-    expect(screen.getByLabelText('Streak: 0 days')).toBeOnTheScreen(); // today isn't met yet
+    // D71: one lesson today is a streak day, even with the goal not met yet.
+    expect(screen.getByLabelText('Streak: 1 day')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: `Continue: ${title(1)}` })).toBeOnTheScreen();
   });
 
@@ -125,11 +126,12 @@ describe('Home', () => {
         fakeServerState({
           today: localDate('2027-01-11'),
           todayMinutes: 6,
-          streak: { current: 5, longest: 5, graceDays: 0 },
+          streak: { current: 5, longest: 5 },
           days: [
             {
               date: localDate('2027-01-11'),
               minutes: 6,
+              sessions: 1,
               goalMinutes: 10,
               goalMet: false,
               protected: false,

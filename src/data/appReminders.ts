@@ -1,4 +1,4 @@
-import { goalFor, goalMet } from '@/domain/dailyGoal.ts';
+import { studiedOn } from '@/domain/preview.ts';
 import { reminderLine } from '@/domain/reminders.ts';
 import { visibleTo } from '@/domain/ownership.ts';
 import { i18n } from '@/i18n';
@@ -7,7 +7,6 @@ import { log } from '@/lib/log';
 import { expoReminderPort, setReminderChannel, setUpNotifications } from '@/lib/notifications';
 import { useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
-import { minutesOn } from '@/state/selectors';
 import { useServer } from '@/state/server';
 import { useSettings } from '@/state/settings';
 
@@ -17,12 +16,10 @@ import { appSyncSources } from './syncSources';
 /** D66: the kind lines a reminder may say, one per day (keys under `reminders.lines`). */
 export const REMINDER_LINES = ['0', '1', '2', '3'] as const;
 
-/** Today's goal is met, by the same numbers Home shows (R8, R10, R29). */
-function goalMetToday(): boolean {
-  const day = today();
+/** R21, D71: a lesson or Practice was finished today, by the same results Home counts (R29). */
+function studiedToday(): boolean {
   const results = visibleTo(useProgress.getState().results, useAccount.getState().userId);
-  const minutes = minutesOn(results, useServer.getState().snapshot, day);
-  return goalMet(minutes, goalFor(useSettings.getState().goalHistory, day));
+  return studiedOn(useServer.getState().snapshot, results, today());
 }
 
 function input(): ReminderInput {
@@ -30,7 +27,7 @@ function input(): ReminderInput {
     now: now(),
     timeZone: deviceTimeZone(),
     settings: useSettings.getState().reminders,
-    goalMetToday: goalMetToday(),
+    studiedToday: studiedToday(),
     text: (date) => ({
       title: i18n.t('reminders.title'),
       body: i18n.t(

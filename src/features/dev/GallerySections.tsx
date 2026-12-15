@@ -197,7 +197,7 @@ export function HeroAndFeedback() {
         <View style={styles.wrap}>
           {[0, 3, 30, 100].map((days) => (
             <View key={days} style={styles.mood}>
-              <HeroStreakProvider value={{ streak: days, dimmed: false }}>
+              <HeroStreakProvider value={{ streak: days }}>
                 <Hero mood="idle" size="m" />
               </HeroStreakProvider>
               <Text variant="caption" color="textMuted">

@@ -60,7 +60,14 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
         );
         assertEquals(res.state.todayMinutes, 4);
         assertEquals(res.state.days, [
-          { date: '2027-01-20', minutes: 4, goalMinutes: 10, goalMet: false, protected: false },
+          {
+            date: '2027-01-20',
+            minutes: 4,
+            sessions: 1,
+            goalMinutes: 10,
+            goalMet: false,
+            protected: false,
+          },
         ]);
         assertEquals(res.state.courses, [
           {
@@ -213,39 +220,74 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
       assertEquals(next.state.timeZone, 'Europe/Paris');
       // The change day in the new zone is protected (D50).
       assertEquals(next.state.days, [
-        { date: '2027-01-21', minutes: 0, goalMinutes: 10, goalMet: false, protected: true },
+        {
+          date: '2027-01-21',
+          minutes: 0,
+          sessions: 0,
+          goalMinutes: 10,
+          goalMet: false,
+          protected: true,
+        },
       ]);
       const changes = await sql`select 1 from public.time_zone_changes where user_id = ${u.id}`;
       assertEquals(changes.length, 2);
     });
 
     await t.step(
-      'R11, R12, D4: seven goal days earn a grace day; a missed day uses it',
+      'R10, R11, D71: one short lesson a day makes a streak day; one missed day ends it',
       async () => {
         const u = await newUser();
-        let n = 1;
-        for (let day = 0; day < 7; day++) {
+        for (let day = 0; day < 3; day++) {
           const now = hoursAfter(NOW, day * 24);
-          // Three lessons of 4 minutes meet the goal of 10.
-          const three = [0, 1, 2].map((i) =>
-            result(Math.min(n + i, 12), { now, minutesAgo: 60 - i * 15 }),
-          );
-          n = Math.min(n + 3, 12);
-          await ok(await sync(u.token, body(three), now));
+          // One lesson of 4 minutes: under the goal of 10, still a streak day.
+          const res = await ok(await sync(u.token, body([result(day + 1, { now })]), now));
+          assertEquals(res.state.goalMetToday, false);
+          assertEquals(res.state.streak, { current: day + 1, longest: day + 1, graceDays: 0 });
         }
-        const week = await ok(await sync(u.token, body([]), hoursAfter(NOW, 6 * 24)));
-        assertEquals(week.state.streak, { current: 7, longest: 7, graceDays: 1 });
-        // Day 8 is missed; on day 9 the streak is kept with the grace day used.
-        const day9 = await ok(await sync(u.token, body([]), hoursAfter(NOW, 8 * 24)));
-        assertEquals(day9.state.streak, { current: 7, longest: 7, graceDays: 0 });
-        const saved = await sql<{ current: number; grace_days: number }[]>`
-        select current, grace_days from public.streaks where user_id = ${u.id}`;
+        // 2027-01-23 has nothing finished; on the 24th the streak is 0, with no grace day.
+        const later = await ok(await sync(u.token, body([]), hoursAfter(NOW, 4 * 24)));
+        assertEquals(later.state.streak, { current: 0, longest: 3, graceDays: 0 });
+        const saved = await sql<{ current: number; grace_days: number; last: string }[]>`
+        select current, grace_days, last_goal_date::text as last
+          from public.streaks where user_id = ${u.id}`;
         assertEquals(
-          saved.map((s) => [s.current, s.grace_days]),
-          [[7, 0]],
+          saved.map((s) => [s.current, s.grace_days, s.last]),
+          [[0, 0, '2027-01-22']],
         );
       },
     );
+
+    await t.step(
+      'D71: a day written during the deploy (sessions still 0) is recounted at the next sync',
+      async () => {
+        const u = await newUser();
+        await ok(await sync(u.token, body([result(1)])));
+        // What a sync from before D71 leaves after the migration: the day, with no sessions.
+        await sql`update public.daily_activity set sessions = 0 where user_id = ${u.id}`;
+        const next = await ok(await sync(u.token, body([]), hoursAfter(NOW, 24)));
+        assertEquals(next.state.streak.current, 1);
+        assertEquals(
+          next.state.days.map((d) => [d.date, d.sessions]),
+          [['2027-01-20', 1]],
+        );
+      },
+    );
+
+    await t.step('R31, D11, D71: a result older than 48 hours adds no streak day', async () => {
+      const u = await newUser();
+      const res = await ok(await sync(u.token, body([result(1, { minutesAgo: 50 * 60 })])));
+      assertEquals(
+        res.verdicts.map((v) => v.status),
+        ['progress_only'],
+      );
+      assertEquals(res.state.streak.current, 0);
+      const stored = await sql<{ sessions: number }[]>`
+        select sessions from public.daily_activity where user_id = ${u.id}`;
+      assertEquals(
+        stored.map((d) => d.sessions),
+        [],
+      );
+    });
 
     await t.step(
       'D52: times the database cannot store are rejected one by one, not a 500',

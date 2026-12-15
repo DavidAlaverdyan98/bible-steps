@@ -72,7 +72,7 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `me.reminderTime` | Հիշեցման ժամը | Reminder time | new | checked |
 | `me.reminders` | Հիշեցումներ | Reminders | new | checked |
 | `me.remindersBlocked` | Bible Steps-ի ծանուցումներն անջատված են Ձեր հեռախոսի կարգավորումներում։ | Notifications for Bible Steps are off in your phone's settings. | new | checked |
-| `me.remindersNote` | Օրական մեկ մեղմ հիշեցում՝ միայն եթե դեռ չեք հասել Ձեր նպատակին | One gentle reminder a day, only if your goal isn't met yet | new | checked |
+| `me.remindersNote` | Օրական մեկ մեղմ հիշեցում՝ միայն եթե այդ օրը դեռ չեք սովորել | One gentle reminder a day, only if you haven't studied yet that day | new | to check |
 | `me.sync` | Սինխրոնիզացիա | Sync status | new | checked |
 | `me.syncAllSaved` | Ամեն ինչ պահպանված է | Everything is saved | new | checked |
 | `me.syncLast` | Վերջին պահպանումը՝ {{time}} | Last saved: {{time}} | new | checked |
@@ -198,7 +198,7 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `reminders.lines.3` | Այսօրվա քայլը սպասում է Ձեզ։ | Today's step is here for you. | new | checked |
 | `reminders.offerNo` | Ոչ հիմա | Not now | new | checked |
 | `reminders.offerNote` | Սա կարող եք փոխել ցանկացած պահի «Ես» բաժնում։ | You can change this any time in Me. | new | checked |
-| `reminders.offerTitle` | Ցանկանո՞ւմ եք մեղմ հիշեցում ստանալ ժամը {{time}}-ին, եթե դեռ չեք հասել Ձեր նպատակին | Want a gentle reminder at {{time}} if you haven't reached your goal? | new | checked |
+| `reminders.offerTitle` | Ցանկանո՞ւմ եք մեղմ հիշեցում ստանալ ժամը {{time}}-ին այն օրերին, երբ դեռ չեք սովորել | Want a gentle reminder at {{time}} on days you haven't studied yet? | new | to check |
 | `reminders.offerYes` | Այո, հիշեցրեք | Yes, remind me | new | checked |
 | `reminders.title` | Bible Steps | Bible Steps | new | checked |
 

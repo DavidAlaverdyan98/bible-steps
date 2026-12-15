@@ -65,22 +65,25 @@ describe('daily goal', () => {
     expect(goalFor([], d('2027-01-01'))).toBe(DEFAULT_GOAL);
   });
 
-  it('R10: day records say, for each day with minutes, whether its own goal was met', () => {
+  it('R10, D71: day records mark each day with a finished lesson or Practice as studied', () => {
+    const results = [r('2027-01-16', 5), r('2027-01-14', 1), r('2027-01-14', 4)];
+    expect(dayRecords(results)).toEqual([
+      { date: '2027-01-14', studied: true },
+      { date: '2027-01-16', studied: true },
+    ]);
+  });
+
+  it('D71: the daily goal plays no part: one short lesson under the goal is a streak day', () => {
+    expect(dayRecords([r('2027-01-12', 3)])).toEqual([{ date: '2027-01-12', studied: true }]);
+  });
+
+  it("D71: results the server didn't accept add no streak day", () => {
     const results = [
-      r('2027-01-14', 4),
-      r('2027-01-14', 4),
-      r('2027-01-15', 4),
-      r('2027-01-16', 5),
-      r('2027-01-16', 5),
+      { ...r('2027-01-12', 4), sync: 'progress_only' as const },
+      { ...r('2027-01-13', 4), sync: 'rejected' as const },
+      { ...r('2027-01-14', 4), sync: 'local' as const },
     ];
-    expect(dayRecords(results, history)).toEqual([
-      { date: '2027-01-14', goalMet: false }, // 8 of 10
-      { date: '2027-01-15', goalMet: false }, // 4 of 20
-      { date: '2027-01-16', goalMet: false }, // 10 of 20
-    ]);
-    expect(dayRecords([r('2027-01-12', 5), r('2027-01-12', 5)], history)).toEqual([
-      { date: '2027-01-12', goalMet: true },
-    ]);
+    expect(dayRecords(results)).toEqual([{ date: '2027-01-14', studied: true }]);
   });
 });
 
@@ -99,8 +102,24 @@ describe('dailyActivity (the server, Step 2)', () => {
         [],
       ),
     ).toEqual([
-      { date: '2027-01-11', minutes: 10, goalMinutes: 10, goalMet: true, protected: false },
-      { date: '2027-01-12', minutes: 4, goalMinutes: 5, goalMet: false, protected: false },
+      {
+        date: '2027-01-11',
+        minutes: 10,
+        sessions: 2,
+        studied: true,
+        goalMinutes: 10,
+        goalMet: true,
+        protected: false,
+      },
+      {
+        date: '2027-01-12',
+        minutes: 4,
+        sessions: 1,
+        studied: true,
+        goalMinutes: 5,
+        goalMet: false,
+        protected: false,
+      },
     ]);
   });
 
@@ -121,9 +140,33 @@ describe('dailyActivity (the server, Step 2)', () => {
     expect(
       dailyActivity([accepted('2027-01-12', 5)], goals, [d('2027-01-13'), d('2027-01-12')]),
     ).toEqual([
-      { date: '2027-01-12', minutes: 5, goalMinutes: 5, goalMet: true, protected: true },
-      { date: '2027-01-13', minutes: 0, goalMinutes: 5, goalMet: false, protected: true },
+      {
+        date: '2027-01-12',
+        minutes: 5,
+        sessions: 1,
+        studied: true,
+        goalMinutes: 5,
+        goalMet: true,
+        protected: true,
+      },
+      {
+        date: '2027-01-13',
+        minutes: 0,
+        sessions: 0,
+        studied: false,
+        goalMinutes: 5,
+        goalMet: false,
+        protected: true,
+      },
     ]);
+  });
+
+  it('D71: an accepted session with 0 minutes still makes a streak day', () => {
+    expect(dailyActivity([accepted('2027-01-12', 0)], goals, [])[0]).toMatchObject({
+      sessions: 1,
+      studied: true,
+      goalMet: false,
+    });
   });
 
   it('R10, D4: its records are valid streak input (no duplicate dates)', () => {

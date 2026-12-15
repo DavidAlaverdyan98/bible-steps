@@ -47,7 +47,7 @@ export function fakeServerState(overrides: Partial<ServerState> = {}): ServerSta
     dailyGoal: 10,
     todayMinutes: 0,
     goalMetToday: false,
-    streak: { current: 0, longest: 0, graceDays: 0 },
+    streak: { current: 0, longest: 0 },
     days: [],
     courses: [
       {

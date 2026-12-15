@@ -257,7 +257,7 @@
     "syncNotSaved_other": "{{count, number}} lessons couldn't be saved",
     "syncNow": "Sync now",
     "reminders": "Reminders",
-    "remindersNote": "One gentle reminder a day, only if your goal isn't met yet",
+    "remindersNote": "One gentle reminder a day, only if you haven't studied yet that day",
     "reminderTime": "Reminder time",
     "remindersBlocked": "Notifications for Bible Steps are off in your phone's settings.",
     "openSettings": "Open settings"
@@ -352,7 +352,7 @@
       "2": "A short lesson takes just a few minutes. Shall we?",
       "3": "Today's step is here for you."
     },
-    "offerTitle": "Want a gentle reminder at {{time}} if you haven't reached your goal?",
+    "offerTitle": "Want a gentle reminder at {{time}} on days you haven't studied yet?",
     "offerYes": "Yes, remind me",
     "offerNo": "Not now",
     "offerNote": "You can change this any time in Me."

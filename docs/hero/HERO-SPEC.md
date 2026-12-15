@@ -64,7 +64,9 @@ The flame's base size comes from the streak. The mood then changes it for a mome
 
 - Height: `h = 14 + 78 × min(1, ln(1 + streak) / ln(101))`. That's 14 at a 0-day streak (an ember),
   about 37 at 3 days and 92 at 100+ days. Width ≈ `h × 0.33`.
-- A missed day with a grace day used: show the normal size, slightly dimmer (opacity 0.85).
+- The flame always burns at full brightness. There are no grace days, so no "dimmer" look (D71,
+  Dec 15, 2026): one finished lesson or Practice a day keeps the streak, a missed day starts it again
+  from an ember.
 - Mood changes: cheer ×1.25 for ~1 s, oops ×0.8 and lean −0.18, sleepy ×0.4. Every mood returns
   to the streak size afterwards.
 - Change the size with a spring, never a jump.

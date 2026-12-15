@@ -115,7 +115,7 @@ done once a goal is chosen.
 
 **S04 Home.**
 - Top: the current course (its colour and name; switching course from Step 3) and the streak chip
-  (flame + number; grace days as small marks from Step 2).
+  (flame + number).
 - Today card: progress ring with "6 of 10 min today"; when met, the ring turns gold: "Goal met.
   Well done."
 - Primary button: "Continue: <next lesson title>".

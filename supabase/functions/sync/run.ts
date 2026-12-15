@@ -189,6 +189,7 @@ export async function runSync(
   }
 
   // 7. Rebuild the touched days (D1, D49, D53) and replay the streak (D4).
+  await store.healSessions(tx, userId); // D71: rows from the deploy window
   const days = new Map((await store.readDays(tx, userId)).map((d) => [d.date, d]));
   if (touchedDates.size > 0) {
     // Each recorded day is a goal "change" on that date; today always uses the current goal.
@@ -214,17 +215,26 @@ export async function runSync(
       history,
       isProtected,
     )) {
-      await store.saveDay(tx, userId, day);
-      days.set(day.date, day);
+      // The stored row only: `studied` is derived from sessions and stays out of the reply.
+      const row: store.DayRow = {
+        date: day.date,
+        minutes: day.minutes,
+        sessions: day.sessions,
+        goalMinutes: day.goalMinutes,
+        goalMet: day.goalMet,
+        protected: day.protected,
+      };
+      await store.saveDay(tx, userId, row);
+      days.set(row.date, row);
     }
   }
 
   const records: DayRecord[] = [...days.values()].map((d) => ({
     date: localDate(d.date),
-    goalMet: d.goalMet,
+    studied: d.sessions > 0,
     protected: d.protected,
   }));
-  const replay = computeStreak(records, today, { graceDays: true });
+  const replay = computeStreak(records, today);
   if (!replay.ok) return { ok: false, status: 500, code: 'internal', message: 'Try again later.' };
   await store.saveStreak(tx, userId, replay.value, now);
 
@@ -251,7 +261,7 @@ export async function runSync(
         streak: {
           current: replay.value.current,
           longest: replay.value.longest,
-          graceDays: replay.value.graceDays,
+          graceDays: 0,
         },
         days: [...days.values()]
           .filter((d) => d.date >= firstShown && d.date <= today)

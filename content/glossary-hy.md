@@ -42,7 +42,6 @@ the most widely understood one and note the others.
 | level | մակարդակ | |
 | daily goal | օրվա նպատակ | |
 | streak | անընդմեջ օրեր | chosen by David, Dec 12, 2026 |
-| grace day | to decide | |
 | Practice | Վարժանք | chosen by David, Dec 12, 2026 (not «Կրկնություն») |
 | Read the passage | Կարդալ հատվածը | |
 | Check | Ստուգել | |

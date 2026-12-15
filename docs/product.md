@@ -25,8 +25,8 @@ Accounts are for people aged 16 and over until a legal check sets the real minim
 1. **A few minutes a day is enough.** A lesson takes 3 to 5 minutes.
 2. **Learn the story, not the numbers.** Passages are described in words; the reader link does the rest.
 3. **Shared ground first.** Teach what churches share; never criticise a church.
-4. **Playful and kind.** Bright colours, a friendly hero and celebrations; grace days, gentle
-   reminders, cooperative challenges, never guilt.
+4. **Playful and kind.** Bright colours, a friendly hero and celebrations; a streak that one short
+   lesson keeps, gentle reminders, cooperative challenges, never guilt.
 5. **Private by default.** Faith data is sensitive, so the app collects the minimum.
 6. **Works offline, stays fair.** The phone works without internet; the server keeps progress honest.
 
@@ -65,15 +65,15 @@ shows the right one and an explanation, and the exercise comes back at the end o
 the session ends, its minutes count toward today's goal. The result is saved on the phone and, from
 Step 2, sent to the server, which checks it and sends back the official totals.
 
-**At the end of each day** (on the server, in the user's saved time zone): goal met, the streak
-grows; goal missed, a grace day covers the day if one is left, otherwise the streak starts again.
+**At the end of each day** (on the server, in the user's saved time zone): at least one lesson or
+Practice finished, the streak grows; none, the streak starts again. The daily goal is a personal
+target and doesn't change the streak.
 
 Key ideas:
 
 - **Daily goal:** 5, 10, 15 or 20 minutes. A lesson adds its estimated minutes (3 to 5). The app never
   times the screen.
-- **Streak:** days in a row with the goal met.
-- **Grace day:** one is earned for every 7 streak days, up to 2; a missed day uses one automatically.
+- **Streak:** days in a row with at least one finished lesson or Practice session.
 - **Practice:** exercises answered wrong come back after 1, 3, 7, 14 and 30 days, weakest first.
 - **Challenge:** 2 to 5 friends share one target for 7 days, such as 30 lessons together. No rankings.
 
@@ -123,9 +123,9 @@ the chosen reading. The last column says which step builds it.
 
 | ID | Rule | Step |
 |---|---|---|
-| R10 | A streak day counts when today's total meets the goal, using the time zone saved on the server. | 1 (phone's time zone), 2 |
-| R11 | A missed day uses a grace day automatically if one is left; otherwise the streak goes back to zero. | 2 |
-| R12 | The user earns one grace day for every 7 streak days and can hold at most 2. | 2 |
+| R10 | A streak day counts when the user finishes at least one lesson or Practice session that day (local date, in the time zone saved on the server); each such day adds 1. The daily goal plays no part. Changed Dec 15, 2026 (D71). | 1 (phone's time zone), 2 |
+| R11 | A day with no finished lesson or Practice sets the streak back to zero. There are no grace days. Changed Dec 15, 2026 (D71). | 2 |
+| R12 | Removed Dec 15, 2026 (D71): there are no grace days. The ID is kept so the others don't move. | — |
 | R13 | Travelling to another time zone never breaks a streak by itself. | 2 |
 
 ### Lessons
@@ -142,17 +142,17 @@ the chosen reading. The last column says which step builds it.
 |---|---|---|
 | R17 | Each review item has a strength level from 1 to 5. A correct answer moves it up one level; a wrong one sends it back to level 1. | 3 |
 | R18 | Items at levels 1 to 5 come due after 1, 3, 7, 14 and 30 days. | 3 |
-| R19 | Practice shows only items due today, weakest first, sized to the time left in today's goal, and its minutes count toward the goal and the streak. | 3 |
+| R19 | Practice shows only items due today, weakest first, sized to the time left in today's goal; its minutes count toward the goal, and a finished session counts as a streak day (D71). | 3 |
 | R20 | The queue has no size limit; the app shows how many items are due today, not the total. | 3 |
 
 ### Reminders
 
 | ID | Rule | Step |
 |---|---|---|
-| R21 | If the goal isn't met by 19:00 local time, one local reminder is sent, never more than one a day. The time can be changed or reminders turned off. | 3 |
+| R21 | If no lesson or Practice is finished by 19:00 local time, one local reminder is sent, never more than one a day. The time can be changed or reminders turned off. Changed Dec 15, 2026 (D71). | 3 |
 
-How: schedule one-off reminders for the next seven days, cancel today's when the goal is met, and
-reschedule every time the app opens.
+How: schedule one-off reminders for the next seven days, cancel today's once a lesson or Practice
+is finished, and reschedule every time the app opens.
 
 ### Content
 
@@ -227,8 +227,7 @@ reschedule every time the app opens.
 | Lesson | 3–5 minutes: a passage named in words, a short summary, 5–8 exercises, an optional reflection |
 | Exercise | One question: multiple choice, true or false, match pairs, put events in order, fill the gap |
 | Daily goal | Minutes per day the user wants to study: 5, 10, 15 or 20 |
-| Streak | Days in a row with the daily goal met |
-| Grace day | Covers one missed day automatically; one earned per 7 streak days, at most 2 held |
+| Streak | Days in a row with at least one finished lesson or Practice session |
 | Review item | An exercise answered wrong, scheduled to come back in Practice |
 | Practice | A session of review items that are due, weakest first |
 | Challenge | 2–5 friends sharing one 7-day target |
@@ -273,7 +272,7 @@ flowchart TD
     RES --> H
     SPLIT --> H
     H --> E{"Daily goal met?"}
-    E -- Yes --> G["Show streak, offer more"]
+    E -- Yes --> G["Show goal met, offer more"]
     G --> G2{"Do more?"}
     G2 -- Yes --> SEL
     G2 -- No --> END["Close app"]
@@ -311,13 +310,11 @@ flowchart TD
     ST --> H
     FLAG --> H
     subgraph SR["End of each day, on the server"]
-        S1{"Goal met today?"} -- Yes --> S2["Streak +1, grace day every 7 days, max 2"]
-        S1 -- No --> S3{"Grace day left?"}
-        S3 -- Yes --> S4["Use grace day, keep streak"]
-        S3 -- No --> S5["Streak back to 0"]
+        S1{"A lesson or Practice finished today?"} -- Yes --> S2["Streak +1"]
+        S1 -- No --> S5["Streak back to 0"]
     end
     subgraph RM["Reminders on the phone"]
-        RM1{"Goal not met by 19:00?"} -- Yes --> RM2["One local reminder"]
+        RM1{"Nothing finished by 19:00?"} -- Yes --> RM2["One local reminder"]
         RM1 -- No --> RM3["No reminder"]
     end
     subgraph CN["Challenge notifications"]

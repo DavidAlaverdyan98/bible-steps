@@ -12,7 +12,7 @@ import {
 } from 'react-native-reanimated';
 
 import { heroMotion as m, springs } from '../tokens';
-import { DIM_FLAME_OPACITY, flameHeight, MOOD_FLAME } from './flame';
+import { flameHeight, MOOD_FLAME } from './flame';
 import type { FlameStreak } from './HeroStreak';
 import type { HeroMood } from './moods';
 import { hasOpenEyes } from './parts';
@@ -235,7 +235,7 @@ export function useHeroMotion(
   const flameStyle = useAnimatedStyle(() => {
     const size = growth.get() * flameMood.get();
     return {
-      opacity: swap.get() * (flame.dimmed ? DIM_FLAME_OPACITY : 1),
+      opacity: swap.get(),
       transform: [
         { rotate: `${lean.get()}rad` },
         { skewX: `${flicker.get() * 2}deg` },
