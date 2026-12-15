@@ -15,6 +15,8 @@ import {
   sql,
 } from '../_shared/test_support.ts';
 import { handleSync } from '../sync/handler.ts';
+import { CHALLENGE_STEPS, type ChallengeSteps } from '../sync/challenge_steps.ts';
+import { runSync } from '../sync/run.ts';
 import type { ResultPayload } from '../sync/schema.ts';
 import { befriend, create, join, list, person, plusHours, type User } from './test_helpers.ts';
 
@@ -70,12 +72,12 @@ Deno.test({ name: 'challenge points', ...opts }, async (t) => {
           ['accepted', 'accepted', 'accepted', 'progress_only', 'accepted', 'accepted'],
         );
         assertEquals(await points(made.id, b), 2);
-        const [summary] = reply.state.challenges;
+        const [summary] = reply.state.challenges ?? [];
         assertEquals([summary?.id, mine(summary), summary?.total], [made.id, 2, 2]);
 
         // Sending the same results again never counts twice (D13).
         const again = await sync(b, []);
-        assertEquals(mine(again.state.challenges[0]), 2);
+        assertEquals(mine(again.state.challenges?.[0]), 2);
         assertEquals(await points(made.id, b), 2);
       },
     );
@@ -98,14 +100,14 @@ Deno.test({ name: 'challenge points', ...opts }, async (t) => {
       await join(b, made.id, plusHours(NOW, -3));
       await sql`update public.challenges set target_points = 2 where id = ${made.id}`;
       const first = await sync(b, [result(1, { minutesAgo: 60 })]);
-      assertEquals(first.state.challenges[0]?.status, 'active');
+      assertEquals(first.state.challenges?.[0]?.status, 'active');
       const second = await sync(a, [result(1, { minutesAgo: 30 })]);
-      assertEquals(second.state.challenges[0]?.status, 'completed');
-      assertEquals(second.state.challenges[0]?.total, 2);
+      assertEquals(second.state.challenges?.[0]?.status, 'completed');
+      assertEquals(second.state.challenges?.[0]?.total, 2);
       // More points after it is complete change nothing but the total.
       const third = await sync(b, [result(2, { minutesAgo: 20 })]);
       assertEquals(
-        [third.state.challenges[0]?.status, third.state.challenges[0]?.total],
+        [third.state.challenges?.[0]?.status, third.state.challenges?.[0]?.total],
         ['completed', 3],
       );
     });
@@ -157,6 +159,46 @@ Deno.test({ name: 'challenge points', ...opts }, async (t) => {
       const [forA] = await list(a);
       assertEquals(forA?.total, 1);
     });
+
+    await t.step(
+      'R29, D78: a failing challenge step never undoes accepted results or fails the sync',
+      async () => {
+        const a = await person('a');
+        const b = await person('b');
+        await befriend(a, b);
+        const made = await create(a, [b], plusHours(NOW, -3));
+        await join(b, made.id, plusHours(NOW, -3));
+        // Each step does its real work, then hits a real SQL error (which aborts its statements).
+        const failing: ChallengeSteps = {
+          recount: async (tx, userId, now) => {
+            await CHALLENGE_STEPS.recount(tx, userId, now);
+            await tx`select 1 / 0`;
+            return [];
+          },
+          summaries: async (tx) => {
+            await tx`select 1 / 0`;
+            return [];
+          },
+        };
+        const outcome = await sql.begin((tx) =>
+          runSync(tx, b.id, body([result(1, { minutesAgo: 60 })]), NOW, failing),
+        );
+        if (!outcome.ok) throw new Error(outcome.code);
+        const reply = outcome.response;
+        assertEquals(reply.verdicts.map((v) => v.status), ['accepted']);
+        assertEquals(reply.state.todayMinutes > 0, true);
+        assertEquals('challenges' in reply.state, false);
+        // The recount was undone with its savepoint; the result itself was saved.
+        assertEquals(await points(made.id, b), 0);
+        const [saved] = await sql<{ n: number }[]>`
+          select count(*)::int as n from public.lesson_results where user_id = ${b.id}`;
+        assertEquals(saved?.n, 1);
+
+        // The next normal sync recounts from the stored result.
+        const next = await sync(b, []);
+        assertEquals(mine(next.state.challenges?.[0]), 1);
+      },
+    );
   } finally {
     await cleanUp();
   }

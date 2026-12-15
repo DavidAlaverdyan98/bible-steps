@@ -1,4 +1,3 @@
-import { recountPoints, summariesFor } from '../_shared/challenges.ts';
 import type { TransactionSql } from '../_shared/deps.ts';
 import { LATE_WINDOW_HOURS } from '../_shared/domain/config.ts';
 import { dailyActivity, type GoalChange } from '../_shared/domain/dailyGoal.ts';
@@ -21,6 +20,7 @@ import { applyTimeZoneReport } from '../_shared/domain/timeZone.ts';
 import { highestUnlockedId } from '../_shared/domain/unlock.ts';
 import type { ReviewOut, SyncRequest, SyncResponse, VerdictOut } from './schema.ts';
 import * as store from '../_shared/store.ts';
+import { CHALLENGE_STEPS, optionalStep, type ChallengeSteps } from './challenge_steps.ts';
 
 /* One sync, inside one transaction locked on the user (docs/architecture.md, "Sync API"). */
 
@@ -50,6 +50,7 @@ export async function runSync(
   userId: string,
   request: SyncRequest,
   now: string,
+  challengeSteps: ChallengeSteps = CHALLENGE_STEPS,
 ): Promise<RunOutcome> {
   await store.lockUser(tx, userId);
   const profile = await store.readProfile(tx, userId);
@@ -153,8 +154,8 @@ export async function runSync(
   }
 
   // 4b. Challenge points, recounted on every sync while a joined challenge still counts, so a
-  // join made during an earlier sync is never missed (R39, D78).
-  await recountPoints(tx, userId, now);
+  // join made during an earlier sync is never missed (R39, D78). A failure here never fails the sync.
+  await optionalStep(tx, 'recount', (sp) => challengeSteps.recount(sp, userId, now));
 
   // 5. The review queue (R16–R18, D11, D15, D17): every result that wasn't rejected, oldest first.
   const before = await store.readReviewItems(tx, userId);
@@ -249,6 +250,10 @@ export async function runSync(
   const todayMinutes = todayRow?.minutes ?? 0;
   const firstShown = addDays(today, -(STATE_DAYS - 1));
   const activeCourses = new Set(enrollments.filter((e) => e.active).map((e) => e.courseId));
+  // Left out of the reply if they fail: the phone keeps what it shows until the next sync.
+  const challenges = await optionalStep(tx, 'summaries', (sp) =>
+    challengeSteps.summaries(sp, userId, now),
+  );
   return {
     ok: true,
     response: {
@@ -280,7 +285,7 @@ export async function runSync(
           ].sort(),
         })),
         reviewDueToday: dueItems(queue, today).filter((i) => activeCourses.has(i.courseId)).length,
-        challenges: await summariesFor(tx, userId, now),
+        ...(challenges === undefined ? {} : { challenges }),
       },
     },
   };

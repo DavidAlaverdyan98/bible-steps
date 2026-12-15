@@ -127,7 +127,7 @@ export type SyncResponse = {
     }[];
     /** R20: items due today in active courses, never the queue's total. */
     reviewDueToday: number;
-    /** Step 4 (D78): the user's challenges, joined and invited. */
-    challenges: ChallengeSummary[];
+    /** Step 4 (D78): the user's challenges, joined and invited; left out if reading them failed. */
+    challenges?: ChallengeSummary[];
   };
 };

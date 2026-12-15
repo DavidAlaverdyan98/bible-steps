@@ -297,7 +297,7 @@ type SyncResponse = {
     days: { date: string; minutes: number; sessions: number; goalMinutes: number; goalMet: boolean; protected: boolean }[]; // last 35
     courses: { courseId: string; active: boolean; addedAt: string; currentLessonId: string; completedLessonIds: string[] }[];
     reviewDueToday: number;           // Step 3: due today in active courses (R20)
-    challenges?: ChallengeSummary[];  // Step 4 (D78): kept in memory on the phone, never saved
+    challenges?: ChallengeSummary[];  // Step 4 (D78): kept in memory on the phone, never saved; left out if the server fails to read them (the results still sync)
   };
 };
 ```
