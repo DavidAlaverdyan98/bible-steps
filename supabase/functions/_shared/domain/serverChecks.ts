@@ -24,6 +24,7 @@ export type Flag =
   | 'invalid_time'
   | 'locked'
   | 'unknown_lesson'
+  | 'empty'
   | 'too_fast'
   | 'too_long'
   | 'rate_limit'
@@ -149,6 +150,7 @@ export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Ve
   }
   if (lessonCheck?.kind === 'unknown') rejectFlags.push('unknown_lesson');
   if (lessonCheck?.kind === 'locked') rejectFlags.push('locked');
+  if (!isLesson && result.exerciseCount < 1) rejectFlags.push('empty');
   if (rejectFlags.length > 0) return ok(verdict('rejected', rejectFlags, 0));
 
   // Progress only: completion counts, minutes don't (D10–D12).

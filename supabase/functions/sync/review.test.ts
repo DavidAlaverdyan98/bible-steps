@@ -229,6 +229,13 @@ Deno.test({ name: 'sync: review queue', ...opts }, async (t) => {
       assertEquals(res.status, 400);
       await res.body?.cancel();
     });
+
+    await t.step('D10, D71: an empty Practice result is refused', async () => {
+      const u = await newUser();
+      const res = await sync(u.token, body([practice([])]));
+      assertEquals(res.status, 400);
+      await res.body?.cancel();
+    });
   } finally {
     await cleanUp();
   }

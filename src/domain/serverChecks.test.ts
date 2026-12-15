@@ -299,6 +299,17 @@ describe('judgeResult', () => {
     expect(judge(practice(30, 10, 600))).toMatchObject({ status: 'accepted', minutes: 10 });
   });
 
+  it('D10, D71: an empty Practice session is rejected and earns no streak or challenge points', () => {
+    expect(judge(practice(0, 10, 0))).toEqual({
+      status: 'rejected',
+      flags: ['empty'],
+      localDate: '2027-01-20',
+      minutes: 0,
+      isRepeat: false,
+      countsForChallenge: false,
+    });
+  });
+
   it('D10: an 11th Practice session within the hour is flagged; lessons do not count', () => {
     const tenPractice = Array.from({ length: 10 }, (_, i) => accepted('practice', 15 + i * 4));
     expect(judge(practice(6), ctx({ recentAccepted: tenPractice }))).toMatchObject({

@@ -42,11 +42,16 @@ export const ResultPayloadSchema = z
     path: ['lessonId'],
     message: 'A lesson result needs its lesson ID.',
   })
-  // D8: a Practice session's size is its number of answers; the two must agree.
-  .refine((r) => r.kind !== 'practice' || r.practiceAnswers?.length === r.exerciseCount, {
-    path: ['practiceAnswers'],
-    message: 'A Practice result needs one answer per item.',
-  })
+  // D8, D71: a Practice session needs at least one item, and one answer per item.
+  .refine(
+    (r) =>
+      r.kind !== 'practice' ||
+      (r.exerciseCount >= 1 && r.practiceAnswers?.length === r.exerciseCount),
+    {
+      path: ['practiceAnswers'],
+      message: 'A Practice result needs at least one answer, one per item.',
+    },
+  )
   .refine(
     (r) =>
       new Set(r.practiceAnswers?.map((a) => a.exerciseId)).size ===
