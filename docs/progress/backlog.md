@@ -80,10 +80,22 @@ mark an item `[x]` with its commit hash once fixed.
 - [ ] **Allow removing a retired course in `enrollment`** (`supabase/functions/enrollment/run.ts:45-56`)
   — Only require `ordered.length > 0` when `input.action === 'add'`, so removing a course still
   works if it ever leaves `lessons_catalog`. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Cap `create_invite` rate or active invites per user** (`supabase/functions/friends/run.ts:154-179`)
-  — `create_invite` currently has no per-hour limit or active-invite cap, so a user could insert
-  many rows into `public.invites`.
-  *Fix:* add a modest per-hour limit or cap active unrevoked invites per user (e.g. 10). *(Task 4.3 review, Dec 15, 2026)*
+- [ ] **Cap `create_invite` rate or active invites per user (and `block` / unknown-target `report`)** (`supabase/functions/friends/run.ts:163-191, 396-413, 446-451`)
+  — `create_invite` and `block` have no per-hour cap, and `report` returns `404` on unknown
+  `targetUserId` without counting toward the 10/hr limit.
+  *Fix:* add modest per-hour caps (or active-invite cap) and count unknown-target reports in a
+  hardening pass. *(Tasks 4.2–4.3 review, Dec 15, 2026)*
+- [ ] **Reject NUL bytes in `friends` string inputs** (`supabase/functions/friends/schema.ts:17,29`)
+  — Postgres rejects `\0` with `22021` (`500 internal`) instead of `400 invalid_request`.
+  *Fix:* add `.refine((s) => !s.includes('\0'))` on `search.username` and `report.note`. *(Tasks 4.2–4.3 review, Dec 15, 2026)*
+- [ ] **Require target consent before sending friend requests** (`supabase/functions/friends/store.ts:35-42`)
+  — Under R27, an unconsented account (`consent_learning_data_at IS NULL`) should not accumulate
+  social rows.
+  *Fix:* require `consent_learning_data_at is not null` in `readPublicIdentity` / `handleSendRequest`. *(Tasks 4.2–4.3 review, Dec 15, 2026)*
+- [ ] **Add reverse-direction block & studied-protected-day tests** (`supabase/functions/friends/friends.test.ts:186-214`, `supabase/tests/10_get_friends.test.sql:243-271`)
+  — Exercise blocker `B -> A` on `send_request`/`preview_invite`/`open_invite`, blocked
+  `accept_request`, and a studied protected day (`protected = true` with `sessions >= 1` in
+  `[T-7, T-2]`) in `10_get_friends.test.sql`. *(Tasks 4.2–4.3 review, Dec 15, 2026)*
 - [ ] **Split `supabase/functions/friends/` files over ~300 lines** (`run.ts`, `store.ts`, `friends.test.ts`)
   — Keep each file under the ~300-line guideline by extracting invite, request, and moderation
   handlers into focused helper modules when touching `friends` next. *(Task 4.3 review, Dec 15, 2026)*
@@ -94,3 +106,6 @@ mark an item `[x]` with its commit hash once fixed.
   (`src/domain/serverChecks.ts`, `supabase/functions/sync/schema.ts`). *(Step 3 review blocker, Dec 15, 2026)*
 - [x] **Home course switcher chip contrast (4.5:1 / 3:1 large bold) & 200% text wrapping** — fixed
   in `1022776` (`src/features/home/HomeScreen.tsx`). *(Step 3 review blocker, Dec 15, 2026)*
+- [x] **Normalize uppercase UUIDs in `friends` and `auth` (R34, R36, D75)** — fixed in `3d3aca2`
+  (`src/domain/friends.ts`, `supabase/functions/friends/{schema,store}.ts`,
+  `supabase/functions/_shared/auth.ts`). *(Tasks 4.2–4.3 review blocker, Dec 15, 2026)*

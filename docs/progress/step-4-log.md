@@ -11,8 +11,8 @@ Rules for this step:
 ## Tasks
 
 - [x] 4.1 Usernames and preset avatars
-- [ ] 4.2 Social tables and security ★
-- [ ] 4.3 The friends function ★
+- [x] 4.2 Social tables and security ★
+- [x] 4.3 The friends function ★
 - [ ] 4.4 Friends screens and invite links
 - [ ] 4.5 Weekly group challenges ★
 - [ ] 4.6 Push notifications ★
@@ -29,6 +29,16 @@ Rules for this step:
 2. Deploy updated `update-profile` function:
    ```powershell
    npx supabase functions deploy update-profile
+   ```
+
+### After Tasks 4.2 and 4.3
+1. Push migrations `supabase/migrations/20261215140000_step4_social.sql` and `supabase/migrations/20261215150000_step4_social_rate_limits.sql`:
+   ```powershell
+   npx supabase db push
+   ```
+2. Deploy `friends` function (and redeploy any functions sharing `_shared/auth.ts`):
+   ```powershell
+   npx supabase functions deploy friends sync update-profile delete-account enrollment
    ```
 
 ## 4.1 Usernames and preset avatars
@@ -53,3 +63,27 @@ Done. Choices made:
   - Me screen: added Profile row when signed in (`@username` or "Choose a username and avatar" → `/profile/edit`).
   - `useAccount` store bumped to version 2 with a tested v1 → v2 migration (D31).
   - Armenian and English strings added and `docs/progress/hy-review.md` regenerated.
+
+## 4.2 Social tables and security ★
+
+Plan approved by David (Dec 15, 2026); choices recorded as **D75** in `docs/decisions.md` and **R35** tightened in `docs/product.md`. Committed in `f3fba04`.
+
+Done:
+
+- **Migration `20261215140000_step4_social.sql`:** added `friendships`, `invites`, `blocks_reports`, `challenges`, `challenge_members`, and `push_tokens`, with FK/lookup indexes, strict CHECK constraints, RLS enabled on every table (own-row `SELECT` only, zero client write policies, `anon` holds zero privileges, D24), `service_role` read/write grants.
+- **Account deletion (R28, `docs/privacy.md`):** user-owned rows cascade on `auth.users` delete; `blocks_reports.reporter_id` uses `ON DELETE SET NULL` paired with a `BEFORE DELETE ON auth.users` trigger (`handle_deleted_user_blocks`, `SECURITY DEFINER`, `search_path = ''`, execute revoked from `public`/`anon`/`authenticated`) so blocks vanish with either account while reports stay anonymised (`reporter_id = null`); `challenges.created_by` uses `ON DELETE SET NULL` so challenges survive creator deletion.
+- **`public.get_friends()`:** parameterless `SECURITY DEFINER` PL/pgSQL function (`search_path = ''`, execute granted only to `authenticated`) returning only `(friend_id, username, avatar_id, current_streak, active_course_ids)` for accepted friends, excluding bidirectional blocks, decaying stale `streaks` caches consistently with D71/D50, and guarding `AT TIME ZONE` with a UTC fallback.
+- **Tests & types:** updated `01_schema_security.test.sql` and `02_profile_and_delete.test.sql`; added `09_social_tables_and_rls.test.sql` and `10_get_friends.test.sql`; regenerated `src/api/database.types.ts`.
+
+## 4.3 The friends function ★
+
+Plan approved by David (Dec 15, 2026); choices recorded as **D76** in `docs/decisions.md`. Committed in `d3c8543`, plus combined 4.2–4.3 review blocker fix `3d3aca2`.
+
+Done:
+
+- **Domain (`src/domain/`):** added social/rate-limit constants to `config.ts` and pure helpers in `friends.ts` (`canonicalPair`, `inviteExpiry`, `isInviteUsable`, `isRateLimited`, `cooldownActive`, `normalizeReportNote`) with unit tests (`friends.test.ts`), synced to `supabase/functions/_shared/domain/`.
+- **Migration `20261215150000_step4_social_rate_limits.sql`:** server-only `public.social_rate_events` table (RLS enabled, zero privileges for `anon`/`authenticated`, cascading FKs on `user_id` and `target_id`, pruned on write) for persistent hourly limits and directional cooldowns.
+- **Edge Function `supabase/functions/friends/`:** verified JWT + consent + strict Zod schemas + canonical ascending-UUID advisory locks (`namespace 1`) covering `create_invite` (128-bit token, SHA-256 hash stored, 7d/5 uses), `revoke_invite`, `preview_invite` (username + avatar only, generic `404 invite_invalid`), `open_invite` (pending request for inviter to accept, race-free `FOR UPDATE` + `uses < max_uses`), exact case-insensitive `search`, `send_request`, `accept_request`, `decline_request`, `cancel_request`, `remove_friend`, `block` (clears friendships & pending requests), `unblock`, and `report`.
+- **Rate limits & directional cooldowns (D76):** 20 requests/hr (`send_request` + `open_invite`), 20 searches/hr (`search` + `preview_invite`), 10 reports/hr; 7-day directional cooldown after B declines A, 24-hour directional cooldown after A cancels, with B always able to request A.
+- **Combined 4.2–4.3 review (`f3fba04` & `d3c8543`):** fixed 1 blocker in `3d3aca2` (lowercasing uppercase UUIDs across `canonicalPair`, `FriendsSchema`, `lockSocialPair`/`lockSocialUser`, and `_shared/auth.ts` so uppercase `targetUserId` cannot break `block` cleanup, lock keys, or self-checks); logged remaining non-blocking should-fix items in `docs/progress/backlog.md`.
+- **Tests:** 301/301 pgTAP assertions (`npm run db:test`), 9/9 Deno suites / 78 steps (`npm run functions:test`, including updated `delete_account.test.ts` and live HTTP `e2e.test.ts`), and full `npm run verify` (97 suites, 932 tests).
