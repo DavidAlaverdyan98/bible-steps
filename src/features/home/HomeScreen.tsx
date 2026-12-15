@@ -103,7 +103,7 @@ export function HomeScreen({
                 pressed && styles.pressed,
               ]}
             >
-              <Text variant="label" color={{ value: color.label }}>
+              <Text variant="button" color={{ value: color.label }}>
                 {title}
               </Text>
             </Pressable>
@@ -170,8 +170,14 @@ export function HomeScreen({
 }
 
 const styles = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  top: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.s,
+  },
   chip: {
+    flexShrink: 1,
     borderRadius: radius.round,
     paddingHorizontal: spacing.l,
     paddingVertical: spacing.s,
