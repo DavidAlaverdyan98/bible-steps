@@ -12,8 +12,10 @@ const MS_PER_DAY = 24 * MS_PER_HOUR;
 
 /** D75: orders two distinct user IDs so each pair has one canonical key (userA < userB). */
 export function canonicalPair(a: string, b: string): Result<[string, string], 'self'> {
-  if (a === b) return err('self');
-  return a < b ? ok([a, b]) : ok([b, a]);
+  const la = a.toLowerCase();
+  const lb = b.toLowerCase();
+  if (la === lb) return err('self');
+  return la < lb ? ok([la, lb]) : ok([lb, la]);
 }
 
 /** D20: invite expiry timestamp (7 × 24 hours from creation). */

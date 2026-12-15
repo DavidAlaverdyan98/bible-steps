@@ -3,6 +3,8 @@ import { REPORT_REASONS } from '../_shared/domain/config.ts';
 
 /* POST /functions/v1/friends (R34, R36, D20, D75, D76). Unknown fields are refused on every action. */
 
+const uuid = z.uuid().transform((s) => s.toLowerCase());
+
 const inviteCode = z
   .string()
   .min(1)
@@ -11,20 +13,20 @@ const inviteCode = z
 
 export const FriendsSchema = z.discriminatedUnion('action', [
   z.strictObject({ action: z.literal('create_invite') }),
-  z.strictObject({ action: z.literal('revoke_invite'), inviteId: z.uuid() }),
+  z.strictObject({ action: z.literal('revoke_invite'), inviteId: uuid }),
   z.strictObject({ action: z.literal('preview_invite'), code: inviteCode }),
   z.strictObject({ action: z.literal('open_invite'), code: inviteCode }),
   z.strictObject({ action: z.literal('search'), username: z.string().trim().min(1).max(64) }),
-  z.strictObject({ action: z.literal('send_request'), targetUserId: z.uuid() }),
-  z.strictObject({ action: z.literal('accept_request'), targetUserId: z.uuid() }),
-  z.strictObject({ action: z.literal('decline_request'), targetUserId: z.uuid() }),
-  z.strictObject({ action: z.literal('cancel_request'), targetUserId: z.uuid() }),
-  z.strictObject({ action: z.literal('remove_friend'), targetUserId: z.uuid() }),
-  z.strictObject({ action: z.literal('block'), targetUserId: z.uuid() }),
-  z.strictObject({ action: z.literal('unblock'), targetUserId: z.uuid() }),
+  z.strictObject({ action: z.literal('send_request'), targetUserId: uuid }),
+  z.strictObject({ action: z.literal('accept_request'), targetUserId: uuid }),
+  z.strictObject({ action: z.literal('decline_request'), targetUserId: uuid }),
+  z.strictObject({ action: z.literal('cancel_request'), targetUserId: uuid }),
+  z.strictObject({ action: z.literal('remove_friend'), targetUserId: uuid }),
+  z.strictObject({ action: z.literal('block'), targetUserId: uuid }),
+  z.strictObject({ action: z.literal('unblock'), targetUserId: uuid }),
   z.strictObject({
     action: z.literal('report'),
-    targetUserId: z.uuid(),
+    targetUserId: uuid,
     reason: z.enum(REPORT_REASONS),
     note: z.string().optional(),
   }),

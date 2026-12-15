@@ -21,7 +21,7 @@ export function supabaseAuthenticator(url: string, publishableKey: string): Auth
       const { sub, role, is_anonymous } = data.claims;
       // Anonymous sign-ins (off today) also carry role "authenticated": refuse them too.
       if (role !== 'authenticated' || is_anonymous === true) return null;
-      return typeof sub === 'string' && UUID.test(sub) ? sub : null;
+      return typeof sub === 'string' && UUID.test(sub) ? sub.toLowerCase() : null;
     } catch {
       return null;
     }

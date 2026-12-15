@@ -383,6 +383,51 @@ Deno.test({ name: 'friends actions', ...opts }, async (t) => {
         );
       },
     );
+
+    await t.step(
+      'R34, R36: uppercase UUIDs in targetUserId normalise cleanly (self, request, accept, block)',
+      async () => {
+        const a = await newUser();
+        const b = await newUser();
+
+        // Self-action with uppercase own UUID is refused with 400, never 500.
+        assertEquals(
+          await errCode(
+            await call(a.token, { action: 'send_request', targetUserId: a.id.toUpperCase() }),
+          ),
+          [400, 'cannot_friend_self'],
+        );
+        assertEquals(
+          await errCode(
+            await call(a.token, { action: 'block', targetUserId: a.id.toUpperCase() }),
+          ),
+          [400, 'cannot_friend_self'],
+        );
+
+        // Request, accept, and block with uppercase targetUserId all succeed and clean up friendships.
+        assertEquals(
+          (
+            await call(a.token, { action: 'send_request', targetUserId: b.id.toUpperCase() })
+          ).status,
+          200,
+        );
+        assertEquals(
+          (
+            await call(b.token, { action: 'accept_request', targetUserId: a.id.toUpperCase() })
+          ).status,
+          200,
+        );
+        assertEquals(
+          (await call(a.token, { action: 'block', targetUserId: b.id.toUpperCase() })).status,
+          200,
+        );
+        const rows = await sql`
+          select 1 from public.friendships
+           where (user_a = ${a.id} and user_b = ${b.id})
+              or (user_a = ${b.id} and user_b = ${a.id})`;
+        assertEquals(rows.length, 0);
+      },
+    );
   } finally {
     await cleanUp();
   }

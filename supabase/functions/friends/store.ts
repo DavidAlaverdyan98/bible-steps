@@ -16,12 +16,14 @@ const MS_PER_DAY = 24 * MS_PER_HOUR;
 
 /** Social advisory lock (namespace 1, separate from sync's namespace 0). */
 export async function lockSocialUser(tx: Tx, userId: string): Promise<void> {
-  await tx`select pg_advisory_xact_lock(hashtextextended(${userId}::text, 1))`;
+  await tx`select pg_advisory_xact_lock(hashtextextended(${userId}::uuid::text, 1))`;
 }
 
-/** Deadlock-free canonical pair lock: always locks the smaller UUID first. */
+/** Deadlock-free canonical pair lock: always locks the smaller lowercase UUID first. */
 export async function lockSocialPair(tx: Tx, userA: string, userB: string): Promise<void> {
-  const [first, second] = userA < userB ? [userA, userB] : [userB, userA];
+  const a = userA.toLowerCase();
+  const b = userB.toLowerCase();
+  const [first, second] = a < b ? [a, b] : [b, a];
   await lockSocialUser(tx, first);
   await lockSocialUser(tx, second);
 }

@@ -16,13 +16,16 @@ import {
 } from './friends.ts';
 
 describe('canonicalPair', () => {
-  it('D75: orders two distinct IDs as [userA, userB] with userA < userB', () => {
+  it('D75: orders two distinct IDs as [userA, userB] with userA < userB (case-insensitive)', () => {
     expect(canonicalPair('2222', '1111')).toEqual({ ok: true, value: ['1111', '2222'] });
     expect(canonicalPair('1111', '2222')).toEqual({ ok: true, value: ['1111', '2222'] });
+    // Uppercase hex ('B') must not sort ahead of lowercase hex ('a').
+    expect(canonicalPair('a111', 'B222')).toEqual({ ok: true, value: ['a111', 'b222'] });
   });
 
-  it('R34: refuses pairing a user with themselves', () => {
+  it('R34: refuses pairing a user with themselves regardless of letter case', () => {
     expect(canonicalPair('1111', '1111')).toEqual({ ok: false, error: 'self' });
+    expect(canonicalPair('a111', 'A111')).toEqual({ ok: false, error: 'self' });
   });
 });
 
