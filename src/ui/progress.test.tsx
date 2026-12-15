@@ -27,6 +27,11 @@ describe('ProgressRing', () => {
     await render(<ProgressRing minutes={12} goal={10} />);
     expect(screen.getByLabelText('12 of 10 min today. Goal met')).toBeOnTheScreen();
   });
+
+  it('accepts fromMinutes to animate filling on Lesson complete', async () => {
+    await render(<ProgressRing minutes={8} goal={10} fromMinutes={4} />);
+    expect(screen.getByLabelText('8 of 10 min today')).toBeOnTheScreen();
+  });
 });
 
 describe('PathStone', () => {

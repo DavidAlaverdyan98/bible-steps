@@ -6,6 +6,7 @@ import { getCourses, type LessonEntry } from '@/content/loader';
 import { speed } from '@/lib/speed';
 import { EmptyState } from '@/ui/EmptyState';
 import { Screen } from '@/ui/Screen';
+import { courseColorId } from '@/ui/tokens';
 
 import { CourseComplete } from '../milestones/CourseComplete';
 import { LevelComplete } from '../milestones/LevelComplete';
@@ -65,6 +66,7 @@ export function LessonPlayer({ entry, onExit, onFinished, random, moments }: Les
             key={stage.session.answered - (stage.checked ? 1 : 0)}
             stage={stage}
             progress={player.progress ?? { done: 0, total: 1 }}
+            courseId={courseColorId(lesson.course)}
             onSelect={player.select}
             onMismatch={player.mismatch}
             onCheck={player.check}
@@ -79,6 +81,8 @@ export function LessonPlayer({ entry, onExit, onFinished, random, moments }: Les
         <LessonComplete
           result={stage.result}
           moment={stage.moment}
+          fromMinutes={stage.fromMinutes}
+          fromStreak={stage.fromStreak}
           reflection={entry.lesson.reflection}
           onContinue={() => {
             if (!player.toMilestone()) done();

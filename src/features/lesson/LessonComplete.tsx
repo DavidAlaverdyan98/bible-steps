@@ -15,7 +15,7 @@ import { Screen } from '@/ui/Screen';
 import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
-import { sizes, spacing } from '@/ui/tokens';
+import { courseColorId, sizes, spacing } from '@/ui/tokens';
 
 import { ReminderOffer } from '../reminders/ReminderOffer';
 
@@ -28,6 +28,10 @@ const SAVE_TEXT = {
 export type LessonCompleteProps = {
   result: SessionResult;
   moment: MomentResult;
+  /** Today's minutes before this session, so the ring visibly fills (docs/design.md). */
+  fromMinutes?: number;
+  /** Streak before this session, so the streak number flips up when a day was added. */
+  fromStreak?: number;
   reflection?: string;
   /** Practice: "4 items strengthened" (S15). */
   summary?: string;
@@ -38,6 +42,8 @@ export type LessonCompleteProps = {
 export function LessonComplete({
   result,
   moment,
+  fromMinutes,
+  fromStreak,
   reflection,
   summary,
   onContinue,
@@ -72,7 +78,7 @@ export function LessonComplete({
         ) : null}
       </View>
       <View style={styles.today}>
-        <ProgressRing minutes={minutes} goal={goal} />
+        <ProgressRing minutes={minutes} goal={goal} fromMinutes={fromMinutes} />
         <View style={styles.status}>
           {met ? (
             <View style={styles.goalMet}>
@@ -88,7 +94,7 @@ export function LessonComplete({
               </Text>
             </View>
           ) : null}
-          <StreakChip days={streak.current} />
+          <StreakChip days={streak.current} fromDays={fromStreak} />
           {save ? (
             // D61: said quietly; a screen reader hears the change.
             <Text variant="caption" color="textMuted" accessibilityLiveRegion="polite">
@@ -107,7 +113,7 @@ export function LessonComplete({
           </View>
         </Card>
       ) : null}
-      <Confetti burstKey={moment.confetti ? 1 : 0} />
+      <Confetti burstKey={moment.confetti ? 1 : 0} courseId={courseColorId(result.courseId)} />
       <ReminderOffer result={result} />
     </Screen>
   );

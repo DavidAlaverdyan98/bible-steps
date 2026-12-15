@@ -1,10 +1,13 @@
 import * as Haptics from 'expo-haptics';
 
+import { useSettings } from '@/state/settings';
 import type { HeroMood } from '@/ui/hero/moods';
 
-/* Every game reaction starts here (D37): haptics now, sounds in Step 3. Screens call a moment and
-   get back the hero's mood and line; they never call expo-haptics (or later expo-audio) themselves.
-   Reduce motion is handled where things move (Hero, Confetti, the option shake). */
+import { expoSounds, type SoundName } from './sounds';
+
+/* Every game reaction starts here (D37, D73): haptics, sounds, hero mood and confetti. Screens
+   call a moment and get back the hero's mood and line; they never call expo-haptics or expo-audio
+   themselves. Reduce motion is handled where things move (Hero, Confetti, shakes, flips). */
 
 /** The line variants per moment: translation keys under `hero.*`, one picked at random. */
 export const HERO_LINES = {
@@ -29,8 +32,15 @@ export type HapticsPort = {
   light: () => void;
 };
 
+export type SoundsPort = {
+  play: (name: SoundName) => void;
+};
+
 export type MomentsDeps = {
   haptics: HapticsPort;
+  sounds: SoundsPort;
+  /** Reads the Me → Sound effects setting (D37). */
+  soundEnabled: () => boolean;
   /** 0 ≤ n < 1; picks one of a few line variants. */
   random: () => number;
   /** Runs `fn` after `ms` (a short second tap for celebrations). */
@@ -43,54 +53,67 @@ function pick<T>(random: () => number, items: readonly [T, ...T[]]): T {
   return items[Math.min(items.length - 1, Math.floor(random() * items.length))] ?? items[0];
 }
 
-export function createMoments({ haptics, random, later }: MomentsDeps) {
+export function createMoments({ haptics, sounds, soundEnabled, random, later }: MomentsDeps) {
+  const play = (name: SoundName) => {
+    if (soundEnabled()) sounds.play(name);
+  };
   const celebrate = () => {
     haptics.success();
     later(haptics.light, CELEBRATION_SECOND_TAP_MS);
   };
   return {
-    /** An option was chosen. */
+    /** An option or tile was chosen. */
     select(): MomentResult {
       haptics.selection();
+      play('tap');
       return { mood: 'idle', line: null, confetti: false };
     },
     /** A right answer: a small hop (happy). Cheer is kept for completions (HERO-SPEC). */
     correct(): MomentResult {
       haptics.success();
+      play('correct');
       return { mood: 'happy', line: { key: pick(random, HERO_LINES.correct) }, confetti: false };
     },
     wrong(): MomentResult {
       haptics.warning();
+      play('wrong');
       return { mood: 'oops', line: { key: pick(random, HERO_LINES.wrong) }, confetti: false };
     },
     /** A wrong pair in match pairs, cleared at once: a gentle tap, no line (graded at Check). */
     mismatch(): MomentResult {
       haptics.warning();
+      play('wrong');
       return { mood: 'idle', line: null, confetti: false };
     },
     lessonComplete(minutes: number): MomentResult {
       celebrate();
+      play('lessonComplete');
       return {
         mood: 'cheer',
         line: { key: pick(random, HERO_LINES.lessonComplete), values: { count: minutes } },
         confetti: true,
       };
     },
+    /** S09 when today's daily goal is just met: cheer + confetti + lesson-complete sound (D73). */
     goalMet(): MomentResult {
-      haptics.success();
-      return { mood: 'cheer', line: { key: pick(random, HERO_LINES.goalMet) }, confetti: false };
+      celebrate();
+      play('lessonComplete');
+      return { mood: 'cheer', line: { key: pick(random, HERO_LINES.goalMet) }, confetti: true };
     },
+    /** S09 on the first finished lesson/Practice of the day: streak sound + flame growth (D71, D73). */
     streakExtended(): MomentResult {
-      haptics.success();
+      celebrate();
+      play('streak');
       return {
         mood: 'cheer',
         line: { key: pick(random, HERO_LINES.streakExtended) },
-        confetti: false,
+        confetti: true,
       };
     },
-    /** S16: a big moment, so the hero cheers; a single gentle tap, and no confetti (D67). */
+    /** S16: a big moment, so the hero cheers and the milestone lights up; no confetti (D67). */
     levelComplete(): MomentResult {
       haptics.success();
+      play('levelComplete');
       return {
         mood: 'cheer',
         line: { key: pick(random, HERO_LINES.levelComplete) },
@@ -100,6 +123,7 @@ export function createMoments({ haptics, random, later }: MomentsDeps) {
     /** S16: the whole course; the one big celebration. */
     courseComplete(): MomentResult {
       celebrate();
+      play('levelComplete');
       return {
         mood: 'cheer',
         line: { key: pick(random, HERO_LINES.courseComplete) },
@@ -123,6 +147,8 @@ export const expoHaptics: HapticsPort = {
 
 export const moments: Moments = createMoments({
   haptics: expoHaptics,
+  sounds: expoSounds,
+  soundEnabled: () => useSettings.getState().soundEffects,
   random: Math.random,
   later: (fn, ms) => {
     setTimeout(fn, ms);

@@ -15,7 +15,7 @@ import { IconButton } from '@/ui/IconButton';
 import { LevelBanner } from '@/ui/LevelBanner';
 import { ListItem } from '@/ui/ListItem';
 import { OptionCard, type OptionState } from '@/ui/OptionCard';
-import { PathStone } from '@/ui/PathStone';
+import { MilestoneStone, PathStone } from '@/ui/PathStone';
 import { ProgressBar } from '@/ui/ProgressBar';
 import { ProgressRing } from '@/ui/ProgressRing';
 import { Sheet, type SheetTone } from '@/ui/Sheet';
@@ -168,6 +168,7 @@ export function Learning() {
             title={t('dev.sampleLevel')}
             onPress={() => {}}
           />
+          <MilestoneStone courseId="simple-bible" />
         </View>
       </Section>
     </>

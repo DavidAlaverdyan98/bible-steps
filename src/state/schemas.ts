@@ -50,6 +50,8 @@ export const SettingsDataSchema = z.object({
     /** S17 has been shown (Yes or Not now): it is never shown again. */
     asked: z.boolean(),
   }),
+  /** D37, D73: short sound effects, on by default; kept on this phone only (R26). */
+  soundEffects: z.boolean(),
 });
 
 export type SettingsData = z.infer<typeof SettingsDataSchema>;

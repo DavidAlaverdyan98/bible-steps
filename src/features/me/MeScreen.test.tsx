@@ -94,4 +94,20 @@ describe('Me', () => {
     expect(onSyncNow).toHaveBeenCalledTimes(1);
     useAccount.setState({ ...SIGNED_OUT });
   });
+
+  it('D37: Sound effects switch is on by default and toggles in both languages', async () => {
+    await render(<MeScreen />);
+    const toggle = screen.getByRole('switch', { name: 'Sound effects' });
+    expect(toggle.props.value).toBe(true);
+    await fireEvent(toggle, 'valueChange', false);
+    expect(useSettings.getState().soundEffects).toBe(false);
+
+    await i18n.changeLanguage('hy');
+    await render(<MeScreen />);
+    const hyToggle = screen.getByRole('switch', { name: 'Ձայնային էֆեկտներ' });
+    expect(hyToggle.props.value).toBe(false);
+    await fireEvent(hyToggle, 'valueChange', true);
+    expect(useSettings.getState().soundEffects).toBe(true);
+    await i18n.changeLanguage('en');
+  });
 });

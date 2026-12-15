@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -6,10 +7,12 @@ import type { Response } from '@/domain/grading.ts';
 import { afterPaint, speed } from '@/lib/speed';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
+import { PopIn } from '@/ui/PopIn';
 import { ProgressBar } from '@/ui/ProgressBar';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
-import { spacing } from '@/ui/tokens';
+import { useTheme } from '@/ui/theme';
+import { borderWidth, radius, sizes, spacing, type CourseColorId } from '@/ui/tokens';
 
 import { questionOf, rightAnswerText } from '../exercises/answers';
 import { choiceOf, isChoice, responseFor } from '../exercises/choice';
@@ -23,6 +26,7 @@ import type { PlayerStage } from './useLessonPlayer';
 export type ExerciseViewProps = {
   stage: Extract<PlayerStage, { name: 'exercise' }>;
   progress: { done: number; total: number };
+  courseId?: CourseColorId;
   onSelect: () => void;
   onMismatch: () => void;
   onCheck: (response: Response) => void;
@@ -34,10 +38,14 @@ export type ExerciseViewProps = {
   closeLabel?: string;
 };
 
+/** D38: the "Three in a row!" banner above the bar after three right answers in a row. */
+const IN_A_ROW = 3;
+
 /** S07 with the S08 sheet, for all five types (R15). Give it a new `key` per exercise. */
 export function ExerciseView({
   stage,
   progress,
+  courseId,
   onSelect,
   onMismatch,
   onCheck,
@@ -47,11 +55,14 @@ export function ExerciseView({
   closeLabel,
 }: ExerciseViewProps) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const { exercise, order } = stage;
   // Pick-one types keep the chosen option; match and order report their whole answer.
   const [selected, setSelected] = useState<number | null>(null);
   const [built, setBuilt] = useState<Response | null>(null);
   const checked = stage.checked !== null;
+  const threeInARow =
+    stage.checked?.feedback.correct === true && stage.checked.feedback.rightInARow === IN_A_ROW;
   const labels = { true: t('lesson.true'), false: t('lesson.false'), fillGap: t('lesson.fillGap') };
   const response = isChoice(exercise)
     ? selected === null
@@ -131,6 +142,27 @@ export function ExerciseView({
           />
         }
       >
+        {threeInARow ? (
+          <PopIn>
+            <View
+              style={[
+                styles.banner,
+                { backgroundColor: colors.surfaceAlt, borderColor: colors.streak },
+              ]}
+            >
+              <Ionicons
+                name="flame"
+                size={sizes.icon}
+                color={colors.streak}
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              />
+              <Text variant="label" color="streakText">
+                {t('lesson.threeInARow')}
+              </Text>
+            </View>
+          </PopIn>
+        ) : null}
         <View style={styles.topBar}>
           <IconButton
             icon="close"
@@ -138,7 +170,7 @@ export function ExerciseView({
             onPress={onClose}
           />
           <View style={styles.bar}>
-            <ProgressBar done={progress.done} total={progress.total} />
+            <ProgressBar done={progress.done} total={progress.total} courseId={courseId} />
           </View>
         </View>
         {header}
@@ -157,6 +189,16 @@ export function ExerciseView({
 }
 
 const styles = StyleSheet.create({
+  banner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'center',
+    gap: spacing.xs,
+    borderWidth: borderWidth.thin,
+    borderRadius: radius.round,
+    paddingHorizontal: spacing.m,
+    paddingVertical: spacing.xs,
+  },
   topBar: { flexDirection: 'row', alignItems: 'center', gap: spacing.m },
   bar: { flex: 1 },
 });

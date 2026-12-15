@@ -15,6 +15,7 @@ import { initI18n } from '@/i18n';
 import { useHydrated } from '@/state/hydration';
 import { followSavedLanguage } from '@/state/language';
 import { useReminderTaps } from '@/lib/notifications';
+import { prepareSounds } from '@/lib/sounds';
 import { useAppFonts } from '@/ui/fonts';
 import { useTheme } from '@/ui/theme';
 
@@ -31,6 +32,11 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
+  }, [ready]);
+
+  // D37: load the six short sound effects once, after startup has painted.
+  useEffect(() => {
+    if (ready) prepareSounds();
   }, [ready]);
 
   // R22, R24: downloaded lesson packs, with or without an account.

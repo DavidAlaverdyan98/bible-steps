@@ -624,6 +624,20 @@ sounds, a "Three in a row!" banner inside a lesson (nothing saved), cooperative 
 hearts or lives, gems, coins or a shop, leagues or rankings, and anything that punishes mistakes or
 compares people. Adding one of these needs a new decision.
 
+**D73 — Sound effects and celebration priority (Task 3.11)** · `CONFIRMED` (Dec 15, 2026, David)
+- **Format:** six short `.mp3` files in `assets/sounds/` (`tap`, `correct`, `wrong`,
+  `lesson-complete`, `streak`, `level-complete`), converted from Kenney's CC0 pack so the same
+  files play on both iPhone (`AVPlayer` does not play `.ogg`) and Android (`ExoPlayer`).
+- **Silent switch & mixing:** `expo-audio` runs with `playsInSilentMode: false` and
+  `interruptionMode: 'mixWithOthers'`, so sounds respect the silent/vibrate switch and never pause
+  background music or podcasts. Loaded once at startup and played only through `src/lib/moments.ts`.
+- **One sound per screen.** Priority: level/course complete (`level-complete.mp3`, on S16) >
+  streak extended (`streak.mp3`, on S09 when the session is the first finished lesson or Practice
+  of the day, D71) > goal met (hero cheer + confetti + `lesson-complete.mp3`, no separate sound) >
+  lesson complete (`lesson-complete.mp3`).
+- **Setting:** `soundEffects` (default `true`) lives in the phone's `settings` store (version 3),
+  never sent to the server (R26), and reset at sign-out (D59).
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then

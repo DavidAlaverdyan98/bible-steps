@@ -76,20 +76,27 @@ export function useTodayGoal(): number {
   return goalFor(history, today);
 }
 
+/** R10, D71: the streak as of `date`: official snapshot plus unsent results, or this phone alone. */
+export function streakOn(
+  results: readonly SessionResult[],
+  snapshot: OfficialState | null,
+  date: LocalDate,
+): StreakState {
+  // One record per day either way, so the duplicate-date error can't happen here.
+  const r = snapshot
+    ? previewStreak(snapshot, results, date)
+    : computeStreak(dayRecords(results), date);
+  if (r.ok) return r.value;
+  log.warn(`Streak not computed: ${r.error.kind}`);
+  return { current: 0, longest: 0, lastStreakDate: null };
+}
+
 /** R10, D71: the streak as of today: days in a row with a finished lesson or Practice. */
 export function useStreak(): StreakState {
   const today = useToday();
   const results = useMyResults();
   const snapshot = useServer((s) => s.snapshot);
-  return useMemo(() => {
-    // One record per day either way, so the duplicate-date error can't happen here.
-    const r = snapshot
-      ? previewStreak(snapshot, results, today)
-      : computeStreak(dayRecords(results), today);
-    if (r.ok) return r.value;
-    log.warn(`Streak not computed: ${r.error.kind}`);
-    return { current: 0, longest: 0, lastStreakDate: null };
-  }, [results, snapshot, today]);
+  return useMemo(() => streakOn(results, snapshot, today), [results, snapshot, today]);
 }
 
 /** The language lessons are shown in: the app's language (R1). */

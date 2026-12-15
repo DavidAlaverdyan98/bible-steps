@@ -7,7 +7,10 @@ import { Confetti } from './Confetti';
 import { EmptyState } from './EmptyState';
 import { Hero } from './hero/Hero';
 import { HERO_MOODS } from './hero/moods';
+import { MilestoneStone } from './PathStone';
+import { PopIn } from './PopIn';
 import { Sheet } from './Sheet';
+import { StreakChip } from './StreakChip';
 
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
@@ -105,5 +108,48 @@ describe('Sheet', () => {
     reduceMotion(true);
     await render(<SheetHarness visible />);
     expect(screen.getByText('Continue')).toBeOnTheScreen();
+  });
+});
+
+describe('MilestoneStone, StreakChip and PopIn', () => {
+  it('D67: MilestoneStone renders decorative lit trophy in both moving and reduce-motion modes', async () => {
+    await render(<MilestoneStone courseId="simple-bible" />);
+    const stone = screen.getByTestId('milestone-stone-lit', { includeHiddenElements: true });
+    expect(stone).toHaveProp('accessibilityElementsHidden', true);
+
+    reduceMotion(true);
+    await render(<MilestoneStone courseId="apologetics" />);
+    expect(
+      screen.getByTestId('milestone-stone-lit', { includeHiddenElements: true }),
+    ).toBeOnTheScreen();
+  });
+
+  it('D37: StreakChip flips up when fromDays grew and stays still with reduce motion', async () => {
+    await render(<StreakChip days={4} fromDays={3} />);
+    expect(screen.getByLabelText('Streak: 4 days')).toBeOnTheScreen();
+    expect(screen.getByText('3', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByText('4', { includeHiddenElements: true })).toBeOnTheScreen();
+
+    reduceMotion(true);
+    await render(<StreakChip days={4} fromDays={3} />);
+    expect(screen.getByLabelText('Streak: 4 days')).toBeOnTheScreen();
+    expect(screen.queryByText('3')).toBeNull();
+  });
+
+  it('D37: PopIn renders its children in normal and reduce-motion modes', async () => {
+    await render(
+      <PopIn>
+        <RNText>Pop!</RNText>
+      </PopIn>,
+    );
+    expect(screen.getByText('Pop!')).toBeOnTheScreen();
+
+    reduceMotion(true);
+    await render(
+      <PopIn>
+        <RNText>Still!</RNText>
+      </PopIn>,
+    );
+    expect(screen.getByText('Still!')).toBeOnTheScreen();
   });
 });

@@ -1,18 +1,40 @@
 import en from '@/i18n/locales/en.json';
 import hy from '@/i18n/locales/hy.json';
 
-import { createMoments, expoHaptics, HERO_LINES, type HapticsPort } from './moments';
+import {
+  createMoments,
+  expoHaptics,
+  HERO_LINES,
+  type HapticsPort,
+  type SoundsPort,
+} from './moments';
 
-function setup(randomValue = 0) {
+function setup(randomValue = 0, soundOn = true) {
   const haptics: jest.Mocked<HapticsPort> = {
     selection: jest.fn(),
     success: jest.fn(),
     warning: jest.fn(),
     light: jest.fn(),
   };
+  const sounds: jest.Mocked<SoundsPort> = { play: jest.fn() };
+  let enabled = soundOn;
   const later = jest.fn((fn: () => void) => fn());
-  const moments = createMoments({ haptics, random: () => randomValue, later });
-  return { haptics, later, moments };
+  const moments = createMoments({
+    haptics,
+    sounds,
+    soundEnabled: () => enabled,
+    random: () => randomValue,
+    later,
+  });
+  return {
+    haptics,
+    sounds,
+    later,
+    moments,
+    setSoundEnabled: (v: boolean) => {
+      enabled = v;
+    },
+  };
 }
 
 function has(locale: unknown, key: string): boolean {
@@ -31,40 +53,44 @@ function has(locale: unknown, key: string): boolean {
 }
 
 describe('moments', () => {
-  it('D37: select gives a light tap and no line', () => {
-    const { haptics, moments } = setup();
+  it('D37: select gives a light tap, tap sound and no line', () => {
+    const { haptics, sounds, moments } = setup();
     expect(moments.select()).toEqual({ mood: 'idle', line: null, confetti: false });
     expect(haptics.selection).toHaveBeenCalledTimes(1);
+    expect(sounds.play).toHaveBeenCalledWith('tap');
   });
 
-  it('D36, D37: a right answer is happy (a small hop) with a success haptic', () => {
-    const { haptics, moments } = setup(0);
+  it('D36, D37: a right answer is happy (a small hop) with success haptic and correct sound', () => {
+    const { haptics, sounds, moments } = setup(0);
     expect(moments.correct()).toEqual({
       mood: 'happy',
       line: { key: 'hero.correct.1' },
       confetti: false,
     });
     expect(haptics.success).toHaveBeenCalled();
+    expect(sounds.play).toHaveBeenCalledWith('correct');
   });
 
-  it('D37: a wrong answer is "oops" with a gentle warning, never sad', () => {
-    const { haptics, moments } = setup(0.99);
+  it('D37: a wrong answer is "oops" with a gentle warning and wrong sound, never sad', () => {
+    const { haptics, sounds, moments } = setup(0.99);
     expect(moments.wrong()).toEqual({
       mood: 'oops',
       line: { key: 'hero.wrong.2' },
       confetti: false,
     });
     expect(haptics.warning).toHaveBeenCalled();
+    expect(sounds.play).toHaveBeenCalledWith('wrong');
   });
 
-  it('D37: a wrong pair in match pairs is a gentle warning only; the hero waits for Check', () => {
-    const { haptics, moments } = setup();
+  it('D37: a wrong pair in match pairs is a gentle warning and wrong sound; hero waits for Check', () => {
+    const { haptics, sounds, moments } = setup();
     expect(moments.mismatch()).toEqual({ mood: 'idle', line: null, confetti: false });
     expect(haptics.warning).toHaveBeenCalledTimes(1);
+    expect(sounds.play).toHaveBeenCalledWith('wrong');
   });
 
-  it('D37: lesson complete celebrates with confetti, the minutes and a short success pattern', () => {
-    const { haptics, later, moments } = setup(0);
+  it('D37: lesson complete celebrates with confetti, minutes, success pattern and sound', () => {
+    const { haptics, sounds, later, moments } = setup(0);
     expect(moments.lessonComplete(4)).toEqual({
       mood: 'cheer',
       line: { key: 'hero.lessonComplete.1', values: { count: 4 } },
@@ -73,24 +99,57 @@ describe('moments', () => {
     expect(haptics.success).toHaveBeenCalledTimes(1);
     expect(later).toHaveBeenCalledTimes(1);
     expect(haptics.light).toHaveBeenCalledTimes(1);
+    expect(sounds.play).toHaveBeenCalledWith('lessonComplete');
   });
 
-  it('D36, D37: completions cheer: goal met, streak extended, level and course complete', () => {
-    const { moments } = setup();
-    expect(moments.goalMet().mood).toBe('cheer');
-    expect(moments.streakExtended().mood).toBe('cheer');
-    expect(moments.streakExtended().line?.key).toBe('hero.streakExtended.1');
-    // S16, D67: a level is a big moment (the hero cheers) but has no confetti; the course has.
+  it('D36, D37, D71, D73: goal met uses lesson-complete; streak uses streak; level/course use level-complete', () => {
+    const { sounds, moments } = setup();
+    expect(moments.goalMet()).toEqual({
+      mood: 'cheer',
+      line: { key: 'hero.goalMet.1' },
+      confetti: true,
+    });
+    expect(sounds.play).toHaveBeenLastCalledWith('lessonComplete');
+
+    expect(moments.streakExtended()).toEqual({
+      mood: 'cheer',
+      line: { key: 'hero.streakExtended.1' },
+      confetti: true,
+    });
+    expect(sounds.play).toHaveBeenLastCalledWith('streak');
+
+    // S16, D67: a level is a big moment (the hero cheers) with no confetti; the course has.
     expect(moments.levelComplete()).toEqual({
       mood: 'cheer',
       line: { key: 'hero.levelComplete.1' },
       confetti: false,
     });
+    expect(sounds.play).toHaveBeenLastCalledWith('levelComplete');
+
     expect(moments.courseComplete()).toEqual({
       mood: 'cheer',
       line: { key: 'hero.courseComplete.1' },
       confetti: true,
     });
+    expect(sounds.play).toHaveBeenLastCalledWith('levelComplete');
+  });
+
+  it('D37: turning Sound effects off silences every sound while keeping haptics', () => {
+    const { haptics, sounds, moments, setSoundEnabled } = setup(0, false);
+    moments.select();
+    moments.correct();
+    moments.wrong();
+    moments.lessonComplete(4);
+    moments.streakExtended();
+    moments.levelComplete();
+    expect(sounds.play).not.toHaveBeenCalled();
+    expect(haptics.selection).toHaveBeenCalledTimes(1);
+    expect(haptics.success).toHaveBeenCalled();
+
+    setSoundEnabled(true);
+    moments.correct();
+    expect(sounds.play).toHaveBeenCalledTimes(1);
+    expect(sounds.play).toHaveBeenCalledWith('correct');
   });
 
   it('picks every variant across the range of random values', () => {

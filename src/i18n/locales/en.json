@@ -260,7 +260,8 @@
     "remindersNote": "One gentle reminder a day, only if you haven't studied yet that day",
     "reminderTime": "Reminder time",
     "remindersBlocked": "Notifications for Bible Steps are off in your phone's settings.",
-    "openSettings": "Open settings"
+    "openSettings": "Open settings",
+    "soundEffects": "Sound effects"
   },
   "account": {
     "title": "Save your progress",

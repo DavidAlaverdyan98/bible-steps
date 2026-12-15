@@ -112,6 +112,9 @@ describe('S16 level and course complete (D67)', () => {
   it('S16, R22: with a level 2 still to download: Level 1 complete, what level 2 is about', async () => {
     usePacks.getState().apply([], [level2]);
     await finishLast();
+    expect(
+      screen.getByTestId('milestone-stone-lit', { includeHiddenElements: true }),
+    ).toBeOnTheScreen();
     expect(screen.getByText('Level 1 complete')).toBeOnTheScreen();
     expect(screen.getByText('Simple Bible · The life of Jesus')).toBeOnTheScreen();
     expect(

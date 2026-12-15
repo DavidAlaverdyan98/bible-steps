@@ -21,7 +21,7 @@ export function CountUp({ to, format, ...textProps }: CountUpProps) {
       n += 1;
       setShown(n);
       if (n >= to) clearInterval(id);
-    }, motion.lessonComplete / to);
+    }, motion.countUp / to);
     return () => clearInterval(id);
   }, [to, reduceMotion]);
   // Screen readers hear the final value once, not every step.

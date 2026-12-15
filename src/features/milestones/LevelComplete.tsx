@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -7,10 +6,10 @@ import type { MomentResult } from '@/lib/moments';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { Hero } from '@/ui/hero/Hero';
+import { MilestoneStone } from '@/ui/PathStone';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
-import { useTheme } from '@/ui/theme';
-import { sizes, spacing } from '@/ui/tokens';
+import { courseColorId, spacing } from '@/ui/tokens';
 
 import { useLevelInfo } from './completion';
 
@@ -24,11 +23,10 @@ export type LevelCompleteProps = {
   onContinue: () => void;
 };
 
-/** S16, level: a calm "Level N complete" and what the next level is about (D67). */
+/** S16, level: the milestone stone lights up, the hero cheers, and the next level is introduced (D67). */
 export function LevelComplete(props: LevelCompleteProps) {
   const { courseId, courseTitle, level, nextLevel, lang, moment, onContinue } = props;
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const done = useLevelInfo(courseId, level, lang);
   const next = useLevelInfo(courseId, nextLevel, lang);
 
@@ -40,13 +38,7 @@ export function LevelComplete(props: LevelCompleteProps) {
           size="l"
           say={moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
         />
-        <Ionicons
-          name="checkmark-circle"
-          size={sizes.icon * 2}
-          color={colors.successText}
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-        />
+        <MilestoneStone courseId={courseColorId(courseId)} />
         <Text variant="title" align="center">
           {t('milestone.levelTitle', { number: level })}
         </Text>

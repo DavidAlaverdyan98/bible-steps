@@ -55,9 +55,11 @@ export function fakeEntry(overrides: Partial<LessonEntry> = {}): LessonEntry {
   };
 }
 
-/** Moments without haptics, always the first hero line. */
+/** Moments without haptics or sounds, always the first hero line. */
 export const quietMoments = createMoments({
   haptics: { selection: () => {}, success: () => {}, warning: () => {}, light: () => {} },
+  sounds: { play: () => {} },
+  soundEnabled: () => false,
   random: () => 0,
   later: () => {},
 });

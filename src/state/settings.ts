@@ -33,6 +33,8 @@ export type SettingsActions = {
   setReminderTime: (time: string) => void;
   /** D66: S17 was answered with "Not now". */
   markRemindersAsked: () => void;
+  /** D37, D73: turns sound effects on or off (stays on this phone, R26). */
+  setSoundEffects: (enabled: boolean) => void;
   /** D59: back to a new install (sign-out). */
   resetAll: () => void;
 };
@@ -46,9 +48,10 @@ export const DEFAULT_SETTINGS: SettingsData = {
   onboardingDone: false,
   activeCourses: [],
   reminders: { enabled: false, time: DEFAULT_REMINDER_TIME, asked: false },
+  soundEffects: true,
 };
 
-export const SETTINGS_VERSION = 2;
+export const SETTINGS_VERSION = 3;
 
 /** The date given to a goal that was saved before goal history existed (D40 makes any date work). */
 const FIRST_DAY = '2000-01-01';
@@ -72,7 +75,11 @@ export function migrateSettings(saved: unknown, version: number): unknown {
     };
   }
   // Version 2 (Step 3): reminders, off until the user says yes (R21, D66).
-  return { ...old, reminders: old.reminders ?? DEFAULT_SETTINGS.reminders };
+  if (version < 2) {
+    old = { ...old, reminders: old.reminders ?? DEFAULT_SETTINGS.reminders };
+  }
+  // Version 3 (Step 3): sound effects, on by default (D37, D73).
+  return { ...old, soundEffects: old.soundEffects ?? DEFAULT_SETTINGS.soundEffects };
 }
 
 /** D43: each saved field is checked on its own; a damaged one goes back to its default. */
@@ -97,6 +104,7 @@ export function mergeSettings(saved: unknown, current: Settings): Settings {
     onboardingDone: field('onboardingDone'),
     activeCourses: field('activeCourses'),
     reminders: field('reminders'),
+    soundEffects: field('soundEffects'),
   };
   // Field names only, never their values.
   if (damaged.length > 0) log.warn(`Saved settings: reset ${damaged.join(', ')} (D43)`);
@@ -104,8 +112,24 @@ export function mergeSettings(saved: unknown, current: Settings): Settings {
 }
 
 function dataOf(s: Settings): SettingsData {
-  const { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses, reminders } = s;
-  return { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses, reminders };
+  const {
+    uiLanguage,
+    dailyGoal,
+    goalHistory,
+    onboardingDone,
+    activeCourses,
+    reminders,
+    soundEffects,
+  } = s;
+  return {
+    uiLanguage,
+    dailyGoal,
+    goalHistory,
+    onboardingDone,
+    activeCourses,
+    reminders,
+    soundEffects,
+  };
 }
 
 /**
@@ -138,6 +162,7 @@ export function createSettingsStore(kv: KeyValue) {
           set((s) => ({ reminders: { ...s.reminders, enabled, asked: true } })),
         setReminderTime: (time) => set((s) => ({ reminders: { ...s.reminders, time } })),
         markRemindersAsked: () => set((s) => ({ reminders: { ...s.reminders, asked: true } })),
+        setSoundEffects: (soundEffects) => set({ soundEffects }),
         resetAll: () => set({ ...DEFAULT_SETTINGS }),
       }),
       {

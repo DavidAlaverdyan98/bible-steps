@@ -137,10 +137,15 @@ pose. Celebrations never block the Continue button for more than 1 second.
 
 ## Sound (Step 3)
 
-Short sound effects (under 1 second): select, right, wrong, lesson complete, goal met, level
-complete. A "Sound effects" switch in Me (on by default). They follow the phone's silent switch and
-never carry meaning alone (the screen always says the same thing). Sounds are made by David or come
-with a licence that allows use in an app (CC0 or bought); the licence is noted in
+Six short MP3 sound effects (under 1 second, D73): select (`tap.mp3`), right (`correct.mp3`), wrong
+(`wrong.mp3`), lesson complete (`lesson-complete.mp3`), streak extended (`streak.mp3`), and level /
+course complete (`level-complete.mp3`). Only one sound plays per screen, with priority:
+level/course complete > streak extended > goal met > lesson complete. On S09, the first finished
+lesson or Practice of the day (D71) plays `streak.mp3`; meeting today's daily goal on a later
+session cheers with confetti and plays `lesson-complete.mp3` (no separate sound). A "Sound effects"
+switch in Me (on by default) turns them off. They follow the phone's silent switch, mix with other
+audio, and never carry meaning alone (the screen always says the same thing). Sounds are made by
+David or come with a licence that allows use in an app (CC0 or bought); the licence is noted in
 `assets/sounds/LICENSES.md`.
 
 ## Haptics

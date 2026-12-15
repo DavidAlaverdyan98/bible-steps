@@ -21,19 +21,26 @@ const STROKE = sizes.progressRingStroke;
 const R = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * R;
 
-export type ProgressRingProps = { minutes: number; goal: number };
+export type ProgressRingProps = {
+  minutes: number;
+  goal: number;
+  /** Starting minutes on mount (e.g. S09 Lesson complete), so the ring visibly fills. */
+  fromMinutes?: number;
+};
 
 /** Today's minutes against the goal. Gold with a check when the goal is met. */
-export function ProgressRing({ minutes, goal }: ProgressRingProps) {
+export function ProgressRing({ minutes, goal, fromMinutes }: ProgressRingProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const reduceMotion = useReducedMotion();
   const met = goal > 0 && minutes >= goal;
   const fraction = goal > 0 ? Math.min(1, minutes / goal) : 0;
-  const progress = useSharedValue(fraction);
+  const start =
+    fromMinutes !== undefined && goal > 0 ? Math.min(1, Math.max(0, fromMinutes / goal)) : fraction;
+  const progress = useSharedValue(reduceMotion ? fraction : start);
 
   useEffect(() => {
-    progress.set(withTiming(fraction, { duration: reduceMotion ? 0 : motion.lessonComplete }));
+    progress.set(withTiming(fraction, { duration: reduceMotion ? 0 : motion.streak }));
   }, [fraction, reduceMotion, progress]);
 
   const ringProps = useAnimatedProps(() => ({

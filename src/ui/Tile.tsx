@@ -42,22 +42,35 @@ const looks: Record<TileState, { face: keyof Colors; edge: keyof Colors; border:
 export function Tile({ text, label, hint, state, onPress, disabled }: TileProps) {
   const { colors } = useTheme();
   const reduceMotion = useReducedMotion();
+  const scale = useSharedValue(1);
   const shift = useSharedValue(0);
-  const motionStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shift.get() }] }));
+  const motionStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.get() }, { translateX: shift.get() }],
+  }));
 
   useEffect(() => {
-    if (reduceMotion || state !== 'wrong') return;
-    const step = motion.wrong / 6;
-    const d = motion.shakeDistance;
-    shift.set(
-      withSequence(
-        withTiming(-d, { duration: step }),
-        withTiming(d, { duration: step * 2 }),
-        withTiming(-d / 2, { duration: step }),
-        withTiming(0, { duration: step * 2 }),
-      ),
-    );
-  }, [state, reduceMotion, shift]);
+    if (reduceMotion) return;
+    if (state === 'selected') {
+      const half = motion.select / 2;
+      scale.set(
+        withSequence(
+          withTiming(motion.selectScale, { duration: half }),
+          withTiming(1, { duration: half }),
+        ),
+      );
+    } else if (state === 'wrong') {
+      const step = motion.wrong / 6;
+      const d = motion.shakeDistance;
+      shift.set(
+        withSequence(
+          withTiming(-d, { duration: step }),
+          withTiming(d, { duration: step * 2 }),
+          withTiming(-d / 2, { duration: step }),
+          withTiming(0, { duration: step * 2 }),
+        ),
+      );
+    }
+  }, [state, reduceMotion, scale, shift]);
 
   const look = looks[state];
   const off = disabled === true || state === 'locked';

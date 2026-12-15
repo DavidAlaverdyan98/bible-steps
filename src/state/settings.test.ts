@@ -12,9 +12,24 @@ async function open(kv = memoryKeyValue()) {
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const data = (s: ReturnType<typeof createSettingsStore>) => {
-  const { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses, reminders } =
-    s.getState();
-  return { uiLanguage, dailyGoal, goalHistory, onboardingDone, activeCourses, reminders };
+  const {
+    uiLanguage,
+    dailyGoal,
+    goalHistory,
+    onboardingDone,
+    activeCourses,
+    reminders,
+    soundEffects,
+  } = s.getState();
+  return {
+    uiLanguage,
+    dailyGoal,
+    goalHistory,
+    onboardingDone,
+    activeCourses,
+    reminders,
+    soundEffects,
+  };
 };
 
 describe('settings store', () => {
@@ -41,6 +56,7 @@ describe('settings store', () => {
         { courseId: 'simple-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
       ],
       reminders: DEFAULT_SETTINGS.reminders,
+      soundEffects: true,
     });
   });
 
@@ -84,6 +100,7 @@ describe('settings store', () => {
         { courseId: 'simple-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
       ],
       reminders: { enabled: false, time: '19:00', asked: false },
+      soundEffects: true,
     });
     await flush();
     expect(JSON.parse(kv.snapshot().settings ?? '').version).toBe(SETTINGS_VERSION);
@@ -98,6 +115,7 @@ describe('settings store', () => {
         onboardingDone: true,
         activeCourses: [{ courseId: 'simple-bible', addedAt: 'yesterday', active: true }],
         reminders: { enabled: true, time: '07:30', asked: true },
+        soundEffects: false,
       },
       version: SETTINGS_VERSION,
     };
@@ -106,7 +124,7 @@ describe('settings store', () => {
   });
 
   it('D66: version-1 settings get reminders, off and not asked yet; the rest is kept', async () => {
-    const { reminders: _unused, ...v1 } = {
+    const { reminders: _r, soundEffects: _s, ...v1 } = {
       ...DEFAULT_SETTINGS,
       uiLanguage: 'hy' as const,
       onboardingDone: true,
@@ -115,7 +133,23 @@ describe('settings store', () => {
     expect(data(await open(kv))).toEqual({
       ...v1,
       reminders: { enabled: false, time: '19:00', asked: false },
+      soundEffects: true,
     });
+  });
+
+  it('D37, D73: version-2 settings get soundEffects on by default, and changes persist', async () => {
+    const { soundEffects: _s, ...v2 } = {
+      ...DEFAULT_SETTINGS,
+      uiLanguage: 'hy' as const,
+      onboardingDone: true,
+      reminders: { enabled: true, time: '20:00', asked: true },
+    };
+    const kv = memoryKeyValue({ settings: JSON.stringify({ state: v2, version: 2 }) });
+    const store = await open(kv);
+    expect(data(store)).toEqual({ ...v2, soundEffects: true });
+    store.getState().setSoundEffects(false);
+    await flush();
+    expect(data(await open(kv)).soundEffects).toBe(false);
   });
 
   it('R21, D66: reminders can be turned on or off and their time changed; S17 counts as asked', async () => {

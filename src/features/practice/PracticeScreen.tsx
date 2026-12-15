@@ -137,6 +137,8 @@ function PracticeSession({
         <LessonComplete
           result={stage.result}
           moment={stage.moment}
+          fromMinutes={stage.fromMinutes}
+          fromStreak={stage.fromStreak}
           summary={t('practice.strengthened', { count: strengthened })}
           onContinue={onExit}
         />

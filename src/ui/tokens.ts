@@ -196,6 +196,7 @@ export const motion = {
   progress: 300,
   streak: 1000,
   banner: 1000,
+  countUp: 750,
   lessonComplete: 1500,
   levelComplete: 1500,
   fade: 150,
@@ -230,7 +231,7 @@ export const heroMotion = {
 
 export const springs = {
   sheet: { damping: 18, stiffness: 180 },
-  progress: { damping: 16, stiffness: 140 },
+  progress: { damping: 16, stiffness: 180 },
   pop: { damping: 10, stiffness: 220 },
   /** The hero's size and its flame growing with the streak. */
   hero: { damping: 14, stiffness: 120 },

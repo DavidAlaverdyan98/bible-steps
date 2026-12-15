@@ -5,6 +5,7 @@ import { AccessibilityInfo, StyleSheet, View, type HostInstance } from 'react-na
 
 import { Button } from '@/ui/Button';
 import { Hero } from '@/ui/hero/Hero';
+import { PopIn } from '@/ui/PopIn';
 import { Sheet } from '@/ui/Sheet';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
@@ -56,19 +57,26 @@ export function FeedbackSheet({ checked, rightAnswer, onContinue }: FeedbackShee
       tone={correct ? 'success' : 'error'}
       focusRef={continueRef}
     >
-      {streakBanner ? (
-        <Text variant="label" color="streakText">
-          {t('lesson.threeInARow')}
-        </Text>
-      ) : null}
       <View style={styles.header}>
-        <Ionicons
-          name={correct ? 'checkmark-circle' : 'close-circle'}
-          size={sizes.iconLarge}
-          color={colors[tone]}
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-        />
+        {correct ? (
+          <PopIn trigger={feedback ? 1 : 0}>
+            <Ionicons
+              name="checkmark-circle"
+              size={sizes.iconLarge}
+              color={colors[tone]}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            />
+          </PopIn>
+        ) : (
+          <Ionicons
+            name="close-circle"
+            size={sizes.iconLarge}
+            color={colors[tone]}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          />
+        )}
         <Text variant="title" color={tone} style={styles.title}>
           {correct ? t('lesson.correct') : t('lesson.notQuite')}
         </Text>

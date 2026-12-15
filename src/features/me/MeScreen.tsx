@@ -10,6 +10,7 @@ import type { Lang } from '@/domain/types.ts';
 import { formatDateTime } from '@/i18n/format';
 import { today } from '@/lib/clock';
 import { log } from '@/lib/log';
+import { moments } from '@/lib/moments';
 import { useProgress } from '@/state/progress';
 import { useContentLanguage, useSyncSummary, type SyncSummary } from '@/state/selectors';
 import { useSettings } from '@/state/settings';
@@ -58,6 +59,7 @@ export function MeScreen({
   const { t } = useTranslation();
   const lang = useContentLanguage();
   const goal = useSettings((s) => s.dailyGoal);
+  const soundEffects = useSettings((s) => s.soundEffects);
   const sync = useSyncSummary();
   const [syncing, setSyncing] = useState(false);
   const [open, setOpen] = useState<Open>(null);
@@ -72,6 +74,10 @@ export function MeScreen({
   };
   const sendFeedback = (url: string) => {
     WebBrowser.openBrowserAsync(url).catch(() => log.warn('The feedback form could not be opened'));
+  };
+  const toggleSounds = (enabled: boolean) => {
+    useSettings.getState().setSoundEffects(enabled);
+    if (enabled) moments.select();
   };
 
   return (
@@ -103,6 +109,10 @@ export function MeScreen({
             onPress={() => setOpen('goal')}
           />
           <ReminderSettings />
+          <ListItem
+            title={t('me.soundEffects')}
+            toggle={{ value: soundEffects, onChange: toggleSounds }}
+          />
           {env.feedbackUrl ? (
             <ListItem
               title={t('me.feedback')}

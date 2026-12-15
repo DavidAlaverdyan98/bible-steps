@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { getLessons, type LessonEntry } from '@/content/loader';
 import type { Exercise } from '@/domain/types.ts';
+import { createMoments } from '@/lib/moments';
 import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
@@ -119,6 +120,46 @@ describe('LessonPlayer', () => {
     await pick('Red');
     await press('Check');
     expect(screen.getByText('Three in a row!')).toBeOnTheScreen();
+  });
+
+  it('D71, D73: S09 plays one sound per screen in priority order (streak > goal met > lesson complete)', async () => {
+    const played: string[] = [];
+    const tracked = createMoments({
+      haptics: { selection: () => {}, success: () => {}, warning: () => {}, light: () => {} },
+      sounds: { play: (name) => played.push(name) },
+      soundEnabled: () => true,
+      random: () => 0,
+      later: () => {},
+    });
+    const finishOnce = async () => {
+      played.length = 0;
+      await render(
+        <LessonPlayer entry={fakeEntry()} onExit={jest.fn()} random={() => 0} moments={tracked} />,
+      );
+      await press('Start');
+      for (const text of ['Beta', 'True', 'Red', 'False', 'Three']) await answerWith(text);
+    };
+
+    // 1st lesson today (0 -> 4 min, streak 0 -> 1): streakExtended plays `streak` once.
+    await finishOnce();
+    expect(played.filter((s) => s === 'streak' || s === 'lessonComplete')).toEqual(['streak']);
+    expect(screen.getByText('Another day on the path!')).toBeOnTheScreen();
+    await screen.unmount();
+
+    // 2nd lesson today (4 -> 8 min, goal 10 unmet, streak already 1): lessonComplete.
+    await finishOnce();
+    expect(played.filter((s) => s === 'streak' || s === 'lessonComplete')).toEqual([
+      'lessonComplete',
+    ]);
+    expect(screen.getByText('Great work. 4 minutes well spent.')).toBeOnTheScreen();
+    await screen.unmount();
+
+    // 3rd lesson today (8 -> 12 min >= 10): goalMet cheers + plays `lessonComplete` once.
+    await finishOnce();
+    expect(played.filter((s) => s === 'streak' || s === 'lessonComplete')).toEqual([
+      'lessonComplete',
+    ]);
+    expect(screen.getByText('Goal met. See you tomorrow!')).toBeOnTheScreen();
   });
 
   it('D31: leaving mid-lesson asks first and saves nothing', async () => {

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 
 import type { Completion } from '@/domain/completion.ts';
+import { goalFor, goalMet } from '@/domain/dailyGoal.ts';
 import type { Response } from '@/domain/grading.ts';
 import {
   answer,
@@ -22,6 +23,9 @@ import { log } from '@/lib/log';
 import { moments as appMoments, type MomentResult, type Moments } from '@/lib/moments';
 import { useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
+import { minutesOn, streakOn } from '@/state/selectors';
+import { useServer } from '@/state/server';
+import { useSettings } from '@/state/settings';
 
 import { completionFor } from '../milestones/completion';
 
@@ -45,6 +49,9 @@ export type PlayerStage =
       name: 'complete';
       result: SessionResult;
       moment: MomentResult;
+      /** Today's minutes and streak just before this session, so S09 can animate the change. */
+      fromMinutes: number;
+      fromStreak: number;
       /** S16: the level or course this lesson just completed (D67). */
       completion: Completion | null;
     }
@@ -133,13 +140,36 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
       log.warn(`Finishing the lesson failed: ${done.error.kind}`);
       return update({ name: 'failed' });
     }
-    // Read before the result is saved: only a first finish completes a level (D67).
+    // Read before the result is saved: only a first finish completes a level (D67), and S09 needs
+    // the before-state to animate the ring, flip the streak and pick one celebration moment (D73).
     const completion = practice ? null : completionFor(lesson);
+    const userId = useAccount.getState().userId;
+    const snapshot = useServer.getState().snapshot;
+    const goalToday = goalFor(useSettings.getState().goalHistory, done.value.localDate);
+    const beforeResults = visibleTo(useProgress.getState().results, userId);
+    const fromMinutes = minutesOn(beforeResults, snapshot, done.value.localDate);
+    const fromStreak = streakOn(beforeResults, snapshot, done.value.localDate).current;
+    const goalMetBefore = goalMet(fromMinutes, goalToday);
+
     useProgress.getState().addResult(done.value);
+
+    const afterResults = visibleTo(useProgress.getState().results, userId);
+    const afterMinutes = minutesOn(afterResults, snapshot, done.value.localDate);
+    const afterStreak = streakOn(afterResults, snapshot, done.value.localDate).current;
+    const goalMetAfter = goalMet(afterMinutes, goalToday);
+    // D71, D73: one sound per screen; priority on S09 is streak > goal met > lesson complete.
+    const moment =
+      afterStreak > fromStreak
+        ? moments.streakExtended()
+        : !goalMetBefore && goalMetAfter
+          ? moments.goalMet()
+          : moments.lessonComplete(done.value.estMinutes);
     update({
       name: 'complete',
       result: done.value,
-      moment: moments.lessonComplete(done.value.estMinutes),
+      moment,
+      fromMinutes,
+      fromStreak,
       completion,
     });
   };
