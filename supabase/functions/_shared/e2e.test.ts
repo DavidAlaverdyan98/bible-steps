@@ -62,6 +62,28 @@ Deno.test({ name: 'functions over HTTP', ...opts }, async (t) => {
       assertEquals(del.status, 200);
       assertEquals(await del.json(), { deleted: true });
     });
+
+    await t.step('R34, D20: friends answers over HTTP (create & revoke invite)', async () => {
+      const u = await newUser();
+      const headers = { Authorization: `Bearer ${u.token}`, 'Content-Type': 'application/json' };
+      const created = await fetch(`${FUNCTIONS_URL}/friends`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ action: 'create_invite' }),
+      });
+      assertEquals(created.status, 200);
+      const { invite } = await created.json();
+      assertEquals(typeof invite.id, 'string');
+      assertEquals(typeof invite.code, 'string');
+      assertEquals(invite.maxUses, 5);
+      const revoked = await fetch(`${FUNCTIONS_URL}/friends`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ action: 'revoke_invite', inviteId: invite.id }),
+      });
+      assertEquals(revoked.status, 200);
+      assertEquals(await revoked.json(), { revoked: true });
+    });
   } finally {
     await cleanUp();
   }

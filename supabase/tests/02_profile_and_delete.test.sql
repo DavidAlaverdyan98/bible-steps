@@ -88,7 +88,7 @@ select is(
       and c.connamespace = 'public'::regnamespace),
   array['blocks_reports', 'challenge_members', 'course_enrollment', 'daily_activity',
         'friendships', 'invites', 'lesson_results', 'profiles', 'push_tokens', 'review_items',
-        'streaks', 'time_zone_changes'],
+        'social_rate_events', 'streaks', 'time_zone_changes'],
   'R28: every user table cascades from auth.users'
 );
 

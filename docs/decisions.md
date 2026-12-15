@@ -520,6 +520,11 @@ creator. A user can be in at most 3 active challenges.
 - **`invites`:** Primary key is a UUID `id` (for revoking without returning the token) plus a unique 64-char lowercase hex SHA-256 `token_hash` (never the raw code), with `expires_at > created_at`, `uses`, `max_uses` (1–5), and `revoked_at`.
 - **Account deletion (R28, `docs/privacy.md`):** `friendships`, `invites`, `challenge_members`, `push_tokens`, and `blocks_reports.target_id` cascade on `auth.users` delete. `blocks_reports.reporter_id` is `ON DELETE SET NULL`, paired with a `BEFORE DELETE ON auth.users` trigger that deletes `kind = 'block'` rows first and a check requiring `reporter_id is not null` for blocks — so blocks disappear with either account while reports outlive a deleted reporter with `reporter_id = null`. `challenges.created_by` is `ON DELETE SET NULL` so a creator deleting their account disappears from `challenge_members` while the challenge continues for remaining members.
 
+**D76 — Friends rate limits, directional cooldowns and invite preview (R34, R36, D20, D75)** · `CONFIRMED` (Dec 15, 2026, David, Task 4.3)
+- **Hourly limits per user:** at most 20 friend requests per hour (`send_request` + `open_invite`), at most 20 searches per hour (`search` + `preview_invite`), and at most 10 reports per hour (`report`), persisted in Postgres (`social_rate_events`, server-only, pruned on write, cascaded on account delete; reports counted from `blocks_reports`). Search and request misses/blocks still count toward the hourly limit to prevent probing.
+- **Directional cooldowns after decline or cancel:** after B declines A's request, A cannot request B again (by search or invite) for **7 days**; after A cancels their own request to B, A cannot request B again for **24 hours**. Cooldowns apply only from A to B — B can always request A. Cooldown denials return the same generic `429 rate_limited` code as hourly limits.
+- **Invite preview (`preview_invite`):** returns only the inviter's `username` and `avatarId` (no user ID, streak, or courses) for S22, rate-limited like `search`. Both `preview_invite` and `open_invite` return the same generic `404 invite_invalid` error for unknown, revoked, expired, used-up, or blocked cases so nothing leaks.
+
 ## Engineering
 
 **D23 — One copy of the business rules** · `DEFAULT`

@@ -80,6 +80,13 @@ mark an item `[x]` with its commit hash once fixed.
 - [ ] **Allow removing a retired course in `enrollment`** (`supabase/functions/enrollment/run.ts:45-56`)
   — Only require `ordered.length > 0` when `input.action === 'add'`, so removing a course still
   works if it ever leaves `lessons_catalog`. *(Step 3 review, Dec 15, 2026)*
+- [ ] **Cap `create_invite` rate or active invites per user** (`supabase/functions/friends/run.ts:154-179`)
+  — `create_invite` currently has no per-hour limit or active-invite cap, so a user could insert
+  many rows into `public.invites`.
+  *Fix:* add a modest per-hour limit or cap active unrevoked invites per user (e.g. 10). *(Task 4.3 review, Dec 15, 2026)*
+- [ ] **Split `supabase/functions/friends/` files over ~300 lines** (`run.ts`, `store.ts`, `friends.test.ts`)
+  — Keep each file under the ~300-line guideline by extracting invite, request, and moderation
+  handlers into focused helper modules when touching `friends` next. *(Task 4.3 review, Dec 15, 2026)*
 
 ## Done
 

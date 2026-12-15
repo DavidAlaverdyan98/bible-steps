@@ -7,8 +7,8 @@ select plan(13);
 
 select is(
   (select count(*)::int from pg_tables where schemaname = 'public'),
-  14,
-  'D24: public has the 7 Step 2 tables, review_items, and the 6 Step 4 social tables'
+  15,
+  'D24: public has the 7 Step 2 tables, review_items, and the 7 Step 4 social tables'
 );
 
 select is(

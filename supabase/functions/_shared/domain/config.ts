@@ -76,3 +76,25 @@ export const REMINDER_LATEST = '22:30';
 export const USERNAME_MIN_LENGTH = 3;
 /** D19: longest valid username. */
 export const USERNAME_MAX_LENGTH = 20;
+
+/* Friends, invites and moderation (R34, R36, D20, D75, D76). */
+
+/** D20: invite links expire after this many days. */
+export const INVITE_EXPIRY_DAYS = 7;
+/** D20: maximum number of requests an invite link can create. */
+export const INVITE_MAX_USES = 5;
+/** D76: maximum friend requests (send + invite open) per hour per user. */
+export const MAX_FRIEND_REQUESTS_PER_HOUR = 20;
+/** D76: maximum username searches (search + invite preview) per hour per user. */
+export const MAX_FRIEND_SEARCHES_PER_HOUR = 20;
+/** D76: maximum reports filed per hour per user. */
+export const MAX_REPORTS_PER_HOUR = 10;
+/** D76: after B declines A's request, A cannot request B again for this many days. */
+export const FRIEND_REQUEST_DECLINE_COOLDOWN_DAYS = 7;
+/** D76: after A cancels their own request to B, A cannot request B again for this many hours. */
+export const FRIEND_REQUEST_CANCEL_COOLDOWN_HOURS = 24;
+/** R36: maximum length of an optional report note. */
+export const REPORT_NOTE_MAX_LENGTH = 200;
+/** R36: allowed report reasons. */
+export const REPORT_REASONS = ['offensive_username', 'spam', 'other'] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];

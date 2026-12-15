@@ -419,6 +419,31 @@ export type Database = {
         };
         Relationships: [];
       };
+      social_rate_events: {
+        Row: {
+          created_at: string;
+          id: number;
+          kind: string;
+          target_id: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: never;
+          kind: string;
+          target_id?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: never;
+          kind?: string;
+          target_id?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       streaks: {
         Row: {
           computed_at: string;

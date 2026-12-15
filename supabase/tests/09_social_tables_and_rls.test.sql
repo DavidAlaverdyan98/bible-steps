@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(110);
+select plan(124);
 
 insert into auth.users (id, aud, role, email) values
   ('11111111-1111-1111-1111-111111111111', 'authenticated', 'authenticated', 'a@test.local'),
@@ -214,6 +214,23 @@ select throws_ok(
     values ('11111111-1111-1111-1111-111111111111', 'ExponentPushToken[abc]', 'web')$$,
   '23514', null, 'R40: only ios and android push platforms are allowed');
 
+-- social_rate_events
+select throws_ok(
+  $$insert into public.social_rate_events (user_id, kind, target_id)
+    values ('11111111-1111-1111-1111-111111111111', 'decline', null)$$,
+  '23514', null, 'D76: decline rate event requires target_id');
+
+select throws_ok(
+  $$insert into public.social_rate_events (user_id, kind, target_id)
+    values ('11111111-1111-1111-1111-111111111111', 'cancel',
+            '11111111-1111-1111-1111-111111111111')$$,
+  '23514', null, 'D76: cancel rate event refuses self target');
+
+select throws_ok(
+  $$insert into public.social_rate_events (user_id, kind)
+    values ('11111111-1111-1111-1111-111111111111', 'bogus')$$,
+  '23514', null, 'D76: invalid rate event kind is refused');
+
 -- ---------------------------------------------------------------------------------------------
 -- Seed clean multi-user fixtures for RLS and account-deletion tests.
 delete from public.blocks_reports;
@@ -261,6 +278,11 @@ insert into public.push_tokens (user_id, token, platform) values
   ('11111111-1111-1111-1111-111111111111', 'ExponentPushToken[user-a]', 'ios'),
   ('22222222-2222-2222-2222-222222222222', 'ExponentPushToken[user-b]', 'android');
 
+-- Rate events: A's own event, and B's cooldown targeting A.
+insert into public.social_rate_events (user_id, kind, target_id) values
+  ('11111111-1111-1111-1111-111111111111', 'search', null),
+  ('22222222-2222-2222-2222-222222222222', 'decline', '11111111-1111-1111-1111-111111111111');
+
 create temporary table social_targets (tbl text, col text) on commit drop;
 insert into social_targets values
   ('friendships', 'status'),
@@ -268,7 +290,8 @@ insert into social_targets values
   ('blocks_reports', 'note'),
   ('challenges', 'status'),
   ('challenge_members', 'points'),
-  ('push_tokens', 'platform');
+  ('push_tokens', 'platform'),
+  ('social_rate_events', 'kind');
 grant select on social_targets to anon, authenticated;
 
 -- ---------------------------------------------------------------------------------------------
@@ -336,6 +359,10 @@ select results_eq(
   'select user_id from public.push_tokens',
   $$values ('11111111-1111-1111-1111-111111111111'::uuid)$$,
   'D24: user A reads only their own push tokens');
+
+select throws_ok(
+  'select * from public.social_rate_events',
+  '42501', null, 'D24: authenticated cannot read server-only social_rate_events');
 
 set local request.jwt.claims =
   '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}';
@@ -430,6 +457,11 @@ select is(
   (select count(*)::int from public.blocks_reports where kind = 'block'),
   0,
   'R28: deleting A deletes blocks both created by A and targeting A');
+
+select is(
+  (select count(*)::int from public.social_rate_events),
+  0,
+  'R28: deleting A cascades social_rate_events for both user_id and target_id');
 
 select is(
   (select count(*)::int from public.blocks_reports

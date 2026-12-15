@@ -1,0 +1,26 @@
+import { supabaseAuthenticator } from '../_shared/auth.ts';
+import { database } from '../_shared/db.ts';
+import { handleAuthenticated } from '../_shared/endpoint.ts';
+import { errorResponse } from '../_shared/http.ts';
+import { runFriends } from './run.ts';
+import { FriendsSchema } from './schema.ts';
+
+// The friends function: wiring only. Supabase provides these variables to every function.
+const url = Deno.env.get('SUPABASE_URL');
+const publishableKey = Deno.env.get('SUPABASE_ANON_KEY');
+const dbUrl = Deno.env.get('SUPABASE_DB_URL');
+
+const deps =
+  url && publishableKey && dbUrl
+    ? {
+        now: () => new Date(),
+        authenticate: supabaseAuthenticator(url, publishableKey),
+        sql: database(dbUrl),
+      }
+    : null;
+
+Deno.serve((req) =>
+  deps
+    ? handleAuthenticated(req, deps, FriendsSchema, runFriends)
+    : errorResponse(500, 'not_configured', 'Try again later.'),
+);
