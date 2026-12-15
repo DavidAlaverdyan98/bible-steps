@@ -13,8 +13,8 @@ Rules for this step:
 - [x] 4.1 Usernames and preset avatars
 - [x] 4.2 Social tables and security ★
 - [x] 4.3 The friends function ★
-- [ ] 4.4 Friends screens and invite links
-- [ ] 4.5 Weekly group challenges ★
+- [x] 4.4 Friends screens and invite links
+- [x] 4.5 Weekly group challenges ★
 - [ ] 4.6 Push notifications ★
 - [ ] 4.7 Moderation for one person
 - [ ] 4.8 Three-account acceptance test ★
@@ -40,6 +40,18 @@ Rules for this step:
    ```powershell
    npx supabase functions deploy friends sync update-profile delete-account enrollment
    ```
+
+### After Tasks 4.4 and 4.5
+1. Push migrations `supabase/migrations/20261216120000_step4_friend_lists.sql` and
+   `supabase/migrations/20261217120000_step4_challenges.sql`:
+   ```powershell
+   npx supabase db push
+   ```
+2. Deploy the new `challenges` function and the changed `friends` and `sync` functions:
+   ```powershell
+   npx supabase functions deploy challenges friends sync
+   ```
+3. Build a new development build (associated domain and Android intent filter from Task 4.4).
 
 ## 4.1 Usernames and preset avatars
 
@@ -120,3 +132,40 @@ Done:
 
 Needs David: a new development build (associated domain and intent filter are native config); the
 https link can only open the app after O10 (domain, website, Team ID, fingerprints, new build).
+Committed in `3f0ba95`. The "Done when" check on a phone waits for O10.
+
+## 4.5 Weekly group challenges ★
+
+Plan approved by David (Dec 15, 2026); choices recorded as **D78** in `docs/decisions.md` (also
+closes O14 for challenges). Local Supabase only. Committed in `47abab1`.
+
+Done:
+
+- **Domain (`src/domain/challenge.ts`, tests first):** `pointsFor` (1 point only for an `accepted`
+  first lesson completion or an accepted Practice of at least 6 items, finished in
+  `[max(starts_at, joined_at), ends_at)`), `memberPoints` (recount from stored results, so resends
+  and out-of-order batches can't count twice), `challengeWindow` (exactly 7 × 24 h from creation),
+  `challengeProgress`, `timeLeft`, `isRecounting` (48 h late window, R31), limits (`canHoldAnother`,
+  `hasRoomFor`, `isChallengeTarget`) and `orderMembers` (join order, never points, D38). Constants
+  in `config.ts`; synced to `supabase/functions/_shared/domain/`.
+- **Migration `20261217120000_step4_challenges.sql`:** `challenge_members.invited_at`, an index on
+  `(challenge_id, status)`, the `challenge` rate-limit kind, and the
+  `handle_challenge_member_deleted` trigger (account deletion cancels the creator's pending
+  invitations and deletes a challenge with no joined member left). pgTAP test `12_challenges.test.sql`.
+- **Edge Function `supabase/functions/challenges/`:** `list`, `create`, `invite`, `join`, `leave`.
+  Accepted friends only (re-checked at every step), 2–5 people, targets 10/20/30/50, at most 3 active
+  challenges, at most 10 creates and invites an hour (refused attempts count), blocks in either
+  direction refused with the generic `not_available`. Shared code in `_shared/challenges.ts` and
+  `_shared/challenge_store.ts`.
+- **`sync`:** locks the user and their challenge rows in ID order, recounts points in each joined
+  challenge still counting, moves `active` → `completed` once when the target is reached, and returns
+  `state.challenges` (optional, so older phones still parse the reply).
+- **`friends`:** block cancels both people's pending invitations to challenges the other is in;
+  remove cancels a pending invitation between the two.
+- **Screens:** S23 Challenge (shared progress bar, members by join time, days left, calm group
+  summary at the end, Decline/Leave with confirmation, Block and Report on a co-member through the
+  shared `SafetySheets`), S24 New challenge, and the Challenges section on S19. Summaries are kept in
+  memory only (D77); the phone previews its own unsent results and the next sync corrects it (R29).
+- **Strings:** hy and en for every new screen; `docs/progress/hy-review.md` regenerated.
+- **Review before commit:** follow-ups logged in `docs/progress/backlog.md` (invite list offers
+  people who left, "lessons" wording, post-dated results, file length, slow UI tests).
