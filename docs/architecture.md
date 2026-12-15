@@ -248,7 +248,7 @@ Every table has RLS on. Clients may only `SELECT` their own rows (friends' data 
 | `time_zone_changes` | `user_id`, `changed_at`, `from_tz`, `to_tz` | 2 |
 | `review_items` | PK (`user_id`, `exercise_id`), `course_id`, `lesson_id`, `level` 1–5, `due_date`, `last_reviewed_at`, `rev` (the user's change number), `deleted` (D17, D64) | 3 |
 | `friendships` | PK (`user_a`, `user_b`) with `user_a < user_b`, `status`, `requested_by`, `created_at`, `responded_at` | 4 |
-| `invites` | `code` PK, `user_id`, `expires_at`, `uses`, `max_uses`, `revoked_at` | 4 |
+| `invites` | `id` PK, `token_hash` UNIQUE (SHA-256 hex, D75), `user_id`, `created_at`, `expires_at`, `uses`, `max_uses`, `revoked_at` | 4 |
 | `blocks_reports` | `id`, `reporter_id` (`ON DELETE SET NULL`, so reports outlive the reporter's account), `target_id`, `kind` (block or report), `reason`, `note`, `created_at`, `handled_at`; blocks are deleted with either account | 4 |
 | `challenges` | `id`, `created_by`, `target_points`, `starts_at`, `ends_at`, `status` | 4 |
 | `challenge_members` | PK (`challenge_id`, `user_id`), `status` (invited, joined, left), `joined_at`, `points` | 4 |

@@ -3,6 +3,101 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      blocks_reports: {
+        Row: {
+          created_at: string;
+          handled_at: string | null;
+          id: string;
+          kind: string;
+          note: string | null;
+          reason: string | null;
+          reporter_id: string | null;
+          target_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          handled_at?: string | null;
+          id?: string;
+          kind: string;
+          note?: string | null;
+          reason?: string | null;
+          reporter_id?: string | null;
+          target_id: string;
+        };
+        Update: {
+          created_at?: string;
+          handled_at?: string | null;
+          id?: string;
+          kind?: string;
+          note?: string | null;
+          reason?: string | null;
+          reporter_id?: string | null;
+          target_id?: string;
+        };
+        Relationships: [];
+      };
+      challenge_members: {
+        Row: {
+          challenge_id: string;
+          joined_at: string | null;
+          points: number;
+          status: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          challenge_id: string;
+          joined_at?: string | null;
+          points?: number;
+          status: string;
+          user_id: string;
+        };
+        Update: {
+          challenge_id?: string;
+          joined_at?: string | null;
+          points?: number;
+          status?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'challenge_members_challenge_id_fkey';
+            columns: ['challenge_id'];
+            isOneToOne: false;
+            referencedRelation: 'challenges';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      challenges: {
+        Row: {
+          created_by: string | null;
+          ends_at: string;
+          id: string;
+          starts_at: string;
+          status: string;
+          target_points: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_by?: string | null;
+          ends_at: string;
+          id?: string;
+          starts_at?: string;
+          status?: string;
+          target_points: number;
+        };
+        Update: {
+          created_by?: string | null;
+          ends_at?: string;
+          id?: string;
+          starts_at?: string;
+          status?: string;
+          target_points?: number;
+        };
+        Relationships: [];
+      };
       course_enrollment: {
         Row: {
           active: boolean;
@@ -56,6 +151,68 @@ export type Database = {
           protected?: boolean;
           sessions?: number;
           user_id?: string;
+        };
+        Relationships: [];
+      };
+      friendships: {
+        Row: {
+          created_at: string;
+          requested_by: string;
+          responded_at: string | null;
+          status: string;
+          user_a: string;
+          user_b: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          requested_by: string;
+          responded_at?: string | null;
+          status: string;
+          user_a: string;
+          user_b: string;
+        };
+        Update: {
+          created_at?: string;
+          requested_by?: string;
+          responded_at?: string | null;
+          status?: string;
+          user_a?: string;
+          user_b?: string;
+        };
+        Relationships: [];
+      };
+      invites: {
+        Row: {
+          created_at: string;
+          expires_at: string;
+          id: string;
+          max_uses: number;
+          revoked_at: string | null;
+          token_hash: string;
+          user_id: string;
+          uses: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          expires_at: string;
+          id?: string;
+          max_uses?: number;
+          revoked_at?: string | null;
+          token_hash: string;
+          user_id: string;
+          uses?: number;
+        };
+        Update: {
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          max_uses?: number;
+          revoked_at?: string | null;
+          token_hash?: string;
+          user_id?: string;
+          uses?: number;
         };
         Relationships: [];
       };
@@ -203,6 +360,28 @@ export type Database = {
         };
         Relationships: [];
       };
+      push_tokens: {
+        Row: {
+          platform: string;
+          token: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          platform: string;
+          token: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          platform?: string;
+          token?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       review_items: {
         Row: {
           course_id: string;
@@ -298,7 +477,16 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      get_friends: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          active_course_ids: string[];
+          avatar_id: string;
+          current_streak: number;
+          friend_id: string;
+          username: string;
+        }[];
+      };
     };
     Enums: {
       [_ in never]: never;

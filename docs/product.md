@@ -186,7 +186,7 @@ is finished, and reschedule every time the app opens.
 | ID | Rule | Step |
 |---|---|---|
 | R34 | Friends are added through an invite link or an exact username search, and both people must accept. | 4 |
-| R35 | Friends see each other's username, avatar, streak and active courses; there are no photos, posts or messages in v1. | 4 |
+| R35 | Friends see only each other's `friend_id`, `username`, `avatar_id`, `current_streak` and `active_course_ids` (and nothing else, D75); there are no photos, posts or messages in v1. | 4 |
 | R36 | Users can remove, block and report a friend; a blocked user can't find or invite them again. | 4 |
 | R37 | Usernames pass a filter of offensive words, and the developer can rename a reported username. | 4 |
 

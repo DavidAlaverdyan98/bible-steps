@@ -513,6 +513,13 @@ only for results finished between `starts_at` and `ends_at` and after the member
 is 7 × 24 hours from creation. The creator invites accepted friends only; 2–5 members including the
 creator. A user can be in at most 3 active challenges.
 
+**D75 — Social tables, invites, cascades and `get_friends()` (R28, R34–R36, D20, D24, D71)** · `CONFIRMED` (Dec 15, 2026, David, Task 4.2)
+- **`get_friends()` fields (R35):** Returns only `(friend_id, username, avatar_id, current_streak, active_course_ids)` and nothing else. `friend_id` is included as an opaque row identifier for friend actions (remove, block, report, invite to challenge), since usernames can change (D74, R37); every action is re-checked on the server. No user-ID parameter (uses `auth.uid()`), `SECURITY DEFINER` with `search_path = ''`, execute revoked from `public`/`anon` and granted only to `authenticated`, hiding users blocked in either direction.
+- **Friend's `current_streak` (D71):** Read from the `streaks` cache (`current`, `last_goal_date`) and decayed to `0` when the friend has missed an unprotected day in their saved time zone (`profiles.time_zone`, fallback `UTC`), respecting D5 (today not ended) and D3/D50 (at most one protected travel day per 7 days).
+- **`friendships`:** Stored once per pair via `PK (user_a, user_b)` with `user_a < user_b`, `requested_by in (user_a, user_b)`, and `status in ('pending', 'accepted')` (`responded_at` null while `pending`, non-null when `accepted`). Opening an invite sets `requested_by = opener` so the inviter must accept (R34, D20). Declining, cancelling, removing, or blocking deletes the row; therefore the `friends` Edge Function (Task 4.3) must rate-limit requests so a user cannot re-request the same person repeatedly after a decline.
+- **`invites`:** Primary key is a UUID `id` (for revoking without returning the token) plus a unique 64-char lowercase hex SHA-256 `token_hash` (never the raw code), with `expires_at > created_at`, `uses`, `max_uses` (1–5), and `revoked_at`.
+- **Account deletion (R28, `docs/privacy.md`):** `friendships`, `invites`, `challenge_members`, `push_tokens`, and `blocks_reports.target_id` cascade on `auth.users` delete. `blocks_reports.reporter_id` is `ON DELETE SET NULL`, paired with a `BEFORE DELETE ON auth.users` trigger that deletes `kind = 'block'` rows first and a check requiring `reporter_id is not null` for blocks — so blocks disappear with either account while reports outlive a deleted reporter with `reporter_id = null`. `challenges.created_by` is `ON DELETE SET NULL` so a creator deleting their account disappears from `challenge_members` while the challenge continues for remaining members.
+
 ## Engineering
 
 **D23 — One copy of the business rules** · `DEFAULT`

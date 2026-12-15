@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(10);
+select plan(12);
 
 insert into auth.users (id, aud, role, email)
 values ('11111111-1111-1111-1111-111111111111', 'authenticated', 'authenticated', 'a@test.local'),
@@ -79,15 +79,38 @@ select is(
   'R28: the other user''s rows are untouched'
 );
 
--- The 7 user tables (Step 3 adds review_items) are exactly the ones that reference auth.users with ON DELETE CASCADE.
+-- Every user-owned table cascades from auth.users; only blocks_reports.reporter_id and
+-- challenges.created_by use ON DELETE SET NULL (R28, D75, docs/privacy.md).
 select is(
-  (select array_agg(c.conrelid::regclass::text order by c.conrelid::regclass::text)
+  (select array_agg(distinct c.conrelid::regclass::text order by c.conrelid::regclass::text)
      from pg_constraint c
     where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.confdeltype = 'c'
       and c.connamespace = 'public'::regnamespace),
-  array['course_enrollment', 'daily_activity', 'lesson_results', 'profiles', 'review_items',
+  array['blocks_reports', 'challenge_members', 'course_enrollment', 'daily_activity',
+        'friendships', 'invites', 'lesson_results', 'profiles', 'push_tokens', 'review_items',
         'streaks', 'time_zone_changes'],
   'R28: every user table cascades from auth.users'
+);
+
+select is(
+  (select array_agg(c.conrelid::regclass::text || '.' || a.attname
+                    order by c.conrelid::regclass::text, a.attname)
+     from pg_constraint c
+     join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+    where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.confdeltype = 'n'
+      and c.connamespace = 'public'::regnamespace),
+  array['blocks_reports.reporter_id', 'challenges.created_by'],
+  'R28: only blocks_reports.reporter_id and challenges.created_by use ON DELETE SET NULL'
+);
+
+select is(
+  (select coalesce(array_agg(c.conrelid::regclass::text order by c.conrelid::regclass::text), '{}')
+     from pg_constraint c
+    where c.contype = 'f' and c.confrelid = 'auth.users'::regclass
+      and c.confdeltype not in ('c', 'n')
+      and c.connamespace = 'public'::regnamespace),
+  '{}'::text[],
+  'R28: no FK to auth.users uses RESTRICT or NO ACTION'
 );
 
 select * from finish();

@@ -3,12 +3,12 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(7);
+select plan(13);
 
 select is(
   (select count(*)::int from pg_tables where schemaname = 'public'),
-  8,
-  'D24: public has the 7 Step 2 tables and review_items (update this count when a step adds tables)'
+  14,
+  'D24: public has the 7 Step 2 tables, review_items, and the 6 Step 4 social tables'
 );
 
 select is(
@@ -58,6 +58,35 @@ select is(
 );
 
 select has_trigger('auth', 'users', 'on_auth_user_created', 'D1: a trigger creates the profile');
+select has_trigger('auth', 'users', 'on_auth_user_deleted_blocks',
+                   'R28: a trigger deletes a user''s blocks before auth.users deletion');
+
+select is(
+  (select p.prosecdef from pg_proc p
+    where p.pronamespace = 'public'::regnamespace and p.proname = 'handle_deleted_user_blocks'),
+  true,
+  'D24: handle_deleted_user_blocks() is SECURITY DEFINER');
+
+select is(
+  (select 'search_path=""' = any(coalesce(p.proconfig, '{}'::text[])) from pg_proc p
+    where p.pronamespace = 'public'::regnamespace and p.proname = 'handle_deleted_user_blocks'),
+  true,
+  'D24: handle_deleted_user_blocks() fixes search_path to empty string');
+
+select is(
+  has_function_privilege('public', 'public.handle_deleted_user_blocks()', 'EXECUTE'),
+  false,
+  'D24: public cannot execute handle_deleted_user_blocks()');
+
+select is(
+  has_function_privilege('anon', 'public.handle_deleted_user_blocks()', 'EXECUTE'),
+  false,
+  'D24: anon cannot execute handle_deleted_user_blocks()');
+
+select is(
+  has_function_privilege('authenticated', 'public.handle_deleted_user_blocks()', 'EXECUTE'),
+  false,
+  'D24: authenticated cannot execute handle_deleted_user_blocks()');
 
 select * from finish();
 rollback;
