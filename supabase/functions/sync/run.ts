@@ -1,3 +1,4 @@
+import { recountPoints, summariesFor } from '../_shared/challenges.ts';
 import type { TransactionSql } from '../_shared/deps.ts';
 import { LATE_WINDOW_HOURS } from '../_shared/domain/config.ts';
 import { dailyActivity, type GoalChange } from '../_shared/domain/dailyGoal.ts';
@@ -151,6 +152,10 @@ export async function runSync(
     });
   }
 
+  // 4b. Challenge points, recounted on every sync while a joined challenge still counts, so a
+  // join made during an earlier sync is never missed (R39, D78).
+  await recountPoints(tx, userId, now);
+
   // 5. The review queue (R16–R18, D11, D15, D17): every result that wasn't rejected, oldest first.
   const before = await store.readReviewItems(tx, userId);
   let queue: ReviewItem[] = before;
@@ -275,6 +280,7 @@ export async function runSync(
           ].sort(),
         })),
         reviewDueToday: dueItems(queue, today).filter((i) => activeCourses.has(i.courseId)).length,
+        challenges: await summariesFor(tx, userId, now),
       },
     },
   };

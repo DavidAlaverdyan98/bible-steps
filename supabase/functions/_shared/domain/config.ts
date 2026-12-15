@@ -98,3 +98,23 @@ export const REPORT_NOTE_MAX_LENGTH = 200;
 /** R36: allowed report reasons. */
 export const REPORT_REASONS = ['offensive_username', 'spam', 'other'] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
+
+/* Weekly group challenges (R38, R39, D21, D78). */
+
+/** R38, D21: a challenge lasts exactly this many days of 24 hours from its creation. */
+export const CHALLENGE_DAYS = 7;
+/** R38, D21: the fewest people in a challenge, the creator included. */
+export const CHALLENGE_MIN_MEMBERS = 2;
+/** R38, D21: the most people in a challenge (joined + invited), the creator included. */
+export const CHALLENGE_MAX_MEMBERS = 5;
+/** D21: a person can be in at most this many active challenges. */
+export const MAX_ACTIVE_CHALLENGES = 3;
+/** S24, D78: the targets the creator can pick. */
+export const CHALLENGE_TARGETS = [10, 20, 30, 50] as const;
+export type ChallengeTarget = (typeof CHALLENGE_TARGETS)[number];
+/** D78 (O14): a Practice session needs at least this many items to earn a challenge point. */
+export const CHALLENGE_PRACTICE_MIN_ITEMS = PRACTICE_MIN_ITEMS;
+/** D78: at most this many challenge creates and invites per hour per user. */
+export const MAX_CHALLENGE_ACTIONS_PER_HOUR = 10;
+/** D78: an ended challenge stays in the summaries for this many days. */
+export const CHALLENGE_SHOW_ENDED_DAYS = 7;

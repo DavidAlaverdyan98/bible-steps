@@ -1,3 +1,7 @@
+import {
+  cancelInvitationsOnBlock,
+  cancelInvitationsOnUnfriend,
+} from '../_shared/challenges.ts';
 import type { TransactionSql } from '../_shared/deps.ts';
 import {
   FRIEND_REQUEST_CANCEL_COOLDOWN_HOURS,
@@ -390,6 +394,7 @@ async function handleRemoveFriend(
   await store.lockSocialPair(tx, userA, userB);
   const removed = await store.deleteAcceptedFriendship(tx, userA, userB);
   if (!removed) return NOT_FOUND;
+  await cancelInvitationsOnUnfriend(tx, userA, userB); // D78
   return { ok: true, body: { removed: true } };
 }
 
@@ -409,6 +414,7 @@ async function handleBlock(
   // R36: blocking also removes any accepted friendship or pending request between the pair.
   await store.deleteAnyFriendship(tx, userA, userB);
   await store.insertBlock(tx, userId, targetUserId, now);
+  await cancelInvitationsOnBlock(tx, userA, userB); // D78
   return { ok: true, body: { blocked: true } };
 }
 

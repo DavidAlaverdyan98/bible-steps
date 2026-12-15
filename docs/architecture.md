@@ -164,7 +164,7 @@ pending; the phone keeps 60 days of synced results and prunes older ones (the se
 | `review.ts` | `afterLessonAnswer`, `afterPracticeAnswer`, `applyResult`, `dueItems`, `practiceSize`, `practiceMinutes`, `practiceCourse`, `removedExercises`; `mergeReview`, `previewReview` (phone) | R16–R20, D8, D15, D17, D64 | 3 |
 | `reminders.ts` | `reminderSchedule(now, settings, studiedToday)` → next 7 reminders | R21, D71 | 3 |
 | `username.ts` | `checkUsername(name, lists)` | R37, D19 | 4 |
-| `challenge.ts` | `pointsFor(result, challenge, member)`, `challengeWindow` | R38, R39, D21 | 4 |
+| `challenge.ts` | `pointsFor(result, challenge, member)`, `memberPoints`, `challengeWindow`, `challengeProgress`, `timeLeft`, `isRecounting`, limits (`canHoldAnother`, `hasRoomFor`, `isChallengeTarget`), `orderMembers` | R38, R39, D21, D38, D78 | 4 |
 
 Key shapes:
 
@@ -250,8 +250,8 @@ Every table has RLS on. Clients may only `SELECT` their own rows (friends' data 
 | `friendships` | PK (`user_a`, `user_b`) with `user_a < user_b`, `status`, `requested_by`, `created_at`, `responded_at` | 4 |
 | `invites` | `id` PK, `token_hash` UNIQUE (SHA-256 hex, D75), `user_id`, `created_at`, `expires_at`, `uses`, `max_uses`, `revoked_at` | 4 |
 | `blocks_reports` | `id`, `reporter_id` (`ON DELETE SET NULL`, so reports outlive the reporter's account), `target_id`, `kind` (block or report), `reason`, `note`, `created_at`, `handled_at`; blocks are deleted with either account | 4 |
-| `challenges` | `id`, `created_by`, `target_points`, `starts_at`, `ends_at`, `status` | 4 |
-| `challenge_members` | PK (`challenge_id`, `user_id`), `status` (invited, joined, left), `joined_at`, `points` | 4 |
+| `challenges` | `id`, `created_by`, `target_points`, `starts_at`, `ends_at` (exactly 7 × 24 h later, D78), `status` (`active` until the group reaches the target, then `completed` once); deleted when no joined member is left | 4 |
+| `challenge_members` | PK (`challenge_id`, `user_id`), `status` (invited, joined, left), `joined_at`, `invited_at`, `points` (recounted by `sync`, D78) | 4 |
 | `push_tokens` | PK (`user_id`, `token`), `platform`, `updated_at` | 4 |
 
 ### Edge Functions
@@ -269,7 +269,7 @@ as parameters so they can be tested.
 | `delete-account` | deletes all the user's data and the auth user | 2 |
 | `enrollment` | add a course, or remove it from my courses (the progress stays, R5) | 3 |
 | `friends` | invites, exact username search, requests, remove, block, report | 4 |
-| `challenges` | create, invite, join, leave | 4 |
+| `challenges` | list, create, invite, join, leave (D78); `friends` block and remove cancel pending invitations | 4 |
 
 ### Sync API
 
@@ -297,12 +297,27 @@ type SyncResponse = {
     days: { date: string; minutes: number; sessions: number; goalMinutes: number; goalMet: boolean; protected: boolean }[]; // last 35
     courses: { courseId: string; active: boolean; addedAt: string; currentLessonId: string; completedLessonIds: string[] }[];
     reviewDueToday: number;           // Step 3: due today in active courses (R20)
-    challenges?: ChallengeSummary[];  // Step 4
+    challenges?: ChallengeSummary[];  // Step 4 (D78): kept in memory on the phone, never saved
   };
 };
 ```
 
 An empty `results` list is also the "give me my state" call when the app opens.
+
+The challenge summary (D78), also the reply of the `challenges` function. Other members appear by
+username, avatar and contribution only; `userId` is there only for Block and Report on S23:
+
+```ts
+type ChallengeSummary = {
+  id: string; target: number; startsAt: string; endsAt: string;
+  status: 'active' | 'completed';      // "ended" is derived from endsAt on the phone
+  myStatus: 'joined' | 'invited'; myJoinedAt: string | null; createdByMe: boolean;
+  creator: { username: string | null; avatarId: string | null } | null;
+  total: number;                       // everyone who joined or left, hidden members included
+  members: { userId: string; username: string | null; avatarId: string | null; points: number;
+             status: 'joined' | 'invited'; isMe: boolean }[];  // join order; invited: creator only
+};
+```
 
 ```mermaid
 sequenceDiagram

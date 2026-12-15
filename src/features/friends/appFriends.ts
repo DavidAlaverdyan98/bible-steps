@@ -1,5 +1,6 @@
 import { deviceKeyValue } from '@/data/storage';
 import { accountDeps, friendsApi } from '@/features/account/appAccount';
+import { useChallenges } from '@/features/challenges/challengesFlow';
 import { now } from '@/lib/clock';
 import { useAccount } from '@/state/account';
 
@@ -25,13 +26,15 @@ export function appInviteDeps(userId: string): InviteDeps | null {
 }
 
 /**
- * Another account, or none: forget the friends list and the saved invite, so nothing about one
- * account's friends is shown to the next (D59). Returns the function that stops following.
+ * Another account, or none: forget the friends list, the challenges and the saved invite, so
+ * nothing about one account's friends is shown to the next (D59, D78). Returns the function that
+ * stops following.
  */
 export function followAccountForFriends(): () => void {
   return useAccount.subscribe((state, before) => {
     if (state.userId === before.userId) return;
     useFriends.getState().clear();
+    useChallenges.getState().clear();
     if (state.userId === null) void forgetInvite(deviceKeyValue);
   });
 }

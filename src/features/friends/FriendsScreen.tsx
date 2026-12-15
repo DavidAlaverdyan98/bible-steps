@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -22,6 +22,8 @@ export type FriendsScreenProps = {
   onReload: () => Promise<void>;
   onAddFriend: () => void;
   onOpenFriend: (userId: string) => void;
+  /** S19's Challenges section (Task 4.5), shown under the friends. */
+  challenges?: ReactNode;
 };
 
 /** Course titles in the app's language, for a friend's active course IDs (R35). */
@@ -34,7 +36,13 @@ export function useCourseNames(): (ids: readonly string[]) => string[] {
 }
 
 /** S19 Friends (R34, R35): requests at the top, then friends with their streak and courses. */
-export function FriendsScreen({ deps, onReload, onAddFriend, onOpenFriend }: FriendsScreenProps) {
+export function FriendsScreen({
+  deps,
+  onReload,
+  onAddFriend,
+  onOpenFriend,
+  challenges,
+}: FriendsScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { status, error, friends, requests } = useFriends();
@@ -151,6 +159,8 @@ export function FriendsScreen({ deps, onReload, onAddFriend, onOpenFriend }: Fri
           })}
         </View>
       ) : null}
+
+      {challenges}
 
       {status === 'ready' && friends.length === 0 && requests.length === 0 ? (
         <EmptyState

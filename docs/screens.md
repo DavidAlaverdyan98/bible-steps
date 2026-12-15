@@ -227,7 +227,10 @@ Block, Report (reason list: offensive username, spam, other). No messages.
 
 **S23 Challenge (R38–R40, D21).** Target ("30 lessons together"), days left, a shared progress bar,
 members with their own contribution as small numbers (no ranking order: sorted by join time), invite
-status. Leave challenge.
+status (pending invitations: creator only). Leave challenge. An invitation shows who is already
+in, with Join / Not now. Each co-member has Block and Report (D78). At the end, a calm summary
+about the group.
 
 **S24 New challenge.** Pick 1–4 friends, pick a target (10, 20, 30 or 50 lessons), start. Explains:
-7 days, everyone's lessons and Practice count.
+7 days, everyone's lessons and Practice count. S19 lists invitations first, then the user's
+challenges, and "Start a challenge".

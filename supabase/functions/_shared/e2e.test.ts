@@ -84,6 +84,17 @@ Deno.test({ name: 'functions over HTTP', ...opts }, async (t) => {
       assertEquals(revoked.status, 200);
       assertEquals(await revoked.json(), { revoked: true });
     });
+
+    await t.step('R38, D78: challenges answers over HTTP (list)', async () => {
+      const u = await newUser();
+      const res = await fetch(`${FUNCTIONS_URL}/challenges`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${u.token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'list' }),
+      });
+      assertEquals(res.status, 200);
+      assertEquals(await res.json(), { challenges: [] });
+    });
   } finally {
     await cleanUp();
   }

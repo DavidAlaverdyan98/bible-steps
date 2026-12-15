@@ -1,4 +1,5 @@
 import type { TransactionSql } from '../_shared/deps.ts';
+import { lockSocialUser } from '../_shared/social_lock.ts';
 import {
   FRIEND_REQUEST_CANCEL_COOLDOWN_HOURS,
   FRIEND_REQUEST_DECLINE_COOLDOWN_DAYS,
@@ -14,10 +15,8 @@ export type RateEventKind = 'request' | 'search' | 'decline' | 'cancel';
 const MS_PER_HOUR = 3_600_000;
 const MS_PER_DAY = 24 * MS_PER_HOUR;
 
-/** Social advisory lock (namespace 1, separate from sync's namespace 0). */
-export async function lockSocialUser(tx: Tx, userId: string): Promise<void> {
-  await tx`select pg_advisory_xact_lock(hashtextextended(${userId}::uuid::text, 1))`;
-}
+/** Social advisory lock (namespace 1, shared with the challenges function). */
+export { lockSocialUser };
 
 /** Deadlock-free canonical pair lock: always locks the smaller lowercase UUID first. */
 export async function lockSocialPair(tx: Tx, userA: string, userB: string): Promise<void> {
@@ -68,11 +67,7 @@ export async function findByExactUsername(
   return r ? { userId: r.user_id, username: r.username, avatarId: r.avatar_id } : null;
 }
 
-export async function isBlockedEitherWay(
-  tx: Tx,
-  userA: string,
-  userB: string,
-): Promise<boolean> {
+export async function isBlockedEitherWay(tx: Tx, userA: string, userB: string): Promise<boolean> {
   const rows = await tx<{ found: number }[]>`
     select 1 as found
       from public.blocks_reports
@@ -301,11 +296,7 @@ export async function insertBlock(
     on conflict (reporter_id, target_id) where kind = 'block' do nothing`;
 }
 
-export async function deleteBlock(
-  tx: Tx,
-  reporterId: string,
-  targetId: string,
-): Promise<void> {
+export async function deleteBlock(tx: Tx, reporterId: string, targetId: string): Promise<void> {
   await tx`
     delete from public.blocks_reports
      where reporter_id = ${reporterId}

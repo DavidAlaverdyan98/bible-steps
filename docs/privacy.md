@@ -69,6 +69,10 @@ membership, free text of any kind except an optional report note (Step 4).
 
 - Usernames are filtered at creation (D19); the developer can rename a reported username.
 - Users can remove, block and report. A blocked user can't find, invite or challenge the blocker.
+- In a challenge, members who aren't friends see only each other's username, avatar and
+  contribution, never streak or courses; Block and Report work on a co-member too. Two people with
+  a block are never put in the same new challenge; in one they already share, each is hidden from
+  the other (D78).
 - Reports land in `blocks_reports`; David reviews them weekly (Step 6 routine), within 7 days at most.
 - A contact email is published in the app (Me → Contact us) and on the website.
 

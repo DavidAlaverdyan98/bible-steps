@@ -1,0 +1,185 @@
+import { create } from 'zustand';
+
+import type { ApiError } from '@/api/backend';
+import type { ChallengeSummary, ChallengesApi } from '@/api/challengesApi';
+import { pointsFor, type ChallengeResult } from '@/domain/challenge.ts';
+import type { ChallengeTarget } from '@/domain/config.ts';
+import type { SessionResult } from '@/domain/types.ts';
+import { err, ok, type Result } from '@/lib/result';
+
+/* The challenge screens' logic (R38, R39, D21, D78), kept out of the screens so it can be tested
+   with a fake API. Summaries live in memory only: nothing about other people is saved on this
+   phone (D77, D78). */
+
+/** What a screen tells the user when a challenges call fails. Keys under `challenges.errors`. */
+export type ChallengesError =
+  | 'offline'
+  | 'signed_out'
+  | 'not_available'
+  | 'too_many'
+  | 'full'
+  | 'ended'
+  | 'rate_limited'
+  | 'failed';
+
+export function challengesError(error: ApiError): ChallengesError {
+  if (error.kind === 'offline') return 'offline';
+  if (error.kind === 'unauthorized') return 'signed_out';
+  if (error.kind !== 'server') return 'failed';
+  switch (error.code) {
+    case 'not_available':
+      return 'not_available';
+    case 'too_many_challenges':
+      return 'too_many';
+    case 'challenge_full':
+      return 'full';
+    case 'challenge_ended':
+      return 'ended';
+    case 'rate_limited':
+      return 'rate_limited';
+    default:
+      return 'failed';
+  }
+}
+
+export type ChallengesDeps = {
+  api: ChallengesApi;
+  refresh: () => Promise<Result<true, ApiError>>;
+};
+
+/** After a 401, gets a new access token once and tries again. */
+async function withSession<T>(
+  deps: ChallengesDeps,
+  run: () => Promise<Result<T, ApiError>>,
+): Promise<Result<T, ChallengesError>> {
+  let reply = await run();
+  if (!reply.ok && reply.error.kind === 'unauthorized') {
+    const fresh = await deps.refresh();
+    if (!fresh.ok) return err(challengesError(fresh.error));
+    reply = await run();
+  }
+  return reply.ok ? ok(reply.value) : err(challengesError(reply.error));
+}
+
+// ---------------------------------------------------------------------------------------------
+// The summaries, in memory.
+
+export type ChallengesData = {
+  status: 'idle' | 'loading' | 'ready' | 'error';
+  error: ChallengesError | null;
+  challenges: ChallengeSummary[];
+};
+
+export type ChallengesStore = ChallengesData & {
+  loaded: (challenges: ChallengeSummary[]) => void;
+  loading: () => void;
+  failed: (error: ChallengesError) => void;
+  /** One challenge changed (created, joined, invited). */
+  put: (challenge: ChallengeSummary) => void;
+  remove: (id: string) => void;
+  /** Signed out or another account: forget everything. */
+  clear: () => void;
+};
+
+const EMPTY: ChallengesData = { status: 'idle', error: null, challenges: [] };
+
+export function createChallengesStore() {
+  return create<ChallengesStore>()((set, get) => ({
+    ...EMPTY,
+    loaded: (challenges) => set({ status: 'ready', error: null, challenges }),
+    loading: () => set({ status: 'loading' }),
+    failed: (error) => set({ status: 'error', error }),
+    put: (challenge) => {
+      const others = get().challenges.filter((c) => c.id !== challenge.id);
+      set({ challenges: [...others, challenge] });
+    },
+    remove: (id) => set({ challenges: get().challenges.filter((c) => c.id !== id) }),
+    clear: () => set(EMPTY),
+  }));
+}
+
+/** The app's one list of challenges (fed by the challenges function and by every sync). */
+export const useChallenges = createChallengesStore();
+
+type Store = Pick<ReturnType<typeof createChallengesStore>, 'getState'>;
+
+export async function loadChallenges(deps: ChallengesDeps, store: Store = useChallenges) {
+  store.getState().loading();
+  const reply = await withSession(deps, () => deps.api.list());
+  if (!reply.ok) return store.getState().failed(reply.error);
+  store.getState().loaded(reply.value);
+}
+
+/** Runs one action that answers with a summary, and keeps it in the list. */
+async function changed(
+  deps: ChallengesDeps,
+  store: Store,
+  run: () => Promise<Result<ChallengeSummary, ApiError>>,
+): Promise<Result<ChallengeSummary, ChallengesError>> {
+  const reply = await withSession(deps, run);
+  if (reply.ok) store.getState().put(reply.value);
+  return reply;
+}
+
+export const createChallenge = (
+  deps: ChallengesDeps,
+  target: ChallengeTarget,
+  friendIds: string[],
+  store: Store = useChallenges,
+) => changed(deps, store, () => deps.api.create(target, friendIds));
+
+export const joinChallenge = (deps: ChallengesDeps, id: string, store: Store = useChallenges) =>
+  changed(deps, store, () => deps.api.join(id));
+
+export const inviteToChallenge = (
+  deps: ChallengesDeps,
+  id: string,
+  friendId: string,
+  store: Store = useChallenges,
+) => changed(deps, store, () => deps.api.invite(id, friendId));
+
+/** Leave, or decline an invitation: it disappears from the list. */
+export async function leaveChallenge(
+  deps: ChallengesDeps,
+  id: string,
+  store: Store = useChallenges,
+): Promise<Result<true, ChallengesError>> {
+  const reply = await withSession(deps, () => deps.api.leave(id));
+  if (reply.ok) store.getState().remove(id);
+  return reply;
+}
+
+// ---------------------------------------------------------------------------------------------
+// The preview (R29): the user's own unsent results that would count, added to their number until
+// the next sync answers with the official one.
+
+/** Points the server will probably add for these unsent results; the server decides (D78). */
+export function previewPoints(challenge: ChallengeSummary, pending: readonly SessionResult[]) {
+  if (challenge.myStatus !== 'joined' || challenge.myJoinedAt === null) return 0;
+  const member = { status: 'joined' as const, joinedAt: challenge.myJoinedAt };
+  const window = { startsAt: challenge.startsAt, endsAt: challenge.endsAt };
+  return pending.reduce((sum, r) => {
+    const result: ChallengeResult = {
+      kind: r.kind,
+      status: 'accepted',
+      isRepeat: r.isRepeat,
+      finishedAt: r.finishedAt,
+      itemCount: r.exerciseCount,
+    };
+    return sum + pointsFor(result, window, member);
+  }, 0);
+}
+
+/** The challenge as the screen shows it: the preview added to the user's own number and the total. */
+export function withPreview(
+  challenge: ChallengeSummary,
+  pending: readonly SessionResult[],
+): ChallengeSummary {
+  const extra = previewPoints(challenge, pending);
+  if (extra === 0) return challenge;
+  return {
+    ...challenge,
+    total: challenge.total + extra,
+    members: challenge.members.map((m) => (m.isMe ? { ...m, points: m.points + extra } : m)),
+  };
+}

@@ -100,6 +100,28 @@ mark an item `[x]` with its commit hash once fixed.
   — Keep each file under the ~300-line guideline by extracting invite, request, and moderation
   handlers into focused helper modules when touching `friends` next. *(Task 4.3 review, Dec 15, 2026)*
 
+- [ ] **S23's invite list offers friends who declined or left** (`src/features/challenges/ChallengeScreen.tsx`, `invitable`)
+  — They can never be invited again (D78), so the server answers `not_available` and the creator
+  reads "This challenge isn't available any more", which is misleading. *Fix:* send the creator the
+  IDs of members who left in the summary and leave them out, or a clearer "can't invite" message.
+  *(Task 4.5 review, Dec 16, 2026)*
+- [ ] **Challenge title says "lessons" though Practice counts too** (`challenges.target` in
+  `src/i18n/locales/{en,hy}.json`) — It follows S23/S24 ("30 lessons together"), and the caption
+  says Practice counts. *Fix if David wants:* "30 together" or "30 lessons and Practice".
+  *(Task 4.5 review, Dec 16, 2026)*
+- [ ] **A modified app could post-date a result to earn a point after joining** (D78,
+  `src/domain/challenge.ts` `pointsFor`) — `finished_at` comes from the phone; the future-clock
+  check (D10) and the hourly limits bound it. *Fix if beta data shows abuse:* also require
+  `received_at >= joined_at` for results finished in the first hour after joining. *(Task 4.5 review, Dec 16, 2026)*
+- [ ] **`supabase/functions/_shared/challenge_store.ts` is 308 lines** — Just over the ~300 guideline.
+  *Fix:* move the invitation-cancel queries into their own module when touching it next.
+  *(Task 4.5, Dec 16, 2026)*
+- [ ] **Some Jest UI tests time out when the machine is busy** (e.g. `ComponentGallery`,
+  `LessonPlayer`, `ProfileEditScreen`) — In `npm run verify` with coverage, a different few UI
+  tests went over 5 s on some runs while other work ran on the PC; each passes alone, and a quiet
+  run passes. *Fix:* `maxWorkers: '50%'` or a 15 s `testTimeout` for UI suites in the Jest config.
+  *(Task 4.5, Dec 16, 2026)*
+
 ## Done
 
 - [x] **Reject empty Practice results on the server (R10/D71, R30/D10)** — fixed in `245a50b`

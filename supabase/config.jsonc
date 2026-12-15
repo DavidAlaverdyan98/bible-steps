@@ -456,7 +456,8 @@
     "update-profile": { "verify_jwt": false },
     "delete-account": { "verify_jwt": false },
     "enrollment": { "verify_jwt": false },
-    "friends": { "verify_jwt": false }
+    "friends": { "verify_jwt": false },
+    "challenges": { "verify_jwt": false }
   },
 
   "edge_runtime": {

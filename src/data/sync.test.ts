@@ -1,7 +1,9 @@
 import { fakeSyncServer } from '@/api/testing';
+import { summary } from '@/api/testingChallenges';
 import { memoryKeyValue } from '@/data/keyValue';
 import { doneLessonIds, previewStreak } from '@/domain/preview.ts';
 import { localDate } from '@/domain/time.ts';
+import { ok } from '@/lib/result';
 import { createAccountStore } from '@/state/account';
 import { createProgressStore } from '@/state/progress';
 import { createServerStore } from '@/state/server';
@@ -391,5 +393,35 @@ describe('sync triggers', () => {
     listen({ isConnected: true, isInternetReachable: false });
     listen({ isConnected: true });
     expect(run).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('challenges in the sync reply (D78)', () => {
+  it('D78: the summaries go to memory, never into the saved snapshot', async () => {
+    const { stores, fake } = await setup();
+    const seen: string[][] = [];
+    const challenge = summary();
+    const engine = createSyncEngine({
+      backend: {
+        ...fake.backend,
+        async sync(request) {
+          const reply = await fake.backend.sync(request);
+          return reply.ok
+            ? ok({ ...reply.value, state: { ...reply.value.state, challenges: [challenge] } })
+            : reply;
+        },
+      },
+      stores,
+      now: () => NOW,
+      timeZone: () => 'Asia/Yerevan',
+      appVersion: '1.0.0',
+      random: () => 0.5,
+      timers: manualTimers().timers,
+      onChallenges: (list) => seen.push(list.map((c) => c.id)),
+    });
+    const outcome = await engine.syncNow();
+    expect(outcome.ok).toBe(true);
+    expect(seen).toEqual([['ch-1']]);
+    expect(stores.server.getState().snapshot).not.toHaveProperty('challenges');
   });
 });

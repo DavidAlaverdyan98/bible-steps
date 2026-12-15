@@ -7,6 +7,8 @@ import type { Lang, SessionResult } from '@/domain/types.ts';
 import type { Result } from '@/lib/result';
 import { ReviewDeltaSchema, ServerStateSchema } from '@/state/schemas';
 
+import { ChallengeSummarySchema } from './challengesApi';
+
 /* What the app needs from the server (docs/architecture.md). The Supabase version is in
    supabaseBackend.ts; tests pass a fake. Every reply is checked with Zod before it is used. */
 
@@ -64,7 +66,8 @@ export const SyncReplySchema = z.object({
   verdicts: z.array(VerdictSchema),
   /** D64: missing only from a server older than Task 3.4. */
   review: ReviewDeltaSchema.optional(),
-  state: ServerStateSchema,
+  /** Step 4 (D78): the challenge summaries ride along; they are never saved on the phone. */
+  state: ServerStateSchema.extend({ challenges: z.array(ChallengeSummarySchema).optional() }),
 });
 export type SyncReply = z.infer<typeof SyncReplySchema>;
 

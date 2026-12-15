@@ -1,3 +1,4 @@
+import type { ChallengeSummary } from '../_shared/challenges.ts';
 import { z } from '../_shared/deps.ts';
 
 /* The sync request (docs/architecture.md, "Sync API"). Unknown fields are refused. Times are any
@@ -126,5 +127,7 @@ export type SyncResponse = {
     }[];
     /** R20: items due today in active courses, never the queue's total. */
     reviewDueToday: number;
+    /** Step 4 (D78): the user's challenges, joined and invited. */
+    challenges: ChallengeSummary[];
   };
 };

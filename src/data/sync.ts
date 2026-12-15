@@ -1,3 +1,4 @@
+import type { ChallengeSummary } from '@/api/challengesApi';
 import { toPayload, type ApiError, type Backend, type SyncReply } from '@/api/backend';
 import { log } from '@/lib/log';
 import { err, type Result } from '@/lib/result';
@@ -22,6 +23,8 @@ export type SyncDeps = {
   appVersion: string;
   random: () => number;
   timers: { set: (run: () => void, ms: number) => unknown; clear: (handle: unknown) => void };
+  /** D78: the challenge summaries of each reply, kept in memory only (never in the snapshot). */
+  onChallenges?: (challenges: ChallengeSummary[]) => void;
 };
 
 export type SyncOutcome = Result<SyncReply, ApiError>;
@@ -125,7 +128,9 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
       progress.getState().applyVerdicts(reply.value.verdicts);
       progress.getState().prune(deps.now());
       if (reply.value.review) server.getState().saveReview(reply.value.review);
-      server.getState().saveSnapshot(reply.value.state, deps.now().toISOString());
+      const { challenges, ...snapshot } = reply.value.state;
+      server.getState().saveSnapshot(snapshot, deps.now().toISOString());
+      if (challenges) deps.onChallenges?.(challenges);
       const left = progress.getState().pendingResults().length;
       // Done, or the server answered without judging them (never loop on that).
       if (left === 0 || left >= before) return reply;

@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 
+import type { ChallengesApi } from '@/api/challengesApi';
 import type { FriendsApi } from '@/api/friendsApi';
 import { appleAvailable, nativeIdToken, nativeSignOut } from '@/api/nativeSignIn';
 import { supabaseBackend } from '@/api/supabaseBackend';
@@ -7,6 +8,7 @@ import { env } from '@/config/env';
 import { createSyncEngine } from '@/data/sync';
 import { appSyncSources } from '@/data/syncSources';
 import { followSyncTriggers } from '@/data/syncTriggers';
+import { useChallenges } from '@/features/challenges/challengesFlow';
 import { deviceTimeZone, now, today } from '@/lib/clock';
 import { useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
@@ -21,6 +23,7 @@ import type { AccountDeps } from './accountFlow';
 
 let deps: AccountDeps | null | undefined;
 let friends: FriendsApi | null = null;
+let challenges: ChallengesApi | null = null;
 
 export function accountDeps(): AccountDeps | null {
   if (deps === undefined) {
@@ -30,6 +33,7 @@ export function accountDeps(): AccountDeps | null {
     }
     const backend = supabaseBackend(env.supabase);
     friends = backend.friends;
+    challenges = backend.challenges;
     const stores = {
       account: useAccount,
       progress: useProgress,
@@ -52,6 +56,8 @@ export function accountDeps(): AccountDeps | null {
           set: (run, ms) => setTimeout(run, ms),
           clear: (handle) => clearTimeout(handle as ReturnType<typeof setTimeout>),
         },
+        // D78: every sync brings the challenges along; kept in memory only.
+        onChallenges: (list) => useChallenges.getState().loaded(list),
       }),
       now,
       today,
@@ -64,6 +70,12 @@ export function accountDeps(): AccountDeps | null {
 export function friendsApi(): FriendsApi | null {
   accountDeps();
   return friends;
+}
+
+/** The challenges API (R38, D78), on the same Supabase session; null when accounts are off. */
+export function challengesApi(): ChallengesApi | null {
+  accountDeps();
+  return challenges;
 }
 
 /**
