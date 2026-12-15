@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { AVATAR_IDS, type AvatarId } from '@/domain/avatars.ts';
 import type { ConsentRecord } from '@/domain/consent.ts';
 import type { GoalMinutes } from '@/domain/config.ts';
 import type { Lang, SessionResult } from '@/domain/types.ts';
@@ -25,14 +26,30 @@ export type User = { userId: string; email: string | null };
 export const ProfileSchema = z.object({
   dailyGoal: z.union([z.literal(5), z.literal(10), z.literal(15), z.literal(20)]),
   uiLanguage: z.enum(['hy', 'en']).nullable(),
+  username: z.string().nullable().default(null),
+  avatarId: z.enum(AVATAR_IDS).nullable().default(null),
+  challengePushMuted: z.boolean().default(false),
   consentLearningDataAt: z.string().nullable(),
   termsVersion: z.string().nullable(),
   termsAcceptedAt: z.string().nullable(),
   ageConfirmedAt: z.string().nullable(),
 });
-export type Profile = ConsentRecord & { dailyGoal: GoalMinutes; uiLanguage: Lang | null };
+export type Profile = ConsentRecord & {
+  dailyGoal: GoalMinutes;
+  uiLanguage: Lang | null;
+  username: string | null;
+  avatarId: AvatarId | null;
+  challengePushMuted: boolean;
+};
 
-export type ProfileUpdate = { dailyGoal?: GoalMinutes; uiLanguage?: Lang; acceptConsent?: true };
+export type ProfileUpdate = {
+  dailyGoal?: GoalMinutes;
+  uiLanguage?: Lang;
+  acceptConsent?: true;
+  username?: string;
+  avatarId?: AvatarId;
+  challengePushMuted?: boolean;
+};
 
 const VerdictSchema = z.object({
   clientResultId: z.string(),

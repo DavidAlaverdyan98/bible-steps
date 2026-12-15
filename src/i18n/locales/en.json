@@ -227,10 +227,13 @@
   "tabs": {
     "home": "Home",
     "me": "Me",
-    "courses": "Courses"
+    "courses": "Courses",
+    "friends": "Friends"
   },
   "me": {
     "title": "Me",
+    "profile": "Profile",
+    "profileChoose": "Choose a username and avatar",
     "language": "App language",
     "goal": "Daily goal",
     "goalValue_one": "{{count, number}} minute a day",
@@ -371,5 +374,49 @@
     "shareFailed": "The certificate couldn't be shared. Please try again.",
     "othersTitle": "Other courses to try",
     "added": "Added"
+  },
+  "profile": {
+    "setupTitle": "Set up your profile",
+    "setupSubtitle": "Pick a username and avatar so friends can recognise you.",
+    "editTitle": "Profile",
+    "editAction": "Edit profile",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "e.g. armen_2026",
+    "hint": "{{min, number}}–{{max, number}} letters, numbers, _ or .",
+    "looksGood": "Looks good.",
+    "errorLength": "Use {{min, number}} to {{max, number}} characters.",
+    "errorCharacters": "Use only English letters, numbers, _ and .",
+    "errorDots": "Can't start, end, or repeat dots.",
+    "notAllowed": "This username isn't allowed.",
+    "taken": "That username is already taken.",
+    "offline": "No connection. Try again when you're online.",
+    "failed": "Couldn't save your profile. Please try again.",
+    "avatarLabel": "Choose an avatar",
+    "save": "Save",
+    "avatars": {
+      "sunrise": "Sunrise",
+      "hills": "Green hills",
+      "waves": "Blue waves",
+      "star": "Golden star",
+      "leaf": "Green leaf",
+      "compass": "Compass",
+      "arch": "Warm arches",
+      "diamond": "Purple diamond",
+      "rings": "Bright rings",
+      "stripes": "Diagonal stripes",
+      "mosaic": "Four-colour mosaic",
+      "petals": "Four petals",
+      "horizon": "Evening horizon",
+      "prism": "Three peaks",
+      "moon": "Crescent moon",
+      "clouds": "Sun and cloud"
+    }
+  },
+  "friends": {
+    "title": "Friends",
+    "signInPrompt": "Sign in to pick a username and learn with friends.",
+    "signInAction": "Sign in",
+    "profileReady": "Your profile is ready for friends.",
+    "comingSoon": "Friend invites and weekly group challenges are coming next."
   }
 }

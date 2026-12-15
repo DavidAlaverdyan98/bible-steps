@@ -327,6 +327,9 @@ export type Account = {
   dailyGoal: number;
   uiLanguage: string | null;
   timeZone: string | null;
+  username: string | null;
+  avatarId: string | null;
+  challengePushMuted: boolean;
   consentLearningDataAt: string | null;
   termsVersion: string | null;
   termsAcceptedAt: string | null;
@@ -341,12 +344,16 @@ export async function readAccount(tx: Tx, userId: string): Promise<Account | nul
       goal: number;
       lang: string | null;
       zone: string | null;
+      username: string | null;
+      avatar_id: string | null;
+      challenge_push_muted: boolean;
       consent: Date | null;
       terms_version: string | null;
       terms: Date | null;
       age: Date | null;
     }[]
   >`select daily_goal_minutes as goal, ui_language as lang, time_zone as zone,
+       username::text as username, avatar_id, challenge_push_muted,
        consent_learning_data_at as consent, terms_version, terms_accepted_at as terms,
        age_confirmed_at as age
       from public.profiles where user_id = ${userId}`;
@@ -356,6 +363,9 @@ export async function readAccount(tx: Tx, userId: string): Promise<Account | nul
     dailyGoal: r.goal,
     uiLanguage: r.lang,
     timeZone: r.zone,
+    username: r.username,
+    avatarId: r.avatar_id,
+    challengePushMuted: r.challenge_push_muted,
     consentLearningDataAt: iso(r.consent),
     termsVersion: r.terms_version,
     termsAcceptedAt: iso(r.terms),
@@ -369,6 +379,39 @@ export async function saveGoal(tx: Tx, userId: string, goal: number): Promise<vo
 
 export async function saveLanguage(tx: Tx, userId: string, lang: string): Promise<void> {
   await tx`update public.profiles set ui_language = ${lang} where user_id = ${userId}`;
+}
+
+/**
+ * R37, D19: saves a validated username. Uses a savepoint so a unique-constraint collision (another
+ * user holds the same name in any letter case) returns 'taken' cleanly without aborting the tx.
+ */
+export async function saveUsername(
+  tx: Tx,
+  userId: string,
+  username: string,
+): Promise<'saved' | 'taken'> {
+  try {
+    await tx.savepoint(async (sp) => {
+      await sp`update public.profiles set username = ${username} where user_id = ${userId}`;
+    });
+    return 'saved';
+  } catch (e) {
+    if ((e as { code?: unknown } | null)?.code === '23505') return 'taken';
+    throw e;
+  }
+}
+
+export async function saveAvatar(tx: Tx, userId: string, avatarId: string): Promise<void> {
+  await tx`update public.profiles set avatar_id = ${avatarId} where user_id = ${userId}`;
+}
+
+export async function saveChallengePushMuted(
+  tx: Tx,
+  userId: string,
+  muted: boolean,
+): Promise<void> {
+  await tx`
+    update public.profiles set challenge_push_muted = ${muted} where user_id = ${userId}`;
 }
 
 /** R27, D22, D57: the three checkboxes, stamped with the server's time and terms version. */

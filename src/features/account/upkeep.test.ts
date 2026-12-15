@@ -17,6 +17,9 @@ const AT = '2027-01-11T09:00:00.000Z';
 const profile: Profile = {
   dailyGoal: 10,
   uiLanguage: 'en',
+  username: null,
+  avatarId: null,
+  challengePushMuted: false,
   consentLearningDataAt: AT,
   termsVersion: TERMS_VERSION,
   termsAcceptedAt: AT,

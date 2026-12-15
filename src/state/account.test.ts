@@ -11,8 +11,26 @@ async function open(kv = memoryKeyValue()) {
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const data = (s: Awaited<ReturnType<typeof open>>) => {
-  const { userId, email, consent, profileToSend, coursesToSend } = s.getState();
-  return { userId, email, consent, profileToSend, coursesToSend };
+  const {
+    userId,
+    email,
+    consent,
+    username,
+    avatarId,
+    challengePushMuted,
+    profileToSend,
+    coursesToSend,
+  } = s.getState();
+  return {
+    userId,
+    email,
+    consent,
+    username,
+    avatarId,
+    challengePushMuted,
+    profileToSend,
+    coursesToSend,
+  };
 };
 
 describe('account store', () => {
@@ -73,11 +91,54 @@ describe('account store', () => {
     expect(again.getState().coursesToSend).toEqual([{ courseId: 'a', action: 'remove' }]);
   });
 
+  it('R26, D31: username, avatar and push mute persist across restarts and clear on resetAll', async () => {
+    const kv = memoryKeyValue();
+    const store = await open(kv);
+    store.getState().setProfile({ username: 'ignored', avatarId: 'sunrise', challengePushMuted: true });
+    expect(store.getState().username).toBeNull(); // signed out: ignored
+    store.getState().signedIn('user-1', 'a@example.com', 'none');
+    store
+      .getState()
+      .setProfile({ username: 'David_2026', avatarId: 'hills', challengePushMuted: true });
+    await flush();
+    expect(data(await open(kv))).toMatchObject({
+      username: 'David_2026',
+      avatarId: 'hills',
+      challengePushMuted: true,
+    });
+    store.getState().resetAll();
+    await flush();
+    expect(data(await open(kv))).toEqual(SIGNED_OUT);
+  });
+
+  it('D31: migrates a v1 account (before Step 4) without losing sign-in or queued changes', async () => {
+    const kv = memoryKeyValue({
+      account: JSON.stringify({
+        state: {
+          userId: 'u',
+          email: 'a@example.com',
+          consent: 'none',
+          profileToSend: { dailyGoal: 15 },
+          coursesToSend: [{ courseId: 'simple-bible', action: 'add' }],
+        },
+        version: 1,
+      }),
+    });
+    expect(data(await open(kv))).toEqual({
+      ...SIGNED_OUT,
+      userId: 'u',
+      email: 'a@example.com',
+      consent: 'none',
+      profileToSend: { dailyGoal: 15 },
+      coursesToSend: [{ courseId: 'simple-bible', action: 'add' }],
+    });
+  });
+
   it('an account saved before Step 3 loads with no course changes waiting', async () => {
     const kv = memoryKeyValue({
       account: JSON.stringify({
         state: { userId: 'u', email: null, consent: 'none', profileToSend: null },
-        version: ACCOUNT_VERSION,
+        version: 1,
       }),
     });
     expect(data(await open(kv))).toEqual({ ...SIGNED_OUT, userId: 'u', consent: 'none' });

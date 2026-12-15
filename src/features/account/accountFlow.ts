@@ -59,6 +59,7 @@ export async function signIn(
   const need = consentNeeded(profile.value, TERMS_VERSION);
   const { account } = deps.stores;
   account.getState().signedIn(user.value.userId, user.value.email, need);
+  account.getState().setProfile(profile.value);
   if (need === 'none') {
     await afterConsent(deps, profile.value);
     return ok('done');
@@ -80,6 +81,7 @@ export async function acceptConsent(deps: AccountDeps): Promise<Result<SignInOut
   });
   if (!profile.ok) return profile;
   account.getState().consentGiven();
+  account.getState().setProfile(profile.value);
   await afterConsent(deps, profile.value);
   return ok('done');
 }

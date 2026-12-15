@@ -66,3 +66,10 @@ export const REMINDER_STEP_MINUTES = 30;
 export const REMINDER_EARLIEST = '06:00';
 /** D66: …to this time. */
 export const REMINDER_LATEST = '22:30';
+
+/* Usernames (R37, D19, D74). */
+
+/** D19: shortest valid username. */
+export const USERNAME_MIN_LENGTH = 3;
+/** D19: longest valid username. */
+export const USERNAME_MAX_LENGTH = 20;

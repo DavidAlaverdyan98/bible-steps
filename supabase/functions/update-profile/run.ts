@@ -1,12 +1,26 @@
 import type { TransactionSql } from '../_shared/deps.ts';
 import { z } from '../_shared/deps.ts';
+import { AVATAR_IDS } from '../_shared/domain/avatars.ts';
 import { TERMS_VERSION } from '../_shared/domain/config.ts';
 import { goalMet } from '../_shared/domain/dailyGoal.ts';
+import offensiveData from '../_shared/domain/data/offensive.json' with { type: 'json' };
+import reservedData from '../_shared/domain/data/reserved.json' with { type: 'json' };
 import { localDateFor } from '../_shared/domain/time.ts';
+import {
+  checkUsername,
+  type UsernameLists,
+  type UsernameReason,
+} from '../_shared/domain/username.ts';
 import type { Outcome } from '../_shared/endpoint.ts';
 import * as store from '../_shared/store.ts';
 
-/* POST /functions/v1/update-profile: daily goal (D1), language, consent (R27, D22, D57). */
+/* POST /functions/v1/update-profile: daily goal (D1), language, consent (R27, D22, D57),
+   username and preset avatar (R26, R37, D19, D74), and challenge push mute (R40). */
+
+const USERNAME_LISTS: UsernameLists = {
+  offensive: offensiveData,
+  reserved: reservedData,
+};
 
 export const UpdateProfileSchema = z
   .strictObject({
@@ -14,11 +28,48 @@ export const UpdateProfileSchema = z
     uiLanguage: z.enum(['hy', 'en']).optional(),
     // The three checkboxes; the server stamps the times and the terms version itself.
     acceptConsent: z.literal(true).optional(),
+    username: z.string().optional(),
+    avatarId: z.enum(AVATAR_IDS).optional(),
+    challengePushMuted: z.boolean().optional(),
   })
   .refine((b) => Object.keys(b).length > 0, { message: 'Nothing to change.' });
 
 export type UpdateProfileRequest = z.infer<typeof UpdateProfileSchema>;
 export type UpdateProfileResponse = { profile: store.Account };
+
+function usernameError(reason: UsernameReason): Outcome<never> {
+  switch (reason) {
+    case 'length':
+      return {
+        ok: false,
+        status: 400,
+        code: 'username_length',
+        message: 'Username must be 3 to 20 characters.',
+      };
+    case 'characters':
+      return {
+        ok: false,
+        status: 400,
+        code: 'username_characters',
+        message: 'Use only letters, numbers, _ and .',
+      };
+    case 'dots':
+      return {
+        ok: false,
+        status: 400,
+        code: 'username_dots',
+        message: 'Username cannot start, end, or repeat dots.',
+      };
+    case 'offensive':
+    case 'reserved':
+      return {
+        ok: false,
+        status: 400,
+        code: 'username_not_allowed',
+        message: 'This username is not allowed.',
+      };
+  }
+}
 
 export async function runUpdateProfile(
   tx: TransactionSql,
@@ -26,6 +77,12 @@ export async function runUpdateProfile(
   input: UpdateProfileRequest,
   now: string,
 ): Promise<Outcome<UpdateProfileResponse>> {
+  // Check the username before writing anything, so a bad name changes nothing.
+  if (input.username !== undefined) {
+    const checked = checkUsername(input.username, USERNAME_LISTS);
+    if (!checked.ok) return usernameError(checked.error);
+  }
+
   // The same lock as sync: a goal change and a sync can't interleave on today's row.
   await store.lockUser(tx, userId);
   const profile = await store.readProfile(tx, userId);
@@ -34,6 +91,20 @@ export async function runUpdateProfile(
   if (!profile.consented && !input.acceptConsent) {
     return { ok: false, status: 403, code: 'consent_required', message: 'Accept the terms first.' };
   }
+
+  // Save the username before other fields: if it is taken, nothing else changes.
+  if (input.username !== undefined) {
+    const saved = await store.saveUsername(tx, userId, input.username);
+    if (saved === 'taken') {
+      return {
+        ok: false,
+        status: 409,
+        code: 'username_taken',
+        message: 'That username is taken.',
+      };
+    }
+  }
+
   if (input.acceptConsent) await store.saveConsent(tx, userId, now, TERMS_VERSION);
 
   if (input.dailyGoal !== undefined && input.dailyGoal !== profile.goal) {
@@ -44,6 +115,10 @@ export async function runUpdateProfile(
     if (today !== null) await saveTodaysGoal(tx, userId, today, input.dailyGoal);
   }
   if (input.uiLanguage !== undefined) await store.saveLanguage(tx, userId, input.uiLanguage);
+  if (input.avatarId !== undefined) await store.saveAvatar(tx, userId, input.avatarId);
+  if (input.challengePushMuted !== undefined) {
+    await store.saveChallengePushMuted(tx, userId, input.challengePushMuted);
+  }
 
   const account = await store.readAccount(tx, userId);
   if (!account) return { ok: false, status: 404, code: 'no_profile', message: 'No profile.' };

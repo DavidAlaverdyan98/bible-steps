@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+import { AVATAR_IDS, type AvatarId } from '@/domain/avatars.ts';
 import { GOAL_OPTIONS, type GoalMinutes } from '@/domain/config.ts';
 import type { ConsentNeed } from '@/domain/consent.ts';
 import type { Lang } from '@/domain/types.ts';
@@ -17,12 +18,21 @@ import { reportHydration } from './hydrationErrors';
 export type ProfileChange = { dailyGoal?: GoalMinutes; uiLanguage?: Lang };
 /** A course added or removed on this phone, not yet saved on the server (R5). */
 export type CourseChange = { courseId: string; action: 'add' | 'remove' };
+/** The server-confirmed social profile fields cached on this phone (R26, Step 4). */
+export type SocialProfile = {
+  username: string | null;
+  avatarId: AvatarId | null;
+  challengePushMuted: boolean;
+};
 
 export type AccountData = {
   userId: string | null;
   email: string | null;
   /** null: signed out. 'none': signed in with consent. Otherwise S11 must ask first (D57, D58). */
   consent: ConsentNeed | null;
+  username: string | null;
+  avatarId: AvatarId | null;
+  challengePushMuted: boolean;
   /** A goal or language change not yet saved on the server (sent at the next chance). */
   profileToSend: ProfileChange | null;
   /** Course changes not yet saved on the server, oldest first; one per course. */
@@ -32,6 +42,7 @@ export type AccountData = {
 export type Account = AccountData & {
   signedIn: (userId: string, email: string | null, consent: ConsentNeed) => void;
   consentGiven: () => void;
+  setProfile: (profile: SocialProfile) => void;
   queueProfile: (change: ProfileChange) => void;
   profileSent: (sent: ProfileChange) => void;
   /** Signed in: the last change of a course replaces an earlier one that wasn't sent. */
@@ -42,12 +53,15 @@ export type Account = AccountData & {
   resetAll: () => void;
 };
 
-export const ACCOUNT_VERSION = 1;
+export const ACCOUNT_VERSION = 2;
 
 export const SIGNED_OUT: AccountData = {
   userId: null,
   email: null,
   consent: null,
+  username: null,
+  avatarId: null,
+  challengePushMuted: false,
   profileToSend: null,
   coursesToSend: [],
 };
@@ -56,6 +70,9 @@ const AccountDataSchema = z.object({
   userId: z.string().nullable(),
   email: z.string().nullable(),
   consent: z.enum(['none', 'first', 'new_terms']).nullable(),
+  username: z.string().nullable().default(null),
+  avatarId: z.enum(AVATAR_IDS).nullable().default(null),
+  challengePushMuted: z.boolean().default(false),
   profileToSend: z
     .object({
       dailyGoal: z
@@ -70,6 +87,20 @@ const AccountDataSchema = z.object({
     .array(z.object({ courseId: z.string().min(1), action: z.enum(['add', 'remove']) }))
     .default([]),
 });
+
+/** D31: upgrades a v1 account snapshot (before Step 4 usernames/avatars) without losing data. */
+export function migrateAccount(saved: unknown, version: number): AccountData {
+  if (typeof saved !== 'object' || saved === null) return saved as AccountData;
+  if (version < 2) {
+    return {
+      username: null,
+      avatarId: null,
+      challengePushMuted: false,
+      ...(saved as Record<string, unknown>),
+    } as AccountData;
+  }
+  return saved as AccountData;
+}
 
 /** D43: a saved account that fails the check counts as signed out (the next sign-in fixes it). */
 export function mergeAccount(saved: unknown, current: Account): Account {
@@ -101,6 +132,8 @@ export function createAccountStore(kv: KeyValue) {
         ...SIGNED_OUT,
         signedIn: (userId, email, consent) => set({ userId, email, consent }),
         consentGiven: () => set({ consent: 'none' }),
+        setProfile: ({ username, avatarId, challengePushMuted }) =>
+          set((s) => (s.userId === null ? s : { username, avatarId, challengePushMuted })),
         queueProfile: (change) =>
           set((s) =>
             s.userId === null ? s : { profileToSend: { ...s.profileToSend, ...change } },
@@ -137,11 +170,24 @@ export function createAccountStore(kv: KeyValue) {
         name: 'account',
         onRehydrateStorage: reportHydration('account'),
         version: ACCOUNT_VERSION,
+        migrate: migrateAccount,
         storage: jsonStorage<AccountData>(kv),
-        partialize: ({ userId, email, consent, profileToSend, coursesToSend }) => ({
+        partialize: ({
           userId,
           email,
           consent,
+          username,
+          avatarId,
+          challengePushMuted,
+          profileToSend,
+          coursesToSend,
+        }) => ({
+          userId,
+          email,
+          consent,
+          username,
+          avatarId,
+          challengePushMuted,
           profileToSend,
           coursesToSend,
         }),

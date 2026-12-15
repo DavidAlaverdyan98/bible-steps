@@ -1,0 +1,208 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import type { Backend, Profile } from '@/api/backend';
+import { memoryKeyValue } from '@/data/keyValue';
+import { AVATAR_IDS } from '@/domain/avatars.ts';
+import { i18n } from '@/i18n';
+import { err, ok } from '@/lib/result';
+import { createAccountStore } from '@/state/account';
+import { hydrated } from '@/state/testing';
+
+import { FriendsGateScreen } from './FriendsGateScreen';
+import { ProfileEditScreen } from './ProfileEditScreen';
+import { saveProfile } from './saveProfile';
+
+const BASE_PROFILE: Profile = {
+  dailyGoal: 10,
+  uiLanguage: 'en',
+  username: 'David_2026',
+  avatarId: 'hills',
+  challengePushMuted: false,
+  consentLearningDataAt: '2027-01-11T09:00:00.000Z',
+  termsVersion: '2026-12-09',
+  termsAcceptedAt: '2027-01-11T09:00:00.000Z',
+  ageConfirmedAt: '2027-01-11T09:00:00.000Z',
+};
+
+describe('S18: ProfileEditScreen', () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage('en');
+  });
+
+  it('D19, R37: shows live validation feedback for length, characters, dots, offensive and reserved', async () => {
+    const onSave = jest.fn(() => Promise.resolve({ ok: true as const }));
+    await render(<ProfileEditScreen initialUsername={null} initialAvatarId={null} onSave={onSave} />);
+
+    const input = screen.getByLabelText('Username');
+    const saveButton = screen.getByRole('button', { name: 'Save' });
+    expect(saveButton).toBeDisabled();
+
+    await fireEvent.changeText(input, 'ab');
+    expect(screen.getByText('Use 3 to 20 characters.')).toBeOnTheScreen();
+    expect(saveButton).toBeDisabled();
+
+    await fireEvent.changeText(input, 'da vid');
+    expect(screen.getByText('Use only English letters, numbers, _ and .')).toBeOnTheScreen();
+    expect(saveButton).toBeDisabled();
+
+    await fireEvent.changeText(input, '.david');
+    expect(screen.getByText("Can't start, end, or repeat dots.")).toBeOnTheScreen();
+    expect(saveButton).toBeDisabled();
+
+    await fireEvent.changeText(input, 'bozi_txa');
+    expect(screen.getByText("This username isn't allowed.")).toBeOnTheScreen();
+    expect(saveButton).toBeDisabled();
+
+    await fireEvent.changeText(input, 'bible.steps');
+    expect(screen.getByText("This username isn't allowed.")).toBeOnTheScreen();
+    expect(saveButton).toBeDisabled();
+
+    await fireEvent.changeText(input, 'David_2026');
+    expect(screen.getByText('Looks good.')).toBeOnTheScreen();
+    expect(saveButton).toBeEnabled();
+  });
+
+  it('R26, D74: pre-selects the first avatar, offers all 16, and submits chosen values', async () => {
+    const onSave = jest.fn(() => Promise.resolve({ ok: true as const }));
+    const onSaved = jest.fn();
+    await render(
+      <ProfileEditScreen
+        initialUsername={null}
+        initialAvatarId={null}
+        firstTime
+        onSave={onSave}
+        onSaved={onSaved}
+      />,
+    );
+
+    const radios = screen.getAllByRole('radio');
+    expect(radios).toHaveLength(AVATAR_IDS.length);
+    expect(screen.getByRole('radio', { name: 'Sunrise' })).toBeChecked();
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Green hills' }));
+    expect(screen.getByRole('radio', { name: 'Green hills' })).toBeChecked();
+
+    await fireEvent.changeText(screen.getByLabelText('Username'), 'Armen.Am');
+    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+
+    expect(onSave).toHaveBeenCalledWith({ username: 'Armen.Am', avatarId: 'hills' });
+    expect(onSaved).toHaveBeenCalledTimes(1);
+  });
+
+  it('D19: displays server "taken" error and clears it when the user edits the name', async () => {
+    const onSave = jest.fn(() => Promise.resolve({ ok: false as const, error: 'taken' as const }));
+    await render(<ProfileEditScreen initialUsername={null} initialAvatarId={null} onSave={onSave} />);
+
+    const input = screen.getByLabelText('Username');
+    await fireEvent.changeText(input, 'Armen');
+    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+
+    expect(screen.getByText('That username is already taken.')).toBeOnTheScreen();
+
+    await fireEvent.changeText(input, 'Armen_2');
+    expect(screen.queryByText('That username is already taken.')).toBeNull();
+    expect(screen.getByText('Looks good.')).toBeOnTheScreen();
+  });
+
+  it('shows offline feedback when saving without internet', async () => {
+    const onSave = jest.fn(() =>
+      Promise.resolve({ ok: false as const, error: 'offline' as const }),
+    );
+    await render(<ProfileEditScreen initialUsername="David" initialAvatarId="waves" onSave={onSave} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByText("No connection. Try again when you're online.")).toBeOnTheScreen();
+  });
+});
+
+describe('saveProfile', () => {
+  it('R26, R37: updates cached account profile on success and maps taken/offline/401 refresh', async () => {
+    const store = createAccountStore(memoryKeyValue());
+    await hydrated(store);
+    store.getState().signedIn('user-1', 'a@example.com', 'none');
+
+    let calls = 0;
+    const backend: Pick<Backend, 'updateProfile' | 'refreshSession'> = {
+      updateProfile: jest.fn(() => {
+        calls++;
+        if (calls === 1) return Promise.resolve(err({ kind: 'unauthorized' as const }));
+        return Promise.resolve(ok(BASE_PROFILE));
+      }),
+      refreshSession: jest.fn(() => Promise.resolve(ok(true as const))),
+    };
+
+    const res = await saveProfile(backend, store, { username: 'David_2026', avatarId: 'hills' });
+    expect(res).toEqual({ ok: true });
+    expect(backend.refreshSession).toHaveBeenCalledTimes(1);
+    expect(store.getState().username).toBe('David_2026');
+    expect(store.getState().avatarId).toBe('hills');
+
+    const takenBackend: Pick<Backend, 'updateProfile' | 'refreshSession'> = {
+      updateProfile: () =>
+        Promise.resolve(err({ kind: 'server', status: 409, code: 'username_taken' })),
+      refreshSession: () => Promise.resolve(ok(true as const)),
+    };
+    expect(
+      await saveProfile(takenBackend, store, { username: 'TakenName', avatarId: 'sunrise' }),
+    ).toEqual({ ok: false, error: 'taken' });
+
+    const offlineBackend: Pick<Backend, 'updateProfile' | 'refreshSession'> = {
+      updateProfile: () => Promise.resolve(err({ kind: 'offline' })),
+      refreshSession: () => Promise.resolve(ok(true as const)),
+    };
+    expect(
+      await saveProfile(offlineBackend, store, { username: 'David_2026', avatarId: 'sunrise' }),
+    ).toEqual({ ok: false, error: 'offline' });
+  });
+});
+
+describe('FriendsGateScreen (Task 4.1 first visit)', () => {
+  it('shows S18 the first time a signed-in user without a username opens Friends', async () => {
+    const onRefreshProfile = jest.fn(() => Promise.resolve());
+    await render(
+      <FriendsGateScreen
+        signedIn
+        username={null}
+        avatarId={null}
+        onRefreshProfile={onRefreshProfile}
+        onSignUp={() => {}}
+        onSaveProfile={() => Promise.resolve({ ok: true })}
+        onEditProfile={() => {}}
+      />,
+    );
+    expect(screen.getByText('Set up your profile')).toBeOnTheScreen();
+    expect(onRefreshProfile).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the ready profile card once username is set', async () => {
+    const onEditProfile = jest.fn();
+    await render(
+      <FriendsGateScreen
+        signedIn
+        username="David_2026"
+        avatarId="hills"
+        onSignUp={() => {}}
+        onSaveProfile={() => Promise.resolve({ ok: true })}
+        onEditProfile={onEditProfile}
+      />,
+    );
+    expect(screen.getByText('@David_2026')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Edit profile' }));
+    expect(onEditProfile).toHaveBeenCalledTimes(1);
+  });
+
+  it('prompts signed-out visitors to sign in', async () => {
+    const onSignUp = jest.fn();
+    await render(
+      <FriendsGateScreen
+        signedIn={false}
+        username={null}
+        avatarId={null}
+        onSignUp={onSignUp}
+        onSaveProfile={() => Promise.resolve({ ok: true })}
+        onEditProfile={() => {}}
+      />,
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Sign in' }));
+    expect(onSignUp).toHaveBeenCalledTimes(1);
+  });
+});

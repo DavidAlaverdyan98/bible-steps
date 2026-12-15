@@ -95,6 +95,16 @@ describe('Me', () => {
     useAccount.setState({ ...SIGNED_OUT });
   });
 
+  it('R26: signed in, Profile row shows the username (or prompt) and opens S18', async () => {
+    const onOpenProfile = jest.fn();
+    await render(<MeScreen username={null} onOpenProfile={onOpenProfile} />);
+    await fireEvent.press(screen.getByRole('button', { name: /^Profile, Choose a username/ }));
+    expect(onOpenProfile).toHaveBeenCalledTimes(1);
+
+    await render(<MeScreen username="David_2026" onOpenProfile={onOpenProfile} />);
+    expect(screen.getByRole('button', { name: 'Profile, @David_2026' })).toBeOnTheScreen();
+  });
+
   it('D37: Sound effects switch is on by default and toggles in both languages', async () => {
     await render(<MeScreen />);
     const toggle = screen.getByRole('switch', { name: 'Sound effects' });

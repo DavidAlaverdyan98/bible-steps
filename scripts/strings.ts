@@ -18,6 +18,8 @@ export const NUMBER_PLACEHOLDERS = [
   'budget',
   'last',
   'slowest',
+  'min',
+  'max',
 ] as const;
 
 /** Armenian strings that rightly have no Armenian letters: names and pure layouts. */
@@ -101,6 +103,8 @@ export const SCREEN_OF_GROUP: Record<string, string> = {
   practice: 'Practice (S15)',
   milestone: 'Level and course complete (S16)',
   reminders: 'Reminders (S17 and the notification)',
+  profile: 'Username and avatar (S18)',
+  friends: 'Friends (S19–S22)',
   hero: "The hero's lines",
   tabs: 'Tab bar',
   ui: 'Shared parts (on many screens)',

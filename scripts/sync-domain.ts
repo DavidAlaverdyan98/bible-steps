@@ -1,14 +1,16 @@
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
-// npm run sync:domain — copy the business rules into the Edge Functions (D23).
+// npm run sync:domain — copy the business rules (and their data files) into the Edge Functions (D23).
 // npm run check:domain — fail if the copies differ from src/domain (part of npm run verify).
 
 const ROOT = join(__dirname, '..');
 const SOURCE = 'src/domain';
 const TARGET = 'supabase/functions/_shared/domain';
+const DATA_DIR = 'data';
 
 const isRuleFile = (name: string) => name.endsWith('.ts') && !name.endsWith('.test.ts');
+const isDataFile = (name: string) => name.endsWith('.json');
 
 function header(name: string): string {
   return (
@@ -17,30 +19,48 @@ function header(name: string): string {
   );
 }
 
-/** The files the target folder should hold: name → content. */
+/** The files the target folder should hold: relative path (POSIX) → content. */
 function expectedCopies(): Map<string, string> {
   const copies = new Map<string, string>();
-  for (const name of readdirSync(join(ROOT, SOURCE)).filter(isRuleFile).sort()) {
-    const source = readFileSync(join(ROOT, SOURCE, name), 'utf8').replace(/\r\n/g, '\n');
+  const sourceRoot = join(ROOT, SOURCE);
+  for (const name of readdirSync(sourceRoot).filter(isRuleFile).sort()) {
+    const source = readFileSync(join(sourceRoot, name), 'utf8').replace(/\r\n/g, '\n');
     copies.set(name, header(name) + source);
+  }
+  const dataRoot = join(sourceRoot, DATA_DIR);
+  try {
+    for (const name of readdirSync(dataRoot).filter(isDataFile).sort()) {
+      const source = readFileSync(join(dataRoot, name), 'utf8').replace(/\r\n/g, '\n');
+      copies.set(`${DATA_DIR}/${name}`, source);
+    }
+  } catch {
+    // No data subfolder yet.
   }
   return copies;
 }
 
-function currentCopies(): Map<string, string> {
+function collectFiles(root: string, prefix = ''): Map<string, string> {
   const copies = new Map<string, string>();
-  let names: string[] = [];
+  let entries: string[] = [];
   try {
-    names = readdirSync(join(ROOT, TARGET));
+    entries = readdirSync(root);
   } catch {
     return copies; // Not generated yet.
   }
-  for (const name of names) copies.set(name, readFileSync(join(ROOT, TARGET, name), 'utf8'));
+  for (const name of entries) {
+    const full = join(root, name);
+    const rel = prefix ? `${prefix}/${name}` : name;
+    if (statSync(full).isDirectory()) {
+      for (const [childRel, content] of collectFiles(full, rel)) copies.set(childRel, content);
+    } else {
+      copies.set(rel, readFileSync(full, 'utf8'));
+    }
+  }
   return copies;
 }
 
 const expected = expectedCopies();
-const current = currentCopies();
+const current = collectFiles(join(ROOT, TARGET));
 const stale = [...expected]
   .filter(([name, content]) => current.get(name) !== content)
   .map(([n]) => n);
@@ -58,7 +78,11 @@ if (process.argv.includes('--check')) {
 }
 
 mkdirSync(join(ROOT, TARGET), { recursive: true });
-for (const name of stale) writeFileSync(join(ROOT, TARGET, name), expected.get(name) ?? '');
+for (const name of stale) {
+  const dest = join(ROOT, TARGET, name);
+  mkdirSync(dirname(dest), { recursive: true });
+  writeFileSync(dest, expected.get(name) ?? '');
+}
 for (const name of extra) rmSync(join(ROOT, TARGET, name));
 process.stdout.write(
   `Domain copies (${TARGET}): ${stale.length} written, ${extra.length} removed, ${expected.size} in all\n`,

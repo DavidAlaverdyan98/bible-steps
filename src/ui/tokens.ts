@@ -160,6 +160,8 @@ export const sizes = {
   hero: { s: 48, m: 96, l: 160 },
   /** Below this, the hero leaves out its extras (dots, zzz, sparkles, wave lines). */
   heroExtrasMin: 64,
+  /** Preset avatar sizes (Task 4.1). */
+  avatar: { s: 36, m: 56, l: 80 },
   confettiPiece: 10,
 } as const;
 

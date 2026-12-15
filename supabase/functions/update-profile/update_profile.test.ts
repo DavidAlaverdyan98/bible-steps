@@ -162,6 +162,71 @@ Deno.test({ name: 'update-profile', ...opts }, async (t) => {
       );
     });
 
+    await t.step('R26, R37, D19, D74: saves username, preset avatar and mute flag', async () => {
+      const u = await newUser();
+      const p = await profileOf(
+        await update(u.token, {
+          username: 'David_2026',
+          avatarId: 'hills',
+          challengePushMuted: true,
+        }),
+      );
+      assertEquals(p.username, 'David_2026');
+      assertEquals(p.avatarId, 'hills');
+      assertEquals(p.challengePushMuted, true);
+      // Same user can change their own letter case.
+      const recased = await profileOf(await update(u.token, { username: 'david_2026' }));
+      assertEquals(recased.username, 'david_2026');
+    });
+
+    await t.step(
+      'R37, D19: taken username (any letter case) returns 409 without revealing anything else',
+      async () => {
+        const a = await newUser();
+        const b = await newUser();
+        await profileOf(await update(a.token, { username: 'Armen.Am', avatarId: 'sunrise' }));
+        const res = await update(b.token, { username: 'armen.am', avatarId: 'waves' });
+        assertEquals(res.status, 409);
+        const errBody = await res.json();
+        assertEquals(errBody, {
+          error: { code: 'username_taken', message: 'That username is taken.' },
+        });
+        // Nothing on B changed when username was taken.
+        const rows = await sql<{ username: string | null; avatar_id: string | null }[]>`
+          select username::text as username, avatar_id from public.profiles where user_id = ${b.id}`;
+        assertEquals(
+          rows.map((r) => [r.username, r.avatar_id]),
+          [[null, null]],
+        );
+      },
+    );
+
+    await t.step(
+      'R37, D19: refuses bad format, offensive and reserved usernames in all three languages',
+      async () => {
+        const u = await newUser();
+        const cases: [string, string][] = [
+          ['ab', 'username_length'],
+          ['a'.repeat(21), 'username_length'],
+          ['arm en', 'username_characters'],
+          ['.armen', 'username_dots'],
+          ['arm..en', 'username_dots'],
+          ['fuck_you', 'username_not_allowed'],
+          ['bozi_txa', 'username_not_allowed'],
+          ['blyat_1', 'username_not_allowed'],
+          ['admin', 'username_not_allowed'],
+          ['bible.steps', 'username_not_allowed'],
+          ['ekexeci', 'username_not_allowed'],
+          ['tserkov', 'username_not_allowed'],
+        ];
+        for (const [name, expectedCode] of cases) {
+          const res = await update(u.token, { username: name });
+          assertEquals(res.status, 400, name);
+          assertEquals((await res.json()).error.code, expectedCode, name);
+        }
+      },
+    );
+
     await t.step(
       'limits: bad values, unknown fields, nothing to change, auth, method',
       async () => {
@@ -172,6 +237,8 @@ Deno.test({ name: 'update-profile', ...opts }, async (t) => {
           { uiLanguage: 'fr' },
           { acceptConsent: false },
           { termsVersion: 'x' },
+          { avatarId: 'not_an_avatar' },
+          { challengePushMuted: 'yes' },
         ]) {
           const res = await update(u.token, bad);
           assertEquals(res.status, 400, JSON.stringify(bad));

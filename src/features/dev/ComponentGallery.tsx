@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { AVATAR_IDS } from '@/domain/avatars.ts';
 import { setUiLanguage, UI_LANGUAGES } from '@/i18n';
+import { Avatar } from '@/ui/Avatar';
 import { Button } from '@/ui/Button';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
@@ -58,6 +60,12 @@ function GalleryContent({ theme, onThemeChange }: Props) {
       <Learning />
       <ExerciseSamples />
       <HeroAndFeedback />
+      <Text variant="label">{t('profile.avatarLabel')}</Text>
+      <View style={styles.row}>
+        {AVATAR_IDS.map((id) => (
+          <Avatar key={id} id={id} size="m" accessibilityLabel={t(`profile.avatars.${id}`)} />
+        ))}
+      </View>
     </Screen>
   );
 }

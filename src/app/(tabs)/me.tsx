@@ -15,9 +15,12 @@ const showSpeed = env.contentChannel !== 'production';
 export default function MeTab() {
   const { t } = useTranslation();
   const signedIn = useAccount((s) => s.consent === 'none');
+  const username = useAccount((s) => s.username);
   const sync = signedIn ? accountDeps()?.sync : undefined;
   return (
     <MeScreen
+      username={signedIn ? username : undefined}
+      onOpenProfile={signedIn ? () => router.push('/profile/edit') : undefined}
       onOpenAccount={signedIn ? () => router.push('/account') : undefined}
       onSyncNow={sync ? () => sync.syncNow() : undefined}
       devTools={

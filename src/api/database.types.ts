@@ -157,6 +157,8 @@ export type Database = {
       profiles: {
         Row: {
           age_confirmed_at: string | null;
+          avatar_id: string | null;
+          challenge_push_muted: boolean;
           consent_learning_data_at: string | null;
           created_at: string;
           daily_goal_minutes: number;
@@ -166,10 +168,13 @@ export type Database = {
           time_zone_changed_at: string | null;
           ui_language: string | null;
           user_id: string;
+          username: string | null;
         };
         ComputedFields: never;
         Insert: {
           age_confirmed_at?: string | null;
+          avatar_id?: string | null;
+          challenge_push_muted?: boolean;
           consent_learning_data_at?: string | null;
           created_at?: string;
           daily_goal_minutes?: number;
@@ -179,9 +184,12 @@ export type Database = {
           time_zone_changed_at?: string | null;
           ui_language?: string | null;
           user_id: string;
+          username?: string | null;
         };
         Update: {
           age_confirmed_at?: string | null;
+          avatar_id?: string | null;
+          challenge_push_muted?: boolean;
           consent_learning_data_at?: string | null;
           created_at?: string;
           daily_goal_minutes?: number;
@@ -191,6 +199,7 @@ export type Database = {
           time_zone_changed_at?: string | null;
           ui_language?: string | null;
           user_id?: string;
+          username?: string | null;
         };
         Relationships: [];
       };

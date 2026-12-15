@@ -47,10 +47,16 @@ type Open = 'language' | 'goal' | 'reset' | 'resetSure' | null;
 /** S10, Step 1 part: language, goal, feedback, About and (not in store builds) Reset progress. */
 export function MeScreen({
   devTools,
+  username,
+  onOpenProfile,
   onOpenAccount,
   onSyncNow,
 }: {
   devTools?: ReactNode;
+  /** Signed in: the user's username, or null when not chosen yet (R26, Step 4). */
+  username?: string | null | undefined;
+  /** Signed in: Me → Profile (S18, username and preset avatar). */
+  onOpenProfile?: (() => void) | undefined;
   /** Signed in: Me → Account (S13). */
   onOpenAccount?: (() => void) | undefined;
   /** Signed in: sync at once (the same as pulling down on Home, for screen-reader users too). */
@@ -85,6 +91,13 @@ export function MeScreen({
       <Screen scroll>
         <Text variant="title">{t('me.title')}</Text>
         <View>
+          {onOpenProfile ? (
+            <ListItem
+              title={t('me.profile')}
+              subtitle={username ? `@${username}` : t('me.profileChoose')}
+              onPress={onOpenProfile}
+            />
+          ) : null}
           {onOpenAccount ? <ListItem title={t('me.account')} onPress={onOpenAccount} /> : null}
           {sync ? <ListItem title={t('me.sync')} subtitle={syncLines(sync, t, lang)} /> : null}
           {sync && onSyncNow ? (

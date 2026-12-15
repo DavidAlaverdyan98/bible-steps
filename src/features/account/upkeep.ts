@@ -28,6 +28,7 @@ export async function checkAccountAtStart(deps: AccountDeps): Promise<void> {
   if (!profile.ok) return;
   const need = consentNeeded(profile.value, TERMS_VERSION);
   account.getState().signedIn(user.userId, user.email, need);
+  account.getState().setProfile(profile.value);
   if (need !== 'none') return;
   await pushProfile(deps);
   await pushCourses(deps);

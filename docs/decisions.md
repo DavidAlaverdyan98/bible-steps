@@ -493,6 +493,15 @@ Practice offline, so `sync` sends them, incrementally:
 against an offensive-word list (English, Eastern Armenian, Russian, and Latin spellings of Armenian
 and Russian words) and a reserved list (admin, support, official, church names, the app's name).
 
+**D74 — Username rules and profile editing (R26, R37, D19)** · `CONFIRMED` (Dec 15, 2026, David, Task 4.1)
+- **Case & dots:** Usernames accept `A–Z` as well as `a–z`, preserving the typed letter case for display
+  while Postgres `citext` enforces case-insensitive uniqueness. Consecutive dots (`..`) are rejected
+  under the `dots` rule alongside leading and trailing `.`.
+- **Pre-selected avatar:** On S18's first-time setup, the first preset avatar (`sunrise`) is
+  pre-selected so the user can tap Save once their username is valid, or pick any of the 16.
+- **Editing later:** Signed-in users can change their username or avatar any time via Me → Profile
+  (`/profile/edit`); the same filter and uniqueness checks run on the server.
+
 **D20 — Invites (R34)** · `DEFAULT`
 Invite link `https://<domain>/i/<code>` (universal link and Android app link), with the fallback
 `biblesteps://invite/<code>`. A code works for 7 days and up to 5 uses, and its owner can revoke it.
