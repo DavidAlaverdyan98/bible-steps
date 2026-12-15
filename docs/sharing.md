@@ -111,8 +111,10 @@ Always pass `--environment preview`. Without it, the update would be made with y
 settings; if `EXPO_PUBLIC_CONTENT_CHANNEL` were unset there, it would mean `production`, which hides
 every draft lesson.
 
-When you change `version` in `app.json`, older builds stop receiving updates (the runtime version
-follows the app version): make a new build and share the new link.
+The runtime version is a fingerprint of the native side of the app (D72). An update only reaches
+builds with the same fingerprint, so it can never reach a build that lacks a native module it needs.
+After a native change (a package with native code, a config plugin, `app.json` or `app.config.ts`) older builds stop receiving updates: make a new build and share the new link. The
+update's runtime version, shown by `eas update`, must match the build's on expo.dev.
 
 ## The feedback form
 

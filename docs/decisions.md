@@ -561,6 +561,25 @@ Step 1 runs in Expo Go only: no package that needs native code outside Expo Go. 
 Google (Step 2) needs development builds made with EAS; from then on the app runs in its own
 development build, not in Expo Go.
 
+**D72 — Runtime version: the fingerprint policy** · `CONFIRMED` (Dec 15, 2026, David)
+`app.json` uses `"runtimeVersion": { "policy": "fingerprint" }` (it was `appVersion`). The runtime
+version is a hash of everything that shapes the native app: native dependencies, config plugins and
+the evaluated app config. An EAS Update only reaches builds with the same
+hash, so an update can never reach a build that lacks its native modules (with `appVersion`, an
+update made after adding a native package went to older builds and crashed them).
+- **Any native change needs a new build.** Adding or upgrading a package with native code, changing
+  a config plugin, `app.json` or `app.config.ts` changes the hash: updates made
+  after it reach only builds made after it. Builds made before the switch (runtime `1.0.0`) get no
+  more updates; testers install a new build once.
+- **Same environment for the build and the update.** `app.config.ts` reads
+  `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`, so the hash depends on it: always publish with
+  `--environment` matching the build profile (`preview` for testers, see `docs/sharing.md`).
+- **npm scripts are left out** (`fingerprint.config.js`: the default "balanced" preset plus
+  `PackageJsonScriptsAll`). No script runs during a build here, so adding or renaming one must not
+  cut builds off from updates. If one ever does (`postinstall`, `eas-build-*`), remove that skip.
+- **Checking.** EAS shows the runtime version of each build and of each update; they must match.
+  Locally, `npx expo-updates runtimeversion:resolve --platform android` (or `ios`) prints it.
+
 ## Game design
 
 **D36 — The hero: the App lamp** · `CONFIRMED` (Dec 11, 2026: the character and code instead of Rive; closes O12)
