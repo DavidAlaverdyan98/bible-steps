@@ -113,7 +113,8 @@ every draft lesson.
 
 The runtime version is a fingerprint of the native side of the app (D72). An update only reaches
 builds with the same fingerprint, so it can never reach a build that lacks a native module it needs.
-After a native change (a package with native code, a config plugin, `app.json` or `app.config.ts`) older builds stop receiving updates: make a new build and share the new link. The
+After a native change (a package with native code, a config plugin, `app.json` or
+`app.config.ts`) older builds stop receiving updates: make a new build and share the new link. The
 update's runtime version, shown by `eas update`, must match the build's on expo.dev.
 
 ## The feedback form
