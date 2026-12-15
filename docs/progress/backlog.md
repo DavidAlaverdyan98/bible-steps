@@ -47,6 +47,32 @@ mark an item `[x]` with its commit hash once fixed.
   lacked `expo-network`. Once the Step 3 native build (which includes `expo-network`) is on both
   phones, plug `Network.addNetworkStateListener(whenBack(run))` back in. *(Step 2 / D62)*
 
+- [ ] **A challenge error fails the whole sync** (`supabase/functions/sync/run.ts:157` `recountPoints`,
+  `:283` `summariesFor`) — Both run in the same transaction as results, streak and daily totals,
+  with no savepoint. Any SQL error in challenge code (a detected deadlock, a future bug) rolls back
+  the accepted results and the phone gets a 500, so lessons stop syncing. *Fix:* wrap both in
+  `tx.savepoint(...)` inside try/catch, log only the error code, omit `challenges` on failure; add a
+  Deno test that forces a failure. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
+- [ ] **One bad challenge summary makes the phone drop the whole sync reply** (`src/api/backend.ts:70`)
+  — `challenges: z.array(ChallengeSummarySchema).optional()` is strict, so a later server change (a
+  new status such as `'ended'`) fails `SyncReplySchema` and the phone throws away verdicts, snapshot
+  and review; an old JS bundle stays live through EAS Update. *Fix:* parse as
+  `z.array(z.unknown()).optional()` and `safeParse` each item in `src/data/sync.ts`, dropping invalid
+  ones. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
+- [ ] **Opposite lock order can deadlock account deletion with `leave`**
+  (`supabase/migrations/20261217120000_step4_challenges.sql:37-40`) — The
+  `handle_challenge_member_deleted` trigger locks the challenge after the member row is deleted;
+  `leave` (`challenges/run.ts:169-171`) and `cancel()` (`_shared/challenges.ts:178-181`) lock the
+  challenge first. An invitee deleting their account while the creator leaves can make Postgres
+  abort one of them. *Fix (Task 4.8):* in `delete-account`, lock the user's challenges in ID order
+  and delete their `challenge_members` rows explicitly before deleting the auth user.
+  *(Tasks 4.4–4.5 review, Dec 16, 2026)*
+- [ ] **A stale sync reply can bring back a challenge the user just left**
+  (`src/features/account/appAccount.ts:60`, `onChallenges`) — `loaded(list)` replaces the list, so a
+  reply built before a `leave` reshows it until the next sync; tapping it gives `not_available`.
+  *Fix:* a generation counter, or skip replies whose request started before the last local change.
+  *(Tasks 4.4–4.5 review, Dec 16, 2026)*
+
 ## Improvements & nits
 
 - [ ] **CourseComplete confetti colour** (`src/features/milestones/CourseComplete.tsx:117`) — Pass
@@ -121,6 +147,24 @@ mark an item `[x]` with its commit hash once fixed.
   tests went over 5 s on some runs while other work ran on the PC; each passes alone, and a quiet
   run passes. *Fix:* `maxWorkers: '50%'` or a 15 s `testTimeout` for UI suites in the Jest config.
   *(Task 4.5, Dec 16, 2026)*
+
+- [ ] **Non-creators learn how many invitations are pending** (`supabase/functions/_shared/challenges.ts:164`,
+  `seats`) — D78 shows pending invitations only to the creator; only the creator's S23 uses `seats`.
+  *Fix:* send `seats` only when `createdByMe`, otherwise null. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
+- [ ] **RLS on `challenges` still lets left or stale-invited members read the row**
+  (`supabase/migrations/20261215140000_step4_social.sql:210-220`) — Through PostgREST they can read
+  the challenge and its `created_by` UUID; the app never does. *Fix:* limit the policy to
+  `status <> 'left'`, or drop client SELECT on `challenges` (summaries come from functions).
+  *(Tasks 4.4–4.5 review, Dec 16, 2026)*
+- [ ] **Invite/block race can leave a hidden invitation** (`supabase/functions/challenges/run.ts:130-135`
+  vs `friends/run.ts` `handleBlock`) — A block between the invitee and a non-creator member committed
+  while an invite is in flight misses the new row. Its join is refused by `invitationValid`, so
+  nothing breaks, but the row stays until the challenge ends. *Fix:* also lock the invitee's social
+  lock in `invite`, or clean such rows in `list`. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
+- [ ] **A repeat can earn a point when results arrive out of order** (`src/domain/challenge.ts:53`) —
+  A lesson first finished offline before joining but synced after a later repeat makes the repeat
+  the "first completion". At most one point per lesson; follows D9/D13 and D78 as written. *Fix only
+  if David wants:* judge "first completion" by `finished_at`. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
 
 ## Done
 
