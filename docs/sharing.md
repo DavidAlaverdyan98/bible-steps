@@ -217,11 +217,12 @@ Project Settings → General) and the database password you chose when you creat
 ```powershell
 npx supabase login                                  # opens the browser once
 npx supabase link --project-ref <your-project-ref>  # asks for the database password
-npx supabase db push --dry-run                      # lists the migrations it would apply
-npx supabase db push                                # applies them to bible-steps-dev
+npx supabase db push --remote --dry-run             # lists the migrations it would apply
+npx supabase db push --remote                       # applies them to bible-steps-dev
 ```
 
-`link` only remembers the project on this PC (in `supabase/.temp`, which Git ignores). `db push`
+`link` only remembers the project on this PC (in `supabase/.temp`, which Git ignores). Always add
+`--remote`: with the Supabase CLI 3.x, `db push` without it targets the local database. `db push --remote`
 changes the cloud database: run it when a task says so, after `npm run db:test` passes locally.
 
 ### The lesson catalog (from Task 2.4)
@@ -244,7 +245,7 @@ SUPABASE_DEV_SECRET_KEY=<the secret key>
 
 Both are in the Supabase dashboard of `bible-steps-dev`: the URL under Project Settings → Data API,
 the secret key under Project Settings → API Keys → Secret keys (it starts with `sb_secret_`, not
-`sb_publishable_`). The database must have the tables first: `npx supabase db push` (see "Linking the
+`sb_publishable_`). The database must have the tables first: `npx supabase db push --remote` (see "Linking the
 cloud project" above).
 
 ### The sync function (from Task 2.5)
@@ -256,7 +257,7 @@ npm run functions:test   # type check, every sync path, two syncs at once, and o
 ```
 
 Deploying to `bible-steps-dev` (you run this; the project must be linked and the tables pushed
-with `npx supabase db push`, and the catalog published):
+with `npx supabase db push --remote`, and the catalog published):
 
 ```powershell
 npx supabase functions deploy sync

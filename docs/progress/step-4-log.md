@@ -4,7 +4,8 @@ Branch: `step-4` (while testers use the Step 3 preview build on `step-3`).
 
 Rules for this step:
 - Server work (migrations, Edge Functions) is developed and tested ONLY on the local Supabase stack (Docker).
-- Cloud deploy commands are collected below and NOT run until David says the Step 3 Gate is done.
+- Cloud deploy commands were collected below and held until the Step 3 Gate. The Step 3 and Step 4
+  Gates are now combined, and David ran them on Dec 18, 2026 (see "Cloud deploy" below).
 - No EAS Update from `step-4`.
 - No new native packages without asking first.
 
@@ -19,33 +20,38 @@ Rules for this step:
 - [x] 4.7 Moderation for one person
 - [ ] 4.8 Three-account acceptance test ★
 
-## Pending cloud deploy commands (hold until Step 3 Gate is done)
+## Cloud deploy (done Dec 18, 2026)
 
-### After Task 4.1
+Done: David pushed every Step 4 migration (`npx supabase db push --remote`) and deployed every Step 4
+function (`npx supabase functions deploy`) to the cloud dev project `bible-steps-dev` on
+Dec 18, 2026, combining the Step 3 and Step 4 Gates. The commands are kept below for the record.
+Note: with the Supabase CLI 3.x, `db push` without `--remote` targets the local database.
+
+### After Task 4.1 (done)
 1. Push migration `supabase/migrations/20261215130000_step4_profile.sql`:
    ```powershell
-   npx supabase db push
+   npx supabase db push --remote
    ```
 2. Deploy updated `update-profile` function:
    ```powershell
    npx supabase functions deploy update-profile
    ```
 
-### After Tasks 4.2 and 4.3
+### After Tasks 4.2 and 4.3 (done)
 1. Push migrations `supabase/migrations/20261215140000_step4_social.sql` and `supabase/migrations/20261215150000_step4_social_rate_limits.sql`:
    ```powershell
-   npx supabase db push
+   npx supabase db push --remote
    ```
 2. Deploy `friends` function (and redeploy any functions sharing `_shared/auth.ts`):
    ```powershell
    npx supabase functions deploy friends sync update-profile delete-account enrollment
    ```
 
-### After Tasks 4.4 and 4.5
+### After Tasks 4.4 and 4.5 (done)
 1. Push migrations `supabase/migrations/20261216120000_step4_friend_lists.sql` and
    `supabase/migrations/20261217120000_step4_challenges.sql`:
    ```powershell
-   npx supabase db push
+   npx supabase db push --remote
    ```
 2. Deploy the new `challenges` function and the changed `friends` and `sync` functions:
    ```powershell
@@ -53,10 +59,10 @@ Rules for this step:
    ```
 3. The new development build is combined with Task 4.6's: see "One Step 4 development build" below.
 
-### After Task 4.6
+### After Task 4.6 (done)
 1. Push migration `supabase/migrations/20261218120000_step4_push.sql`:
    ```powershell
-   npx supabase db push
+   npx supabase db push --remote
    ```
 2. Deploy every function that uses the shared endpoint or push code (`_shared/endpoint.ts`,
    `_shared/push.ts`):
@@ -64,12 +70,13 @@ Rules for this step:
    npx supabase functions deploy challenges sync update-profile friends enrollment
    ```
 3. Optional, only if you turn on "Enhanced push security" for the project on expo.dev: create an
-   Expo access token there and store it as a Supabase secret (type it in the terminal, never in chat):
+   Expo access token there and store it as a Supabase secret (type it in the terminal, never in chat;
+   not part of the Dec 18 deploy):
    ```powershell
    npx supabase secrets set EXPO_ACCESS_TOKEN=<paste-in-the-terminal-only>
    ```
 
-### One Step 4 development build (Tasks 4.4 + 4.6, Android only for now)
+## One Step 4 development build (Tasks 4.4 + 4.6, Android only for now)
 Needs first: the Firebase project, `GOOGLE_SERVICES_JSON` as an EAS file variable, and the FCM V1
 key uploaded with `eas credentials` (steps in the Task 4.6 report). Then:
 ```powershell
@@ -251,4 +258,4 @@ Done:
 
 Needs David: the real support address; deciding the report response time (backlog: weekly in
 privacy.md vs about 24 hours for store review); the "Done when" check on the phone (under five
-minutes, see the runbook's "Practise locally"); later `npx supabase db push` for the cloud project.
+minutes, see the runbook's "Practise locally"); later `npx supabase db push --remote` for the cloud project (done Dec 18, 2026).

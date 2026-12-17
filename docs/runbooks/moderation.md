@@ -142,7 +142,7 @@ issues or email**.
 3. `npm run verify` and `npm run functions:test` (the parity test checks the app and the database
    agree).
 4. Apply the migration locally (`npx supabase migration up`), then to the cloud project with
-   `npx supabase db push`. This leaves your PC, so you run it. The app's own copy of the list
+   `npx supabase db push --remote`. This leaves your PC, so you run it. The app's own copy of the list
    reaches phones with the next update.
 
 Existing usernames aren't rechecked. Look for any that now match:

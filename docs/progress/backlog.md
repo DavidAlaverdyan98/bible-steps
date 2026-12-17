@@ -6,17 +6,18 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
-- [ ] **Cloud `bible-steps-dev` likely still runs the pre-4.1 `update-profile`**
+- [x] **Cloud `bible-steps-dev` likely still runs the pre-4.1 `update-profile`**
   (`supabase/functions/update-profile/run.ts`) — S18 "Save" answered
   `400 invalid_request "Invalid fields: (body)"` while the phone's bundle came from a plain
   `npx expo start` (reads `.env.local`, so the cloud project) instead of `npm run start:local`. The
   local gateway logged no phone request at all, and the local function accepts `{ username, avatarId }`
   (checked). The Step 2/3 schema is strict with no `username`/`avatarId`, which gives exactly that error.
   Until Step 4's functions and migrations reach the cloud, S18, Friends and challenges fail there.
-  *Fix:* when David is ready, `npx supabase db push` then `npx supabase functions deploy` against
+  *Fix:* when David is ready, `npx supabase db push --remote` then `npx supabase functions deploy` against
   `bible-steps-dev` (David runs them, non-negotiable 10). The server now names unknown fields and
   `start:local` refuses to start next to another Metro, so this shows up plainly next time.
-  *(Dec 18, 2026)*
+  *(Dec 18, 2026)* **Done Dec 18, 2026:** David deployed every Step 4 migration and function to
+  `bible-steps-dev` (Step 3 and Step 4 Gates combined).
 
 - [ ] **EAS build fails at "Configure expo-updates" with the fingerprint policy** (`app.json`
   `runtimeVersion`, D72 → D74) — preview and development builds failed on EAS although
