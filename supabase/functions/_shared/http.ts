@@ -1,3 +1,5 @@
+import type { z } from './deps.ts';
+
 /* JSON replies and errors for the Edge Functions. Errors are `{ error: { code, message } }` with the
    right HTTP status, never SQL or stack traces (docs/architecture.md, "Edge Functions"). */
 
@@ -60,4 +62,24 @@ export async function readJsonBody(req: Request): Promise<BodyResult> {
       response: errorResponse(400, 'invalid_json', 'The body is not valid JSON.'),
     };
   }
+}
+
+/** A key name short and plain enough to repeat back; anything else is reported as its parent. */
+const FIELD_NAME = /^[A-Za-z0-9_]{1,40}$/;
+
+/** Where an issue is: a strict object names each unknown key, so a server older than the app shows. */
+function issuePaths(issue: z.core.$ZodIssue): string[] {
+  const at = issue.path.map(String);
+  if (issue.code === 'unrecognized_keys') {
+    return issue.keys.map((key) => (FIELD_NAME.test(key) ? [...at, key] : at).join('.'));
+  }
+  return [at.join('.')];
+}
+
+/** The 400 reply for a body the schema refused: field paths only, never what the phone sent. */
+export function invalidRequest(error: z.ZodError): Response {
+  const named = [...new Set(error.issues.flatMap(issuePaths).filter((p) => p !== ''))];
+  // "(body)" (an empty body, not an object, a whole-body check) only when nothing is more precise.
+  const fields = named.length > 0 ? named : ['(body)'];
+  return errorResponse(400, 'invalid_request', `Invalid fields: ${fields.slice(0, 5).join(', ')}`);
 }

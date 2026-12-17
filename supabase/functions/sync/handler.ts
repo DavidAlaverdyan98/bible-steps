@@ -1,6 +1,6 @@
 import type { Authenticate } from '../_shared/auth.ts';
 import type { Sql } from '../_shared/deps.ts';
-import { errorResponse, json, readJsonBody } from '../_shared/http.ts';
+import { errorResponse, invalidRequest, json, readJsonBody } from '../_shared/http.ts';
 import { afterReply, type Deliver } from '../_shared/push.ts';
 import { runSync, type RunOutcome } from './run.ts';
 import { MAX_RESULTS, SyncRequestSchema } from './schema.ts';
@@ -24,15 +24,8 @@ export async function handleSync(req: Request, deps: SyncDeps): Promise<Response
     return errorResponse(400, 'too_many_results', `Send at most ${MAX_RESULTS} results per call.`);
   }
   const parsed = SyncRequestSchema.safeParse(body.value);
-  if (!parsed.success) {
-    // Field paths only: never echo what the phone sent.
-    const fields = [...new Set(parsed.error.issues.map((i) => i.path.join('.') || '(body)'))];
-    return errorResponse(
-      400,
-      'invalid_request',
-      `Invalid fields: ${fields.slice(0, 5).join(', ')}`,
-    );
-  }
+  // Field paths only: never echo what the phone sent.
+  if (!parsed.success) return invalidRequest(parsed.error);
 
   const now = deps.now().toISOString();
   let outcome: RunOutcome;

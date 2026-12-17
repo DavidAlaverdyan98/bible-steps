@@ -303,6 +303,9 @@ Deno.test({ name: 'update-profile', ...opts }, async (t) => {
           assertEquals(res.status, 400, JSON.stringify(bad));
           assertEquals((await res.json()).error.code, 'invalid_request');
         }
+        // An unknown field is named, so an app newer than the deployed function is easy to spot.
+        const unknown = await update(u.token, { termsVersion: 'x', dailyGoal: 5 });
+        assertEquals((await unknown.json()).error.message, 'Invalid fields: termsVersion');
         const anon = await update(null, { dailyGoal: 5 });
         assertEquals(anon.status, 401);
         await anon.body?.cancel();

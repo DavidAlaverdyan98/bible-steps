@@ -1,6 +1,6 @@
 import type { Authenticate } from './auth.ts';
 import type { Sql, TransactionSql, z } from './deps.ts';
-import { errorResponse, json, readJsonBody } from './http.ts';
+import { errorResponse, invalidRequest, json, readJsonBody } from './http.ts';
 import { afterReply, type Deliver, type PushOut } from './push.ts';
 
 /* The shape every authenticated JSON function shares: POST only, a verified user, a body checked
@@ -25,15 +25,8 @@ export async function handleAuthenticated<I, O>(
   const body = await readJsonBody(req);
   if (!body.ok) return body.response;
   const parsed = schema.safeParse(body.value);
-  if (!parsed.success) {
-    // Field paths only: never echo what the phone sent.
-    const fields = [...new Set(parsed.error.issues.map((i) => i.path.join('.') || '(body)'))];
-    return errorResponse(
-      400,
-      'invalid_request',
-      `Invalid fields: ${fields.slice(0, 5).join(', ')}`,
-    );
-  }
+  // Field paths only: never echo what the phone sent.
+  if (!parsed.success) return invalidRequest(parsed.error);
   const input = parsed.data;
   const now = deps.now().toISOString();
   let outcome: Outcome<O>;

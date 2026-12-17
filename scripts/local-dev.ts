@@ -1,12 +1,14 @@
+import { connect } from 'node:net';
 import type { NetworkInterfaceInfo } from 'node:os';
 
 import { z } from 'zod';
 
-/* Pure helpers for `npm run start:local` (D81): detects the PC's Wi-Fi/LAN IPv4 address and builds
-   the EXPO_PUBLIC_* overrides to point a development build at the local Docker Supabase stack
-   without editing .env.local. */
+/* Helpers for `npm run start:local` (D81): detects the PC's Wi-Fi/LAN IPv4 address, builds the
+   EXPO_PUBLIC_* overrides to point a development build at the local Docker Supabase stack without
+   editing .env.local, and checks that no other Metro already holds the port. */
 
-const VIRTUAL_ADAPTER = /vethernet|wsl|docker|virtual|vmware|vbox|hyper-v|loopback|tailscale|zerotier/i;
+const VIRTUAL_ADAPTER =
+  /vethernet|wsl|docker|virtual|vmware|vbox|hyper-v|loopback|tailscale|zerotier/i;
 
 export type Interfaces = Record<string, NetworkInterfaceInfo[] | undefined>;
 
@@ -80,7 +82,24 @@ export function buildLocalEnv(
     EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: parsed.data.ANON_KEY,
     // R27: accounts stay off if privacy/terms URLs are missing (D44); provide local placeholders
     // when not already set in the shell.
-    EXPO_PUBLIC_PRIVACY_URL: baseEnv.EXPO_PUBLIC_PRIVACY_URL || 'https://biblesteps.example/privacy',
+    EXPO_PUBLIC_PRIVACY_URL:
+      baseEnv.EXPO_PUBLIC_PRIVACY_URL || 'https://biblesteps.example/privacy',
     EXPO_PUBLIC_TERMS_URL: baseEnv.EXPO_PUBLIC_TERMS_URL || 'https://biblesteps.example/terms',
   };
+}
+
+/** True if something on this PC already accepts connections on `port` (IPv4 or IPv6 loopback). */
+export async function portInUse(port: number, timeoutMs = 1000): Promise<boolean> {
+  const answers = (host: string) =>
+    new Promise<boolean>((resolve) => {
+      const socket = connect({ host, port });
+      const done = (open: boolean) => {
+        socket.destroy();
+        resolve(open);
+      };
+      socket.setTimeout(timeoutMs, () => done(false));
+      socket.once('connect', () => done(true));
+      socket.once('error', () => done(false));
+    });
+  return (await answers('127.0.0.1')) || (await answers('::1'));
 }

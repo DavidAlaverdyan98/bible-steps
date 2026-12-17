@@ -1,6 +1,7 @@
+import { createServer, type AddressInfo, type Server } from 'node:net';
 import type { NetworkInterfaceInfo } from 'node:os';
 
-import { buildLocalEnv, parseHostArg, pickLanIpv4 } from './local-dev';
+import { buildLocalEnv, parseHostArg, pickLanIpv4, portInUse } from './local-dev';
 
 const ipv4 = (address: string, internal = false): NetworkInterfaceInfo => ({
   address,
@@ -58,5 +59,31 @@ describe('D81: scripts/local-dev helpers', () => {
     expect(buildLocalEnv(okStatus, 'http://192.168.1.42', {})).toBeNull();
     expect(buildLocalEnv(okStatus, '192.168.1.42:54321', {})).toBeNull();
     expect(buildLocalEnv(okStatus, '   ', {})).toBeNull();
+  });
+});
+
+describe('D81: start:local refuses to start next to another Metro', () => {
+  const listen = () =>
+    new Promise<Server>((resolve) => {
+      const server = createServer();
+      server.listen(0, () => resolve(server));
+    });
+  const portOf = (server: Server) => (server.address() as AddressInfo).port;
+  const close = (server: Server) => new Promise<void>((resolve) => server.close(() => resolve()));
+
+  it('sees a port another server listens on', async () => {
+    const server = await listen();
+    try {
+      expect(await portInUse(portOf(server))).toBe(true);
+    } finally {
+      await close(server);
+    }
+  });
+
+  it('sees a free port as free', async () => {
+    const server = await listen();
+    const port = portOf(server);
+    await close(server);
+    expect(await portInUse(port)).toBe(false);
   });
 });
