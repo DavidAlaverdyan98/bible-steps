@@ -6,6 +6,15 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **EAS build fails at "Configure expo-updates" with the fingerprint policy** (`app.json`
+  `runtimeVersion`, D72 → D74) — preview and development builds failed on EAS although
+  `npx expo-updates runtimeversion:resolve` worked locally, so the hash differs between this PC and
+  EAS. Back on `appVersion` for now, which relies on remembering to bump `version` on native changes.
+  *Fix:* run `npx expo-updates fingerprint:generate --platform android` locally and compare its
+  sources with the EAS build log (`EXPO_DEBUG=1`), find the differing source (likely the environment
+  read by `app.config.ts`, or line endings), then decide whether to return to fingerprint.
+  *(Dec 17, 2026)*
+
 - [ ] **Offline course add/remove sync gaps** (`src/features/courses/courseFlow.ts:44-60`) — `sendCourses`
   does not re-check that the same user is still signed in after `await deps.backend.enroll(...)`
   (a sign-out mid-flight could write the old account's courses into cleared settings, D59), does

@@ -89,6 +89,9 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
   `docs/architecture.md` lists;
 - touch a cloud Supabase project in any other way (non-negotiable 10 lists what you never do);
 - change `app.json` identifiers (`ios.bundleIdentifier`, `android.package`, `scheme`);
+- change native code (a new or upgraded native package, a config plugin, or a native setting in
+  `app.json`): the change must also bump `version` in `app.json`, or updates will reach builds
+  that lack the new native code (D74);
 - delete user data, or any file you didn't create in this task.
 
 ## Stack (details and versions: docs/architecture.md)

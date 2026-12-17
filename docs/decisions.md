@@ -561,7 +561,7 @@ Step 1 runs in Expo Go only: no package that needs native code outside Expo Go. 
 Google (Step 2) needs development builds made with EAS; from then on the app runs in its own
 development build, not in Expo Go.
 
-**D72 — Runtime version: the fingerprint policy** · `CONFIRMED` (Dec 15, 2026, David)
+**D72 — Runtime version: the fingerprint policy** · `SUPERSEDED` by D74 (Dec 17, 2026)
 `app.json` uses `"runtimeVersion": { "policy": "fingerprint" }` (it was `appVersion`). The runtime
 version is a hash of everything that shapes the native app: native dependencies, config plugins and
 the evaluated app config. An EAS Update only reaches builds with the same
@@ -579,6 +579,18 @@ update made after adding a native package went to older builds and crashed them)
   cut builds off from updates. If one ever does (`postinstall`, `eas-build-*`), remove that skip.
 - **Checking.** EAS shows the runtime version of each build and of each update; they must match.
   Locally, `npx expo-updates runtimeversion:resolve --platform android` (or `ios`) prints it.
+
+**D74 — Runtime version follows the app version; bump it on every native change** · `CONFIRMED` (Dec 17, 2026, David)
+Supersedes D72. EAS builds failed at "Configure expo-updates" with the fingerprint policy (preview
+and development profiles), although `runtimeversion:resolve` worked locally. Until that mismatch is
+understood, `app.json` is back on `"runtimeVersion": { "policy": "appVersion" }`.
+- **Bump the app version whenever native code changes**: a new or upgraded package with native code,
+  a config plugin, or a native setting in `app.json` / `app.config.ts` (plugins, `ios`, `android`,
+  permissions, icons, splash). Bump `version` in `app.json` in the same change and make new builds;
+  updates then reach only builds with that version. JavaScript-only changes keep the version.
+- **Version `1.1.0`.** The testers' Step 1 builds are `1.0.0`; their native code is older, so
+  updates must never reach them. They install a new build once.
+- `fingerprint.config.js` is deleted. If the fingerprint policy comes back, it needs a new decision.
 
 ## Game design
 
