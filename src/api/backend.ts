@@ -106,6 +106,8 @@ export type Backend = {
    */
   currentUser(): Promise<Result<User | null, ApiError>>;
   signIn(idToken: IdToken): Promise<Result<User, ApiError>>;
+  /** D81: dev-only email/password sign-in; attached only for local http:// Supabase stacks. */
+  signInLocalDev?(email: string, password: string): Promise<Result<User, ApiError>>;
   signOut(): Promise<void>;
   readProfile(): Promise<Result<Profile, ApiError>>;
   updateProfile(update: ProfileUpdate): Promise<Result<Profile, ApiError>>;

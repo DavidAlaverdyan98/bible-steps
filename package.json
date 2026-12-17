@@ -69,6 +69,7 @@
   },
   "scripts": {
     "start": "expo start",
+    "start:local": "tsx scripts/start-local.ts",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",

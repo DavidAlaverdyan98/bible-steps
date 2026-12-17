@@ -1,4 +1,4 @@
-import type { ApiError, Backend, IdToken, Provider } from '@/api/backend';
+import type { ApiError, Backend, IdToken, Provider, User } from '@/api/backend';
 import type { SignInError } from '@/api/nativeSignIn';
 import type { SyncEngine, SyncOutcome } from '@/data/sync';
 import { TERMS_VERSION } from '@/domain/config.ts';
@@ -7,7 +7,7 @@ import { fromOtherAccounts } from '@/domain/ownership.ts';
 import { isUnsent } from '@/domain/preview.ts';
 import type { LocalDate } from '@/domain/time.ts';
 import { log } from '@/lib/log';
-import { ok, type Result } from '@/lib/result';
+import { err, ok, type Result } from '@/lib/result';
 import type { createAccountStore } from '@/state/account';
 import type { createProgressStore } from '@/state/progress';
 import type { createServerStore } from '@/state/server';
@@ -39,6 +39,28 @@ export type FlowError = SignInError | ApiError;
 /** 'done': signed in with consent. 'consent': S11 must show the checkboxes first (D57, D58). */
 export type SignInOutcome = 'done' | 'consent';
 
+async function finishSignIn(
+  deps: AccountDeps,
+  user: User,
+  mode: 'sign_up' | 'sign_in',
+): Promise<Result<SignInOutcome, FlowError>> {
+  const profile = await deps.backend.readProfile();
+  if (!profile.ok) {
+    await deps.backend.signOut();
+    return profile;
+  }
+  const need = consentNeeded(profile.value, TERMS_VERSION);
+  const { account } = deps.stores;
+  account.getState().signedIn(user.userId, user.email, need);
+  account.getState().setProfile(profile.value);
+  if (need === 'none') {
+    await afterConsent(deps, profile.value);
+    return ok('done');
+  }
+  if (mode === 'sign_up') return acceptConsent(deps);
+  return ok('consent');
+}
+
 /**
  * S11's Apple or Google button. In 'sign_up' mode the three boxes were ticked on this screen, so
  * consent is saved at once; in 'sign_in' mode (S01) an account without consent asks first.
@@ -52,21 +74,19 @@ export async function signIn(
   if (!token.ok) return token;
   const user = await deps.backend.signIn(token.value);
   if (!user.ok) return user;
-  const profile = await deps.backend.readProfile();
-  if (!profile.ok) {
-    await deps.backend.signOut();
-    return profile;
-  }
-  const need = consentNeeded(profile.value, TERMS_VERSION);
-  const { account } = deps.stores;
-  account.getState().signedIn(user.value.userId, user.value.email, need);
-  account.getState().setProfile(profile.value);
-  if (need === 'none') {
-    await afterConsent(deps, profile.value);
-    return ok('done');
-  }
-  if (mode === 'sign_up') return acceptConsent(deps);
-  return ok('consent');
+  return finishSignIn(deps, user.value, mode);
+}
+
+/** D81: dev-only sign-in for local Docker Supabase test accounts (same consent & sync flow). */
+export async function signInLocalDev(
+  deps: AccountDeps,
+  credentials: { email: string; password: string },
+  mode: 'sign_up' | 'sign_in',
+): Promise<Result<SignInOutcome, FlowError>> {
+  if (!deps.backend.signInLocalDev) return err({ kind: 'unavailable' });
+  const user = await deps.backend.signInLocalDev(credentials.email, credentials.password);
+  if (!user.ok) return user;
+  return finishSignIn(deps, user.value, mode);
 }
 
 /** The three boxes ticked after sign-in (or on S11 in sign-up mode): saved on the server (R27). */

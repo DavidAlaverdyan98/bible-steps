@@ -8,10 +8,16 @@ import {
   cancelConsent,
   deleteOtherAccountsLessons,
   signIn,
+  signInLocalDev,
   unsavedBeforeCancel,
   unsavedFromOtherAccounts,
 } from '@/features/account/accountFlow';
 import { accountDeps, appleAvailable } from '@/features/account/appAccount';
+import {
+  LOCAL_TEST_ACCOUNTS,
+  localTestCredentials,
+  localTestSignInEnabled,
+} from '@/features/account/localTestAccounts';
 import { takePendingInvite } from '@/features/friends/friendsFlow';
 import { SignUpScreen, type SignUpMode } from '@/features/account/SignUpScreen';
 import { log } from '@/lib/log';
@@ -42,6 +48,7 @@ export default function SignUpRoute() {
   }, []);
   const deps = accountDeps();
   const unavailable = () => Promise.resolve(err({ kind: 'not_configured' as const }));
+  const localOn = __DEV__ && localTestSignInEnabled(__DEV__, env.contentChannel, env.supabase);
 
   return (
     <SignUpScreen
@@ -51,6 +58,16 @@ export default function SignUpRoute() {
       termsUrl={env.termsUrl}
       onProvider={(provider) =>
         deps ? signIn(deps, provider, mode === 'sign_in' ? 'sign_in' : 'sign_up') : unavailable()
+      }
+      localAccounts={localOn ? LOCAL_TEST_ACCOUNTS : undefined}
+      onLocalAccount={
+        localOn
+          ? (id) => {
+              const creds = localTestCredentials(id);
+              if (!deps || !creds) return unavailable();
+              return signInLocalDev(deps, creds, mode === 'sign_in' ? 'sign_in' : 'sign_up');
+            }
+          : undefined
       }
       onAccept={() => (deps ? acceptConsent(deps) : unavailable())}
       onCancel={async () => {

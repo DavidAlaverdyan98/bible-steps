@@ -13,6 +13,7 @@ import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
 import type { FlowError, SignInOutcome } from './accountFlow';
+import type { LocalTestAccount, LocalTestAccountId } from './localTestAccounts';
 import { LoseUnsavedSheet } from './LoseUnsavedSheet';
 import { OtherAccountsLessons } from './OtherAccountsLessons';
 
@@ -35,6 +36,9 @@ export type SignUpScreenProps = {
   onDeleteOtherAccountsLessons: () => void;
   /** D59: unsent lessons Cancel on the checkboxes would lose; above 0 it asks first. */
   unsavedBeforeCancel: () => number;
+  /** D81: dev-only local test accounts (empty/omitted outside local development builds). */
+  localAccounts?: readonly LocalTestAccount[] | undefined;
+  onLocalAccount?: ((id: LocalTestAccountId) => Promise<Result<SignInOutcome, FlowError>>) | undefined;
 };
 
 type Checks = { data: boolean; terms: boolean; age: boolean };
@@ -156,6 +160,31 @@ export function SignUpScreen(props: SignUpScreenProps) {
           loading={busy}
           fullWidth
         />
+        {props.localAccounts && props.localAccounts.length > 0 && props.onLocalAccount ? (
+          <View style={styles.localSection}>
+            <Text variant="caption" color="textMuted">
+              {t('dev.localAccountsTitle')}
+            </Text>
+            <View style={styles.localRow}>
+              {props.localAccounts.map((acc) => {
+                const onLocal = props.onLocalAccount;
+                return (
+                  <View key={acc.id} style={styles.localButton}>
+                    <Button
+                      label={t('dev.localAccountButton', { label: acc.label })}
+                      variant="secondary"
+                      onPress={() => {
+                        if (onLocal) void run(() => onLocal(acc.id));
+                      }}
+                      disabled={providerDisabled}
+                      fullWidth
+                    />
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+        ) : null}
       </View>
     );
 
@@ -228,4 +257,7 @@ const styles = StyleSheet.create({
   headerText: { flex: 1 },
   checks: { gap: spacing.s },
   buttons: { gap: spacing.m },
+  localSection: { gap: spacing.xs, paddingTop: spacing.xs },
+  localRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.s },
+  localButton: { flexGrow: 1, minWidth: 96 },
 });

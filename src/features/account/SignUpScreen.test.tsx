@@ -154,4 +154,27 @@ describe('SignUpScreen (S11)', () => {
     await userEvent.press(screen.getByRole('button', { name: 'Cancel' }));
     expect(props.onCancel).toHaveBeenCalled();
   });
+
+  it('D81: local test account buttons stay hidden unless passed, and respect consent checkboxes', async () => {
+    await render(<SignUpScreen {...setup()} />);
+    expect(screen.queryByRole('button', { name: 'Test A' })).toBeNull();
+
+    const onLocalAccount = jest.fn(() => Promise.resolve(ok('done' as const)));
+    const props = setup({
+      localAccounts: [
+        { id: 'a', label: 'A' },
+        { id: 'b', label: 'B' },
+        { id: 'c', label: 'C' },
+      ],
+      onLocalAccount,
+    });
+    await render(<SignUpScreen {...props} />);
+    const btnA = screen.getByRole('button', { name: 'Test A' });
+    expect(btnA).toBeDisabled();
+    await tickAll();
+    expect(btnA).toBeEnabled();
+    await userEvent.press(btnA);
+    expect(onLocalAccount).toHaveBeenCalledWith('a');
+    expect(props.onDone).toHaveBeenCalled();
+  });
 });

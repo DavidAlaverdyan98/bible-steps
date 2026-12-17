@@ -2,6 +2,7 @@ import {
   createClient,
   FunctionsFetchError,
   FunctionsHttpError,
+  isAuthRetryableFetchError,
   type SupabaseClient,
 } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
@@ -156,6 +157,29 @@ export function supabaseBackend(
         return err({ kind: 'offline' });
       }
     },
+    ...(__DEV__ &&
+      config.url.startsWith('http://') && {
+        async signInLocalDev(email: string, password: string): Promise<Result<User, ApiError>> {
+          try {
+            const existing = await supabase.auth.signInWithPassword({ email, password });
+            if (!existing.error && existing.data.user) return ok(toUser(existing.data.user));
+            if (existing.error && isAuthRetryableFetchError(existing.error)) {
+              return err({ kind: 'offline' });
+            }
+            const created = await supabase.auth.signUp({ email, password });
+            if (!created.error && created.data.user && created.data.session) {
+              return ok(toUser(created.data.user));
+            }
+            if (created.error && isAuthRetryableFetchError(created.error)) {
+              return err({ kind: 'offline' });
+            }
+            const status = created.error?.status ?? existing.error?.status;
+            return err({ kind: 'server', ...(status !== undefined && { status }) });
+          } catch {
+            return err({ kind: 'offline' });
+          }
+        },
+      }),
     async signOut() {
       // Local scope: this phone only; other phones stay signed in.
       await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);

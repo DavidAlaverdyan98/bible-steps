@@ -1,32 +1,52 @@
-// D69: keeps the test course out of every bundle except the development channel's.
-// metro.config.js uses this; scripts/metro-dev-content.test.js checks it.
+// D69, D81: keeps the test course and dev-only local test accounts out of every bundle except the
+// development channel's. metro.config.js uses this; scripts/metro-dev-content.test.js checks it.
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const DEV_BUNDLE = path.join(ROOT, 'src/content/generated/devBundled.ts');
 const DEV_BUNDLE_EMPTY = path.join(ROOT, 'src/content/generated/devBundled.empty.ts');
+const LOCAL_AUTH = path.join(ROOT, 'src/features/account/localTestAccounts.ts');
+const LOCAL_AUTH_EMPTY = path.join(ROOT, 'src/features/account/localTestAccounts.empty.ts');
 
-/** Only an explicit "development" channel bundles the test course; unset means production (D30). */
+const DEV_ONLY_SWAPS = [
+  [DEV_BUNDLE, DEV_BUNDLE_EMPTY],
+  [LOCAL_AUTH, LOCAL_AUTH_EMPTY],
+];
+
+function samePath(a, b) {
+  const ra = path.resolve(a);
+  const rb = path.resolve(b);
+  return process.platform === 'win32' ? ra.toLowerCase() === rb.toLowerCase() : ra === rb;
+}
+
+/** Only an explicit "development" channel bundles dev-only modules; unset means production (D30). */
 function bundlesTestCourse(channel) {
   return channel === 'development';
 }
 
 /**
- * Wraps Metro's resolver: when a module resolves to devBundled.ts and the channel is not
- * development, the empty twin is bundled instead. `readChannel` is read on every request.
+ * Wraps Metro's resolver: when a module resolves to a dev-only file and the channel is not
+ * development, its empty twin is bundled instead. `readChannel` is read on every request.
  */
 function guardTestCourse(readChannel) {
   return (context, moduleName, platform) => {
     const resolution = context.resolveRequest(context, moduleName, platform);
-    if (
-      resolution.type === 'sourceFile' &&
-      path.resolve(resolution.filePath) === DEV_BUNDLE &&
-      !bundlesTestCourse(readChannel())
-    ) {
-      return { type: 'sourceFile', filePath: DEV_BUNDLE_EMPTY };
+    if (resolution.type === 'sourceFile' && !bundlesTestCourse(readChannel())) {
+      for (const [devFile, emptyFile] of DEV_ONLY_SWAPS) {
+        if (samePath(resolution.filePath, devFile)) {
+          return { type: 'sourceFile', filePath: emptyFile };
+        }
+      }
     }
     return resolution;
   };
 }
 
-module.exports = { DEV_BUNDLE, DEV_BUNDLE_EMPTY, bundlesTestCourse, guardTestCourse };
+module.exports = {
+  DEV_BUNDLE,
+  DEV_BUNDLE_EMPTY,
+  LOCAL_AUTH,
+  LOCAL_AUTH_EMPTY,
+  bundlesTestCourse,
+  guardTestCourse,
+};

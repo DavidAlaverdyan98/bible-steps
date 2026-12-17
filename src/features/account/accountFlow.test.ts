@@ -17,6 +17,7 @@ import {
   deleteOtherAccountsLessons,
   pushProfile,
   signIn,
+  signInLocalDev,
   signOut,
   unsavedBeforeCancel,
   unsavedBeforeSignOut,
@@ -436,5 +437,22 @@ describe('unsent lessons of an account that ended on this phone (D63)', () => {
     expect(calls.syncs.flatMap((s) => s.results).map((r) => r.clientResultId)).toEqual([
       'before-1',
     ]);
+  });
+
+  it('D81: signInLocalDev refuses when backend lacks signInLocalDev, and runs the same consent/sync flow when present', async () => {
+    const { deps } = await setup(consented);
+    expect(
+      await signInLocalDev(deps, { email: 'test-a@local.test', password: 'pw' }, 'sign_in'),
+    ).toEqual(err({ kind: 'unavailable' }));
+
+    const localCalls: { email: string; password: string }[] = [];
+    deps.backend.signInLocalDev = (email, password) => {
+      localCalls.push({ email, password });
+      return Promise.resolve(ok({ userId: 'local-a', email }));
+    };
+    expect(
+      await signInLocalDev(deps, { email: 'test-a@local.test', password: 'pw' }, 'sign_in'),
+    ).toEqual(ok('done'));
+    expect(localCalls).toEqual([{ email: 'test-a@local.test', password: 'pw' }]);
   });
 });

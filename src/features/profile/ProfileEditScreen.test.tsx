@@ -94,7 +94,7 @@ describe('S18: ProfileEditScreen', () => {
     expect(onSaved).toHaveBeenCalledTimes(1);
   });
 
-  it('D19: displays server "taken" error and clears it when the user edits the name', async () => {
+  it('D19, D81: displays "not available" for taken and clears it when the user edits the name', async () => {
     const onSave = jest.fn(() => Promise.resolve({ ok: false as const, error: 'taken' as const }));
     await render(
       <ProfileEditScreen initialUsername={null} initialAvatarId={null} onSave={onSave} />,
@@ -104,11 +104,24 @@ describe('S18: ProfileEditScreen', () => {
     await fireEvent.changeText(input, 'Armen');
     await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
 
-    expect(screen.getByText('That username is already taken.')).toBeOnTheScreen();
+    expect(screen.getByText('That username is not available.')).toBeOnTheScreen();
 
     await fireEvent.changeText(input, 'Armen_2');
-    expect(screen.queryByText('That username is already taken.')).toBeNull();
+    expect(screen.queryByText('That username is not available.')).toBeNull();
     expect(screen.getByText('Looks good.')).toBeOnTheScreen();
+  });
+
+  it('D81: shows "Couldn\'t save, try again." for generic save failures and clears on avatar change', async () => {
+    const onSave = jest.fn(() => Promise.resolve({ ok: false as const, error: 'failed' as const }));
+    await render(
+      <ProfileEditScreen initialUsername="David" initialAvatarId="waves" onSave={onSave} />,
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByText("Couldn't save, try again.")).toBeOnTheScreen();
+    expect(screen.queryByText('That username is not available.')).toBeNull();
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Green hills' }));
+    expect(screen.queryByText("Couldn't save, try again.")).toBeNull();
   });
 
   it('shows offline feedback when saving without internet', async () => {
@@ -161,6 +174,53 @@ describe('saveProfile', () => {
     expect(
       await saveProfile(offlineBackend, store, { username: 'David_2026', avatarId: 'sunrise' }),
     ).toEqual({ ok: false, error: 'offline' });
+
+    // D81: server-side validation codes map to their own errors; every other error maps to 'failed'
+    // (never 'taken').
+    const validationCases = [
+      ['username_not_allowed', 'not_allowed'],
+      ['username_length', 'length'],
+      ['username_characters', 'characters'],
+      ['username_dots', 'dots'],
+    ] as const;
+    for (const [code, expected] of validationCases) {
+      const b: Pick<Backend, 'updateProfile' | 'refreshSession'> = {
+        updateProfile: () => Promise.resolve(err({ kind: 'server', status: 400, code })),
+        refreshSession: () => Promise.resolve(ok(true as const)),
+      };
+      expect(await saveProfile(b, store, { username: 'David_2026', avatarId: 'sunrise' })).toEqual({
+        ok: false,
+        error: expected,
+      });
+    }
+
+    const otherErrors = [
+      { kind: 'server' as const, status: 400, code: 'invalid_request' },
+      { kind: 'server' as const, status: 409 },
+      { kind: 'server' as const, status: 409, code: 'other_conflict' },
+      { kind: 'server' as const, status: 500, code: 'internal' },
+      { kind: 'server' as const, status: 403, code: 'consent_required' },
+      { kind: 'invalid_reply' as const },
+      { kind: 'not_configured' as const },
+    ];
+    for (const apiErr of otherErrors) {
+      const b: Pick<Backend, 'updateProfile' | 'refreshSession'> = {
+        updateProfile: () => Promise.resolve(err(apiErr)),
+        refreshSession: () => Promise.resolve(ok(true as const)),
+      };
+      expect(await saveProfile(b, store, { username: 'David_2026', avatarId: 'sunrise' })).toEqual({
+        ok: false,
+        error: 'failed',
+      });
+    }
+
+    const unauthBackend: Pick<Backend, 'updateProfile' | 'refreshSession'> = {
+      updateProfile: () => Promise.resolve(err({ kind: 'unauthorized' })),
+      refreshSession: () => Promise.resolve(err({ kind: 'unauthorized' })),
+    };
+    expect(
+      await saveProfile(unauthBackend, store, { username: 'David_2026', avatarId: 'sunrise' }),
+    ).toEqual({ ok: false, error: 'failed' });
   });
 });
 

@@ -115,6 +115,7 @@ export function ProfileEditScreen({
   const handleSelectAvatar = (id: AvatarId) => {
     if (id !== avatarId) {
       setAvatarId(id);
+      if (serverError !== null) setServerError(null);
       moments.select();
     }
   };
