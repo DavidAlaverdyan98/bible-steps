@@ -3,7 +3,7 @@ import * as fc from 'fast-check';
 import { USERNAME_MAX_LENGTH, USERNAME_MIN_LENGTH } from './config.ts';
 import offensiveData from './data/offensive.json';
 import reservedData from './data/reserved.json';
-import { checkUsername, type UsernameLists } from './username.ts';
+import { checkUsername, usernameWords, type UsernameLists } from './username.ts';
 
 const EMPTY_LISTS: UsernameLists = { offensive: [], reserved: [] };
 const SAMPLE_LISTS: UsernameLists = {
@@ -192,5 +192,22 @@ describe('R37, D19: offensive and reserved word checks', () => {
     expect(checkUsername('david', messy)).toEqual({ ok: true, value: 'david' });
     expect(checkUsername('badword', messy)).toEqual({ ok: false, error: 'offensive' });
     expect(checkUsername('admin', messy)).toEqual({ ok: false, error: 'reserved' });
+  });
+});
+
+describe('R37: the word lists the database uses for renames (D80)', () => {
+  it('R37, D80: gives each list normalised as checkUsername reads it, unique and sorted', () => {
+    const words = usernameWords({
+      offensive: { en: ['Bad.Word', 'bad_word', ' ', 'ZZZZ'], ru: ['a-b c'] },
+      reserved: ['Admin', 'admin', 'sup.port'],
+    });
+    expect(words).toEqual({ offensive: ['abc', 'badword', 'zzzz'], reserved: ['admin', 'support'] });
+  });
+
+  it('R37, D80: a name a normalised list refuses is refused by the raw list too, and the same way', () => {
+    const normalised = usernameWords(SHIPPED_LISTS);
+    for (const name of ['admin', 'Supp0rt_1', 'biblesteps', 'mary.ann', 'armen_2026']) {
+      expect(checkUsername(name, normalised)).toEqual(checkUsername(name, SHIPPED_LISTS));
+    }
   });
 });

@@ -31,6 +31,7 @@ export const ProfileSchema = z.object({
   username: z.string().nullable().default(null),
   avatarId: z.enum(AVATAR_IDS).nullable().default(null),
   challengePushMuted: z.boolean().default(false),
+  usernameReset: z.boolean().default(false),
   consentLearningDataAt: z.string().nullable(),
   termsVersion: z.string().nullable(),
   termsAcceptedAt: z.string().nullable(),
@@ -42,6 +43,8 @@ export type Profile = ConsentRecord & {
   username: string | null;
   avatarId: AvatarId | null;
   challengePushMuted: boolean;
+  /** D80: David renamed the username; ask for a new one until one is saved. */
+  usernameReset: boolean;
 };
 
 export type ProfileUpdate = {

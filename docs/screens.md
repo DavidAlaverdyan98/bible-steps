@@ -178,8 +178,9 @@ simple certificate card that can be shared as an image, and suggestions of other
   confirmations).
 - Step 2: Account (S13), sync status (pending results, last sync time), Privacy policy and Terms links.
 - Step 3: Reminders (on/off, time; default 19:00).
-- Step 4: Profile (username, avatar), Mute challenge notifications, Blocked users.
-- Step 5: Share usage data (analytics consent, R41), Send crash reports, Contact us (email).
+- Step 4: Profile (username, avatar), Mute challenge notifications, Blocked users, Contact us (the
+  support email, D80).
+- Step 5: Share usage data (analytics consent, R41), Send crash reports.
 
 **S13 Account (R28).** Signed in with Apple or Google (email shown); Sign out (confirm; clears this
 phone's data, the account stays on the server); Delete account: lists exactly what is deleted
@@ -211,7 +212,9 @@ a short summary (items strengthened). Empty state: "Nothing to practise today. N
 ## Friends and challenges (Step 4)
 
 **S18 Username and avatar (R26, R37, D19).** Username field with live checks (length, characters,
-taken, not allowed); a grid of preset avatars; Save.
+taken, not allowed); a grid of preset avatars; Save. After a rename by David, a calm note at the
+top ("Your username was changed because it didn't follow our community rules. You can choose a new
+one."); Friends shows S18 until a username is saved (D80).
 
 **S19 Friends (R34, R35).** Requests at the top (Accept / Decline). Friends list: avatar, username,
 streak, active courses. Active challenges section. "Add friend" button. Empty state explains invites.

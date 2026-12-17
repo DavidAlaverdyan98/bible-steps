@@ -20,6 +20,7 @@ const profile: Profile = {
   username: null,
   avatarId: null,
   challengePushMuted: false,
+  usernameReset: false,
   consentLearningDataAt: AT,
   termsVersion: TERMS_VERSION,
   termsAcceptedAt: AT,

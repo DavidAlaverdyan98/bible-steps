@@ -265,7 +265,8 @@
     "remindersBlocked": "Notifications for Bible Steps are off in your phone's settings.",
     "openSettings": "Open settings",
     "soundEffects": "Sound effects",
-    "blocked": "Blocked users"
+    "blocked": "Blocked users",
+    "contact": "Contact us"
   },
   "account": {
     "title": "Save your progress",
@@ -379,6 +380,7 @@
   "profile": {
     "setupTitle": "Set up your profile",
     "setupSubtitle": "Pick a username and avatar so friends can recognise you.",
+    "renamedNotice": "Your username was changed because it didn't follow our community rules. You can choose a new one.",
     "editTitle": "Profile",
     "editAction": "Edit profile",
     "usernameLabel": "Username",

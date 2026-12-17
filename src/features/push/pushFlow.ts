@@ -98,8 +98,7 @@ export async function setChallengePush(deps: PushDeps, on: boolean): Promise<boo
   if (!ready(deps)) return false;
   const reply = await deps.backend.updateProfile({ challengePushMuted: !on });
   if (!reply.ok) return false;
-  const { username, avatarId, challengePushMuted } = reply.value;
-  deps.account.getState().setProfile({ username, avatarId, challengePushMuted });
+  deps.account.getState().setProfile(reply.value);
   if (on) {
     deps.account.getState().markPushAsked();
     if (await deps.port.ask()) await sendToken(deps);

@@ -180,6 +180,30 @@ Deno.test({ name: 'update-profile', ...opts }, async (t) => {
     });
 
     await t.step(
+      'D80: a rename by David shows the notice until the user saves a username',
+      async () => {
+        const u = await newUser();
+        const tag = crypto.randomUUID().slice(0, 8);
+        await profileOf(await update(u.token, { username: `old_${tag}`, avatarId: 'hills' }));
+        await sql`select * from admin.rename_username(${u.id}, ${`user_${tag}`})`;
+
+        // The phone reads the profile (here through any update): the notice is on.
+        const renamed = await profileOf(await update(u.token, { avatarId: 'waves' }));
+        assertEquals([renamed.username, renamed.usernameReset], [`user_${tag}`, true]);
+        // A refused name keeps it on.
+        assertEquals((await update(u.token, { username: 'ab' })).status, 400);
+        const still = await profileOf(await update(u.token, { challengePushMuted: false }));
+        assertEquals(still.usernameReset, true);
+        // Saving a username, even the one David gave, ends it.
+        const chosen = await profileOf(await update(u.token, { username: `new_${tag}` }));
+        assertEquals([chosen.username, chosen.usernameReset], [`new_${tag}`, false]);
+        const rows = await sql<{ reset: Date | null }[]>`
+          select username_reset_at as reset from public.profiles where user_id = ${u.id}`;
+        assertEquals(rows[0]?.reset, null);
+      },
+    );
+
+    await t.step(
       'R37, D19: taken username (any letter case) returns 409 without revealing anything else',
       async () => {
         const a = await newUser();

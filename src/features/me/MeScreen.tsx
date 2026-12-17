@@ -3,9 +3,10 @@ import * as WebBrowser from 'expo-web-browser';
 import { useRef, useState, type ReactNode } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type HostInstance } from 'react-native';
+import { Linking, StyleSheet, View, type HostInstance } from 'react-native';
 
 import { env } from '@/config/env';
+import { SUPPORT_EMAIL, supportMailto } from '@/config/support';
 import type { Lang } from '@/domain/types.ts';
 import { formatDateTime } from '@/i18n/format';
 import { today } from '@/lib/clock';
@@ -88,6 +89,12 @@ export function MeScreen({
   const sendFeedback = (url: string) => {
     WebBrowser.openBrowserAsync(url).catch(() => log.warn('The feedback form could not be opened'));
   };
+  // D80: no mail app → the address stays on screen to copy by hand.
+  const contactUs = () => {
+    Linking.openURL(supportMailto()).catch(() =>
+      log.warn('No mail app could open the support address'),
+    );
+  };
   const toggleSounds = (enabled: boolean) => {
     useSettings.getState().setSoundEffects(enabled);
     if (enabled) moments.select();
@@ -141,6 +148,7 @@ export function MeScreen({
               onPress={() => sendFeedback(env.feedbackUrl ?? '')}
             />
           ) : null}
+          <ListItem title={t('me.contact')} subtitle={SUPPORT_EMAIL} onPress={contactUs} />
           <ListItem
             title={t('me.about')}
             subtitle={t('me.aboutValue', { version, channel: env.contentChannel })}

@@ -18,6 +18,7 @@ const data = (s: Awaited<ReturnType<typeof open>>) => {
     username,
     avatarId,
     challengePushMuted,
+    usernameReset,
     profileToSend,
     coursesToSend,
     pushAsked,
@@ -32,6 +33,7 @@ const data = (s: Awaited<ReturnType<typeof open>>) => {
     username,
     avatarId,
     challengePushMuted,
+    usernameReset,
     profileToSend,
     coursesToSend,
     pushAsked,
@@ -99,22 +101,33 @@ describe('account store', () => {
     expect(again.getState().coursesToSend).toEqual([{ courseId: 'a', action: 'remove' }]);
   });
 
-  it('R26, D31: username, avatar and push mute persist across restarts and clear on resetAll', async () => {
+  it('R26, D31, D80: username, avatar, push mute and the rename notice persist across restarts and clear on resetAll', async () => {
     const kv = memoryKeyValue();
     const store = await open(kv);
     store
       .getState()
-      .setProfile({ username: 'ignored', avatarId: 'sunrise', challengePushMuted: true });
+      .setProfile({
+        username: 'ignored',
+        avatarId: 'sunrise',
+        challengePushMuted: true,
+        usernameReset: false,
+      });
     expect(store.getState().username).toBeNull(); // signed out: ignored
     store.getState().signedIn('user-1', 'a@example.com', 'none');
     store
       .getState()
-      .setProfile({ username: 'David_2026', avatarId: 'hills', challengePushMuted: true });
+      .setProfile({
+        username: 'David_2026',
+        avatarId: 'hills',
+        challengePushMuted: true,
+        usernameReset: true,
+      });
     await flush();
     expect(data(await open(kv))).toMatchObject({
       username: 'David_2026',
       avatarId: 'hills',
       challengePushMuted: true,
+      usernameReset: true,
     });
     store.getState().resetAll();
     await flush();

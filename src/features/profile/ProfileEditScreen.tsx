@@ -23,6 +23,7 @@ import {
   typography,
 } from '@/ui/tokens';
 
+import { ProfileNotice } from './ProfileNotice';
 import type { ProfileSaveError, ProfileSaveResult } from './saveProfile';
 import { USERNAME_LISTS } from './usernameLists';
 
@@ -32,6 +33,8 @@ export type ProfileEditProps = {
   /** First-time setup (e.g. from Friends tab) shows a welcome subtitle; editing shows Back. */
   firstTime?: boolean;
   onBack?: () => void;
+  /** A calm note above the form (D80: after a rename by David). */
+  notice?: string;
   onSave: (values: { username: string; avatarId: AvatarId }) => Promise<ProfileSaveResult>;
   onSaved?: () => void;
 };
@@ -80,6 +83,7 @@ export function ProfileEditScreen({
   initialAvatarId,
   firstTime = false,
   onBack,
+  notice,
   onSave,
   onSaved,
 }: ProfileEditProps) {
@@ -155,12 +159,14 @@ export function ProfileEditScreen({
           <IconButton icon="arrow-back" label={t('courses.back')} onPress={onBack} />
         ) : null}
         <View style={styles.headerText}>
-          <Text variant="title">{firstTime ? t('profile.setupTitle') : t('profile.editTitle')}</Text>
-          {firstTime ? (
-            <Text color="textMuted">{t('profile.setupSubtitle')}</Text>
-          ) : null}
+          <Text variant="title">
+            {firstTime ? t('profile.setupTitle') : t('profile.editTitle')}
+          </Text>
+          {firstTime ? <Text color="textMuted">{t('profile.setupSubtitle')}</Text> : null}
         </View>
       </View>
+
+      {notice ? <ProfileNotice text={notice} /> : null}
 
       <View style={styles.preview}>
         <Avatar id={avatarId} size="l" accessibilityLabel={t(`profile.avatars.${avatarId}`)} />

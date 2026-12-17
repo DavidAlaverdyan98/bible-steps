@@ -13,6 +13,8 @@ export type FriendsGateProps = {
   signedIn: boolean;
   username: string | null;
   avatarId: AvatarId | null;
+  /** D80: David renamed the username; S18 asks for a new one before Friends opens. */
+  usernameReset?: boolean;
   onRefreshProfile?: () => Promise<void>;
   onSignUp: () => void;
   onSaveProfile: (values: { username: string; avatarId: AvatarId }) => Promise<ProfileSaveResult>;
@@ -22,12 +24,14 @@ export type FriendsGateProps = {
 
 /**
  * The way into Friends (Task 4.1): signed out, an invitation to sign in; signed in without a
- * username, S18 the first time; then the Friends screen itself.
+ * username, S18 the first time; after a rename by David (D80), S18 with a short note; then the
+ * Friends screen itself.
  */
 export function FriendsGateScreen({
   signedIn,
   username,
   avatarId,
+  usernameReset = false,
   onRefreshProfile,
   onSignUp,
   onSaveProfile,
@@ -62,6 +66,17 @@ export function FriendsGateScreen({
         initialUsername={null}
         initialAvatarId={avatarId}
         firstTime
+        onSave={onSaveProfile}
+      />
+    );
+  }
+
+  if (usernameReset) {
+    return (
+      <ProfileEditScreen
+        initialUsername={username}
+        initialAvatarId={avatarId}
+        notice={t('profile.renamedNotice')}
         onSave={onSaveProfile}
       />
     );

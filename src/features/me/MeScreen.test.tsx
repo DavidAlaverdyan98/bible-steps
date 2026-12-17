@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Linking } from 'react-native';
 
 import { env } from '@/config/env';
+import { SUPPORT_EMAIL } from '@/config/support';
 import { i18n } from '@/i18n';
 import { localDate } from '@/domain/time.ts';
 import { SIGNED_OUT, useAccount } from '@/state/account';
@@ -38,6 +40,24 @@ describe('Me', () => {
     await fireEvent.press(screen.getByRole('radio', { name: /^20 min · Intense,/ }));
     expect(useSettings.getState().dailyGoal).toBe(20);
     expect(useSettings.getState().goalHistory).toHaveLength(1);
+  });
+
+  it('D80: Contact us shows the support address and opens a mail to it, signed in or not', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await render(<MeScreen />);
+    expect(screen.getByText(SUPPORT_EMAIL)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: `Contact us, ${SUPPORT_EMAIL}` }));
+    expect(open).toHaveBeenCalledWith(`mailto:${SUPPORT_EMAIL}?subject=Bible%20Steps`);
+    open.mockRestore();
+  });
+
+  it('D80: with no mail app the address stays on screen', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('no mail app'));
+    await render(<MeScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: `Contact us, ${SUPPORT_EMAIL}` }));
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(SUPPORT_EMAIL)).toBeOnTheScreen();
+    open.mockRestore();
   });
 
   it('Reset progress needs two confirmations', async () => {

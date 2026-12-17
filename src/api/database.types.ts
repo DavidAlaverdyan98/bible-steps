@@ -40,6 +40,7 @@ export type Database = {
       challenge_members: {
         Row: {
           challenge_id: string;
+          invited_at: string;
           joined_at: string | null;
           points: number;
           status: string;
@@ -48,6 +49,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           challenge_id: string;
+          invited_at?: string;
           joined_at?: string | null;
           points?: number;
           status: string;
@@ -55,6 +57,7 @@ export type Database = {
         };
         Update: {
           challenge_id?: string;
+          invited_at?: string;
           joined_at?: string | null;
           points?: number;
           status?: string;
@@ -326,6 +329,7 @@ export type Database = {
           ui_language: string | null;
           user_id: string;
           username: string | null;
+          username_reset_at: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -342,6 +346,7 @@ export type Database = {
           ui_language?: string | null;
           user_id: string;
           username?: string | null;
+          username_reset_at?: string | null;
         };
         Update: {
           age_confirmed_at?: string | null;
@@ -357,6 +362,29 @@ export type Database = {
           ui_language?: string | null;
           user_id?: string;
           username?: string | null;
+          username_reset_at?: string | null;
+        };
+        Relationships: [];
+      };
+      push_tickets: {
+        Row: {
+          created_at: string;
+          ticket_id: string;
+          token: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          ticket_id: string;
+          token: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          ticket_id?: string;
+          token?: string;
+          user_id?: string;
         };
         Relationships: [];
       };

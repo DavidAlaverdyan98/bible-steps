@@ -23,6 +23,8 @@ export type SocialProfile = {
   username: string | null;
   avatarId: AvatarId | null;
   challengePushMuted: boolean;
+  /** D80: David renamed the username; Friends and Profile ask for a new one until one is saved. */
+  usernameReset: boolean;
 };
 
 export type AccountData = {
@@ -33,6 +35,7 @@ export type AccountData = {
   username: string | null;
   avatarId: AvatarId | null;
   challengePushMuted: boolean;
+  usernameReset: boolean;
   /** A goal or language change not yet saved on the server (sent at the next chance). */
   profileToSend: ProfileChange | null;
   /** Course changes not yet saved on the server, oldest first; one per course. */
@@ -74,6 +77,7 @@ export const SIGNED_OUT: AccountData = {
   username: null,
   avatarId: null,
   challengePushMuted: false,
+  usernameReset: false,
   profileToSend: null,
   coursesToSend: [],
   pushAsked: false,
@@ -89,6 +93,8 @@ const AccountDataSchema = z.object({
   username: z.string().nullable().default(null),
   avatarId: z.enum(AVATAR_IDS).nullable().default(null),
   challengePushMuted: z.boolean().default(false),
+  // Missing in accounts saved before Task 4.7.
+  usernameReset: z.boolean().default(false),
   profileToSend: z
     .object({
       dailyGoal: z
@@ -153,8 +159,10 @@ export function createAccountStore(kv: KeyValue) {
         ...SIGNED_OUT,
         signedIn: (userId, email, consent) => set({ userId, email, consent }),
         consentGiven: () => set({ consent: 'none' }),
-        setProfile: ({ username, avatarId, challengePushMuted }) =>
-          set((s) => (s.userId === null ? s : { username, avatarId, challengePushMuted })),
+        setProfile: ({ username, avatarId, challengePushMuted, usernameReset }) =>
+          set((s) =>
+            s.userId === null ? s : { username, avatarId, challengePushMuted, usernameReset },
+          ),
         queueProfile: (change) =>
           set((s) =>
             s.userId === null ? s : { profileToSend: { ...s.profileToSend, ...change } },
@@ -208,6 +216,7 @@ export function createAccountStore(kv: KeyValue) {
           username,
           avatarId,
           challengePushMuted,
+          usernameReset,
           profileToSend,
           coursesToSend,
           pushAsked,
@@ -221,6 +230,7 @@ export function createAccountStore(kv: KeyValue) {
           username,
           avatarId,
           challengePushMuted,
+          usernameReset,
           profileToSend,
           coursesToSend,
           pushAsked,

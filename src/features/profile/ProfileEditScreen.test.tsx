@@ -11,6 +11,7 @@ import { Text } from '@/ui/Text';
 
 import { FriendsGateScreen } from './FriendsGateScreen';
 import { ProfileEditScreen } from './ProfileEditScreen';
+import { refreshProfile } from './refreshProfile';
 import { saveProfile } from './saveProfile';
 
 const BASE_PROFILE: Profile = {
@@ -19,6 +20,7 @@ const BASE_PROFILE: Profile = {
   username: 'David_2026',
   avatarId: 'hills',
   challengePushMuted: false,
+  usernameReset: false,
   consentLearningDataAt: '2027-01-11T09:00:00.000Z',
   termsVersion: '2026-12-09',
   termsAcceptedAt: '2027-01-11T09:00:00.000Z',
@@ -195,6 +197,91 @@ describe('FriendsGateScreen (Task 4.1 first visit)', () => {
     );
     expect(screen.getByText('S19')).toBeOnTheScreen();
     expect(screen.queryByText('Set up your profile')).toBeNull();
+  });
+
+  it('D80: after a rename by David, Friends opens S18 with the note and the new name to change', async () => {
+    const onSaveProfile = jest.fn(() => Promise.resolve({ ok: true as const }));
+    const view = await render(
+      <FriendsGateScreen
+        signedIn
+        username="user_4821"
+        avatarId="hills"
+        usernameReset
+        onSignUp={() => {}}
+        onSaveProfile={onSaveProfile}
+      >
+        <Text>S19</Text>
+      </FriendsGateScreen>,
+    );
+    expect(screen.queryByText('S19')).toBeNull();
+    expect(
+      screen.getByText(
+        "Your username was changed because it didn't follow our community rules. You can choose a new one.",
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('alert')).toBeOnTheScreen();
+    const input = screen.getByLabelText('Username');
+    expect(input).toHaveDisplayValue('user_4821');
+
+    // The same checks as always: a refused name can't be saved.
+    await fireEvent.changeText(input, 'adm1n');
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    await fireEvent.changeText(input, 'Kind.Name');
+    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+    expect(onSaveProfile).toHaveBeenCalledWith({ username: 'Kind.Name', avatarId: 'hills' });
+
+    // The server's reply turns the notice off: Friends opens.
+    await view.rerender(
+      <FriendsGateScreen
+        signedIn
+        username="Kind.Name"
+        avatarId="hills"
+        usernameReset={false}
+        onSignUp={() => {}}
+        onSaveProfile={onSaveProfile}
+      >
+        <Text>S19</Text>
+      </FriendsGateScreen>,
+    );
+    expect(screen.getByText('S19')).toBeOnTheScreen();
+  });
+
+  it('D80: Profile shows the note only when asked to', async () => {
+    const onSave = jest.fn(() => Promise.resolve({ ok: true as const }));
+    const note = i18n.t('profile.renamedNotice');
+    const view = await render(
+      <ProfileEditScreen
+        initialUsername="user_4821"
+        initialAvatarId="hills"
+        notice={note}
+        onSave={onSave}
+      />,
+    );
+    expect(screen.getByText(note)).toBeOnTheScreen();
+    await view.rerender(
+      <ProfileEditScreen initialUsername="user_4821" initialAvatarId="hills" onSave={onSave} />,
+    );
+    expect(screen.queryByText(note)).toBeNull();
+  });
+
+  it('D80: refreshing the profile picks up a rename, and offline keeps what is cached', async () => {
+    const store = createAccountStore(memoryKeyValue());
+    await hydrated(store);
+    store.getState().signedIn('user-1', 'a@example.com', 'none');
+    store.getState().setProfile({ ...BASE_PROFILE, username: 'Old_Name' });
+
+    const renamed = { ...BASE_PROFILE, username: 'user_4821', usernameReset: true };
+    await refreshProfile({ readProfile: () => Promise.resolve(ok(renamed)) }, store);
+    expect([store.getState().username, store.getState().usernameReset]).toEqual([
+      'user_4821',
+      true,
+    ]);
+
+    await refreshProfile({ readProfile: () => Promise.resolve(err({ kind: 'offline' })) }, store);
+    expect([store.getState().username, store.getState().usernameReset]).toEqual([
+      'user_4821',
+      true,
+    ]);
   });
 
   it('prompts signed-out visitors to sign in', async () => {

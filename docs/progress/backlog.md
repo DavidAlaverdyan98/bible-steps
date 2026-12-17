@@ -60,6 +60,13 @@ mark an item `[x]` with its commit hash once fixed.
   reply built before a `leave` reshows it until the next sync; tapping it gives `not_available`.
   *Fix:* a generation counter, or skip replies whose request started before the last local change.
   *(Tasks 4.4–4.5 review, Dec 16, 2026)*
+- [ ] **Report review time: privacy.md says weekly, store review expects about 24 hours**
+  (`docs/privacy.md:79`, `docs/runbooks/moderation.md`) — privacy.md (and the planned Step 6
+  routine) says reports are reviewed weekly, within 7 days at most. Apple's rejection notes for
+  guideline 1.2 ask that objectionable content reports be acted on within 24 hours. The runbook
+  already says "check daily, act within 24 hours", but the rule text wasn't changed without you.
+  *Fix:* change privacy.md (and the Step 6 routine) to "daily check, act within 24 hours, never
+  more than 7 days", and record it as a decision. *(Task 4.7, Dec 16, 2026)*
 
 ## Improvements & nits
 

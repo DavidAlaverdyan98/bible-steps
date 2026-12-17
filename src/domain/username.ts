@@ -126,3 +126,14 @@ export function checkUsername(name: string, lists: UsernameLists): Result<string
   }
   return ok(name);
 }
+
+/**
+ * R37, D80: both lists as `checkUsername` reads them (lower case, no separators), each unique and
+ * sorted. The database's copy for `admin.rename_username` is generated from this, so the app, the
+ * Edge Functions and the SQL editor refuse the same words.
+ */
+export function usernameWords(lists: UsernameLists): { offensive: string[]; reserved: string[] } {
+  const unique = (source: readonly string[] | WordGroups) =>
+    [...new Set(flattenWords(source))].sort();
+  return { offensive: unique(lists.offensive), reserved: unique(lists.reserved) };
+}

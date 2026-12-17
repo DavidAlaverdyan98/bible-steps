@@ -70,13 +70,17 @@ membership, free text of any kind except an optional report note (Step 4).
 
 ## Moderation (R36, R37)
 
-- Usernames are filtered at creation (D19); the developer can rename a reported username.
+- Usernames are filtered at creation (D19); the developer can rename a reported username with the same
+  checks (D80). A rename stores only when it happened (`profiles.username_reset_at`, never the old
+  name), so the app can ask the user to choose a new one; saving one clears it.
 - Users can remove, block and report. A blocked user can't find, invite or challenge the blocker.
 - In a challenge, members who aren't friends see only each other's username, avatar and
   contribution, never streak or courses; Block and Report work on a co-member too. Two people with
   a block are never put in the same new challenge; in one they already share, each is hidden from
   the other (D78).
-- Reports land in `blocks_reports`; David reviews them weekly (Step 6 routine), within 7 days at most.
+- Reports land in `blocks_reports`; David reviews them weekly (Step 6 routine), within 7 days at most,
+  in the SQL editor through the `admin` schema, which the API never exposes (D80). How:
+  `docs/runbooks/moderation.md`.
 - A contact email is published in the app (Me → Contact us) and on the website.
 
 ## Store checklists

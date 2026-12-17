@@ -10,6 +10,7 @@ import { appFriendsDeps } from '@/features/friends/appFriends';
 import { loadFriends, useFriends } from '@/features/friends/friendsFlow';
 import { FriendsScreen } from '@/features/friends/FriendsScreen';
 import { FriendsGateScreen } from '@/features/profile/FriendsGateScreen';
+import { refreshProfile } from '@/features/profile/refreshProfile';
 import { saveProfile } from '@/features/profile/saveProfile';
 import { now } from '@/lib/clock';
 import { useAccount } from '@/state/account';
@@ -20,11 +21,12 @@ export default function FriendsTab() {
   const signedIn = useAccount((s) => s.consent === 'none');
   const username = useAccount((s) => s.username);
   const avatarId = useAccount((s) => s.avatarId);
+  const usernameReset = useAccount((s) => s.usernameReset);
   const friends = appFriendsDeps();
   const challengeDeps = appChallengesDeps();
   const challenges = useShownChallenges();
   const hasFriends = useFriends((s) => s.friends.length > 0);
-  const ready = signedIn && username !== null && friends !== null;
+  const ready = signedIn && username !== null && !usernameReset && friends !== null;
 
   const reload = useCallback(async () => {
     await Promise.all([
@@ -42,16 +44,24 @@ export default function FriendsTab() {
 
   const onRefreshProfile = useCallback(async () => {
     const deps = accountDeps();
-    if (!deps) return;
-    const reply = await deps.backend.readProfile();
-    if (reply.ok) useAccount.getState().setProfile(reply.value);
+    if (deps) await refreshProfile(deps.backend, useAccount);
   }, []);
+
+  // D80: a rename by David shows the next time Friends opens. (Without a username yet, the gate
+  // reads the profile itself.)
+  const hasUsername = signedIn && username !== null;
+  useFocusEffect(
+    useCallback(() => {
+      if (hasUsername) void onRefreshProfile();
+    }, [hasUsername, onRefreshProfile]),
+  );
 
   return (
     <FriendsGateScreen
       signedIn={signedIn && friends !== null}
       username={username}
       avatarId={avatarId}
+      usernameReset={usernameReset}
       onRefreshProfile={onRefreshProfile}
       onSignUp={() => router.push('/sign-up')}
       onSaveProfile={async (values) => {

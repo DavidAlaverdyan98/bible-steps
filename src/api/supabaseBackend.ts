@@ -49,6 +49,7 @@ const ProfileRowSchema = z.object({
   username: z.string().nullable().default(null),
   avatar_id: z.string().nullable().default(null),
   challenge_push_muted: z.boolean().default(false),
+  username_reset_at: z.string().nullable().default(null),
   consent_learning_data_at: z.string().nullable(),
   terms_version: z.string().nullable(),
   terms_accepted_at: z.string().nullable(),
@@ -168,7 +169,7 @@ export function supabaseBackend(
         const { data, error } = await supabase
           .from('profiles')
           .select(
-            'daily_goal_minutes, ui_language, username, avatar_id, challenge_push_muted, consent_learning_data_at, terms_version, terms_accepted_at, age_confirmed_at',
+            'daily_goal_minutes, ui_language, username, avatar_id, challenge_push_muted, username_reset_at, consent_learning_data_at, terms_version, terms_accepted_at, age_confirmed_at',
           )
           .eq('user_id', user.userId)
           .single();
@@ -182,6 +183,7 @@ export function supabaseBackend(
           username: r.username,
           avatarId: r.avatar_id,
           challengePushMuted: r.challenge_push_muted,
+          usernameReset: r.username_reset_at !== null,
           consentLearningDataAt: r.consent_learning_data_at,
           termsVersion: r.terms_version,
           termsAcceptedAt: r.terms_accepted_at,

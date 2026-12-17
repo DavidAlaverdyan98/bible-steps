@@ -239,7 +239,7 @@ Every table has RLS on. Clients may only `SELECT` their own rows (friends' data 
 
 | Table | Key columns | Step |
 |---|---|---|
-| `profiles` | `user_id` PK, `time_zone`, `time_zone_changed_at`, `daily_goal_minutes`, `ui_language`, `consent_learning_data_at`, `terms_version`, `terms_accepted_at`, `age_confirmed_at`, `created_at`; Step 4 adds `username` (citext, unique), `avatar_id`, `challenge_push_muted` | 2, 4 |
+| `profiles` | `user_id` PK, `time_zone`, `time_zone_changed_at`, `daily_goal_minutes`, `ui_language`, `consent_learning_data_at`, `terms_version`, `terms_accepted_at`, `age_confirmed_at`, `created_at`; Step 4 adds `username` (citext, unique), `avatar_id`, `challenge_push_muted`, `username_reset_at` (set by a rename, D80) | 2, 4 |
 | `lessons_catalog` | `lesson_id` PK, `course_id`, `level`, `position`, `est_minutes`, `exercise_count`, `version`, `status`; Step 3 adds `exercise_ids text[]` (D17, D64) (written only by `catalog:publish`; readable when signed in) | 2, 3 |
 | `course_enrollment` | PK (`user_id`, `course_id`), `added_at`, `active`, `current_lesson_id` | 2 |
 | `lesson_results` | `id`, `user_id`, `client_result_id`, `kind`, `lesson_id`, `course_id`, `started_at`, `finished_at`, `received_at`, `local_date`, `minutes`, `exercise_count`, `mistakes`, `is_repeat`, `status`, `flags text[]`; UNIQUE (`user_id`, `client_result_id`) | 2 |
@@ -254,6 +254,7 @@ Every table has RLS on. Clients may only `SELECT` their own rows (friends' data 
 | `challenge_members` | PK (`challenge_id`, `user_id`), `status` (invited, joined, left), `joined_at`, `invited_at`, `points` (recounted by `sync`, D78) | 4 |
 | `push_tokens` | PK (`user_id`, `token`), `platform`, `updated_at` | 4 |
 | `push_tickets` | `ticket_id` PK, `user_id`, `token`, `created_at`; server-only, kept until the receipt is checked (24 h at most, D79) | 4 |
+| `admin.username_words` | PK (`kind`, `word`): the username word lists, written only by generated migrations. The `admin` schema (also the report views and admin functions) is for the SQL editor only and never exposed to the API (D80) | 4 |
 
 ### Edge Functions
 
