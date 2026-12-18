@@ -57,8 +57,10 @@ export function accountDeps(): AccountDeps | null {
           set: (run, ms) => setTimeout(run, ms),
           clear: (handle) => clearTimeout(handle as ReturnType<typeof setTimeout>),
         },
-        // D78: every sync brings the challenges along; kept in memory only.
-        onChallenges: (list) => useChallenges.getState().loaded(list),
+        // D78: every sync brings the challenges along; kept in memory only. Ignore replies older
+        // than a local leave/join/create so a stale sync never brings back a left challenge.
+        challengesRevision: () => useChallenges.getState().revision,
+        onChallenges: (list, rev) => useChallenges.getState().loaded(list, rev),
       }),
       now,
       today,

@@ -70,10 +70,13 @@ export type ChallengesData = {
   status: 'idle' | 'loading' | 'ready' | 'error';
   error: ChallengesError | null;
   challenges: ChallengeSummary[];
+  /** Incremented on every local change (put/remove/clear) so stale replies are ignored. */
+  revision: number;
 };
 
 export type ChallengesStore = ChallengesData & {
-  loaded: (challenges: ChallengeSummary[]) => void;
+  /** Applies a full list unless a local change happened after `ifRevision` was captured. */
+  loaded: (challenges: ChallengeSummary[], ifRevision?: number) => void;
   loading: () => void;
   failed: (error: ChallengesError) => void;
   /** One challenge changed (created, joined, invited). */
@@ -83,20 +86,32 @@ export type ChallengesStore = ChallengesData & {
   clear: () => void;
 };
 
-const EMPTY: ChallengesData = { status: 'idle', error: null, challenges: [] };
+const EMPTY: ChallengesData = {
+  status: 'idle',
+  error: null,
+  challenges: [],
+  revision: 0,
+};
 
 export function createChallengesStore() {
   return create<ChallengesStore>()((set, get) => ({
     ...EMPTY,
-    loaded: (challenges) => set({ status: 'ready', error: null, challenges }),
+    loaded: (challenges, ifRevision) => {
+      if (ifRevision !== undefined && get().revision !== ifRevision) return;
+      set({ status: 'ready', error: null, challenges });
+    },
     loading: () => set({ status: 'loading' }),
     failed: (error) => set({ status: 'error', error }),
     put: (challenge) => {
       const others = get().challenges.filter((c) => c.id !== challenge.id);
-      set({ challenges: [...others, challenge] });
+      set({ challenges: [...others, challenge], revision: get().revision + 1 });
     },
-    remove: (id) => set({ challenges: get().challenges.filter((c) => c.id !== id) }),
-    clear: () => set(EMPTY),
+    remove: (id) =>
+      set({
+        challenges: get().challenges.filter((c) => c.id !== id),
+        revision: get().revision + 1,
+      }),
+    clear: () => set({ ...EMPTY, revision: get().revision + 1 }),
   }));
 }
 
@@ -106,10 +121,11 @@ export const useChallenges = createChallengesStore();
 type Store = Pick<ReturnType<typeof createChallengesStore>, 'getState'>;
 
 export async function loadChallenges(deps: ChallengesDeps, store: Store = useChallenges) {
+  const rev = store.getState().revision;
   store.getState().loading();
   const reply = await withSession(deps, () => deps.api.list());
   if (!reply.ok) return store.getState().failed(reply.error);
-  store.getState().loaded(reply.value);
+  store.getState().loaded(reply.value, rev);
 }
 
 /** Runs one action that answers with a summary, and keeps it in the list. */

@@ -23,8 +23,10 @@ export type SyncDeps = {
   appVersion: string;
   random: () => number;
   timers: { set: (run: () => void, ms: number) => unknown; clear: (handle: unknown) => void };
+  /** D78: captures the challenges revision before a sync call starts, to ignore stale replies. */
+  challengesRevision?: () => number;
   /** D78: the challenge summaries of each reply, kept in memory only (never in the snapshot). */
-  onChallenges?: (challenges: ChallengeSummary[]) => void;
+  onChallenges?: (challenges: ChallengeSummary[], startedAtRevision?: number) => void;
 };
 
 export type SyncOutcome = Result<SyncReply, ApiError>;
@@ -100,6 +102,7 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
       // Signed out meanwhile (e.g. during a token refresh): send nothing more.
       if (account.getState().userId !== userId) return err({ kind: 'unauthorized' });
       const batch = progress.getState().pendingResults().slice(0, BATCH);
+      const challengesRev = deps.challengesRevision?.();
       const reply = await inTime(
         deps.backend.sync({
           timeZone: deps.timeZone(),
@@ -130,7 +133,7 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
       if (reply.value.review) server.getState().saveReview(reply.value.review);
       const { challenges, ...snapshot } = reply.value.state;
       server.getState().saveSnapshot(snapshot, deps.now().toISOString());
-      if (challenges) deps.onChallenges?.(challenges);
+      if (challenges) deps.onChallenges?.(challenges, challengesRev);
       const left = progress.getState().pendingResults().length;
       // Done, or the server answered without judging them (never loop on that).
       if (left === 0 || left >= before) return reply;

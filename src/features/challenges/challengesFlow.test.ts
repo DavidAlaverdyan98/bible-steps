@@ -96,6 +96,27 @@ describe('the challenges list in memory', () => {
     expect(store.getState().error).toBe('offline');
     expect(store.getState().challenges).toHaveLength(1);
   });
+
+  it('D78: a stale list or sync reply started before a leave never brings the challenge back', async () => {
+    const a = summary({ id: 'a' });
+    const b = summary({ id: 'b' });
+    const store = createChallengesStore();
+    store.getState().loaded([a, b]);
+
+    // Simulate a sync starting before leave, then resolving afterwards with the old list.
+    const startedRev = store.getState().revision;
+    const fake = fakeChallengesApi([a, b]);
+    await leaveChallenge({ api: fake.api, refresh }, 'a', store);
+    expect(store.getState().challenges.map((c) => c.id)).toEqual(['b']);
+
+    store.getState().loaded([a, b], startedRev);
+    expect(store.getState().challenges.map((c) => c.id)).toEqual(['b']);
+
+    // A fresh sync started after the leave applies normally.
+    const nextRev = store.getState().revision;
+    store.getState().loaded([b], nextRev);
+    expect(store.getState().challenges.map((c) => c.id)).toEqual(['b']);
+  });
 });
 
 describe('the preview (R29)', () => {

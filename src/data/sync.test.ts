@@ -424,4 +424,45 @@ describe('challenges in the sync reply (D78)', () => {
     expect(seen).toEqual([['ch-1']]);
     expect(stores.server.getState().snapshot).not.toHaveProperty('challenges');
   });
+
+  it('D78: a sync reply built before a local leave is ignored using the pre-request revision', async () => {
+    const { stores, fake } = await setup();
+    let rev = 0;
+    let current = [summary({ id: 'ch-1' })];
+    let releaseSync!: () => void;
+    const entered = new Promise<void>((resolve) => {
+      const orig = fake.backend.sync;
+      fake.backend.sync = async (request) => {
+        resolve();
+        await new Promise<void>((done) => {
+          releaseSync = done;
+        });
+        const reply = await orig(request);
+        return reply.ok
+          ? ok({ ...reply.value, state: { ...reply.value.state, challenges: [summary({ id: 'ch-1' })] } })
+          : reply;
+      };
+    });
+    const engine = createSyncEngine({
+      backend: fake.backend,
+      stores,
+      now: () => NOW,
+      timeZone: () => 'Asia/Yerevan',
+      appVersion: '1.0.0',
+      random: () => 0.5,
+      timers: manualTimers().timers,
+      challengesRevision: () => rev,
+      onChallenges: (list, startedAt) => {
+        if (startedAt === undefined || startedAt === rev) current = list;
+      },
+    });
+    const inFlight = engine.syncNow();
+    await entered;
+    // User leaves ch-1 locally while the sync request is in flight.
+    current = [];
+    rev += 1;
+    releaseSync();
+    await inFlight;
+    expect(current).toEqual([]);
+  });
 });
