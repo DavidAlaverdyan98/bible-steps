@@ -1,0 +1,104 @@
+{
+  "id": "db-1-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 1,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The first wrong choice",
+  "passageLabel": "The story of the garden of Eden in the book of Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 3,
+    "verses": "1-24"
+  },
+  "estMinutes": 4,
+  "summary": "A cunning serpent persuades the woman that God's warning cannot be trusted, and she and her husband eat the fruit God had told them not to eat. Ashamed, they hide from God and blame others. God names the hard results of what they have done, yet he clothes them before they leave the garden.",
+  "exercises": [
+    {
+      "id": "db-1-02-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the serpent tell the woman would happen if she ate the fruit?",
+      "options": [
+        "Her eyes would be opened and she would be like God, knowing good and evil",
+        "She would fall into a deep sleep",
+        "She would be able to talk with the animals",
+        "Nothing at all would happen"
+      ],
+      "answer": 0,
+      "explain": "The serpent said she would not die, but that her eyes would be opened and she would be like God, knowing good and evil."
+    },
+    {
+      "id": "db-1-02-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The serpent speaks to the woman",
+        "The woman eats and gives some to her husband",
+        "They sew fig leaves together to cover themselves",
+        "They hide among the trees",
+        "God calls out to the man",
+        "God makes clothes of skin for them"
+      ],
+      "explain": "The story moves from temptation to shame and hiding, then to God's questions, and ends with God's care as they leave the garden."
+    },
+    {
+      "id": "db-1-02-e3",
+      "type": "match_pairs",
+      "prompt": "Match each one with what they said.",
+      "pairs": [
+        {
+          "left": "God",
+          "right": "Asked the man where he was"
+        },
+        {
+          "left": "The man",
+          "right": "Said the woman gave him the fruit"
+        },
+        {
+          "left": "The woman",
+          "right": "Said the serpent deceived her"
+        }
+      ],
+      "explain": "When God asked what had happened, the man pointed to the woman and the woman pointed to the serpent."
+    },
+    {
+      "id": "db-1-02-e4",
+      "type": "true_false",
+      "statement": "Before sending them out of the garden, God made clothes of skin for the man and the woman.",
+      "answer": true,
+      "explain": "Even after naming the consequences, God himself made clothes for them and dressed them."
+    },
+    {
+      "id": "db-1-02-e5",
+      "type": "multiple_choice",
+      "prompt": "What guarded the way to the tree of life?",
+      "options": [
+        "Cherubim and a flaming sword",
+        "A high stone wall",
+        "A deep river",
+        "Two lions"
+      ],
+      "answer": 0,
+      "explain": "After the man and woman left, God placed cherubim and a flaming, turning sword east of the garden to guard the way to the tree of life."
+    },
+    {
+      "id": "db-1-02-e6",
+      "type": "fill_gap",
+      "text": "The man named his wife ___, because she would become the mother of all the living.",
+      "options": [
+        "Eve",
+        "Sarah",
+        "Mary"
+      ],
+      "answer": 0,
+      "explain": "Genesis links the name Eve with life: she would be the mother of all the living."
+    }
+  ],
+  "reflection": "The man and the woman hid when they heard God in the garden. What helps you come to God honestly instead of hiding?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": []
+  }
+}

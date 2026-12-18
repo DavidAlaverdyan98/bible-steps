@@ -97,7 +97,7 @@ describe('content loader', () => {
 
   it('R22: the bundled level 1 loads, with the five Simple Bible lessons in development', () => {
     const courses = getCourses();
-    expect(courses.ok && courses.value.map((c) => c.id)).toEqual(['simple-bible']);
+    expect(courses.ok && courses.value.map((c) => c.id)).toEqual(['simple-bible', 'deeper-bible']);
     const r = getLessons('simple-bible', 'en', 'development');
     expect(r.ok && r.value.map((e) => e.lesson.id)).toEqual(['sb-1-01', 'sb-1-02', 'sb-1-03', 'sb-1-04', 'sb-1-05']);
   });

@@ -1,0 +1,97 @@
+{
+  "id": "sb-2-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 2,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Five loaves and two fish",
+  "passageLabel": "Jesus feeds a great crowd, in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 6,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "A huge crowd comes to Jesus on a hillside by the Sea of Galilee, and there is no food for them. Andrew points out a boy who has five small barley loaves and two fish, and Jesus gives thanks and shares them out until everyone has eaten as much as they want. The pieces left over fill twelve baskets.",
+  "exercises": [
+    {
+      "id": "sb-2-03-e1",
+      "type": "multiple_choice",
+      "prompt": "Which disciple did Jesus ask where they could buy bread for the crowd?",
+      "options": [
+        "Philip",
+        "Peter",
+        "John",
+        "Thomas"
+      ],
+      "answer": 0,
+      "explain": "Jesus asked Philip, to test him, though Jesus already knew what he was going to do."
+    },
+    {
+      "id": "sb-2-03-e2",
+      "type": "match_pairs",
+      "prompt": "Match each person with what they did.",
+      "pairs": [
+        {
+          "left": "Philip",
+          "right": "Said even a large sum would not buy enough bread"
+        },
+        {
+          "left": "Andrew",
+          "right": "Pointed out a boy with loaves and fish"
+        },
+        {
+          "left": "Jesus",
+          "right": "Gave thanks and shared out the food"
+        }
+      ],
+      "explain": "Philip counted the cost, Andrew noticed the little there was, and Jesus made it enough for everyone."
+    },
+    {
+      "id": "sb-2-03-e3",
+      "type": "true_false",
+      "statement": "Jesus had the people sit down on the grass before the food was shared.",
+      "answer": true,
+      "explain": "There was plenty of grass there, and the people sat down, about five thousand men."
+    },
+    {
+      "id": "sb-2-03-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus do before sharing out the loaves?",
+      "options": [
+        "He gave thanks",
+        "He asked the crowd to pay",
+        "He sent the disciples to buy more",
+        "He waited until evening"
+      ],
+      "answer": 0,
+      "explain": "Jesus took the loaves, gave thanks and handed them out to the people, and he did the same with the fish."
+    },
+    {
+      "id": "sb-2-03-e5",
+      "type": "fill_gap",
+      "text": "After everyone had eaten, the disciples gathered the leftovers and filled ___ baskets.",
+      "options": [
+        "twelve",
+        "two",
+        "five"
+      ],
+      "answer": 0,
+      "explain": "Jesus told them to gather the pieces so that nothing would be wasted, and they filled twelve baskets."
+    },
+    {
+      "id": "sb-2-03-e6",
+      "type": "true_false",
+      "statement": "When the people saw this sign, they said nothing and went home.",
+      "answer": false,
+      "explain": "The people said that Jesus must truly be the Prophet who was to come into the world."
+    }
+  ],
+  "reflection": "One boy's five loaves and two fish became enough for thousands. What small thing could you offer God today?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": []
+  }
+}

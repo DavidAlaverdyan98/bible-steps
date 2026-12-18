@@ -1,0 +1,90 @@
+{
+  "id": "sb-2-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 2,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Up a tree in Jericho",
+  "passageLabel": "Jesus and Zacchaeus in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 19,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Zacchaeus, a rich chief tax collector in Jericho, is too short to see Jesus over the crowd, so he climbs a tree. Jesus stops, calls him by name and says he will stay at his house, and the crowd grumbles. Zacchaeus promises to give half of what he owns to the poor and to pay back four times over anyone he has cheated.",
+  "exercises": [
+    {
+      "id": "sb-2-05-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did Zacchaeus climb a tree?",
+      "options": [
+        "He was short and could not see Jesus over the crowd",
+        "He was hiding from the tax officials",
+        "He wanted to pick fruit",
+        "He was looking for his house"
+      ],
+      "answer": 0,
+      "explain": "He wanted to see who Jesus was, but the crowd was in the way, so he ran ahead and climbed a sycamore-fig tree."
+    },
+    {
+      "id": "sb-2-05-e2",
+      "type": "true_false",
+      "statement": "Jesus walked past the tree without noticing Zacchaeus.",
+      "answer": false,
+      "explain": "Jesus stopped, looked up, called Zacchaeus by name and told him to come down."
+    },
+    {
+      "id": "sb-2-05-e3",
+      "type": "multiple_choice",
+      "prompt": "Where did Jesus say he would stay that day?",
+      "options": [
+        "At Zacchaeus's house",
+        "In the synagogue",
+        "With the priests",
+        "Outside the town"
+      ],
+      "answer": 0,
+      "explain": "Jesus told Zacchaeus to hurry down because he must stay at his house that day, and Zacchaeus welcomed him gladly."
+    },
+    {
+      "id": "sb-2-05-e4",
+      "type": "true_false",
+      "statement": "The people in the crowd were glad that Jesus chose Zacchaeus's house.",
+      "answer": false,
+      "explain": "They grumbled that Jesus had gone to be the guest of a sinner."
+    },
+    {
+      "id": "sb-2-05-e5",
+      "type": "fill_gap",
+      "text": "Zacchaeus promised to give ___ of his possessions to the poor.",
+      "options": [
+        "half",
+        "a quarter",
+        "a tenth"
+      ],
+      "answer": 0,
+      "explain": "Zacchaeus stood up and promised half his possessions to the poor, and to pay back four times over anyone he had cheated."
+    },
+    {
+      "id": "sb-2-05-e6",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say he had come to do?",
+      "options": [
+        "To seek and to save the lost",
+        "To collect taxes fairly",
+        "To find the richest people",
+        "To rebuild the temple"
+      ],
+      "answer": 0,
+      "explain": "Jesus said that salvation had come to this house, because the Son of Man came to seek and to save the lost."
+    }
+  ],
+  "reflection": "Jesus noticed Zacchaeus when others only grumbled about him. Who around you might need to be noticed?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -34,8 +34,8 @@ Accounts are for people aged 16 and over until a legal check sets the real minim
 
 | Course | Code | For | Status |
 |---|---|---|---|
-| Simple Bible | `sb` | the best-known stories, for anyone starting out | level 1: five English drafts |
-| Deeper Bible | `db` | books, themes and background, for people who know the stories | planned (Step 3) |
+| Simple Bible | `sb` | the best-known stories, for anyone starting out | levels 1–2: five drafts each, in hy and en |
+| Deeper Bible | `db` | books, themes and background, for people who know the stories | level 1 (Genesis): five drafts, in hy and en |
 | Apologetics | `ap` | common questions about faith and how Christians answer them | planned (Step 3) |
 
 Every course is open: none requires finishing another (R3). A course has levels, a level has lessons,

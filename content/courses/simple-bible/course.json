@@ -17,6 +17,17 @@
         "hy": "Հիսուսի կյանքը",
         "en": "The life of Jesus"
       }
+    },
+    {
+      "level": 2,
+      "title": {
+        "hy": "Հիսուսն ուսուցանում և բժշկում է",
+        "en": "Jesus teaches and heals"
+      },
+      "about": {
+        "hy": "Հիսուսի բժշկություններն ու հրաշքները, Նրա պատմած առակները և մարդիկ, որոնց Նա հանդիպեց։",
+        "en": "Healings, miracles, stories Jesus told and people he met."
+      }
     }
   ]
 }

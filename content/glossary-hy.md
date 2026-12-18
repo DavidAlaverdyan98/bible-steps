@@ -32,6 +32,28 @@ the most widely understood one and note the others.
 | the Lord's Prayer | «Հայր մեր» աղոթքը | |
 | church | եկեղեցի | |
 | neighbour | մերձավոր | as in the Good Samaritan story |
+| Genesis (the book) | Ծննդոց (Ծննդոց գիրքը) | Deeper Bible level 1; AI draft, to check |
+| Adam, Eve | Ադամ, Եվա | AI draft, to check |
+| serpent | օձ | AI draft, to check |
+| cherubim | քերովբեներ | AI draft, to check |
+| the tree of life | կենաց ծառը | AI draft, to check |
+| Noah, the ark, the flood | Նոյ, տապան, ջրհեղեղ | AI draft, to check |
+| the mountains of Ararat | Արարատի լեռները | AI draft, to check |
+| raven, dove | ագռավ, աղավնի | AI draft, to check |
+| altar | զոհասեղան | AI draft, to check |
+| Abram, Sarai, Lot | Աբրամ, Սարա, Ղովտ | Sarai is «Սարա», Sarah later «Սառա»: check the reviewers' Bible; AI draft |
+| Harran, Canaan, Shechem, Bethel | Խառան, Քանան, Սյուքեմ, Բեթել | AI draft, to check |
+| Jacob | Հակոբ | AI draft, to check |
+| Capernaum | Կափառնաում | AI draft, to check |
+| paralysed man | անդամալույծ | AI draft, to check |
+| mat (stretcher) | մահիճ | AI draft, to check |
+| teachers of the law | դպիրներ | AI draft, to check |
+| Philip, Andrew | Փիլիպպոս, Անդրեաս | AI draft, to check |
+| the parable of the lost son | Անառակ որդու առակը | AI draft, to check |
+| Zacchaeus, Jericho | Զակքեոս, Երիքով | AI draft, to check |
+| tax collector | մաքսավոր | AI draft, to check |
+| sycamore-fig tree | ժանտաթզենի | AI draft, to check |
+| the Son of Man | Մարդու Որդին | AI draft, to check |
 
 ## App words
 

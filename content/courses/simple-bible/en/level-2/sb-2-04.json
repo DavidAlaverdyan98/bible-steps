@@ -1,0 +1,90 @@
+{
+  "id": "sb-2-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 2,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The son who came home",
+  "passageLabel": "The parable of the lost son in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 15,
+    "verses": "11-32"
+  },
+  "estMinutes": 5,
+  "summary": "A younger son takes his share of his father's wealth, wastes it far from home and ends up feeding pigs. When he comes back hoping to be taken on as a servant, his father runs to meet him and holds a feast. The older brother is angry, and the father goes out to plead with him too.",
+  "exercises": [
+    {
+      "id": "sb-2-04-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the younger son ask his father for?",
+      "options": [
+        "His share of the family wealth",
+        "A job on the farm",
+        "Permission to marry",
+        "A new house"
+      ],
+      "answer": 0,
+      "explain": "He asked his father for his share of the property, and soon after he left for a distant country."
+    },
+    {
+      "id": "sb-2-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The younger son leaves for a far country",
+        "He spends everything he has",
+        "He takes a job feeding pigs",
+        "He decides to go home",
+        "His father runs to meet him"
+      ],
+      "explain": "After the son's long fall, the father's welcome comes as a surprise."
+    },
+    {
+      "id": "sb-2-04-e3",
+      "type": "true_false",
+      "statement": "The father waited until his son had apologised before welcoming him.",
+      "answer": false,
+      "explain": "The father saw him while he was still far off, ran to him and embraced him before the son had said a word."
+    },
+    {
+      "id": "sb-2-04-e4",
+      "type": "multiple_choice",
+      "prompt": "What did the father give his son when he came home?",
+      "options": [
+        "The best robe, a ring and sandals",
+        "A servant's clothes",
+        "A bag of money so he could leave again",
+        "Nothing until he had worked for it"
+      ],
+      "answer": 0,
+      "explain": "The father had his servants bring the best robe, a ring for his finger and sandals for his feet, and prepare a feast."
+    },
+    {
+      "id": "sb-2-04-e5",
+      "type": "true_false",
+      "statement": "The older brother gladly joined the celebration.",
+      "answer": false,
+      "explain": "The older brother was angry and would not go in, so his father came out and pleaded with him."
+    },
+    {
+      "id": "sb-2-04-e6",
+      "type": "fill_gap",
+      "text": "The father said his son had been lost and now was ___.",
+      "options": [
+        "found",
+        "forgotten",
+        "punished"
+      ],
+      "answer": 0,
+      "explain": "The father celebrated because his son had been lost and was found, as if he had been dead and had come back to life."
+    }
+  ],
+  "reflection": "The father ran to meet his son. How does this story help you picture the way God welcomes you?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": []
+  }
+}

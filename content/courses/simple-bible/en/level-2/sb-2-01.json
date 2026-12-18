@@ -1,0 +1,91 @@
+{
+  "id": "sb-2-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 2,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Through the roof",
+  "passageLabel": "The healing of a paralysed man in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 2,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "So many people crowd into a house in Capernaum to hear Jesus that there is no room even at the door. Four men carry a paralysed man up, open the roof and lower him down in front of Jesus. Jesus forgives the man's sins, then tells him to get up and walk, and everyone is amazed.",
+  "exercises": [
+    {
+      "id": "sb-2-01-e1",
+      "type": "multiple_choice",
+      "prompt": "Why couldn't the men carry the paralysed man in through the door?",
+      "options": [
+        "The crowd was too big",
+        "The door was locked",
+        "Jesus had told them to wait",
+        "It was the Sabbath"
+      ],
+      "answer": 0,
+      "explain": "So many had gathered to hear Jesus that there was no room left, not even outside the door."
+    },
+    {
+      "id": "sb-2-01-e2",
+      "type": "true_false",
+      "statement": "The men made an opening in the roof and lowered the man down on his mat.",
+      "answer": true,
+      "explain": "They dug through the roof above Jesus and let down the mat with the man lying on it."
+    },
+    {
+      "id": "sb-2-01-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say first to the paralysed man?",
+      "options": [
+        "That his sins were forgiven",
+        "That he should go to the temple",
+        "That he should wait until the crowd left",
+        "That he should thank his friends"
+      ],
+      "answer": 0,
+      "explain": "When Jesus saw their faith, the first thing he told the man was that his sins were forgiven."
+    },
+    {
+      "id": "sb-2-01-e4",
+      "type": "true_false",
+      "statement": "Some teachers of the law thought that only God can forgive sins.",
+      "answer": true,
+      "explain": "They said to themselves that only God can forgive sins, and Jesus knew what they were thinking."
+    },
+    {
+      "id": "sb-2-01-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Crowds fill the house to hear Jesus",
+        "Four men open the roof",
+        "Jesus tells the man his sins are forgiven",
+        "Jesus tells the man to get up and go home",
+        "The man walks out carrying his mat"
+      ],
+      "explain": "Mark shows the forgiveness first and then the healing, so that everyone could see Jesus had authority to forgive."
+    },
+    {
+      "id": "sb-2-01-e6",
+      "type": "multiple_choice",
+      "prompt": "How did the crowd respond when the man walked out?",
+      "options": [
+        "They were amazed and praised God",
+        "They asked Jesus to leave the town",
+        "They argued about the roof",
+        "They said nothing at all"
+      ],
+      "answer": 0,
+      "explain": "Everyone was amazed and praised God, saying they had never seen anything like it."
+    }
+  ],
+  "reflection": "Four people carried a man to Jesus when he could not come by himself. Who could you help, or pray for, this week?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": []
+  }
+}

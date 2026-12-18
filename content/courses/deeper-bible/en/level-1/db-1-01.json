@@ -1,0 +1,91 @@
+{
+  "id": "db-1-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 1,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A world God calls good",
+  "passageLabel": "The creation of the world in the book of Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 1,
+    "verses": "1-31"
+  },
+  "estMinutes": 4,
+  "summary": "Genesis opens with God bringing order to a dark and empty deep, day by day: light, sky, land and plants, the lights in the sky, creatures of sea and air, then animals and people. Again and again God sees that what he has made is good, and he creates human beings, male and female, in his own image.",
+  "exercises": [
+    {
+      "id": "db-1-01-e1",
+      "type": "multiple_choice",
+      "prompt": "What does God create on the first day?",
+      "options": [
+        "Light",
+        "The sun",
+        "The animals",
+        "A garden"
+      ],
+      "answer": 0,
+      "explain": "The first thing God speaks into being is light; he separates it from the darkness and calls them day and night."
+    },
+    {
+      "id": "db-1-01-e2",
+      "type": "order_events",
+      "prompt": "Put the days of creation in order.",
+      "items": [
+        "Light",
+        "The sky between the waters",
+        "Dry land and plants",
+        "Sun, moon and stars",
+        "Sea creatures and birds",
+        "Land animals and people"
+      ],
+      "explain": "Genesis first makes light and space, then fills them, and people come last, on the sixth day."
+    },
+    {
+      "id": "db-1-01-e3",
+      "type": "true_false",
+      "statement": "In this account, plants appear before the sun.",
+      "answer": true,
+      "explain": "Plants and trees come on the third day, and the sun, moon and stars on the fourth."
+    },
+    {
+      "id": "db-1-01-e4",
+      "type": "fill_gap",
+      "text": "God created human beings in his own ___.",
+      "options": [
+        "image",
+        "house",
+        "dream"
+      ],
+      "answer": 0,
+      "explain": "Of all the creatures, only people are said to be made in God's image, and God blesses them and entrusts the earth to them."
+    },
+    {
+      "id": "db-1-01-e5",
+      "type": "multiple_choice",
+      "prompt": "At the end of the sixth day, God looks at everything he has made. What does he see?",
+      "options": [
+        "That it is very good",
+        "That it is not finished yet",
+        "That it must be made again",
+        "That it is too large to care for"
+      ],
+      "answer": 0,
+      "explain": "Each day God sees that his work is good; after making people, he looks at everything and sees that it is very good."
+    },
+    {
+      "id": "db-1-01-e6",
+      "type": "true_false",
+      "statement": "In this account, God makes people both male and female.",
+      "answer": true,
+      "explain": "Genesis says God created people in his image, male and female, and blessed them."
+    }
+  ],
+  "reflection": "Genesis keeps repeating that what God made is good. How might that change the way you look at the world around you today?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": []
+  }
+}

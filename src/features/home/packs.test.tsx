@@ -16,19 +16,20 @@ jest.mock('@/config/env', () => ({
   env: { contentChannel: 'development', feedbackUrl: undefined },
 }));
 
+// Deeper Bible has one level in course.json, so its level 2 is known only from the manifest.
 const level2: ManifestEntry = {
-  course: 'simple-bible',
+  course: 'deeper-bible',
   lang: 'en',
   level: 2,
   version: 1,
   sha256: 'a'.repeat(64),
-  path: 'packs/simple-bible/en/level-2-aaaaaaaaaaaaaaaa.json',
+  path: 'packs/deeper-bible/en/level-2-aaaaaaaaaaaaaaaa.json',
   lessons: 1,
   bytes: 100,
   title: { hy: 'Երկրորդ մակարդակ', en: 'A made-up second level' },
 };
 const lesson = LessonSchema.parse(
-  fakeLesson({ id: 'sb-2-01', course: 'simple-bible', level: 2, title: 'A made-up lesson two' }),
+  fakeLesson({ id: 'db-2-01', course: 'deeper-bible', level: 2, title: 'A made-up lesson two' }),
 );
 
 const home = () =>
@@ -45,7 +46,7 @@ describe('downloaded levels on the path (R22)', () => {
       ...DEFAULT_SETTINGS,
       onboardingDone: true,
       activeCourses: [
-        { courseId: 'simple-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
+        { courseId: 'deeper-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
       ],
     });
   });

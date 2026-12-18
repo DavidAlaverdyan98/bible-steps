@@ -1,0 +1,22 @@
+{
+  "id": "deeper-bible",
+  "code": "db",
+  "title": {
+    "hy": "Խորացված Աստվածաշունչ",
+    "en": "Deeper Bible"
+  },
+  "description": {
+    "hy": "Աստվածաշնչի գրքերը, թեմաներն ու պատմական համատեքստը՝ նրանց համար, ովքեր արդեն գիտեն հիմնական պատմությունները։",
+    "en": "Books, themes and background of the Bible, for people who already know the stories."
+  },
+  "order": 2,
+  "levels": [
+    {
+      "level": 1,
+      "title": {
+        "hy": "Սկիզբները Ծննդոց գրքում",
+        "en": "Beginnings in Genesis"
+      }
+    }
+  ]
+}

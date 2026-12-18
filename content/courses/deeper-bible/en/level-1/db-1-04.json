@@ -1,0 +1,101 @@
+{
+  "id": "db-1-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 1,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Abram sets out",
+  "passageLabel": "The call of Abram in the book of Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 12,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "God tells Abram to leave his country and his father's household for a land God will show him, and promises to bless him and, through him, all the peoples of the earth. Abram sets out with his wife Sarai, his nephew Lot and all they own. In the land of Canaan, wherever he stops, he builds an altar and calls on the name of the Lord.",
+  "exercises": [
+    {
+      "id": "db-1-04-e1",
+      "type": "multiple_choice",
+      "prompt": "What did God ask Abram to do?",
+      "options": [
+        "Leave his country and family for a land God would show him",
+        "Build a great city in Harran",
+        "Become king over his people",
+        "Stay where he was and wait"
+      ],
+      "answer": 0,
+      "explain": "God called Abram to leave everything familiar before he knew where he was going, trusting God to show him the way."
+    },
+    {
+      "id": "db-1-04-e2",
+      "type": "match_pairs",
+      "prompt": "Match each name with who or what it is.",
+      "pairs": [
+        {
+          "left": "Sarai",
+          "right": "Abram's wife"
+        },
+        {
+          "left": "Lot",
+          "right": "Abram's nephew"
+        },
+        {
+          "left": "Harran",
+          "right": "The place Abram set out from"
+        },
+        {
+          "left": "Canaan",
+          "right": "The land Abram travelled to"
+        }
+      ],
+      "explain": "Abram did not travel alone: his household went with him from Harran into Canaan."
+    },
+    {
+      "id": "db-1-04-e3",
+      "type": "true_false",
+      "statement": "Abram was a young man when he left Harran.",
+      "answer": false,
+      "explain": "Genesis says Abram was seventy-five years old when he set out, so God's call came late in his life."
+    },
+    {
+      "id": "db-1-04-e4",
+      "type": "fill_gap",
+      "text": "God promised that all the peoples of the earth would be ___ through Abram.",
+      "options": [
+        "blessed",
+        "judged",
+        "counted"
+      ],
+      "answer": 0,
+      "explain": "God's promise reached far beyond one family: through Abram, blessing would come to every people."
+    },
+    {
+      "id": "db-1-04-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Abram do at the places where he stopped in Canaan?",
+      "options": [
+        "He built altars to the Lord",
+        "He built walls around towns",
+        "He dug deep wells",
+        "He fought the people who lived there"
+      ],
+      "answer": 0,
+      "explain": "At Shechem and again near Bethel, Abram built an altar, marking the land God had promised with worship."
+    },
+    {
+      "id": "db-1-04-e6",
+      "type": "true_false",
+      "statement": "When Abram arrived, nobody was living in the land of Canaan.",
+      "answer": false,
+      "explain": "Genesis notes that the Canaanites were living in the land at that time, and still God promised it to Abram's descendants."
+    }
+  ],
+  "reflection": "Abram set out without knowing exactly where he was going. What is one small step of trust you could take this week?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": []
+  }
+}

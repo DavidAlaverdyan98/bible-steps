@@ -1,0 +1,90 @@
+{
+  "id": "sb-2-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 2,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Calm after the storm",
+  "passageLabel": "Jesus calms the storm, in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 4,
+    "verses": "35-41"
+  },
+  "estMinutes": 4,
+  "summary": "One evening Jesus and his disciples cross the lake by boat, and a fierce storm blows up while Jesus is asleep. The frightened disciples wake him, and he calms the wind and the waves with a word. Then he asks them why they are so afraid, and they wonder who he can be.",
+  "exercises": [
+    {
+      "id": "sb-2-02-e1",
+      "type": "multiple_choice",
+      "prompt": "What was Jesus doing when the storm hit?",
+      "options": [
+        "Sleeping on a cushion at the back of the boat",
+        "Rowing with the disciples",
+        "Praying on the shore",
+        "Fishing with a net"
+      ],
+      "answer": 0,
+      "explain": "Mark says Jesus was asleep at the back of the boat with his head on a cushion, while the waves broke over the boat."
+    },
+    {
+      "id": "sb-2-02-e2",
+      "type": "true_false",
+      "statement": "Jesus was alone in the boat when the storm began.",
+      "answer": false,
+      "explain": "The disciples were in the boat with him, and other boats were with them too."
+    },
+    {
+      "id": "sb-2-02-e3",
+      "type": "multiple_choice",
+      "prompt": "What did the disciples ask when they woke Jesus?",
+      "options": [
+        "Whether he cared that they were about to drown",
+        "Whether they should turn back",
+        "Where they should bring the boat ashore",
+        "Whether he was hungry"
+      ],
+      "answer": 0,
+      "explain": "In their fear they asked Jesus whether he did not care that they were perishing."
+    },
+    {
+      "id": "sb-2-02-e4",
+      "type": "fill_gap",
+      "text": "Jesus spoke to the wind and the waves, and there was a great ___.",
+      "options": [
+        "calm",
+        "flood",
+        "noise"
+      ],
+      "answer": 0,
+      "explain": "At his word the wind died down and the lake became completely calm."
+    },
+    {
+      "id": "sb-2-02-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus ask the disciples after the storm?",
+      "options": [
+        "Why they were so afraid and still had no faith",
+        "Why they had not rowed harder",
+        "Why they had woken him up",
+        "Why they had brought so few boats"
+      ],
+      "answer": 0,
+      "explain": "Jesus asked why they were so afraid, and whether they still had no faith."
+    },
+    {
+      "id": "sb-2-02-e6",
+      "type": "true_false",
+      "statement": "After the storm, the disciples were filled with awe and asked each other who Jesus could be.",
+      "answer": true,
+      "explain": "Mark says they were terrified and asked one another who this was, that even the wind and the sea obeyed him."
+    }
+  ],
+  "reflection": "The disciples were afraid even with Jesus in the boat. What storm in your life would you like to bring to him today?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": []
+  }
+}

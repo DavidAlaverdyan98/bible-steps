@@ -1,0 +1,91 @@
+{
+  "id": "db-1-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 1,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The ark comes to rest on Ararat",
+  "passageLabel": "The end of the flood in the book of Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 8,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "God remembers Noah, and the waters slowly go down until the ark comes to rest on the mountains of Ararat. Noah sends out a raven and then a dove, and when the dove returns with an olive leaf he knows the earth is drying. When God tells him to leave the ark, Noah builds an altar, and God promises that the seasons will not stop while the earth lasts.",
+  "exercises": [
+    {
+      "id": "db-1-03-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did the ark come to rest?",
+      "options": [
+        "On the mountains of Ararat",
+        "On Mount Sinai",
+        "On the hills around Jerusalem",
+        "On an island in the sea"
+      ],
+      "answer": 0,
+      "explain": "Genesis says the ark came to rest on the mountains of Ararat, a name very dear to Armenians."
+    },
+    {
+      "id": "db-1-03-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The ark comes to rest on the mountains",
+        "Noah sends out a raven",
+        "The dove finds no place to rest and comes back",
+        "The dove returns with an olive leaf",
+        "The dove does not come back",
+        "Noah builds an altar"
+      ],
+      "explain": "Noah waited and tested the land step by step, and he left the ark only when God told him to."
+    },
+    {
+      "id": "db-1-03-e3",
+      "type": "fill_gap",
+      "text": "Noah knew the waters were going down when the dove came back with a fresh ___ leaf.",
+      "options": [
+        "olive",
+        "oak",
+        "apple"
+      ],
+      "answer": 0,
+      "explain": "The fresh olive leaf showed that trees were growing above the water again."
+    },
+    {
+      "id": "db-1-03-e4",
+      "type": "true_false",
+      "statement": "Noah left the ark as soon as he saw dry ground, without waiting for God.",
+      "answer": false,
+      "explain": "Even after he saw the ground drying, Noah stayed in the ark until God told him to come out with his family and the animals."
+    },
+    {
+      "id": "db-1-03-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Noah do after he came out of the ark?",
+      "options": [
+        "He built an altar and made offerings to God",
+        "He built a tall tower",
+        "He sailed off to look for other people",
+        "He went back into the ark to sleep"
+      ],
+      "answer": 0,
+      "explain": "Noah's first act on dry land was worship: he built an altar and offered sacrifices to God."
+    },
+    {
+      "id": "db-1-03-e6",
+      "type": "true_false",
+      "statement": "God promised that seedtime and harvest, summer and winter, day and night would not stop as long as the earth lasts.",
+      "answer": true,
+      "explain": "After Noah's offering, God promised never again to curse the ground because of people, and to keep the seasons turning."
+    }
+  ],
+  "reflection": "Noah waited a long time, step by step, before leaving the ark. What are you waiting for in your life, and how could you wait with trust?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": []
+  }
+}
