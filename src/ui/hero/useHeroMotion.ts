@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import {
   cancelAnimation,
   Easing,
+  ReduceMotion,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
@@ -85,8 +86,8 @@ export function useHeroMotion(
       );
       squash.set(
         withSequence(
-          withDelay(m.hop, withTiming(0.94, { duration: 80 })),
-          withTiming(1, { duration: 140 }),
+          withDelay(m.hop, withTiming(0.94, { duration: m.landSquash })),
+          withTiming(1, { duration: m.landRecover }),
         ),
       );
     };
@@ -146,13 +147,13 @@ export function useHeroMotion(
         );
         flameMood.set(
           withSequence(
-            withTiming(MOOD_FLAME.oops.scale, { duration: 150 }),
+            withTiming(MOOD_FLAME.oops.scale, { duration: m.oopsDip }),
             withDelay(m.flare / 2, withSpring(1, springs.hero)),
           ),
         );
         lean.set(
           withSequence(
-            withTiming(MOOD_FLAME.oops.lean, { duration: 150 }),
+            withTiming(MOOD_FLAME.oops.lean, { duration: m.oopsDip }),
             withDelay(m.flare / 2, withSpring(0, springs.hero)),
           ),
         );
@@ -212,7 +213,7 @@ export function useHeroMotion(
     if (fromH === null) return;
     if (still) {
       swap.set(0);
-      swap.set(withTiming(1, { duration: m.crossFade * 2 }));
+      swap.set(withTiming(1, { duration: m.crossFade * 2, reduceMotion: ReduceMotion.Never }));
     } else {
       growth.set(fromH / toH);
       growth.set(withSpring(1, springs.hero));

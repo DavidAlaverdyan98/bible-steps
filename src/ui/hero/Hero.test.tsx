@@ -1,17 +1,26 @@
 import { render, screen } from '@testing-library/react-native';
 import type { ComponentProps } from 'react';
 import { StyleSheet } from 'react-native';
-import { useReducedMotion } from 'react-native-reanimated';
+import { ReduceMotion, useReducedMotion, withTiming } from 'react-native-reanimated';
 
+import { heroMotion } from '../tokens';
 import { flameHeight } from './flame';
 import { Hero } from './Hero';
 import { HeroStreakProvider, resetHeroFlameMemory } from './HeroStreak';
 
-jest.mock('react-native-reanimated', () => ({
-  __esModule: true,
-  ...jest.requireActual('react-native-reanimated'),
-  useReducedMotion: jest.fn(() => false),
-}));
+jest.mock('react-native-reanimated', () => {
+  const actual = jest.requireActual<typeof import('react-native-reanimated')>(
+    'react-native-reanimated',
+  );
+  return {
+    __esModule: true,
+    ...actual,
+    useReducedMotion: jest.fn(() => false),
+    withTiming: jest.fn((...args: Parameters<typeof actual.withTiming>) =>
+      actual.withTiming(...args),
+    ),
+  };
+});
 const reduceMotion = (on: boolean) => jest.mocked(useReducedMotion).mockReturnValue(on);
 
 const hidden = { includeHiddenElements: true } as const;
@@ -84,9 +93,14 @@ describe('the App lamp (D36, HERO-SPEC)', () => {
 
   it('D36: with reduce motion the flame change is shown too (a fade, not a spring)', async () => {
     reduceMotion(true);
+    jest.mocked(withTiming).mockClear();
     const view = await render(withStreak(2, { mood: 'happy' }));
     await view.rerender(withStreak(3, { mood: 'happy' }));
     expect(screen.getByTestId(flameId(2, 3), hidden)).toBeOnTheScreen();
+    expect(withTiming).toHaveBeenCalledWith(1, {
+      duration: heroMotion.crossFade * 2,
+      reduceMotion: ReduceMotion.Never,
+    });
   });
 
   it('D36: with reduce motion each mood is a still pose with its parts', async () => {
