@@ -1,6 +1,13 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import {
+  Linking,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type HostInstance,
+} from 'react-native';
 
 import { reminderTimeOptions } from '@/domain/reminders.ts';
 import { formatTime } from '@/i18n/format';
@@ -26,6 +33,7 @@ export function ReminderSettings() {
   const reminders = useSettings((s) => s.reminders);
   const { permission, refresh } = useNotificationPermission();
   const [choosing, setChoosing] = useState(false);
+  const closeRef = useRef<HostInstance>(null);
   const { height } = useWindowDimensions();
 
   const turn = (on: boolean) => {
@@ -65,7 +73,7 @@ export function ReminderSettings() {
         />
       ) : null}
 
-      <Sheet visible={choosing} onRequestClose={() => setChoosing(false)}>
+      <Sheet visible={choosing} onRequestClose={() => setChoosing(false)} focusRef={closeRef}>
         <Text variant="heading" accessibilityRole="header">
           {t('me.reminderTime')}
         </Text>
@@ -90,6 +98,13 @@ export function ReminderSettings() {
             ))}
           </View>
         </ScrollView>
+        <Button
+          ref={closeRef}
+          label={t('common.close')}
+          variant="ghost"
+          onPress={() => setChoosing(false)}
+          fullWidth
+        />
       </Sheet>
     </View>
   );

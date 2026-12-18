@@ -134,4 +134,16 @@ describe('Me → Reminders (S10, R21)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Open settings' }));
     expect(open).toHaveBeenCalled();
   });
+
+  it('AGENTS #8: reminder time sheet has an explicit Close button', async () => {
+    useSettings.setState({
+      ...DEFAULT_SETTINGS,
+      reminders: { enabled: true, time: '19:00', asked: true },
+    });
+    mockPermission.mockResolvedValue('granted');
+    await render(<ReminderSettings />);
+    await fireEvent.press(screen.getByRole('button', { name: /^Reminder time, 7:00\sPM$/ }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('radio', { name: /^7:30\sAM,/ })).toBeNull();
+  });
 });

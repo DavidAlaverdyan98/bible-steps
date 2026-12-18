@@ -78,7 +78,10 @@ export function MeScreen({
   const [syncing, setSyncing] = useState(false);
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
-  const cancelRef = useRef<HostInstance>(null);
+  const langCloseRef = useRef<HostInstance>(null);
+  const goalCloseRef = useRef<HostInstance>(null);
+  const resetCancelRef = useRef<HostInstance>(null);
+  const resetSureCancelRef = useRef<HostInstance>(null);
   const canReset = env.contentChannel !== 'production';
   const version = Constants.expoConfig?.version ?? '?';
 
@@ -165,12 +168,23 @@ export function MeScreen({
         ) : null}
       </Screen>
 
-      <Sheet visible={open === 'language'} onRequestClose={close}>
-        <Text variant="heading">{t('me.language')}</Text>
+      <Sheet visible={open === 'language'} onRequestClose={close} focusRef={langCloseRef}>
+        <Text variant="heading" accessibilityRole="header">
+          {t('me.language')}
+        </Text>
         <LanguageOptions current={lang} onChoose={chooseLanguage} />
+        <Button
+          ref={langCloseRef}
+          label={t('common.close')}
+          variant="ghost"
+          onPress={close}
+          fullWidth
+        />
       </Sheet>
-      <Sheet visible={open === 'goal'} onRequestClose={close}>
-        <Text variant="heading">{t('me.goal')}</Text>
+      <Sheet visible={open === 'goal'} onRequestClose={close} focusRef={goalCloseRef}>
+        <Text variant="heading" accessibilityRole="header">
+          {t('me.goal')}
+        </Text>
         <GoalOptions
           value={goal}
           onChange={(minutes) => {
@@ -178,9 +192,16 @@ export function MeScreen({
             close();
           }}
         />
+        <Button
+          ref={goalCloseRef}
+          label={t('common.close')}
+          variant="ghost"
+          onPress={close}
+          fullWidth
+        />
       </Sheet>
       {/* Two confirmations before anything is deleted. */}
-      <Sheet visible={open === 'reset'} onRequestClose={close} focusRef={cancelRef}>
+      <Sheet visible={open === 'reset'} onRequestClose={close} focusRef={resetCancelRef}>
         <Text variant="heading">{t('me.resetTitle')}</Text>
         <Text>{t('me.resetBody')}</Text>
         <Button
@@ -190,14 +211,14 @@ export function MeScreen({
           fullWidth
         />
         <Button
-          ref={cancelRef}
+          ref={resetCancelRef}
           label={t('common.cancel')}
           variant="secondary"
           onPress={close}
           fullWidth
         />
       </Sheet>
-      <Sheet visible={open === 'resetSure'} onRequestClose={close} focusRef={cancelRef}>
+      <Sheet visible={open === 'resetSure'} onRequestClose={close} focusRef={resetSureCancelRef}>
         <Text variant="heading">{t('me.resetSureTitle')}</Text>
         <Text>{t('me.resetSureBody')}</Text>
         <Button
@@ -210,7 +231,7 @@ export function MeScreen({
           fullWidth
         />
         <Button
-          ref={cancelRef}
+          ref={resetSureCancelRef}
           label={t('common.cancel')}
           variant="secondary"
           onPress={close}

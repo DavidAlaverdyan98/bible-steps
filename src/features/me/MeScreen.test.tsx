@@ -140,4 +140,15 @@ describe('Me', () => {
     expect(useSettings.getState().soundEffects).toBe(true);
     await i18n.changeLanguage('en');
   });
+
+  it('AGENTS #8: language and daily goal sheets offer an explicit Close button', async () => {
+    await render(<MeScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /^App language/ }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('button', { name: 'Հայերեն' })).toBeNull();
+
+    await fireEvent.press(screen.getByRole('button', { name: /^Daily goal/ }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('radio', { name: /^20 min · Intense,/ })).toBeNull();
+  });
 });
