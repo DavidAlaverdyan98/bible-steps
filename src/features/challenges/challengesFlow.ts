@@ -51,14 +51,19 @@ export type ChallengesDeps = {
 
 /** After a 401, gets a new access token once and tries again. */
 async function withSession<T>(
+  store: Store,
   deps: ChallengesDeps,
   run: () => Promise<Result<T, ApiError>>,
 ): Promise<Result<T, ChallengesError>> {
+  const session = store.getState().session;
   let reply = await run();
+  if (store.getState().session !== session) return err('signed_out');
   if (!reply.ok && reply.error.kind === 'unauthorized') {
     const fresh = await deps.refresh();
+    if (store.getState().session !== session) return err('signed_out');
     if (!fresh.ok) return err(challengesError(fresh.error));
     reply = await run();
+    if (store.getState().session !== session) return err('signed_out');
   }
   return reply.ok ? ok(reply.value) : err(challengesError(reply.error));
 }
@@ -75,6 +80,7 @@ export type ChallengesData = {
 };
 
 export type ChallengesStore = ChallengesData & {
+  session: number;
   /** Applies a full list unless a local change happened after `ifRevision` was captured. */
   loaded: (challenges: ChallengeSummary[], ifRevision?: number) => void;
   loading: () => void;
@@ -96,6 +102,7 @@ const EMPTY: ChallengesData = {
 export function createChallengesStore() {
   return create<ChallengesStore>()((set, get) => ({
     ...EMPTY,
+    session: 0,
     loaded: (challenges, ifRevision) => {
       if (ifRevision !== undefined && get().revision !== ifRevision) return;
       set({ status: 'ready', error: null, challenges });
@@ -111,7 +118,7 @@ export function createChallengesStore() {
         challenges: get().challenges.filter((c) => c.id !== id),
         revision: get().revision + 1,
       }),
-    clear: () => set({ ...EMPTY, revision: get().revision + 1 }),
+    clear: () => set({ ...EMPTY, session: get().session + 1, revision: get().revision + 1 }),
   }));
 }
 
@@ -123,7 +130,8 @@ type Store = Pick<ReturnType<typeof createChallengesStore>, 'getState'>;
 export async function loadChallenges(deps: ChallengesDeps, store: Store = useChallenges) {
   const rev = store.getState().revision;
   store.getState().loading();
-  const reply = await withSession(deps, () => deps.api.list());
+  const reply = await withSession(store, deps, () => deps.api.list());
+  if (store.getState().revision !== rev) return;
   if (!reply.ok) return store.getState().failed(reply.error);
   store.getState().loaded(reply.value, rev);
 }
@@ -134,7 +142,9 @@ async function changed(
   store: Store,
   run: () => Promise<Result<ChallengeSummary, ApiError>>,
 ): Promise<Result<ChallengeSummary, ChallengesError>> {
-  const reply = await withSession(deps, run);
+  const session = store.getState().session;
+  const reply = await withSession(store, deps, run);
+  if (store.getState().session !== session) return err('signed_out');
   if (reply.ok) store.getState().put(reply.value);
   return reply;
 }
@@ -178,7 +188,9 @@ export async function leaveChallenge(
   id: string,
   store: Store = useChallenges,
 ): Promise<Result<true, ChallengesError>> {
-  const reply = await withSession(deps, () => deps.api.leave(id));
+  const session = store.getState().session;
+  const reply = await withSession(store, deps, () => deps.api.leave(id));
+  if (store.getState().session !== session) return err('signed_out');
   if (reply.ok) store.getState().remove(id);
   return reply;
 }

@@ -23,6 +23,18 @@ function inviteDeps(kv = memoryKeyValue(), userId = 'me') {
 }
 
 describe('friends flow', () => {
+  it.each([false, true])(
+    'D77: clearing during a load discards its reply (failure %s)',
+    async (fail) => {
+      const store = createFriendsStore();
+      const { fake, deps } = inviteDeps();
+      if (fail) fake.failures.push({ kind: 'offline' });
+      const pending = loadFriends(deps, store);
+      store.getState().clear();
+      await pending;
+      expect(store.getState().status).toBe('idle');
+    },
+  );
   it('D76: server codes become calm messages; nothing else leaks', () => {
     expect(friendsError({ kind: 'offline' })).toBe('offline');
     expect(friendsError({ kind: 'server', status: 404, code: 'not_found' })).toBe('not_found');

@@ -52,6 +52,32 @@ describe('challengesError', () => {
 });
 
 describe('the challenges list in memory', () => {
+  it('D78: an old action cannot restore a cleared account or offer push', async () => {
+    const store = createChallengesStore();
+    const onJoined = jest.fn();
+    const pending = createChallenge(
+      { api: fakeChallengesApi().api, refresh, onJoined },
+      20,
+      ['f'],
+      store,
+    );
+    store.getState().clear();
+    await pending;
+    expect(store.getState().challenges).toEqual([]);
+    expect(onJoined).not.toHaveBeenCalled();
+  });
+
+  it('D78: clear invalidates failures and unauthorized retries', async () => {
+    const store = createChallengesStore();
+    const fake = fakeChallengesApi();
+    fake.failures.push({ kind: 'unauthorized' });
+    const retry = jest.fn(refresh);
+    const pending = loadChallenges({ api: fake.api, refresh: retry }, store);
+    store.getState().clear();
+    await pending;
+    expect(retry).not.toHaveBeenCalled();
+    expect(store.getState().status).toBe('idle');
+  });
   it('D78: loads, keeps a created or joined challenge, and drops one left', async () => {
     const fake = fakeChallengesApi([summary({ id: 'a', myStatus: 'invited', myJoinedAt: null })]);
     const deps = { api: fake.api, refresh };

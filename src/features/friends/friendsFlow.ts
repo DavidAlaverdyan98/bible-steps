@@ -49,13 +49,18 @@ export function friendsError(error: ApiError): FriendsError {
 export async function withSession<T>(
   run: () => Promise<Result<T, ApiError>>,
   refresh: () => Promise<Result<true, ApiError>>,
+  store: Pick<ReturnType<typeof createFriendsStore>, 'getState'> = useFriends,
 ): Promise<Result<T, FriendsError>> {
+  const session = store.getState().session;
   let reply = await run();
+  if (store.getState().session !== session) return err('signed_out');
   if (!reply.ok && reply.error.kind === 'unauthorized') {
     const fresh = await refresh();
+    if (store.getState().session !== session) return err('signed_out');
     if (!fresh.ok) return err(friendsError(fresh.error));
     reply = await run();
   }
+  if (store.getState().session !== session) return err('signed_out');
   return reply.ok ? ok(reply.value) : err(friendsError(reply.error));
 }
 
@@ -70,6 +75,7 @@ export type FriendsData = {
 };
 
 export type FriendsStore = FriendsData & {
+  session: number;
   loaded: (friends: Friend[], requests: FriendRequest[]) => void;
   loading: () => void;
   failed: (error: FriendsError) => void;
@@ -82,10 +88,11 @@ const EMPTY: FriendsData = { status: 'idle', error: null, friends: [], requests:
 export function createFriendsStore() {
   return create<FriendsStore>()((set) => ({
     ...EMPTY,
+    session: 0,
     loaded: (friends, requests) => set({ status: 'ready', error: null, friends, requests }),
     loading: () => set({ status: 'loading' }),
     failed: (error) => set({ status: 'error', error }),
-    clear: () => set(EMPTY),
+    clear: () => set((s) => ({ ...EMPTY, session: s.session + 1 })),
   }));
 }
 
@@ -102,11 +109,13 @@ export async function loadFriends(
   deps: FriendsDeps,
   store: Pick<ReturnType<typeof createFriendsStore>, 'getState'> = useFriends,
 ): Promise<void> {
+  const session = store.getState().session;
   store.getState().loading();
   const [friends, requests] = await Promise.all([
-    withSession(() => deps.api.friends(), deps.refresh),
-    withSession(() => deps.api.requests(), deps.refresh),
+    withSession(() => deps.api.friends(), deps.refresh, store),
+    withSession(() => deps.api.requests(), deps.refresh, store),
   ]);
+  if (session !== store.getState().session) return;
   if (!friends.ok) return store.getState().failed(friends.error);
   if (!requests.ok) return store.getState().failed(requests.error);
   store.getState().loaded(friends.value, requests.value);
@@ -142,7 +151,9 @@ export type InviteDeps = FriendsDeps & { kv: KeyValue; userId: string; now: () =
 
 /** The invite to share: the saved one while it still works for this account, else a new one. */
 export async function currentInvite(deps: InviteDeps): Promise<Result<Invite, FriendsError>> {
+  const session = useFriends.getState().session;
   const saved = await readSaved(deps.kv);
+  if (session !== useFriends.getState().session) return err('signed_out');
   if (
     saved &&
     saved.userId === deps.userId &&
@@ -155,7 +166,9 @@ export async function currentInvite(deps: InviteDeps): Promise<Result<Invite, Fr
 
 /** "New link": revokes the saved invite (if any, best effort) and makes a fresh one. */
 export async function renewInvite(deps: InviteDeps): Promise<Result<Invite, FriendsError>> {
+  const session = useFriends.getState().session;
   const saved = await readSaved(deps.kv);
+  if (session !== useFriends.getState().session) return err('signed_out');
   if (saved && saved.userId === deps.userId) {
     const revoked = await withSession(() => deps.api.revokeInvite(saved.id), deps.refresh);
     if (!revoked.ok && revoked.error !== 'failed') return revoked;
