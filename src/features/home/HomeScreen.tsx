@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getCourses } from '@/content/loader';
+import { now } from '@/lib/clock';
 import { afterPaint, speed } from '@/lib/speed';
 import {
   useActiveCourseIds,
@@ -22,6 +23,7 @@ import {
 } from '@/state/selectors';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
+import type { HeroMood } from '@/ui/hero/Hero';
 import { Screen } from '@/ui/Screen';
 import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
@@ -82,6 +84,9 @@ export function HomeScreen({
   const next = lessons.find((l) => l.state === 'current')?.entry.lesson;
   const color = colorsOf(courseColorId(courseId ?? ''));
   const title = course?.title[lang] ?? '';
+  // D36, docs/design.md: happy when today's goal is met; sleepy in late evening when unmet; else idle.
+  const heroMood: HeroMood =
+    minutes >= goal ? 'happy' : now().getHours() >= 20 ? 'sleepy' : 'idle';
 
   const open = (lessonId: string) => {
     setStone(null);
@@ -147,7 +152,13 @@ export function HomeScreen({
           />
         ) : null}
         {course ? (
-          <CoursePath course={course} lang={lang} lessons={lessons} onStone={setStone} />
+          <CoursePath
+            course={course}
+            lang={lang}
+            lessons={lessons}
+            heroMood={heroMood}
+            onStone={setStone}
+          />
         ) : null}
       </Screen>
       <StoneSheet stone={stone} onStart={open} onClose={() => setStone(null)} />

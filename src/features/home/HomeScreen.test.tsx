@@ -88,6 +88,25 @@ describe('Home', () => {
     await home();
     expect(screen.getByText('Goal met. Well done.')).toBeOnTheScreen();
     expect(screen.getByLabelText('Streak: 1 day')).toBeOnTheScreen();
+    expect(screen.getByTestId('hero-happy', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('D36: hero is idle during the day and sleepy in late evening when today’s goal is unmet', async () => {
+    setClockForTests({
+      now: () => new Date(2027, 0, 11, 14, 0, 0),
+      timeZone: () => 'Asia/Yerevan',
+    });
+    const view = await home();
+    expect(view).toBeDefined();
+    expect(screen.getByTestId('hero-idle', { includeHiddenElements: true })).toBeOnTheScreen();
+    await screen.unmount();
+
+    setClockForTests({
+      now: () => new Date(2027, 0, 11, 21, 0, 0),
+      timeZone: () => 'Asia/Yerevan',
+    });
+    await home();
+    expect(screen.getByTestId('hero-sleepy', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
   it('R4: with every lesson done, no Continue and a kind note', async () => {

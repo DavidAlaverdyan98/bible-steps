@@ -59,6 +59,7 @@ describe('LessonPlayer', () => {
     await pick('Alpha'); // wrong: Beta is right
     await press('Check');
     expect(screen.getByText('Not quite')).toBeOnTheScreen();
+    expect(screen.getByText("Close! Here's the answer.")).toBeOnTheScreen();
     expect(screen.getByText('Beta is the fake answer.')).toBeOnTheScreen();
     expect(screen.getByText('This one comes back at the end of the lesson.')).toBeOnTheScreen();
     await press('Continue');
@@ -71,6 +72,7 @@ describe('LessonPlayer', () => {
     await pick('Beta');
     await press('Check');
     expect(screen.getByText('Correct!')).toBeOnTheScreen();
+    expect(screen.getByText('You got it!')).toBeOnTheScreen();
     await press('Continue');
 
     expect(screen.getByLabelText('+4 minutes')).toBeOnTheScreen();

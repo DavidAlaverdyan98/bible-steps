@@ -7,7 +7,7 @@ import type { Lang } from '@/domain/types.ts';
 import { usePacks, useWaitingLevels } from '@/state/packs';
 import type { LessonWithState } from '@/state/selectors';
 import { Card } from '@/ui/Card';
-import { Hero } from '@/ui/hero/Hero';
+import { Hero, type HeroMood } from '@/ui/hero/Hero';
 import { LevelBanner } from '@/ui/LevelBanner';
 import { PathStone } from '@/ui/PathStone';
 import { Text } from '@/ui/Text';
@@ -17,6 +17,7 @@ export type CoursePathProps = {
   course: Course;
   lang: Lang;
   lessons: LessonWithState[];
+  heroMood?: HeroMood;
   onStone: (lesson: LessonWithState) => void;
 };
 
@@ -27,7 +28,13 @@ const ZIGZAG = [0, 1, 0, -1];
  * S05: a level banner, then the lessons as stepping stones; the hero stands by the next one. A
  * level that isn't downloaded yet says so (R22); it appears once its pack arrives.
  */
-export function CoursePath({ course, lang, lessons, onStone }: CoursePathProps) {
+export function CoursePath({
+  course,
+  lang,
+  lessons,
+  heroMood = 'idle',
+  onStone,
+}: CoursePathProps) {
   const { t } = useTranslation();
   const color = courseColorId(course.id);
   const levels = useMemo(() => [...new Set(lessons.map((l) => l.entry.lesson.level))], [lessons]);
@@ -62,7 +69,7 @@ export function CoursePath({ course, lang, lessons, onStone }: CoursePathProps) 
                     milestone={i === inLevel.length - 1}
                     onPress={item.state === 'locked' ? undefined : () => onStone(item)}
                   />
-                  {lesson.id === nextId ? <Hero mood="idle" size="m" /> : null}
+                  {lesson.id === nextId ? <Hero mood={heroMood} size="m" /> : null}
                 </View>
               );
             })}

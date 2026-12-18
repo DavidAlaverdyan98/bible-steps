@@ -31,6 +31,9 @@ export function FeedbackSheet({ checked, rightAnswer, onContinue }: FeedbackShee
   const feedback = checked?.feedback;
   const correct = feedback?.correct ?? false;
   const streakBanner = correct && feedback?.rightInARow === IN_A_ROW;
+  const momentLine = checked?.moment.line
+    ? t(checked.moment.line.key, checked.moment.line.values ?? {})
+    : null;
 
   const spoken = !feedback
     ? ''
@@ -77,9 +80,16 @@ export function FeedbackSheet({ checked, rightAnswer, onContinue }: FeedbackShee
             importantForAccessibility="no-hide-descendants"
           />
         )}
-        <Text variant="title" color={tone} style={styles.title}>
-          {correct ? t('lesson.correct') : t('lesson.notQuite')}
-        </Text>
+        <View style={styles.title}>
+          <Text variant="title" color={tone}>
+            {correct ? t('lesson.correct') : t('lesson.notQuite')}
+          </Text>
+          {momentLine ? (
+            <Text variant="label" color={tone}>
+              {momentLine}
+            </Text>
+          ) : null}
+        </View>
         {checked ? <Hero mood={checked.moment.mood} size="s" /> : null}
       </View>
       {feedback && !correct ? (
