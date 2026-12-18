@@ -1,5 +1,6 @@
 import { recountPoints, summariesFor } from '../_shared/challenges.ts';
 import type { TransactionSql } from '../_shared/deps.ts';
+import { safeErrorCategory } from '../_shared/error_log.ts';
 import { targetNotices, type PushOut } from '../_shared/push.ts';
 
 /** The challenge steps of a sync (D78, D79); passed in so a test can make them fail. */
@@ -21,14 +22,13 @@ export const CHALLENGE_STEPS: ChallengeSteps = {
  */
 export async function optionalStep<T>(
   tx: TransactionSql,
-  step: string,
+  step: 'recount' | 'notices' | 'summaries',
   run: (sp: TransactionSql) => Promise<T>,
 ): Promise<T | undefined> {
   try {
     return (await tx.savepoint((sp) => run(sp))) as T;
   } catch (e) {
-    const code = (e as { code?: unknown } | null)?.code;
-    console.error('sync challenge step failed', step, typeof code === 'string' ? code : 'unknown');
+    console.error('sync challenge step failed', step, safeErrorCategory(e));
     return undefined;
   }
 }

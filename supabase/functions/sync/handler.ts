@@ -1,5 +1,6 @@
 import type { Authenticate } from '../_shared/auth.ts';
 import type { Sql } from '../_shared/deps.ts';
+import { safeErrorCategory } from '../_shared/error_log.ts';
 import { errorResponse, invalidRequest, json, readJsonBody } from '../_shared/http.ts';
 import { afterReply, type Deliver } from '../_shared/push.ts';
 import { runSync, type RunOutcome } from './run.ts';
@@ -32,9 +33,7 @@ export async function handleSync(req: Request, deps: SyncDeps): Promise<Response
   try {
     outcome = await deps.sql.begin((tx) => runSync(tx, userId, parsed.data, now));
   } catch (e) {
-    // Only the error's code reaches the log, never SQL values or user data.
-    const code = (e as { code?: unknown } | null)?.code;
-    console.error('sync failed', typeof code === 'string' ? code : 'unknown');
+    console.error('sync failed', safeErrorCategory(e));
     return errorResponse(500, 'internal', 'Something went wrong. Try again later.');
   }
   if (outcome.ok && outcome.pushes.length > 0 && deps.deliver) {

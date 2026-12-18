@@ -9,6 +9,7 @@ import {
   targetNoticeRecipients,
   type PushKind,
 } from './domain/push.ts';
+import { safeErrorCategory } from './error_log.ts';
 import * as ps from './push_store.ts';
 
 /* Challenge push notifications through the Expo push API (R40, D79). A function only *collects* the
@@ -77,8 +78,7 @@ export async function noticesSafely(
   try {
     return (await tx.savepoint((sp) => collect(sp))) as PushOut[];
   } catch (e) {
-    const code = (e as { code?: unknown } | null)?.code;
-    console.error('push notices failed', typeof code === 'string' ? code : 'unknown');
+    console.error('push notices failed', safeErrorCategory(e));
     return [];
   }
 }
@@ -136,8 +136,6 @@ export function expoPushSender(fetchFn: typeof fetch = fetch, accessToken?: stri
 
 export type Deliver = (pushes: readonly PushOut[]) => Promise<void>;
 
-const errorCode = (e: unknown) => (e instanceof Error ? e.message.slice(0, 40) : 'unknown');
-
 /**
  * Sends the notices, saves their tickets, deletes tokens Expo rejects as unregistered, then checks
  * the receipts of earlier tickets that are due (R40). Never throws.
@@ -162,7 +160,7 @@ export function pushDeliverer(sql: Sql, sender: PushSender, now: () => Date): De
           await ps.deleteDeadTokens(tx, dead);
         });
       } catch (e) {
-        console.error('push send failed', errorCode(e));
+        console.error('push send failed', safeErrorCategory(e));
       }
     }
     await checkReceipts(sql, sender, at);
@@ -185,7 +183,7 @@ export async function checkReceipts(sql: Sql, sender: PushSender, at: string): P
       await ps.deleteTickets(tx, checked);
     });
   } catch (e) {
-    console.error('push receipts failed', errorCode(e));
+    console.error('push receipts failed', safeErrorCategory(e));
   }
 }
 

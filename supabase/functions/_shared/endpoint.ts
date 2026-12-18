@@ -1,5 +1,6 @@
 import type { Authenticate } from './auth.ts';
 import type { Sql, TransactionSql, z } from './deps.ts';
+import { safeErrorCategory } from './error_log.ts';
 import { errorResponse, invalidRequest, json, readJsonBody } from './http.ts';
 import { afterReply, type Deliver, type PushOut } from './push.ts';
 
@@ -33,8 +34,7 @@ export async function handleAuthenticated<I, O>(
   try {
     outcome = await deps.sql.begin((tx) => run(tx, userId, input, now));
   } catch (e) {
-    const code = (e as { code?: unknown } | null)?.code;
-    console.error('function failed', typeof code === 'string' ? code : 'unknown');
+    console.error('function failed', safeErrorCategory(e));
     return errorResponse(500, 'internal', 'Something went wrong. Try again later.');
   }
   if (outcome.ok && outcome.pushes && outcome.pushes.length > 0 && deps.deliver) {

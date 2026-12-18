@@ -1,5 +1,6 @@
 import type { Authenticate } from '../_shared/auth.ts';
 import { z } from '../_shared/deps.ts';
+import { safeErrorCategory } from '../_shared/error_log.ts';
 import { errorResponse, json, readJsonBody } from '../_shared/http.ts';
 
 /* POST /functions/v1/delete-account (R28, D58). Deletes the signed-in user; every row of theirs
@@ -28,7 +29,7 @@ export async function handleDeleteAccount(req: Request, deps: DeleteDeps): Promi
   try {
     await deps.clearChallenges(userId);
   } catch (err) {
-    console.error('delete-account challenge cleanup failed', err);
+    console.error('delete-account challenge cleanup failed', safeErrorCategory(err));
     return errorResponse(500, 'internal', 'Something went wrong. Try again later.');
   }
   if (!(await deps.deleteUser(userId))) {

@@ -121,6 +121,29 @@ Deno.test({ name: 'push delivery and receipts', ...opts }, async (t) => {
       },
     );
 
+    await t.step('R26: push failures log only fixed categories for sends and receipts', async () => {
+      const a = await newUser();
+      const token = await withToken(a.id);
+      await sql`insert into public.push_tickets (ticket_id, user_id, token, created_at)
+        values (${crypto.randomUUID()}, ${a.id}, ${token}, ${plusHours(NOW, -1)})`;
+      const logs: unknown[][] = [];
+      const original = console.error;
+      try {
+        console.error = (...args) => logs.push(args);
+        const broken: PushSender = {
+          send: () => Promise.reject(new Error('private-marker')),
+          receipts: () => Promise.reject(new Error('expo_http_503')),
+        };
+        await pushDeliverer(sql, broken, () => new Date(NOW))([out(a.id, token)]);
+        assertEquals(logs, [
+          ['push send failed', 'unknown'],
+          ['push receipts failed', 'provider_http'],
+        ]);
+      } finally {
+        console.error = original;
+      }
+    });
+
     await t.step('R40: a failing Expo never throws', async () => {
       const a = await newUser();
       const token = await withToken(a.id);
