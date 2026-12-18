@@ -5,13 +5,19 @@ import {
   checkStrings,
   earlierStatuses,
   flatten,
+  pushStrings,
   reportMarkdown,
   SCREEN_OF_GROUP,
 } from './strings';
 
 describe('UI string checks (Task 3.8)', () => {
-  it('AGENTS #8, D30, D68: the real hy and en strings have no issues', () => {
-    expect(checkStrings(flatten(en), flatten(hy))).toEqual([]);
+  it('AGENTS #8, D30, D68: the real hy and en strings (including push texts) have no issues', () => {
+    expect(
+      checkStrings(
+        { ...flatten(en), ...pushStrings('en') },
+        { ...flatten(hy), ...pushStrings('hy') },
+      ),
+    ).toEqual([]);
   });
 
   it('AGENTS #8: a key missing in either language is listed', () => {
@@ -109,5 +115,18 @@ describe('Armenian review report (Task 3.8)', () => {
     );
     expect(text).toContain('| `ui.x` | Ա \\| Բ | A \\| B | new | to check |');
     expect(earlierStatuses(text).get('ui.x')).toEqual({ hy: 'Ա | Բ', status: 'to check' });
+  });
+
+  it('includes server push notification texts in its own review section', () => {
+    const rows = changedSince({}, pushStrings('hy'), pushStrings('en'));
+    expect(rows.map((r) => r.key)).toEqual([
+      'push.friend_joined.body',
+      'push.friend_joined.title',
+      'push.target_reached.body',
+      'push.target_reached.title',
+    ]);
+    const text = reportMarkdown(rows, new Map(), 'step-1-done');
+    expect(text).toContain(`## ${SCREEN_OF_GROUP.push}`);
+    expect(text).toContain('`push.friend_joined.title`');
   });
 });

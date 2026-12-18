@@ -1,6 +1,21 @@
 // Checks and report for the app's UI strings (Task 3.8, D30, D68). Pure: callers read the files.
 
+import { pushMessage, type PushKind } from '../src/domain/push.ts';
+
 export type Strings = Record<string, string>;
+
+const PUSH_KINDS: readonly PushKind[] = ['friend_joined', 'target_reached'];
+
+/** Server-side challenge push texts (src/domain/push.ts), flattened for checks and hy-review. */
+export function pushStrings(lang: 'hy' | 'en'): Strings {
+  const out: Strings = {};
+  for (const kind of PUSH_KINDS) {
+    const m = pushMessage(kind, lang);
+    out[`push.${kind}.title`] = m.title;
+    out[`push.${kind}.body`] = m.body;
+  }
+  return out;
+}
 
 /** Placeholders that always hold a number, so they must be formatted with Intl (D68). */
 export const NUMBER_PLACEHOLDERS = [
@@ -105,6 +120,8 @@ export const SCREEN_OF_GROUP: Record<string, string> = {
   reminders: 'Reminders (S17 and the notification)',
   profile: 'Username and avatar (S18)',
   friends: 'Friends (S19–S22)',
+  challenges: 'Weekly challenges (S23–S24)',
+  push: 'Server push notifications (src/domain/push.ts)',
   hero: "The hero's lines",
   tabs: 'Tab bar',
   ui: 'Shared parts (on many screens)',
