@@ -6,7 +6,7 @@ import { fromOtherAccounts, keptAfterAccountEnds, visibleTo } from '@/domain/own
 import { keepResult } from '@/domain/preview.ts';
 import type { SessionResult } from '@/domain/types.ts';
 import type { KeyValue } from '@/data/keyValue';
-import { deviceKeyValue, jsonStorage } from '@/data/storage';
+import { deviceKeyValue, jsonStorage, progressWriter } from '@/data/storage';
 import { log } from '@/lib/log';
 
 import { reportHydration } from './hydrationErrors';
@@ -107,7 +107,8 @@ export function mergeProgress(saved: unknown, current: Progress): Progress {
  *
  * A progress store saved in `kv`. The app uses one; tests make fresh ones to simulate a restart. */
 export function createProgressStore(kv: KeyValue) {
-  return create<Progress>()(
+  const { disk, storage } = progressWriter(kv);
+  const store = create<Progress>()(
     persist(
       (set, get) => ({
         results: [],
@@ -165,13 +166,14 @@ export function createProgressStore(kv: KeyValue) {
         name: 'progress',
         onRehydrateStorage: reportHydration('progress'),
         version: PROGRESS_VERSION,
-        storage: jsonStorage<ProgressData>(kv),
+        storage: jsonStorage<ProgressData>(storage),
         partialize: (s) => ({ results: s.results, rejected: s.rejected }),
         migrate: (saved, version) => migrateProgress(saved, version) as ProgressData,
         merge: mergeProgress,
       },
     ),
   );
+  return Object.assign(store, { disk });
 }
 
 export const useProgress = createProgressStore(deviceKeyValue);

@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
@@ -17,6 +17,18 @@ describe('Complete', () => {
     useProgress.setState({ results: [result], rejected: [] });
   });
   afterEach(() => useAccount.setState({ ...SIGNED_OUT }));
+
+  it('D31: local storage errors offer a retry even before sign-up', async () => {
+    const retry = jest.fn(async () => {});
+    const before=useProgress.disk.getState();
+    try {
+      await render(<LessonComplete result={result} moment={moment} onContinue={jest.fn()} />);
+      await act(async () => useProgress.disk.setState({ failed:true, retry }));
+      expect(screen.getByText(/save on this phone/i)).toBeOnTheScreen();
+      await fireEvent.press(screen.getByRole('button',{name:'Try again'}));
+      expect(retry).toHaveBeenCalledTimes(1);
+    } finally { await act(async () => useProgress.disk.setState(before)); }
+  });
 
   it('D61: without an account nothing is said about saving', async () => {
     await render(<LessonComplete result={result} moment={moment} onContinue={jest.fn()} />);

@@ -17,6 +17,7 @@ import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { courseColorId, sizes, spacing } from '@/ui/tokens';
 
+import { LocalSaveWarning } from './LocalSaveWarning';
 import { ReminderOffer } from '../reminders/ReminderOffer';
 
 const SAVE_TEXT = {
@@ -58,6 +59,7 @@ export function LessonComplete({
 
   return (
     <Screen scroll footer={<Button label={t('common.continue')} onPress={onContinue} fullWidth />}>
+      <LocalSaveWarning />
       <View style={styles.center}>
         <Hero
           mood={moment.mood}

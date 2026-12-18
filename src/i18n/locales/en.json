@@ -182,6 +182,8 @@
     "backHome": "Back to Home",
     "saved": "Saved",
     "saving": "Saving…",
+    "localSaveFailed": "We couldn’t save on this phone. Try again before closing the app.",
+    "retrySave": "Try again",
     "saveLater": "Will save when you're online",
     "fillGap": "Fill the gap",
     "gap": "blank",

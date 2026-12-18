@@ -25,6 +25,38 @@ describe('progress store', () => {
     expect(JSON.parse(kv.snapshot().progress ?? '').version).toBe(PROGRESS_VERSION);
   });
 
+  it('D31: a failed offline write can retry the same result and survive restart', async () => {
+    const kv = memoryKeyValue();
+    const write = jest.spyOn(kv,'setItem').mockRejectedValueOnce(new Error('disk'));
+    const store = await open(kv);
+    store.getState().addResult(fakeResult());
+    await flush();
+    expect(store.disk.getState().failed).toBe(true);
+    expect(kv.snapshot().progress).toBeUndefined();
+    await store.disk.getState().retry();
+    expect(store.disk.getState().failed).toBe(false);
+    expect(write).toHaveBeenCalledTimes(2);
+    expect((await open(kv)).getState().results).toEqual([fakeResult()]);
+  });
+
+  it('D13: a delayed retry cannot overwrite a newer result or a reset', async () => {
+    const kv = memoryKeyValue();
+    const original=kv.setItem;
+    let release=()=>{};
+    const pending=new Promise<void>(resolve=>{release=resolve;});
+    jest.spyOn(kv,'setItem').mockRejectedValueOnce(new Error('offline')).mockImplementationOnce(async (key,value)=>{await pending; await original(key,value);});
+    const store=await open(kv);
+    store.getState().addResult(fakeResult());
+    await flush();
+    const retry=store.disk.getState().retry();
+    store.getState().addResult(fakeResult({clientResultId:'second'}));
+    store.getState().resetAll();
+    release();
+    await retry;
+    await flush();
+    expect((await open(kv)).getState().results).toEqual([]);
+  });
+
   it('D13: a result with a clientResultId already saved is ignored', async () => {
     const store = await open();
     store.getState().addResult(fakeResult());

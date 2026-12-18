@@ -14,6 +14,7 @@ import { spacing } from '@/ui/tokens';
 
 import type { FlowError, SignInOutcome } from './accountFlow';
 import type { LocalTestAccount, LocalTestAccountId } from './localTestAccounts';
+import { LocalSaveWarning } from '../lesson/LocalSaveWarning';
 import { LoseUnsavedSheet } from './LoseUnsavedSheet';
 import { OtherAccountsLessons } from './OtherAccountsLessons';
 
@@ -38,7 +39,8 @@ export type SignUpScreenProps = {
   unsavedBeforeCancel: () => number;
   /** D81: dev-only local test accounts (empty/omitted outside local development builds). */
   localAccounts?: readonly LocalTestAccount[] | undefined;
-  onLocalAccount?: ((id: LocalTestAccountId) => Promise<Result<SignInOutcome, FlowError>>) | undefined;
+  onLocalAccount?:
+    ((id: LocalTestAccountId) => Promise<Result<SignInOutcome, FlowError>>) | undefined;
 };
 
 type Checks = { data: boolean; terms: boolean; age: boolean };
@@ -190,6 +192,7 @@ export function SignUpScreen(props: SignUpScreenProps) {
 
   return (
     <Screen scroll footer={footer}>
+      <LocalSaveWarning />
       <View style={styles.header}>
         <Hero mood="wave" size="s" />
         <View style={styles.headerText}>

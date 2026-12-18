@@ -30,6 +30,7 @@ import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { courseColorId, radius, sizes, spacing } from '@/ui/tokens';
 
+import { LocalSaveWarning } from '../lesson/LocalSaveWarning';
 import { CoursePath } from './CoursePath';
 import { CourseSwitcher } from './CourseSwitcher';
 import { StoneSheet } from './StoneSheet';
@@ -117,6 +118,7 @@ export function HomeScreen({
           )}
           <StreakChip days={streak.current} />
         </View>
+        <LocalSaveWarning />
         <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
         {share !== undefined ? (
           <Text color="textMuted" align="center">
