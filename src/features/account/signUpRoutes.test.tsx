@@ -4,6 +4,7 @@ import AccountRoute from '@/app/account';
 import LessonScreen from '@/app/lesson/[lessonId]';
 import LanguageScreen from '@/app/onboarding/index';
 import SignUpRoute from '@/app/sign-up';
+import { rememberInvite, takePendingInvite } from '@/features/friends/friendsFlow';
 import { i18n } from '@/i18n';
 import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
@@ -69,5 +70,12 @@ describe('sign-up routes', () => {
     expect(screen).toHavePathname('/sign-up');
     expect(screen.getByRole('header', { name: 'Welcome back' })).toBeOnTheScreen();
     expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
+  });
+
+  it('D77: leaving sign-up with Back forgets the remembered invite code', async () => {
+    rememberInvite('abc123');
+    const view = await renderRouter(routes, { initialUrl: '/sign-up' });
+    await view.unmount();
+    expect(takePendingInvite()).toBeNull();
   });
 });

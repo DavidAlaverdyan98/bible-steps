@@ -46,6 +46,8 @@ export default function SignUpRoute() {
   useEffect(() => {
     void appleAvailable().then(setApple);
   }, []);
+  // D77: leaving sign-up with Back forgets the remembered invite so a later sign-up won't reuse it.
+  useEffect(() => () => void takePendingInvite(), []);
   const deps = accountDeps();
   const unavailable = () => Promise.resolve(err({ kind: 'not_configured' as const }));
   const localOn = __DEV__ && localTestSignInEnabled(__DEV__, env.contentChannel, env.supabase);
