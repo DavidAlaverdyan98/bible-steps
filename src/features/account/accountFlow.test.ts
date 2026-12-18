@@ -7,6 +7,7 @@ import { err, ok } from '@/lib/result';
 import { createAccountStore } from '@/state/account';
 import { createProgressStore } from '@/state/progress';
 import { createServerStore } from '@/state/server';
+import type { ServerState } from '@/state/schemas';
 import { createSettingsStore } from '@/state/settings';
 import { fakeResult, fakeServerState, hydrated } from '@/state/testing';
 
@@ -60,6 +61,8 @@ type FakeOpts = {
   refresh?: 'ok' | 'gone';
   /** Who signs in (default user-1). */
   userId?: string;
+  /** Override the courses returned by sync. */
+  courses?: ServerState['courses'];
 };
 
 function fakeBackend(profile: Profile, opts: FakeOpts = {}) {
@@ -127,7 +130,7 @@ function fakeBackend(profile: Profile, opts: FakeOpts = {}) {
           })),
           state: fakeServerState({
             dailyGoal: held.dailyGoal,
-            courses: [
+            courses: opts.courses ?? [
               {
                 courseId: 'simple-bible',
                 active: true,
@@ -212,6 +215,33 @@ describe('account flow', () => {
     expect(s.activeCourses.map((c) => c.courseId)).toEqual(['simple-bible']);
     // Finished lessons and the official streak come from the saved snapshot (R29).
     expect(stores.server.getState().snapshot?.courses[0]?.completedLessonIds).toEqual(['sb-1-01']);
+  });
+
+  it('D14: restoring courses on a new phone keeps each server addedAt timestamp', async () => {
+    const { deps, stores } = await setup(consented, {
+      onboarded: false,
+      courses: [
+        {
+          courseId: 'simple-bible',
+          active: true,
+          addedAt: '2027-01-01T08:00:00.000Z',
+          currentLessonId: 'sb-1-02',
+          completedLessonIds: ['sb-1-01'],
+        },
+        {
+          courseId: 'deeper-bible',
+          active: true,
+          addedAt: '2027-01-05T12:00:00.000Z',
+          currentLessonId: 'db-1-01',
+          completedLessonIds: [],
+        },
+      ],
+    });
+    expect(await signIn(deps, 'google', 'sign_in')).toEqual(ok('done'));
+    expect(stores.settings.getState().activeCourses).toEqual([
+      { courseId: 'simple-bible', addedAt: '2027-01-01T08:00:00.000Z', active: true },
+      { courseId: 'deeper-bible', addedAt: '2027-01-05T12:00:00.000Z', active: true },
+    ]);
   });
 
   it('D58: "I already have an account" without consent asks first; Cancel deletes the new account', async () => {

@@ -157,7 +157,7 @@ async function afterConsent(
   if (restoring && reply.ok) {
     const at = deps.now().toISOString();
     const courses = reply.value.state.courses.filter((c) => c.active);
-    for (const c of courses) settings.getState().addCourse(c.courseId, at);
+    for (const c of courses) settings.getState().addCourse(c.courseId, c.addedAt ?? at);
     if (courses.length > 0) settings.getState().completeOnboarding();
   }
 }
