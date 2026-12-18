@@ -558,7 +558,7 @@ creator. A user can be in at most 3 active challenges.
 - **Generic words, no usernames.** "A friend joined your challenge…" and "Your group reached this week's target…", in the recipient's saved app language (`profiles.ui_language`; none saved → English, the app's fallback). The text passes through Expo and Google, so it names nobody. Tapping opens that challenge (S23), never while a lesson, Practice, onboarding or sign-up is open (as D66).
 - **Only after the commit, never retried.** Functions only collect notices in their transaction (in a savepoint: if collecting fails, the join or sync still succeeds without a push). They are sent after the commit (`EdgeRuntime.waitUntil` when available), so a rolled-back join or target never notifies. If Expo can't be reached, that notice is lost; there is no outbox or retry in v1.
 - **Tokens.** Asked for once per sign-in, after the user first creates or joins a challenge (never at launch); allowed or not, the challenge flow doesn't ask again (the system shows its dialog only while it still may). Turning Me → Challenge notifications on asks too. The Expo push token is saved through `update-profile` (`pushToken`), which also removes the same token from any other account (under an advisory lock on the token, so two sign-ins can't both keep it), so a phone that changed accounts never gets the old account's notices. It is sent again at app start and after sign-in when it changed or a day has passed (in case the server dropped it). `forgetPushToken` removes the phone's token from every account that holds it. Sign-out sends it first; if that fails (offline) or the session ended elsewhere, the phone keeps the token as `pushToForget` through the reset, and the next account signed in on it forgets it before anything else, without saving it for itself unless offered. Account deletion cascades. Anyone who knew another phone's token could claim or forget it; tokens are never shown or shared, so this is accepted.
-- **Dead tokens.** Expo tickets go into the server-only `push_tickets` table (ticket ID, user, token). A send that Expo answers with `DeviceNotRegistered` deletes the token at once; on later sends, receipts of tickets older than 15 minutes are checked (300 at a time), dead tokens deleted, checked tickets removed, and tickets older than 24 hours dropped. No cron job.
+- **Dead tokens.** Expo tickets go into the server-only `push_tickets` table (ticket ID, user, token). A send that Expo answers with `DeviceNotRegistered` deletes the token at once; on later sends, receipts of tickets older than 15 minutes are checked (300 at a time), dead tokens deleted, checked tickets removed, and tickets older than 24 hours dropped. D84 adds independent scheduled cleanup for the retention limit.
 - **Mute.** Me → Challenge notifications (signed in) saves `profiles.challenge_push_muted` on the server first; if that fails the switch goes back and says so.
 - **Credentials.** Android uses FCM V1: the Firebase `google-services.json` comes from the EAS file variable `GOOGLE_SERVICES_JSON` (or a gitignored local file) through `app.config.ts`, and the FCM service-account key is uploaded with `eas credentials`, never into the project. `EXPO_ACCESS_TOKEN` (a Supabase secret) is sent only if enhanced push security is turned on in Expo. **iOS: TODO** until there is an Apple Developer account: add an APNs key with `eas credentials -p ios`; no code changes are needed.
 
@@ -580,6 +580,15 @@ on within **24 hours** for objectionable content, and never left open more than 
 updates `docs/privacy.md` and the Step 6 routine (Task 6.3) to match `docs/runbooks/moderation.md`
 and Apple App Store guideline 1.2.
 
+**D84 — Hourly push ticket cleanup (R26, R40, D24, D79)** · `CONFIRMED` (Dec 18, 2026, David)
+
+- Supabase Cron (`pg_cron`) runs a plain SQL delete on `public.push_tickets` at the start of every
+  hour in local and hosted databases. It deletes tickets aged 22 hours or more. This leaves room
+  for the next hourly run plus one hour of delay before the 24-hour retention limit.
+- This is the one narrow exception to D24 for server maintenance. The job runs inside Postgres
+  without an Edge Function, HTTP call or application secret. Client access remains denied.
+  D79 still checks receipts on later sends and never retries a notification.
+
 ## Engineering
 
 **D23 — One copy of the business rules** · `DEFAULT`
@@ -588,7 +597,7 @@ and Apple App Store guideline 1.2.
 if the copies differ. Domain files import each other with `.ts` extensions and import nothing outside
 `src/domain/`.
 
-**D24 — All writes go through Edge Functions** · `DEFAULT`
+**D24 — All writes go through Edge Functions** · `DEFAULT` (server maintenance exception in D84)
 Clients may `SELECT` their own rows (friends' data only through a function). Every insert, update and
 delete happens in an Edge Function after validation. No table has a client insert, update or delete
 policy.

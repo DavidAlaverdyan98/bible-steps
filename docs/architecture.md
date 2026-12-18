@@ -379,7 +379,8 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
   `challenges` (join) and `sync` (target reached) functions collect the notices in their
   transaction and send them through the Expo push API after the commit
   (`supabase/functions/_shared/push.ts`), unless the user muted challenge notifications. Tickets wait
-  in `push_tickets`; their receipts are checked on later sends and dead tokens deleted. Android
+  in `push_tickets`; their receipts are checked on later sends and dead tokens deleted. An hourly
+  server-only SQL job removes tickets aged 22 hours or more even without sends (D84). Android
   channel "Challenges"; a tap opens S23. Code: `src/domain/push.ts` (who and what),
   `src/features/push/` (the phone), `src/lib/notifications.ts`. Android needs FCM V1 credentials
   (`google-services.json` as the EAS file variable `GOOGLE_SERVICES_JSON`, the service-account key

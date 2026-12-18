@@ -54,8 +54,9 @@ membership, free text of any kind except an optional report note (Step 4).
 
 ## Security
 
-- Row-level security on every table; clients can only read their own rows; all writes go through
-  Edge Functions (D24).
+- Row-level security on every table; clients can only read their own rows; application writes go through
+  Edge Functions (D24). The server-only hourly retention job deletes push tickets aged 22 hours
+  or more directly in Postgres (D84).
 - Edge Functions verify the JWT and take the user ID only from it; inputs validated with Zod; limits on
   batch sizes and request rates; errors never leak SQL or stack traces.
 - Secrets: the secret (service-role) key, Sentry token and push credentials never enter the app, Git
