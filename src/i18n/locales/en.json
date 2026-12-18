@@ -299,6 +299,8 @@
     "unsavedTitle_other": "{{count, number}} lessons are not saved yet",
     "unsavedBody": "They could not reach the server. If you sign out now, they are lost.",
     "signOutLose": "Sign out and lose them",
+    "cancelFailed": "We couldn’t confirm deletion of the new account. Check your connection and try again.",
+    "retryCancel": "Retry cancellation",
     "consentFailed": "Your choice could not be saved. Please try again.",
     "delete": "Delete account",
     "deleteTitle": "Delete your account?",

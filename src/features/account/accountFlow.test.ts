@@ -277,6 +277,31 @@ describe('account flow', () => {
     expect(calls.enrolls).toEqual([['deeper-bible', 'add']]);
   });
 
+  it('D58: offline cancellation keeps the identity and first lesson until a confirmed retry', async () => {
+    const { deps, stores, calls } = await setup(fresh);
+    stores.progress.getState().addResult(fakeResult());
+    await signIn(deps, 'google', 'sign_in');
+    const remove = jest
+      .spyOn(deps.backend, 'deleteAccount')
+      .mockResolvedValueOnce(err({ kind: 'offline' }));
+    expect(await cancelConsent(deps)).toEqual(err({ kind: 'offline' }));
+    expect(stores.account.getState().consent).toBe('first');
+    expect(calls.signedOut).toBe(0);
+    expect(await cancelConsent(deps)).toEqual(ok(true));
+    expect(remove).toHaveBeenCalledTimes(2);
+    expect(stores.account.getState().userId).toBeNull();
+    expect(stores.progress.getState().results).toEqual([fakeResult()]);
+    expect(calls.syncs).toEqual([]);
+  });
+
+  it('D58: a different session cannot be deleted on cancellation retry', async () => {
+    const { deps, calls } = await setup(fresh);
+    await signIn(deps, 'google', 'sign_in');
+    deps.backend.currentUser = async () => ok({ userId: 'another', email: null });
+    expect(await cancelConsent(deps)).toEqual(err({ kind: 'unauthorized' }));
+    expect(calls.deleted).toBe(0);
+  });
+
   it('D57: Cancel on new terms only signs out; nothing is deleted', async () => {
     const { deps, stores, calls } = await setup({ ...consented, termsVersion: '2025-01-01' });
     expect(await signIn(deps, 'google', 'sign_in')).toEqual(ok('consent'));

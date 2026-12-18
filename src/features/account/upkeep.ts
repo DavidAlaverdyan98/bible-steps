@@ -31,6 +31,11 @@ async function verifyAccount(deps: AccountDeps): Promise<void> {
   if (!current.ok || account.getState().userId !== id) return;
   const user = current.value;
   if (user === null) {
+    // D58: a lost deletion reply must not attach a pre-sign-up lesson to a vanished identity.
+    if (account.getState().consent === 'first') {
+      account.getState().resetAll();
+      return;
+    }
     // D63: its numbers, judged lessons and native sign-in go (R28); unsent lessons stay, marked as
     // its own, in case the same user signs in again.
     await endAccountHere(deps);

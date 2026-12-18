@@ -29,7 +29,7 @@ export type SignUpScreenProps = {
   termsUrl: string | undefined;
   onProvider: (provider: Provider) => Promise<Result<SignInOutcome, FlowError>>;
   onAccept: () => Promise<Result<SignInOutcome, FlowError>>;
-  onCancel: () => Promise<void>;
+  onCancel: () => Promise<Result<true, FlowError>>;
   onOpenLink: (url: string) => void;
   onDone: () => void;
   /** D63: unsaved lessons from other accounts on this phone, read once signed in. */
@@ -53,6 +53,7 @@ export function SignUpScreen(props: SignUpScreenProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [others, setOthers] = useState(0);
+  const [retryCancel, setRetryCancel] = useState(false);
   const [losing, setLosing] = useState(0);
   const allChecked = checks.data && checks.terms && checks.age;
   const needsChecks = mode !== 'sign_in';
@@ -99,8 +100,15 @@ export function SignUpScreen(props: SignUpScreenProps) {
   const cancelNow = async () => {
     setLosing(0);
     setBusy(true);
-    await props.onCancel();
-    setBusy(false);
+    try {
+      const cancelled = await props.onCancel();
+      if (!cancelled.ok) {
+        setRetryCancel(true);
+        setError(t('account.cancelFailed'));
+      }
+    } finally {
+      setBusy(false);
+    }
   };
   // D59: Cancel signs out; if that loses unsent lessons, ask first.
   const cancel = async () => {
@@ -130,12 +138,12 @@ export function SignUpScreen(props: SignUpScreenProps) {
         <Button
           label={t('common.continue')}
           onPress={() => void run(props.onAccept, 'account.consentFailed')}
-          disabled={!allChecked}
+          disabled={!allChecked || retryCancel}
           loading={busy}
           fullWidth
         />
         <Button
-          label={t('common.cancel')}
+          label={t(retryCancel ? 'account.retryCancel' : 'common.cancel')}
           variant="secondary"
           onPress={() => void cancel()}
           disabled={busy}

@@ -12,7 +12,7 @@ function setup(overrides: Partial<SignUpScreenProps> = {}) {
     termsUrl: 'https://example.com/terms',
     onProvider: jest.fn(() => Promise.resolve(ok('done' as const))),
     onAccept: jest.fn(() => Promise.resolve(ok('done' as const))),
-    onCancel: jest.fn(() => Promise.resolve()),
+    onCancel: jest.fn(() => Promise.resolve(ok(true as const))),
     onOpenLink: jest.fn(),
     onDone: jest.fn(),
     otherAccountsLessons: jest.fn(() => 0),
@@ -77,6 +77,20 @@ describe('SignUpScreen (S11)', () => {
     await userEvent.press(go);
     expect(props.onAccept).toHaveBeenCalled();
     expect(props.onDone).toHaveBeenCalled();
+  });
+
+  it('D58: failed cancellation offers retry without accepting consent', async () => {
+    const onCancel = jest
+      .fn()
+      .mockResolvedValueOnce(err({ kind: 'offline' }))
+      .mockResolvedValueOnce(ok(true));
+    const props = setup({ mode: 'consent', onCancel });
+    await render(<SignUpScreen {...props} />);
+    await userEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/couldn’t confirm/i);
+    await userEvent.press(screen.getByRole('button', { name: 'Retry cancellation' }));
+    expect(onCancel).toHaveBeenCalledTimes(2);
+    expect(props.onAccept).not.toHaveBeenCalled();
   });
 
   it('D58: Cancel on the boxes calls cancel', async () => {

@@ -14,11 +14,11 @@ export default function TabsLayout() {
   const { colors } = useTheme();
   const onboardingDone = useSettings((s) => s.onboardingDone);
   const consent = useAccount((s) => s.consent);
-  if (!onboardingDone) return <Redirect href="/onboarding" />;
   // D57, D58: signed in without (current) consent: the boxes come before anything else.
   if (consent === 'first' || consent === 'new_terms') {
     return <Redirect href={{ pathname: '/sign-up', params: { mode: 'consent' } }} />;
   }
+  if (!onboardingDone) return <Redirect href="/onboarding" />;
   const iconColor = (focused: boolean) => (focused ? colors.primaryText : colors.textMuted);
   return (
     <Tabs

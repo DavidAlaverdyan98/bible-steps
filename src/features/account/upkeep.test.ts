@@ -152,6 +152,15 @@ describe('account upkeep', () => {
     expect(signOutNative).toHaveBeenCalled();
   });
 
+  it('D58: a vanished first-consent session leaves pre-sign-up lessons unowned', async () => {
+    const { deps, stores } = await setup({ session: 'gone' });
+    stores.account.getState().signedIn('user-1', null, 'first');
+    stores.progress.getState().addResult(fakeResult());
+    await checkAccountAtStart(deps);
+    expect(stores.progress.getState().results).toEqual([fakeResult()]);
+    expect(stores.account.getState().userId).toBeNull();
+  });
+
   it('D34: starting offline with an expired token keeps the phone signed in', async () => {
     const { deps, stores } = await setup({ session: 'offline' });
     await checkAccountAtStart(deps);

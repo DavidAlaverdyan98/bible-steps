@@ -73,9 +73,12 @@ export default function SignUpRoute() {
       }
       onAccept={() => (deps ? acceptConsent(deps) : unavailable())}
       onCancel={async () => {
-        if (deps) await cancelConsent(deps);
+        if (!deps) return unavailable();
+        const outcome = await cancelConsent(deps);
+        if (!outcome.ok) return outcome;
         takePendingInvite();
         router.replace(useSettings.getState().onboardingDone ? '/' : '/onboarding');
+        return outcome;
       }}
       onOpenLink={(url) => {
         WebBrowser.openBrowserAsync(url).catch(() =>

@@ -122,20 +122,35 @@ export function unsavedBeforeCancel(deps: AccountDeps): number {
  * own lessons (made before it) stay; an existing account with old terms is signed out and this
  * phone is cleared, as at sign-out (D63).
  */
-export async function cancelConsent(deps: AccountDeps): Promise<void> {
+export async function cancelConsent(deps: AccountDeps): Promise<Result<true, ApiError>> {
   const { account } = deps.stores;
-  if (account.getState().consent !== 'first') {
+  const {userId, consent}=account.getState();
+  if (consent === 'new_terms') {
     await signOut(deps);
-    return;
+    return ok(true);
   }
-  const deleted = await deps.backend.deleteAccount();
-  if (!deleted.ok) {
-    // Offline: the empty account stays (it holds no data); deleting it needs the server.
-    log.warn('The new account could not be deleted');
-    await deps.backend.signOut();
+  if (!userId || consent !== 'first') return err({kind:'unauthorized'});
+  // A lost reply may mean deletion succeeded. The server treats an already
+  // deleted user as success. Only retry under the original account.
+  const sameAccount = () => account.getState().userId === userId && account.getState().consent === 'first';
+  const remove = async ():Promise<Result<true, ApiError>> => {
+    const user = await deps.backend.currentUser();
+    if (!user.ok) return user;
+    if (user.value?.userId !== userId || !sameAccount()) return err({kind:'unauthorized'});
+    return deps.backend.deleteAccount();
+  };
+  let deleted = await remove();
+  if (!deleted.ok && deleted.error.kind === 'unauthorized' && sameAccount()) {
+    const fresh = await deps.backend.refreshSession();
+    if (!fresh.ok) return fresh;
+    deleted = await remove();
   }
+  if (!deleted.ok) return deleted;
+  if (!sameAccount()) return err({kind:'unauthorized'});
+  await deps.backend.signOut();
+  if (sameAccount()) account.getState().resetAll();
   await signOutNativeSafely(deps);
-  account.getState().resetAll();
+  return ok(true);
 }
 
 async function afterConsent(
