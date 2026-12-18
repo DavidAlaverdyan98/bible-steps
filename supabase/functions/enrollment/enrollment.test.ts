@@ -133,6 +133,34 @@ Deno.test({ name: "enrollment", ...opts }, async (t) => {
     );
 
     await t.step(
+      "R5: a course retired from lessons_catalog can still be removed",
+      async () => {
+        const retired = "fn-test-retired";
+        await sql`
+          insert into public.lessons_catalog
+            (lesson_id, course_id, level, position, est_minutes, exercise_count, version, status)
+          values ('fr-1-01', ${retired}, 1, 1, 4, 6, 1, 'approved')
+          on conflict (lesson_id) do nothing`;
+        try {
+          const u = await newUser();
+          await courses(
+            await enroll(u.token, { courseId: retired, action: "add" }),
+          );
+          await sql`delete from public.lessons_catalog where course_id = ${retired}`;
+          const list = await courses(
+            await enroll(u.token, { courseId: retired, action: "remove" }),
+          );
+          assertEquals(
+            list.map((c) => [c.courseId, c.active]),
+            [[retired, false]],
+          );
+        } finally {
+          await sql`delete from public.lessons_catalog where course_id = ${retired}`;
+        }
+      },
+    );
+
+    await t.step(
       "errors: unknown course, no consent, extra field, no token",
       async () => {
         const u = await newUser();

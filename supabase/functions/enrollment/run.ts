@@ -42,20 +42,20 @@ export async function runEnrollment(
       message: "Accept the terms first.",
     };
   }
-  const ordered = (await store.readCatalog(tx))
-    .filter((l) => l.courseId === input.courseId)
-    .sort((a, b) => a.level - b.level || a.position - b.position)
-    .map((l) => l.lessonId);
-  if (ordered.length === 0) {
-    return {
-      ok: false,
-      status: 404,
-      code: "unknown_course",
-      message: "No such course.",
-    };
-  }
   const completed = await store.readCompleted(tx, userId);
   if (input.action === "add") {
+    const ordered = (await store.readCatalog(tx))
+      .filter((l) => l.courseId === input.courseId)
+      .sort((a, b) => a.level - b.level || a.position - b.position)
+      .map((l) => l.lessonId);
+    if (ordered.length === 0) {
+      return {
+        ok: false,
+        status: 404,
+        code: "unknown_course",
+        message: "No such course.",
+      };
+    }
     // D16, D41: a course added again starts where its progress left off.
     const done = completed.filter((c) => c.courseId === input.courseId).map((
       c,
