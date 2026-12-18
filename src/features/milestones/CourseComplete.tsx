@@ -16,7 +16,7 @@ import { Confetti } from '@/ui/Confetti';
 import { Hero } from '@/ui/hero/Hero';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
-import { spacing } from '@/ui/tokens';
+import { courseColorId, spacing } from '@/ui/tokens';
 
 import { useCourseActions } from '../courses/useCourseActions';
 import { Certificate } from './Certificate';
@@ -114,7 +114,7 @@ export function CourseComplete(props: CourseCompleteProps) {
           })}
         </View>
       ) : null}
-      <Confetti burstKey={moment.confetti ? 1 : 0} />
+      <Confetti burstKey={moment.confetti ? 1 : 0} courseId={courseColorId(courseId)} />
     </Screen>
   );
 }

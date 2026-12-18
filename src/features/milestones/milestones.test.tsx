@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { fakeLesson } from '@/content/fixtures';
 import type { ManifestEntry } from '@/content/packFormat';
 import { LessonSchema } from '@/content/schema';
+import type { LocalDate } from '@/domain/time.ts';
 import { i18n } from '@/i18n';
 import { setClockForTests } from '@/lib/clock';
 import { SIGNED_OUT, useAccount } from '@/state/account';
@@ -11,9 +12,11 @@ import { useProgress } from '@/state/progress';
 import { useServer } from '@/state/server';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 import { fakeResult, fakeServerState } from '@/state/testing';
+import { courseColors } from '@/ui/tokens';
 
 import { LessonPlayer } from '../lesson/LessonPlayer';
 import { fakeExercises, quietMoments } from '../lesson/testing';
+import { CourseComplete } from './CourseComplete';
 
 jest.mock('expo-crypto', () => ({
   randomUUID: () => jest.requireActual<typeof import('node:crypto')>('node:crypto').randomUUID(),
@@ -194,5 +197,19 @@ describe('S16 level and course complete (D67)', () => {
     await finishLast();
     const label = screen.getByLabelText(/^Certificate:/).props.accessibilityLabel as string;
     expect(label).not.toMatch(/\d+\s*[:։.]\s*\d+/);
+  });
+
+  it('S16: CourseComplete confetti uses the completed course colour', async () => {
+    const view = await render(
+      <CourseComplete
+        courseId="deeper-bible"
+        courseTitle="Deeper Bible"
+        date={'2027-01-11' as LocalDate}
+        lang="en"
+        moment={{ mood: 'cheer', confetti: true, line: null }}
+        onContinue={jest.fn()}
+      />,
+    );
+    expect(JSON.stringify(view.toJSON())).toContain(courseColors.light['deeper-bible'].fill);
   });
 });
