@@ -1,4 +1,5 @@
 import { render, screen, userEvent } from '@testing-library/react-native';
+import * as RN from 'react-native';
 
 import { PathStone } from './PathStone';
 import { ProgressBar } from './ProgressBar';
@@ -31,6 +32,22 @@ describe('ProgressRing', () => {
   it('accepts fromMinutes to animate filling on Lesson complete', async () => {
     await render(<ProgressRing minutes={8} goal={10} fromMinutes={4} />);
     expect(screen.getByLabelText('8 of 10 min today')).toBeOnTheScreen();
+  });
+
+  it('AGENTS #8: hides the decorative check and caps inner text scale at 200% font scale while keeping full label', async () => {
+    const spy = jest.spyOn(RN, 'useWindowDimensions').mockReturnValue({
+      width: 390,
+      height: 844,
+      scale: 3,
+      fontScale: 2,
+    });
+    try {
+      await render(<ProgressRing minutes={12} goal={10} />);
+      expect(screen.getByLabelText('12 of 10 min today. Goal met')).toBeOnTheScreen();
+      expect(screen.queryByTestId('progress-ring-check', { includeHiddenElements: true })).toBeNull();
+    } finally {
+      spy.mockRestore();
+    }
   });
 });
 

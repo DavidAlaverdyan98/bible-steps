@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
   useAnimatedProps,
   useReducedMotion,
@@ -20,6 +20,9 @@ const SIZE = sizes.progressRing;
 const STROKE = sizes.progressRingStroke;
 const R = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * R;
+/** Inner ring diameter is 96 px: cap inner text scale and hide the decorative check at large scales. */
+const RING_MAX_FONT_SCALE = 1.35;
+const HIDE_CHECK_AT_FONT_SCALE = 1.3;
 
 export type ProgressRingProps = {
   minutes: number;
@@ -32,8 +35,10 @@ export type ProgressRingProps = {
 export function ProgressRing({ minutes, goal, fromMinutes }: ProgressRingProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const { fontScale } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
   const met = goal > 0 && minutes >= goal;
+  const showCheck = met && fontScale <= HIDE_CHECK_AT_FONT_SCALE;
   const fraction = goal > 0 ? Math.min(1, minutes / goal) : 0;
   const start =
     fromMinutes !== undefined && goal > 0 ? Math.min(1, Math.max(0, fromMinutes / goal)) : fraction;
@@ -78,13 +83,23 @@ export function ProgressRing({ minutes, goal, fromMinutes }: ProgressRingProps) 
         />
       </Svg>
       <View style={styles.center} importantForAccessibility="no-hide-descendants">
-        {met ? (
-          <Ionicons name="checkmark" size={sizes.iconLarge} color={colors.successText} />
+        {showCheck ? (
+          <Ionicons
+            testID="progress-ring-check"
+            name="checkmark"
+            size={sizes.iconLarge}
+            color={colors.successText}
+          />
         ) : null}
-        <Text variant="heading" align="center">
+        <Text variant="heading" align="center" maxFontSizeMultiplier={RING_MAX_FONT_SCALE}>
           {minutes}
         </Text>
-        <Text variant="caption" color="textMuted" align="center">
+        <Text
+          variant="caption"
+          color="textMuted"
+          align="center"
+          maxFontSizeMultiplier={RING_MAX_FONT_SCALE}
+        >
           {t('ui.ringOf', { goal })}
         </Text>
       </View>
