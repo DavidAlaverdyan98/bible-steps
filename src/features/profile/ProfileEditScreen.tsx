@@ -6,6 +6,8 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { AVATAR_IDS, DEFAULT_AVATAR_ID, type AvatarId } from '@/domain/avatars.ts';
 import { USERNAME_MAX_LENGTH, USERNAME_MIN_LENGTH } from '@/domain/config.ts';
 import { checkUsername, type UsernameReason } from '@/domain/username.ts';
+import { numberedUsername, suggestUsername } from '@/domain/usernameSuggestion.ts';
+import { useAccount } from '@/state/account';
 import { moments } from '@/lib/moments';
 import { Avatar } from '@/ui/Avatar';
 import { Button } from '@/ui/Button';
@@ -89,7 +91,11 @@ export function ProfileEditScreen({
 }: ProfileEditProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const [username, setUsername] = useState(initialUsername ?? '');
+  const email = useAccount((s) => s.email);
+  const [username, setUsername] = useState(
+    () => initialUsername ?? (firstTime ? suggestUsername(email, USERNAME_LISTS, Math.random) : ''),
+  );
+  const [alternative, setAlternative] = useState(false);
   const [avatarId, setAvatarId] = useState<AvatarId>(initialAvatarId ?? DEFAULT_AVATAR_ID);
   const [focused, setFocused] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -99,16 +105,18 @@ export function ProfileEditScreen({
 
   const status: StatusMessage = useMemo(() => {
     const bounds = { min: USERNAME_MIN_LENGTH, max: USERNAME_MAX_LENGTH };
+    if (alternative) return { tone: 'neutral', text: t('profile.trySuggestion') };
     if (serverError) return { tone: 'error', text: t(serverErrorKey(serverError), bounds) };
     if (username.length === 0) return { tone: 'neutral', text: t('profile.hint', bounds) };
     if (liveCheck.ok) return { tone: 'valid', text: t('profile.looksGood') };
     return { tone: 'error', text: t(reasonKey(liveCheck.error), bounds) };
-  }, [serverError, username, liveCheck, t]);
+  }, [alternative, serverError, username, liveCheck, t]);
 
   const canSave = liveCheck.ok && !saving;
 
   const handleChangeText = (value: string) => {
     setUsername(value);
+    setAlternative(false);
     if (serverError !== null) setServerError(null);
   };
 
@@ -123,11 +131,20 @@ export function ProfileEditScreen({
   const handleSave = async () => {
     if (!canSave) return;
     setSaving(true);
+    setAlternative(false);
     setServerError(null);
     const result = await onSave({ username, avatarId });
     setSaving(false);
     if (result.ok) {
       onSaved?.();
+    } else if (result.error === 'taken' && firstTime && initialUsername === null) {
+      const next = numberedUsername(username, USERNAME_LISTS, Math.random);
+      if (!next) {
+        setServerError(result.error);
+        return;
+      }
+      setUsername(next);
+      setAlternative(true);
     } else {
       setServerError(result.error);
     }

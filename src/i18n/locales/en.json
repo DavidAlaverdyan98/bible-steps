@@ -391,6 +391,7 @@
     "errorDots": "Can't start, end, or repeat dots.",
     "notAllowed": "This username isn't allowed.",
     "taken": "That username is not available.",
+    "trySuggestion": "That username is not available. Try this suggestion or edit it before saving.",
     "offline": "No connection. Try again when you're online.",
     "failed": "Couldn't save, try again.",
     "avatarLabel": "Choose an avatar",

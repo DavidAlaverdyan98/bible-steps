@@ -28,6 +28,7 @@ export default function EditProfileRoute() {
     <ProfileEditScreen
       // A new name from the server (a rename) starts the form again with it.
       key={username ?? ''}
+      firstTime={username === null}
       initialUsername={username}
       initialAvatarId={avatarId}
       notice={usernameReset ? t('profile.renamedNotice') : undefined}
