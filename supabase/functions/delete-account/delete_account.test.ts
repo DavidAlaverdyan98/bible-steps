@@ -16,8 +16,12 @@ import {
   exerciseId,
 } from '../_shared/test_support.ts';
 import { supabaseAuthenticator } from '../_shared/auth.ts';
+import { handleAuthenticated } from '../_shared/endpoint.ts';
+import { runChallenges } from '../challenges/run.ts';
+import { ChallengesSchema } from '../challenges/schema.ts';
 import { handleSync } from '../sync/handler.ts';
 import { adminDeleteUser } from './admin.ts';
+import { clearChallengeMembers } from './cleanup.ts';
 import { handleDeleteAccount } from './handler.ts';
 
 /* delete-account against the local Supabase (R28, D58). */
@@ -26,6 +30,7 @@ const opts = { sanitizeOps: false, sanitizeResources: false };
 const del = (token: string | null, payload: unknown) =>
   handleDeleteAccount(request(token, payload), {
     authenticate: supabaseAuthenticator(SUPABASE_URL, ANON_KEY),
+    clearChallenges: clearChallengeMembers(sql),
     deleteUser: adminDeleteUser(SUPABASE_URL, SECRET_KEY),
   });
 
@@ -206,6 +211,57 @@ Deno.test({ name: 'delete-account', ...opts }, async (t) => {
           [(await counts(a.id))['auth.users'], (await counts(b.id))['auth.users']],
           [1, 1],
         );
+      },
+    );
+
+    await t.step(
+      'R28: challenge_members are cleared in challenge-ID lock order before auth deletion (no deadlock with leave)',
+      async () => {
+        const creator = await newUser();
+        const invitee = await newUser();
+        const [ch] = await sql<{ id: string }[]>`
+          insert into public.challenges (created_by, target_points, starts_at, ends_at)
+          values (${creator.id}, 20, now(), now() + interval '7 days')
+          returning id`;
+        await sql`insert into public.challenge_members (challenge_id, user_id, status, joined_at)
+                  values (${ch!.id}, ${creator.id}, 'joined', now()),
+                         (${ch!.id}, ${invitee.id}, 'invited', null)`;
+
+        // 1. Verify membership rows are removed before deleteUser runs.
+        let membersBeforeAuthDelete = -1;
+        const res = await handleDeleteAccount(request(invitee.token, { confirm: 'delete' }), {
+          authenticate: supabaseAuthenticator(SUPABASE_URL, ANON_KEY),
+          clearChallenges: clearChallengeMembers(sql),
+          deleteUser: async (uid) => {
+            const [row] = await sql<{ n: number }[]>`
+              select count(*)::int as n from public.challenge_members where user_id = ${uid}`;
+            membersBeforeAuthDelete = row?.n ?? -1;
+            return await adminDeleteUser(SUPABASE_URL, SECRET_KEY)(uid);
+          },
+        });
+        assertEquals(res.status, 200);
+        await res.body?.cancel();
+        assertEquals(membersBeforeAuthDelete, 0);
+
+        // 2. Concurrent creator leave + another invitee delete-account completes without deadlock.
+        const invitee2 = await newUser();
+        await sql`insert into public.challenge_members (challenge_id, user_id, status, joined_at)
+                  values (${ch!.id}, ${invitee2.id}, 'invited', null)`;
+        const [leaveRes, delRes] = await Promise.all([
+          handleAuthenticated(
+            request(creator.token, { action: 'leave', challengeId: ch!.id }),
+            deps(),
+            ChallengesSchema,
+            runChallenges,
+          ),
+          del(invitee2.token, { confirm: 'delete' }),
+        ]);
+        assertEquals(leaveRes.status, 200);
+        assertEquals(delRes.status, 200);
+        await leaveRes.body?.cancel();
+        await delRes.body?.cancel();
+        const remaining = await sql`select 1 from public.challenges where id = ${ch!.id}`;
+        assertEquals(remaining.length, 0);
       },
     );
   } finally {

@@ -10,7 +10,11 @@ export const DeleteAccountSchema = z.strictObject({ confirm: z.literal('delete')
 /** Deletes the auth user; false if that failed. */
 export type DeleteUser = (userId: string) => Promise<boolean>;
 
-export type DeleteDeps = { authenticate: Authenticate; deleteUser: DeleteUser };
+export type DeleteDeps = {
+  authenticate: Authenticate;
+  clearChallenges: (userId: string) => Promise<void>;
+  deleteUser: DeleteUser;
+};
 
 export async function handleDeleteAccount(req: Request, deps: DeleteDeps): Promise<Response> {
   if (req.method !== 'POST') return errorResponse(405, 'method_not_allowed', 'Use POST.');
@@ -20,6 +24,12 @@ export async function handleDeleteAccount(req: Request, deps: DeleteDeps): Promi
   if (!body.ok) return body.response;
   if (!DeleteAccountSchema.safeParse(body.value).success) {
     return errorResponse(400, 'invalid_request', 'Send {"confirm":"delete"}.');
+  }
+  try {
+    await deps.clearChallenges(userId);
+  } catch (err) {
+    console.error('delete-account challenge cleanup failed', err);
+    return errorResponse(500, 'internal', 'Something went wrong. Try again later.');
   }
   if (!(await deps.deleteUser(userId))) {
     console.error('delete-account failed');
