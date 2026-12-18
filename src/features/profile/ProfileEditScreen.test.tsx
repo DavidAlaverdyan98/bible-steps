@@ -82,10 +82,10 @@ describe('S18: ProfileEditScreen', () => {
 
     const radios = screen.getAllByRole('radio');
     expect(radios).toHaveLength(AVATAR_IDS.length);
-    expect(screen.getByRole('radio', { name: 'Sunrise' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Dove' })).toBeChecked();
 
-    await fireEvent.press(screen.getByRole('radio', { name: 'Green hills' }));
-    expect(screen.getByRole('radio', { name: 'Green hills' })).toBeChecked();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Mount Ararat' }));
+    expect(screen.getByRole('radio', { name: 'Mount Ararat' })).toBeChecked();
 
     await fireEvent.changeText(screen.getByLabelText('Username'), 'Armen.Am');
     await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
@@ -120,7 +120,7 @@ describe('S18: ProfileEditScreen', () => {
     expect(screen.getByText("Couldn't save, try again.")).toBeOnTheScreen();
     expect(screen.queryByText('That username is not available.')).toBeNull();
 
-    await fireEvent.press(screen.getByRole('radio', { name: 'Green hills' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Mount Ararat' }));
     expect(screen.queryByText("Couldn't save, try again.")).toBeNull();
   });
 

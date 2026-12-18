@@ -76,6 +76,21 @@ const dark: Colors = {
 
 export const colors: Record<ColorScheme, Colors> = { light, dark };
 
+/** D83: fixed artwork colours so the same avatar is recognisable in either theme. */
+export const avatarColors = {
+  sky: '#166BB2',
+  teal: '#097573',
+  sea: '#3155BB',
+  night: '#34357E',
+  forest: '#22734B',
+  wine: '#AA2850',
+  plum: '#763DA5',
+  rust: '#9A461A',
+  white: '#FFFFFF',
+  gold: '#FFDA75',
+  mist: '#BDEBFF',
+} as const;
+
 /** One colour per course: stones, banner, catalog card. A new course adds a row first. */
 export type CourseColor = { fill: string; edge: string; label: string };
 export type CourseColorId = 'simple-bible' | 'deeper-bible' | 'apologetics';

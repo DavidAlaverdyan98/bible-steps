@@ -501,6 +501,11 @@ and Russian words) and a reserved list (admin, support, official, church names, 
 - **Editing later:** Signed-in users can change their username or avatar any time via Me → Profile
   (`/profile/edit`); the same filter and uniqueness checks run on the server.
 
+**D83 — Christian profile symbols (R26, D74, my-list 2)** · `CONFIRMED` (Dec 18, 2026, David)
+The 16 presets are simple symbols drawn in code. Crosses are allowed. No depictions of Jesus,
+saints or people. The original IDs remain stable for stored profiles, including `sunrise` for
+the default dove. The translated labels name the new symbols.
+
 **D20 — Invites (R34)** · `DEFAULT`
 Invite link `https://<domain>/i/<code>` (universal link and Android app link), with the fallback
 `biblesteps://invite/<code>`. A code works for 7 days and up to 5 uses, and its owner can revoke it.

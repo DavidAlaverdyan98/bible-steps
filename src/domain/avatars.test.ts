@@ -5,6 +5,24 @@ import { AVATAR_IDS, DEFAULT_AVATAR_ID, isAvatarId } from './avatars.ts';
 describe('R26: preset avatars', () => {
   it('defines exactly 16 distinct preset avatar IDs', () => {
     expect(AVATAR_IDS).toHaveLength(16);
+    expect(AVATAR_IDS).toEqual([
+      'sunrise',
+      'hills',
+      'waves',
+      'star',
+      'leaf',
+      'compass',
+      'arch',
+      'diamond',
+      'rings',
+      'stripes',
+      'mosaic',
+      'petals',
+      'horizon',
+      'prism',
+      'moon',
+      'clouds',
+    ]);
     expect(new Set(AVATAR_IDS).size).toBe(16);
     expect(AVATAR_IDS[0]).toBe(DEFAULT_AVATAR_ID);
   });

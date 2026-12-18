@@ -1,5 +1,6 @@
 import { render, screen, userEvent } from '@testing-library/react-native';
 
+import { AVATAR_IDS } from '@/domain/avatars.ts';
 import { i18n, setUiLanguage } from '@/i18n';
 
 import { ComponentGallery } from './ComponentGallery';
@@ -9,6 +10,33 @@ jest.setTimeout(20000);
 afterEach(() => setUiLanguage('en'));
 
 describe('ComponentGallery (S25)', () => {
+  it('D83: shows the sixteen Christian symbols with distinct translated labels', async () => {
+    await render(<ComponentGallery theme="light" onThemeChange={() => {}} />);
+    const names = [
+      'Dove',
+      'Mount Ararat',
+      'Fish (Ichthys)',
+      'Star of Bethlehem',
+      'Olive branch',
+      'Anchor',
+      'Open Bible',
+      'Grapes and vine',
+      'Lamb',
+      'Wheat',
+      'Bread and fish',
+      'Lily',
+      'Oil lamp',
+      'Scroll',
+      'Shepherd’s staff',
+      'Pomegranate',
+    ];
+    for (const name of names) expect(screen.getByRole('image', { name })).toBeOnTheScreen();
+    await userEvent.press(screen.getByRole('button', { name: 'Հայերեն' }));
+    const translated = AVATAR_IDS.map((id) => i18n.t(`profile.avatars.${id}`));
+    expect(new Set(translated).size).toBe(16);
+    for (const name of translated) expect(screen.getByRole('image', { name })).toBeOnTheScreen();
+  });
+
   it('shows every hero mood and switches theme and language', async () => {
     const onThemeChange = jest.fn();
     await render(<ComponentGallery theme="dark" onThemeChange={onThemeChange} />);
