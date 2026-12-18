@@ -1,7 +1,10 @@
 import { useEffect, type ReactNode, type RefObject } from 'react';
 import {
   AccessibilityInfo,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
+  ScrollView,
   Pressable,
   StyleSheet,
   View,
@@ -24,6 +27,9 @@ export type SheetProps = {
   visible: boolean;
   tone?: SheetTone;
   children: ReactNode;
+  footer?: ReactNode;
+  /** A virtualized list supplies its own scroll container. */
+  listBody?: boolean;
   /** Android back, or a tap on the dimmed area. Leave out to make the sheet stay until acted on. */
   onRequestClose?: () => void;
   /** Where screen-reader focus goes when the sheet opens (the result line or Continue). */
@@ -47,6 +53,8 @@ export function Sheet({
   visible,
   tone = 'neutral',
   children,
+  footer,
+  listBody=false,
   onRequestClose,
   focusRef,
 }: SheetProps) {
@@ -78,6 +86,11 @@ export function Sheet({
           accessible={false}
           importantForAccessibility="no"
         />
+        <KeyboardAvoidingView
+          pointerEvents="box-none"
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={[styles.fill, {paddingTop: insets.top, paddingLeft: insets.left, paddingRight: insets.right}]}
+        >
         <Animated.View
           entering={reduceMotion ? fadeIn : slideUp}
           accessibilityViewIsModal
@@ -90,8 +103,19 @@ export function Sheet({
             },
           ]}
         >
-          {children}
+          {listBody ? children : (
+            <ScrollView
+              style={styles.scroll}
+              contentContainerStyle={styles.content}
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="on-drag"
+            >
+              {children}
+            </ScrollView>
+          )}
+          {footer}
         </Animated.View>
+        </KeyboardAvoidingView>
       </View>
     </Modal>
   );
@@ -99,7 +123,11 @@ export function Sheet({
 
 const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: 'flex-end' },
+  scroll: {flexGrow:0,flexShrink:1},
+  content: {gap:spacing.m},
   sheet: {
+    maxHeight:'100%',
+    flexShrink:1,
     borderTopLeftRadius: radius.sheet,
     borderTopRightRadius: radius.sheet,
     borderTopWidth: borderWidth.thin,

@@ -59,6 +59,15 @@ export function FeedbackSheet({ checked, rightAnswer, onContinue }: FeedbackShee
       visible={feedback !== undefined}
       tone={correct ? 'success' : 'error'}
       focusRef={continueRef}
+      footer={
+        <Button
+          ref={continueRef}
+          label={t('common.continue')}
+          variant={correct ? 'success' : 'danger'}
+          onPress={onContinue}
+          fullWidth
+        />
+      }
     >
       <View style={styles.header}>
         {correct ? (
@@ -104,13 +113,6 @@ export function FeedbackSheet({ checked, rightAnswer, onContinue }: FeedbackShee
           {feedback.willRepeat ? <Text color="textMuted">{t('lesson.comesBack')}</Text> : null}
         </>
       ) : null}
-      <Button
-        ref={continueRef}
-        label={t('common.continue')}
-        variant={correct ? 'success' : 'danger'}
-        onPress={onContinue}
-        fullWidth
-      />
     </Sheet>
   );
 }

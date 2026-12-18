@@ -117,14 +117,24 @@ describe('S23 Challenge', () => {
     const { fake, onGone } = await show();
     await fireEvent.press(screen.getByRole('button', { name: 'Leave challenge' }));
     expect(
-      screen.getByText(
-        'What you added stays in the group’s total. You can’t join this one again.',
-      ),
+      screen.getByText('What you added stays in the group’s total. You can’t join this one again.'),
     ).toBeOnTheScreen();
     const buttons = screen.getAllByRole('button', { name: 'Leave challenge' });
     await fireEvent.press(buttons[buttons.length - 1]!);
     await waitFor(() => expect(onGone).toHaveBeenCalled());
     expect(fake.calls).toContainEqual({ method: 'leave', args: ['ch-1'] });
+  });
+
+  it('D78: a long invitation list renders a window of people and keeps Cancel available', async () => {
+    await show(
+      summary(),
+      Array.from({ length: 80 }, (_, index) => friend(index + 10)),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Invite a friend' }));
+    expect(screen.getByRole('button', { name: 'Invite friend_10' })).toBeOnTheScreen();
+    expect(screen.getAllByRole('button', { name: /Invite friend_/ }).length).toBeLessThan(80);
+    await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('button', { name: 'Invite friend_10' })).toBeNull();
   });
 
   it('D78: the creator invites a friend who is not in yet (omitting friends who declined or left)', async () => {
@@ -233,9 +243,7 @@ describe('S24 New challenge', () => {
     await fireEvent.press(screen.getByRole('checkbox', { name: 'friend_1' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Start challenge' }));
     expect(
-      await screen.findByText(
-        'You’re already in 3 challenges. A new one can start when one ends.',
-      ),
+      await screen.findByText('You’re already in 3 challenges. A new one can start when one ends.'),
     ).toBeOnTheScreen();
   });
 

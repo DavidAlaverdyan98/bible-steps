@@ -1,13 +1,6 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Linking,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-  type HostInstance,
-} from 'react-native';
+import { Linking, StyleSheet, View, type HostInstance } from 'react-native';
 
 import { reminderTimeOptions } from '@/domain/reminders.ts';
 import { formatTime } from '@/i18n/format';
@@ -34,7 +27,6 @@ export function ReminderSettings() {
   const { permission, refresh } = useNotificationPermission();
   const [choosing, setChoosing] = useState(false);
   const closeRef = useRef<HostInstance>(null);
-  const { height } = useWindowDimensions();
 
   const turn = (on: boolean) => {
     if (!on) {
@@ -77,27 +69,25 @@ export function ReminderSettings() {
         <Text variant="heading" accessibilityRole="header">
           {t('me.reminderTime')}
         </Text>
-        <ScrollView style={{ maxHeight: height * 0.55 }}>
-          <View
-            accessibilityRole="radiogroup"
-            accessibilityLabel={t('me.reminderTime')}
-            style={styles.list}
-          >
-            {TIMES.map((time, i) => (
-              <OptionCard
-                key={time}
-                text={formatTime(time, lang)}
-                position={i + 1}
-                total={TIMES.length}
-                state={time === reminders.time ? 'selected' : 'idle'}
-                onPress={() => {
-                  useSettings.getState().setReminderTime(time);
-                  setChoosing(false);
-                }}
-              />
-            ))}
-          </View>
-        </ScrollView>
+        <View
+          accessibilityRole="radiogroup"
+          accessibilityLabel={t('me.reminderTime')}
+          style={styles.list}
+        >
+          {TIMES.map((time, i) => (
+            <OptionCard
+              key={time}
+              text={formatTime(time, lang)}
+              position={i + 1}
+              total={TIMES.length}
+              state={time === reminders.time ? 'selected' : 'idle'}
+              onPress={() => {
+                useSettings.getState().setReminderTime(time);
+                setChoosing(false);
+              }}
+            />
+          ))}
+        </View>
         <Button
           ref={closeRef}
           label={t('common.close')}

@@ -99,6 +99,17 @@ describe('Sheet', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
 
+  it('D28: gives long feedback a scrollable body and a separate action', async () => {
+    await render(
+      <Sheet visible footer={<RNText>Continue</RNText>}>
+        <RNText>{'Երկար բացատրություն։ '.repeat(40)}</RNText>
+      </Sheet>,
+    );
+    expect(screen.getByText(/Երկար/)).toBeOnTheScreen();
+    expect(screen.getByText('Continue')).toBeOnTheScreen();
+    expect(JSON.stringify(screen.toJSON())).toContain('"keyboardShouldPersistTaps":"handled"');
+  });
+
   it('shows its content and moves screen-reader focus into it', async () => {
     const focus = jest
       .spyOn(AccessibilityInfo, 'sendAccessibilityEvent')

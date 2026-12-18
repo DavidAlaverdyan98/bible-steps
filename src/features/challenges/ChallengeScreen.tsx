@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type HostInstance } from 'react-native';
+import { FlatList, StyleSheet, View, type HostInstance } from 'react-native';
 
 import type { ChallengeSummary } from '@/api/challengesApi';
 import type { Friend } from '@/api/friendsApi';
@@ -239,15 +239,35 @@ export function ChallengeScreen(props: ChallengeScreenProps) {
         </View>
       </Sheet>
 
-      <Sheet visible={open === 'invite'} onRequestClose={() => setOpen(null)} focusRef={cancelRef}>
-        <View style={styles.sheet}>
-          <Text variant="heading" accessibilityRole="header">
-            {t('challenges.inviteTitle')}
-          </Text>
-          {invitable.length === 0 ? <Text>{t('challenges.inviteNone')}</Text> : null}
-          {invitable.map((f) => (
+      <Sheet
+        visible={open === 'invite'}
+        onRequestClose={() => setOpen(null)}
+        focusRef={cancelRef}
+        listBody
+        footer={
+          <Button
+            ref={cancelRef}
+            label={t('common.cancel')}
+            variant="ghost"
+            onPress={() => setOpen(null)}
+            fullWidth
+          />
+        }
+      >
+        <FlatList
+          style={styles.list}
+          contentContainerStyle={styles.sheet}
+          data={invitable}
+          keyExtractor={(f) => f.userId}
+          ListHeaderComponent={
+            <Text variant="heading" accessibilityRole="header">
+              {t('challenges.inviteTitle')}
+            </Text>
+          }
+          ListEmptyComponent={<Text>{t('challenges.inviteNone')}</Text>}
+          renderItem={({ item: f }) => (
             <PersonRow
-              key={f.userId}
+              stackActions
               username={f.username}
               avatarId={f.avatarId}
               trailing={
@@ -265,15 +285,8 @@ export function ChallengeScreen(props: ChallengeScreenProps) {
                 />
               }
             />
-          ))}
-          <Button
-            ref={cancelRef}
-            label={t('common.cancel')}
-            variant="ghost"
-            onPress={() => setOpen(null)}
-            fullWidth
-          />
-        </View>
+          )}
+        />
       </Sheet>
     </Screen>
   );
@@ -284,5 +297,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1, gap: spacing.xs },
   card: { gap: spacing.s, padding: spacing.l },
   section: { gap: spacing.s },
+  list: { flexGrow: 0, flexShrink: 1 },
   sheet: { gap: spacing.m },
 });
