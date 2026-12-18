@@ -37,7 +37,8 @@ export async function readPublicIdentity(tx: Tx, userId: string): Promise<Public
   const rows = await tx<{ user_id: string; username: string | null; avatar_id: string | null }[]>`
     select user_id, username::text as username, avatar_id
       from public.profiles
-     where user_id = ${userId}`;
+     where user_id = ${userId}
+       and consent_learning_data_at is not null`;
   const r = rows[0];
   return r ? { userId: r.user_id, username: r.username, avatarId: r.avatar_id } : null;
 }
@@ -53,6 +54,7 @@ export async function findByExactUsername(
       from public.profiles p
      where p.username operator(extensions.=) ${username}::extensions.citext
        and p.user_id <> ${callerId}
+       and p.consent_learning_data_at is not null
        and not exists (
          select 1
            from public.blocks_reports br

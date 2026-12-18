@@ -451,6 +451,25 @@ Deno.test({ name: 'friends actions', ...opts }, async (t) => {
         );
       },
     );
+
+    await t.step(
+      'R27: an unconsented account cannot receive friend requests (404, no friendship row)',
+      async () => {
+        const a = await newUser();
+        const unconsented = await newUser({ consent: false });
+        assertEquals(
+          await errCode(
+            await call(a.token, { action: 'send_request', targetUserId: unconsented.id }),
+          ),
+          [404, 'not_found'],
+        );
+        const rows = await sql`
+          select 1 from public.friendships
+           where (user_a = ${a.id} and user_b = ${unconsented.id})
+              or (user_a = ${unconsented.id} and user_b = ${a.id})`;
+        assertEquals(rows.length, 0);
+      },
+    );
   } finally {
     await cleanUp();
   }
