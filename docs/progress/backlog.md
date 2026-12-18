@@ -7,7 +7,12 @@ mark an item `[x]` with its commit hash once fixed.
 ## Bugs & should-fix
 
 - [ ] **Review the [whole-app audit](audit.md)** (Dec 18, 2026). The report groups the findings,
-  file and line references, impact, fixes and regression checks in one place. Start with its Top 10.
+  file and line references, impact, fixes and regression checks in one place. Finding 31 still
+  needs David’s real invite domain and support email. The other 22 findings outside the Top 10
+  remain for review.
+  - [x] Nine [Top 10](audit.md#top-10) fixes completed locally on Dec 19, 2026.
+    01 `f1a752a`, 19 `6a4e408`, 02 `c031c7d`, 03 `6237427`, 04 `2542846`,
+    06 `01f2080`, 18 `f3bd1ac`, 07 `fc72271`, 23 `72f9596`.
 
 - [ ] **Confirm the Deeper Bible catalog on bible-steps-dev** (Dec 18, 2026, my-list 1).
   With the five draft rows missing, `src/domain/serverChecks.ts:148` returns `unknown_lesson`

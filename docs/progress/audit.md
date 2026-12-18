@@ -1,8 +1,49 @@
 # Bible Steps app audit
 
-18 December 2026 · local checkout at `59dc2be` · report only
+Original audit on 18 December 2026 · local checkout at `59dc2be`
 
 **Start with account boundaries, saving offline and the lesson feedback sheet.** The local checks passed, but they do not cover every sequence of events. I reproduced a delayed Friends response restoring a cleared list, counted seven storage writes on an empty sync and found a mismatch between the server’s challenge outcome and the screen. The largest readily identifiable bundle saving is in fonts.
+
+## Fixes verified locally on 19 December 2026
+
+Nine of the original Top 10 are fixed on `audit-fixes`. Finding 31 remains open pending the real invite domain and support email. The original findings, source lines and estimates below describe the December 18 checkout. Their status lines and the Top 10 reflect this follow-up.
+
+| Finding | Commit | Rules and decisions | Regression checks |
+| --- | --- | --- | --- |
+| 01 | `f1a752a` | R26, R35, D59, D77–D78 | `friendsFlow.test.ts` and `challengesFlow.test.ts` cover late replies, failures, refreshes and actions after clearing an account. |
+| 19 | `6a4e408` | R34, D28, D77 | `friends.test.tsx` checks the stacked header and request actions with Armenian text on narrow screens and at 200% text size. |
+| 02 | `c031c7d` | R27, D57, D62 | `account.test.ts`, `upkeep.test.ts` and `sync.test.ts` cover an outdated terms version, offline startup, overlapping checks and server refusal until consent is current. |
+| 03 | `6237427` | R25, R29, R31, D13, D31 | `progress.test.ts` and `LessonComplete.test.tsx` cover a failed write, visible retry, restart with one result and ordering against a later result or reset. |
+| 04 | `2542846` | R25–R28, D18, D58 | `accountFlow.test.ts`, `SignUpScreen.test.tsx` and `upkeep.test.ts` cover failed cancellation, a changed or vanished session and preserving the first lesson. |
+| 06 | `01f2080` | R26, R40, D24, D79, D84 | `15_push_ticket_expiry.test.sql` checks the active hourly schedule, runs the stored SQL twice, checks both sides of the cutoff and denies client deletes. |
+| 18 | `f3bd1ac` | R16, R36, R38, D26, D28, D77–D78 | `motion.test.tsx` and `challenges.test.tsx` cover scrollable feedback with a separate action and an 80-person invitation list. Check keyboard and safe areas on phones. |
+| 07 | `fc72271` | R26, D79 | `delete-account/handler.test.ts` and `_shared/push.test.ts` inject exceptions and check the exact logged categories and the deletion error response. |
+| 23 | `72f9596` | D28–D29 | Production-channel Android and iOS exports compared by SHA-256. See the byte counts below. |
+
+**Local verification.** `npm run verify` passed with 1,128 tests in 119 suites, 510 UI keys with zero issues and 28 current domain copies. `npm run functions:test` passed 25 Deno tests with 117 steps. `npm run db:test -- --local` passed 400 pgTAP assertions in 15 files. No cloud changes, new packages or native changes. Phone checks remain below.
+
+**Ticket retention.** Migration `20261221120000_expire_push_tickets.sql` installs `pg_cron` and schedules `expire-push-tickets` at the top of each hour. The job deletes tickets aged at least 22 hours directly in Postgres, including on days without sends. That allows an hour until the next run plus an hour of scheduling margin. Local job history showed four successes and zero failures when checked. A prolonged database or scheduler outage can exceed the margin. Check job history after deployment. No dashboard setup, HTTP request, secret or extra delivery attempt is required.
+
+### Export comparison for finding 23
+
+Both production-channel exports used the same offline settings as the original audit and two Metro workers. The baseline includes the other eight fixes. Counts below are uncompressed bytes per platform. Store downloads and startup times still need device measurements.
+
+| Platform | Fonts before → after | Hermes before → after | Total before → after | Bytes saved |
+| --- | ---: | ---: | ---: | ---: |
+| Android | 5,503,260 → 1,615,972 | 7,602,674 → 7,264,133 | 13,201,373 → 8,975,544 | 4,225,829 |
+| iOS | 4,526,784 → 639,496 | 7,387,273 → 7,041,416 | 12,009,882 → 7,776,737 | 4,233,145 |
+
+Each export dropped 18 icon files and four unused Armenian weights, saving 3,887,288 font bytes. All remaining asset hashes matched, including Ionicons and Noto Sans Armenian weights 400, 600, 700, 800 and 900. Android retained Material Symbols.
+
+### Cloud deployment for David
+
+After confirming the linked project, review the dry run for pending migrations. These commands have **not** been run. The migration schedules cleanup automatically. The six functions share the logging or consent changes.
+
+```powershell
+npx supabase db push --remote --dry-run --skip-vault
+npx supabase db push --remote --skip-vault
+npx supabase functions deploy --remote sync update-profile enrollment friends challenges delete-account
+```
 
 ## Scope and evidence
 
@@ -63,6 +104,8 @@ For sync, I serialized `src/api/backend.ts:97–100` payloads with distinct UUID
 
 ### 01 · A late reply can restore a cleared Friends list — High / S
 
+**Fixed locally in `f1a752a`.**
+
 **Measured** · R26, R35, D59, D77, D78 · `src/features/friends/appFriends.ts:33–39`, `src/features/friends/friendsFlow.ts:82–88,101–112`, `src/features/challenges/challengesFlow.ts:99–115,123–139`.
 
 Changing accounts clears the in-memory stores. A previous Friends load still writes its reply unconditionally. With a synthetic one-row reply, starting a load, immediately clearing the store and then awaiting the load left it ready with one row. That creates a risk of showing the previous account’s social data. Challenge list successes already check a revision, but errors and action replies need the same lifetime check.
@@ -70,6 +113,8 @@ Changing accounts clears the in-memory stores. A previous Friends load still wri
 **Fix and check.** Capture an account generation when each load or mutation starts. Increment it on clear and ignore successes, errors and retries from earlier generations. Keep request ordering separate from account identity. Test delayed success and failure across sign-out, switching accounts and signing back into the same account.
 
 ### 02 · A reconnect can race the new-terms check — High / M
+
+**Fixed locally in `c031c7d`.**
 
 **Traced** · R27, D57, D62 · `src/app/_layout.tsx:55–67`, `src/features/account/upkeep.ts:14–40`, `src/state/account.ts:212–229`, `src/data/syncTriggers.ts:40–46`, `src/data/sync.ts:93–100`, `supabase/functions/_shared/store.ts:25–30`, `supabase/functions/sync/run.ts:63–68`.
 
@@ -79,6 +124,8 @@ The saved consent value can still be “none needed” from the previous terms. 
 
 ### 03 · A failed SQLite save looks like success in memory — High / M
 
+**Fixed locally in `6237427`.**
+
 **Traced** · R25, R29, R31, D13, D31, D43 · `src/data/storage.ts:27–32`, `src/state/progress.ts:151–156`, `src/features/lesson/useLessonPlayer.ts:143–174`.
 
 The adapter catches a rejected write and only warns. Completion proceeds from memory. If the phone stops while offline, a just-finished lesson can disappear, including the first lesson before sign-up. The existing read-recovery policy cannot recover data that never reached disk.
@@ -86,6 +133,8 @@ The adapter catches a rejected write and only warns. Completion proceeds from me
 **Fix and check.** Give the progress writer an observable durable-write result, serialize retries by store key and keep the same result ID. Allow the celebration, but show a quiet bilingual local-save warning with Retry if persistence fails. Test a failed write, retry and recreation of the store. Confirm exactly one result survives and D61’s server states stay distinct.
 
 ### 04 · Cancel can leave a new account behind — High / M
+
+**Fixed locally in `2542846`.**
 
 **Traced** · R25–R28, D18, D58 · `src/features/account/accountFlow.ts:125–139`, `src/features/account/SignUpScreen.tsx:97–108`, `src/app/sign-up.tsx:75–79`.
 
@@ -103,13 +152,17 @@ Membership cleanup commits before the Auth delete succeeds. If that second opera
 
 ### 06 · Push ticket retention depends on another push — High / M
 
+**Fixed locally in `01f2080`.**
+
 **Traced** · R26, R40, D79 · `supabase/functions/_shared/push.ts:145–181`, `supabase/functions/_shared/push_store.ts:92–95`, `supabase/functions/_shared/endpoint.ts:40–41`, `supabase/functions/sync/handler.ts:40–41`, `supabase/migrations/20261218120000_step4_push.sql:6–26`.
 
 Expired ticket cleanup runs during delivery, and delivery runs only with outgoing notices. A quiet period can leave ticket IDs, tokens and user associations beyond the documented 24 hours.
 
-**Fix and check.** Invoke an authenticated maintenance Edge Function independently of sends, with a cutoff and scheduling margin that keep retention within 24 hours. Reuse the existing receipt and deletion helpers, monitor only counts and keep D79’s no-retry rule for notices. Test a full quiet day, including a receipt provider failure.
+**Fix and check.** D84 replaces the original maintenance function proposal with an hourly SQL delete. The migration and pgTAP checks above cover quiet periods, the retention margin and client access. Receipt checks and single-attempt delivery stay unchanged.
 
 ### 07 · Some failure logs can include exception text — Medium / S
+
+**Fixed locally in `fc72271`.**
 
 **Traced risk** · R26, D79 · `supabase/functions/delete-account/handler.ts:30–31`, `supabase/functions/_shared/push.ts:139,164–165,187–188`.
 
@@ -203,6 +256,8 @@ On iPhone, tapping Apple sets the shared busy flag, which shows a spinner on Goo
 
 ### 18 · Tall sheets can put content outside the screen — High / M
 
+**Fixed locally in `f3bd1ac`.**
+
 **Layout risk** · R16, R36, R38, D26, D28, D77–D78 · `src/ui/Sheet.tsx:67–95,100–111`, `src/features/lesson/FeedbackSheet.tsx:82–106`, `src/features/friends/SafetySheets.tsx:119–175`, `src/features/challenges/ChallengeScreen.tsx:242–269`.
 
 The bottom-aligned modal has no bounded scroll area or keyboard handling. A long Armenian explanation, the report form with its keyboard, or a list of invitees can grow beyond the viewport. The first items can become unreachable. The parent screen’s ScrollView cannot scroll a separate modal.
@@ -210,6 +265,8 @@ The bottom-aligned modal has no bounded scroll area or keyboard handling. A long
 **Fix and check.** Bound the sheet to the safe viewport, scroll its body and keep primary actions reachable when the keyboard opens. Use a bounded list for invitations. Preserve focus and reduced-motion fades. Try 200% Armenian, landscape, 30 friends, a long wrong-answer explanation and a report note on both platforms.
 
 ### 19 · Armenian request actions crowd out the person — High / S
+
+**Fixed locally in `6a4e408`.**
 
 **Measured width risk** · R34, D28, D77 · `src/features/friends/FriendsScreen.tsx:98–123,176–181`, `src/features/friends/PersonRow.tsx:28–36,60–69`, `src/ui/Button.tsx:105–116`, `src/ui/tokens.ts:132,141,163,171`.
 
@@ -244,6 +301,8 @@ The 120 dp ring protects its center by clamping both text lines. The accessible 
 ## Performance and maintenance
 
 ### 23 · Export includes extra icon families and Armenian weights — Medium / S
+
+**Fixed locally in `72f9596`.**
 
 **Measured** · D28–D29 · `src/ui/Button.tsx:1`, `src/app/(tabs)/_layout.tsx:1`, `src/features/lesson/FeedbackSheet.tsx:1`, `src/features/lesson/LessonComplete.tsx:1`, `src/features/lesson/LessonIntro.tsx:1`, `src/features/milestones/Certificate.tsx:1`, `src/features/profile/ProfileEditScreen.tsx:1`, `src/ui/fonts.ts:1–20`.
 
@@ -333,7 +392,20 @@ The inventory places provider email and profile details on the server and descri
 
 ## Decision changes
 
-None proposed. Keep mandatory sign-up after lesson one, server authority, quiet corrections, all-pack downloads, fixed challenge weeks and the existing native stack. The documented O10 and O13 dependencies remain open. Item 32 documents current behavior without expanding collection.
+The original audit proposed no rule changes. David subsequently approved D84 for finding 06. It permits only server-side ticket maintenance in Postgres under D24 and preserves D79. The documented O10 and O13 dependencies remain open. Finding 32 documents current behavior without expanding collection.
+
+## Phone checks for the nine fixes
+
+Use test accounts on the local stack. Run the layout checks on a small Android phone and an iPhone, with Armenian at 200% and again in English. Try both themes and TalkBack or VoiceOver.
+
+1. **01** Start a Friends refresh and a challenge action on a slow connection. Sign out and switch accounts before the replies arrive. Check that no old names, errors or notification prompts appear. Repeat when signing back into the same account.
+2. **19 and 23** Check a long username, Add friend, Accept and Decline. Verify that the actions stack, remain readable and respond to taps. Check icons and letter shapes on tabs, lesson buttons, the certificate and Edit profile.
+3. **02** With a test profile on older terms, launch offline, study and reconnect. Check that the lesson stays pending until the updated terms are accepted. Accept and check that it syncs once.
+4. **03** Finish a lesson offline, reopen and reconnect. Confirm one result and the official streak. If a local write fails, use Retry before closing the app and check the warning clears. The automated test forces the failure safely.
+5. **04** On a new test account, go offline before cancelling at first consent. Check that cancellation can be retried and agreement stays disabled. Reconnect, retry and check the first lesson remains available. Repeat Cancel with an existing account and verify it only signs out.
+6. **18** Scroll a long feedback explanation, use Continue, open the report keyboard and reach the form actions. Scroll a long invite list to the last friend and dismiss it. Check the reminder picker and safe areas in landscape.
+7. **06 and 07** With a test sender, check that a failed push leaves the challenge usable and produces no duplicate notification. Verify retention and log redaction with the server tests above. A phone alone cannot confirm either.
+
 
 ## Phone checks to finish the measurement
 
@@ -347,15 +419,15 @@ None proposed. Keep mandatory sign-up after lesson one, server authority, quiet 
 
 Impact points are High 8, Medium 3 and Low 1. Effort weights are S 1, M 2 and L 4. Score equals impact divided by effort. Ties favor privacy, durability and frequently used flows. Release gates still apply regardless of score.
 
-| Rank | Finding | Impact | Effort | Score |
-| ---: | --- | --- | :---: | ---: |
-| 1 | 01 · Ignore stale social replies after account changes | High | S | 8 |
-| 2 | 19 · Stack Armenian friend-request actions when space is tight | High | S | 8 |
-| 3 | 02 · Check current terms before syncing on reconnect | High | M | 4 |
-| 4 | 03 · Make failed local saves recoverable | High | M | 4 |
-| 5 | 04 · Preserve a retry path when cancelling a new account | High | M | 4 |
-| 6 | 06 · Expire push tickets even on quiet days | High | M | 4 |
-| 7 | 18 · Keep feedback, report and invite sheets reachable | High | M | 4 |
-| 8 | 31 · Replace the invite and support placeholders before release | High | M | 4 |
-| 9 | 07 · Restrict error logs to safe categories | Medium | S | 3 |
-| 10 | 23 · Remove unused font imports and compare exports | Medium | S | 3 |
+| Rank | Finding | Impact | Effort | Score | Local status |
+| ---: | --- | --- | :---: | ---: | --- |
+| 1 | 01 · Ignore stale social replies after account changes | High | S | 8 | Fixed in `f1a752a` |
+| 2 | 19 · Stack Armenian friend-request actions when space is tight | High | S | 8 | Fixed in `6a4e408` |
+| 3 | 02 · Check current terms before syncing on reconnect | High | M | 4 | Fixed in `c031c7d` |
+| 4 | 03 · Make failed local saves recoverable | High | M | 4 | Fixed in `6237427` |
+| 5 | 04 · Preserve a retry path when cancelling a new account | High | M | 4 | Fixed in `2542846` |
+| 6 | 06 · Expire push tickets even on quiet days | High | M | 4 | Fixed in `01f2080` |
+| 7 | 18 · Keep feedback, report and invite sheets reachable | High | M | 4 | Fixed in `f3bd1ac` |
+| 8 | 31 · Replace the invite and support placeholders before release | High | M | 4 | Open · domain and email needed |
+| 9 | 07 · Restrict error logs to safe categories | Medium | S | 3 | Fixed in `fc72271` |
+| 10 | 23 · Remove unused font imports and compare exports | Medium | S | 3 | Fixed in `72f9596` |
