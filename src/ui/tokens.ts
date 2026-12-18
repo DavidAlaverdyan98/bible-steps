@@ -38,11 +38,6 @@ const light = {
   shine: 'rgba(255, 255, 255, 0.35)',
   /** Dims the screen behind a sheet. */
   scrim: 'rgba(15, 20, 32, 0.45)',
-  // Placeholder hero (a small clay lamp; the real one comes in Step 3)
-  heroBody: '#C8794A',
-  heroBodyEdge: '#9A5530',
-  heroFace: '#1D2433',
-  heroCheek: '#FF8FA3',
 } as const;
 
 export type Colors = { [K in keyof typeof light]: string };
@@ -77,10 +72,6 @@ const dark: Colors = {
   textMuted: '#A7B0C3',
   shine: 'rgba(255, 255, 255, 0.3)',
   scrim: 'rgba(0, 0, 0, 0.6)',
-  heroBody: '#D98A5B',
-  heroBodyEdge: '#A8603A',
-  heroFace: '#1D2433',
-  heroCheek: '#FF8FA3',
 };
 
 export const colors: Record<ColorScheme, Colors> = { light, dark };
