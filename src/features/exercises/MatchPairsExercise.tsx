@@ -80,7 +80,9 @@ export function MatchPairsExercise({
             state={leftState(i)}
             disabled={checked}
             onPress={() => {
-              setState((s) => pickLeft(s, i));
+              const next = pickLeft(state, i);
+              if (next === state) return;
+              setState(next);
               onSelect();
             }}
           />
