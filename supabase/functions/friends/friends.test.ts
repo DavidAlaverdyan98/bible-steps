@@ -428,6 +428,29 @@ Deno.test({ name: 'friends actions', ...opts }, async (t) => {
         assertEquals(rows.length, 0);
       },
     );
+
+    await t.step(
+      'R34, R36: NUL bytes in search username and report note are refused with 400 (never 500)',
+      async () => {
+        const a = await newUser();
+        const b = await newUser();
+        assertEquals(
+          await errCode(await call(a.token, { action: 'search', username: 'abc\0def' })),
+          [400, 'invalid_request'],
+        );
+        assertEquals(
+          await errCode(
+            await call(a.token, {
+              action: 'report',
+              targetUserId: b.id,
+              reason: 'spam',
+              note: 'bad\0note',
+            }),
+          ),
+          [400, 'invalid_request'],
+        );
+      },
+    );
   } finally {
     await cleanUp();
   }

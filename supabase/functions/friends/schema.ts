@@ -11,12 +11,17 @@ const inviteCode = z
   .max(64)
   .regex(/^[A-Za-z0-9_-]+$/);
 
+const noNul = (s: string) => !s.includes('\0');
+
 export const FriendsSchema = z.discriminatedUnion('action', [
   z.strictObject({ action: z.literal('create_invite') }),
   z.strictObject({ action: z.literal('revoke_invite'), inviteId: uuid }),
   z.strictObject({ action: z.literal('preview_invite'), code: inviteCode }),
   z.strictObject({ action: z.literal('open_invite'), code: inviteCode }),
-  z.strictObject({ action: z.literal('search'), username: z.string().trim().min(1).max(64) }),
+  z.strictObject({
+    action: z.literal('search'),
+    username: z.string().trim().min(1).max(64).refine(noNul, 'Must not contain NUL bytes.'),
+  }),
   z.strictObject({ action: z.literal('send_request'), targetUserId: uuid }),
   z.strictObject({ action: z.literal('accept_request'), targetUserId: uuid }),
   z.strictObject({ action: z.literal('decline_request'), targetUserId: uuid }),
@@ -28,7 +33,7 @@ export const FriendsSchema = z.discriminatedUnion('action', [
     action: z.literal('report'),
     targetUserId: uuid,
     reason: z.enum(REPORT_REASONS),
-    note: z.string().optional(),
+    note: z.string().refine(noNul, 'Must not contain NUL bytes.').optional(),
   }),
 ]);
 
