@@ -163,7 +163,7 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
         ? moments.streakExtended()
         : !goalMetBefore && goalMetAfter
           ? moments.goalMet()
-          : moments.lessonComplete(done.value.estMinutes);
+          : moments.lessonComplete(done.value.estMinutes, Boolean(practice));
     update({
       name: 'complete',
       result: done.value,

@@ -102,6 +102,16 @@ describe('moments', () => {
     expect(sounds.play).toHaveBeenCalledWith('lessonComplete');
   });
 
+  it('D37: Practice completion keeps the minute-based line and never says "Lesson done"', () => {
+    const { moments } = setup(0.99);
+    expect(moments.lessonComplete(3, false).line?.key).toBe('hero.lessonComplete.2');
+    expect(moments.lessonComplete(3, true)).toEqual({
+      mood: 'cheer',
+      line: { key: 'hero.lessonComplete.1', values: { count: 3 } },
+      confetti: true,
+    });
+  });
+
   it('D36, D37, D71, D73: goal met uses lesson-complete; streak uses streak; level/course use level-complete', () => {
     const { sounds, moments } = setup();
     expect(moments.goalMet()).toEqual({

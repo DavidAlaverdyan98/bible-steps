@@ -85,12 +85,15 @@ export function createMoments({ haptics, sounds, soundEnabled, random, later }: 
       play('wrong');
       return { mood: 'idle', line: null, confetti: false };
     },
-    lessonComplete(minutes: number): MomentResult {
+    lessonComplete(minutes: number, isPractice = false): MomentResult {
       celebrate();
       play('lessonComplete');
+      const key = isPractice
+        ? HERO_LINES.lessonComplete[0]
+        : pick(random, HERO_LINES.lessonComplete);
       return {
         mood: 'cheer',
-        line: { key: pick(random, HERO_LINES.lessonComplete), values: { count: minutes } },
+        line: { key, values: { count: minutes } },
         confetti: true,
       };
     },
