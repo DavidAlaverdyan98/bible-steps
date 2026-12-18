@@ -89,6 +89,12 @@ mark an item `[x]` with its commit hash once fixed.
   already says "check daily, act within 24 hours", but the rule text wasn't changed without you.
   *Fix:* change privacy.md (and the Step 6 routine) to "daily check, act within 24 hours, never
   more than 7 days", and record it as a decision. *(Task 4.7, Dec 16, 2026)*
+- [ ] **Add the Play App Signing fingerprint to assetlinks.json** (`website/.well-known/assetlinks.json:7`)
+  — the file lists only the EAS upload key. Google Play re-signs installs with its own key, so
+  invite links in the Play build won't open the app until that key's SHA-256 is listed too.
+  *Fix:* in Step 5, once the app is in Play, copy Play Console → App integrity → App signing key
+  certificate → SHA-256 into `sha256_cert_fingerprints` as a second entry, republish the website
+  and check with Google's Statement List Tester (`website/README.md`, step 4). *(Dec 18, 2026)*
 
 ## Improvements & nits
 

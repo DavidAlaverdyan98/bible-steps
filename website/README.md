@@ -21,11 +21,16 @@ only what invite links need; Step 5 adds the real pages.
    (GitHub adds a `CNAME` file) and turn on "Enforce HTTPS".
 3. In `.well-known/apple-app-site-association`, replace `APPLE_TEAM_ID` with your Team ID
    (developer.apple.com → Membership details).
-4. In `.well-known/assetlinks.json`, replace the two placeholders with SHA-256 fingerprints:
-   - the EAS upload key: `eas credentials --platform android` → your build profile → "SHA256
-     Fingerprint";
-   - once the app is in Google Play: Play Console → Test and release → App integrity → App signing
-     key certificate → "SHA-256 certificate fingerprint".
+4. `.well-known/assetlinks.json` lists the SHA-256 fingerprints of the keys that sign the app:
+   - the EAS upload key (done, Dec 18, 2026; from `eas credentials --platform android` → your
+     build profile → "SHA256 Fingerprint"). It covers the builds EAS signs: development, preview
+     and anything installed straight from EAS;
+   - the Play App Signing key (Step 5, once the app is in Google Play): Play Console → Test and
+     release → App integrity → App signing key certificate → "SHA-256 certificate fingerprint".
+     Google re-signs Play installs with this key, so links in the Play build open the app only
+     after it is added. Add it as a second string in `sha256_cert_fingerprints`, after the upload
+     key (a comma after the first one; JSON has no comments, and a placeholder string could make
+     Android reject the file). Keep both.
 5. In `404.html`, replace `APP_STORE_ID` once the app is in the App Store (Step 5).
 6. Make new builds (the domain is native config, D72).
 

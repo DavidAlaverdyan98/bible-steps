@@ -5,8 +5,7 @@
       "namespace": "android_app",
       "package_name": "am.david.biblesteps",
       "sha256_cert_fingerprints": [
-        "EAS_UPLOAD_KEY_SHA256_FINGERPRINT",
-        "PLAY_APP_SIGNING_KEY_SHA256_FINGERPRINT"
+        "34:78:58:0B:0E:94:51:6C:96:EE:17:22:FC:F0:C4:36:AB:EA:B4:B3:9C:EC:C4:A2:A3:D2:26:48:8E:9B:55:5A"
       ]
     }
   }
