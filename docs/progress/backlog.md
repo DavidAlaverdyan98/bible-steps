@@ -28,67 +28,67 @@ mark an item `[x]` with its commit hash once fixed.
   read by `app.config.ts`, or line endings), then decide whether to return to fingerprint.
   *(Dec 17, 2026)*
 
-- [ ] **Offline course add/remove sync gaps** (`src/features/courses/courseFlow.ts:44-60`) — `sendCourses`
+- [x] **Offline course add/remove sync gaps** (`src/features/courses/courseFlow.ts:44-60`) — `sendCourses`
   does not re-check that the same user is still signed in after `await deps.backend.enroll(...)`
   (a sign-out mid-flight could write the old account's courses into cleared settings, D59), does
   not refresh the session and retry once on `401 unauthorized`, and does not retry queued
   `coursesToSend` on app foreground/sync (only on cold start).
   *Fix:* capture `userId` before `enroll` and bail out if changed; refresh once on `unauthorized`;
-  call `pushCourses(deps)` (and `pushProfile(deps)`) from foreground/sync triggers. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Modal sheets missing `focusRef`, Close button, and separate Reset refs**
+  call `pushCourses(deps)` (and `pushProfile(deps)`) from foreground/sync triggers. *(Step 3 review, Dec 15, 2026)* — fixed in `542a659`.
+- [x] **Modal sheets missing `focusRef`, Close button, and separate Reset refs**
   (`src/features/me/MeScreen.tsx:67,138-151,153,170`; `src/features/reminders/ReminderSettings.tsx:68-93`) —
   Language, Daily goal, and Reminder time sheets have no `focusRef` and no explicit Close button
   inside the modal (important for iOS VoiceOver), and the two Reset confirmation sheets share one
   `cancelRef`.
   *Fix:* use separate refs for the two Reset sheets; add a `focusRef` and ghost Close button to
-  Language, Daily goal, and Reminder time sheets. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Hero moments incomplete on Home and FeedbackSheet**
+  Language, Daily goal, and Reminder time sheets. *(Step 3 review, Dec 15, 2026)* — fixed in `a131f11`.
+- [x] **Hero moments incomplete on Home and FeedbackSheet**
   (`src/features/home/CoursePath.tsx:65`; `src/features/lesson/FeedbackSheet.tsx:80-84`) —
   `CoursePath` hardcodes `mood="idle"` instead of `happy` when today's goal is met or `sleepy` in
   late evening when unmet; `FeedbackSheet` never renders `checked.moment.line` (`hero.correct.1..4`
   / `hero.wrong.1..2` are unused at runtime).
   *Fix:* pass `heroMood` from `HomeScreen` to `CoursePath`; either render `checked.moment.line` in
-  `FeedbackSheet` or remove the unused lines if static headings are intentional. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Ignored left-tile tap in MatchPairs still plays tap sound/haptic**
+  `FeedbackSheet` or remove the unused lines if static headings are intentional. *(Step 3 review, Dec 15, 2026)* — fixed in `2c29747`.
+- [x] **Ignored left-tile tap in MatchPairs still plays tap sound/haptic**
   (`src/features/exercises/MatchPairsExercise.tsx:82-85`) — While a wrong pair is flashing,
   `pickLeft` ignores taps and returns the same state, but `onSelect()` still runs unconditionally.
   *Fix:* compute `next = pickLeft(state, i)` and return early without calling `onSelect()` if
-  `next === state`. *(Step 3 review, Dec 15, 2026)*
-- [ ] **ProgressRing centre can crowd at 200% font scale when goal is met**
+  `next === state`. *(Step 3 review, Dec 15, 2026)* — fixed in `4edee0b`.
+- [x] **ProgressRing centre can crowd at 200% font scale when goal is met**
   (`src/ui/ProgressRing.tsx:80-90`) — Inside the fixed 120 px ring, the checkmark + `heading` +
   `caption` at 200% font scale (especially in Armenian) can exceed the 96 px inner diameter.
   *Fix:* hide or shrink the decorative checkmark at large font scales, or cap the inner ring text
-  scale while keeping `TodayCard` and `accessibilityLabel` at full scale. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Case-sensitive Windows path comparison in Metro test-course guard**
+  scale while keeping `TodayCard` and `accessibilityLabel` at full scale. *(Step 3 review, Dec 15, 2026)* — fixed in `54c9b50`.
+- [x] **Case-sensitive Windows path comparison in Metro test-course guard**
   (`scripts/metro-dev-content.js:23`) — `path.resolve(resolution.filePath) === DEV_BUNDLE` is
   case-sensitive; differing drive-letter casing on Windows could miss the swap (caught by
   `check:release-bundle` and `loader.ts`, but fragile in Metro).
-  *Fix:* compare `.toLowerCase()` when `process.platform === 'win32'`. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Network listener still disabled until next native build**
+  *Fix:* compare `.toLowerCase()` when `process.platform === 'win32'`. *(Step 3 review, Dec 15, 2026)* — fixed in `605495c`, test added in `d1d747d`.
+- [x] **Network listener still disabled until next native build**
   (`src/data/syncSources.ts:30`, D62) — `onNetworkBack` is a no-op because the Step 2 dev build
   lacked `expo-network`. Once the Step 3 native build (which includes `expo-network`) is on both
-  phones, plug `Network.addNetworkStateListener(whenBack(run))` back in. *(Step 2 / D62)*
+  phones, plug `Network.addNetworkStateListener(whenBack(run))` back in. *(Step 2 / D62)* — fixed in `02346db`.
 
-- [ ] **Opposite lock order can deadlock account deletion with `leave`**
+- [x] **Opposite lock order can deadlock account deletion with `leave`**
   (`supabase/migrations/20261217120000_step4_challenges.sql:37-40`) — The
   `handle_challenge_member_deleted` trigger locks the challenge after the member row is deleted;
   `leave` (`challenges/run.ts:169-171`) and `cancel()` (`_shared/challenges.ts:178-181`) lock the
   challenge first. An invitee deleting their account while the creator leaves can make Postgres
   abort one of them. *Fix (Task 4.8):* in `delete-account`, lock the user's challenges in ID order
   and delete their `challenge_members` rows explicitly before deleting the auth user.
-  *(Tasks 4.4–4.5 review, Dec 16, 2026)*
-- [ ] **A stale sync reply can bring back a challenge the user just left**
+  *(Tasks 4.4–4.5 review, Dec 16, 2026)* — fixed in `923154e`.
+- [x] **A stale sync reply can bring back a challenge the user just left**
   (`src/features/account/appAccount.ts:60`, `onChallenges`) — `loaded(list)` replaces the list, so a
   reply built before a `leave` reshows it until the next sync; tapping it gives `not_available`.
   *Fix:* a generation counter, or skip replies whose request started before the last local change.
-  *(Tasks 4.4–4.5 review, Dec 16, 2026)*
-- [ ] **Report review time: privacy.md says weekly, store review expects about 24 hours**
+  *(Tasks 4.4–4.5 review, Dec 16, 2026)* — fixed in `5757033`.
+- [x] **Report review time: privacy.md says weekly, store review expects about 24 hours**
   (`docs/privacy.md:79`, `docs/runbooks/moderation.md`) — privacy.md (and the planned Step 6
   routine) says reports are reviewed weekly, within 7 days at most. Apple's rejection notes for
   guideline 1.2 ask that objectionable content reports be acted on within 24 hours. The runbook
   already says "check daily, act within 24 hours", but the rule text wasn't changed without you.
   *Fix:* change privacy.md (and the Step 6 routine) to "daily check, act within 24 hours, never
-  more than 7 days", and record it as a decision. *(Task 4.7, Dec 16, 2026)*
+  more than 7 days", and record it as a decision. *(Task 4.7, Dec 16, 2026)* — fixed in `b4c92e1` (D82).
 - [ ] **Add the Play App Signing fingerprint to assetlinks.json** (`website/.well-known/assetlinks.json:7`)
   — the file lists only the EAS upload key. Google Play re-signs installs with its own key, so
   invite links in the Play build won't open the app until that key's SHA-256 is listed too.
@@ -98,62 +98,62 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Improvements & nits
 
-- [ ] **CourseComplete confetti colour** (`src/features/milestones/CourseComplete.tsx:117`) — Pass
+- [x] **CourseComplete confetti colour** (`src/features/milestones/CourseComplete.tsx:117`) — Pass
   `courseId={courseColorId(courseId)}` to `<Confetti>` so Deeper Bible and Apologetics completions
-  burst in their own course colour instead of Simple Bible's green. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Hero flame reduce-motion cross-fade & hardcoded timings**
+  burst in their own course colour instead of Simple Bible's green. *(Step 3 review, Dec 15, 2026)* — fixed in `9413136`.
+- [x] **Hero flame reduce-motion cross-fade & hardcoded timings**
   (`src/ui/hero/useHeroMotion.ts:88-89,149,155,215`) — Add `reduceMotion: ReduceMotion.Never` to
   the `still` cross-fade on line 215 (matching `Hero.tsx:31-32`) so reduce-motion flame changes
   cross-fade instead of snapping; move `80`, `140`, `150` ms into `heroMotion` in `src/ui/tokens.ts`.
-  *(Step 3 review, Dec 15, 2026)*
-- [ ] **Practice completion line** (`src/features/lesson/useLessonPlayer.ts:166`) — A Practice
+  *(Step 3 review, Dec 15, 2026)* — fixed in `a374a35`.
+- [x] **Practice completion line** (`src/features/lesson/useLessonPlayer.ts:166`) — A Practice
   session that is neither the first session of the day nor goal-met can still pick
   `hero.lessonComplete.2` ("Lesson done. Well done!"). Add a Practice-specific line or pick only
-  minute-based variants for Practice. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Clean up unused placeholder hero colour tokens** (`src/ui/tokens.ts:41-45,80-83`) — Remove
+  minute-based variants for Practice. *(Step 3 review, Dec 15, 2026)* — fixed in `fa8ed40`.
+- [x] **Clean up unused placeholder hero colour tokens** (`src/ui/tokens.ts:41-45,80-83`) — Remove
   unused Step 1 `heroBody`, `heroBodyEdge`, `heroFace`, `heroCheek` tokens now that the App lamp
-  uses `heroColors`. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Minor i18n polish** (`src/i18n/locales/hy.json:49`, `src/i18n/locales/en.json:42-44`) —
+  uses `heroColors`. *(Step 3 review, Dec 15, 2026)* — fixed in `0f7140f`.
+- [x] **Minor i18n polish** (`src/i18n/locales/hy.json:49`, `src/i18n/locales/en.json:42-44`) —
   Add trailing `։` to `hy.json` `hero.correct.4` (`"Ապրե՛ք։"`) for consistency; remove or wire
-  unused `hero.goal.1`. *(Step 3 review, Dec 15, 2026)*
-- [ ] **`cloudConnection` env cleanup** (`scripts/connection.ts:44-50`) — Restore every key
+  unused `hero.goal.1`. *(Step 3 review, Dec 15, 2026)* — fixed in `a38a8e1`.
+- [x] **`cloudConnection` env cleanup** (`scripts/connection.ts:44-50`) — Restore every key
   added/modified by `process.loadEnvFile` (not only the requested target's two keys) so the other
-  target's secret key does not stay in `process.env`. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Preserve server `addedAt` when restoring courses on a new phone**
+  target's secret key does not stay in `process.env`. *(Step 3 review, Dec 15, 2026)* — fixed in `aef6141`.
+- [x] **Preserve server `addedAt` when restoring courses on a new phone**
   (`src/features/account/accountFlow.ts:135-138`) — Pass `c.addedAt ?? at` to `addCourse` (or use
-  `applyServerCourses`) to preserve D14 "most recently added" ordering immediately. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Clean temp dir on `check:release-bundle` failure** (`scripts/check-release-bundle.ts:38-42`)
-  — Wrap `expo export` + scan in `try ... finally { rmSync(out, ...) }`. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Normalize SHA-256 hex case in pack check** (`src/content/packs.ts:129`) — Compare
-  `(await deps.sha256(text.value)).toLowerCase() !== entry.sha256`. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Allow removing a retired course in `enrollment`** (`supabase/functions/enrollment/run.ts:45-56`)
+  `applyServerCourses`) to preserve D14 "most recently added" ordering immediately. *(Step 3 review, Dec 15, 2026)* — fixed in `901a6de`.
+- [x] **Clean temp dir on `check:release-bundle` failure** (`scripts/check-release-bundle.ts:38-42`)
+  — Wrap `expo export` + scan in `try ... finally { rmSync(out, ...) }`. *(Step 3 review, Dec 15, 2026)* — fixed in `605495c`.
+- [x] **Normalize SHA-256 hex case in pack check** (`src/content/packs.ts:129`) — Compare
+  `(await deps.sha256(text.value)).toLowerCase() !== entry.sha256`. *(Step 3 review, Dec 15, 2026)* — fixed in `3df6dbc`.
+- [x] **Allow removing a retired course in `enrollment`** (`supabase/functions/enrollment/run.ts:45-56`)
   — Only require `ordered.length > 0` when `input.action === 'add'`, so removing a course still
-  works if it ever leaves `lessons_catalog`. *(Step 3 review, Dec 15, 2026)*
-- [ ] **Cap `create_invite` rate or active invites per user (and `block` / unknown-target `report`)** (`supabase/functions/friends/run.ts:163-191, 396-413, 446-451`)
+  works if it ever leaves `lessons_catalog`. *(Step 3 review, Dec 15, 2026)* — fixed in `bf95e36`.
+- [x] **Cap `create_invite` rate or active invites per user (and `block` / unknown-target `report`)** (`supabase/functions/friends/run.ts:163-191, 396-413, 446-451`)
   — `create_invite` and `block` have no per-hour cap, and `report` returns `404` on unknown
   `targetUserId` without counting toward the 10/hr limit.
   *Fix:* add modest per-hour caps (or active-invite cap) and count unknown-target reports in a
-  hardening pass. *(Tasks 4.2–4.3 review, Dec 15, 2026)*
-- [ ] **Reject NUL bytes in `friends` string inputs** (`supabase/functions/friends/schema.ts:17,29`)
+  hardening pass. *(Tasks 4.2–4.3 review, Dec 15, 2026)* — fixed in `f108753`.
+- [x] **Reject NUL bytes in `friends` string inputs** (`supabase/functions/friends/schema.ts:17,29`)
   — Postgres rejects `\0` with `22021` (`500 internal`) instead of `400 invalid_request`.
-  *Fix:* add `.refine((s) => !s.includes('\0'))` on `search.username` and `report.note`. *(Tasks 4.2–4.3 review, Dec 15, 2026)*
-- [ ] **Require target consent before sending friend requests** (`supabase/functions/friends/store.ts:35-42`)
+  *Fix:* add `.refine((s) => !s.includes('\0'))` on `search.username` and `report.note`. *(Tasks 4.2–4.3 review, Dec 15, 2026)* — fixed in `7314aa9`.
+- [x] **Require target consent before sending friend requests** (`supabase/functions/friends/store.ts:35-42`)
   — Under R27, an unconsented account (`consent_learning_data_at IS NULL`) should not accumulate
   social rows.
-  *Fix:* require `consent_learning_data_at is not null` in `readPublicIdentity` / `handleSendRequest`. *(Tasks 4.2–4.3 review, Dec 15, 2026)*
-- [ ] **Add reverse-direction block & studied-protected-day tests** (`supabase/functions/friends/friends.test.ts:186-214`, `supabase/tests/10_get_friends.test.sql:243-271`)
+  *Fix:* require `consent_learning_data_at is not null` in `readPublicIdentity` / `handleSendRequest`. *(Tasks 4.2–4.3 review, Dec 15, 2026)* — fixed in `f3163c2`.
+- [x] **Add reverse-direction block & studied-protected-day tests** (`supabase/functions/friends/friends.test.ts:186-214`, `supabase/tests/10_get_friends.test.sql:243-271`)
   — Exercise blocker `B -> A` on `send_request`/`preview_invite`/`open_invite`, blocked
   `accept_request`, and a studied protected day (`protected = true` with `sessions >= 1` in
-  `[T-7, T-2]`) in `10_get_friends.test.sql`. *(Tasks 4.2–4.3 review, Dec 15, 2026)*
-- [ ] **Split `supabase/functions/friends/` files over ~300 lines** (`run.ts`, `store.ts`, `friends.test.ts`)
+  `[T-7, T-2]`) in `10_get_friends.test.sql`. *(Tasks 4.2–4.3 review, Dec 15, 2026)* — fixed in `4afd6e7`.
+- [x] **Split `supabase/functions/friends/` files over ~300 lines** (`run.ts`, `store.ts`, `friends.test.ts`)
   — Keep each file under the ~300-line guideline by extracting invite, request, and moderation
-  handlers into focused helper modules when touching `friends` next. *(Task 4.3 review, Dec 15, 2026)*
+  handlers into focused helper modules when touching `friends` next. *(Task 4.3 review, Dec 15, 2026)* — fixed in `8a332e9`.
 
-- [ ] **S23's invite list offers friends who declined or left** (`src/features/challenges/ChallengeScreen.tsx`, `invitable`)
+- [x] **S23's invite list offers friends who declined or left** (`src/features/challenges/ChallengeScreen.tsx`, `invitable`)
   — They can never be invited again (D78), so the server answers `not_available` and the creator
   reads "This challenge isn't available any more", which is misleading. *Fix:* send the creator the
   IDs of members who left in the summary and leave them out, or a clearer "can't invite" message.
-  *(Task 4.5 review, Dec 16, 2026)*
+  *(Task 4.5 review, Dec 16, 2026)* — fixed in `13febfc`.
 - [ ] **Challenge title says "lessons" though Practice counts too** (`challenges.target` in
   `src/i18n/locales/{en,hy}.json`) — It follows S23/S24 ("30 lessons together"), and the caption
   says Practice counts. *Fix if David wants:* "30 together" or "30 lessons and Practice".
@@ -162,47 +162,47 @@ mark an item `[x]` with its commit hash once fixed.
   `src/domain/challenge.ts` `pointsFor`) — `finished_at` comes from the phone; the future-clock
   check (D10) and the hourly limits bound it. *Fix if beta data shows abuse:* also require
   `received_at >= joined_at` for results finished in the first hour after joining. *(Task 4.5 review, Dec 16, 2026)*
-- [ ] **`supabase/functions/_shared/challenge_store.ts` is 308 lines** — Just over the ~300 guideline.
+- [x] **`supabase/functions/_shared/challenge_store.ts` is 308 lines** — Just over the ~300 guideline.
   *Fix:* move the invitation-cancel queries into their own module when touching it next.
-  *(Task 4.5, Dec 16, 2026)*
-- [ ] **Some Jest UI tests time out when the machine is busy** (e.g. `ComponentGallery`,
+  *(Task 4.5, Dec 16, 2026)* — fixed in `6dd0da2`.
+- [x] **Some Jest UI tests time out when the machine is busy** (e.g. `ComponentGallery`,
   `LessonPlayer`, `ProfileEditScreen`) — In `npm run verify` with coverage, a different few UI
   tests went over 5 s on some runs while other work ran on the PC; each passes alone, and a quiet
   run passes. *Fix:* `maxWorkers: '50%'` or a 15 s `testTimeout` for UI suites in the Jest config.
-  *(Task 4.5, Dec 16, 2026)*
+  *(Task 4.5, Dec 16, 2026)* — fixed in `01f61a4`.
 
-- [ ] **Non-creators learn how many invitations are pending** (`supabase/functions/_shared/challenges.ts:164`,
+- [x] **Non-creators learn how many invitations are pending** (`supabase/functions/_shared/challenges.ts:164`,
   `seats`) — D78 shows pending invitations only to the creator; only the creator's S23 uses `seats`.
-  *Fix:* send `seats` only when `createdByMe`, otherwise null. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
-- [ ] **RLS on `challenges` still lets left or stale-invited members read the row**
+  *Fix:* send `seats` only when `createdByMe`, otherwise null. *(Tasks 4.4–4.5 review, Dec 16, 2026)* — fixed in `e824830`.
+- [x] **RLS on `challenges` still lets left or stale-invited members read the row**
   (`supabase/migrations/20261215140000_step4_social.sql:210-220`) — Through PostgREST they can read
   the challenge and its `created_by` UUID; the app never does. *Fix:* limit the policy to
   `status <> 'left'`, or drop client SELECT on `challenges` (summaries come from functions).
-  *(Tasks 4.4–4.5 review, Dec 16, 2026)*
-- [ ] **Invite/block race can leave a hidden invitation** (`supabase/functions/challenges/run.ts:130-135`
+  *(Tasks 4.4–4.5 review, Dec 16, 2026)* — fixed in `c6d270a` (restricted to `status = 'joined'`).
+- [x] **Invite/block race can leave a hidden invitation** (`supabase/functions/challenges/run.ts:130-135`
   vs `friends/run.ts` `handleBlock`) — A block between the invitee and a non-creator member committed
   while an invite is in flight misses the new row. Its join is refused by `invitationValid`, so
   nothing breaks, but the row stays until the challenge ends. *Fix:* also lock the invitee's social
-  lock in `invite`, or clean such rows in `list`. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
+  lock in `invite`, or clean such rows in `list`. *(Tasks 4.4–4.5 review, Dec 16, 2026)* — fixed in `e898530`.
 - [ ] **A repeat can earn a point when results arrive out of order** (`src/domain/challenge.ts:53`) —
   A lesson first finished offline before joining but synced after a later repeat makes the repeat
   the "first completion". At most one point per lesson; follows D9/D13 and D78 as written. *Fix only
   if David wants:* judge "first completion" by `finished_at`. *(Tasks 4.4–4.5 review, Dec 16, 2026)*
 
-- [ ] **Armenian push texts are outside hy-review** (`src/domain/push.ts`, `MESSAGES.hy`) — the four
+- [x] **Armenian push texts are outside hy-review** (`src/domain/push.ts`, `MESSAGES.hy`) — the four
   notification lines are server-side, so `npm run strings:report` doesn't list them for review.
   *Fix:* David checks the two titles and two bodies with a native speaker; if more server texts come,
-  teach `strings:report` to read them. *(Task 4.6, Dec 16, 2026)*
+  teach `strings:report` to read them. *(Task 4.6, Dec 16, 2026)* — fixed in `010a549`.
 - [ ] **iOS push: APNs key** — no Apple Developer account yet, so iOS gets no push token.
   *Fix:* once the account exists, `eas credentials -p ios` → Push Notifications → add an APNs key,
   then an iOS development build; no code changes (D79). *(Task 4.6, Dec 16, 2026)*
 - [ ] **A push lost when Expo is down is not retried** (`supabase/functions/_shared/push.ts`) — chosen
   for v1 (D79). *Fix if it matters later:* an outbox table drained by a scheduled function.
   *(Task 4.6, Dec 16, 2026)*
-- [ ] **Two files over ~300 lines** (`supabase/functions/sync/run.ts` 342, already over before Task 4.6;
+- [x] **Two files over ~300 lines** (`supabase/functions/sync/run.ts` 342, already over before Task 4.6;
   `supabase/functions/challenges/push.test.ts` ~320). *Fix:* move step 4b (recount and notices) into
   `sync/challenge_steps.ts`; split the delivery/receipt steps into `_shared/push.test.ts`.
-  *(Task 4.6 review, Dec 16, 2026)*
+  *(Task 4.6 review, Dec 16, 2026)* — fixed in `fa52f3a`.
 
 ## Done
 
@@ -215,11 +215,11 @@ mark an item `[x]` with its commit hash once fixed.
 - [x] **Normalize uppercase UUIDs in `friends` and `auth` (R34, R36, D75)** — fixed in `3d3aca2`
   (`src/domain/friends.ts`, `supabase/functions/friends/{schema,store}.ts`,
   `supabase/functions/_shared/auth.ts`). *(Tasks 4.2–4.3 review blocker, Dec 15, 2026)*
-- [ ] **Forget the remembered invite when sign-up is left with Back** (`src/app/sign-up.tsx`,
+- [x] **Forget the remembered invite when sign-up is left with Back** (`src/app/sign-up.tsx`,
   `src/features/friends/friendsFlow.ts`) — The code from S22 is cleared on Cancel and after sign-up,
   but leaving sign-up with the back gesture keeps it in memory, so a later sign-up in the same app
   session returns to that invite. *Fix:* take it in an unmount cleanup of the sign-up route, or
-  give it a 30-minute life. *(Task 4.4, Dec 15, 2026)*
+  give it a 30-minute life. *(Task 4.4, Dec 15, 2026)* — fixed in `4fe9ee1`.
 - [ ] **Check the website's link files once the domain is live** (`website/.well-known/`) — GitHub
   Pages serves `apple-app-site-association` without a JSON content type and `/i/<code>` with HTTP
   status 404 (from `404.html`). Both usually work (Apple fetches through its CDN; browsers show the
