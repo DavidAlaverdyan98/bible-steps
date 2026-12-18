@@ -87,6 +87,10 @@ export const INVITE_MAX_USES = 5;
 export const MAX_FRIEND_REQUESTS_PER_HOUR = 20;
 /** D76: maximum username searches (search + invite preview) per hour per user. */
 export const MAX_FRIEND_SEARCHES_PER_HOUR = 20;
+/** D76: maximum invite links created per hour per user. */
+export const MAX_INVITES_CREATED_PER_HOUR = 10;
+/** D76: maximum block actions per hour per user. */
+export const MAX_BLOCKS_PER_HOUR = 30;
 /** D76: maximum reports filed per hour per user. */
 export const MAX_REPORTS_PER_HOUR = 10;
 /** D76: after B declines A's request, A cannot request B again for this many days. */

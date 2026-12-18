@@ -275,6 +275,76 @@ Deno.test({ name: 'friends rate limits and cooldowns', ...opts }, async (t) => {
     });
 
     await t.step(
+      'D76: unknown-target reports count toward the 10/hour report limit',
+      async () => {
+        const a = await newUser();
+        const b = await newUser();
+        for (let i = 0; i < 10; i++) {
+          const res = await call(
+            a.token,
+            { action: 'report', targetUserId: crypto.randomUUID(), reason: 'spam' },
+            NOW,
+          );
+          assertEquals(res.status, 404);
+          await res.body?.cancel();
+        }
+        assertEquals(
+          await errCode(
+            await call(
+              a.token,
+              { action: 'report', targetUserId: b.id, reason: 'spam' },
+              plusMinutes(NOW, 30),
+            ),
+          ),
+          [429, 'rate_limited'],
+        );
+      },
+    );
+
+    await t.step('D76: create_invite is limited to 10/hour and resets after 1 hour', async () => {
+      const a = await newUser();
+      for (let i = 0; i < 10; i++) {
+        const res = await call(a.token, { action: 'create_invite' }, NOW);
+        assertEquals(res.status, 200);
+        await res.body?.cancel();
+      }
+      assertEquals(
+        await errCode(await call(a.token, { action: 'create_invite' }, plusMinutes(NOW, 59))),
+        [429, 'rate_limited'],
+      );
+      const after = await call(a.token, { action: 'create_invite' }, plusHours(NOW, 1));
+      assertEquals(after.status, 200);
+      await after.body?.cancel();
+    });
+
+    await t.step('D76: block is limited to 30/hour and resets after 1 hour', async () => {
+      const a = await newUser();
+      const b = await newUser();
+      for (let i = 0; i < 30; i++) {
+        const res = await call(
+          a.token,
+          { action: 'block', targetUserId: crypto.randomUUID() },
+          NOW,
+        );
+        assertEquals(res.status, 404);
+        await res.body?.cancel();
+      }
+      assertEquals(
+        await errCode(
+          await call(a.token, { action: 'block', targetUserId: b.id }, plusMinutes(NOW, 59)),
+        ),
+        [429, 'rate_limited'],
+      );
+      const after = await call(
+        a.token,
+        { action: 'block', targetUserId: b.id },
+        plusHours(NOW, 1),
+      );
+      assertEquals(after.status, 200);
+      await after.body?.cancel();
+    });
+
+    await t.step(
       'D20: concurrent open_invite calls racing on the 5th use allow exactly one',
       async () => {
         const inviter = await newUser();

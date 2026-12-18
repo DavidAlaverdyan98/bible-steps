@@ -10,7 +10,8 @@ import {
    statement scopes explicitly by verified userId or canonical pair). */
 
 type Tx = TransactionSql;
-export type RateEventKind = 'request' | 'search' | 'decline' | 'cancel';
+export type HourlyRateKind = 'request' | 'search' | 'invite' | 'block' | 'report';
+export type RateEventKind = HourlyRateKind | 'decline' | 'cancel';
 
 const MS_PER_HOUR = 3_600_000;
 const MS_PER_DAY = 24 * MS_PER_HOUR;
@@ -306,20 +307,6 @@ export async function deleteBlock(tx: Tx, reporterId: string, targetId: string):
        and kind = 'block'`;
 }
 
-export async function readRecentReportTimestamps(
-  tx: Tx,
-  reporterId: string,
-  since: string,
-): Promise<string[]> {
-  const rows = await tx<{ created_at: Date }[]>`
-    select created_at
-      from public.blocks_reports
-     where reporter_id = ${reporterId}
-       and kind = 'report'
-       and created_at > ${since}`;
-  return rows.map((r) => r.created_at.toISOString());
-}
-
 export async function insertReport(
   tx: Tx,
   reporterId: string,
@@ -336,7 +323,7 @@ export async function insertReport(
 export async function readRecentRateTimestamps(
   tx: Tx,
   userId: string,
-  kind: 'request' | 'search',
+  kind: HourlyRateKind,
   since: string,
 ): Promise<string[]> {
   const rows = await tx<{ created_at: Date }[]>`
@@ -384,7 +371,7 @@ export async function recordRateEvent(
     delete from public.social_rate_events
      where user_id = ${userId}
        and (
-         (kind in ('request', 'search') and created_at <= ${cutoff1h})
+         (kind in ('request', 'search', 'invite', 'block', 'report') and created_at <= ${cutoff1h})
          or (kind = 'cancel' and created_at <= ${cutoffCancel})
          or (kind = 'decline' and created_at <= ${cutoffDecline})
        )`;

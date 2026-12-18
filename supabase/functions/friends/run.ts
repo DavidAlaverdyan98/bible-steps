@@ -7,8 +7,10 @@ import {
   FRIEND_REQUEST_CANCEL_COOLDOWN_HOURS,
   FRIEND_REQUEST_DECLINE_COOLDOWN_DAYS,
   INVITE_MAX_USES,
+  MAX_BLOCKS_PER_HOUR,
   MAX_FRIEND_REQUESTS_PER_HOUR,
   MAX_FRIEND_SEARCHES_PER_HOUR,
+  MAX_INVITES_CREATED_PER_HOUR,
   MAX_REPORTS_PER_HOUR,
   type ReportReason,
 } from '../_shared/domain/config.ts';
@@ -79,7 +81,7 @@ const oneHourBefore = (now: string) => new Date(Date.parse(now) - MS_PER_HOUR).t
 async function checkHourlyLimit(
   tx: TransactionSql,
   userId: string,
-  kind: 'request' | 'search',
+  kind: store.HourlyRateKind,
   maxCount: number,
   now: string,
 ): Promise<boolean> {
@@ -170,6 +172,10 @@ async function handleCreateInvite(
   now: string,
 ): Promise<Outcome<FriendsResponse>> {
   await store.lockSocialUser(tx, userId);
+  if (await checkHourlyLimit(tx, userId, 'invite', MAX_INVITES_CREATED_PER_HOUR, now)) {
+    return RATE_LIMITED;
+  }
+  await store.recordRateEvent(tx, userId, 'invite', null, now);
   const code = generateInviteCode();
   const tokenHash = await hashInviteCode(code);
   const row = await store.insertInvite(
@@ -409,6 +415,10 @@ async function handleBlock(
   const [userA, userB] = pair.value;
 
   await store.lockSocialPair(tx, userA, userB);
+  if (await checkHourlyLimit(tx, userId, 'block', MAX_BLOCKS_PER_HOUR, now)) {
+    return RATE_LIMITED;
+  }
+  await store.recordRateEvent(tx, userId, 'block', null, now);
   const target = await store.readPublicIdentity(tx, targetUserId);
   if (!target) return NOT_FOUND;
   // R36: blocking also removes any accepted friendship or pending request between the pair.
@@ -450,8 +460,10 @@ async function handleReport(
     };
   }
   await store.lockSocialUser(tx, userId);
-  const recent = await store.readRecentReportTimestamps(tx, userId, oneHourBefore(now));
-  if (isRateLimited(recent, now, 1, MAX_REPORTS_PER_HOUR)) return RATE_LIMITED;
+  if (await checkHourlyLimit(tx, userId, 'report', MAX_REPORTS_PER_HOUR, now)) {
+    return RATE_LIMITED;
+  }
+  await store.recordRateEvent(tx, userId, 'report', null, now);
   const target = await store.readPublicIdentity(tx, targetUserId);
   if (!target) return NOT_FOUND;
   await store.insertReport(tx, userId, targetUserId, reason, normalized.value, now);
