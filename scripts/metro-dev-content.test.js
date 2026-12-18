@@ -54,4 +54,21 @@ describe('D69, D81: dev-only modules in Metro bundles', () => {
     const resolve = guardTestCourse(() => 'production');
     expect(resolve(context, './schema', 'ios')).toEqual({ type: 'sourceFile', filePath: OTHER });
   });
+
+  it('D69, D81: differing drive-letter or path casing still swaps on Windows', () => {
+    const flipped = DEV_BUNDLE.toUpperCase();
+    const casedContext = {
+      resolveRequest: () => ({ type: 'sourceFile', filePath: flipped }),
+    };
+    const orig = Object.getOwnPropertyDescriptor(process, 'platform');
+    Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
+    try {
+      expect(guardTestCourse(() => 'production')(casedContext, './generated/devBundled', 'android')).toEqual({
+        type: 'sourceFile',
+        filePath: DEV_BUNDLE_EMPTY,
+      });
+    } finally {
+      if (orig) Object.defineProperty(process, 'platform', orig);
+    }
+  });
 });
