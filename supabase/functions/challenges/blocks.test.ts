@@ -185,6 +185,37 @@ Deno.test({ name: 'challenges and blocks', ...opts }, async (t) => {
         );
       },
     );
+
+    await t.step(
+      'R36, D78: concurrent invite and non-creator block never leaves a hidden invitation row',
+      async () => {
+        const a = await person('a');
+        const b = await person('b');
+        await befriend(a, b);
+        const made = await create(a, [b]);
+        await join(b, made.id, plusHours(NOW, 1));
+        for (let i = 0; i < 3; i++) {
+          const c = await person(`c${i}`);
+          await befriend(a, c);
+          const [invRes, blkRes] = await Promise.all([
+            call(
+              a.token,
+              { action: 'invite', challengeId: made.id, friendId: c.id },
+              plusHours(NOW, 2 + i * 0.1),
+            ),
+            friendsCall(b.token, { action: 'block', targetUserId: c.id }),
+          ]);
+          assertEquals(blkRes.status, 200);
+          assertEquals([200, 404].includes(invRes.status), true, `invite status ${invRes.status}`);
+          await invRes.body?.cancel();
+          await blkRes.body?.cancel();
+          const leftOver = await sql`
+            select 1 from public.challenge_members
+             where challenge_id = ${made.id} and user_id = ${c.id}`;
+          assertEquals(leftOver.length, 0);
+        }
+      },
+    );
   } finally {
     await cleanUp();
   }

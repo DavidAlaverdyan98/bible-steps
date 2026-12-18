@@ -43,20 +43,26 @@ export async function runChallenges(
     return fail(403, 'consent_required', 'Accept the terms first.');
   }
 
-  await cs.lockSocialUser(tx, userId);
+  // Lock every user whose social/block state this action depends on, in ascending UUID order
+  // before any challenge row lock (matches friends/handleBlock; prevents invite/block races).
   switch (input.action) {
     case 'list':
+      await cs.lockSocialUser(tx, userId);
       return {
         ok: true,
         body: { challenges: await summariesFor(tx, userId, now) },
       };
     case 'create':
+      await cs.lockSocialUsers(tx, [userId, ...input.friendIds]);
       return create(tx, userId, input.target, input.friendIds, now);
     case 'invite':
+      await cs.lockSocialUsers(tx, [userId, input.friendId]);
       return invite(tx, userId, input.challengeId, input.friendId, now);
     case 'join':
+      await cs.lockSocialUser(tx, userId);
       return join(tx, userId, input.challengeId, now);
     case 'leave':
+      await cs.lockSocialUser(tx, userId);
       return leave(tx, userId, input.challengeId);
   }
 }

@@ -1,5 +1,5 @@
 import type { TransactionSql } from '../_shared/deps.ts';
-import { lockSocialUser } from '../_shared/social_lock.ts';
+import { lockSocialPair, lockSocialUser } from '../_shared/social_lock.ts';
 import {
   FRIEND_REQUEST_CANCEL_COOLDOWN_HOURS,
   FRIEND_REQUEST_DECLINE_COOLDOWN_DAYS,
@@ -16,17 +16,8 @@ export type RateEventKind = HourlyRateKind | 'decline' | 'cancel';
 const MS_PER_HOUR = 3_600_000;
 const MS_PER_DAY = 24 * MS_PER_HOUR;
 
-/** Social advisory lock (namespace 1, shared with the challenges function). */
-export { lockSocialUser };
-
-/** Deadlock-free canonical pair lock: always locks the smaller lowercase UUID first. */
-export async function lockSocialPair(tx: Tx, userA: string, userB: string): Promise<void> {
-  const a = userA.toLowerCase();
-  const b = userB.toLowerCase();
-  const [first, second] = a < b ? [a, b] : [b, a];
-  await lockSocialUser(tx, first);
-  await lockSocialUser(tx, second);
-}
+/** Social advisory locks (namespace 1, shared with the challenges function). */
+export { lockSocialPair, lockSocialUser };
 
 export type PublicIdentity = {
   userId: string;

@@ -1,5 +1,5 @@
 import type { TransactionSql } from './deps.ts';
-export { lockSocialUser } from './social_lock.ts';
+export { lockSocialUser, lockSocialUsers } from './social_lock.ts';
 import type { ChallengeResult } from './domain/challenge.ts';
 
 /* Every SQL query about challenges (R38, R39, D21, D78), shared by `sync`, `challenges` and
