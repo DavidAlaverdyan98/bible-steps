@@ -6,6 +6,14 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **Confirm the Deeper Bible catalog on bible-steps-dev** (Dec 18, 2026, my-list 1).
+  With the five draft rows missing, `src/domain/serverChecks.ts:148` returns `unknown_lesson`
+  and `src/state/progress.ts:137` rolls back the unlock (D46). Switching courses and restarting
+  keep progress with the complete catalog. David can check `public.lessons_catalog` for
+  `db-1-01` through `db-1-05` under `deeper-bible`. If missing, run
+  `npm run catalog:publish -- --target dev`, review the diff, then replay the rejected lesson.
+  If all five are present, check the latest Deeper Bible verdict and flags before changing code.
+
 - [x] **Cloud `bible-steps-dev` likely still runs the pre-4.1 `update-profile`**
   (`supabase/functions/update-profile/run.ts`) — S18 "Save" answered
   `400 invalid_request "Invalid fields: (body)"` while the phone's bundle came from a plain
