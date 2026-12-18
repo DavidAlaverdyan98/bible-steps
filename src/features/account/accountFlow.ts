@@ -184,7 +184,13 @@ async function sendProfile(deps: AccountDeps): Promise<void> {
   const { account } = deps.stores;
   const userId = account.getState().userId;
   const change = account.getState().profileToSend;
-  if (userId === null || !change || account.getState().consent !== 'none') return;
+  if (
+    userId === null ||
+    !change ||
+    !account.getState().checked ||
+    account.getState().consent !== 'none'
+  )
+    return;
   let reply = await deps.backend.updateProfile(change);
   if (!reply.ok && reply.error.kind === 'unauthorized') {
     const fresh = await deps.backend.refreshSession();

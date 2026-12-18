@@ -44,6 +44,16 @@ const data = (s: Awaited<ReturnType<typeof open>>) => {
 };
 
 describe('account store', () => {
+  it('D57: an older accepted version prompts again after restart', async () => {
+    const kv = memoryKeyValue({
+      account: JSON.stringify({
+        version: ACCOUNT_VERSION,
+        state: { ...SIGNED_OUT, userId: 'u', consent: 'none', acceptedVersion: 'old' },
+      }),
+    });
+    expect((await open(kv)).getState().consent).toBe('new_terms');
+  });
+
   it('R25: starts signed out', async () => {
     expect(data(await open())).toEqual(SIGNED_OUT);
   });
@@ -104,24 +114,20 @@ describe('account store', () => {
   it('R26, D31, D80: username, avatar, push mute and the rename notice persist across restarts and clear on resetAll', async () => {
     const kv = memoryKeyValue();
     const store = await open(kv);
-    store
-      .getState()
-      .setProfile({
-        username: 'ignored',
-        avatarId: 'sunrise',
-        challengePushMuted: true,
-        usernameReset: false,
-      });
+    store.getState().setProfile({
+      username: 'ignored',
+      avatarId: 'sunrise',
+      challengePushMuted: true,
+      usernameReset: false,
+    });
     expect(store.getState().username).toBeNull(); // signed out: ignored
     store.getState().signedIn('user-1', 'a@example.com', 'none');
-    store
-      .getState()
-      .setProfile({
-        username: 'David_2026',
-        avatarId: 'hills',
-        challengePushMuted: true,
-        usernameReset: true,
-      });
+    store.getState().setProfile({
+      username: 'David_2026',
+      avatarId: 'hills',
+      challengePushMuted: true,
+      usernameReset: true,
+    });
     await flush();
     expect(data(await open(kv))).toMatchObject({
       username: 'David_2026',

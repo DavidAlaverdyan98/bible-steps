@@ -1,3 +1,5 @@
+import { TERMS_VERSION } from './domain/config.ts';
+import { consentNeeded } from './domain/consent.ts';
 import type { TransactionSql } from './deps.ts';
 import type { ReviewItem, ReviewLevel } from './domain/review.ts';
 import type { CatalogLesson } from './domain/serverChecks.ts';
@@ -24,9 +26,9 @@ export type Profile = {
 
 export async function readProfile(tx: Tx, userId: string): Promise<Profile | null> {
   const rows = await tx<
-    { time_zone: string | null; changed: Date | null; goal: number; consented: boolean }[]
+    { time_zone: string | null; changed: Date | null; goal: number; consent: Date | null; terms: Date | null; age: Date | null; terms_version: string | null }[]
   >`select time_zone, time_zone_changed_at as changed, daily_goal_minutes as goal,
-       consent_learning_data_at is not null as consented
+       consent_learning_data_at as consent, terms_version, terms_accepted_at as terms, age_confirmed_at as age
       from public.profiles where user_id = ${userId}`;
   const row = rows[0];
   if (!row) return null;
@@ -34,7 +36,12 @@ export async function readProfile(tx: Tx, userId: string): Promise<Profile | nul
     timeZone: row.time_zone,
     timeZoneChangedAt: row.changed ? row.changed.toISOString() : null,
     goal: row.goal,
-    consented: row.consented,
+    consented: consentNeeded({
+      consentLearningDataAt: iso(row.consent),
+      termsVersion: row.terms_version,
+      termsAcceptedAt: iso(row.terms),
+      ageConfirmedAt: iso(row.age),
+    }, TERMS_VERSION) === 'none',
   };
 }
 

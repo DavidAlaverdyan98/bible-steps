@@ -25,7 +25,7 @@ const RESEND_MS = 24 * 60 * 60 * 1000;
 
 const ready = (deps: Pick<PushDeps, 'account'>) => {
   const s = deps.account.getState();
-  return s.userId !== null && s.consent === 'none';
+  return s.userId !== null && s.checked && s.consent === 'none';
 };
 
 /** Saves this phone's token on the server unless it was saved in the last day. */

@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import { AVATAR_IDS, type AvatarId } from '@/domain/avatars.ts';
-import { GOAL_OPTIONS, type GoalMinutes } from '@/domain/config.ts';
+import { GOAL_OPTIONS, TERMS_VERSION, type GoalMinutes } from '@/domain/config.ts';
 import type { ConsentNeed } from '@/domain/consent.ts';
 import type { Lang } from '@/domain/types.ts';
 import type { KeyValue } from '@/data/keyValue';
@@ -28,6 +28,7 @@ export type SocialProfile = {
 };
 
 export type AccountData = {
+  acceptedVersion?: string | null;
   userId: string | null;
   email: string | null;
   /** null: signed out. 'none': signed in with consent. Otherwise S11 must ask first (D57, D58). */
@@ -51,6 +52,8 @@ export type AccountData = {
 };
 
 export type Account = AccountData & {
+  /** D57: never restored from disk. Only a current server check permits uploads. */
+  checked: boolean;
   signedIn: (userId: string, email: string | null, consent: ConsentNeed) => void;
   consentGiven: () => void;
   setProfile: (profile: SocialProfile) => void;
@@ -89,6 +92,7 @@ export const SIGNED_OUT: AccountData = {
 const AccountDataSchema = z.object({
   userId: z.string().nullable(),
   email: z.string().nullable(),
+  acceptedVersion: z.string().nullable().catch(null),
   consent: z.enum(['none', 'first', 'new_terms']).nullable(),
   username: z.string().nullable().default(null),
   avatarId: z.enum(AVATAR_IDS).nullable().default(null),
@@ -141,6 +145,11 @@ export function mergeAccount(saved: unknown, current: Account): Account {
   return {
     ...current,
     ...rest,
+    checked: false,
+    consent:
+      rest.consent === 'none' && rest.acceptedVersion && rest.acceptedVersion !== TERMS_VERSION
+        ? 'new_terms'
+        : rest.consent,
     profileToSend: profileToSend
       ? {
           ...(profileToSend.dailyGoal !== undefined && {
@@ -157,8 +166,16 @@ export function createAccountStore(kv: KeyValue) {
     persist(
       (set) => ({
         ...SIGNED_OUT,
-        signedIn: (userId, email, consent) => set({ userId, email, consent }),
-        consentGiven: () => set({ consent: 'none' }),
+        checked: false,
+        signedIn: (userId, email, consent) =>
+          set({
+            userId,
+            email,
+            consent,
+            checked: true,
+            acceptedVersion: consent === 'none' ? TERMS_VERSION : null,
+          }),
+        consentGiven: () => set({ consent: 'none', checked: true, acceptedVersion: TERMS_VERSION }),
         setProfile: ({ username, avatarId, challengePushMuted, usernameReset }) =>
           set((s) =>
             s.userId === null ? s : { username, avatarId, challengePushMuted, usernameReset },
@@ -201,7 +218,7 @@ export function createAccountStore(kv: KeyValue) {
               : { pushToken: token, pushTokenSavedAt: token ? (at ?? null) : null },
           ),
         rememberPushToForget: (token) => set({ pushToForget: token }),
-        resetAll: () => set({ ...SIGNED_OUT }),
+        resetAll: () => set({ ...SIGNED_OUT, checked: false, acceptedVersion: null }),
       }),
       {
         name: 'account',
@@ -210,6 +227,7 @@ export function createAccountStore(kv: KeyValue) {
         migrate: migrateAccount,
         storage: jsonStorage<AccountData>(kv),
         partialize: ({
+          acceptedVersion,
           userId,
           email,
           consent,
@@ -224,6 +242,7 @@ export function createAccountStore(kv: KeyValue) {
           pushTokenSavedAt,
           pushToForget,
         }) => ({
+          acceptedVersion: acceptedVersion ?? null,
           userId,
           email,
           consent,

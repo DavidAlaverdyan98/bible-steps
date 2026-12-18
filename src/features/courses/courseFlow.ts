@@ -44,7 +44,8 @@ export function pushCourses(deps: AccountDeps): Promise<void> {
 async function sendCourses(deps: AccountDeps): Promise<void> {
   const { account, settings } = deps.stores;
   const userId = account.getState().userId;
-  if (userId === null || account.getState().consent !== 'none') return;
+  if (userId === null || !account.getState().checked || account.getState().consent !== 'none')
+    return;
   for (const change of [...account.getState().coursesToSend]) {
     if (account.getState().userId !== userId) return;
     let reply = await deps.backend.enroll(change.courseId, change.action);

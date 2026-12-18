@@ -92,7 +92,7 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
   async function pass(): Promise<SyncOutcome> {
     const userId = account.getState().userId;
     // R27: nothing leaves the phone without an account and its consent.
-    if (userId === null || account.getState().consent !== 'none') {
+    if (userId === null || !account.getState().checked || account.getState().consent !== 'none') {
       return err({ kind: 'unauthorized' });
     }
     // D18: lessons are saved as `local`; signed in with consent, all of this user's are sent (D63).
@@ -100,7 +100,12 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
     let refreshed = false;
     for (;;) {
       // Signed out meanwhile (e.g. during a token refresh): send nothing more.
-      if (account.getState().userId !== userId) return err({ kind: 'unauthorized' });
+      if (
+        !account.getState().checked ||
+        account.getState().consent !== 'none' ||
+        account.getState().userId !== userId
+      )
+        return err({ kind: 'unauthorized' });
       const batch = progress.getState().pendingResults().slice(0, BATCH);
       const challengesRev = deps.challengesRevision?.();
       const reply = await inTime(

@@ -87,6 +87,43 @@ describe('account upkeep', () => {
     expect(stores.account.getState().pushToForget).toBe('ExponentPushToken[abc]');
   });
 
+  it('D57: reconnect waits for the pending terms check and never uploads under old terms', async () => {
+    const { deps, stores, updates } = await setup();
+    const send = jest.spyOn(deps.backend, 'sync');
+    stores.account.getState().queueProfile({ dailyGoal: 15 });
+    stores.progress.getState().addResult(fakeResult());
+    let release = () => {};
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    deps.backend.readProfile = async () => {
+      await pending;
+      return ok({ ...profile, termsVersion: 'old' });
+    };
+    const start = checkAccountAtStart(deps);
+    const reconnect = syncAccount(deps);
+    await flush();
+    release();
+    await Promise.all([start, reconnect]);
+    expect(send).not.toHaveBeenCalled();
+    expect(updates).toEqual([]);
+    expect(stores.account.getState().consent).toBe('new_terms');
+    expect(stores.progress.getState().results).toHaveLength(1);
+  });
+
+  it('D57: after offline startup, reconnect checks consent before flushing', async () => {
+    const { deps, stores } = await setup({
+      session: 'offline',
+      profile: { ...profile, termsVersion: 'old' },
+    });
+    await checkAccountAtStart(deps);
+    deps.backend.currentUser = async () => ok({ userId: 'user-1', email: null });
+    const send = jest.spyOn(deps.backend, 'sync');
+    await syncAccount(deps);
+    expect(stores.account.getState().consent).toBe('new_terms');
+    expect(send).not.toHaveBeenCalled();
+  });
+
   it('D57: a new terms version asks again at the next start', async () => {
     const { deps, stores } = await setup({ profile: { ...profile, termsVersion: '2025-01-01' } });
     await checkAccountAtStart(deps);

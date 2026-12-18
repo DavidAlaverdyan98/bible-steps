@@ -409,6 +409,15 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
       assertEquals((await rows(a.id)).length, 1);
     });
 
+    await t.step('D57: old terms prevent uploads until renewed', async () => {
+      const u = await newUser();
+      await sql`update public.profiles set terms_version = 'old' where user_id = ${u.id}`;
+      const res = await sync(u.token, body([result(1)]));
+      assertEquals(res.status, 403);
+      assertEquals((await res.json()).error.code, 'consent_required');
+      assertEquals((await rows(u.id)).length, 0);
+    });
+
     await t.step('R27: an account without consent can send nothing (403)', async () => {
       const u = await newUser({ consent: false });
       const res = await sync(u.token, body([result(1)]));

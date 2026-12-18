@@ -8,15 +8,27 @@ import { endAccountHere, pushProfile, syncPending, type AccountDeps } from './ac
  * At app start, for a signed-in phone: a session that is gone (none saved, or refused by the
  * server, e.g. the account was deleted on another phone) ends the account here as sign-out does,
  * but keeps its unsent lessons as its own (D63).
- * Offline, nothing changes until the next start. New terms ask again (D57); otherwise waiting
+ * Offline, the next sync trigger retries this check. New terms ask again (D57); otherwise waiting
  * profile changes and results are sent.
  */
-export async function checkAccountAtStart(deps: AccountDeps): Promise<void> {
+const checks = new WeakMap<AccountDeps, Promise<void>>();
+
+export function checkAccountAtStart(deps: AccountDeps): Promise<void> {
+  const running = checks.get(deps);
+  if (running) return running;
+  const check = verifyAccount(deps).finally(() => checks.delete(deps));
+  checks.set(deps, check);
+  return check;
+}
+
+async function verifyAccount(deps: AccountDeps): Promise<void> {
   const { account } = deps.stores;
-  if (account.getState().userId === null) return;
+  const id = account.getState().userId;
+  if (id === null) return;
+  account.setState({ checked: false });
   const current = await deps.backend.currentUser();
   // Offline: keep everything as it is until the next start.
-  if (!current.ok) return;
+  if (!current.ok || account.getState().userId !== id) return;
   const user = current.value;
   if (user === null) {
     // D63: its numbers, judged lessons and native sign-in go (R28); unsent lessons stay, marked as
@@ -24,8 +36,9 @@ export async function checkAccountAtStart(deps: AccountDeps): Promise<void> {
     await endAccountHere(deps);
     return;
   }
+  if (user.userId !== id) return;
   const profile = await deps.backend.readProfile();
-  if (!profile.ok) return;
+  if (!profile.ok || account.getState().userId !== id || account.getState().checked) return;
   const need = consentNeeded(profile.value, TERMS_VERSION);
   account.getState().signedIn(user.userId, user.email, need);
   account.getState().setProfile(profile.value);
@@ -35,6 +48,10 @@ export async function checkAccountAtStart(deps: AccountDeps): Promise<void> {
 
 /** Flushes queued profile and course changes, then syncs pending results and official state. */
 export async function syncAccount(deps: AccountDeps): Promise<void> {
+  const account = deps.stores.account.getState();
+  if (!account.userId) return;
+  if (!account.checked) return checkAccountAtStart(deps);
+  if (account.consent !== 'none') return;
   await pushProfile(deps);
   await pushCourses(deps);
   await syncPending(deps);
