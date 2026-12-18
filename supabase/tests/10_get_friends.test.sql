@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(28);
+select plan(29);
 
 -- ---------------------------------------------------------------------------------------------
 -- Function security metadata & privileges (8 assertions).
@@ -255,10 +255,28 @@ select is(
   0,
   'D50: a second protected day within 7 days does not protect the streak');
 
--- 6) Earlier protected day 7 days before yesterday (T - 8) -> allowed (D50).
+-- 5b) A protected day within [T - 7, T - 2] that was studied (sessions >= 1) did not spend the
+-- protection cooldown, so yesterday's unused protected day still keeps the streak (D50).
 reset role;
 update public.daily_activity
-   set local_date = (now() at time zone 'UTC')::date - 8
+   set minutes = 5, sessions = 1
+ where user_id = '33333333-3333-3333-3333-333333333333'
+   and local_date = (now() at time zone 'UTC')::date - 5;
+set local role authenticated;
+set local request.jwt.claims =
+  '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}';
+select is(
+  (select current_streak from public.get_friends()
+    where friend_id = '33333333-3333-3333-3333-333333333333'),
+  7,
+  'D50: a studied protected day in [T-7, T-2] does not consume travel protection');
+
+-- 6) Earlier unused protected day 7 days before yesterday (T - 8) -> allowed (D50).
+reset role;
+update public.daily_activity
+   set local_date = (now() at time zone 'UTC')::date - 8,
+       minutes = 0,
+       sessions = 0
  where user_id = '33333333-3333-3333-3333-333333333333'
    and local_date = (now() at time zone 'UTC')::date - 5;
 set local role authenticated;

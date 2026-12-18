@@ -183,9 +183,14 @@ Deno.test({ name: 'friends actions', ...opts }, async (t) => {
           [404, 'not_found'],
         );
 
-        // Blocking hides in BOTH directions on search, invite preview, invite open, and request.
+        // Blocking hides in BOTH directions on search, invite preview, invite open, request, and accept.
         const inv = (
           (await (await call(b.token, { action: 'create_invite' })).json()) as {
+            invite: { code: string };
+          }
+        ).invite;
+        const invA = (
+          (await (await call(a.token, { action: 'create_invite' })).json()) as {
             invite: { code: string };
           }
         ).invite;
@@ -211,6 +216,29 @@ Deno.test({ name: 'friends actions', ...opts }, async (t) => {
           await errCode(await call(a.token, { action: 'send_request', targetUserId: b.id })),
           [404, 'not_found'],
         );
+        // Blocker B -> blocked A is also refused on preview_invite, open_invite, send_request.
+        assertEquals(
+          await errCode(await call(b.token, { action: 'preview_invite', code: invA.code })),
+          [404, 'invite_invalid'],
+        );
+        assertEquals(
+          await errCode(await call(b.token, { action: 'open_invite', code: invA.code })),
+          [404, 'invite_invalid'],
+        );
+        assertEquals(
+          await errCode(await call(b.token, { action: 'send_request', targetUserId: a.id })),
+          [404, 'not_found'],
+        );
+        // Blocked accept_request is refused even if a pending row exists.
+        const [uA, uB] = a.id < b.id ? [a.id, b.id] : [b.id, a.id];
+        await sql`
+          insert into public.friendships (user_a, user_b, status, requested_by)
+          values (${uA}, ${uB}, 'pending', ${a.id})`;
+        assertEquals(
+          await errCode(await call(b.token, { action: 'accept_request', targetUserId: a.id })),
+          [404, 'request_not_found'],
+        );
+        await sql`delete from public.friendships where user_a = ${uA} and user_b = ${uB}`;
       },
     );
 
