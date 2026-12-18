@@ -1,10 +1,8 @@
-import {
-  NotoSansArmenian_400Regular,
-  NotoSansArmenian_600SemiBold,
-  NotoSansArmenian_700Bold,
-  NotoSansArmenian_800ExtraBold,
-  NotoSansArmenian_900Black,
-} from '@expo-google-fonts/noto-sans-armenian';
+import { NotoSansArmenian_400Regular } from '@expo-google-fonts/noto-sans-armenian/400Regular';
+import { NotoSansArmenian_600SemiBold } from '@expo-google-fonts/noto-sans-armenian/600SemiBold';
+import { NotoSansArmenian_700Bold } from '@expo-google-fonts/noto-sans-armenian/700Bold';
+import { NotoSansArmenian_800ExtraBold } from '@expo-google-fonts/noto-sans-armenian/800ExtraBold';
+import { NotoSansArmenian_900Black } from '@expo-google-fonts/noto-sans-armenian/900Black';
 import { useFonts } from 'expo-font';
 
 import { fontFamily } from './tokens';
