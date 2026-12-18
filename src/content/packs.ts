@@ -126,7 +126,11 @@ export async function updatePacks(deps: PackDeps): Promise<Result<UpdateOutcome,
     const current = installed.find((e) => packId(e) === id);
     if (current?.sha256 === entry.sha256 && (await stillGood(kv, current))) continue;
     const text = await deps.fetchText(`${deps.baseUrl}${entry.path}`);
-    if (!text.ok || (await deps.sha256(text.value)) !== entry.sha256 || !readPack(text.value, entry)) {
+    if (
+      !text.ok ||
+      (await deps.sha256(text.value)).toLowerCase() !== entry.sha256.toLowerCase() ||
+      !readPack(text.value, entry)
+    ) {
       failed.push(id);
       continue;
     }

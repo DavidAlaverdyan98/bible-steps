@@ -89,6 +89,13 @@ describe('lesson packs', () => {
     expect(await titles(d.kv)).toEqual(['fc-2-01:Level two, first version']);
   });
 
+  it('R24: uppercase hex from sha256 still matches the manifest hash', async () => {
+    const { deps } = bucket({ 'packs/manifest.json': manifest(e1), [e1.path]: v1 });
+    const d = { ...deps(), sha256: (text: string) => Promise.resolve(sha(text).toUpperCase()) };
+    expect(await updatePacks(d)).toEqual({ ok: true, value: { installed: 1, failed: [] } });
+    expect(await titles(d.kv)).toEqual(['fc-2-01:Level two, first version']);
+  });
+
   it('R24: a pack that is missing or not a valid pack keeps the old one', async () => {
     const { state, deps } = bucket({ 'packs/manifest.json': manifest(e1), [e1.path]: v1 });
     const d = deps();
