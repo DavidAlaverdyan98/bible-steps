@@ -1,5 +1,7 @@
 import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseEnv } from 'node:util';
 
 import { z } from 'zod';
 
@@ -36,18 +38,25 @@ function localConnection(): Connection {
   return { url: s.data.API_URL, key: s.data.SECRET_KEY };
 }
 
+/**
+ * Reads only `keys` from an env file without touching `process.env` at all, so secrets for other
+ * targets never enter the process environment.
+ */
+export function readEnvFileKeys(
+  file: string,
+  keys: readonly string[],
+): Record<string, string | undefined> {
+  const parsed = parseEnv(readFileSync(file, 'utf8'));
+  const out: Record<string, string | undefined> = {};
+  for (const name of keys) out[name] = parsed[name];
+  return out;
+}
+
 function cloudConnection(which: 'DEV' | 'PROD', purpose: string): Connection {
   const file = join(ROOT, '.env.server.local');
-  const env: Record<string, string | undefined> = {};
+  let env: Record<string, string | undefined>;
   try {
-    // Loads only this file's variables into a private object, not into process.env.
-    const before = { ...process.env };
-    process.loadEnvFile(file);
-    for (const name of [`SUPABASE_${which}_URL`, `SUPABASE_${which}_SECRET_KEY`]) {
-      env[name] = process.env[name];
-      if (before[name] === undefined) delete process.env[name];
-      else process.env[name] = before[name];
-    }
+    env = readEnvFileKeys(file, [`SUPABASE_${which}_URL`, `SUPABASE_${which}_SECRET_KEY`]);
   } catch {
     fail(
       `Missing .env.server.local. Create it and set SUPABASE_${which}_URL and SUPABASE_${which}_SECRET_KEY (docs/sharing.md).`,
