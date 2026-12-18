@@ -1,6 +1,7 @@
 import type { TransactionSql } from './deps.ts';
 import { CHALLENGE_SHOW_ENDED_DAYS, LATE_WINDOW_HOURS } from './domain/config.ts';
 import { challengeProgress, isRecounting, memberPoints, orderMembers } from './domain/challenge.ts';
+import * as ci from './challenge_invites.ts';
 import * as cs from './challenge_store.ts';
 
 /* Challenge logic the functions share (R38, R39, D21, D78): the recount in `sync`, the summaries
@@ -184,15 +185,15 @@ async function buildSummaries(
 
 async function cancel(tx: Tx, rows: readonly { challengeId: string; userId: string }[]) {
   await cs.lockChallenges(tx, [...new Set(rows.map((r) => r.challengeId))]);
-  for (const r of rows) await cs.deleteInvitation(tx, r.challengeId, r.userId);
+  for (const r of rows) await ci.deleteInvitation(tx, r.challengeId, r.userId);
 }
 
 /** D78: after a block, neither has a pending invitation to a challenge the other is in. */
 export async function cancelInvitationsOnBlock(tx: Tx, a: string, b: string): Promise<void> {
-  await cancel(tx, await cs.invitationsSharedWith(tx, a, b));
+  await cancel(tx, await ci.invitationsSharedWith(tx, a, b));
 }
 
 /** D78: an invitation needs the friendship with the creator; unfriending cancels it. */
 export async function cancelInvitationsOnUnfriend(tx: Tx, a: string, b: string): Promise<void> {
-  await cancel(tx, await cs.invitationsBetween(tx, a, b));
+  await cancel(tx, await ci.invitationsBetween(tx, a, b));
 }
