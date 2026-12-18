@@ -1,7 +1,8 @@
 # Step 6 — Launch and after
 
-**In short:** release to both stores, fix problems quickly and safely, keep a short weekly routine,
-publish new lessons with one command, and plan what comes next from real data.
+**In short:** release to both stores, fix problems quickly and safely, check open reports daily
+(D82) and keep a short weekly routine, publish new lessons with one command, and plan what comes
+next from real data.
 
 **Roadmap:** Phase 9, Launch (Feb 21 2028) and the first 90 days (to May 21 2028).
 
@@ -51,11 +52,13 @@ Done when:
 
 - [ ] A practice hotfix goes through the `preview` channel end to end.
 
-### Task 6.3 — The weekly routine (30 minutes)
+### Task 6.3 — Daily report check and the weekly routine (30 minutes)
 
 What to build: `docs/runbooks/weekly.md` and saved SQL queries for:
 
-1. Reports and usernames to handle (R36, R37).
+1. Open reports and usernames to handle (R36, R37): checked **daily**, acted on within **24 hours**,
+   never left open more than **7 days** (D82, `docs/runbooks/moderation.md`); repeat-reported users
+   reviewed weekly.
 2. Flagged results (R33): are the thresholds too strict or too loose?
 3. Crash and error trends (Sentry), sync failure rate, function errors.
 4. Supabase usage against plan limits; the last backup date.

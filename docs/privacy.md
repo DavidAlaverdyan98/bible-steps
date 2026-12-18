@@ -78,9 +78,9 @@ membership, free text of any kind except an optional report note (Step 4).
   contribution, never streak or courses; Block and Report work on a co-member too. Two people with
   a block are never put in the same new challenge; in one they already share, each is hidden from
   the other (D78).
-- Reports land in `blocks_reports`; David reviews them weekly (Step 6 routine), within 7 days at most,
-  in the SQL editor through the `admin` schema, which the API never exposes (D80). How:
-  `docs/runbooks/moderation.md`.
+- Reports land in `blocks_reports`; David checks open reports daily, acts on objectionable content
+  within 24 hours, and never leaves a report open more than 7 days (D82), in the SQL editor through
+  the `admin` schema, which the API never exposes (D80). How: `docs/runbooks/moderation.md`.
 - A contact email is published in the app (Me → Contact us) and on the website.
 
 ## Store checklists

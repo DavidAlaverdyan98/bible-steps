@@ -569,6 +569,12 @@ creator. A user can be in at most 3 active challenges.
 - **Dev-only local sign-in (Test A / B / C):** S11 offers three local test account buttons (`test-a@local.test`, `test-b@local.test`, `test-c@local.test`) ONLY when four guards all hold: (1) Metro's resolver (`scripts/metro-dev-content.js`) swaps `localTestAccounts.ts` to `localTestAccounts.empty.ts` whenever `EXPO_PUBLIC_CONTENT_CHANNEL !== 'development'` (as D69), (2) `__DEV__`, (3) `env.contentChannel === 'development'`, and (4) `env.supabase.url.startsWith('http://')` (never `https://` cloud projects). `npm run check:release-bundle` fails if `"local.test"` or the fixed local test password appears in any preview or production bundle. Cloud Supabase projects must keep Auth → Providers → Email turned **OFF** so only Apple/Google sign-in works there.
 - **S18 error mapping:** `username_taken` maps to `"That username is not available."`; `offline` and server-side username validation codes (`username_not_allowed`, `username_length`, `username_characters`, `username_dots`) keep their specific messages; every other error (`400`, `401`, `403`, `404`, `409` without `username_taken`, `500`, `invalid_reply`, `not_configured`) shows `"Couldn't save, try again."`.
 
+**D82 — Moderation report response time (R36, R37, D80)** · `CONFIRMED` (Dec 18, 2026, David)
+Open user reports in `blocks_reports` (read via `admin.open_reports`) are checked **daily**, acted
+on within **24 hours** for objectionable content, and never left open more than **7 days**. This
+updates `docs/privacy.md` and the Step 6 routine (Task 6.3) to match `docs/runbooks/moderation.md`
+and Apple App Store guideline 1.2.
+
 ## Engineering
 
 **D23 — One copy of the business rules** · `DEFAULT`
