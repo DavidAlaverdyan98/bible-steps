@@ -307,13 +307,12 @@ removed from progress (D11) with a small note (lesson ID, date, flags; the last 
 status mentions it ("1 lesson couldn't be saved"); Home and Complete say nothing. Sign-out clears the
 notes.
 
-**D62 — No network listener until the next development build** · `CONFIRMED` (Dec 9, 2026)
-The development build installed on David's phone has no expo-network, and importing a native
-module the build lacks crashes the app at start. Until the next build, the app has no "network is
-back" trigger: a failed request counts as offline, and the sync engine tries again on its backoff
-timer (1 s up to 5 min), when the app comes to the front, after each finished lesson, and on
-pull-to-refresh or Me → Sync now. All event sources are in `src/data/syncSources.ts`; with the next
-build the expo-network listener is plugged in there (expo-network stays in `package.json`).
+**D62 — Network listener for sync and packs** · `CHANGED` (Dec 18, 2026: turned back on; originally off Dec 9, 2026)
+Originally disabled while the Step 2 development build lacked `expo-network`. Current builds
+include `expo-network`, so `src/data/syncSources.ts` wires
+`Network.addNetworkStateListener(whenBack(run))` back in for both sync and pack updates. The
+backoff timer, foreground trigger, lesson-finish trigger, pull-to-refresh and Me → Sync now remain
+in place as well.
 
 **D63 — When a phone's account is gone (R28)** · `CONFIRMED` (Dec 9, 2026)
 When the server no longer knows a phone's session (the account was deleted on another phone, or
