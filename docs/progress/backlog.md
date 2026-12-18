@@ -6,6 +6,9 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **Review the [whole-app audit](audit.md)** (Dec 18, 2026). The report groups the findings,
+  file and line references, impact, fixes and regression checks in one place. Start with its Top 10.
+
 - [ ] **Confirm the Deeper Bible catalog on bible-steps-dev** (Dec 18, 2026, my-list 1).
   With the five draft rows missing, `src/domain/serverChecks.ts:148` returns `unknown_lesson`
   and `src/state/progress.ts:137` rolls back the unlock (D46). Switching courses and restarting
