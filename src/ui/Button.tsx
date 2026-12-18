@@ -92,7 +92,7 @@ export function Button({
                 importantForAccessibility="no-hide-descendants"
               />
             ) : null}
-            <Text variant="button" color={look.label} align="center">
+            <Text style={styles.label} variant="button" color={look.label} align="center">
               {label}
             </Text>
           </>
@@ -103,6 +103,7 @@ export function Button({
 }
 
 const styles = StyleSheet.create({
+  label: { flexShrink: 1 },
   fullWidth: { alignSelf: 'stretch' },
   inline: { alignSelf: 'flex-start' },
   face: { minHeight: sizes.buttonMinHeight, justifyContent: 'center' },

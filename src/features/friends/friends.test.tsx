@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import * as RN from 'react-native';
 import { Share } from 'react-native';
 
 import type { Friend, FriendRequest } from '@/api/friendsApi';
@@ -58,6 +59,31 @@ describe('S19 Friends', () => {
     );
     return { fake, onOpenFriend, onAddFriend };
   }
+
+  it.each([
+    [320, 1],
+    [360, 2],
+  ])(
+    'D28: Armenian actions have their own width at %i dp and scale %i',
+    async (width, fontScale) => {
+      const spy = jest
+        .spyOn(RN, 'useWindowDimensions')
+        .mockReturnValue({ width, height: 640, fontScale, scale: 2 });
+      try {
+        await i18n.changeLanguage('hy');
+        const username = 'a'.repeat(20);
+        await show({ requests: [{ ...ANNA, username }] });
+        expect(screen.getByText(username)).toBeOnTheScreen();
+        for (const action of ['acceptLabel', 'declineLabel'] as const) {
+          expect(
+            screen.getByRole('button', { name: i18n.t(`friends.${action}`, { username }) }),
+          ).toHaveStyle({ alignSelf: 'stretch' });
+        }
+      } finally {
+        spy.mockRestore();
+      }
+    },
+  );
 
   it('R34, R35: requests first, then friends with their streak; a friend opens their profile', async () => {
     const { onOpenFriend } = await show({ friends: [HAYK], requests: [ANNA, ARAM] });

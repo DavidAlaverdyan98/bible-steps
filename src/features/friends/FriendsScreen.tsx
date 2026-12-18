@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { FriendRequest, PersonAction } from '@/api/friendsApi';
 import { getCourses } from '@/content/loader';
@@ -11,7 +11,7 @@ import { Screen } from '@/ui/Screen';
 import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
-import { borderWidth, spacing } from '@/ui/tokens';
+import { borderWidth, sizes, spacing } from '@/ui/tokens';
 
 import { useFriends, withSession, type FriendsDeps, type FriendsError } from './friendsFlow';
 import { PersonRow } from './PersonRow';
@@ -46,6 +46,8 @@ export function FriendsScreen({
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { status, error, friends, requests } = useFriends();
+  const { width, fontScale } = useWindowDimensions();
+  const stack = width < sizes.contentMaxWidth || fontScale > 1;
   const courseNames = useCourseNames();
   const [busy, setBusy] = useState<string | null>(null);
   const [actionError, setActionError] = useState<FriendsError | null>(null);
@@ -67,11 +69,16 @@ export function FriendsScreen({
       scroll
       refresh={{ refreshing: status === 'loading' && !firstLoad, onRefresh: () => void onReload() }}
     >
-      <View style={styles.header}>
-        <Text variant="title" style={styles.flex}>
+      <View style={stack ? styles.stacked : styles.header}>
+        <Text variant="title" style={!stack && styles.flex}>
           {t('friends.title')}
         </Text>
-        <Button label={t('friends.addFriend')} onPress={onAddFriend} icon="person-add" />
+        <Button
+          fullWidth={stack}
+          label={t('friends.addFriend')}
+          onPress={onAddFriend}
+          icon="person-add"
+        />
       </View>
 
       {status === 'error' && error ? (
@@ -98,13 +105,15 @@ export function FriendsScreen({
           {requests.map((r) => (
             <PersonRow
               key={r.userId}
+              stackActions={stack}
               username={r.username}
               avatarId={r.avatarId}
               {...(r.direction === 'outgoing' && { subtitle: t('friends.asked') })}
               trailing={
                 r.direction === 'incoming' ? (
-                  <View style={styles.buttons}>
+                  <View style={stack ? styles.stacked : styles.buttons}>
                     <Button
+                      fullWidth={stack}
                       label={t('friends.accept')}
                       spokenLabel={t('friends.acceptLabel', { username: r.username })}
                       variant="secondary"
@@ -113,6 +122,7 @@ export function FriendsScreen({
                       onPress={() => void answer(r, 'accept_request')}
                     />
                     <Button
+                      fullWidth={stack}
                       label={t('friends.decline')}
                       spokenLabel={t('friends.declineLabel', { username: r.username })}
                       variant="ghost"
@@ -122,6 +132,7 @@ export function FriendsScreen({
                   </View>
                 ) : (
                   <Button
+                    fullWidth={stack}
                     label={t('friends.cancelRequest')}
                     spokenLabel={t('friends.cancelLabel', { username: r.username })}
                     variant="ghost"
@@ -174,6 +185,7 @@ export function FriendsScreen({
 }
 
 const styles = StyleSheet.create({
+  stacked: { gap: spacing.s },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.m },
   flex: { flex: 1 },
   section: { gap: spacing.xs, paddingBottom: spacing.m },

@@ -14,12 +14,20 @@ export type PersonRowProps = {
   subtitle?: string;
   /** Shown on the right: a streak, or buttons. */
   trailing?: ReactNode;
+  stackActions?: boolean;
   /** Makes the row a button (opens the friend's profile). */
   onPress?: { action: () => void; label: string };
 };
 
 /** One person in a Friends list: avatar, username, a line under it, and what sits on the right. */
-export function PersonRow({ username, avatarId, subtitle, trailing, onPress }: PersonRowProps) {
+export function PersonRow({
+  username,
+  avatarId,
+  subtitle,
+  trailing,
+  stackActions,
+  onPress,
+}: PersonRowProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const shown = avatarId ?? DEFAULT_AVATAR_ID;
@@ -36,6 +44,14 @@ export function PersonRow({ username, avatarId, subtitle, trailing, onPress }: P
       </View>
     </>
   );
+  if (stackActions && !onPress) {
+    return (
+      <View style={styles.stacked}>
+        <View style={styles.row}>{body}</View>
+        {trailing}
+      </View>
+    );
+  }
   if (onPress) {
     return (
       <Pressable
@@ -58,6 +74,7 @@ export function PersonRow({ username, avatarId, subtitle, trailing, onPress }: P
 }
 
 const styles = StyleSheet.create({
+  stacked: { gap: spacing.s, paddingBottom: spacing.s },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
