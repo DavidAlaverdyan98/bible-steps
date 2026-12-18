@@ -182,9 +182,17 @@ export function pushProfile(deps: AccountDeps): Promise<void> {
 
 async function sendProfile(deps: AccountDeps): Promise<void> {
   const { account } = deps.stores;
+  const userId = account.getState().userId;
   const change = account.getState().profileToSend;
-  if (!change || account.getState().consent !== 'none') return;
-  const reply = await deps.backend.updateProfile(change);
+  if (userId === null || !change || account.getState().consent !== 'none') return;
+  let reply = await deps.backend.updateProfile(change);
+  if (!reply.ok && reply.error.kind === 'unauthorized') {
+    const fresh = await deps.backend.refreshSession();
+    if (account.getState().userId !== userId) return;
+    if (!fresh.ok) return;
+    reply = await deps.backend.updateProfile(change);
+  }
+  if (account.getState().userId !== userId) return;
   if (reply.ok) account.getState().profileSent(change);
 }
 

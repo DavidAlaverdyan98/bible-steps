@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { env } from '@/config/env';
-import { accountDeps } from '@/features/account/appAccount';
+import { accountDeps, syncAccount } from '@/features/account/appAccount';
 import { DevProgressPanel } from '@/features/dev/DevProgressPanel';
 import { SpeedPanel } from '@/features/dev/SpeedPanel';
 import { MeScreen } from '@/features/me/MeScreen';
@@ -19,7 +19,7 @@ export default function MeTab() {
   const signedIn = useAccount((s) => s.consent === 'none');
   const username = useAccount((s) => s.username);
   const muted = useAccount((s) => s.challengePushMuted);
-  const sync = signedIn ? accountDeps()?.sync : undefined;
+  const deps = signedIn ? accountDeps() : null;
   const push = signedIn ? appPushDeps() : null;
   return (
     <MeScreen
@@ -27,7 +27,7 @@ export default function MeTab() {
       onOpenProfile={signedIn ? () => router.push('/profile/edit') : undefined}
       onOpenAccount={signedIn ? () => router.push('/account') : undefined}
       onOpenBlocked={signedIn ? () => router.push('/settings/blocked') : undefined}
-      onSyncNow={sync ? () => sync.syncNow() : undefined}
+      onSyncNow={deps ? () => syncAccount(deps) : undefined}
       challengePush={push ? { muted, onChange: (on) => setChallengePush(push, on) } : undefined}
       devTools={
         __DEV__ || showSpeed ? (

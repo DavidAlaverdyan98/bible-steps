@@ -11,7 +11,7 @@ import { createSettingsStore } from '@/state/settings';
 import { fakeResult, fakeServerState, hydrated } from '@/state/testing';
 
 import type { AccountDeps } from './accountFlow';
-import { checkAccountAtStart, followProfileChanges } from './upkeep';
+import { checkAccountAtStart, followProfileChanges, syncAccount } from './upkeep';
 
 const AT = '2027-01-11T09:00:00.000Z';
 const profile: Profile = {
@@ -132,5 +132,21 @@ describe('account upkeep', () => {
     await flush();
     // Both changes were made before the first request left: one request carries both.
     expect(updates).toEqual([{ dailyGoal: 20, uiLanguage: 'hy' }]);
+  });
+
+  it('R5, D1: syncAccount flushes queued profile and course changes before syncing', async () => {
+    const { deps, stores, updates } = await setup();
+    const enrolls: [string, string][] = [];
+    deps.backend.enroll = (courseId, action) => {
+      enrolls.push([courseId, action]);
+      return Promise.resolve(ok([]));
+    };
+    stores.account.getState().queueProfile({ dailyGoal: 15 });
+    stores.account.getState().queueCourse({ courseId: 'deeper-bible', action: 'add' });
+    await syncAccount(deps);
+    expect(updates).toEqual([{ dailyGoal: 15 }]);
+    expect(enrolls).toEqual([['deeper-bible', 'add']]);
+    expect(stores.account.getState().profileToSend).toBeNull();
+    expect(stores.account.getState().coursesToSend).toEqual([]);
   });
 });

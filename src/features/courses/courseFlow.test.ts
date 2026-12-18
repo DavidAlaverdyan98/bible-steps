@@ -182,4 +182,45 @@ describe('adding and removing courses', () => {
     expect(p.mine()).toEqual([['simple-bible', false, T1]]);
     stop();
   });
+
+  it('D59: signing out while enroll is in flight never writes old courses into cleared settings', async () => {
+    const server = fakeServer();
+    const p = await phone(server);
+    let finishEnroll!: () => void;
+    const entered = new Promise<void>((resolve) => {
+      p.deps.backend.enroll = (courseId, action) =>
+        new Promise((done) => {
+          finishEnroll = () => done(server.enroll(courseId, action));
+          resolve();
+        });
+    });
+    const pending = changeCourse(p.stores, p.deps, 'simple-bible', 'add', T1);
+    await entered;
+    // User signs out while the request is still in flight.
+    p.stores.account.getState().resetAll();
+    p.stores.settings.getState().resetAll();
+    finishEnroll();
+    await pending;
+    expect(p.mine()).toEqual([]);
+  });
+
+  it('R5: an expired token on enroll refreshes once and retries', async () => {
+    const server = fakeServer();
+    const p = await phone(server);
+    let attempts = 0;
+    let refreshes = 0;
+    p.deps.backend.refreshSession = () => {
+      refreshes++;
+      return Promise.resolve(ok(true as const));
+    };
+    p.deps.backend.enroll = (courseId, action) => {
+      attempts++;
+      if (attempts === 1) return Promise.resolve(err({ kind: 'unauthorized' }));
+      return server.enroll(courseId, action);
+    };
+    await changeCourse(p.stores, p.deps, 'simple-bible', 'add', T1);
+    expect([refreshes, attempts]).toEqual([1, 2]);
+    expect(p.stores.account.getState().coursesToSend).toEqual([]);
+    expect(p.mine()).toEqual([['simple-bible', true, T1]]);
+  });
 });

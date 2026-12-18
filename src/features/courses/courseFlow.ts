@@ -43,9 +43,19 @@ export function pushCourses(deps: AccountDeps): Promise<void> {
 
 async function sendCourses(deps: AccountDeps): Promise<void> {
   const { account, settings } = deps.stores;
-  if (account.getState().consent !== 'none') return;
+  const userId = account.getState().userId;
+  if (userId === null || account.getState().consent !== 'none') return;
   for (const change of [...account.getState().coursesToSend]) {
-    const reply = await deps.backend.enroll(change.courseId, change.action);
+    if (account.getState().userId !== userId) return;
+    let reply = await deps.backend.enroll(change.courseId, change.action);
+    if (!reply.ok && reply.error.kind === 'unauthorized') {
+      const fresh = await deps.backend.refreshSession();
+      if (account.getState().userId !== userId) return;
+      if (!fresh.ok) return;
+      reply = await deps.backend.enroll(change.courseId, change.action);
+    }
+    // D59: signed out (or another account) mid-flight — never apply the old account's courses.
+    if (account.getState().userId !== userId) return;
     if (!reply.ok) {
       // A course the server's catalog doesn't have can never be saved: stop sending it.
       if (reply.error.kind === 'server' && reply.error.code === 'unknown_course') {

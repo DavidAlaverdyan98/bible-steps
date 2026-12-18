@@ -30,6 +30,11 @@ export async function checkAccountAtStart(deps: AccountDeps): Promise<void> {
   account.getState().signedIn(user.userId, user.email, need);
   account.getState().setProfile(profile.value);
   if (need !== 'none') return;
+  await syncAccount(deps);
+}
+
+/** Flushes queued profile and course changes, then syncs pending results and official state. */
+export async function syncAccount(deps: AccountDeps): Promise<void> {
   await pushProfile(deps);
   await pushCourses(deps);
   await syncPending(deps);

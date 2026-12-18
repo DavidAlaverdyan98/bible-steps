@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 
-import { accountDeps } from '@/features/account/appAccount';
+import { accountDeps, syncAccount } from '@/features/account/appAccount';
 import { HomeScreen } from '@/features/home/HomeScreen';
 import { useAccount } from '@/state/account';
 
 export default function HomeTab() {
   const signedIn = useAccount((s) => s.userId !== null && s.consent === 'none');
-  const sync = signedIn ? accountDeps()?.sync : undefined;
+  const deps = signedIn ? accountDeps() : null;
   return (
     <HomeScreen
       onOpenLesson={(lessonId) =>
@@ -14,7 +14,7 @@ export default function HomeTab() {
       }
       onOpenCourses={() => router.navigate('/courses')}
       onOpenPractice={() => router.push('/practice')}
-      onRefresh={sync ? () => sync.syncNow() : undefined}
+      onRefresh={deps ? () => syncAccount(deps) : undefined}
     />
   );
 }

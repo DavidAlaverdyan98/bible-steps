@@ -16,6 +16,7 @@ import { useServer } from '@/state/server';
 import { useSettings } from '@/state/settings';
 
 import type { AccountDeps } from './accountFlow';
+import { syncAccount } from './upkeep';
 
 /* The real account dependencies: Supabase, the native sign-in sheets, the phone's clock, the
    app's stores and one sync engine. Null when this build has no Supabase settings (D44: accounts
@@ -79,12 +80,13 @@ export function challengesApi(): ChallengesApi | null {
 }
 
 /**
- * Syncs when a lesson is finished or the app comes to the front (docs/architecture.md, "The phone's
- * sync engine"; the sources are in src/data/syncSources.ts, D62). Returns the function that stops it.
+ * Syncs when a lesson is finished, the app comes to the front or the network comes back
+ * (docs/architecture.md, "The phone's sync engine"; sources in src/data/syncSources.ts).
+ * Returns the function that stops it.
  */
 export function startSyncTriggers(account: AccountDeps): () => void {
-  const engine = { request: () => void account.sync.syncNow() };
+  const engine = { request: () => void syncAccount(account) };
   return followSyncTriggers(engine, account.stores.progress, appSyncSources);
 }
 
-export { appleAvailable };
+export { appleAvailable, syncAccount };
