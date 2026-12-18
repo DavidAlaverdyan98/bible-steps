@@ -141,13 +141,22 @@ export function Learning() {
         <LevelBanner courseId="simple-bible" level={1} title={t('dev.sampleLevel')} />
         <View style={styles.row}>
           <PathStone
+            state="current"
+            courseId="simple-bible"
+            title={t('dev.sampleLesson')}
+            onPress={() => {}}
+          />
+          <Hero mood="idle" size="m" />
+        </View>
+        <View style={styles.row}>
+          <PathStone
             state="done"
             courseId="simple-bible"
             title={t('dev.sampleLesson')}
             onPress={() => {}}
           />
           <PathStone
-            state="current"
+            state="unlocked"
             courseId="simple-bible"
             title={t('dev.sampleLesson')}
             onPress={() => {}}

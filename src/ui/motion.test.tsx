@@ -7,9 +7,10 @@ import { Confetti } from './Confetti';
 import { EmptyState } from './EmptyState';
 import { Hero } from './hero/Hero';
 import { HERO_MOODS } from './hero/moods';
-import { MilestoneStone } from './PathStone';
+import { MilestoneStone, PathStone } from './PathStone';
 import { PopIn } from './PopIn';
 import { Sheet } from './Sheet';
+import { sizes } from './tokens';
 import { StreakChip } from './StreakChip';
 
 jest.mock('react-native-reanimated', () => ({
@@ -20,6 +21,18 @@ jest.mock('react-native-reanimated', () => ({
 const reduceMotion = (on: boolean) => jest.mocked(useReducedMotion).mockReturnValue(on);
 
 afterEach(() => reduceMotion(false));
+
+it('D37: reduced motion keeps the current stone readable and pressable at full size', async () => {
+  reduceMotion(true);
+  const onPress = jest.fn();
+  await render(
+    <PathStone state="current" courseId="deeper-bible" title="Next" onPress={onPress} />,
+  );
+  const stone = screen.getByRole('button', { name: 'Next, current lesson' });
+  expect(stone).toHaveStyle({ width: sizes.pathStone, height: sizes.pathStone + sizes.stoneDepth });
+  await userEvent.press(stone);
+  expect(onPress).toHaveBeenCalledTimes(1);
+});
 
 describe('Hero', () => {
   it.each(HERO_MOODS)('D36: draws the %s mood, moving and still', async (mood) => {

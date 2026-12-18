@@ -13,6 +13,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { StoneLock, StoneShine } from './StoneArtwork';
 import { Text } from './Text';
 import { useTheme } from './theme';
 import {
@@ -26,7 +27,7 @@ import {
   type CourseColorId,
 } from './tokens';
 
-export type StoneState = 'done' | 'current' | 'locked';
+export type StoneState = 'done' | 'current' | 'unlocked' | 'locked';
 
 export type PathStoneProps = {
   state: StoneState;
@@ -38,7 +39,7 @@ export type PathStoneProps = {
   milestone?: boolean;
 };
 
-const icons = { done: 'checkmark', current: 'star', locked: 'lock-closed' } as const;
+const icons = { done: 'checkmark', current: 'star', unlocked: 'play' } as const;
 
 /** A lesson on the path. Locked stones can't be pressed and say so. */
 export function PathStone({ state, courseId, title, onPress, milestone = false }: PathStoneProps) {
@@ -50,7 +51,8 @@ export function PathStone({ state, courseId, title, onPress, milestone = false }
   const pressOffset = useSharedValue(0);
   const size = milestone ? sizes.milestoneStone : sizes.pathStone;
   const locked = state === 'locked';
-  const pressDuration = reduceMotion ? 0 : motion.press;
+  const depth = sizes.stoneDepth;
+  const ringInset = spacing.s;
 
   useEffect(() => {
     if (state === 'current' && !reduceMotion) {
@@ -59,23 +61,28 @@ export function PathStone({ state, courseId, title, onPress, milestone = false }
       cancelAnimation(pulse);
       pulse.set(0);
     }
+    return () => cancelAnimation(pulse);
   }, [state, reduceMotion, pulse]);
 
   const ringStyle = useAnimatedStyle(() => ({
     opacity: 0.6 - pulse.get() * 0.4,
-    transform: [{ scale: 1 + pulse.get() * 0.15 }],
+    transform: [{ scale: 1 + pulse.get() * 0.06 }],
   }));
   const faceStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: pressOffset.get() }],
+    transform: [{ translateY: reduceMotion ? 0 : pressOffset.get() }],
+    opacity: reduceMotion && pressOffset.get() > 0 ? 0.8 : 1,
   }));
 
   const fill = locked ? theme.colors.locked : course.fill;
-  const edge = locked ? theme.colors.border : course.edge;
-  const iconColor = locked ? theme.colors.textMuted : course.label;
+  const edge = locked ? theme.colors.edge : course.edge;
   const labelParts = [
     t(`ui.stone.${state}`, { title }),
     milestone ? t('ui.stone.milestone') : null,
   ];
+
+  const press = (to: number) => {
+    pressOffset.set(reduceMotion ? to : withTiming(to, { duration: motion.press }));
+  };
 
   return (
     <View style={styles.wrap}>
@@ -91,12 +98,18 @@ export function PathStone({ state, courseId, title, onPress, milestone = false }
           </Text>
         </View>
       )}
-      <View style={{ width: size, height: size + edgeDepth }}>
+      <View style={{ width: size, height: size + depth }}>
         {state === 'current' && (
           <Animated.View
             style={[
               styles.ring,
-              { width: size, height: size, borderColor: course.fill },
+              {
+                top: -ringInset,
+                left: -ringInset,
+                width: size + 2 * ringInset,
+                height: size + depth + 2 * ringInset,
+                borderColor: course.fill,
+              },
               ringStyle,
             ]}
           />
@@ -107,32 +120,31 @@ export function PathStone({ state, courseId, title, onPress, milestone = false }
           accessibilityState={{ disabled: locked }}
           disabled={locked || !onPress}
           onPress={onPress}
-          onPressIn={() => {
-            pressOffset.set(withTiming(edgeDepth, { duration: pressDuration }));
-          }}
-          onPressOut={() => {
-            pressOffset.set(withTiming(0, { duration: pressDuration }));
-          }}
-          style={{ width: size, height: size + edgeDepth }}
+          onPressIn={() => press(depth)}
+          onPressOut={() => press(0)}
+          style={{ width: size, height: size + depth }}
         >
           <View
-            style={[
-              styles.edge,
-              { width: size, height: size, top: edgeDepth, backgroundColor: edge },
-            ]}
+            style={[styles.edge, { width: size, height: size, top: depth, backgroundColor: edge }]}
           />
           <Animated.View
-            style={[
-              styles.stone,
-              { width: size, height: size, backgroundColor: fill },
-              faceStyle,
-            ]}
+            style={[styles.stone, { width: size, height: size, backgroundColor: fill }, faceStyle]}
           >
-            <Ionicons
-              name={milestone && !locked ? 'trophy' : icons[state]}
-              size={milestone ? sizes.iconMilestone : sizes.iconLarge}
-              color={iconColor}
-            />
+            <StoneShine edge={edge} />
+            {state === 'locked' ? (
+              <StoneLock size={milestone ? sizes.iconMilestone : sizes.iconLarge} />
+            ) : (
+              <Ionicons
+                name={icons[state]}
+                size={milestone ? sizes.iconMilestone : sizes.iconLarge}
+                color={course.label}
+              />
+            )}
+            {milestone && !locked && (
+              <View style={[styles.medal, { backgroundColor: theme.colors.gold }]}>
+                <Ionicons name="trophy" size={sizes.icon} color={theme.colors.onGold} />
+              </View>
+            )}
           </Animated.View>
         </Pressable>
       </View>
@@ -194,10 +206,7 @@ export function MilestoneStone({ courseId }: { courseId: CourseColorId }) {
           ]}
         />
         <View
-          style={[
-            styles.stone,
-            { width: size, height: size, backgroundColor: theme.colors.gold },
-          ]}
+          style={[styles.stone, { width: size, height: size, backgroundColor: theme.colors.gold }]}
         >
           <Ionicons name="trophy" size={sizes.iconMilestone} color={theme.colors.onGold} />
         </View>
@@ -207,7 +216,14 @@ export function MilestoneStone({ courseId }: { courseId: CourseColorId }) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignItems: 'center', gap: spacing.xs },
+  wrap: { alignItems: 'center', gap: spacing.l, flexShrink: 1 },
+  medal: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    padding: spacing.xs,
+    borderRadius: radius.round,
+  },
   litWrap: { alignItems: 'center', justifyContent: 'center' },
   bubble: {
     borderWidth: borderWidth.thin,

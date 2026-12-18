@@ -109,6 +109,21 @@ describe('Home', () => {
     expect(screen.getByTestId('hero-sleepy', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
+  it('D41: one Start and hero mark the first gap, and a later unlocked lesson can open', async () => {
+    useProgress.setState({ results: [fakeResult({ lessonId: lessons[1]?.id ?? '' })] });
+    const open = await home();
+    expect(screen.getByRole('button', { name: `${title(0)}, current lesson` })).toBeOnTheScreen();
+    expect(screen.getAllByText('Start')).toHaveLength(1);
+    expect(
+      screen.getAllByTestId(/^hero-(idle|sleepy)$/, { includeHiddenElements: true }),
+    ).toHaveLength(1);
+    expect(screen.getByRole('button', { name: `${title(1)}, done` })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: `${title(3)}, locked` })).toBeDisabled();
+    await fireEvent.press(screen.getByRole('button', { name: `${title(2)}, unlocked` }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Start' }));
+    expect(open).toHaveBeenCalledWith(lessons[2]?.id);
+  });
+
   it('R4: with every lesson done, no Continue and a kind note', async () => {
     finishedToday(lessons.length);
     await home();

@@ -28,13 +28,7 @@ const ZIGZAG = [0, 1, 0, -1];
  * S05: a level banner, then the lessons as stepping stones; the hero stands by the next one. A
  * level that isn't downloaded yet says so (R22); it appears once its pack arrives.
  */
-export function CoursePath({
-  course,
-  lang,
-  lessons,
-  heroMood = 'idle',
-  onStone,
-}: CoursePathProps) {
+export function CoursePath({ course, lang, lessons, heroMood = 'idle', onStone }: CoursePathProps) {
   const { t } = useTranslation();
   const color = courseColorId(course.id);
   const levels = useMemo(() => [...new Set(lessons.map((l) => l.entry.lesson.level))], [lessons]);
@@ -56,20 +50,23 @@ export function CoursePath({
             <LevelBanner courseId={color} level={level} title={title} />
             {inLevel.map((item, i) => {
               const { lesson } = item.entry;
-              const shift = (ZIGZAG[i % ZIGZAG.length] ?? 0) * spacing.xxxl;
+              // D41: only Continue's target gets the Start bubble and hero.
+              const current = lesson.id === nextId;
+              const state = item.state === 'current' && !current ? 'unlocked' : item.state;
+              const shift = current ? 0 : (ZIGZAG[i % ZIGZAG.length] ?? 0) * spacing.xxxl;
               return (
                 <View
                   key={lesson.id}
                   style={[styles.stoneRow, { transform: [{ translateX: shift }] }]}
                 >
                   <PathStone
-                    state={item.state}
+                    state={state}
                     courseId={color}
                     title={lesson.title}
                     milestone={i === inLevel.length - 1}
                     onPress={item.state === 'locked' ? undefined : () => onStone(item)}
                   />
-                  {lesson.id === nextId ? <Hero mood={heroMood} size="m" /> : null}
+                  {current ? <Hero mood={heroMood} size="m" /> : null}
                 </View>
               );
             })}

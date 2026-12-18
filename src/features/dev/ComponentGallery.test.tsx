@@ -64,6 +64,16 @@ describe('ComponentGallery (S25)', () => {
     ).toBeOnTheScreen();
   });
 
+  it('R4: shows all four path states with a disabled lock', async () => {
+    await render(<ComponentGallery theme="dark" onThemeChange={() => {}} />);
+    const title = i18n.t('dev.sampleLesson');
+    for (const state of ['done', 'current', 'unlocked', 'locked'] as const) {
+      const button = screen.getByRole('button', { name: i18n.t(`ui.stone.${state}`, { title }) });
+      if (state === 'locked') expect(button).toBeDisabled();
+      else expect(button).toBeEnabled();
+    }
+  });
+
   it('lets you answer an option and check it', async () => {
     await render(<ComponentGallery theme="system" onThemeChange={() => {}} />);
     await userEvent.press(screen.getByRole('radio', { name: 'Nazareth, option 2 of 3' }));

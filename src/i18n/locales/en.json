@@ -25,6 +25,7 @@
     "stone": {
       "done": "{{title}}, done",
       "current": "{{title}}, current lesson",
+      "unlocked": "{{title}}, unlocked",
       "locked": "{{title}}, locked",
       "milestone": "end of level",
       "start": "Start"

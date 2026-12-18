@@ -151,6 +151,7 @@ export const sizes = {
   buttonMinHeight: 52,
   optionMinHeight: 60,
   pathStone: 72,
+  stoneDepth: 8,
   milestoneStone: 96,
   progressBar: 16,
   progressRing: 120,

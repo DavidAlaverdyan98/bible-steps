@@ -102,18 +102,23 @@ wrap instead of cutting text.
 - Touch targets at least 48 × 48; options at least 60 high; path stones 72 round.
 - Content width at most 560 on tablets, centred.
 
-## The path (Home)
+## The lesson path (S05 and Home)
 
-The lessons of a course are a winding path of round **stepping stones** (it is, after all, Bible
-Steps):
+Stones zigzag gently under each course-coloured level banner. Each stone has a round 72 dp
+face, a curved highlight near the top, a shaded lower rim and an 8 dp edge underneath. The
+face drops onto the edge in 100 ms when pressed. The touch area stays in place. With Reduce
+Motion on, the ring stays still and pressing changes opacity without moving the stone.
 
-- Stones zigzag gently left and right down the screen; a level starts with a banner in the course
-  colour ("Level 1 · The life of Jesus").
-- Done: course colour with a white check. Current: course colour, a soft pulsing ring, a "Start"
-  bubble above it, and the hero standing next to it. Locked: `locked` with a lock icon; not
-  tappable; read as "Locked".
-- Tapping a done stone opens the lesson again (D9). The end of a level is a bigger stone (a
-  "milestone") that celebrates the level when reached.
+| State | Appearance and action |
+|---|---|
+| Done | Course colour and checkmark. Tap to repeat the lesson (D9). |
+| Current | Course colour and star, a soft pulsing ring, the Start bubble and the hero alongside. This is the lesson Continue opens. |
+| Unlocked | Course colour and play icon. Tap to start. When lessons have been inserted, only the first unfinished open lesson is current (D41). |
+| Locked | Neutral `locked` face with an `edge` base and a rounded padlock with a keyhole. Disabled and announced as locked. |
+
+The level's last stone is a 96 dp milestone. Once open, it adds a small gold trophy badge.
+Each button announces the lesson title, state and, where applicable, the end of the level.
+The component gallery shows all four states.
 
 ## Motion
 
@@ -208,7 +213,7 @@ lengths, and `hero-overview.png`).
 ## Icons
 
 Ionicons from `@expo/vector-icons`, filled style for the game feel. Streak: `flame`. Read the
-passage: `book`. Lesson states: `checkmark`, `star` (current), `lock-closed`. Practice: `barbell`.
+passage: `book`. Lesson states use `checkmark`, `star`, `play` and a custom SVG padlock. Practice: `barbell`.
 Friends: `people`. Challenge: `flag`. Settings: `settings`. No religious imagery drawn by AI. The
 app icon is designed with the hero (O1; the hero is decided, D36).
 
@@ -222,7 +227,7 @@ app icon is designed with the hero (O1; the hero is decided, D36).
 | `Card` | surface, radius 16, border + 3D edge, optional press feedback |
 | `OptionCard` | answer option with radio semantics: role `radio`, checked state, label "<text>, option 2 of 4"; 3D; selected and right/wrong states |
 | `Tile` | match-pairs and put-in-order item: role `button`, selected state, a label that names its state in words (matched, right place, wrong place); 3D; shakes on a wrong pair (not with reduce motion) |
-| `PathStone` | a lesson on the path: done, current (pulse, "Start" bubble), locked, milestone; course colour |
+| `PathStone` | done, current, unlocked or locked, with a larger milestone variant at the end of each level |
 | `LevelBanner` | level title in the course colour |
 | `ProgressBar` | thick (16), rounded, in the course colour, spring fill with a shine; announces "3 of 7" |
 | `ProgressRing` | today's minutes against the goal (react-native-svg); turns `gold` when met |
