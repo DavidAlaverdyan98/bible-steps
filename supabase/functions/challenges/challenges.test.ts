@@ -160,10 +160,13 @@ Deno.test({ name: 'challenges actions', ...opts }, async (t) => {
         ),
         [409, 'challenge_full'],
       );
-      // A member who isn't the creator can't invite.
+      // A member who isn't the creator can't invite, and never learns the pending seats count.
       const [first] = friends;
       if (!first || !fifth) throw new Error('setup');
       await join(first, c.id);
+      const [forCreator] = await list(a);
+      const [forFirst] = await list(first);
+      assertEquals([forCreator?.seats, forFirst?.seats], [5, null]);
       await befriend(first, fifth);
       assertEquals(
         await errCode(

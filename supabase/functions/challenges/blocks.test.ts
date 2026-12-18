@@ -159,7 +159,7 @@ Deno.test({ name: 'challenges and blocks', ...opts }, async (t) => {
       assertEquals(forB && names(forB), [[b.id, 'joined']]);
       const [forA] = await list(a);
       assertEquals(forA && names(forA), [[a.id, 'joined']]);
-      assertEquals([forA?.seats, forB?.seats], [2, 2]);
+      assertEquals([forA?.seats, forB?.seats], [2, null]);
     });
 
     await t.step(

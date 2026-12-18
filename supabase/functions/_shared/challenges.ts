@@ -35,8 +35,8 @@ export type ChallengeSummary = {
   creator: { username: string | null; avatarId: string | null } | null;
   /** Everyone who joined or left, hidden members included (D78). */
   total: number;
-  /** People joined or invited, hidden ones included: at most 5 (R38). */
-  seats: number;
+  /** People joined or invited, hidden ones included (R38): creator only; null for non-creators (D78). */
+  seats: number | null;
   /** Join order, never points (D38); pending invitations only for the creator. */
   members: MemberSummary[];
 };
@@ -161,7 +161,7 @@ async function buildSummaries(
         c.target,
         own.filter((m) => m.status !== 'invited').map((m) => m.points),
       ).total,
-      seats: own.filter((m) => m.status !== 'left').length,
+      seats: createdByMe ? own.filter((m) => m.status !== 'left').length : null,
       members: orderMembers(visible).map((m) => ({
         userId: m.userId,
         username: identities.get(m.userId)?.username ?? null,

@@ -39,8 +39,8 @@ export const ChallengeSummarySchema = z.object({
   createdByMe: z.boolean(),
   creator: z.object({ username: z.string().nullable(), avatarId: avatar }).nullable(),
   total: z.int().nonnegative(),
-  /** Joined + invited, hidden members included (R38: at most 5). */
-  seats: z.int().nonnegative(),
+  /** Joined + invited (including hidden members) for the creator only; null for non-creators (D78). */
+  seats: z.int().nonnegative().nullable(),
   members: z.array(ChallengeMemberSchema),
 });
 export type ChallengeSummary = z.infer<typeof ChallengeSummarySchema>;

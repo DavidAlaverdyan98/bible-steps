@@ -89,7 +89,7 @@ export function ChallengeScreen(props: ChallengeScreenProps) {
   const inChallenge = new Set(c.members.map((m) => m.userId));
   const invitable = friends.filter((f) => !inChallenge.has(f.userId));
   const canInvite =
-    c.createdByMe && !invited && !ended && c.seats < CHALLENGE_MAX_MEMBERS;
+    c.createdByMe && !invited && !ended && c.seats !== null && c.seats < CHALLENGE_MAX_MEMBERS;
   const startedBy = c.createdByMe
     ? t('challenges.startedByYou')
     : c.creator?.username
