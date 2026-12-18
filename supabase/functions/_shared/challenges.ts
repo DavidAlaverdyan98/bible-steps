@@ -37,6 +37,8 @@ export type ChallengeSummary = {
   total: number;
   /** People joined or invited, hidden ones included (R38): creator only; null for non-creators (D78). */
   seats: number | null;
+  /** Friends who declined or left (cannot be re-invited, D78): creator only; empty for others. */
+  leftUserIds: string[];
   /** Join order, never points (D38); pending invitations only for the creator. */
   members: MemberSummary[];
 };
@@ -162,6 +164,11 @@ async function buildSummaries(
         own.filter((m) => m.status !== 'invited').map((m) => m.points),
       ).total,
       seats: createdByMe ? own.filter((m) => m.status !== 'left').length : null,
+      leftUserIds: createdByMe
+        ? own
+            .filter((m) => m.status === 'left' && !blocks.has(cs.pairKey(m.userId, viewerId)))
+            .map((m) => m.userId)
+        : [],
       members: orderMembers(visible).map((m) => ({
         userId: m.userId,
         username: identities.get(m.userId)?.username ?? null,

@@ -41,6 +41,8 @@ export const ChallengeSummarySchema = z.object({
   total: z.int().nonnegative(),
   /** Joined + invited (including hidden members) for the creator only; null for non-creators (D78). */
   seats: z.int().nonnegative().nullable(),
+  /** Friends who declined or left (cannot be re-invited, D78): creator only; empty for others. */
+  leftUserIds: z.array(z.string()).default([]),
   members: z.array(ChallengeMemberSchema),
 });
 export type ChallengeSummary = z.infer<typeof ChallengeSummarySchema>;

@@ -21,6 +21,7 @@ export function summary(over: Partial<ChallengeSummary> = {}): ChallengeSummary 
     creator: { username: 'me_user', avatarId: null },
     total: 18,
     seats: 3,
+    leftUserIds: [],
     members: [
       { userId: 'u-me', username: 'me_user', avatarId: null, points: 5, status: 'joined', isMe: true },
       { userId: 'u-hayk', username: 'hayk_s', avatarId: 'hills', points: 8, status: 'joined', isMe: false },

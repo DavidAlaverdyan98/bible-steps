@@ -203,6 +203,10 @@ Deno.test({ name: 'challenges actions', ...opts }, async (t) => {
         'not_available',
       ]);
       await join(b, made.id);
+      const [forCreator] = await list(a);
+      const [forMember] = await list(b);
+      assertEquals(forCreator?.leftUserIds, [c.id]);
+      assertEquals(forMember?.leftUserIds, []);
       await okBody(await call(a.token, { action: 'leave', challengeId: made.id }));
       // D's invitation went with the creator; B carries on alone.
       assertEquals(await list(d), []);

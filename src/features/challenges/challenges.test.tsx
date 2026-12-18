@@ -127,11 +127,17 @@ describe('S23 Challenge', () => {
     expect(fake.calls).toContainEqual({ method: 'leave', args: ['ch-1'] });
   });
 
-  it('D78: the creator invites a friend who is not in yet', async () => {
+  it('D78: the creator invites a friend who is not in yet (omitting friends who declined or left)', async () => {
     const hayk = { ...friend(1), userId: 'u-hayk', username: 'hayk_s' };
-    const { fake } = await show(summary(), [hayk, friend(2)]);
+    const declined = { ...friend(3), userId: 'f-declined', username: 'ani_left' };
+    const { fake } = await show(summary({ leftUserIds: ['f-declined'] }), [
+      hayk,
+      friend(2),
+      declined,
+    ]);
     await fireEvent.press(screen.getByRole('button', { name: 'Invite a friend' }));
     expect(screen.queryByRole('button', { name: 'Invite hayk_s' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Invite ani_left' })).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Invite friend_2' }));
     await waitFor(() =>
       expect(fake.calls).toContainEqual({ method: 'invite', args: ['ch-1', 'f-2'] }),

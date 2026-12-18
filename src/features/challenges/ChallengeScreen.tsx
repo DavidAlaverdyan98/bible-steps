@@ -86,8 +86,8 @@ export function ChallengeScreen(props: ChallengeScreenProps) {
   const progress = challengeProgress(c.target, [c.total]);
   const invited = c.myStatus === 'invited';
   const joinedNames = c.members.filter((m) => m.status === 'joined' && !m.isMe);
-  const inChallenge = new Set(c.members.map((m) => m.userId));
-  const invitable = friends.filter((f) => !inChallenge.has(f.userId));
+  const unavailable = new Set([...c.members.map((m) => m.userId), ...c.leftUserIds]);
+  const invitable = friends.filter((f) => !unavailable.has(f.userId));
   const canInvite =
     c.createdByMe && !invited && !ended && c.seats !== null && c.seats < CHALLENGE_MAX_MEMBERS;
   const startedBy = c.createdByMe
