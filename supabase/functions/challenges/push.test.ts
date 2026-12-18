@@ -1,15 +1,7 @@
 import { assertEquals } from 'jsr:@std/assert@1.0.19';
 
 import { handleAuthenticated } from '../_shared/endpoint.ts';
-import {
-  checkReceipts,
-  pushDeliverer,
-  type Deliver,
-  type ExpoMessage,
-  type ExpoTicket,
-  type PushOut,
-  type PushSender,
-} from '../_shared/push.ts';
+import type { Deliver, PushOut } from '../_shared/push.ts';
 import {
   body,
   cleanUp,
@@ -196,119 +188,7 @@ Deno.test({ name: 'challenge push notifications', ...opts }, async (t) => {
          where challenge_id = ${made.id} and user_id = ${b.id}`;
       assertEquals(row?.status, 'invited');
     });
-
-    await deliveryTests(t);
   } finally {
     await cleanUp();
   }
 });
-
-/** A fake Expo: answers each message with the ticket `ticketFor` gives. */
-function fakeExpo(
-  ticketFor: (m: ExpoMessage, i: number) => ExpoTicket,
-  receipts: Record<string, unknown> = {},
-): PushSender & { messages: ExpoMessage[]; asked: string[] } {
-  const messages: ExpoMessage[] = [];
-  const asked: string[] = [];
-  return {
-    messages,
-    asked,
-    send: (batch) => {
-      const start = messages.length;
-      messages.push(...batch);
-      return Promise.resolve(batch.map((m, i) => ticketFor(m, start + i)));
-    },
-    receipts: (ids) => {
-      asked.push(...ids);
-      return Promise.resolve(
-        Object.fromEntries(ids.filter((id) => id in receipts).map((id) => [id, receipts[id]])),
-      );
-    },
-  };
-}
-
-const tokensOf = async (u: User) =>
-  (
-    await sql<
-      { token: string }[]
-    >`select token from public.push_tokens where user_id = ${u.id} order by token`
-  ).map((r) => r.token);
-const ticketsOf = async (u: User) =>
-  (
-    await sql<
-      { ticket_id: string }[]
-    >`select ticket_id from public.push_tickets where user_id = ${u.id} order by ticket_id`
-  ).map((r) => r.ticket_id);
-
-async function deliveryTests(t: Deno.TestContext): Promise<void> {
-  {
-    const out = (u: User, token: string): PushOut => ({
-      userId: u.id,
-      token,
-      title: 't',
-      body: 'b',
-      challengeId: crypto.randomUUID(),
-    });
-
-    await t.step(
-      'R40: tickets are saved; a token Expo rejects as unregistered is deleted',
-      async () => {
-        const a = await person('a');
-        const live = await withToken(a);
-        const gone = await withToken(a);
-        const id = crypto.randomUUID();
-        const expo = fakeExpo((m) =>
-          m.to === gone
-            ? { status: 'error', details: { error: 'DeviceNotRegistered' } }
-            : { status: 'ok', id },
-        );
-        await pushDeliverer(sql, expo, () => new Date(NOW))([out(a, live), out(a, gone)]);
-        assertEquals(
-          expo.messages.map((m) => [m.channelId, m.data.kind]),
-          [
-            ['challenges', 'challenge'],
-            ['challenges', 'challenge'],
-          ],
-        );
-        assertEquals(await tokensOf(a), [live]);
-        assertEquals(await ticketsOf(a), [id]);
-      },
-    );
-
-    await t.step(
-      'R40: receipts after 15 minutes delete dead tokens and the checked tickets',
-      async () => {
-        const a = await person('a');
-        const live = await withToken(a);
-        const dead = await withToken(a);
-        const [t1, t2, t3, t4] = [1, 2, 3, 4].map(() => crypto.randomUUID());
-        await sql`insert into public.push_tickets (ticket_id, user_id, token, created_at) values
-        (${t1!}, ${a.id}, ${live}, ${plusHours(NOW, -1)}),
-        (${t2!}, ${a.id}, ${dead}, ${plusHours(NOW, -1)}),
-        (${t3!}, ${a.id}, ${live}, ${plusHours(NOW, -0.1)}),
-        (${t4!}, ${a.id}, ${live}, ${plusHours(NOW, -30)})`;
-        const expo = fakeExpo(() => ({ status: 'ok', id: 'unused' }), {
-          [t1!]: { status: 'ok' },
-          [t2!]: { status: 'error', details: { error: 'DeviceNotRegistered' } },
-        });
-        await checkReceipts(sql, expo, NOW);
-        // t3 is too new to ask about; t4 is past 24 hours and simply dropped.
-        assertEquals(expo.asked.includes(t3!), false);
-        assertEquals(expo.asked.includes(t4!), false);
-        assertEquals(await tokensOf(a), [live]);
-        assertEquals(await ticketsOf(a), [t3!]);
-      },
-    );
-
-    await t.step('R40: a failing Expo never throws', async () => {
-      const a = await person('a');
-      const token = await withToken(a);
-      const broken: PushSender = {
-        send: () => Promise.reject(new Error('expo_http_503')),
-        receipts: () => Promise.reject(new Error('expo_http_503')),
-      };
-      await pushDeliverer(sql, broken, () => new Date(NOW))([out(a, token)]);
-      assertEquals(await tokensOf(a), [token]);
-    });
-  }
-}

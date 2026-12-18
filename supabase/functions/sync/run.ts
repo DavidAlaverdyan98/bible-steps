@@ -18,9 +18,15 @@ import { computeStreak, type DayRecord } from '../_shared/domain/streak.ts';
 import { addDays, localDate, localDateFor, type LocalDate } from '../_shared/domain/time.ts';
 import { applyTimeZoneReport } from '../_shared/domain/timeZone.ts';
 import { highestUnlockedId } from '../_shared/domain/unlock.ts';
-import type { ReviewOut, SyncRequest, SyncResponse, VerdictOut } from './schema.ts';
+import type { SyncRequest, SyncResponse, VerdictOut } from './schema.ts';
 import * as store from '../_shared/store.ts';
-import { CHALLENGE_STEPS, optionalStep, type ChallengeSteps } from './challenge_steps.ts';
+import {
+  CHALLENGE_STEPS,
+  optionalStep,
+  recountAndNotices,
+  type ChallengeSteps,
+} from './challenge_steps.ts';
+import { saveReview } from './review_step.ts';
 import type { PushOut } from '../_shared/push.ts';
 
 /* One sync, inside one transaction locked on the user (docs/architecture.md, "Sync API"). */
@@ -155,16 +161,8 @@ export async function runSync(
     });
   }
 
-  // 4b. Challenge points, recounted on every sync while a joined challenge still counts, so a
-  // join made during an earlier sync is never missed (R39, D78). A failure here never fails the sync.
-  const reached = await optionalStep(tx, 'recount', (sp) =>
-    challengeSteps.recount(sp, userId, now),
-  );
-  // R40: the single target-reached notice, for challenges this sync moved to `completed` (D78).
-  const pushes =
-    reached && reached.length > 0
-      ? ((await optionalStep(tx, 'notices', (sp) => challengeSteps.notices(sp, reached))) ?? [])
-      : [];
+  // 4b. Challenge points and target-reached push notices (R39, R40, D78).
+  const pushes = await recountAndNotices(tx, challengeSteps, userId, now);
 
   // 5. The review queue (R16–R18, D11, D15, D17): every result that wasn't rejected, oldest first.
   const before = await store.readReviewItems(tx, userId);
@@ -299,44 +297,4 @@ export async function runSync(
       },
     },
   };
-}
-
-const sameItem = (a: ReviewItem, b: ReviewItem) =>
-  a.level === b.level &&
-  a.dueDate === b.dueDate &&
-  a.courseId === b.courseId &&
-  a.lessonId === b.lessonId;
-
-/**
- * Writes what changed in the queue, each change with the next number, and answers the phone (D64):
- * the whole queue without a cursor (or with one the server never gave), else only the changes
- * after it.
- */
-async function saveReview(
-  tx: TransactionSql,
-  userId: string,
-  before: readonly ReviewItem[],
-  after: readonly ReviewItem[],
-  removed: ReadonlySet<string>,
-  now: string,
-  cursor: number | undefined,
-): Promise<ReviewOut> {
-  const old = new Map(before.map((i) => [i.exerciseId, i]));
-  let rev = await store.readReviewRev(tx, userId);
-  for (const item of after) {
-    const was = old.get(item.exerciseId);
-    if (was && sameItem(was, item)) continue;
-    rev += 1;
-    await store.saveReviewItem(tx, userId, item, rev, now);
-  }
-  for (const exerciseId of removed) {
-    // Only rows that exist: an item added and removed in this same sync was never written.
-    if (!old.has(exerciseId)) continue;
-    rev += 1;
-    await store.deleteReviewItem(tx, userId, exerciseId, rev);
-  }
-  if (cursor === undefined || cursor > rev) {
-    return { cursor: rev, full: true, items: [...after], deleted: [] };
-  }
-  return { cursor: rev, full: false, ...(await store.readReviewChanges(tx, userId, cursor)) };
 }

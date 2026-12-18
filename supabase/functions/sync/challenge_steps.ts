@@ -1,6 +1,6 @@
 import { recountPoints, summariesFor } from '../_shared/challenges.ts';
 import type { TransactionSql } from '../_shared/deps.ts';
-import { targetNotices } from '../_shared/push.ts';
+import { targetNotices, type PushOut } from '../_shared/push.ts';
 
 /** The challenge steps of a sync (D78, D79); passed in so a test can make them fail. */
 export type ChallengeSteps = {
@@ -31,4 +31,19 @@ export async function optionalStep<T>(
     console.error('sync challenge step failed', step, typeof code === 'string' ? code : 'unknown');
     return undefined;
   }
+}
+
+/**
+ * Step 4b: recounts challenge points while a joined challenge still counts, and prepares the
+ * single target-reached push notice for any challenge this sync moved to `completed` (R39, R40, D78).
+ */
+export async function recountAndNotices(
+  tx: TransactionSql,
+  steps: ChallengeSteps,
+  userId: string,
+  now: string,
+): Promise<PushOut[]> {
+  const reached = await optionalStep(tx, 'recount', (sp) => steps.recount(sp, userId, now));
+  if (!reached || reached.length === 0) return [];
+  return (await optionalStep(tx, 'notices', (sp) => steps.notices(sp, reached))) ?? [];
 }
