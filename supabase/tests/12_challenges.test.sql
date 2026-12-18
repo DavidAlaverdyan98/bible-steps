@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(11);
+select plan(14);
 
 insert into auth.users (id, aud, role, email) values
   ('11111111-1111-1111-1111-111111111111', 'authenticated', 'authenticated', 'a@test.local'),
@@ -56,6 +56,44 @@ select is(
   has_function_privilege('authenticated', 'public.handle_challenge_member_deleted()', 'execute'),
   false,
   'D24: the clean-up trigger function is not callable by clients');
+
+-- RLS on challenges: only joined members read the row; invited and left (even creator) cannot.
+set local role authenticated;
+set local request.jwt.claims =
+  '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}';
+select is(
+  (select count(*)::int from public.challenges
+    where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+  0,
+  'D24, D78: invited user C cannot read ch1 via PostgREST RLS');
+
+set local request.jwt.claims =
+  '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}';
+select is(
+  (select count(*)::int from public.challenges
+    where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+  1,
+  'D24, D78: joined member B reads ch1 via PostgREST RLS');
+
+reset role;
+update public.challenge_members
+   set status = 'left'
+ where challenge_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+   and user_id = '11111111-1111-1111-1111-111111111111';
+set local role authenticated;
+set local request.jwt.claims =
+  '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}';
+select is(
+  (select count(*)::int from public.challenges
+    where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+  0,
+  'D24, D78: creator A who left cannot read ch1 via PostgREST RLS');
+
+reset role;
+update public.challenge_members
+   set status = 'joined'
+ where challenge_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+   and user_id = '11111111-1111-1111-1111-111111111111';
 
 -- A (creator of ch1, member of ch2) deletes the account.
 delete from auth.users where id = '11111111-1111-1111-1111-111111111111';
