@@ -77,3 +77,11 @@ describe('S05: permanent night palette', () => {
     expect(contrastRatio(road.base, road.sand)).toBeGreaterThanOrEqual(3);
   });
 });
+
+it('D29: selected and muted tabs both have text contrast against the fixed night footer', () => {
+  for (const ink of [road.tabActive, road.tabMuted]) {
+    expect(contrastRatio(ink, road.tabBar)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(ink, road.panel)).toBeGreaterThanOrEqual(4.5);
+  }
+  expect(road.tabActive).toBe(colors.dark.gold);
+});

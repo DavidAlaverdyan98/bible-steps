@@ -95,7 +95,7 @@ export function HomeScreen({
 
   return (
     <>
-      <Screen fullBleed>
+      <Screen fullBleed aboveTabs>
         <View style={styles.top}>
           {course ? (
             <Pressable

@@ -66,7 +66,7 @@ A new course adds a row here first (same contrast rules).
 |---|---|---|---|
 | `background` | `#FFFFFF` | `#0F1420` | screens |
 | `surface` | `#FFFFFF` | `#182031` | cards, sheets, options |
-| `surfaceAlt` | `#F3F6FC` | `#1F2940` | quiet blocks, tab bar |
+| `surfaceAlt` | `#F3F6FC` | `#1F2940` | quiet blocks |
 | `border` | `#E1E6EF` | `#2B3650` | card and option borders |
 | `edge` | `#CBD3E1` | `#3A4766` | 3D bottom edge of white cards, options and secondary buttons |
 | `locked` | `#E1E6EF` | `#2B3650` | unavailable controls |
@@ -101,10 +101,19 @@ wrap instead of cutting text.
 - Touch targets at least 48 × 48; options at least 60 high; lamps at least 48 square.
 - Content width at most 560 on tablets, centred.
 
+## Tab bar
+
+Learn, Courses, Friends and Me share the night footer in both themes. The deep navy
+background (roadColors.tabBar) extends through the bottom safe area, with a thin divider
+against the scene. Use steps, book, people and person outlines. The selected icon and
+bold label use lamp gold (#FFD43B). Muted blue-grey labels and icons still meet 4.5:1.
+Give each tab at least 48 dp in both directions. Allow the bar to grow for wrapped labels
+at 200% text size. Announce the tab name and selected state.
+
 ## The lesson path (S05 and Home)
 
 Each level is one night. Follow the [lamp-lit road](sketches/S05-lamp-road.png) from the
-bottom up. The course header and tabs follow the theme. The sky, clay lamps, stars, sunrise,
+bottom up. The course header follows the theme. The sky, clay lamps, stars, sunrise,
 banner and warm sand road use the same `roadColors` palette in both themes. The road curves smoothly
 through alternating points based on lesson count and available width.
 

@@ -17,6 +17,8 @@ export type ScreenProps = {
   children: ReactNode;
   /** Let a full-width list manage its own horizontal padding. */
   fullBleed?: boolean;
+  /** The tab bar below this screen already owns the bottom inset. */
+  aboveTabs?: boolean;
   /** Scrolls when the content is taller than the screen (large text, Armenian). */
   scroll?: boolean;
   /** Sticks to the bottom, outside the scroll area: the screen's main button. */
@@ -29,6 +31,7 @@ export type ScreenProps = {
 export function Screen({
   children,
   fullBleed = false,
+  aboveTabs = false,
   scroll = false,
   footer,
   refresh,
@@ -39,7 +42,10 @@ export function Screen({
   const column = [styles.column, { paddingHorizontal: fullBleed ? 0 : padding }];
 
   return (
-    <SafeAreaView style={[styles.fill, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={aboveTabs ? ['top', 'left', 'right'] : ['top', 'left', 'right', 'bottom']}
+      style={[styles.fill, { backgroundColor: colors.background }]}
+    >
       <KeyboardAvoidingView
         style={styles.fill}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}

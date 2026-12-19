@@ -259,6 +259,9 @@ export function courseColorId(courseId: string): CourseColorId {
 /** S05 keeps a night sky in both themes. */
 export const roadColors = {
   sky: '#142239',
+  tabBar: '#101D32',
+  tabMuted: '#94A9CC',
+  tabActive: dark.gold,
   panel: '#1C2E4A',
   border: '#354D70',
   text: '#F7FAFF',
