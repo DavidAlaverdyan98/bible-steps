@@ -15,6 +15,7 @@ import {
   type SessionState,
 } from '@/domain/lessonSession.ts';
 import { visibleTo } from '@/domain/ownership.ts';
+import { previewResult } from '@/domain/preview.ts';
 import { displayOrder, type Random } from '@/domain/shuffle.ts';
 import type { Exercise, SessionLesson, SessionResult } from '@/domain/types.ts';
 import { deviceTimeZone, now } from '@/lib/clock';
@@ -146,11 +147,16 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
     // the before-state to animate the ring, flip the streak and pick one celebration moment (D73).
     const completion = practice ? null : completionFor(lesson);
     const userId = useAccount.getState().userId;
-    const snapshot = useServer.getState().snapshot;
-    const goalToday = goalFor(useSettings.getState().goalHistory, done.value.localDate);
-    const beforeResults = visibleTo(useProgress.getState().results, userId);
-    const fromMinutes = minutesOn(beforeResults, snapshot, done.value.localDate);
-    const fromStreak = streakOn(beforeResults, snapshot, done.value.localDate).current;
+    const { snapshot, lastSyncAt } = useServer.getState();
+    const day = previewResult(done.value, snapshot, lastSyncAt).localDate;
+    const preview = () =>
+      visibleTo(useProgress.getState().results, userId).map((r) =>
+        previewResult(r, snapshot, lastSyncAt),
+      );
+    const goalToday = goalFor(useSettings.getState().goalHistory, day);
+    const beforeResults = preview();
+    const fromMinutes = minutesOn(beforeResults, snapshot, day);
+    const fromStreak = streakOn(beforeResults, snapshot, day).current;
     const goalMetBefore = goalMet(fromMinutes, goalToday);
 
     if (completion?.kind === 'level' && completion.nextLevel !== null) {
@@ -160,9 +166,9 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
     }
     useProgress.getState().addResult(done.value);
 
-    const afterResults = visibleTo(useProgress.getState().results, userId);
-    const afterMinutes = minutesOn(afterResults, snapshot, done.value.localDate);
-    const afterStreak = streakOn(afterResults, snapshot, done.value.localDate).current;
+    const afterResults = preview();
+    const afterMinutes = minutesOn(afterResults, snapshot, day);
+    const afterStreak = streakOn(afterResults, snapshot, day).current;
     const goalMetAfter = goalMet(afterMinutes, goalToday);
     // D71, D73: one sound per screen; priority on S09 is streak > goal met > lesson complete.
     const moment =

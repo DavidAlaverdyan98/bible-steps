@@ -6,7 +6,8 @@ import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useCourseChoice } from '@/state/course';
 import { useProgress } from '@/state/progress';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
-import { fakeResult } from '@/state/testing';
+import { useServer } from '@/state/server';
+import { fakeResult, fakeServerState } from '@/state/testing';
 
 import { HomeScreen } from '../home/HomeScreen';
 import { CourseScreen } from './CourseScreen';
@@ -73,6 +74,7 @@ beforeEach(() => {
   useProgress.setState({ results: [] });
   useAccount.setState({ ...SIGNED_OUT });
   useCourseChoice.setState({ courseId: null });
+  useServer.getState().resetAll();
 });
 
 describe('Courses (S14)', () => {
@@ -205,4 +207,27 @@ describe('a course (S05)', () => {
     expect(onBack).toHaveBeenCalled();
     expect(screen.queryByRole('button', { name: /Continue/ })).toBeNull();
   });
+});
+
+it('R29: switching roads retains the official daily totals with no local results', async () => {
+  useSettings.getState().addCourse('simple-bible', T1);
+  useSettings.getState().addCourse('deeper-bible', '2027-01-02T10:00:00.000Z');
+  useServer
+    .getState()
+    .saveSnapshot(
+      fakeServerState({ todayMinutes: 6, streak: { current: 3, longest: 3 } }),
+      '2027-01-11T15:00:00Z',
+    );
+  await render(
+    <HomeScreen onOpenLesson={jest.fn()} onOpenPractice={jest.fn()} onOpenCourses={jest.fn()} />,
+  );
+  const totals = () => {
+    expect(screen.getByLabelText('6 of 10 min today')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Streak: 3 days')).toBeOnTheScreen();
+  };
+  totals();
+  await press('Deeper Bible. Switch course');
+  await press('Simple Bible');
+  expect(screen.getByText('Simple Bible')).toBeOnTheScreen();
+  totals();
 });

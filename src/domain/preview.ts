@@ -2,7 +2,7 @@ import { KEEP_SYNCED_DAYS } from './config.ts';
 import { dailyTotals, dayRecords } from './dailyGoal.ts';
 import { ok, type Result } from './result.ts';
 import { computeStreak, type DayRecord, type StreakError, type StreakState } from './streak.ts';
-import { addDays, compareLocalDate, type LocalDate } from './time.ts';
+import { addDays, compareLocalDate, localDateFor, type LocalDate } from './time.ts';
 import type { SessionResult } from './types.ts';
 
 /* What the phone shows once it has an official snapshot (R29, D60): the server's numbers plus the
@@ -21,6 +21,7 @@ export type OfficialDay = {
 /** The parts of the sync reply's `state` the preview needs (docs/architecture.md, "Sync API"). */
 export type OfficialState = {
   today: LocalDate;
+  todayMinutes?: number;
   streak: { current: number; longest: number };
   days: readonly OfficialDay[];
   courses: readonly { courseId: string; completedLessonIds: readonly string[] }[];
@@ -31,6 +32,27 @@ type Unsent = Pick<SessionResult, 'localDate' | 'estMinutes' | 'sync'>;
 /** Not yet judged by the server: saved on the phone (`local`) or waiting to be sent. */
 export function isUnsent(r: Pick<SessionResult, 'sync'>): boolean {
   return r.sync === 'local' || r.sync === 'pending';
+}
+
+type Anchor = { serverTime: string; timeZone: string };
+
+/** D2: use only elapsed phone time after the last reply. */
+export function clockOffset(anchor?: Anchor | null, receivedAt?: string | null) {
+  const shift = anchor && receivedAt ? Date.parse(anchor.serverTime) - Date.parse(receivedAt) : 0;
+  return Number.isFinite(shift) ? shift : 0;
+}
+
+/** D60: align the preview with the account day without changing the stored result or payload. */
+export function previewResult(
+  r: SessionResult,
+  anchor: Anchor | null,
+  receivedAt: string | null,
+): SessionResult {
+  if (!anchor || !isUnsent(r)) return r;
+  const finish = new Date(Date.parse(r.finishedAt) + clockOffset(anchor, receivedAt));
+  if (!Number.isFinite(finish.getTime())) return r;
+  const localDate = localDateFor(finish.toISOString(), anchor.timeZone);
+  return localDate && localDate !== r.localDate ? { ...r, localDate } : r;
 }
 
 function unsentTotals(results: readonly Unsent[]): ReadonlyMap<LocalDate, number> {
@@ -44,7 +66,8 @@ export function previewMinutes(
   date: LocalDate,
 ): number {
   const day = official.days.find((x) => x.date === date);
-  return (day?.minutes ?? 0) + (unsentTotals(results).get(date) ?? 0);
+  const minutes = date === official.today ? (official.todayMinutes ?? day?.minutes) : day?.minutes;
+  return (minutes ?? 0) + (unsentTotals(results).get(date) ?? 0);
 }
 
 /**
@@ -61,13 +84,16 @@ export function previewStreak(
 ): Result<StreakState, StreakError> {
   const t0 = official.today;
   const { current, longest } = official.streak;
-  const lastStudied = official.days.filter((x) => x.sessions > 0).at(-1)?.date ?? null;
+  const t0Day = official.days.find((x) => x.date === t0);
+  const counted = t0Day ? t0Day.sessions > 0 : (official.todayMinutes ?? 0) > 0;
+  const lastStudied = counted
+    ? t0
+    : (official.days.filter((x) => x.sessions > 0).at(-1)?.date ?? null);
   if (compareLocalDate(today, t0) < 0) {
     // The phone's clock is behind the server's: nothing to add.
     return ok({ current, longest, lastStreakDate: lastStudied });
   }
-  const t0Day = official.days.find((x) => x.date === t0);
-  const after = (t0Day?.sessions ?? 0) > 0 ? t0 : addDays(t0, -1);
+  const after = counted ? t0 : addDays(t0, -1);
   const unsent = new Set(
     results
       .filter(isUnsent)

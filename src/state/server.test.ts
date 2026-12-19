@@ -77,3 +77,31 @@ describe('server store', () => {
     expect([state.snapshot, state.review]).toEqual([fakeServerState(), null]);
   });
 });
+
+it('R29: a slow status write cannot replace a later official snapshot after restart', async () => {
+  const kv = memoryKeyValue();
+  let release = () => {};
+  const blocked = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let first = true;
+  const store = await open({
+    ...kv,
+    async setItem(key, value) {
+      if (first) {
+        first = false;
+        await blocked;
+      }
+      await kv.setItem(key, value);
+    },
+  });
+  store.getState().setStatus('syncing');
+  const snapshot = fakeServerState({ todayMinutes: 4, streak: { current: 3, longest: 3 } });
+  store.getState().saveSnapshot(snapshot, AT);
+  store.getState().setStatus('idle');
+  await flush();
+  release();
+  await flush();
+  const reopened = await open(kv);
+  expect(reopened.getState().snapshot).toMatchObject({ todayMinutes: 4, streak: { current: 3 } });
+});

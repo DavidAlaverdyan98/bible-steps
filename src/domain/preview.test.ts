@@ -161,3 +161,11 @@ describe('preview: the official snapshot plus what is not sent yet (R29, D60)', 
     expect(streakOf(o, [r('2027-01-20', 3)], d('2027-01-20')).current).toBe(1);
   });
 });
+
+it('R29: todayMinutes is authoritative even without a matching history row', () => {
+  const state = { ...official(), todayMinutes: 6, days: [] };
+  expect(previewMinutes(state, [r('2027-01-20', 3)], d('2027-01-20'))).toBe(9);
+  expect(previewMinutes(state, [], d('2027-01-21'))).toBe(0);
+  expect(streakOf(state, [r('2027-01-20', 3)], d('2027-01-20')).current).toBe(6);
+  expect(streakOf(state, [], d('2027-01-21')).current).toBe(6);
+});

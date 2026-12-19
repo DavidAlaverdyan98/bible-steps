@@ -171,6 +171,7 @@ describe('selectors', () => {
   describe('with an official snapshot (R29, D60)', () => {
     const snapshot = fakeServerState({
       today: d('2027-01-11'),
+      todayMinutes: 6,
       // Today has an accepted lesson, so the official streak counts it already (D71).
       streak: { current: 3, longest: 5 },
       days: [
@@ -201,6 +202,51 @@ describe('selectors', () => {
       ],
     });
     const AT = '2027-01-11T19:00:00.000Z';
+
+    it('R29: a fresh official day survives a phone clock two days ahead and rolls over in the saved zone', async () => {
+      jest.setSystemTime(new Date('2027-01-13T19:58:00Z'));
+      setClockForTests({ timeZone: () => 'UTC' });
+      const { result } = await home();
+      await act(() =>
+        useServer
+          .getState()
+          .saveSnapshot(
+            { ...snapshot, serverTime: '2027-01-11T19:58:00Z', todayMinutes: 6 },
+            new Date().toISOString(),
+          ),
+      );
+      expect(result.current).toMatchObject({ minutes: 6, streak: { current: 3 } });
+      await act(() => {
+        jest.advanceTimersByTime(3 * 60000);
+      });
+      expect(result.current).toMatchObject({ minutes: 0, streak: { current: 3 } });
+    });
+
+    it.each(['lesson', 'practice'] as const)(
+      'D60: a pending %s follows the saved zone across midnight',
+      async (kind) => {
+        const at = '2027-01-11T20:10:00Z';
+        jest.setSystemTime(new Date(at));
+        setClockForTests({ timeZone: () => 'UTC' });
+        useServer
+          .getState()
+          .saveSnapshot(
+            { ...snapshot, today: d('2027-01-12'), serverTime: at, todayMinutes: 0 },
+            at,
+          );
+        const pending = fakeResult({
+          kind,
+          timeZone: 'UTC',
+          finishedAt: at,
+          localDate: d('2027-01-11'),
+          sync: 'pending',
+        });
+        useProgress.setState({ results: [pending] });
+        const { result } = await home();
+        expect(result.current).toMatchObject({ minutes: 4, streak: { current: 4 } });
+        expect(pending.localDate).toBe('2027-01-11');
+      },
+    );
 
     it('R29, D60: Home shows the official numbers plus the lessons not sent yet', async () => {
       useServer.getState().saveSnapshot(snapshot, AT);

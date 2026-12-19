@@ -2,6 +2,7 @@ import { getCalendars } from 'expo-localization';
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 
+import { clockOffset } from '@/domain/preview.ts';
 import { localDate, localDateFor, msUntilLocalMidnight, type LocalDate } from '@/domain/time.ts';
 
 /* The app's one source of "now" (src/domain never reads the clock itself). Tests swap it. */
@@ -42,14 +43,25 @@ export function today(): LocalDate {
  * Today's date, kept current: it changes at local midnight and is checked again whenever the app
  * comes back to the foreground (the phone may have slept through midnight or changed zone).
  */
-export function useToday(): LocalDate {
-  const [day, setDay] = useState(today);
+export function useToday(
+  anchor?: { serverTime: string; timeZone: string } | null,
+  receivedAt?: string | null,
+): LocalDate {
+  // Between syncs advance the server clock by elapsed time on this phone.
+  const zone = anchor?.timeZone;
+  const [instant, setInstant] = useState(now);
+  const shift = clockOffset(anchor, receivedAt);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const refresh = () => {
-      setDay(today());
+      const currentTime = now();
+      setInstant(currentTime);
       clearTimeout(timer);
-      const left = msUntilLocalMidnight(now().toISOString(), deviceTimeZone()) ?? HOUR;
+      const left =
+        msUntilLocalMidnight(
+          new Date(currentTime.getTime() + shift).toISOString(),
+          zone ?? deviceTimeZone(),
+        ) ?? HOUR;
       // A second past midnight; at most an hour, so a clock change can't make it miss the day.
       timer = setTimeout(refresh, Math.min(left + 1000, HOUR));
     };
@@ -61,6 +73,9 @@ export function useToday(): LocalDate {
       clearTimeout(timer);
       subscription.remove();
     };
-  }, []);
-  return day;
+  }, [shift, zone]);
+  return (
+    localDateFor(new Date(instant.getTime() + shift).toISOString(), zone ?? deviceTimeZone()) ??
+    today()
+  );
 }

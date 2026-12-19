@@ -11,6 +11,7 @@ import {
   isUnsent,
   type OfficialState,
   previewMinutes,
+  previewResult,
   previewStreak,
 } from '@/domain/preview.ts';
 import type { LocalDate } from '@/domain/time.ts';
@@ -46,24 +47,38 @@ export function minutesOn(
   return snapshot ? previewMinutes(snapshot, results, date) : (dailyTotals(results).get(date) ?? 0);
 }
 
+/** D2, R29: a fresh reply defines today even when the phone clock or zone differs. */
+function useProgressDay() {
+  const snapshot = useServer((s) => s.snapshot);
+  const at = useServer((s) => s.lastSyncAt);
+  return useToday(snapshot, at);
+}
+
+function usePreviewResults() {
+  const results = useMyResults();
+  const snapshot = useServer((s) => s.snapshot);
+  const at = useServer((s) => s.lastSyncAt);
+  return useMemo(() => results.map((r) => previewResult(r, snapshot, at)), [results, snapshot, at]);
+}
+
 /** R8: minutes counted today. */
 export function useTodayMinutes(): number {
-  const today = useToday();
-  const results = useMyResults();
+  const today = useProgressDay();
+  const results = usePreviewResults();
   const snapshot = useServer((s) => s.snapshot);
   return useMemo(() => minutesOn(results, snapshot, today), [results, snapshot, today]);
 }
 
 /** R9: today's minutes per course, from this phone's lessons (a suggestion only, D14). */
 export function useTodayByCourse(): ReadonlyMap<string, number> {
-  const today = useToday();
-  const results = useMyResults();
+  const today = useProgressDay();
+  const results = usePreviewResults();
   return useMemo(() => minutesByCourse(results, today), [results, today]);
 }
 
 /** R10: today's goal is met (the goal that applies today, D1). */
 export function useGoalMet(): boolean {
-  const today = useToday();
+  const today = useProgressDay();
   const minutes = useTodayMinutes();
   const history = useSettings((s) => s.goalHistory);
   return goalMet(minutes, goalFor(history, today));
@@ -71,7 +86,7 @@ export function useGoalMet(): boolean {
 
 /** D1, D40: the goal that applies today, in minutes. */
 export function useTodayGoal(): number {
-  const today = useToday();
+  const today = useProgressDay();
   const history = useSettings((s) => s.goalHistory);
   return goalFor(history, today);
 }
@@ -93,8 +108,8 @@ export function streakOn(
 
 /** R10, D71: the streak as of today: days in a row with a finished lesson or Practice. */
 export function useStreak(): StreakState {
-  const today = useToday();
-  const results = useMyResults();
+  const today = useProgressDay();
+  const results = usePreviewResults();
   const snapshot = useServer((s) => s.snapshot);
   return useMemo(() => streakOn(results, snapshot, today), [results, snapshot, today]);
 }

@@ -56,6 +56,10 @@ export function mergeServer(saved: unknown, current: Server): Server {
 }
 
 export function createServerStore(kv: KeyValue) {
+  // A status change also writes the partial state. A slow write must never land
+  // after a newer reply (or after sign-out). jsonStorage handles disk errors.
+  const storage = jsonStorage<ServerData>(kv);
+  let saved = Promise.resolve();
   return create<Server>()(
     persist(
       (set, get) => ({
@@ -70,7 +74,15 @@ export function createServerStore(kv: KeyValue) {
         name: 'server',
         onRehydrateStorage: reportHydration('server'),
         version: SERVER_VERSION,
-        storage: jsonStorage<ServerData>(kv),
+        storage: {
+          ...storage,
+          setItem(key, data) {
+            saved = saved.then(async () => {
+              await storage.setItem(key, data);
+            });
+            return saved;
+          },
+        },
         partialize: ({ snapshot, lastSyncAt, review }) => ({ snapshot, lastSyncAt, review }),
         merge: mergeServer,
       },

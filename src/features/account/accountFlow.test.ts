@@ -1,4 +1,6 @@
 import type { Backend, Profile, ProfileUpdate, SyncRequest } from '@/api/backend';
+import { fakeSyncServer } from '@/api/testing';
+import { checkAccountAtStart } from './upkeep';
 import { memoryKeyValue } from '@/data/keyValue';
 import { createSyncEngine } from '@/data/sync';
 import { TERMS_VERSION } from '@/domain/config.ts';
@@ -510,4 +512,47 @@ describe('unsent lessons of an account that ended on this phone (D63)', () => {
     ).toEqual(ok('done'));
     expect(localCalls).toEqual([{ email: 'test-a@local.test', password: 'pw' }]);
   });
+});
+
+it('R29: start and fresh sign-ins fetch shared lesson and Practice totals even with an empty outbox', async () => {
+  const server = fakeSyncServer();
+  const phone = async () => {
+    const { deps, stores } = await setup(consented, { onboarded: false });
+    deps.backend.sync = server.backend.sync;
+    expect(await signIn(deps, 'google', 'sign_in')).toEqual(ok('done'));
+    return { deps, stores };
+  };
+  const a = await phone();
+  a.stores.progress.getState().addResult(fakeResult());
+  await a.deps.sync.syncNow();
+  expect(a.stores.server.getState().snapshot).toMatchObject({
+    todayMinutes: 4,
+    streak: { current: 1 },
+  });
+  const b = await phone();
+  expect(b.stores.progress.getState().results).toHaveLength(0);
+  expect(b.stores.server.getState().snapshot).toMatchObject({
+    todayMinutes: 4,
+    streak: { current: 1 },
+  });
+  b.stores.progress
+    .getState()
+    .addResult(
+      fakeResult({
+        kind: 'practice',
+        clientResultId: 'practice',
+        estMinutes: 2,
+        courseId: 'deeper-bible',
+      }),
+    );
+  await b.deps.sync.syncNow();
+  await checkAccountAtStart(a.deps);
+  const reinstall = await phone();
+  for (const device of [a, b, reinstall]) {
+    expect(device.stores.server.getState().snapshot).toMatchObject({
+      todayMinutes: 6,
+      streak: { current: 1 },
+      days: [{ sessions: 2 }],
+    });
+  }
 });

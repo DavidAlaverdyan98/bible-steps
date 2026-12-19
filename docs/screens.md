@@ -127,6 +127,10 @@ done once a goal is chosen.
 - States: first day; mid-course; goal met; every lesson done ("You've finished every lesson for now.
   New ones are coming."); offline (no visible change except the sync note from Step 2).
 
+For a signed-in learner, the streak and minutes are shared across courses. Start and sign-in
+refresh them from sync. Include unsent results only as a preview until the next verdict.
+Use the server's day and saved time zone for confirmed totals (R29, D60, D71).
+
 **S05 Course path (R4, D38).** Home and the course screen share one scrolling night road.
 Show the current road with finished levels below. Keep later roads hidden. Returning from
 S16, play the sunrise once, reveal the next road, move the single marker to its top and
