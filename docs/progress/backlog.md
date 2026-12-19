@@ -6,6 +6,11 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **D4 timing test flakes under full-suite load** (Dec 19, 2026, review of night-day-me).
+  `src/domain/streak.test.ts:241` ("replaying 2,000 days takes under 5 ms") measured 11.7 ms
+  during one full `npm run verify` on David's PC and passes alone. A flaky check can block verify.
+  Fix: take the median of several runs, or run the timing check in its own Jest project.
+
 - [ ] **Review the [whole-app audit](audit.md)** (Dec 18, 2026). The report groups the findings,
   file and line references, impact, fixes and regression checks in one place. Finding 31 still
   needs David’s real invite domain and support email. The other 22 findings outside the Top 10

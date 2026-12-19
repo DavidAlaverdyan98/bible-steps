@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { formatNumber } from '@/i18n/format';
+import { useContentLanguage } from '@/state/selectors';
 import { RoadPill } from '@/ui/RoadPill';
 import { Text } from '@/ui/Text';
 import { useRoadColors } from '@/ui/theme';
@@ -17,7 +18,8 @@ export type RoadTopProps = {
 
 /** S05: no header bar; the course and streak pills sit on the scene (R9, R10). */
 export function RoadTop({ course, streak, onSwitchCourse }: RoadTopProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const lang = useContentLanguage();
   const c = useRoadColors();
   return (
     <View style={styles.top}>
@@ -38,7 +40,7 @@ export function RoadTop({ course, streak, onSwitchCourse }: RoadTopProps) {
       <RoadPill accessibilityLabel={t('ui.streak', { count: streak })}>
         <Ionicons name="flame" size={sizes.icon} color={c.streak} />
         <Text variant="heading" color={{ value: c.streak }}>
-          {formatNumber(streak, i18n.language === 'hy' ? 'hy' : 'en')}
+          {formatNumber(streak, lang)}
         </Text>
       </RoadPill>
     </View>

@@ -148,6 +148,48 @@ describe('Me (S10)', () => {
     useAccount.setState({ ...SIGNED_OUT });
   });
 
+  it('D86: with no totals from the server, known lessons count once and refused ones never', async () => {
+    useAccount.getState().signedIn('user-1', null, 'none');
+    useServer.setState({
+      lastSyncAt: '2027-01-13T10:00:00.000Z',
+      snapshot: fakeServerState({
+        today: localDate('2027-01-13'),
+        streak: { current: 1, longest: 5 },
+        days: [
+          {
+            date: localDate('2027-01-12'),
+            minutes: 4,
+            sessions: 1,
+            goalMinutes: 10,
+            goalMet: false,
+            protected: false,
+          },
+        ],
+        courses: [
+          {
+            courseId: 'simple-bible',
+            active: true,
+            currentLessonId: 'sb-1-02',
+            completedLessonIds: ['sb-1-01'],
+          },
+        ],
+      }),
+    });
+    const refused = {
+      ...on(10, 'sb-1-03'),
+      localDate: localDate('2026-12-01'),
+      sync: 'rejected' as const,
+    };
+    useProgress.setState({
+      results: [on(12, 'sb-1-01', 'accepted'), on(13, 'sb-1-02', 'pending'), refused],
+    });
+    await me({ username: 'david' });
+    expect(screen.getByLabelText('2 lessons finished')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Best streak: 5 days')).toBeOnTheScreen();
+    expect(screen.queryByText(/^Learning since/)).toBeNull();
+    useAccount.setState({ ...SIGNED_OUT });
+  });
+
   it('R4: My courses shows each active course with lessons done of all', async () => {
     useProgress.setState({ results: [on(11, 'sb-1-01')] });
     await me();

@@ -24,10 +24,11 @@ export function useLifetimeTotals(): MeTotals {
   return useMemo(() => {
     const known = new Set(snapshot?.courses.flatMap((c) => c.completedLessonIds) ?? []);
     if (snapshot && !snapshot.totals) {
-      // An older server: count what is known; minutes need all days, which only the server has.
-      const t = previewTotals(null, results, known, longest);
-      const firstDay = snapshot.days.find((d) => d.sessions > 0)?.date ?? t.firstDay;
-      return { ...t, lessons: t.lessons + known.size, minutes: null, firstDay };
+      // An older server (D86): lessons and best streak from what is known; minutes and the first
+      // day need every official day, which only the server has, so they wait for it.
+      const kept = results.filter((r) => r.sync !== 'rejected');
+      const t = previewTotals(null, kept, known, longest);
+      return { ...t, lessons: t.lessons + known.size, minutes: null, firstDay: null };
     }
     return previewTotals(snapshot?.totals ?? null, results, known, longest);
   }, [results, snapshot, longest]);

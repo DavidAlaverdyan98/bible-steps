@@ -1,4 +1,4 @@
-import { addDays, dayNumber, type LocalDate } from './time.ts';
+import { addDays, compareLocalDate, dayNumber, type LocalDate } from './time.ts';
 
 /** D87: the seven days of the Monday-first week that holds `today`. */
 export function weekOf(today: LocalDate): LocalDate[] {
@@ -22,7 +22,7 @@ export function weekLamps(today: LocalDate, studied: (date: LocalDate) => boolea
       ? 'lit'
       : date === today
         ? 'today'
-        : date < today
+        : compareLocalDate(date, today) < 0
           ? 'unlit'
           : 'ahead';
     return { date, state, isToday: date === today };

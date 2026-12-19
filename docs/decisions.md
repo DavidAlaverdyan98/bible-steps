@@ -752,7 +752,8 @@ compares people. Adding one of these needs a new decision.
   `firstDay` (the first day with a session, or null). Computed in `lifetimeTotals` (`src/domain/totals.ts`).
 - The phone shows them plus results not sent yet (`previewTotals`). Without an account, every result
   on the phone counts. A server that doesn't send totals yet: lessons and best streak from what is
-  known, and minutes "–" ("shown after the next sync"), never a sum of the recent days.
+  known (refused results never count), minutes "–" ("shown after the next sync") and no "Learning
+  since" line, never a sum of the recent days.
 - "Learning since" is the month of `firstDay`, hidden when there is none. No new data is stored (R26).
 
 **D87 — Me and Settings (S10)** · `CONFIRMED` (Dec 19, 2026, David)

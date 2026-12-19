@@ -307,6 +307,7 @@
     "statLessons_other": "lessons",
     "statMinutes_one": "minute",
     "statMinutes_other": "minutes",
+    "statMinutesWord": "minutes",
     "statBest": "best streak",
     "statLessonsLabel_one": "{{count, number}} lesson finished",
     "statLessonsLabel_other": "{{count, number}} lessons finished",

@@ -34,11 +34,7 @@ export function StatTiles({ totals }: { totals: MeTotals }) {
         label={t('me.statLessonsLabel', { count: totals.lessons })}
       />
       {totals.minutes === null ? (
-        <Tile
-          value="–"
-          word={t('me.statMinutes', { count: 2 })}
-          label={t('me.statMinutesUnknown')}
-        />
+        <Tile value="–" word={t('me.statMinutesWord')} label={t('me.statMinutesUnknown')} />
       ) : (
         <Tile
           value={n(totals.minutes)}
