@@ -8,7 +8,7 @@ import { usePacks } from '@/state/packs';
 import type { LessonWithState } from '@/state/selectors';
 import type { HeroMood } from '@/ui/hero/Hero';
 import type { ScreenProps } from '@/ui/Screen';
-import { maxFontSizeMultiplier, motion, roadSizes, sizes, spacing } from '@/ui/tokens';
+import { maxFontSizeMultiplier, motion, roadColors, roadSizes, sizes, spacing } from '@/ui/tokens';
 
 import { RoadLamp } from './RoadLamp';
 import { RoadLevel } from './RoadLevel';
@@ -27,6 +27,19 @@ export type CoursePathProps = {
   onStone: (lesson: LessonWithState) => void;
   onOpen: (lessonId: string) => void;
 };
+
+/** Only the top banner and header wrap. All lamps up to the target have equal height. */
+export function roadOffset(
+  index: number,
+  viewport: number,
+  height: number,
+  header: number,
+  banner: number,
+) {
+  if (index < 0 || !viewport || !header || !banner) return null;
+  const centre = index === 0 ? banner / 2 : banner + (index - 0.5) * height;
+  return Math.max(0, header + centre - viewport / 2);
+}
 
 const initialRows = 10;
 const keyOf = (row: RoadRow) => row.key;
@@ -63,60 +76,72 @@ export function CoursePath({
     },
     [],
   );
-  const target = useMemo(
-    () => rows.findIndex((r) => r.kind === 'lamp' && r.state === 'current'),
-    [rows],
-  );
+  // Rows run from the last lesson down. D41's Continue still opens the first unfinished
+  // lesson, even if a newly inserted lesson leaves several open.
+  const target =
+    rising || rows[0]?.kind !== 'level' || rows[0].waiting
+      ? 0
+      : rows.findIndex((r) => r.kind === 'lamp' && r.state !== 'locked');
+  const [viewport, setViewport] = useState(0);
+  const [headerHeight, setHeaderHeight] = useState(0);
+  const [top, setTop] = useState({ key: '', height: 0 });
+  const first = rows[0]?.key;
+  const dragged = useRef(false);
+  const padding = Math.max(0, (viewport - height) / 2);
+  const offset =
+    first === top.key ? roadOffset(target, viewport, height, headerHeight, top.height) : null;
+  const destination = rows[target]?.key;
+  const last = useRef<{ destination: string | undefined; offset: number } | null>(null);
   useEffect(() => {
-    if (!rising && !revealing) return;
-    list.current?.scrollToIndex({
-      index: rising ? 0 : Math.max(0, target),
-      animated: animate,
-      viewPosition: 0.5,
-    });
-  }, [rising, revealing, target, animate]);
-  const positioned = useRef(false);
-  const tries = useRef(0);
-  const viewport = useRef(0);
-  const position = () => {
-    if (positioned.current || target < 0) return;
-    positioned.current = true;
-    list.current?.scrollToIndex({ index: target, animated: false, viewPosition: 0.8 });
-  };
+    if (rising || revealing) dragged.current = false;
+    if (dragged.current || offset === null) return;
+    if (last.current?.destination === destination && last.current?.offset === offset) return;
+    last.current = { destination, offset };
+    list.current?.scrollToOffset({ offset, animated: animate });
+  }, [destination, offset, rising, revealing, animate]);
   return (
     <FlatList
       ref={list}
+      testID="course-road"
       data={rows}
       keyExtractor={keyOf}
       onLayout={({ nativeEvent: { layout } }) => {
-        viewport.current = layout.height;
+        setViewport(layout.height);
         setMeasured(layout.width);
       }}
-      ListHeaderComponent={<View style={styles.header}>{header}</View>}
+      ListHeaderComponent={
+        <View
+          testID="road-header"
+          onLayout={(e) => setHeaderHeight(e.nativeEvent.layout.height)}
+          style={[styles.header, { minHeight: Math.max(0, padding - top.height) }]}
+        >
+          {header}
+        </View>
+      }
+      ListFooterComponent={
+        rows.length ? (
+          <View style={{ height: padding, backgroundColor: roadColors.sky }} />
+        ) : undefined
+      }
       refreshing={refresh?.refreshing ?? false}
       onRefresh={refresh?.onRefresh}
       initialNumToRender={initialRows}
       windowSize={5}
       maxToRenderPerBatch={8}
       onViewableItemsChanged={visibility}
-      onContentSizeChange={(_, contentHeight) => {
-        if (viewport.current > 0 && contentHeight > viewport.current) position();
-      }}
       onScrollBeginDrag={() => {
-        positioned.current = true;
-      }}
-
-      onScrollToIndexFailed={({ index, averageItemLength }) => {
-        // Headings wrap with language and font scale. Jump near the requested
-        // row, then refine once its real offset has been measured.
-        list.current?.scrollToOffset({
-          offset: Math.max(0, index * averageItemLength - viewport.current / 2),
-          animated: false,
-        });
-        if (++tries.current <= 3) positioned.current = false;
+        dragged.current = true;
       }}
       renderItem={({ item: row, index }) => (
-        <Animated.View entering={animate && index <= target ? fade : undefined}>
+        <Animated.View
+          testID={index === 0 ? 'road-banner' : undefined}
+          onLayout={
+            index === 0
+              ? (e) => setTop({ key: row.key, height: e.nativeEvent.layout.height })
+              : undefined
+          }
+          entering={animate && index <= target ? fade : undefined}
+        >
           {row.kind === 'level' ? (
             <RoadLevel row={row} marker={index === 0} rising={rising} />
           ) : (

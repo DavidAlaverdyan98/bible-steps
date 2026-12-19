@@ -1,14 +1,14 @@
-import { act, render, screen } from '@testing-library/react-native';
-import { View } from 'react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Dimensions, FlatList, View } from 'react-native';
 
 import { fakeCourse, fakeLesson } from '@/content/fixtures';
 import { CourseSchema, LessonSchema } from '@/content/schema';
 import type { LessonWithState } from '@/state/selectors';
 
 import { useReducedMotion } from 'react-native-reanimated';
-import { motion } from '@/ui/tokens';
+import { motion, roadSizes, maxFontSizeMultiplier } from '@/ui/tokens';
 import { useRoadReveal } from './useRoadReveal';
-import { CoursePath } from './CoursePath';
+import { CoursePath, roadOffset } from './CoursePath';
 import { roadRows } from './roadRows';
 
 const course = CourseSchema.parse(fakeCourse());
@@ -139,4 +139,62 @@ it('R4: completed levels stay below a single final finish', () => {
     { level: 1, complete: true },
     { state: 'done' },
   ]);
+});
+
+it('D16: measures the header and banner before centring a distant lamp', () => {
+  expect(roadOffset(1, 0, 88, 260, 180)).toBeNull();
+  expect(roadOffset(1, 600, 88, 260, 0)).toBeNull();
+  expect(roadOffset(300, 600, 88, 260, 180)).toBe(260 + 180 + 299 * 88 + 44 - 300);
+  expect(roadOffset(1, 600, 176, 260, 280)).toBe(260 + 280 + 88 - 300);
+});
+
+it('D37: centres the highest unlock on open, restored progress and a course switch, respecting drag and reduced motion', async () => {
+  const scroll = jest.spyOn(FlatList.prototype, 'scrollToOffset').mockImplementation(() => {});
+  jest.mocked(useReducedMotion).mockReturnValue(true);
+  try {
+    const path = (id: string, done: number) => (
+      <CoursePath
+        key={id}
+        course={{ ...course, id }}
+        lang="en"
+        header={<View />}
+        onStone={jest.fn()}
+        onOpen={jest.fn()}
+        lessons={Array.from({ length: 5 }, (_, i) =>
+          item(i + 1, i < done ? 'done' : i === done ? 'current' : 'locked'),
+        )}
+      />
+    );
+    const measure = async () => {
+      for (const [name, height] of [
+        ['course-road', 600],
+        ['road-header', 260],
+        ['road-banner', 180],
+      ] as const) {
+        await fireEvent(screen.getByTestId(name), 'layout', {
+          nativeEvent: { layout: { width: 320, height, x: 0, y: 0 } },
+        });
+      }
+    };
+    const row = Math.ceil(
+      roadSizes.row *
+        Math.min(maxFontSizeMultiplier, Math.max(1, Dimensions.get('window').fontScale)),
+    );
+    const view = await render(path('a', 0));
+    expect(scroll).not.toHaveBeenCalled();
+    await measure();
+    expect(scroll).toHaveBeenLastCalledWith({ offset: 140 + 4.5 * row, animated: false });
+    await view.rerender(path('a', 3));
+    expect(scroll).toHaveBeenLastCalledWith({ offset: 140 + 1.5 * row, animated: false });
+    await fireEvent(screen.getByTestId('course-road'), 'scrollBeginDrag', { nativeEvent: {} });
+    scroll.mockClear();
+    await view.rerender(path('a', 4));
+    expect(scroll).not.toHaveBeenCalled();
+    await view.rerender(path('b', 2));
+    await measure();
+    expect(scroll).toHaveBeenLastCalledWith({ offset: 140 + 2.5 * row, animated: false });
+  } finally {
+    scroll.mockRestore();
+    jest.mocked(useReducedMotion).mockReturnValue(false);
+  }
 });

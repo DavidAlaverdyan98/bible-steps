@@ -134,7 +134,7 @@ Use the server's day and saved time zone for confirmed totals (R29, D60, D71).
 **S05 Course path (R4, D38).** Home and the course screen share one scrolling night road.
 Show the current road with finished levels below. Keep later roads hidden. Returning from
 S16, play the sunrise once, reveal the next road, move the single marker to its top and
-scroll to its first lesson. With reduced motion show it immediately and jump there. Start near the current lamp.
+scroll to its first lesson. With reduced motion show it immediately and jump there. On open or course switch, centre the last unlocked lesson. Respect manual scrolling.
 The banner shows only the level number, title and lamps lit (R14). Keep the header and tabs themed.
 
 Finished lamps offer Repeat. The current hero and Start open the next lesson. Other open lessons

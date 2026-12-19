@@ -122,6 +122,10 @@ shows its download message only when reached. At the end of the course it marks 
 | Unlocked | Numbered clay lamp with a play cue. Tap for Start (D41). |
 | Not yet open | Numbered, unlit clay lamp, disabled. No padlock. |
 
+Centre the highest unlocked lamp on open and on a course switch, with room above and below
+even at the ends. Measure the header and banner at the current text size. A manual drag
+takes over until a course switch or level reveal. Reduced motion always jumps directly.
+
 The road lights up behind the learner. Only the visible current flame flickers, and only
 with motion enabled. Stars and glows are static. Each lamp announces its lesson number,
 title, state and any level ending. Allow 200% text, 48 dp targets, 4.5:1 text contrast and
