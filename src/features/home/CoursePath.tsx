@@ -104,7 +104,7 @@ export function CoursePath({
       }}
       renderItem={({ item: row }) =>
         row.kind === 'level' ? (
-          <RoadLevel row={row} lang={lang} />
+          <RoadLevel row={row} />
         ) : (
           <RoadLamp
             state={row.state}

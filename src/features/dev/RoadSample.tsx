@@ -11,8 +11,7 @@ const states = ['done', 'current', 'unlocked', 'locked'] as const;
 
 /** Static sample rows inside the gallery's own ScrollView. */
 export function RoadSample() {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.language === 'hy' ? 'hy' : 'en';
+  const { t } = useTranslation();
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState<number>(sizes.contentMaxWidth / 2);
   const height = Math.ceil(roadSizes.row * Math.max(1, Math.min(fontScale, maxFontSizeMultiplier)));
@@ -29,7 +28,7 @@ export function RoadSample() {
   } as const;
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
-      <RoadLevel row={level} lang={lang} />
+      <RoadLevel row={level} />
       {states
         .map((state, index) => (
           <RoadLamp
@@ -49,8 +48,8 @@ export function RoadSample() {
           />
         ))
         .reverse()}
-      <RoadLevel row={{ ...level, lit: 4, complete: true, next: undefined }} lang={lang} />
-      <RoadLevel row={{ ...level, level: 2, lit: 0, waiting: true }} lang={lang} />
+      <RoadLevel row={{ ...level, lit: 4, complete: true, next: undefined }} />
+      <RoadLevel row={{ ...level, level: 2, lit: 0, waiting: true }} />
     </View>
   );
 }

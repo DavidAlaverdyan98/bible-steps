@@ -348,8 +348,6 @@
   "path": {
     "lit_one": "{{count, number}} lamp lit",
     "lit_other": "{{count, number}} lamps lit",
-    "line": "Your path, lit one step at a time",
-    "psalm": "Psalm",
     "finish": "Level {{number, number}} finish",
     "done": "Lesson {{number, number}}, {{title}}, done",
     "current": "Lesson {{number, number}}, {{title}}, current lesson",

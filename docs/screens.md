@@ -129,8 +129,7 @@ done once a goal is chosen.
 
 **S05 Course path (R4, D38).** Home and the course screen share one scrolling night road.
 Lessons progress upward to a sunrise, followed by the next level. Start near the current lamp.
-The level banner shows the title and lamps lit. Below it, show the original line and a Psalm link
-that opens the same reader used by lessons (R14, D25). Keep the header and tabs themed.
+The banner shows only the level number, title and lamps lit (R14). Keep the header and tabs themed.
 
 Finished lamps offer Repeat. The current hero and Start open the next lesson. Other open lessons
 offer Start, and numbered unavailable lamps cannot be pressed (D9, D41). Unavailable packs keep

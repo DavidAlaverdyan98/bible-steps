@@ -109,8 +109,7 @@ banner and warm sand road use the same `roadColors` palette in both themes. The 
 through alternating points based on lesson count and available width.
 
 At the top of each level, show the level number, title and localized count of finished lessons
-(“2 lamps lit”). Under it, show the original line “Your path, lit one step at a time” (“Քո ճանապարհը՝ լուսավորված քայլ առ քայլ” in Armenian) and
-a “Psalm” / “Սաղմոս” link to the reader (D25). No quotation or reference numbers appear (R14).
+(“2 lamps lit”). These are the only contents of the banner (R14).
 The rising sun marks the next level. At the end of the course it marks the final level's finish.
 
 | State | Appearance and action |
@@ -233,7 +232,7 @@ app icon is designed with the hero (O1; the hero is decided, D36).
 | `OptionCard` | answer option with radio semantics: role `radio`, checked state, label "<text>, option 2 of 4"; 3D; selected and right/wrong states |
 | `Tile` | match-pairs and put-in-order item: role `button`, selected state, a label that names its state in words (matched, right place, wrong place); 3D; shakes on a wrong pair (not with reduce motion) |
 | `RoadLamp` | done, current, unlocked and not yet open on the night scene |
-| `LevelBanner` | level number, title, lamps lit, original line and Psalm link on the night background |
+| `LevelBanner` | level number, title, lamps lit on the night background |
 | `ProgressBar` | thick (16), rounded, in the course colour, spring fill with a shine; announces "3 of 7" |
 | `ProgressRing` | today's minutes against the goal (react-native-svg); turns `gold` when met |
 | `StreakChip` | flame + number; label "Streak: 5 days" |

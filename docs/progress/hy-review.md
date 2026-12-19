@@ -37,12 +37,10 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `path.current` | Դաս {{number, number}}, {{title}}, ընթացիկ դաս | Lesson {{number, number}}, {{title}}, current lesson | new | to check |
 | `path.done` | Դաս {{number, number}}, {{title}}, անցած է | Lesson {{number, number}}, {{title}}, done | new | to check |
 | `path.finish` | Մակարդակ {{number, number}}․ ավարտ | Level {{number, number}} finish | new | to check |
-| `path.line` | Քո ճանապարհը՝ լուսավորված քայլ առ քայլ | Your path, lit one step at a time | new | to check |
 | `path.lit_one` | Վառված է {{count, number}} ճրագ | {{count, number}} lamp lit | new | to check |
 | `path.lit_other` | Վառված է {{count, number}} ճրագ | {{count, number}} lamps lit | new | to check |
 | `path.locked` | Դաս {{number, number}}, {{title}}, դեռ բաց չէ | Lesson {{number, number}}, {{title}}, not yet open | new | to check |
 | `path.notDownloaded` | Այս մակարդակը կներբեռնվի, երբ առցանց լինեք։ | This level downloads when you're online. | new | checked |
-| `path.psalm` | Սաղմոս | Psalm | new | to check |
 | `path.start` | Սկսել · {{number, number}} | Start · {{number, number}} | new | to check |
 | `path.unlocked` | Դաս {{number, number}}, {{title}}, բաց է | Lesson {{number, number}}, {{title}}, unlocked | new | to check |
 
