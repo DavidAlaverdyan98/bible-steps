@@ -351,6 +351,11 @@
     "leaveBody": "Այս վարժանքի պատասխանները չեն պահպանվի։"
   },
   "path": {
+    "lit_one": "Վառված է {{count, number}} ճրագ",
+    "lit_other": "Վառված է {{count, number}} ճրագ",
+    "line": "Քո ճանապարհը՝ լուսավորված քայլ առ քայլ",
+    "psalm": "Սաղմոս",
+    "finish": "Մակարդակ {{number, number}}․ ավարտ",
     "done": "Դաս {{number, number}}, {{title}}, անցած է",
     "current": "Դաս {{number, number}}, {{title}}, ընթացիկ դաս",
     "locked": "Դաս {{number, number}}, {{title}}, դեռ բաց չէ",

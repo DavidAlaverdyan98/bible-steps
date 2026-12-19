@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useRef, useState, type ReactElement } from 'react';
-import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Course } from '@/content/schema';
@@ -8,12 +7,11 @@ import { usePacks } from '@/state/packs';
 import type { LessonWithState } from '@/state/selectors';
 import type { HeroMood } from '@/ui/hero/Hero';
 import type { ScreenProps } from '@/ui/Screen';
-import { Text } from '@/ui/Text';
-import { maxFontSizeMultiplier, roadColors as c, roadSizes, sizes, spacing } from '@/ui/tokens';
+import { maxFontSizeMultiplier, roadSizes, sizes, spacing } from '@/ui/tokens';
 
-import { Sunrise } from './RoadArtwork';
+import { RoadLevel } from './RoadLevel';
 import { RoadLamp } from './RoadLamp';
-import { roadRows, type RoadRow, type RoadHeading } from './roadRows';
+import { roadRows, type RoadRow } from './roadRows';
 
 export type CoursePathProps = {
   course: Course | undefined;
@@ -25,27 +23,6 @@ export type CoursePathProps = {
   onStone: (lesson: LessonWithState) => void;
   onOpen: (lessonId: string) => void;
 };
-
-function Heading({ row }: { row: RoadHeading }) {
-  const { t } = useTranslation();
-  return (
-    <View style={styles.level}>
-      <Text variant="heading" color={{ value: c.text }} accessibilityRole="header">
-        {t('ui.level', { number: row.level })} · {row.title}
-      </Text>
-      {row.waiting ? (
-        <Text color={{ value: c.muted }}>{t('path.notDownloaded')}</Text>
-      ) : (
-        <>
-          <Text variant="label" color={{ value: c.gold }}>
-            {t('ui.level', { number: row.next ?? row.level })}
-          </Text>
-          <Sunrise lit={row.complete} />
-        </>
-      )}
-    </View>
-  );
-}
 
 const initialRows = 10;
 const keyOf = (row: RoadRow) => row.key;
@@ -115,7 +92,7 @@ export function CoursePath({
       }}
       renderItem={({ item: row }) =>
         row.kind === 'level' ? (
-          <Heading row={row} />
+          <RoadLevel row={row} lang={lang} />
         ) : (
           <RoadLamp
             state={row.state}
@@ -139,5 +116,4 @@ export function CoursePath({
 
 const styles = StyleSheet.create({
   header: { gap: spacing.l, padding: spacing.l },
-  level: { alignItems: 'center', backgroundColor: c.sky, paddingTop: spacing.l, gap: spacing.s },
 });

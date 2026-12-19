@@ -138,7 +138,7 @@ export function Learning() {
         </View>
       </Section>
       <Section name="LevelBanner · PathStone">
-        <LevelBanner courseId="simple-bible" level={1} title={t('dev.sampleLevel')} />
+        <LevelBanner lang="en" lit={1} level={1} title={t('dev.sampleLevel')} />
         <View style={styles.row}>
           <PathStone
             state="current"
