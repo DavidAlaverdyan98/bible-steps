@@ -64,11 +64,18 @@ describe('ComponentGallery (S25)', () => {
     ).toBeOnTheScreen();
   });
 
-  it('R4: shows all four path states with a disabled lock', async () => {
+  it('R4: shows all four lamp states, a sunrise and a waiting level', async () => {
     await render(<ComponentGallery theme="dark" onThemeChange={() => {}} />);
     const title = i18n.t('dev.sampleLesson');
-    for (const state of ['done', 'current', 'unlocked', 'locked'] as const) {
-      const button = screen.getByRole('button', { name: i18n.t(`ui.stone.${state}`, { title }) });
+    expect(screen.getByText('1 lamp lit')).toBeOnTheScreen();
+    expect(screen.getByText('4 lamps lit')).toBeOnTheScreen();
+    expect(screen.getByText(i18n.t('path.notDownloaded'))).toBeOnTheScreen();
+    for (const [index, state] of (['done', 'current', 'unlocked', 'locked'] as const).entries()) {
+      const button = screen.getByRole('button', {
+        name:
+          i18n.t(`path.${state}`, { title, number: index + 1 }) +
+          (state === 'locked' ? ', ' + i18n.t('ui.stone.milestone') : ''),
+      });
       if (state === 'locked') expect(button).toBeDisabled();
       else expect(button).toBeEnabled();
     }

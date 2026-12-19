@@ -28,7 +28,7 @@ const fillPairs: [label: keyof Colors, fill: keyof Colors][] = [
   ['onError', 'error'],
   ['onGold', 'gold'],
   ['textMuted', 'surfaceAlt'], // disabled button label
-  ['textMuted', 'locked'], // lock icon on a locked stone
+  ['textMuted', 'locked'],
 ];
 
 describe('contrastRatio', () => {

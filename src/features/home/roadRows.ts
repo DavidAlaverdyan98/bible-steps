@@ -41,11 +41,12 @@ export function roadRows(
 ) {
   const titles = new Map<number, string>();
   const groups = new Map<number, LessonWithState[]>();
-  for (const pack of known)
+  for (const pack of known) {
     if (pack.course === course.id) {
       titles.set(pack.level, pack.title[lang]);
       groups.set(pack.level, []);
     }
+  }
   for (const level of course.levels) titles.set(level.level, level.title[lang]);
   for (const item of lessons) {
     const level = item.entry.lesson.level;

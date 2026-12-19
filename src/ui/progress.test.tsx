@@ -1,7 +1,8 @@
 import { render, screen, userEvent } from '@testing-library/react-native';
 import * as RN from 'react-native';
 
-import { PathStone } from './PathStone';
+import { RoadLamp } from '@/features/home/RoadLamp';
+import { roadStops } from '@/features/home/roadGeometry';
 import { ProgressBar } from './ProgressBar';
 import { ProgressRing } from './ProgressRing';
 
@@ -44,44 +45,61 @@ describe('ProgressRing', () => {
     try {
       await render(<ProgressRing minutes={12} goal={10} />);
       expect(screen.getByLabelText('12 of 10 min today. Goal met')).toBeOnTheScreen();
-      expect(screen.queryByTestId('progress-ring-check', { includeHiddenElements: true })).toBeNull();
+      expect(
+        screen.queryByTestId('progress-ring-check', { includeHiddenElements: true }),
+      ).toBeNull();
     } finally {
       spy.mockRestore();
     }
   });
 });
 
-describe('PathStone', () => {
-  it('a done stone can be pressed to repeat the lesson', async () => {
+describe('RoadLamp', () => {
+  const props = {
+    width: 320,
+    height: 88,
+    stop: roadStops(1, 320, 88)[0]!,
+    last: false,
+    visible: true,
+    mood: 'idle',
+    behind: false,
+    ahead: false,
+    onPress: jest.fn(),
+  } as const;
+  it('a done lamp can be pressed to repeat the lesson', async () => {
     const onPress = jest.fn();
     await render(
-      <PathStone state="done" courseId="simple-bible" title="Lesson 1" onPress={onPress} />,
+      <RoadLamp {...props} state="done" number={1} title="Lesson 1" onPress={onPress} />,
     );
-    await userEvent.press(screen.getByRole('button', { name: 'Lesson 1, done' }));
+    await userEvent.press(screen.getByRole('button', { name: 'Lesson 1, Lesson 1, done' }));
     expect(onPress).toHaveBeenCalled();
   });
 
-  it('the current stone shows "Start"', async () => {
+  it('the current lamp shows "Start"', async () => {
     await render(
-      <PathStone state="current" courseId="simple-bible" title="Lesson 2" onPress={() => {}} />,
+      <RoadLamp {...props} state="current" number={2} title="Lesson 2" onPress={() => {}} />,
     );
-    expect(screen.getByRole('button', { name: 'Lesson 2, current lesson' })).toBeOnTheScreen();
-    expect(screen.getByText('Start')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: 'Lesson 2, Lesson 2, current lesson' }),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Start · 2')).toBeOnTheScreen();
   });
 
-  it('a locked stone is announced as locked and cannot be activated', async () => {
+  it('a locked lamp is announced as not yet open and cannot be activated', async () => {
     const onPress = jest.fn();
     await render(
-      <PathStone state="locked" courseId="simple-bible" title="Lesson 3" onPress={onPress} />,
+      <RoadLamp {...props} state="locked" number={3} title="Lesson 3" onPress={onPress} />,
     );
-    const stone = screen.getByRole('button', { name: 'Lesson 3, locked' });
-    expect(stone).toBeDisabled();
-    await userEvent.press(stone);
+    const lamp = screen.getByRole('button', { name: 'Lesson 3, Lesson 3, not yet open' });
+    expect(lamp).toBeDisabled();
+    await userEvent.press(lamp);
     expect(onPress).not.toHaveBeenCalled();
   });
 
   it('a milestone says it ends the level', async () => {
-    await render(<PathStone state="locked" milestone courseId="apologetics" title="Level 1" />);
-    expect(screen.getByLabelText('Level 1, locked, end of level')).toBeOnTheScreen();
+    await render(<RoadLamp {...props} state="locked" last number={4} title="Level 1" />);
+    expect(
+      screen.getByLabelText('Lesson 4, Level 1, not yet open, end of level'),
+    ).toBeOnTheScreen();
   });
 });

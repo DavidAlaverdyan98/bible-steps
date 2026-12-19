@@ -12,10 +12,9 @@ import { Hero } from '@/ui/hero/Hero';
 import { HeroStreakProvider } from '@/ui/hero/HeroStreak';
 import { HERO_MOODS } from '@/ui/hero/moods';
 import { IconButton } from '@/ui/IconButton';
-import { LevelBanner } from '@/ui/LevelBanner';
 import { ListItem } from '@/ui/ListItem';
 import { OptionCard, type OptionState } from '@/ui/OptionCard';
-import { MilestoneStone, PathStone } from '@/ui/PathStone';
+import { MilestoneStone } from '@/ui/PathStone';
 import { ProgressBar } from '@/ui/ProgressBar';
 import { ProgressRing } from '@/ui/ProgressRing';
 import { Sheet, type SheetTone } from '@/ui/Sheet';
@@ -23,6 +22,8 @@ import { SpeechBubble } from '@/ui/SpeechBubble';
 import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
+
+import { RoadSample } from './RoadSample';
 
 /* The component gallery's content (S25, development only). Section names are component names. */
 
@@ -137,48 +138,9 @@ export function Learning() {
           <ProgressRing minutes={12} goal={10} />
         </View>
       </Section>
-      <Section name="LevelBanner · PathStone">
-        <LevelBanner lang="en" lit={1} level={1} title={t('dev.sampleLevel')} />
-        <View style={styles.row}>
-          <PathStone
-            state="current"
-            courseId="simple-bible"
-            title={t('dev.sampleLesson')}
-            onPress={() => {}}
-          />
-          <Hero mood="idle" size="m" />
-        </View>
-        <View style={styles.row}>
-          <PathStone
-            state="done"
-            courseId="simple-bible"
-            title={t('dev.sampleLesson')}
-            onPress={() => {}}
-          />
-          <PathStone
-            state="unlocked"
-            courseId="simple-bible"
-            title={t('dev.sampleLesson')}
-            onPress={() => {}}
-          />
-          <PathStone state="locked" courseId="simple-bible" title={t('dev.sampleLesson')} />
-        </View>
-        <View style={styles.row}>
-          <PathStone
-            state="locked"
-            milestone
-            courseId="deeper-bible"
-            title={t('dev.sampleLevel')}
-          />
-          <PathStone
-            state="done"
-            milestone
-            courseId="apologetics"
-            title={t('dev.sampleLevel')}
-            onPress={() => {}}
-          />
-          <MilestoneStone courseId="simple-bible" />
-        </View>
+      <Section name="LevelBanner · RoadLamp · Sunrise">
+        <RoadSample />
+        <MilestoneStone courseId="simple-bible" />
       </Section>
     </>
   );

@@ -1,54 +1,44 @@
-import { StyleSheet } from 'react-native';
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import { memo } from 'react';
+import Svg, { Ellipse, Path } from 'react-native-svg';
 
-import { useTheme } from './theme';
+import { heroColors, roadColors as c, roadSizes as size } from './tokens';
 
-/** Keep the centre clear so the symbol always sits on the solid, contrast-tested fill. */
-export function StoneShine({ edge }: { edge: string }) {
-  const { colors } = useTheme();
+export const ClayLamp = memo(function ClayLamp({ lit }: { lit: boolean }) {
+  const rim = lit ? c.base : c.coldBase;
   return (
-    <Svg
-      width="100%"
-      height="100%"
-      viewBox="0 0 72 72"
-      style={StyleSheet.absoluteFill}
-      pointerEvents="none"
-      accessible={false}
-    >
-      <Path d="M2 43Q36 83 70 43A35 35 0 0 1 2 43Z" fill={edge} opacity={0.45} />
-      <Path d="M9 24A30 30 0 0 1 63 24Q36 11 9 24Z" fill={colors.shine} opacity={0.55} />
+    <Svg width={size.lamp} height={size.lamp} viewBox="0 0 72 72" accessible={false}>
+      <Ellipse cx="31" cy="56" rx="20" ry="4" fill={c.sky} opacity={0.2} />
       <Path
-        d="M14 18Q21 9 33 8"
+        d="M17 41 C0 40 2 24 13 29 C18 32 9 34 12 36"
+        stroke={rim}
+        strokeWidth={4}
         fill="none"
-        stroke={colors.shine}
-        strokeWidth={5}
         strokeLinecap="round"
       />
-      <Circle cx={41} cy={8.5} r={2.5} fill={colors.shine} />
-    </Svg>
-  );
-}
-
-export function StoneLock({ size }: { size: number }) {
-  const { colors } = useTheme();
-  return (
-    <Svg width={size} height={size} viewBox="0 0 36 36" accessible={false}>
+      <Path d="M10 39 Q21 27 42 34 L66 28 Q64 39 50 44 C44 62 14 61 10 39Z" fill={rim} />
       <Path
-        d="M10 17V12A8 8 0 0 1 26 12V17"
-        stroke={colors.textMuted}
-        strokeWidth={4.5}
-        fill="none"
+        d="M10 39 Q20 24 43 32 L64 28 Q69 28 65 33 L49 40 C43 56 12 54 10 39Z"
+        fill={lit ? c.clay : c.cold}
       />
-      <Rect x={4} y={14} width={28} height={20} rx={7} fill={colors.textMuted} />
       <Path
-        d="M9 20Q9 18 12 18H16"
-        stroke={colors.shine}
+        d="M15 37 Q24 29 41 34 L59 31"
+        stroke={lit ? c.lip : c.muted}
+        opacity={0.74}
         strokeWidth={2}
-        strokeLinecap="round"
         fill="none"
+        strokeLinecap="round"
       />
-      <Circle cx={18} cy={23} r={3.5} fill={colors.locked} />
-      <Path d="M18 23V28" stroke={colors.locked} strokeWidth={4} strokeLinecap="round" />
+      <Path d="M59 30 l3 -6" stroke={rim} strokeWidth={3} strokeLinecap="round" />
+      {lit && (
+        <>
+          <Path
+            d="M61 4 C61 10 52 15 54 22 C57 32 72 27 68 17 Q67 13 61 4Z"
+            fill={heroColors.flameOuter}
+          />
+          <Path d="M62 12 Q62 15 58 20 C54 28 68 29 65 21Z" fill={heroColors.flameMiddle} />
+          <Path d="M62 18 Q54 28 63 26 Q66 25 62 18Z" fill={heroColors.flameCore} />
+        </>
+      )}
     </Svg>
   );
-}
+});

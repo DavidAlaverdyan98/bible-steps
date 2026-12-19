@@ -31,7 +31,7 @@ icon and words too.
 | `primary` | `#1C7ED6` | `#4DABF7` | main buttons (Check, Continue), selection, focus ring |
 | `primaryEdge` | `#1864AB` | `#1C7ED6` | the 3D bottom edge of primary buttons |
 | `onPrimary` | `#FFFFFF` | `#0B1F33` | label on primary |
-| `primarySoft` | `#E7F5FF` | `#16304A` | selected option, current path row |
+| `primarySoft` | `#E7F5FF` | `#16304A` | selected option |
 | `primaryText` | `#1971C2` | `#74C0FC` | links and small blue text |
 | `success` | `#2F9E44` | `#51CF66` | right-answer button and sheet header |
 | `successEdge` | `#237A33` | `#2F9E44` | 3D edge |
@@ -83,7 +83,7 @@ wrap instead of cutting text.
 |---|---|---|---|
 | `display` | 40 / 48 | 900 | celebration numbers (+4, streak count) |
 | `title` | 28 / 36 | 800 | screen titles |
-| `heading` | 21 / 28 | 800 | card titles, level banners |
+| `heading` | 21 / 28 | 800 | card titles |
 | `prompt` | 20 / 28 | 700 | exercise prompts |
 | `button` | 19 / 24 | 800 | button labels (large text, so 3:1 applies) |
 | `body` | 16 / 24 | 400 | most text |
@@ -105,12 +105,12 @@ wrap instead of cutting text.
 
 Each level is one night. Follow the [lamp-lit road](sketches/S05-lamp-road.png) from the
 bottom up. The course header and tabs follow the theme. The sky, clay lamps, stars, sunrise,
-banner and warm sand road use the same night palette in both themes. The road curves smoothly
+banner and warm sand road use the same `roadColors` palette in both themes. The road curves smoothly
 through alternating points based on lesson count and available width.
 
 At the top of each level, show the level number, title and localized count of finished lessons
-(“2 lamps lit”). Under it, show the original line “Your path, lit one step at a time” and
-a “Psalm” link to the reader (D25). No quotation or reference numbers appear (R14).
+(“2 lamps lit”). Under it, show the original line “Your path, lit one step at a time” (“Քո ճանապարհը՝ լուսավորված քայլ առ քայլ” in Armenian) and
+a “Psalm” / “Սաղմոս” link to the reader (D25). No quotation or reference numbers appear (R14).
 The rising sun marks the next level. At the end of the course it marks the final level's finish.
 
 | State | Appearance and action |
@@ -218,7 +218,7 @@ lengths, and `hero-overview.png`).
 ## Icons
 
 Ionicons from `@expo/vector-icons`, filled style for the game feel. Streak: `flame`. Read the
-passage: `book`. Lesson states use `checkmark`, `star`, `play` and a custom SVG padlock. Practice: `barbell`.
+passage: `book`. Lesson states use clay lamps, the App lamp and a `play` cue for other open lessons. Practice: `barbell`.
 Friends: `people`. Challenge: `flag`. Settings: `settings`. No religious imagery drawn by AI. The
 app icon is designed with the hero (O1; the hero is decided, D36).
 
@@ -233,7 +233,7 @@ app icon is designed with the hero (O1; the hero is decided, D36).
 | `OptionCard` | answer option with radio semantics: role `radio`, checked state, label "<text>, option 2 of 4"; 3D; selected and right/wrong states |
 | `Tile` | match-pairs and put-in-order item: role `button`, selected state, a label that names its state in words (matched, right place, wrong place); 3D; shakes on a wrong pair (not with reduce motion) |
 | `RoadLamp` | done, current, unlocked and not yet open on the night scene |
-| `LevelBanner` | level title in the course colour |
+| `LevelBanner` | level number, title, lamps lit, original line and Psalm link on the night background |
 | `ProgressBar` | thick (16), rounded, in the course colour, spring fill with a shine; announces "3 of 7" |
 | `ProgressRing` | today's minutes against the goal (react-native-svg); turns `gold` when met |
 | `StreakChip` | flame + number; label "Streak: 5 days" |
@@ -279,4 +279,4 @@ Armenian specifics:
 - [ ] The hero's lines are real text, read by screen readers; the hero never hides content.
 - [ ] Touch targets at least 48 × 48.
 - [ ] Works in dark mode.
-- [ ] Locked items are announced as locked and can't be activated.
+- [ ] Unavailable lessons are announced as “not yet open” and can't be activated.

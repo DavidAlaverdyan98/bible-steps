@@ -23,12 +23,7 @@
     "goalMet": "Նպատակը կատարված է",
     "level": "Մակարդակ {{number, number}}",
     "stone": {
-      "done": "{{title}}, անցած է",
-      "current": "{{title}}, ընթացիկ դաս",
-      "unlocked": "{{title}}, բաց է",
-      "locked": "{{title}}, փակ է",
-      "milestone": "մակարդակի ավարտ",
-      "start": "Սկսել"
+      "milestone": "մակարդակի ավարտ"
     },
     "badge": {
       "draft": "Սևագիր",

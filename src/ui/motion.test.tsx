@@ -3,15 +3,18 @@ import { useRef } from 'react';
 import { AccessibilityInfo, Text as RNText, View, type HostInstance } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
+import { RoadLamp } from '@/features/home/RoadLamp';
+import { roadStops } from '@/features/home/roadGeometry';
+
 import { Confetti } from './Confetti';
 import { EmptyState } from './EmptyState';
 import { Hero } from './hero/Hero';
 import { HERO_MOODS } from './hero/moods';
-import { MilestoneStone, PathStone } from './PathStone';
+import { MilestoneStone } from './PathStone';
 import { PopIn } from './PopIn';
 import { Sheet } from './Sheet';
-import { sizes } from './tokens';
 import { StreakChip } from './StreakChip';
+import { roadSizes } from './tokens';
 
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
@@ -22,15 +25,28 @@ const reduceMotion = (on: boolean) => jest.mocked(useReducedMotion).mockReturnVa
 
 afterEach(() => reduceMotion(false));
 
-it('D37: reduced motion keeps the current stone readable and pressable at full size', async () => {
+it('D37: reduced motion keeps the current lamp readable and pressable at full size', async () => {
   reduceMotion(true);
   const onPress = jest.fn();
   await render(
-    <PathStone state="current" courseId="deeper-bible" title="Next" onPress={onPress} />,
+    <RoadLamp
+      state="current"
+      last={false}
+      stop={roadStops(1, 320, 88)[0]!}
+      number={1}
+      width={320}
+      height={88}
+      behind
+      ahead={false}
+      visible
+      mood="idle"
+      title="Next"
+      onPress={onPress}
+    />,
   );
-  const stone = screen.getByRole('button', { name: 'Next, current lesson' });
-  expect(stone).toHaveStyle({ width: sizes.pathStone, height: sizes.pathStone + sizes.stoneDepth });
-  await userEvent.press(stone);
+  const lamp = screen.getByRole('button', { name: 'Lesson 1, Next, current lesson' });
+  expect(lamp).toHaveStyle({ width: roadSizes.lamp, minHeight: roadSizes.lamp });
+  await userEvent.press(lamp);
   expect(onPress).toHaveBeenCalledTimes(1);
 });
 

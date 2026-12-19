@@ -23,12 +23,7 @@
     "goalMet": "Goal met",
     "level": "Level {{number, number}}",
     "stone": {
-      "done": "{{title}}, done",
-      "current": "{{title}}, current lesson",
-      "unlocked": "{{title}}, unlocked",
-      "locked": "{{title}}, locked",
-      "milestone": "end of level",
-      "start": "Start"
+      "milestone": "end of level"
     },
     "badge": {
       "draft": "Draft",

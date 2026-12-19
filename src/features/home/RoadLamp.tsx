@@ -1,14 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { formatNumber } from '@/i18n/format';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { formatNumber } from '@/i18n/format';
 import { Hero, type HeroMood } from '@/ui/hero/Hero';
 import { Pressable3D } from '@/ui/Pressable3D';
+import { ClayLamp } from '@/ui/StoneArtwork';
 import { Text } from '@/ui/Text';
 import { radius, roadColors as c, roadSizes, sizes, spacing } from '@/ui/tokens';
 
-import { ClayLamp, RoadSegment } from './RoadArtwork';
+import { RoadSegment } from './RoadArtwork';
 import type { RoadStop } from './roadGeometry';
 
 export type LampState = 'done' | 'current' | 'unlocked' | 'locked';
@@ -124,9 +125,9 @@ const styles = StyleSheet.create({
   action: { position: 'absolute', maxWidth: '100%', alignItems: 'center' },
   face: {
     minHeight: sizes.touchTarget,
-    minWidth: sizes.touchTarget,
+    minWidth: roadSizes.lamp + spacing.l,
     paddingVertical: spacing.xs,
-    paddingHorizontal: spacing.s,
+    paddingHorizontal: spacing.m,
     justifyContent: 'center',
   },
 });

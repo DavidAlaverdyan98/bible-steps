@@ -9,8 +9,8 @@ import type { HeroMood } from '@/ui/hero/Hero';
 import type { ScreenProps } from '@/ui/Screen';
 import { maxFontSizeMultiplier, roadSizes, sizes, spacing } from '@/ui/tokens';
 
-import { RoadLevel } from './RoadLevel';
 import { RoadLamp } from './RoadLamp';
+import { RoadLevel } from './RoadLevel';
 import { roadRows, type RoadRow } from './roadRows';
 
 export type CoursePathProps = {
@@ -58,20 +58,27 @@ export function CoursePath({
     },
     [],
   );
-  const target = rows.findIndex((r) => r.kind === 'lamp' && r.state === 'current');
+  const target = useMemo(
+    () => rows.findIndex((r) => r.kind === 'lamp' && r.state === 'current'),
+    [rows],
+  );
   const positioned = useRef(false);
   const tries = useRef(0);
+  const viewport = useRef(0);
   const position = () => {
-    if (positioned.current || target < initialRows) return;
+    if (positioned.current || target < 0) return;
     positioned.current = true;
-    list.current?.scrollToIndex({ index: target, animated: false, viewPosition: 0.65 });
+    list.current?.scrollToIndex({ index: target, animated: false, viewPosition: 0.8 });
   };
   return (
     <FlatList
       ref={list}
       data={rows}
       keyExtractor={keyOf}
-      onLayout={(event) => setMeasured(event.nativeEvent.layout.width)}
+      onLayout={({ nativeEvent: { layout } }) => {
+        viewport.current = layout.height;
+        setMeasured(layout.width);
+      }}
       ListHeaderComponent={<View style={styles.header}>{header}</View>}
       refreshing={refresh?.refreshing ?? false}
       onRefresh={refresh?.onRefresh}
@@ -79,15 +86,20 @@ export function CoursePath({
       windowSize={5}
       maxToRenderPerBatch={8}
       onViewableItemsChanged={visibility}
-      onContentSizeChange={position}
+      onContentSizeChange={(_, contentHeight) => {
+        if (viewport.current > 0 && contentHeight > viewport.current) position();
+      }}
       onScrollBeginDrag={() => {
         positioned.current = true;
       }}
-      onMomentumScrollEnd={position}
+
       onScrollToIndexFailed={({ index, averageItemLength }) => {
         // Headings wrap with language and font scale. Jump near the requested
         // row, then refine once its real offset has been measured.
-        list.current?.scrollToOffset({ offset: index * averageItemLength, animated: false });
+        list.current?.scrollToOffset({
+          offset: Math.max(0, index * averageItemLength - viewport.current / 2),
+          animated: false,
+        });
         if (++tries.current <= 3) positioned.current = false;
       }}
       renderItem={({ item: row }) =>
