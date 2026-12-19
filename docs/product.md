@@ -236,7 +236,7 @@ is finished, and reschedule every time the app opens.
 | Channel | Which lessons a build shows: `development`, `preview` or `production` (D27) |
 | Pack | A downloadable file with one level of one course in one language |
 | Hero | The app's friendly character, who guides and cheers (D36) |
-| Path | The lessons of a course shown on Home as stepping stones |
+| Path | The lessons of a course shown on Home and the course screen as a lamp-lit road |
 
 ## Full flow (reference)
 

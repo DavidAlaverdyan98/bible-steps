@@ -2,8 +2,7 @@
 
 ## Feel
 
-Bright, playful and game-like: bold colours, chunky buttons you want to press, a path of stepping
-stones, celebrations when you finish, and a friendly hero who cheers you on. The words stay kind:
+Bright, playful and game-like: bold colours, chunky buttons you want to press, a lamp-lit road, celebrations when you finish, and a friendly hero who cheers you on. The words stay kind:
 the game rewards effort and never shames (see "Words and tone"). The design must work just as well
 in Armenian (longer words, its own punctuation) as in English, on a cheap Android phone as on an
 iPhone.
@@ -18,7 +17,7 @@ leagues (D38).
 
 All colours live in `src/ui/tokens.ts`; components never use raw hex values. Two kinds of colour:
 
-- **Fills** (buttons, path stones, banners) carry only icons or large bold labels (19 px, weight 800
+- **Fills** (buttons and banners) carry only icons or large bold labels (19 px, weight 800
   or more): at least 3:1 contrast with their label.
 - **Text colours** for normal-size text: at least 4.5:1 on every background they are used on.
 
@@ -50,7 +49,7 @@ icon and words too.
 
 ### Course colours
 
-Each course has its own colour for its stones, banner and catalog card, so courses feel like
+Each course has its own colour for its course chip and catalog card, so courses feel like
 different worlds.
 
 | Course | Fill (light / dark) | Edge (light / dark) | Label on fill |
@@ -70,7 +69,7 @@ A new course adds a row here first (same contrast rules).
 | `surfaceAlt` | `#F3F6FC` | `#1F2940` | quiet blocks, tab bar |
 | `border` | `#E1E6EF` | `#2B3650` | card and option borders |
 | `edge` | `#CBD3E1` | `#3A4766` | 3D bottom edge of white cards, options and secondary buttons |
-| `locked` | `#E1E6EF` | `#2B3650` | locked path stones (with a `textMuted` lock icon) |
+| `locked` | `#E1E6EF` | `#2B3650` | unavailable controls |
 | `text` | `#1D2433` | `#EEF2FA` | main text |
 | `textMuted` | `#5A6275` | `#A7B0C3` | secondary text |
 
@@ -93,32 +92,38 @@ wrap instead of cutting text.
 
 ## Shape and depth: "chunky 3D"
 
-- Radius: 16 for buttons, cards and options; 24 for sheets; round for path stones and pills.
+- Radius: 16 for buttons, cards and options; 24 for sheets; round for pills.
 - **Buttons** have a 4 px bottom edge in their edge colour. Pressed, the button moves down 4 px and
   the edge disappears (100 ms). Disabled: `surfaceAlt` with `textMuted` label, no edge.
 - **Cards and options**: 2 px `border` plus a 4 px bottom edge in `edge`. A selected option gets a
   `primary` border, a `primarySoft` fill and a `primaryEdge` edge.
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48. Screen padding 16 (24 on tablets).
-- Touch targets at least 48 × 48; options at least 60 high; path stones 72 round.
+- Touch targets at least 48 × 48; options at least 60 high; lamps at least 48 square.
 - Content width at most 560 on tablets, centred.
 
 ## The lesson path (S05 and Home)
 
-Stones zigzag gently under each course-coloured level banner. Each stone has a round 72 dp
-face, a curved highlight near the top, a shaded lower rim and an 8 dp edge underneath. The
-face drops onto the edge in 100 ms when pressed. The touch area stays in place. With Reduce
-Motion on, the ring stays still and pressing changes opacity without moving the stone.
+Each level is one night. Follow the [lamp-lit road](sketches/S05-lamp-road.png) from the
+bottom up. The course header and tabs follow the theme. The sky, clay lamps, stars, sunrise,
+banner and warm sand road use the same night palette in both themes. The road curves smoothly
+through alternating points based on lesson count and available width.
+
+At the top of each level, show the level number, title and localized count of finished lessons
+(“2 lamps lit”). Under it, show the original line “Your path, lit one step at a time” and
+a “Psalm” link to the reader (D25). No quotation or reference numbers appear (R14).
+The rising sun marks the next level. At the end of the course it marks the final level's finish.
 
 | State | Appearance and action |
 |---|---|
-| Done | Course colour and checkmark. Tap to repeat the lesson (D9). |
-| Current | Course colour and star, a soft pulsing ring, the Start bubble and the hero alongside. This is the lesson Continue opens. |
-| Unlocked | Course colour and play icon. Tap to start. When lessons have been inserted, only the first unfinished open lesson is current (D41). |
-| Locked | Neutral `locked` face with an `edge` base and a rounded padlock with a keyhole. Disabled and announced as locked. |
+| Done | Lit clay lamp with a steady flame and warm pool of light. Tap for Repeat (D9). |
+| Current | App lamp hero with a warm halo and a chunky Start button. Both open Continue’s target. |
+| Unlocked | Numbered clay lamp with a play cue. Tap for Start (D41). |
+| Not yet open | Numbered, unlit clay lamp, disabled. No padlock. |
 
-The level's last stone is a 96 dp milestone. Once open, it adds a small gold trophy badge.
-Each button announces the lesson title, state and, where applicable, the end of the level.
-The component gallery shows all four states.
+The road lights up behind the learner. Only the visible current flame flickers, and only
+with motion enabled. Stars and glows are static. Each lamp announces its lesson number,
+title, state and any level ending. Allow 200% text, 48 dp targets, 4.5:1 text contrast and
+3:1 meaningful graphics. The gallery shows all four states and the sunrise.
 
 ## Motion
 
@@ -168,7 +173,7 @@ lengths, and `hero-overview.png`).
 - **Rules:** an original character; never a person from the Bible, a saint, an angel or Christ; no
   religious symbol as its body; not resembling any other app's mascot.
 - **Moods:** `idle`, `wave`, `happy`, `cheer`, `oops`, `thinking`, `reading`, `sleepy`. Motions:
-  `docs/hero/HERO-SPEC.md`. All moods blink every 3–6 s, except cheer and sleepy.
+  `docs/hero/HERO-SPEC.md`. Outside the road, all moods blink every 3–6 s, except cheer and sleepy.
 - **The flame is the streak:** an ember at 0 days, full from 100 (formula in D36), always at full
   brightness (no grace days, D71). One finished lesson or Practice a day grows it. Moods change it for a moment (cheer flares, oops dips and leans; sleepy
   stays small). Every change springs.
@@ -187,8 +192,8 @@ lengths, and `hero-overview.png`).
 |---|---|---|---|
 | First open | S01 Language | `wave` | "Hi! Let's learn the Bible together, a few minutes a day." |
 | Goal choice | S03 Daily goal | `happy` | "Pick what fits your day. You can change it later." |
-| Home, lesson waiting | next to the current stone | `idle` | — |
-| Home, goal met | next to the current stone | `happy` | "Goal met. See you tomorrow!" |
+| Home, lesson waiting | on the current road stop | `idle` | — |
+| Home, goal met | on the current road stop | `happy` | "Goal met. See you tomorrow!" |
 | Lesson intro | S06, small | `reading` | — |
 | Right answer | S08, small | `happy` | "You got it!" |
 | Wrong answer | S08, small | `oops` | "Close! Here's the answer." |
@@ -227,7 +232,7 @@ app icon is designed with the hero (O1; the hero is decided, D36).
 | `Card` | surface, radius 16, border + 3D edge, optional press feedback |
 | `OptionCard` | answer option with radio semantics: role `radio`, checked state, label "<text>, option 2 of 4"; 3D; selected and right/wrong states |
 | `Tile` | match-pairs and put-in-order item: role `button`, selected state, a label that names its state in words (matched, right place, wrong place); 3D; shakes on a wrong pair (not with reduce motion) |
-| `PathStone` | done, current, unlocked or locked, with a larger milestone variant at the end of each level |
+| `RoadLamp` | done, current, unlocked and not yet open on the night scene |
 | `LevelBanner` | level title in the course colour |
 | `ProgressBar` | thick (16), rounded, in the course colour, spring fill with a shine; announces "3 of 7" |
 | `ProgressRing` | today's minutes against the goal (react-native-svg); turns `gold` when met |

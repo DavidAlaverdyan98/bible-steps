@@ -716,7 +716,7 @@ adding sounds or the animated hero later changes that module only. Reduce motion
 effects switch are respected there.
 
 **D38 — Game mechanics in v1** · `DEFAULT` (Dec 8, 2026)
-In: the path of stepping stones, the daily goal, the streak (no grace days, D71), celebrations, the hero,
+In: the lamp-lit road (S05, replaces stepping stones with David’s approval), the daily goal, the streak (no grace days, D71), celebrations, the hero,
 sounds, a "Three in a row!" banner inside a lesson (nothing saved), cooperative challenges. Out:
 hearts or lives, gems, coins or a shop, leagues or rankings, and anything that punishes mistakes or
 compares people. Adding one of these needs a new decision.

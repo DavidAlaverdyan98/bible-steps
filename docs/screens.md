@@ -53,6 +53,7 @@ one of these screens, open its picture.
 | S01 | [S01-language.png](sketches/S01-language.png) |
 | S03 | [S03-daily-goal.png](sketches/S03-daily-goal.png) |
 | S04 | [S04-home.png](sketches/S04-home.png) |
+| S05 | [Lamp-lit road](sketches/S05-lamp-road.png) |
 | S06 | [S06-lesson-intro.png](sketches/S06-lesson-intro.png) |
 | S07 | [S07-exercise.png](sketches/S07-exercise.png) |
 | S08 | [S08-feedback.png](sketches/S08-feedback.png) |
@@ -122,15 +123,18 @@ done once a goal is chosen.
 - Step 3: "Practice · 12 due" button when items are due (R20 shows today's count only); the
   suggested course (R9) and the per-course split as a hint (D14).
 - Step 4: a small card for an active challenge (group progress).
-- Below: the path (S05) of the current course, with the hero standing next to the current stone.
+- Below: the path (S05) of the current course, with the hero at the current lesson.
 - States: first day; mid-course; goal met; every lesson done ("You've finished every lesson for now.
   New ones are coming."); offline (no visible change except the sync note from Step 2).
 
-**S05 Course path (R4).** A level banner in the course colour ("Level 1 · The life of Jesus"), then
-the lessons as round stepping stones winding down the screen (`docs/design.md`, "The path"): done
-(check), current (pulsing, with a "Start" bubble showing the lesson title), locked (lock icon, not
-tappable, read as "Locked"). Tapping a stone opens a small card with the lesson title, the passage
-label and Start (or Repeat for a done lesson, D9).
+**S05 Course path (R4, D38).** Home and the course screen share one scrolling night road.
+Lessons progress upward to a sunrise, followed by the next level. Start near the current lamp.
+The level banner shows the title and lamps lit. Below it, show the original line and a Psalm link
+that opens the same reader used by lessons (R14, D25). Keep the header and tabs themed.
+
+Finished lamps offer Repeat. The current hero and Start open the next lesson. Other open lessons
+offer Start, and numbered unavailable lamps cannot be pressed (D9, D41). Unavailable packs keep
+their download message. See the S05 section in the design guide for artwork and accessibility.
 
 ## Lesson player
 
