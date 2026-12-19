@@ -25,6 +25,8 @@ export type ScreenProps = {
   footer?: ReactNode;
   /** With `scroll`: pull down to refresh (Home syncs). */
   refresh?: { refreshing: boolean; onRefresh: () => void };
+  /** A scene colour instead of the theme's background (the road, S05). */
+  background?: string;
 };
 
 /** Every screen: safe area, background, padding, at most 560 wide on tablets, keyboard-aware. */
@@ -35,6 +37,7 @@ export function Screen({
   scroll = false,
   footer,
   refresh,
+  background,
 }: ScreenProps) {
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
@@ -44,7 +47,7 @@ export function Screen({
   return (
     <SafeAreaView
       edges={aboveTabs ? ['top', 'left', 'right'] : ['top', 'left', 'right', 'bottom']}
-      style={[styles.fill, { backgroundColor: colors.background }]}
+      style={[styles.fill, { backgroundColor: background ?? colors.background }]}
     >
       <KeyboardAvoidingView
         style={styles.fill}

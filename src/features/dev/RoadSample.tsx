@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
-import { maxFontSizeMultiplier, roadSizes, sizes } from '@/ui/tokens';
+import { courseColors, maxFontSizeMultiplier, roadColors, roadSizes, sizes } from '@/ui/tokens';
 import { roadStops } from '../home/roadGeometry';
 import { RoadLamp } from '../home/RoadLamp';
 import { RoadLevel } from '../home/RoadLevel';
+import { RoadTop } from '../home/RoadTop';
 
 const states = ['done', 'current', 'unlocked', 'locked'] as const;
 
@@ -22,12 +23,20 @@ export function RoadSample() {
     level: 1,
     next: 2,
     lit: 1,
+    total: 4,
     waiting: false,
     complete: false,
     title: t('dev.sampleLevel'),
   } as const;
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+      <View style={{ backgroundColor: roadColors.sky }}>
+        <RoadTop
+          course={{ title: t('dev.sampleCourse'), color: courseColors.dark['simple-bible'].fill }}
+          streak={7}
+          onSwitchCourse={() => {}}
+        />
+      </View>
       <RoadLevel row={level} />
       {states
         .map((state, index) => (
@@ -49,7 +58,7 @@ export function RoadSample() {
         ))
         .reverse()}
       <RoadLevel row={{ ...level, lit: 4, complete: true, next: undefined }} />
-      <RoadLevel row={{ ...level, level: 2, lit: 0, waiting: true }} />
+      <RoadLevel row={{ ...level, level: 2, lit: 0, total: 0, waiting: true }} />
     </View>
   );
 }

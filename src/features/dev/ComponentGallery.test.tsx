@@ -64,11 +64,13 @@ describe('ComponentGallery (S25)', () => {
     ).toBeOnTheScreen();
   });
 
-  it('R4: shows all four lamp states, a sunrise and a waiting level', async () => {
+  it('R4: shows the road pills, all four lamp states, a sunrise and a waiting level', async () => {
     await render(<ComponentGallery theme="dark" onThemeChange={() => {}} />);
     const title = i18n.t('dev.sampleLesson');
-    expect(screen.getByText('1 lamp lit')).toBeOnTheScreen();
-    expect(screen.getByText('4 lamps lit')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Simple Bible. Switch course' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('Streak: 7 days')).toBeOnTheScreen();
+    expect(screen.getByText('1 of 4 lamps lit')).toBeOnTheScreen();
+    expect(screen.getByText('4 of 4 lamps lit')).toBeOnTheScreen();
     expect(screen.getByText(i18n.t('path.notDownloaded'))).toBeOnTheScreen();
     for (const [index, state] of (['done', 'current', 'unlocked', 'locked'] as const).entries()) {
       const button = screen.getByRole('button', {

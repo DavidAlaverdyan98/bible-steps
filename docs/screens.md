@@ -135,7 +135,8 @@ Show the current road with finished levels below. Keep later roads hidden. Retur
 S16, play the sunrise once, reveal the next road, move the single marker to its top and
 scroll to its first lesson. With reduced motion show it immediately and jump there.
 On open or course switch, centre the last unlocked lesson. Respect manual scrolling.
-The banner shows only the level number, title and lamps lit (R14). Keep the header themed.
+No header bar: the course and streak are pills on the scene. The level card shows only the
+level number, title, "N of M lamps lit" and a gold bar (R14).
 The night footer blends into the road. Learn shows gold steps and a bold label. On other
 tabs the same footer highlights the selected icon and label in gold.
 

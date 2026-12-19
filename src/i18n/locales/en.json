@@ -91,6 +91,7 @@
   },
   "dev": {
     "title": "Component gallery",
+    "sampleCourse": "Simple Bible",
     "theme": "Theme",
     "themeSystem": "Phone",
     "themeLight": "Light",
@@ -348,6 +349,8 @@
   "path": {
     "lit_one": "{{count, number}} lamp lit",
     "lit_other": "{{count, number}} lamps lit",
+    "litOf_one": "{{count, number}} of {{total, number}} lamps lit",
+    "litOf_other": "{{count, number}} of {{total, number}} lamps lit",
     "finish": "Level {{number, number}} finish",
     "done": "Lesson {{number, number}}, {{title}}, done",
     "current": "Lesson {{number, number}}, {{title}}, current lesson",

@@ -1,57 +1,80 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-
+import { ProgressBar } from './ProgressBar';
 import { Text } from './Text';
-import { borderWidth, radius, roadColors as c, spacing } from './tokens';
+import { borderWidth, radius, roadColors as c, roadSizes, spacing } from './tokens';
 
-export type LevelBannerProps = { level: number; title: string; lit: number };
+export type LevelBannerProps = { level: number; title: string; lit: number; total: number };
 
-export function LevelBanner({ level, title, lit }: LevelBannerProps) {
+/** S05: the level card over the scene: number, title, lamps lit and a gold bar (R14). */
+export function LevelBanner({ level, title, lit, total }: LevelBannerProps) {
   const { t } = useTranslation();
   const label = t('ui.level', { number: level });
   return (
-    <View style={styles.night}>
-      <View style={styles.banner}>
-        <View
-          accessible
-          accessibilityRole="header"
-          accessibilityLabel={`${label} · ${title}`}
-          style={styles.title}
-        >
-          <Text variant="caption" color={{ value: c.muted }}>
-            {label}
-          </Text>
-          <Text variant="button" color={{ value: c.text }}>
-            {title}
+    <View style={styles.scene}>
+      <View style={styles.card}>
+        <View style={styles.top}>
+          <View
+            accessible
+            accessibilityRole="header"
+            accessibilityLabel={`${label} · ${title}`}
+            style={styles.title}
+          >
+            <Text variant="caption" color={{ value: c.muted }} style={styles.caps}>
+              {label}
+            </Text>
+            <Text variant="button" color={{ value: c.text }}>
+              {title}
+            </Text>
+          </View>
+          <Text variant="label" color={{ value: c.gold }}>
+            {total > 0 ? t('path.litOf', { count: lit, total }) : t('path.lit', { count: lit })}
           </Text>
         </View>
-        <Text variant="label" color={{ value: c.gold }}>
-          {t('path.lit', { count: lit })}
-        </Text>
+        {total > 0 ? (
+          // The words above already say it; the bar is only a picture of them.
+          <View
+            style={styles.bar}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            <ProgressBar
+              done={lit}
+              total={total}
+              height={roadSizes.bar}
+              colors={{ fill: c.gold, track: c.barTrack }}
+            />
+          </View>
+        ) : null}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  night: {
+  scene: {
     backgroundColor: c.sky,
     paddingHorizontal: spacing.l,
     paddingTop: spacing.l,
     alignSelf: 'stretch',
   },
-  banner: {
+  card: {
     borderRadius: radius.m,
     borderWidth: borderWidth.thin,
     borderColor: c.border,
-    backgroundColor: c.panel,
-    padding: spacing.m,
+    backgroundColor: c.glass,
+    padding: spacing.l,
+    gap: spacing.m,
+  },
+  top: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'space-between',
     gap: spacing.s,
   },
   title: { flexGrow: 1, flexBasis: '55%' },
+  caps: { textTransform: 'uppercase', letterSpacing: 1 },
+  bar: { flexDirection: 'row' },
 });

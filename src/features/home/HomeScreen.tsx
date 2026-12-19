@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getCourses } from '@/content/loader';
 import { now } from '@/lib/clock';
@@ -25,14 +24,14 @@ import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import type { HeroMood } from '@/ui/hero/Hero';
 import { Screen } from '@/ui/Screen';
-import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
-import { useTheme } from '@/ui/theme';
-import { courseColorId, radius, sizes, spacing } from '@/ui/tokens';
+import { ThemeOverride, useTheme } from '@/ui/theme';
+import { courseColorId, roadColors } from '@/ui/tokens';
 
 import { LocalSaveWarning } from '../lesson/LocalSaveWarning';
 import { CoursePath } from './CoursePath';
 import { CourseSwitcher } from './CourseSwitcher';
+import { RoadTop } from './RoadTop';
 import { StoneSheet } from './StoneSheet';
 import { TodayCard } from './TodayCard';
 
@@ -95,78 +94,65 @@ export function HomeScreen({
 
   return (
     <>
-      <Screen fullBleed aboveTabs>
-        <View style={styles.top}>
-          {course ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('home.switchCourse', { course: title })}
-              onPress={() => setSwitching(true)}
-              style={({ pressed }) => [
-                styles.chip,
-                { backgroundColor: color.fill },
-                pressed && styles.pressed,
-              ]}
-            >
-              <Text variant="button" color={{ value: color.label }}>
-                {title}
-              </Text>
-            </Pressable>
-          ) : (
-            <View />
-          )}
-          <StreakChip days={streak.current} />
-        </View>
-        <CoursePath
-          key={courseId}
-          course={course}
-          lang={lang}
-          lessons={lessons}
-          onStone={setStone}
-          onOpen={open}
-          heroMood={heroMood}
-          refresh={refresh}
-          header={
-            <>
-              <LocalSaveWarning />
-              <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
-              {share !== undefined ? (
-                <Text color="textMuted" align="center">
-                  {t('home.split', { count: share, course: title })}
-                </Text>
-              ) : null}
-              {courseId === null ? (
-                <Card>
-                  <Text align="center">{t('home.noCourse')}</Text>
-                  <Button label={t('home.seeCourses')} onPress={onOpenCourses} fullWidth />
-                </Card>
-              ) : next ? (
-                <Button
-                  label={t('home.continue', { title: next.title })}
-                  onPress={() => open(next.id)}
-                  fullWidth
-                />
-              ) : (
-                <Card>
-                  {/* No lessons at all (production before any is approved) is not "all done". */}
-                  <Text align="center">
-                    {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
+      {/* S05 is a night scene for now, so the cards on it use the dark theme too. */}
+      <ThemeOverride scheme="dark">
+        <Screen fullBleed aboveTabs background={roadColors.sky}>
+          <RoadTop
+            course={course ? { title, color: color.fill } : null}
+            streak={streak.current}
+            onSwitchCourse={() => setSwitching(true)}
+          />
+          <CoursePath
+            key={courseId}
+            course={course}
+            lang={lang}
+            lessons={lessons}
+            onStone={setStone}
+            onOpen={open}
+            heroMood={heroMood}
+            refresh={refresh}
+            header={
+              <>
+                <LocalSaveWarning />
+                <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
+                {share !== undefined ? (
+                  <Text color="textMuted" align="center">
+                    {t('home.split', { count: share, course: title })}
                   </Text>
-                </Card>
-              )}
-              {due > 0 ? (
-                <Button
-                  label={t('home.practice', { count: due })}
-                  icon="barbell-outline"
-                  variant="secondary"
-                  onPress={onOpenPractice}
-                  fullWidth
-                />
-              ) : null}
-            </>
-          }
-        />
-      </Screen>
+                ) : null}
+                {courseId === null ? (
+                  <Card>
+                    <Text align="center">{t('home.noCourse')}</Text>
+                    <Button label={t('home.seeCourses')} onPress={onOpenCourses} fullWidth />
+                  </Card>
+                ) : next ? (
+                  <Button
+                    label={t('home.continue', { title: next.title })}
+                    onPress={() => open(next.id)}
+                    fullWidth
+                  />
+                ) : (
+                  <Card>
+                    {/* No lessons at all (production before any is approved) is not "all done". */}
+                    <Text align="center">
+                      {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
+                    </Text>
+                  </Card>
+                )}
+                {due > 0 ? (
+                  <Button
+                    label={t('home.practice', { count: due })}
+                    icon="barbell-outline"
+                    variant="secondary"
+                    onPress={onOpenPractice}
+                    fullWidth
+                  />
+                ) : null}
+              </>
+            }
+          />
+        </Screen>
+      </ThemeOverride>
       <StoneSheet stone={stone} onStart={open} onClose={() => setStone(null)} />
       <CourseSwitcher
         visible={switching}
@@ -185,23 +171,3 @@ export function HomeScreen({
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  top: {
-    paddingHorizontal: spacing.l,
-    paddingTop: spacing.s,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.s,
-  },
-  chip: {
-    flexShrink: 1,
-    borderRadius: radius.round,
-    paddingHorizontal: spacing.l,
-    paddingVertical: spacing.s,
-    minHeight: sizes.touchTarget,
-    justifyContent: 'center',
-  },
-  pressed: { opacity: 0.8 },
-});

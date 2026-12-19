@@ -12,6 +12,8 @@ export type RoadHeading = {
   level: number;
   title: string;
   lit: number;
+  /** Lessons in the level (0 while its pack is not downloaded). */
+  total: number;
   next: number | undefined;
   complete: boolean;
   waiting: boolean;
@@ -89,6 +91,7 @@ export function roadRows(
       level,
       title: titles.get(level) ?? '',
       lit,
+      total: group.length,
       next: levels[index + 1],
       complete: group.length > 0 && lit === group.length,
       waiting: !group.length,

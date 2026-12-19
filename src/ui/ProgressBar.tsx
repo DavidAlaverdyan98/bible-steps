@@ -12,14 +12,31 @@ import Animated, {
 import { useTheme } from './theme';
 import { radius, sizes, springs, type CourseColorId } from './tokens';
 
-export type ProgressBarProps = { done: number; total: number; courseId?: CourseColorId };
+export type ProgressBarProps = {
+  done: number;
+  total: number;
+  courseId?: CourseColorId;
+  /** Fixed scene colours (the road's level card): fill and track instead of the theme's. */
+  colors?: { fill: string; track: string };
+  /** Read in place of "3 of 7". */
+  accessibilityLabel?: string;
+  /** Thinner than the default bar (`sizes.progressBar`). */
+  height?: number;
+};
 
 /** A thick rounded bar that springs forward; read as "3 of 7". */
-export function ProgressBar({ done, total, courseId }: ProgressBarProps) {
+export function ProgressBar({
+  done,
+  total,
+  courseId,
+  colors,
+  accessibilityLabel,
+  height,
+}: ProgressBarProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const reduceMotion = useReducedMotion();
-  const fillColor = courseId ? theme.course(courseId).fill : theme.colors.primary;
+  const fillColor = colors?.fill ?? (courseId ? theme.course(courseId).fill : theme.colors.primary);
   const fraction = total > 0 ? Math.min(1, Math.max(0, done / total)) : 0;
   const progress = useSharedValue(fraction);
 
@@ -35,11 +52,22 @@ export function ProgressBar({ done, total, courseId }: ProgressBarProps) {
     <View
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel={t('ui.progress', { done, total })}
+      accessibilityLabel={accessibilityLabel ?? t('ui.progress', { done, total })}
       accessibilityValue={{ min: 0, max: total, now: done }}
-      style={[styles.track, { backgroundColor: theme.colors.border }]}
+      style={[
+        styles.track,
+        { backgroundColor: colors?.track ?? theme.colors.border },
+        height !== undefined && { height },
+      ]}
     >
-      <Animated.View style={[styles.fill, { backgroundColor: fillColor }, fillStyle]}>
+      <Animated.View
+        style={[
+          styles.fill,
+          { backgroundColor: fillColor },
+          height !== undefined && { minWidth: height },
+          fillStyle,
+        ]}
+      >
         <View style={[styles.shine, { backgroundColor: theme.colors.shine }]} />
       </Animated.View>
     </View>

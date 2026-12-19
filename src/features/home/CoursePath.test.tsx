@@ -34,7 +34,7 @@ it('R4: future roads stay hidden and the light stops at the current lamp', () =>
     88,
   );
   expect(rows).toMatchObject([
-    { kind: 'level', level: 1, next: 2, lit: 1 },
+    { kind: 'level', level: 1, next: 2, lit: 1, total: 3 },
     { number: 3, behind: false, ahead: false, last: true },
     { number: 2, behind: true, ahead: false },
     { number: 1, behind: true, ahead: true },

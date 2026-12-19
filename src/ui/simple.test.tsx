@@ -80,7 +80,7 @@ describe('StreakChip', () => {
 
 describe('LevelBanner', () => {
   it('is a heading with the level number and title', async () => {
-    await render(<LevelBanner lit={2} level={1} title="The life of Jesus" />);
+    await render(<LevelBanner lit={2} total={7} level={1} title="The life of Jesus" />);
     expect(screen.getByRole('header', { name: 'Level 1 · The life of Jesus' })).toBeOnTheScreen();
   });
 });

@@ -23,7 +23,7 @@ export function RoadLevel({
   const { t } = useTranslation();
   return (
     <View style={styles.level}>
-      <LevelBanner level={row.level} title={row.title} lit={row.lit} />
+      <LevelBanner level={row.level} title={row.title} lit={row.lit} total={row.total} />
       {!marker ? null : row.waiting ? (
         <Text align="center" style={styles.note} color={{ value: c.muted }}>
           {t('path.notDownloaded')}

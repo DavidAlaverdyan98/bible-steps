@@ -117,8 +117,15 @@ bottom up. The course header follows the theme. The sky, clay lamps, stars, sunr
 banner and warm sand road use the same `roadColors` palette in both themes. The road curves smoothly
 through alternating points based on lesson count and available width.
 
-At the top of each level, show the level number, title and localized count of finished lessons
-(“2 lamps lit”). These are the only contents of the banner (R14).
+There is no separate header bar ([S05 top](sketches/S05-road-night.png)). The course and the
+streak are chunky rounded pills (`RoadPill`: panel fill, 3D edge, 48 dp) on the scene: the course
+pill has its colour dot, title and a chevron and opens the course switcher; the streak pill shows
+the flame and number and reads "Streak: 7 days".
+
+At the top of each level, a see-through level card shows "LEVEL 1", the title, the localized
+count "2 of 7 lamps lit" and a gold progress bar (hidden from screen readers, because the words say
+it). These are the only contents of the card (R14). A level whose pack isn't downloaded yet has no
+bar and says "0 lamps lit".
 Only the current and completed roads are visible. On first level completion the sun rises
 when the learner returns, the next road fades in and the marker moves to the new top.
 Scroll to the first new lamp. With reduced motion reveal and jump instantly. A missing pack
@@ -248,8 +255,9 @@ app icon is designed with the hero (O1; the hero is decided, D36).
 | `OptionCard` | answer option with radio semantics: role `radio`, checked state, label "<text>, option 2 of 4"; 3D; selected and right/wrong states |
 | `Tile` | match-pairs and put-in-order item: role `button`, selected state, a label that names its state in words (matched, right place, wrong place); 3D; shakes on a wrong pair (not with reduce motion) |
 | `RoadLamp` | done, current, unlocked and not yet open on the night scene |
-| `LevelBanner` | level number, title, lamps lit on the night background |
-| `ProgressBar` | thick (16), rounded, in the course colour, spring fill with a shine; announces "3 of 7" |
+| `LevelBanner` | the level card: level number, title, "N of M lamps lit", gold bar |
+| `RoadPill` | chunky pill on the road scene (course, streak); a button only with `onPress` |
+| `ProgressBar` | thick (16), rounded, in the course colour (or fixed scene colours and a thinner height), spring fill with a shine; announces "3 of 7" |
 | `ProgressRing` | today's minutes against the goal (react-native-svg); turns `gold` when met |
 | `StreakChip` | flame + number; label "Streak: 5 days" |
 | `Badge` | small pill: Draft, Not translated yet, Locked |

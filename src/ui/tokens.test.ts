@@ -72,6 +72,11 @@ describe('S05: permanent night palette', () => {
         expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
       }
     }
+    // The streak pill and the level card (its see-through panel lies between panel and sky).
+    for (const bg of [road.sky, road.panel]) {
+      expect(contrastRatio(road.streak, bg)).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrastRatio(road.gold, road.barTrack)).toBeGreaterThanOrEqual(3);
     expect(contrastRatio(road.text, road.action)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(road.cold, road.trail)).toBeGreaterThanOrEqual(3);
     expect(contrastRatio(road.base, road.sand)).toBeGreaterThanOrEqual(3);

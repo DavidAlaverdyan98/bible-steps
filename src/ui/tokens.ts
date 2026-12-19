@@ -263,7 +263,15 @@ export const roadColors = {
   tabMuted: '#94A9CC',
   tabActive: dark.gold,
   panel: '#1C2E4A',
+  /** The level card: `panel`, a little see-through over the scene (text checked on panel and sky). */
+  glass: 'rgba(28, 46, 74, 0.86)',
+  /** The 3D bottom edge of the course and streak pills. */
+  pillEdge: '#0B1626',
   border: '#354D70',
+  /** The level card's progress track; the fill is `gold`. */
+  barTrack: '#2E4466',
+  /** The streak number and flame in the streak pill. */
+  streak: '#FFA94D',
   text: '#F7FAFF',
   muted: '#C1D0E9',
   star: '#E0ECFF',
@@ -291,4 +299,8 @@ export const roadSizes = {
   sunrise: 92,
   track: 40,
   rim: 4,
+  /** The course colour dot in the course pill. */
+  dot: 12,
+  /** The level card's progress bar. */
+  bar: 10,
 } as const;

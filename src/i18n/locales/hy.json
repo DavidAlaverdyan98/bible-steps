@@ -91,6 +91,7 @@
   },
   "dev": {
     "title": "Բաղադրիչների ցուցադրություն",
+    "sampleCourse": "Պարզ Աստվածաշունչ",
     "theme": "Թեմա",
     "themeSystem": "Հեռախոսի",
     "themeLight": "Լուսավոր",
@@ -348,6 +349,8 @@
   "path": {
     "lit_one": "Վառված է {{count, number}} ճրագ",
     "lit_other": "Վառված է {{count, number}} ճրագ",
+    "litOf_one": "Վառված է {{total, number}} ճրագից {{count, number}}-ը",
+    "litOf_other": "Վառված է {{total, number}} ճրագից {{count, number}}-ը",
     "finish": "Մակարդակ {{number, number}}․ ավարտ",
     "done": "Դաս {{number, number}}, {{title}}, անցած է",
     "current": "Դաս {{number, number}}, {{title}}, ընթացիկ դաս",
