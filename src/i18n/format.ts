@@ -18,6 +18,17 @@ export function formatLongDate(date: LocalDate, lang: Lang): string {
   );
 }
 
+/** A month and year, e.g. "December 2026" (Me, "Learning since", D86). */
+export function formatMonthYear(date: LocalDate, lang: Lang): string {
+  const [y, m] = date.split('-').map(Number);
+  const utc = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, 1));
+  return new Intl.DateTimeFormat(localeFor(lang), {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(utc);
+}
+
 /** A time of day given as HH:MM, e.g. "7:00 PM" or "19:00" (reminders). */
 export function formatTime(time: string, lang: Lang): string {
   const m = /^(\d{2}):(\d{2})$/.exec(time);

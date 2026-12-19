@@ -77,7 +77,7 @@ one of these screens, open its picture.
 | S07 | Exercise | inside the lesson route | 1 (2 types), 3 (5 types) |
 | S08 | Feedback | sheet over S07 | 1 |
 | S09 | Lesson complete | inside the lesson route | 1 |
-| S10 | Me and settings | `(tabs)/me` | 1, grows in 2, 3 and 5 |
+| S10 | Me and settings | `(tabs)/me`, `settings` (D87) | 1, grows in 2, 3 and 5 |
 | S11 | Sign up and consent | `sign-up` | 2 |
 | S12 | (merged into S11) | — | — |
 | S13 | Account | `account` | 2 |
@@ -185,7 +185,10 @@ simple certificate card that can be shared as an image, and suggestions of other
 
 ## Me and settings
 
-**S10 Me and settings.** Grows by step:
+**S10 Me and settings (D86, D87).** Me ([night](sketches/S10-me-night.png),
+[day](sketches/S10-me-day.png)): profile row, streak card with this week's lamps (Monday first),
+lessons / minutes / best streak tiles, My courses, and quick rows for Daily goal, Reminders and
+Language plus "All settings". The gear opens Settings, which holds every item below. Grows by step:
 - Step 1: app language (instant switch), daily goal, Send feedback (opens the feedback form URL if
   set), About (version, content channel), Reset progress (development and preview builds only; two
   confirmations).

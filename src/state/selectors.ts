@@ -48,13 +48,13 @@ export function minutesOn(
 }
 
 /** D2, R29: a fresh reply defines today even when the phone clock or zone differs. */
-function useProgressDay() {
+export function useProgressDay() {
   const snapshot = useServer((s) => s.snapshot);
   const at = useServer((s) => s.lastSyncAt);
   return useToday(snapshot, at);
 }
 
-function usePreviewResults() {
+export function usePreviewResults() {
   const results = useMyResults();
   const snapshot = useServer((s) => s.snapshot);
   const at = useServer((s) => s.lastSyncAt);

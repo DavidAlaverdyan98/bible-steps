@@ -19,8 +19,11 @@ import { useNotificationPermission } from './useNotificationPermission';
 
 const TIMES = reminderTimeOptions();
 
-/** S10, Step 3 (R21): Reminders on or off, and their time (default 19:00). */
-export function ReminderSettings() {
+/**
+ * S10, Step 3 (R21): Reminders on or off, and their time (default 19:00). `inline` lists the times
+ * right here (inside Me's Reminders sheet) instead of in a sheet of their own.
+ */
+export function ReminderSettings({ inline = false }: { inline?: boolean }) {
   const { t } = useTranslation();
   const lang = useContentLanguage();
   const reminders = useSettings((s) => s.reminders);
@@ -38,6 +41,20 @@ export function ReminderSettings() {
       if (allowed) useSettings.getState().setRemindersEnabled(true);
     });
   };
+  const times = (current: string) =>
+    TIMES.map((time, i) => (
+      <OptionCard
+        key={time}
+        text={formatTime(time, lang)}
+        position={i + 1}
+        total={TIMES.length}
+        state={time === current ? 'selected' : 'idle'}
+        onPress={() => {
+          useSettings.getState().setReminderTime(time);
+          setChoosing(false);
+        }}
+      />
+    ));
   const openSettings = () => {
     Linking.openSettings().catch(() => log.warn('The phone settings could not be opened'));
   };
@@ -57,7 +74,17 @@ export function ReminderSettings() {
           <Button label={t('me.openSettings')} variant="ghost" onPress={openSettings} />
         </View>
       ) : null}
-      {reminders.enabled && permission !== 'denied' ? (
+      {reminders.enabled && permission !== 'denied' && inline ? (
+        <View
+          accessibilityRole="radiogroup"
+          accessibilityLabel={t('me.reminderTime')}
+          style={styles.list}
+        >
+          <Text variant="label">{t('me.reminderTime')}</Text>
+          {times(reminders.time)}
+        </View>
+      ) : null}
+      {reminders.enabled && permission !== 'denied' && !inline ? (
         <ListItem
           title={t('me.reminderTime')}
           subtitle={formatTime(reminders.time, lang)}
@@ -74,19 +101,7 @@ export function ReminderSettings() {
           accessibilityLabel={t('me.reminderTime')}
           style={styles.list}
         >
-          {TIMES.map((time, i) => (
-            <OptionCard
-              key={time}
-              text={formatTime(time, lang)}
-              position={i + 1}
-              total={TIMES.length}
-              state={time === reminders.time ? 'selected' : 'idle'}
-              onPress={() => {
-                useSettings.getState().setReminderTime(time);
-                setChoosing(false);
-              }}
-            />
-          ))}
+          {times(reminders.time)}
         </View>
         <Button
           ref={closeRef}

@@ -5,14 +5,19 @@ import { Text } from './Text';
 import { useTheme } from './theme';
 import { sizes, spacing } from './tokens';
 
-type Base = { title: string; subtitle?: string };
+type Base = {
+  title: string;
+  subtitle?: string;
+  /** A short current value at the end of the row, e.g. "10 min" (Me's quick settings). */
+  value?: string;
+};
 export type ListItemProps =
   | (Base & { onPress: () => void; toggle?: never })
   | (Base & { toggle: { value: boolean; onChange: (value: boolean) => void }; onPress?: never })
   | (Base & { onPress?: never; toggle?: never });
 
 /** A settings row: title, optional subtitle, and a chevron (button) or a switch. */
-export function ListItem({ title, subtitle, onPress, toggle }: ListItemProps) {
+export function ListItem({ title, subtitle, value, onPress, toggle }: ListItemProps) {
   const { colors } = useTheme();
   const text = (
     <View style={styles.text}>
@@ -44,11 +49,16 @@ export function ListItem({ title, subtitle, onPress, toggle }: ListItemProps) {
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
+        accessibilityLabel={[title, value, subtitle].filter(Boolean).join(', ')}
         onPress={onPress}
         style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.surfaceAlt }]}
       >
         {text}
+        {value ? (
+          <Text variant="label" color="textMuted" style={styles.value}>
+            {value}
+          </Text>
+        ) : null}
         <Ionicons name="chevron-forward" size={sizes.icon} color={colors.textMuted} />
       </Pressable>
     );
@@ -66,4 +76,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xs,
   },
   text: { flex: 1, gap: spacing.xs / 2 },
+  value: { flexShrink: 1, textAlign: 'right' },
 });

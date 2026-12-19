@@ -95,6 +95,15 @@ export const ServerStateSchema = z.object({
   ),
   /** R20: items due today on the server; missing before Step 3. */
   reviewDueToday: z.int().nonnegative().optional(),
+  /** D86: all-time totals for Me; missing from a server before D86. */
+  totals: z
+    .object({
+      lessons: z.int().nonnegative(),
+      minutes: z.number().nonnegative(),
+      bestStreak: z.int().nonnegative(),
+      firstDay: LocalDateSchema.nullable(),
+    })
+    .optional(),
 });
 export type ServerState = z.infer<typeof ServerStateSchema>;
 

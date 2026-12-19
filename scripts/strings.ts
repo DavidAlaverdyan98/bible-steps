@@ -41,6 +41,7 @@ export const NUMBER_PLACEHOLDERS = [
 export const SAME_IN_BOTH = [
   'common.languageName.en',
   'lesson.placed',
+  'me.courseValue',
   'milestone.certificateBrand',
   'milestone.levelOf',
   'reminders.title',

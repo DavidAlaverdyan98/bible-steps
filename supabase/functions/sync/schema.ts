@@ -125,6 +125,8 @@ export type SyncResponse = {
       currentLessonId: string;
       completedLessonIds: string[];
     }[];
+    /** D86: all-time totals for Me: different lessons finished, official minutes, best streak, first day. */
+    totals: { lessons: number; minutes: number; bestStreak: number; firstDay: string | null };
     /** R20: items due today in active courses, never the queue's total. */
     reviewDueToday: number;
     /** Step 4 (D78): the user's challenges, joined and invited; left out if reading them failed. */

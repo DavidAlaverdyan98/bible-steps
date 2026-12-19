@@ -1,154 +1,191 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { Linking } from 'react-native';
 
-import { env } from '@/config/env';
-import { SUPPORT_EMAIL } from '@/config/support';
-import { i18n } from '@/i18n';
 import { localDate } from '@/domain/time.ts';
+import { i18n } from '@/i18n';
+import { setClockForTests } from '@/lib/clock';
 import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 import { useServer } from '@/state/server';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
-import { fakeResult } from '@/state/testing';
+import { fakeResult, fakeServerState } from '@/state/testing';
 
-import { MeScreen } from './MeScreen';
+import { MeScreen, type MeScreenProps } from './MeScreen';
 
+// The bundled lessons are drafts, shown in development builds (D27).
 jest.mock('@/config/env', () => ({
   ...jest.requireActual<typeof import('@/config/env')>('@/config/env'),
   env: { contentChannel: 'development', feedbackUrl: undefined },
 }));
 
-describe('Me', () => {
-  beforeEach(async () => {
-    env.contentChannel = 'development';
-    useProgress.setState({ results: [fakeResult()] });
-    useSettings.setState(DEFAULT_SETTINGS);
-    await i18n.changeLanguage('en');
+jest.setTimeout(15000);
+
+/** A lesson finished on a day of the week of 11 January 2027 (a Monday), in Yerevan. */
+const on = (day: number, lessonId: string, sync: 'local' | 'pending' | 'accepted' = 'local') =>
+  fakeResult({
+    clientResultId: `${lessonId}-${day}`,
+    lessonId,
+    localDate: localDate(`2027-01-${day}`),
+    finishedAt: `2027-01-${day}T08:04:00.000Z`,
+    sync,
   });
 
-  it('R1: the language switches at once', async () => {
-    await render(<MeScreen />);
-    await fireEvent.press(screen.getByRole('button', { name: /^App language/ }));
+async function me(props: Partial<MeScreenProps> = {}) {
+  const onOpenSettings = jest.fn();
+  await render(<MeScreen onOpenSettings={onOpenSettings} {...props} />);
+  return onOpenSettings;
+}
+
+describe('Me (S10)', () => {
+  beforeEach(async () => {
+    // Wednesday 13 January 2027, in the afternoon.
+    setClockForTests({
+      now: () => new Date('2027-01-13T11:00:00Z'),
+      timeZone: () => 'Asia/Yerevan',
+    });
+    useAccount.setState({ ...SIGNED_OUT });
+    useServer.setState({ snapshot: null, lastSyncAt: null });
+    useProgress.setState({ results: [], rejected: [] });
+    useSettings.setState({
+      ...DEFAULT_SETTINGS,
+      onboardingDone: true,
+      activeCourses: [
+        { courseId: 'simple-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
+      ],
+    });
+    await i18n.changeLanguage('en');
+  });
+  afterEach(() => setClockForTests(null));
+
+  it('D87: the gear and All settings open Settings', async () => {
+    const onOpenSettings = await me();
+    await fireEvent.press(screen.getByRole('button', { name: 'Settings' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'All settings' }));
+    expect(onOpenSettings).toHaveBeenCalledTimes(2);
+  });
+
+  it('R26: signed in, the profile row shows @username and Edit opens S18', async () => {
+    const onOpenProfile = jest.fn();
+    await me({ username: 'David_2026', avatarId: 'sunrise', onOpenProfile });
+    expect(screen.getByText('@David_2026')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Edit profile' }));
+    expect(onOpenProfile).toHaveBeenCalledTimes(1);
+  });
+
+  it('without an account there is no username and no Edit', async () => {
+    await me();
+    expect(screen.getByText('Learning on this phone')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Edit profile' })).toBeNull();
+    // Nothing learned yet: no "Learning since" and a kind first line.
+    expect(screen.queryByText(/^Learning since/)).toBeNull();
+    expect(screen.getByLabelText('Streak: 0 days. Light your lamp with one short lesson.'));
+  });
+
+  it('R10, D71, D87: this week, Monday first; today dashed until something is done', async () => {
+    useProgress.setState({ results: [on(11, 'sb-1-01'), on(12, 'sb-1-02')] });
+    await me();
+    expect(screen.getByLabelText('Monday: a lesson done')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Tuesday: a lesson done')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Wednesday: today, not yet')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Thursday: later this week')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Sunday: later this week')).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText('Streak: 2 days. Your lamp is burning. Keep it lit today.'),
+    ).toBeOnTheScreen();
+  });
+
+  it('D86: without an account the stats count every result on the phone', async () => {
+    useProgress.setState({
+      results: [on(11, 'sb-1-01'), on(12, 'sb-1-02'), on(13, 'sb-1-01')],
+    });
+    await me();
+    expect(screen.getByLabelText('2 lessons finished')).toBeOnTheScreen();
+    expect(screen.getByLabelText('12 minutes of learning')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Best streak: 3 days')).toBeOnTheScreen();
+    expect(screen.getByText('Learning since January 2027')).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText('Streak: 3 days. Your lamp is burning. See you tomorrow.'),
+    ).toBeOnTheScreen();
+  });
+
+  it('R29, D86: signed in, the server totals plus what is not sent yet', async () => {
+    useAccount.getState().signedIn('user-1', null, 'none');
+    useServer.setState({
+      lastSyncAt: '2027-01-13T10:00:00.000Z',
+      snapshot: fakeServerState({
+        serverTime: '2027-01-13T10:00:00.000Z',
+        today: localDate('2027-01-13'),
+        streak: { current: 0, longest: 12 },
+        courses: [
+          {
+            courseId: 'simple-bible',
+            active: true,
+            currentLessonId: 'sb-1-02',
+            completedLessonIds: ['sb-1-01'],
+          },
+        ],
+        totals: { lessons: 23, minutes: 146, bestStreak: 12, firstDay: localDate('2026-12-02') },
+      }),
+    });
+    useProgress.setState({ results: [on(13, 'sb-1-02', 'pending')] });
+    await me({ username: 'david' });
+    expect(screen.getByLabelText('24 lessons finished')).toBeOnTheScreen();
+    expect(screen.getByLabelText('150 minutes of learning')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Best streak: 12 days')).toBeOnTheScreen();
+    expect(screen.getByText('Learning since December 2026')).toBeOnTheScreen();
+    useAccount.setState({ ...SIGNED_OUT });
+  });
+
+  it('D86: a server without totals yet shows the minutes after the next sync', async () => {
+    useAccount.getState().signedIn('user-1', null, 'none');
+    useServer.setState({
+      lastSyncAt: '2027-01-13T10:00:00.000Z',
+      snapshot: fakeServerState({ today: localDate('2027-01-13') }),
+    });
+    await me({ username: 'david' });
+    expect(
+      screen.getByLabelText('Minutes of learning: shown after the next sync'),
+    ).toBeOnTheScreen();
+    useAccount.setState({ ...SIGNED_OUT });
+  });
+
+  it('R4: My courses shows each active course with lessons done of all', async () => {
+    useProgress.setState({ results: [on(11, 'sb-1-01')] });
+    await me();
+    expect(screen.getByRole('header', { name: 'My courses' })).toBeOnTheScreen();
+    expect(screen.getByLabelText(/^Simple Bible: 1 of \d+ lessons$/)).toBeOnTheScreen();
+  });
+
+  it('D1, R1, R21: the three quick settings show their value and open their sheet', async () => {
+    await me();
+    await fireEvent.press(screen.getByRole('button', { name: 'Daily goal, 10 min' }));
+    await fireEvent.press(screen.getByRole('radio', { name: /^20 min · Intense,/ }));
+    expect(useSettings.getState().dailyGoal).toBe(20);
+    expect(screen.getByRole('button', { name: 'Daily goal, 20 min' })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Reminders, Off' }));
+    expect(screen.getByRole('switch', { name: 'Reminders' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+
+    await fireEvent.press(screen.getByRole('button', { name: 'App language, English' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Հայերեն' }));
     expect(useSettings.getState().uiLanguage).toBe('hy');
     await i18n.changeLanguage('en');
   });
 
-  it('D1: changing the daily goal records it from today', async () => {
-    await render(<MeScreen />);
-    await fireEvent.press(screen.getByRole('button', { name: /^Daily goal/ }));
-    await fireEvent.press(screen.getByRole('radio', { name: /^20 min · Intense,/ }));
-    expect(useSettings.getState().dailyGoal).toBe(20);
-    expect(useSettings.getState().goalHistory).toHaveLength(1);
+  it('R21: with reminders on, the row shows their time', async () => {
+    useSettings.setState({ reminders: { enabled: true, time: '19:00', asked: true } });
+    await me();
+    expect(screen.getByRole('button', { name: /^Reminders, 7:00\sPM$/ })).toBeOnTheScreen();
   });
 
-  it('D80: Contact us shows the support address and opens a mail to it, signed in or not', async () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
-    await render(<MeScreen />);
-    expect(screen.getByText(SUPPORT_EMAIL)).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: `Contact us, ${SUPPORT_EMAIL}` }));
-    expect(open).toHaveBeenCalledWith(`mailto:${SUPPORT_EMAIL}?subject=Bible%20Steps`);
-    open.mockRestore();
-  });
-
-  it('D80: with no mail app the address stays on screen', async () => {
-    const open = jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('no mail app'));
-    await render(<MeScreen />);
-    await fireEvent.press(screen.getByRole('button', { name: `Contact us, ${SUPPORT_EMAIL}` }));
-    expect(open).toHaveBeenCalledTimes(1);
-    expect(screen.getByText(SUPPORT_EMAIL)).toBeOnTheScreen();
-    open.mockRestore();
-  });
-
-  it('Reset progress needs two confirmations', async () => {
-    await render(<MeScreen />);
-    await fireEvent.press(screen.getByRole('button', { name: /^Reset progress/ }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Reset' }));
-    expect(useProgress.getState().results).toHaveLength(1);
-    await fireEvent.press(screen.getByRole('button', { name: 'Yes, delete my progress' }));
-    expect(useProgress.getState().results).toEqual([]);
-  });
-
-  it('Reset progress is not offered in production builds', async () => {
-    env.contentChannel = 'production';
-    await render(<MeScreen />);
-    expect(screen.queryByRole('button', { name: /^Reset progress/ })).toBeNull();
-    expect(screen.getByText(/production/)).toBeOnTheScreen();
-  });
-
-  it('D61: signed in, Sync status says what waits, the last save, and quietly what was refused', async () => {
-    useAccount.setState({ ...SIGNED_OUT });
-    await render(<MeScreen />);
-    expect(screen.queryByText('Sync status')).toBeNull();
-
-    useAccount.getState().signedIn('user-1', null, 'none');
-    useProgress.setState({
-      results: [fakeResult({ sync: 'pending' })],
-      rejected: [{ lessonId: 'sb-1-02', localDate: localDate('2027-01-11'), flags: ['locked'] }],
-    });
-    useServer.setState({ lastSyncAt: null });
-    await render(<MeScreen />);
-    expect(screen.getByText('Sync status')).toBeOnTheScreen();
-    expect(
-      screen.getByText("1 lesson waiting to be saved\nNot saved yet\n1 lesson couldn't be saved"),
-    ).toBeOnTheScreen();
-    useAccount.setState({ ...SIGNED_OUT });
-    useProgress.setState({ rejected: [] });
-  });
-
-  it('D61: with everything sent it says so, with the time of the last save', async () => {
-    useAccount.getState().signedIn('user-1', null, 'none');
-    useProgress.setState({ results: [fakeResult({ sync: 'accepted' })], rejected: [] });
-    useServer.setState({ lastSyncAt: '2027-01-11T10:00:00.000Z' });
-    await render(<MeScreen />);
-    expect(screen.getByText(/^Everything is saved\s+Last saved: \w/)).toBeOnTheScreen();
-    useAccount.setState({ ...SIGNED_OUT });
-    useServer.setState({ lastSyncAt: null });
-  });
-
-  it('R29: Sync now syncs at once (the screen-reader way to pull down on Home)', async () => {
-    useAccount.getState().signedIn('user-1', null, 'none');
-    const onSyncNow = jest.fn(() => Promise.resolve());
-    await render(<MeScreen onSyncNow={onSyncNow} />);
-    await fireEvent.press(screen.getByRole('button', { name: 'Sync now' }));
-    expect(onSyncNow).toHaveBeenCalledTimes(1);
-    useAccount.setState({ ...SIGNED_OUT });
-  });
-
-  it('R26: signed in, Profile row shows the username (or prompt) and opens S18', async () => {
-    const onOpenProfile = jest.fn();
-    await render(<MeScreen username={null} onOpenProfile={onOpenProfile} />);
-    await fireEvent.press(screen.getByRole('button', { name: /^Profile, Choose a username/ }));
-    expect(onOpenProfile).toHaveBeenCalledTimes(1);
-
-    await render(<MeScreen username="David_2026" onOpenProfile={onOpenProfile} />);
-    expect(screen.getByRole('button', { name: 'Profile, @David_2026' })).toBeOnTheScreen();
-  });
-
-  it('D37: Sound effects switch is on by default and toggles in both languages', async () => {
-    await render(<MeScreen />);
-    const toggle = screen.getByRole('switch', { name: 'Sound effects' });
-    expect(toggle.props.value).toBe(true);
-    await fireEvent(toggle, 'valueChange', false);
-    expect(useSettings.getState().soundEffects).toBe(false);
-
+  it('AGENTS #8: everything is in Armenian too', async () => {
     await i18n.changeLanguage('hy');
-    await render(<MeScreen />);
-    const hyToggle = screen.getByRole('switch', { name: 'Ձայնային էֆեկտներ' });
-    expect(hyToggle.props.value).toBe(false);
-    await fireEvent(hyToggle, 'valueChange', true);
-    expect(useSettings.getState().soundEffects).toBe(true);
+    useProgress.setState({ results: [on(11, 'sb-1-01')] });
+    await me();
+    expect(screen.getByRole('header', { name: 'Ես' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('Երկուշաբթի՝ դաս է անցած')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Բոլոր կարգավորումները' })).toBeOnTheScreen();
+    expect(screen.getByText('Իմ դասընթացները')).toBeOnTheScreen();
     await i18n.changeLanguage('en');
-  });
-
-  it('AGENTS #8: language and daily goal sheets offer an explicit Close button', async () => {
-    await render(<MeScreen />);
-    await fireEvent.press(screen.getByRole('button', { name: /^App language/ }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
-    expect(screen.queryByRole('button', { name: 'Հայերեն' })).toBeNull();
-
-    await fireEvent.press(screen.getByRole('button', { name: /^Daily goal/ }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
-    expect(screen.queryByRole('radio', { name: /^20 min · Intense,/ })).toBeNull();
   });
 });

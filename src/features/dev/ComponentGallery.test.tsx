@@ -110,4 +110,16 @@ describe('ComponentGallery (S25)', () => {
     await userEvent.press(last);
     expect(screen.getByText('Right!')).toBeOnTheScreen();
   });
+
+  it('S10: shows the Me parts: week lamps, stats and course progress', async () => {
+    await render(<ComponentGallery theme="light" onThemeChange={() => {}} />);
+    expect(screen.getByLabelText('Wednesday: no lesson')).toBeOnTheScreen();
+    expect(screen.getAllByLabelText('Sunday: a lesson done').length).toBeGreaterThan(0);
+    expect(screen.getByLabelText('146 minutes of learning')).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText('Minutes of learning: shown after the next sync'),
+    ).toBeOnTheScreen();
+    expect(screen.getByLabelText('Simple Bible: 7 of 15 lessons')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Edit profile' })).toBeOnTheScreen();
+  });
 });

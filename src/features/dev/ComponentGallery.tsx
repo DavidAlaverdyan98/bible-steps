@@ -13,6 +13,7 @@ import { spacing } from '@/ui/tokens';
 
 import { ExerciseSamples } from './ExerciseSamples';
 import { HeroAndFeedback, Learning, TextAndButtons } from './GallerySections';
+import { MeSample } from './MeSample';
 
 export type GalleryTheme = ColorScheme | 'system';
 
@@ -60,6 +61,7 @@ function GalleryContent({ theme, onThemeChange }: Props) {
       <Learning />
       <ExerciseSamples />
       <HeroAndFeedback />
+      <MeSample />
       <Text variant="label">{t('profile.avatarLabel')}</Text>
       <View style={styles.row}>
         {AVATAR_IDS.map((id) => (

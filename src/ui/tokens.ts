@@ -361,4 +361,6 @@ export const roadSizes = {
   dot: 12,
   /** The level card's progress bar. */
   bar: 10,
+  /** Me's week row: one small lamp a day. */
+  weekLamp: 40,
 } as const;

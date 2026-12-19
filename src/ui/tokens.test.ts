@@ -89,9 +89,11 @@ describe.each(schemes)('D85: the road scene in the %s theme', (scheme) => {
     expect(contrastRatio(road.base, road.sand)).toBeGreaterThanOrEqual(3);
   });
 
-  it("keeps the theme's text readable where Home's cards sit on the sky", () => {
-    for (const fg of [theme.text, theme.textMuted]) {
-      expect(contrastRatio(fg, road.sky)).toBeGreaterThanOrEqual(4.5);
+  it("keeps the theme's text readable on the sky and on Me's scene cards (D87)", () => {
+    for (const fg of [theme.text, theme.textMuted, theme.streakText, theme.primaryText]) {
+      for (const bg of [road.sky, road.panel]) {
+        expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
+      }
     }
   });
 

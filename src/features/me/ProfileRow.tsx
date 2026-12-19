@@ -1,0 +1,73 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import type { AvatarId } from '@/domain/avatars.ts';
+import type { LocalDate } from '@/domain/time.ts';
+import { formatMonthYear } from '@/i18n/format';
+import { useContentLanguage } from '@/state/selectors';
+import { Avatar } from '@/ui/Avatar';
+import { Button } from '@/ui/Button';
+import { Text } from '@/ui/Text';
+import { useRoadColors } from '@/ui/theme';
+import { borderWidth, radius, sizes, spacing } from '@/ui/tokens';
+
+export type ProfileRowProps = {
+  /** Signed in: the username, or null when not chosen yet. Undefined without an account. */
+  username: string | null | undefined;
+  avatarId: AvatarId | null;
+  /** D86: the first day with a finished lesson or Practice; the row hides the line before it. */
+  firstDay: LocalDate | null;
+  /** Signed in: Me → Profile (S18). */
+  onEdit?: (() => void) | undefined;
+};
+
+/** S10: avatar, @username, "Learning since December 2026" and Edit. */
+export function ProfileRow({ username, avatarId, firstDay, onEdit }: ProfileRowProps) {
+  const { t } = useTranslation();
+  const lang = useContentLanguage();
+  const c = useRoadColors();
+  const name =
+    username === undefined ? t('me.onThisPhone') : username ? `@${username}` : t('me.noUsername');
+  return (
+    <View style={styles.row}>
+      <View style={[styles.avatar, { backgroundColor: c.panel, borderColor: c.border }]}>
+        {avatarId ? (
+          <Avatar id={avatarId} size="l" />
+        ) : (
+          <Ionicons name="person" size={sizes.iconLarge} color={c.muted} accessible={false} />
+        )}
+      </View>
+      <View style={styles.text}>
+        <Text variant="heading">{name}</Text>
+        {firstDay ? (
+          <Text variant="caption" color="textMuted">
+            {t('me.learningSince', { date: formatMonthYear(firstDay, lang) })}
+          </Text>
+        ) : null}
+      </View>
+      {onEdit ? (
+        <Button
+          label={t('me.edit')}
+          spokenLabel={t('me.editLabel')}
+          variant="secondary"
+          onPress={onEdit}
+        />
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.m, flexWrap: 'wrap' },
+  avatar: {
+    width: sizes.avatar.l,
+    height: sizes.avatar.l,
+    borderRadius: radius.m,
+    borderWidth: borderWidth.thin,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  text: { flex: 1, minWidth: '40%', gap: spacing.xs / 2 },
+});

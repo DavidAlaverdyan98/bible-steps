@@ -745,6 +745,28 @@ compares people. Adding one of these needs a new decision.
 - Both palettes live in `roadColors.light` / `roadColors.dark` (`useRoadColors()`), with the same
   contrast rules in `tokens.test.ts`. Home's cards on the scene use the matching theme.
 
+**D86 — All-time totals on Me come from the server (S10, R10, R29)** · `CONFIRMED` (Dec 19, 2026, David)
+- The sync reply's `state.totals` carries `lessons` (different lessons finished, a repeat counts
+  once; progress-only lessons count, rejected ones don't), `minutes` (the official minutes of every
+  `daily_activity` row, not only the 35 days sent), `bestStreak` (the replayed longest streak) and
+  `firstDay` (the first day with a session, or null). Computed in `lifetimeTotals` (`src/domain/totals.ts`).
+- The phone shows them plus results not sent yet (`previewTotals`). Without an account, every result
+  on the phone counts. A server that doesn't send totals yet: lessons and best streak from what is
+  known, and minutes "–" ("shown after the next sync"), never a sum of the recent days.
+- "Learning since" is the month of `firstDay`, hidden when there is none. No new data is stored (R26).
+
+**D87 — Me and Settings (S10)** · `CONFIRMED` (Dec 19, 2026, David)
+- Me ([night](sketches/S10-me-night.png), [day](sketches/S10-me-day.png)) shows the profile row
+  (avatar, @username, "Learning since…", Edit), the streak card (hero, streak, a kind line and this
+  week's seven small clay lamps), three stat tiles (lessons, minutes, best streak; D86), My courses
+  with progress bars, and three quick rows: Daily goal, Reminders, Language, then "All settings".
+- **The week starts on Monday** in both languages. A lamp is lit on a day with a finished lesson
+  or Practice (D71); today's lamp is dashed until one is done; later days are faded.
+- The gear and "All settings" open a separate Settings screen (`/settings`) with everything Me
+  listed before: profile, account (email, sign out, delete account), blocked users, sync status and
+  Sync now, language, goal, reminders, challenge notifications, sound effects, feedback, contact us,
+  about, reset (not in store builds) and the development tools (development and preview builds).
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then

@@ -17,6 +17,7 @@ import {
 import { computeStreak, type DayRecord } from '../_shared/domain/streak.ts';
 import { addDays, localDate, localDateFor, type LocalDate } from '../_shared/domain/time.ts';
 import { applyTimeZoneReport } from '../_shared/domain/timeZone.ts';
+import { lifetimeTotals } from '../_shared/domain/totals.ts';
 import { highestUnlockedId } from '../_shared/domain/unlock.ts';
 import type { SyncRequest, SyncResponse, VerdictOut } from './schema.ts';
 import * as store from '../_shared/store.ts';
@@ -251,7 +252,16 @@ export async function runSync(
   if (!replay.ok) return { ok: false, status: 500, code: 'internal', message: 'Try again later.' };
   await store.saveStreak(tx, userId, replay.value, now);
 
-  // 8. The official state.
+  // 8. The official state, with all-time totals from every day, not only the days sent (D86).
+  const totals = lifetimeTotals(
+    [...days.values()].map((d) => ({
+      date: localDate(d.date),
+      minutes: d.minutes,
+      sessions: d.sessions,
+    })),
+    completedNow.map((c) => c.lessonId),
+    replay.value.longest,
+  );
   const enrollments = await store.readEnrollments(tx, userId);
   const todayRow = days.get(today);
   const todayMinutes = todayRow?.minutes ?? 0;
@@ -292,6 +302,7 @@ export async function runSync(
             ),
           ].sort(),
         })),
+        totals,
         reviewDueToday: dueItems(queue, today).filter((i) => activeCourses.has(i.courseId)).length,
         ...(challenges === undefined ? {} : { challenges }),
       },

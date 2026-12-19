@@ -47,7 +47,36 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
       assertEquals(res.state.streak, { current: 0, longest: 0, graceDays: 0 });
       assertEquals(res.state.days, []);
       assertEquals(res.state.courses, []);
+      assertEquals(res.state.totals, { lessons: 0, minutes: 0, bestStreak: 0, firstDay: null });
     });
+
+    await t.step(
+      'D86: the totals count every official day, also those older than the days sent',
+      async () => {
+        const u = await newUser();
+        // A day long before the 35 days in the reply (written as an earlier sync would have).
+        await sql`
+          insert into public.daily_activity
+            (user_id, local_date, minutes, sessions, goal_minutes, goal_met, protected)
+          values (${u.id}, '2026-06-01', 12, 2, 10, true, false)`;
+        const res = await ok(await sync(u.token, body([result(1), result(2, { minutesAgo: 2 })])));
+        assertEquals(
+          res.state.days.map((d) => d.date),
+          ['2027-01-20'],
+        );
+        assertEquals(res.state.totals, {
+          lessons: 2,
+          minutes: 12 + res.state.todayMinutes,
+          bestStreak: res.state.streak.longest,
+          firstDay: '2026-06-01',
+        });
+        // A repeat adds minutes but not another lesson.
+        const again = await ok(
+          await sync(u.token, body([result(1, { now: hoursAfter(NOW, 1) })]), hoursAfter(NOW, 1)),
+        );
+        assertEquals(again.state.totals.lessons, 2);
+      },
+    );
 
     await t.step(
       'R30, D7, D16: an unlocked lesson at a normal pace is accepted and unlocks the next',

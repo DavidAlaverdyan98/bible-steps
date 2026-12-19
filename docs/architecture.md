@@ -298,6 +298,7 @@ type SyncResponse = {
     streak: { current: number; longest: number; graceDays: 0 };  // graceDays: always 0, for older phones (D71)
     days: { date: string; minutes: number; sessions: number; goalMinutes: number; goalMet: boolean; protected: boolean }[]; // last 35
     courses: { courseId: string; active: boolean; addedAt: string; currentLessonId: string; completedLessonIds: string[] }[];
+    totals: { lessons: number; minutes: number; bestStreak: number; firstDay: string | null }; // D86: all time, from every day row
     reviewDueToday: number;           // Step 3: due today in active courses (R20)
     challenges?: ChallengeSummary[];  // Step 4 (D78): kept in memory on the phone, never saved; left out if the server fails to read them (the results still sync)
   };
