@@ -5,7 +5,8 @@ import { StyleSheet, View } from 'react-native';
 import { formatNumber } from '@/i18n/format';
 import { RoadPill } from '@/ui/RoadPill';
 import { Text } from '@/ui/Text';
-import { roadColors as c, roadSizes, sizes, spacing } from '@/ui/tokens';
+import { useRoadColors } from '@/ui/theme';
+import { roadSizes, sizes, spacing } from '@/ui/tokens';
 
 export type RoadTopProps = {
   /** The course shown, or null when none is chosen yet. */
@@ -17,6 +18,7 @@ export type RoadTopProps = {
 /** S05: no header bar; the course and streak pills sit on the scene (R9, R10). */
 export function RoadTop({ course, streak, onSwitchCourse }: RoadTopProps) {
   const { t, i18n } = useTranslation();
+  const c = useRoadColors();
   return (
     <View style={styles.top}>
       {course ? (

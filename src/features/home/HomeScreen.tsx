@@ -25,8 +25,8 @@ import { Card } from '@/ui/Card';
 import type { HeroMood } from '@/ui/hero/Hero';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
-import { ThemeOverride, useTheme } from '@/ui/theme';
-import { courseColorId, roadColors } from '@/ui/tokens';
+import { useTheme } from '@/ui/theme';
+import { courseColorId } from '@/ui/tokens';
 
 import { LocalSaveWarning } from '../lesson/LocalSaveWarning';
 import { CoursePath } from './CoursePath';
@@ -51,7 +51,7 @@ export function HomeScreen({
   onRefresh?: (() => Promise<unknown>) | undefined;
 }) {
   const { t } = useTranslation();
-  const { course: colorsOf } = useTheme();
+  const { course: colorsOf, road } = useTheme();
   const lang = useContentLanguage();
   const courseId = useCurrentCourseId();
   const courses = getCourses();
@@ -94,65 +94,62 @@ export function HomeScreen({
 
   return (
     <>
-      {/* S05 is a night scene for now, so the cards on it use the dark theme too. */}
-      <ThemeOverride scheme="dark">
-        <Screen fullBleed aboveTabs background={roadColors.sky}>
-          <RoadTop
-            course={course ? { title, color: color.fill } : null}
-            streak={streak.current}
-            onSwitchCourse={() => setSwitching(true)}
-          />
-          <CoursePath
-            key={courseId}
-            course={course}
-            lang={lang}
-            lessons={lessons}
-            onStone={setStone}
-            onOpen={open}
-            heroMood={heroMood}
-            refresh={refresh}
-            header={
-              <>
-                <LocalSaveWarning />
-                <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
-                {share !== undefined ? (
-                  <Text color="textMuted" align="center">
-                    {t('home.split', { count: share, course: title })}
+      <Screen fullBleed aboveTabs background={road.sky}>
+        <RoadTop
+          course={course ? { title, color: color.fill } : null}
+          streak={streak.current}
+          onSwitchCourse={() => setSwitching(true)}
+        />
+        <CoursePath
+          key={courseId}
+          course={course}
+          lang={lang}
+          lessons={lessons}
+          onStone={setStone}
+          onOpen={open}
+          heroMood={heroMood}
+          refresh={refresh}
+          header={
+            <>
+              <LocalSaveWarning />
+              <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
+              {share !== undefined ? (
+                <Text color="textMuted" align="center">
+                  {t('home.split', { count: share, course: title })}
+                </Text>
+              ) : null}
+              {courseId === null ? (
+                <Card>
+                  <Text align="center">{t('home.noCourse')}</Text>
+                  <Button label={t('home.seeCourses')} onPress={onOpenCourses} fullWidth />
+                </Card>
+              ) : next ? (
+                <Button
+                  label={t('home.continue', { title: next.title })}
+                  onPress={() => open(next.id)}
+                  fullWidth
+                />
+              ) : (
+                <Card>
+                  {/* No lessons at all (production before any is approved) is not "all done". */}
+                  <Text align="center">
+                    {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
                   </Text>
-                ) : null}
-                {courseId === null ? (
-                  <Card>
-                    <Text align="center">{t('home.noCourse')}</Text>
-                    <Button label={t('home.seeCourses')} onPress={onOpenCourses} fullWidth />
-                  </Card>
-                ) : next ? (
-                  <Button
-                    label={t('home.continue', { title: next.title })}
-                    onPress={() => open(next.id)}
-                    fullWidth
-                  />
-                ) : (
-                  <Card>
-                    {/* No lessons at all (production before any is approved) is not "all done". */}
-                    <Text align="center">
-                      {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
-                    </Text>
-                  </Card>
-                )}
-                {due > 0 ? (
-                  <Button
-                    label={t('home.practice', { count: due })}
-                    icon="barbell-outline"
-                    variant="secondary"
-                    onPress={onOpenPractice}
-                    fullWidth
-                  />
-                ) : null}
-              </>
-            }
-          />
-        </Screen>
-      </ThemeOverride>
+                </Card>
+              )}
+              {due > 0 ? (
+                <Button
+                  label={t('home.practice', { count: due })}
+                  icon="barbell-outline"
+                  variant="secondary"
+                  onPress={onOpenPractice}
+                  fullWidth
+                />
+              ) : null}
+            </>
+          }
+        />
+      </Screen>
       <StoneSheet stone={stone} onStart={open} onClose={() => setStone(null)} />
       <CourseSwitcher
         visible={switching}

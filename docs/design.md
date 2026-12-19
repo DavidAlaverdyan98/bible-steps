@@ -112,10 +112,15 @@ at 200% text size. Announce the tab name and selected state.
 
 ## The lesson path (S05 and Home)
 
-Each level is one night. Follow the [lamp-lit road](sketches/S05-lamp-road.png) from the
-bottom up. The course header follows the theme. The sky, clay lamps, stars, sunrise,
-banner and warm sand road use the same `roadColors` palette in both themes. The road curves smoothly
-through alternating points based on lesson count and available width.
+The road follows the phone's light or dark setting (D85): a night scene in dark mode
+([sketch](sketches/S05-road-night.png)) and a day scene in light mode
+([sketch](sketches/S05-road-day.png)). Follow the lamp-lit road from the bottom up. At night: navy
+sky, stars, gold-lit sand behind the learner, cold blue lamps ahead, the rising sun at the level's
+end. By day: warm morning sky, soft hills with simple olive trees (near green hills for the first two
+lamps of a level, far sandy hills up to the fifth, then sky), sand road lit gold behind, pale clay
+lamps ahead, the sun as the level's end. Colours come from `roadColors.dark` / `roadColors.light`
+through `useRoadColors()`; the artwork is static in both. The road curves smoothly through
+alternating points based on lesson count and available width.
 
 There is no separate header bar ([S05 top](sketches/S05-road-night.png)). The course and the
 streak are chunky rounded pills (`RoadPill`: panel fill, 3D edge, 48 dp) on the scene: the course
@@ -254,7 +259,7 @@ app icon is designed with the hero (O1; the hero is decided, D36).
 | `Card` | surface, radius 16, border + 3D edge, optional press feedback |
 | `OptionCard` | answer option with radio semantics: role `radio`, checked state, label "<text>, option 2 of 4"; 3D; selected and right/wrong states |
 | `Tile` | match-pairs and put-in-order item: role `button`, selected state, a label that names its state in words (matched, right place, wrong place); 3D; shakes on a wrong pair (not with reduce motion) |
-| `RoadLamp` | done, current, unlocked and not yet open on the night scene |
+| `RoadLamp` | done, current, unlocked and not yet open on the night or day scene |
 | `LevelBanner` | the level card: level number, title, "N of M lamps lit", gold bar |
 | `RoadPill` | chunky pill on the road scene (course, streak); a button only with `onPress` |
 | `ProgressBar` | thick (16), rounded, in the course colour (or fixed scene colours and a thinner height), spring fill with a shine; announces "3 of 7" |

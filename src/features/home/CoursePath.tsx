@@ -8,7 +8,8 @@ import { usePacks } from '@/state/packs';
 import type { LessonWithState } from '@/state/selectors';
 import type { HeroMood } from '@/ui/hero/Hero';
 import type { ScreenProps } from '@/ui/Screen';
-import { maxFontSizeMultiplier, motion, roadColors, roadSizes, sizes, spacing } from '@/ui/tokens';
+import { useRoadColors } from '@/ui/theme';
+import { maxFontSizeMultiplier, motion, roadSizes, sizes, spacing } from '@/ui/tokens';
 
 import { RoadLamp } from './RoadLamp';
 import { RoadLevel } from './RoadLevel';
@@ -56,6 +57,7 @@ export function CoursePath({
   onOpen,
 }: CoursePathProps) {
   const known = usePacks((s) => s.known);
+  const roadColors = useRoadColors();
   const { fontScale, width: screenWidth } = useWindowDimensions();
   const [measured, setMeasured] = useState(0);
   const width = measured || Math.min(screenWidth, sizes.contentMaxWidth);

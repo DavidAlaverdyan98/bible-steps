@@ -7,7 +7,8 @@ import { Hero, type HeroMood } from '@/ui/hero/Hero';
 import { Pressable3D } from '@/ui/Pressable3D';
 import { ClayLamp } from '@/ui/StoneArtwork';
 import { Text } from '@/ui/Text';
-import { radius, roadColors as c, roadSizes, sizes, spacing } from '@/ui/tokens';
+import { useRoadColors } from '@/ui/theme';
+import { radius, roadSizes, sizes, spacing } from '@/ui/tokens';
 
 import { RoadSegment } from './RoadArtwork';
 import type { RoadStop } from './roadGeometry';
@@ -44,6 +45,7 @@ export function RoadLamp({
   onPress,
 }: RoadLampProps) {
   const { t, i18n } = useTranslation();
+  const c = useRoadColors();
   const current = state === 'current';
   const done = state === 'done';
   const disabled = state === 'locked';
@@ -54,12 +56,13 @@ export function RoadLamp({
       ? { right: width - left + spacing.xs, left: spacing.xs }
       : { left: left + roadSizes.lamp + spacing.xs, right: spacing.xs };
   return (
-    <View style={[styles.row, { height, width }]}>
+    <View style={[styles.row, { height, width, backgroundColor: c.sky }]}>
       <RoadSegment
         width={width}
         height={height}
         stop={stop}
-        seed={number}
+        number={number}
+        last={last}
         behind={behind}
         ahead={ahead}
         glow={current ? 'current' : done ? 'done' : 'none'}
@@ -78,7 +81,12 @@ export function RoadLamp({
           <ClayLamp lit={done} />
         )}
         {!current && !done && (
-          <Text variant="caption" align="center" color={{ value: c.text }} style={styles.number}>
+          <Text
+            variant="caption"
+            align="center"
+            color={{ value: c.text }}
+            style={[styles.number, { backgroundColor: c.sky }]}
+          >
             {state === 'unlocked' && <Ionicons name="play" size={spacing.m} color={c.gold} />}
             {formatNumber(number, i18n.language === 'hy' ? 'hy' : 'en')}
           </Text>
@@ -95,7 +103,7 @@ export function RoadLamp({
             radius={radius.m}
             faceStyle={styles.face}
           >
-            <Text color={{ value: c.text }} align="center" variant="label">
+            <Text color={{ value: c.onAction }} align="center" variant="label">
               {t('path.start', { number })}
             </Text>
           </Pressable3D>
@@ -106,7 +114,7 @@ export function RoadLamp({
 }
 
 const styles = StyleSheet.create({
-  row: { backgroundColor: c.sky, justifyContent: 'center', overflow: 'hidden' },
+  row: { justifyContent: 'center', overflow: 'hidden' },
   target: {
     position: 'absolute',
     width: roadSizes.lamp,
@@ -119,7 +127,6 @@ const styles = StyleSheet.create({
     marginTop: -spacing.s,
     paddingHorizontal: spacing.xs,
     borderRadius: radius.m,
-    backgroundColor: c.sky,
     overflow: 'hidden',
   },
   action: { position: 'absolute', maxWidth: '100%', alignItems: 'center' },

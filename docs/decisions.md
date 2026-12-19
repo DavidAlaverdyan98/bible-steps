@@ -735,6 +735,16 @@ compares people. Adding one of these needs a new decision.
 - **Setting:** `soundEffects` (default `true`) lives in the phone's `settings` store (version 3),
   never sent to the server (R26), and reset at sign-out (D59).
 
+**D85 — The road follows the phone's light or dark setting (S05)** · `CONFIRMED` (Dec 19, 2026, David; replaces "a night road in both themes")
+- **Dark mode: night.** Navy sky, stars, gold-lit sand behind the learner, cold blue lamps ahead,
+  the rising sun at the level's end ([sketch](sketches/S05-road-night.png)).
+- **Light mode: day.** Warm morning sky, soft hills with simple olive trees, sand road lit gold
+  behind the learner, pale clay lamps ahead, the sun at the level's end
+  ([sketch](sketches/S05-road-day.png)). Each level is one landscape: near green hills for its first
+  two lamps, far sandy hills up to the fifth, open sky above. Static artwork, no motion.
+- Both palettes live in `roadColors.light` / `roadColors.dark` (`useRoadColors()`), with the same
+  contrast rules in `tokens.test.ts`. Home's cards on the scene use the matching theme.
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then

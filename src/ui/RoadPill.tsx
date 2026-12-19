@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Pressable3D } from './Pressable3D';
-import { borderWidth, edgeDepth, radius, roadColors as c, sizes, spacing } from './tokens';
+import { useRoadColors } from './theme';
+import { borderWidth, edgeDepth, radius, sizes, spacing } from './tokens';
 
 export type RoadPillProps = {
   children: ReactNode;
@@ -14,6 +15,7 @@ export type RoadPillProps = {
 
 /** S05: a chunky rounded pill that sits on the road scene (course, streak). */
 export function RoadPill({ children, accessibilityLabel, onPress }: RoadPillProps) {
+  const c = useRoadColors();
   if (onPress)
     return (
       <Pressable3D
@@ -38,8 +40,12 @@ export function RoadPill({ children, accessibilityLabel, onPress }: RoadPillProp
       accessibilityLabel={accessibilityLabel}
       style={styles.still}
     >
-      <View style={[StyleSheet.absoluteFill, styles.edge]} />
-      <View style={[styles.face, styles.stillFace]}>{children}</View>
+      <View style={[StyleSheet.absoluteFill, styles.edge, { backgroundColor: c.pillEdge }]} />
+      <View
+        style={[styles.face, styles.stillFace, { borderColor: c.border, backgroundColor: c.panel }]}
+      >
+        {children}
+      </View>
     </View>
   );
 }
@@ -55,11 +61,9 @@ const styles = StyleSheet.create({
     gap: spacing.s,
   },
   still: { paddingBottom: edgeDepth },
-  edge: { top: edgeDepth, backgroundColor: c.pillEdge, borderRadius: radius.round },
+  edge: { top: edgeDepth, borderRadius: radius.round },
   stillFace: {
     borderRadius: radius.round,
     borderWidth: borderWidth.thin,
-    borderColor: c.border,
-    backgroundColor: c.panel,
   },
 });

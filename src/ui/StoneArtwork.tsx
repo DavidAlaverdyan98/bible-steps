@@ -1,13 +1,15 @@
 import { memo } from 'react';
 import Svg, { Ellipse, Path } from 'react-native-svg';
 
-import { heroColors, roadColors as c, roadSizes as size } from './tokens';
+import { useRoadColors } from './theme';
+import { heroColors, roadSizes as size } from './tokens';
 
 export const ClayLamp = memo(function ClayLamp({ lit }: { lit: boolean }) {
+  const c = useRoadColors();
   const rim = lit ? c.base : c.coldBase;
   return (
     <Svg width={size.lamp} height={size.lamp} viewBox="0 0 72 72" accessible={false}>
-      <Ellipse cx="31" cy="56" rx="20" ry="4" fill={c.sky} opacity={0.2} />
+      <Ellipse cx="31" cy="56" rx="20" ry="4" fill={c.shadow} opacity={0.2} />
       <Path
         d="M17 41 C0 40 2 24 13 29 C18 32 9 34 12 36"
         stroke={rim}
@@ -22,7 +24,7 @@ export const ClayLamp = memo(function ClayLamp({ lit }: { lit: boolean }) {
       />
       <Path
         d="M15 37 Q24 29 41 34 L59 31"
-        stroke={lit ? c.lip : c.muted}
+        stroke={lit ? c.lip : c.coldLip}
         opacity={0.74}
         strokeWidth={2}
         fill="none"

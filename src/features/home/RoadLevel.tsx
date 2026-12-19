@@ -4,7 +4,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { LevelBanner } from '@/ui/LevelBanner';
 import { Text } from '@/ui/Text';
-import { motion, roadColors as c, spacing } from '@/ui/tokens';
+import { useRoadColors } from '@/ui/theme';
+import { motion, spacing } from '@/ui/tokens';
 
 import { Sunrise } from './RoadArtwork';
 import type { RoadHeading } from './roadRows';
@@ -21,8 +22,9 @@ export function RoadLevel({
   rising?: boolean;
 }) {
   const { t } = useTranslation();
+  const c = useRoadColors();
   return (
-    <View style={styles.level}>
+    <View style={[styles.level, { backgroundColor: c.sky }]}>
       <LevelBanner level={row.level} title={row.title} lit={row.lit} total={row.total} />
       {!marker ? null : row.waiting ? (
         <Text align="center" style={styles.note} color={{ value: c.muted }}>
@@ -49,6 +51,6 @@ export function RoadLevel({
 }
 
 const styles = StyleSheet.create({
-  level: { alignItems: 'center', backgroundColor: c.sky, gap: spacing.xs },
+  level: { alignItems: 'center', gap: spacing.xs },
   note: { padding: spacing.l },
 });

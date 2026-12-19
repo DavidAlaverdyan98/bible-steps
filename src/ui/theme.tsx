@@ -4,16 +4,20 @@ import { useColorScheme } from 'react-native';
 import {
   colors,
   courseColors,
+  roadColors,
   type ColorScheme,
   type Colors,
   type CourseColor,
   type CourseColorId,
+  type RoadColors,
 } from './tokens';
 
 export type Theme = {
   scheme: ColorScheme;
   colors: Colors;
   course: (id: CourseColorId) => CourseColor;
+  /** S05, D85: the road scene: day in light mode, night in dark mode. */
+  road: RoadColors;
 };
 
 const OverrideContext = createContext<ColorScheme | null>(null);
@@ -33,7 +37,13 @@ export function useTheme(): Theme {
       scheme,
       colors: colors[scheme],
       course: (id: CourseColorId) => courseColors[scheme][id],
+      road: roadColors[scheme],
     }),
     [scheme],
   );
+}
+
+/** S05, D85: the road scene's colours for the current theme. */
+export function useRoadColors(): RoadColors {
+  return useTheme().road;
 }

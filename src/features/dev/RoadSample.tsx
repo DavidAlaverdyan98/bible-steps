@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
-import { courseColors, maxFontSizeMultiplier, roadColors, roadSizes, sizes } from '@/ui/tokens';
+import { useTheme } from '@/ui/theme';
+import { courseColorId, maxFontSizeMultiplier, roadSizes, sizes } from '@/ui/tokens';
 import { roadStops } from '../home/roadGeometry';
 import { RoadLamp } from '../home/RoadLamp';
 import { RoadLevel } from '../home/RoadLevel';
@@ -13,6 +14,7 @@ const states = ['done', 'current', 'unlocked', 'locked'] as const;
 /** Static sample rows inside the gallery's own ScrollView. */
 export function RoadSample() {
   const { t } = useTranslation();
+  const { road, course } = useTheme();
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState<number>(sizes.contentMaxWidth / 2);
   const height = Math.ceil(roadSizes.row * Math.max(1, Math.min(fontScale, maxFontSizeMultiplier)));
@@ -30,9 +32,12 @@ export function RoadSample() {
   } as const;
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
-      <View style={{ backgroundColor: roadColors.sky }}>
+      <View style={{ backgroundColor: road.sky }}>
         <RoadTop
-          course={{ title: t('dev.sampleCourse'), color: courseColors.dark['simple-bible'].fill }}
+          course={{
+            title: t('dev.sampleCourse'),
+            color: course(courseColorId('simple-bible')).fill,
+          }}
           streak={7}
           onSwitchCourse={() => {}}
         />

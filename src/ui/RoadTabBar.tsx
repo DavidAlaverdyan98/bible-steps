@@ -4,7 +4,10 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { Text } from './Text';
-import { fontFamily, roadColors as c, sizes, spacing } from './tokens';
+import { fontFamily, roadColors, sizes, spacing } from './tokens';
+
+// The night footer in both themes until the tab bar follows the theme too.
+const c = roadColors.dark;
 
 function TabIcon({ name, color }: { name: string; color: string }) {
   if (name === 'index')

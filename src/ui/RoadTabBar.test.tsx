@@ -1,7 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { i18n, setUiLanguage } from '@/i18n';
 import { RoadTabBar } from './RoadTabBar';
-import { roadColors as c, sizes } from './tokens';
+import { roadColors, sizes } from './tokens';
+
+const c = roadColors.dark;
 
 const routes = ['index', 'courses', 'friends', 'me'].map((name) => ({ name, key: name + '-key' }));
 const insets = { bottom: 30, top: 0, left: 0, right: 0 };

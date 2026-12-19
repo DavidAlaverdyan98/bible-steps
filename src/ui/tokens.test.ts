@@ -1,5 +1,5 @@
 import { contrastRatio } from './contrast';
-import { roadColors as road, colors, courseColors, type ColorScheme, type Colors } from './tokens';
+import { roadColors, colors, courseColors, type ColorScheme, type Colors } from './tokens';
 
 const schemes: ColorScheme[] = ['light', 'dark'];
 
@@ -65,7 +65,10 @@ describe.each(schemes)('D29: contrast in the %s theme', (scheme) => {
   );
 });
 
-describe('S05: permanent night palette', () => {
+describe.each(schemes)('D85: the road scene in the %s theme', (scheme) => {
+  const road = roadColors[scheme];
+  const theme = colors[scheme];
+
   it('keeps labels and controls readable on the road', () => {
     for (const bg of [road.sky, road.panel, road.trail]) {
       for (const fg of [road.text, road.muted, road.gold]) {
@@ -76,14 +79,36 @@ describe('S05: permanent night palette', () => {
     for (const bg of [road.sky, road.panel]) {
       expect(contrastRatio(road.streak, bg)).toBeGreaterThanOrEqual(4.5);
     }
-    expect(contrastRatio(road.gold, road.barTrack)).toBeGreaterThanOrEqual(3);
-    expect(contrastRatio(road.text, road.action)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio(road.cold, road.trail)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(road.onAction, road.action)).toBeGreaterThanOrEqual(4.5);
+    // Lamps ahead stand out from the unlit road by their body or their rim.
+    const ahead = Math.max(
+      contrastRatio(road.cold, road.trail),
+      contrastRatio(road.coldBase, road.trail),
+    );
+    expect(ahead).toBeGreaterThanOrEqual(3);
     expect(contrastRatio(road.base, road.sand)).toBeGreaterThanOrEqual(3);
+  });
+
+  it("keeps the theme's text readable where Home's cards sit on the sky", () => {
+    for (const fg of [theme.text, theme.textMuted]) {
+      expect(contrastRatio(fg, road.sky)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('matches the theme: day for light, night for dark', () => {
+    const lighter = contrastRatio(road.sky, '#000000') > contrastRatio(road.sky, '#FFFFFF');
+    expect(lighter).toBe(scheme === 'light');
   });
 });
 
+it('S05: the night bar fill stands out from its track', () => {
+  expect(contrastRatio(roadColors.dark.barFill, roadColors.dark.barTrack)).toBeGreaterThanOrEqual(
+    3,
+  );
+});
+
 it('D29: selected and muted tabs both have text contrast against the fixed night footer', () => {
+  const road = roadColors.dark;
   for (const ink of [road.tabActive, road.tabMuted]) {
     expect(contrastRatio(ink, road.tabBar)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(ink, road.panel)).toBeGreaterThanOrEqual(4.5);

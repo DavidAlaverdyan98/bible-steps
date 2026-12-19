@@ -130,7 +130,8 @@ For a signed-in learner, the streak and minutes are shared across courses. Start
 refresh them from sync. Include unsent results only as a preview until the next verdict.
 Use the server's day and saved time zone for confirmed totals (R29, D60, D71).
 
-**S05 Course path (R4, D38).** Home and the course screen share one scrolling night road.
+**S05 Course path (R4, D38, D85).** Home and the course screen share one scrolling road: night
+in dark mode, day in light mode.
 Show the current road with finished levels below. Keep later roads hidden. Returning from
 S16, play the sunrise once, reveal the next road, move the single marker to its top and
 scroll to its first lesson. With reduced motion show it immediately and jump there.

@@ -256,8 +256,8 @@ export function courseColorId(courseId: string): CourseColorId {
   return courseId in courseColors.light ? (courseId as CourseColorId) : 'simple-bible';
 }
 
-/** S05 keeps a night sky in both themes. */
-export const roadColors = {
+/** S05 at night (dark mode): navy sky, stars, gold-lit sand behind, cold lamps ahead. */
+const nightRoad = {
   sky: '#142239',
   tabBar: '#101D32',
   tabMuted: '#94A9CC',
@@ -268,14 +268,18 @@ export const roadColors = {
   /** The 3D bottom edge of the course and streak pills. */
   pillEdge: '#0B1626',
   border: '#354D70',
-  /** The level card's progress track; the fill is `gold`. */
+  /** The level card's progress bar. */
   barTrack: '#2E4466',
+  barFill: '#FFDC67',
   /** The streak number and flame in the streak pill. */
   streak: '#FFA94D',
   text: '#F7FAFF',
   muted: '#C1D0E9',
   star: '#E0ECFF',
+  /** Gold words on the scene ("2 of 7 lamps lit", "Level 2"). */
   gold: '#FFDC67',
+  /** The warm light around lit lamps and the hero, and the sun's shine. */
+  glow: '#FFDC67',
   sunrise: '#F8C73F',
   horizon: '#B39545',
   trail: '#2B4063',
@@ -287,9 +291,63 @@ export const roadColors = {
   lip: '#FFE0A6',
   cold: '#829AC4',
   coldBase: '#50668E',
+  coldLip: '#C1D0E9',
+  /** The small shadow under a lamp. */
+  shadow: '#142239',
   action: '#126FC2',
   actionEdge: '#08477E',
+  onAction: '#F7FAFF',
+  /** Day only (no hills or trees at night): the same as the sky. */
+  hillFar: '#142239',
+  hillNear: '#142239',
+  treeLeaf: '#142239',
+  treeTrunk: '#142239',
 } as const;
+
+export type RoadColors = { [K in keyof typeof nightRoad]: string };
+
+/** S05 by day (light mode): warm morning sky, soft hills, gold-lit sand behind, pale clay ahead. */
+const dayRoad: RoadColors = {
+  sky: '#FFF6E8',
+  tabBar: '#FFFFFF',
+  tabMuted: '#6A5641',
+  tabActive: '#8A4F00',
+  panel: '#FFFFFF',
+  glass: 'rgba(255, 255, 255, 0.9)',
+  pillEdge: '#E6D5B5',
+  border: '#EEDFC4',
+  barTrack: '#F3EADB',
+  barFill: '#F2B01E',
+  streak: '#B25400',
+  text: '#2B2117',
+  muted: '#6A5641',
+  star: '#FFFFFF',
+  gold: '#8A4F00',
+  glow: '#FFC93C',
+  sunrise: '#FFD43B',
+  horizon: '#E0B04A',
+  trail: '#EDE3D3',
+  trailEdge: '#DCCDB4',
+  sand: '#F4C65A',
+  sandEdge: '#FBE3A0',
+  clay: '#C47A3F',
+  base: '#8A4A26',
+  lip: '#FFE0A6',
+  cold: '#D9CCB6',
+  coldBase: '#8A7656',
+  coldLip: '#F6EEE0',
+  shadow: '#6A5641',
+  action: '#1971C2',
+  actionEdge: '#13599A',
+  onAction: '#FFFFFF',
+  hillFar: '#F6E7CB',
+  hillNear: '#E6EACB',
+  treeLeaf: '#B5C48A',
+  treeTrunk: '#8C6B4A',
+};
+
+/** D85: the road follows the phone's theme: day scene in light mode, night scene in dark mode. */
+export const roadColors: Record<ColorScheme, RoadColors> = { light: dayRoad, dark: nightRoad };
 
 export const roadSizes = {
   row: 88,

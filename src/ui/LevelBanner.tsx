@@ -3,17 +3,19 @@ import { StyleSheet, View } from 'react-native';
 
 import { ProgressBar } from './ProgressBar';
 import { Text } from './Text';
-import { borderWidth, radius, roadColors as c, roadSizes, spacing } from './tokens';
+import { useRoadColors } from './theme';
+import { borderWidth, radius, roadSizes, spacing } from './tokens';
 
 export type LevelBannerProps = { level: number; title: string; lit: number; total: number };
 
 /** S05: the level card over the scene: number, title, lamps lit and a gold bar (R14). */
 export function LevelBanner({ level, title, lit, total }: LevelBannerProps) {
   const { t } = useTranslation();
+  const c = useRoadColors();
   const label = t('ui.level', { number: level });
   return (
-    <View style={styles.scene}>
-      <View style={styles.card}>
+    <View style={[styles.scene, { backgroundColor: c.sky }]}>
+      <View style={[styles.card, { borderColor: c.border, backgroundColor: c.glass }]}>
         <View style={styles.top}>
           <View
             accessible
@@ -43,7 +45,7 @@ export function LevelBanner({ level, title, lit, total }: LevelBannerProps) {
               done={lit}
               total={total}
               height={roadSizes.bar}
-              colors={{ fill: c.gold, track: c.barTrack }}
+              colors={{ fill: c.barFill, track: c.barTrack }}
             />
           </View>
         ) : null}
@@ -54,7 +56,6 @@ export function LevelBanner({ level, title, lit, total }: LevelBannerProps) {
 
 const styles = StyleSheet.create({
   scene: {
-    backgroundColor: c.sky,
     paddingHorizontal: spacing.l,
     paddingTop: spacing.l,
     alignSelf: 'stretch',
@@ -62,8 +63,6 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: radius.m,
     borderWidth: borderWidth.thin,
-    borderColor: c.border,
-    backgroundColor: c.glass,
     padding: spacing.l,
     gap: spacing.m,
   },
