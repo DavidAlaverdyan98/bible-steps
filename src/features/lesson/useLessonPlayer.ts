@@ -27,6 +27,8 @@ import { minutesOn, streakOn } from '@/state/selectors';
 import { useServer } from '@/state/server';
 import { useSettings } from '@/state/settings';
 
+import { useCourseChoice } from '@/state/course';
+import { useRoadReveal } from '../home/useRoadReveal';
 import { completionFor } from '../milestones/completion';
 
 /* One lesson from Intro to Complete (R8, R15, R16, D26), or one Practice session (R19, D8): no
@@ -151,6 +153,11 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
     const fromStreak = streakOn(beforeResults, snapshot, done.value.localDate).current;
     const goalMetBefore = goalMet(fromMinutes, goalToday);
 
+    if (completion?.kind === 'level' && completion.nextLevel !== null) {
+      // Keep the completed course in view even if the daily suggestion changes (R9).
+      useCourseChoice.getState().choose(lesson.course);
+      useRoadReveal.setState({ pending: { courseId: lesson.course, level: completion.level } });
+    }
     useProgress.getState().addResult(done.value);
 
     const afterResults = visibleTo(useProgress.getState().results, userId);

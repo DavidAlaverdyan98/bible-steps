@@ -1,5 +1,6 @@
-import { useCallback, useMemo, useRef, useState, type ReactElement } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { Course } from '@/content/schema';
 import type { Lang } from '@/domain/types.ts';
@@ -7,11 +8,14 @@ import { usePacks } from '@/state/packs';
 import type { LessonWithState } from '@/state/selectors';
 import type { HeroMood } from '@/ui/hero/Hero';
 import type { ScreenProps } from '@/ui/Screen';
-import { maxFontSizeMultiplier, roadSizes, sizes, spacing } from '@/ui/tokens';
+import { maxFontSizeMultiplier, motion, roadSizes, sizes, spacing } from '@/ui/tokens';
 
 import { RoadLamp } from './RoadLamp';
 import { RoadLevel } from './RoadLevel';
 import { roadRows, type RoadRow } from './roadRows';
+import { useRevealRows } from './useRoadReveal';
+
+const fade = FadeIn.duration(motion.progress);
 
 export type CoursePathProps = {
   course: Course | undefined;
@@ -43,10 +47,11 @@ export function CoursePath({
   const [measured, setMeasured] = useState(0);
   const width = measured || Math.min(screenWidth, sizes.contentMaxWidth);
   const height = Math.ceil(roadSizes.row * Math.max(1, Math.min(fontScale, maxFontSizeMultiplier)));
-  const rows = useMemo(
+  const allRows = useMemo(
     () => (course ? roadRows(course, lang, lessons, known, width, height) : []),
     [course, lang, lessons, known, width, height],
   );
+  const { rows, rising, revealing, animate } = useRevealRows(course?.id, allRows);
   const list = useRef<FlatList<RoadRow>>(null);
   const [visible, setVisible] = useState<string | null>(null);
   const visibility = useCallback(
@@ -62,6 +67,14 @@ export function CoursePath({
     () => rows.findIndex((r) => r.kind === 'lamp' && r.state === 'current'),
     [rows],
   );
+  useEffect(() => {
+    if (!rising && !revealing) return;
+    list.current?.scrollToIndex({
+      index: rising ? 0 : Math.max(0, target),
+      animated: animate,
+      viewPosition: 0.5,
+    });
+  }, [rising, revealing, target, animate]);
   const positioned = useRef(false);
   const tries = useRef(0);
   const viewport = useRef(0);
@@ -102,26 +115,28 @@ export function CoursePath({
         });
         if (++tries.current <= 3) positioned.current = false;
       }}
-      renderItem={({ item: row }) =>
-        row.kind === 'level' ? (
-          <RoadLevel row={row} />
-        ) : (
-          <RoadLamp
-            state={row.state}
-            number={row.number}
-            last={row.last}
-            stop={row.stop}
-            behind={row.behind}
-            ahead={row.ahead}
-            title={row.item.entry.lesson.title}
-            height={height}
-            width={width}
-            visible={visible === row.key}
-            mood={heroMood}
-            onPress={() => (row.state === 'current' ? onOpen(row.key) : onStone(row.item))}
-          />
-        )
-      }
+      renderItem={({ item: row, index }) => (
+        <Animated.View entering={animate && index <= target ? fade : undefined}>
+          {row.kind === 'level' ? (
+            <RoadLevel row={row} marker={index === 0} rising={rising} />
+          ) : (
+            <RoadLamp
+              state={row.state}
+              number={row.number}
+              last={row.last}
+              stop={row.stop}
+              behind={row.behind}
+              ahead={row.ahead}
+              title={row.item.entry.lesson.title}
+              height={height}
+              width={width}
+              visible={visible === row.key}
+              mood={heroMood}
+              onPress={() => (row.state === 'current' ? onOpen(row.key) : onStone(row.item))}
+            />
+          )}
+        </Animated.View>
+      )}
     />
   );
 }

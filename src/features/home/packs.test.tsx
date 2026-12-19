@@ -1,5 +1,7 @@
-import { render, screen } from '@testing-library/react-native';
+import { act, render, screen } from '@testing-library/react-native';
 
+import { getLessons } from '@/content/loader';
+import { fakeResult } from '@/state/testing';
 import { fakeLesson } from '@/content/fixtures';
 import type { ManifestEntry } from '@/content/packFormat';
 import { LessonSchema } from '@/content/schema';
@@ -32,6 +34,20 @@ const lesson = LessonSchema.parse(
   fakeLesson({ id: 'db-2-01', course: 'deeper-bible', level: 2, title: 'A made-up lesson two' }),
 );
 
+async function finishFirstLevel() {
+  const lessons = getLessons(level2.course, 'en', 'development');
+  if (!lessons.ok) throw new Error('bundle');
+  await act(() => {
+    useProgress.setState({
+      results: lessons.value
+        .filter((e) => e.lesson.level === 1)
+        .map(({ lesson: l }) =>
+          fakeResult({ clientResultId: l.id, courseId: l.course, lessonId: l.id }),
+        ),
+    });
+  });
+}
+
 const home = () =>
   render(<HomeScreen onOpenLesson={() => {}} onOpenPractice={() => {}} onOpenCourses={() => {}} />);
 
@@ -58,6 +74,10 @@ describe('downloaded levels on the path (R22)', () => {
   it('R22: a level in the manifest but not downloaded yet says so, with its title', async () => {
     usePacks.getState().apply([], [level2]);
     await home();
+    expect(screen.queryByText(/A made-up second level/)).toBeNull();
+    expect(screen.queryByLabelText(/A made-up lesson two/)).toBeNull();
+    expect(screen.queryByText("This level downloads when you're online.")).toBeNull();
+    await finishFirstLevel();
     expect(screen.getByText("This level downloads when you're online.")).toBeOnTheScreen();
     expect(screen.getByText(/A made-up second level/)).toBeOnTheScreen();
   });
@@ -65,7 +85,13 @@ describe('downloaded levels on the path (R22)', () => {
   it('R22: once its pack is installed, the level shows its lessons after level 1', async () => {
     usePacks.getState().apply([lesson], [level2]);
     await home();
+    expect(screen.queryByText(/A made-up second level/)).toBeNull();
+    expect(screen.queryByLabelText(/A made-up lesson two/)).toBeNull();
     expect(screen.queryByText("This level downloads when you're online.")).toBeNull();
-    expect(screen.getByLabelText(/A made-up lesson two/)).toBeOnTheScreen();
+    await finishFirstLevel();
+    expect(screen.queryByText("This level downloads when you're online.")).toBeNull();
+    expect(
+      screen.getByLabelText(/Lesson 1, A made-up lesson two, current lesson/),
+    ).toBeOnTheScreen();
   });
 });

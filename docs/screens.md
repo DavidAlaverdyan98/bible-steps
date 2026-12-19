@@ -128,7 +128,9 @@ done once a goal is chosen.
   New ones are coming."); offline (no visible change except the sync note from Step 2).
 
 **S05 Course path (R4, D38).** Home and the course screen share one scrolling night road.
-Lessons progress upward to a sunrise, followed by the next level. Start near the current lamp.
+Show the current road with finished levels below. Keep later roads hidden. Returning from
+S16, play the sunrise once, reveal the next road, move the single marker to its top and
+scroll to its first lesson. With reduced motion show it immediately and jump there. Start near the current lamp.
 The banner shows only the level number, title and lamps lit (R14). Keep the header and tabs themed.
 
 Finished lamps offer Repeat. The current hero and Start open the next lesson. Other open lessons

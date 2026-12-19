@@ -110,7 +110,10 @@ through alternating points based on lesson count and available width.
 
 At the top of each level, show the level number, title and localized count of finished lessons
 (“2 lamps lit”). These are the only contents of the banner (R14).
-The rising sun marks the next level. At the end of the course it marks the final level's finish.
+Only the current and completed roads are visible. On first level completion the sun rises
+when the learner returns, the next road fades in and the marker moves to the new top.
+Scroll to the first new lamp. With reduced motion reveal and jump instantly. A missing pack
+shows its download message only when reached. At the end of the course it marks the final level's finish.
 
 | State | Appearance and action |
 |---|---|

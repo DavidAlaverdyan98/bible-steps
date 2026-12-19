@@ -59,7 +59,9 @@ export function roadRows(
   const levels = [...groups.keys()].sort((a, b) => a - b);
   const rows: RoadRow[] = [];
   let reached = true;
+  let hidden = false;
   levels.forEach((level, index) => {
+    if (hidden) return;
     const group = groups.get(level)!;
     const stops = roadStops(group.length, width, height);
     let lit = 0;
@@ -80,6 +82,7 @@ export function roadRows(
         ahead: reached,
       });
     });
+    hidden = !group.length || lit !== group.length;
     rows.push({
       kind: 'level',
       key: 'level:' + level,
