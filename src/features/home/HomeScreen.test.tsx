@@ -112,16 +112,30 @@ describe('Home', () => {
   it('D41: one Start and hero mark the first gap, and a later unlocked lesson can open', async () => {
     useProgress.setState({ results: [fakeResult({ lessonId: lessons[1]?.id ?? '' })] });
     const open = await home();
-    expect(screen.getByRole('button', { name: `${title(0)}, current lesson` })).toBeOnTheScreen();
-    expect(screen.getAllByText('Start')).toHaveLength(1);
+    expect(
+      screen.getByRole('button', { name: `Lesson 1, ${title(0)}, current lesson` }),
+    ).toBeOnTheScreen();
+    expect(screen.getAllByText('Start · 1')).toHaveLength(1);
     expect(
       screen.getAllByTestId(/^hero-(idle|sleepy)$/, { includeHiddenElements: true }),
     ).toHaveLength(1);
-    expect(screen.getByRole('button', { name: `${title(1)}, done` })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: `${title(3)}, locked` })).toBeDisabled();
-    await fireEvent.press(screen.getByRole('button', { name: `${title(2)}, unlocked` }));
+    expect(screen.getByRole('button', { name: `Lesson 2, ${title(1)}, done` })).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: `Lesson 4, ${title(3)}, not yet open` }),
+    ).toBeDisabled();
+    await fireEvent.press(screen.getByRole('button', { name: `Lesson 3, ${title(2)}, unlocked` }));
     await fireEvent.press(screen.getByRole('button', { name: 'Start' }));
     expect(open).toHaveBeenCalledWith(lessons[2]?.id);
+  });
+
+  it('S05: Start and the hero both open the same lesson as Continue', async () => {
+    finishedToday(2);
+    const open = await home();
+    await fireEvent.press(screen.getByRole('button', { name: 'Start · 3' }));
+    await fireEvent.press(
+      screen.getByRole('button', { name: `Lesson 3, ${title(2)}, current lesson` }),
+    );
+    expect(open.mock.calls).toEqual([[lessons[2]?.id], [lessons[2]?.id]]);
   });
 
   it('R4: with every lesson done, no Continue and a kind note', async () => {
@@ -133,13 +147,15 @@ describe('Home', () => {
     expect(screen.queryByRole('button', { name: /^Continue/ })).toBeNull();
   });
 
-  it('D9: tapping a done stone offers to repeat it; locked stones do nothing', async () => {
+  it('D9: tapping a lit lamp offers Repeat and unavailable lamps do nothing', async () => {
     finishedToday(1);
     const open = await home();
-    await fireEvent.press(screen.getByRole('button', { name: `${title(0)}, done` }));
+    await fireEvent.press(screen.getByRole('button', { name: `Lesson 1, ${title(0)}, done` }));
     await fireEvent.press(screen.getByRole('button', { name: 'Repeat' }));
     expect(open).toHaveBeenCalledWith(lessons[0]?.id);
-    expect(screen.getByRole('button', { name: `${title(3)}, locked` })).toBeDisabled();
+    expect(
+      screen.getByRole('button', { name: `Lesson 4, ${title(3)}, not yet open` }),
+    ).toBeDisabled();
   });
 
   it('R23, D27: in production with no approved lessons, Home shows a calm empty state', async () => {

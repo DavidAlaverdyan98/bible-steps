@@ -54,29 +54,44 @@ export function CourseScreen({ courseId, onOpenLesson, onBack }: CourseScreenPro
   };
   return (
     <>
-      <Screen scroll>
+      <Screen fullBleed>
         <View style={styles.top}>
           {back}
           <Text variant="title" style={styles.title}>
             {course.title[lang]}
           </Text>
         </View>
-        {!active ? (
-          <Button label={t('courses.addThis')} onPress={() => actions.add(courseId)} fullWidth />
-        ) : next ? (
-          <Button
-            label={t('home.continue', { title: next.title })}
-            onPress={() => open(next.id)}
-            fullWidth
-          />
-        ) : (
-          <Card>
-            <Text align="center">
-              {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
-            </Text>
-          </Card>
-        )}
-        <CoursePath course={course} lang={lang} lessons={lessons} onStone={setStone} />
+        <CoursePath
+          key={courseId}
+          course={course}
+          lang={lang}
+          lessons={lessons}
+          onStone={setStone}
+          onOpen={open}
+          header={
+            <>
+              {!active ? (
+                <Button
+                  label={t('courses.addThis')}
+                  onPress={() => actions.add(courseId)}
+                  fullWidth
+                />
+              ) : next ? (
+                <Button
+                  label={t('home.continue', { title: next.title })}
+                  onPress={() => open(next.id)}
+                  fullWidth
+                />
+              ) : (
+                <Card>
+                  <Text align="center">
+                    {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
+                  </Text>
+                </Card>
+              )}
+            </>
+          }
+        />
       </Screen>
       <StoneSheet stone={stone} onStart={open} onClose={() => setStone(null)} />
     </>
@@ -84,6 +99,12 @@ export function CourseScreen({ courseId, onOpenLesson, onBack }: CourseScreenPro
 }
 
 const styles = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'center', gap: spacing.s },
+  top: {
+    paddingHorizontal: spacing.l,
+    paddingTop: spacing.s,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.s,
+  },
   title: { flex: 1 },
 });

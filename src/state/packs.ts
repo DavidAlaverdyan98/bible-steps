@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { create } from 'zustand';
 
 import { setDownloadedLessons } from '@/content/loader';
@@ -24,18 +23,3 @@ export const usePacks = create<Packs>()((set) => ({
     set((s) => ({ revision: s.revision + 1, known }));
   },
 }));
-
-/** R22: the levels of a course the manifest lists but the phone has no lessons of yet. */
-export function useWaitingLevels(
-  courseId: string | null,
-  shownLevels: readonly number[],
-): number[] {
-  const known = usePacks((s) => s.known);
-  return useMemo(() => {
-    const shown = new Set(shownLevels);
-    const levels = known
-      .filter((k) => k.course === courseId && !shown.has(k.level))
-      .map((k) => k.level);
-    return [...new Set(levels)].sort((a, b) => a - b);
-  }, [known, courseId, shownLevels]);
-}

@@ -86,8 +86,7 @@ export function HomeScreen({
   const color = colorsOf(courseColorId(courseId ?? ''));
   const title = course?.title[lang] ?? '';
   // D36, docs/design.md: happy when today's goal is met; sleepy in late evening when unmet; else idle.
-  const heroMood: HeroMood =
-    minutes >= goal ? 'happy' : now().getHours() >= 20 ? 'sleepy' : 'idle';
+  const heroMood: HeroMood = minutes >= goal ? 'happy' : now().getHours() >= 20 ? 'sleepy' : 'idle';
 
   const open = (lessonId: string) => {
     setStone(null);
@@ -96,7 +95,7 @@ export function HomeScreen({
 
   return (
     <>
-      <Screen scroll refresh={refresh}>
+      <Screen fullBleed>
         <View style={styles.top}>
           {course ? (
             <Pressable
@@ -118,50 +117,55 @@ export function HomeScreen({
           )}
           <StreakChip days={streak.current} />
         </View>
-        <LocalSaveWarning />
-        <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
-        {share !== undefined ? (
-          <Text color="textMuted" align="center">
-            {t('home.split', { count: share, course: title })}
-          </Text>
-        ) : null}
-        {courseId === null ? (
-          <Card>
-            <Text align="center">{t('home.noCourse')}</Text>
-            <Button label={t('home.seeCourses')} onPress={onOpenCourses} fullWidth />
-          </Card>
-        ) : next ? (
-          <Button
-            label={t('home.continue', { title: next.title })}
-            onPress={() => open(next.id)}
-            fullWidth
-          />
-        ) : (
-          <Card>
-            {/* No lessons at all (production before any is approved) is not "all done". */}
-            <Text align="center">
-              {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
-            </Text>
-          </Card>
-        )}
-        {due > 0 ? (
-          <Button
-            label={t('home.practice', { count: due })}
-            icon="barbell-outline"
-            variant="secondary"
-            onPress={onOpenPractice}
-            fullWidth
-          />
-        ) : null}
-        {course ? (
-          <CoursePath
-            course={course}
-            lang={lang}
-            lessons={lessons}
-            heroMood={heroMood}
-            onStone={setStone}
-          />
-        ) : null}
+        <CoursePath
+          key={courseId}
+          course={course}
+          lang={lang}
+          lessons={lessons}
+          onStone={setStone}
+          onOpen={open}
+          heroMood={heroMood}
+          refresh={refresh}
+          header={
+            <>
+              <LocalSaveWarning />
+              <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
+              {share !== undefined ? (
+                <Text color="textMuted" align="center">
+                  {t('home.split', { count: share, course: title })}
+                </Text>
+              ) : null}
+              {courseId === null ? (
+                <Card>
+                  <Text align="center">{t('home.noCourse')}</Text>
+                  <Button label={t('home.seeCourses')} onPress={onOpenCourses} fullWidth />
+                </Card>
+              ) : next ? (
+                <Button
+                  label={t('home.continue', { title: next.title })}
+                  onPress={() => open(next.id)}
+                  fullWidth
+                />
+              ) : (
+                <Card>
+                  {/* No lessons at all (production before any is approved) is not "all done". */}
+                  <Text align="center">
+                    {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
+                  </Text>
+                </Card>
+              )}
+              {due > 0 ? (
+                <Button
+                  label={t('home.practice', { count: due })}
+                  icon="barbell-outline"
+                  variant="secondary"
+                  onPress={onOpenPractice}
+                  fullWidth
+                />
+              ) : null}
+            </>
+          }
+        />
       </Screen>
       <StoneSheet stone={stone} onStart={open} onClose={() => setStone(null)} />
       <CourseSwitcher
@@ -184,6 +188,8 @@ export function HomeScreen({
 
 const styles = StyleSheet.create({
   top: {
+    paddingHorizontal: spacing.l,
+    paddingTop: spacing.s,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

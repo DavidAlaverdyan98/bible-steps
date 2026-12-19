@@ -15,6 +15,8 @@ import { sizes, spacing } from './tokens';
 
 export type ScreenProps = {
   children: ReactNode;
+  /** Let a full-width list manage its own horizontal padding. */
+  fullBleed?: boolean;
   /** Scrolls when the content is taller than the screen (large text, Armenian). */
   scroll?: boolean;
   /** Sticks to the bottom, outside the scroll area: the screen's main button. */
@@ -24,11 +26,17 @@ export type ScreenProps = {
 };
 
 /** Every screen: safe area, background, padding, at most 560 wide on tablets, keyboard-aware. */
-export function Screen({ children, scroll = false, footer, refresh }: ScreenProps) {
+export function Screen({
+  children,
+  fullBleed = false,
+  scroll = false,
+  footer,
+  refresh,
+}: ScreenProps) {
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
   const padding = width >= sizes.tabletMinWidth ? sizes.screenPaddingTablet : sizes.screenPadding;
-  const column = [styles.column, { paddingHorizontal: padding }];
+  const column = [styles.column, { paddingHorizontal: fullBleed ? 0 : padding }];
 
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: colors.background }]}>
