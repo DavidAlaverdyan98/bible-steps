@@ -164,7 +164,7 @@ export const sizes = {
   screenPaddingTablet: 24,
   tabletMinWidth: 600,
   /** Hero sizes (docs/design.md, "The hero"). */
-  hero: { s: 48, m: 96, l: 160 },
+  hero: { s: 48, road: 64, m: 96, l: 160 },
   /** Below this, the hero leaves out its extras (dots, zzz, sparkles, wave lines). */
   heroExtrasMin: 64,
   /** Preset avatar sizes (Task 4.1). */

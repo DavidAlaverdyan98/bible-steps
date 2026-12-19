@@ -1,0 +1,132 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { formatNumber } from '@/i18n/format';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { Hero, type HeroMood } from '@/ui/hero/Hero';
+import { Pressable3D } from '@/ui/Pressable3D';
+import { Text } from '@/ui/Text';
+import { radius, roadColors as c, roadSizes, sizes, spacing } from '@/ui/tokens';
+
+import { ClayLamp, RoadSegment } from './RoadArtwork';
+import type { RoadStop } from './roadGeometry';
+
+export type LampState = 'done' | 'current' | 'unlocked' | 'locked';
+
+export type RoadLampProps = {
+  state: LampState;
+  title: string;
+  number: number;
+  last: boolean;
+  width: number;
+  height: number;
+  stop: RoadStop;
+  ahead: boolean;
+  behind: boolean;
+  visible: boolean;
+  mood: HeroMood;
+  onPress: () => void;
+};
+
+export function RoadLamp({
+  state,
+  title,
+  number,
+  last,
+  width,
+  height,
+  stop,
+  ahead,
+  behind,
+  visible,
+  mood,
+  onPress,
+}: RoadLampProps) {
+  const { t, i18n } = useTranslation();
+  const current = state === 'current';
+  const done = state === 'done';
+  const disabled = state === 'locked';
+  const label = t(`path.${state}`, { number, title });
+  const left = stop.x - roadSizes.lamp / 2;
+  const actionSpace =
+    stop.x >= width / 2
+      ? { right: width - left + spacing.xs, left: spacing.xs }
+      : { left: left + roadSizes.lamp + spacing.xs, right: spacing.xs };
+  return (
+    <View style={[styles.row, { height, width }]}>
+      <RoadSegment
+        width={width}
+        height={height}
+        stop={stop}
+        seed={number}
+        behind={behind}
+        ahead={ahead}
+        glow={current ? 'current' : done ? 'done' : 'none'}
+      />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={last ? `${label}, ${t('ui.stone.milestone')}` : label}
+        disabled={disabled}
+        accessibilityState={{ disabled }}
+        onPress={onPress}
+        style={({ pressed }) => [styles.target, { left }, pressed && styles.pressed]}
+      >
+        {current ? (
+          <Hero mood={mood} size="road" roadMotion={visible ? 'flame' : 'still'} />
+        ) : (
+          <ClayLamp lit={done} />
+        )}
+        {!current && !done && (
+          <Text variant="caption" align="center" color={{ value: c.text }} style={styles.number}>
+            {state === 'unlocked' && <Ionicons name="play" size={spacing.m} color={c.gold} />}
+            {formatNumber(number, i18n.language === 'hy' ? 'hy' : 'en')}
+          </Text>
+        )}
+      </Pressable>
+      {current && (
+        <View style={[styles.action, actionSpace]}>
+          <Pressable3D
+            accessibilityRole="button"
+            accessibilityLabel={t('path.start', { number })}
+            onPress={onPress}
+            faceColor={c.action}
+            edgeColor={c.actionEdge}
+            radius={radius.m}
+            faceStyle={styles.face}
+          >
+            <Text color={{ value: c.text }} align="center" variant="label">
+              {t('path.start', { number })}
+            </Text>
+          </Pressable3D>
+        </View>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { backgroundColor: c.sky, justifyContent: 'center', overflow: 'hidden' },
+  target: {
+    position: 'absolute',
+    width: roadSizes.lamp,
+    minHeight: roadSizes.lamp,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pressed: { opacity: 0.75 },
+  number: {
+    marginTop: -spacing.s,
+    paddingHorizontal: spacing.xs,
+    borderRadius: radius.m,
+    backgroundColor: c.sky,
+    overflow: 'hidden',
+  },
+  action: { position: 'absolute', maxWidth: '100%', alignItems: 'center' },
+  face: {
+    minHeight: sizes.touchTarget,
+    minWidth: sizes.touchTarget,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.s,
+    justifyContent: 'center',
+  },
+});

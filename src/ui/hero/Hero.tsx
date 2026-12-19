@@ -23,6 +23,8 @@ export type { HeroMood, HeroSize } from './moods';
 export type HeroProps = {
   mood: HeroMood;
   size?: HeroSize;
+  /** S05 limits motion to the visible flame. */
+  roadMotion?: 'flame' | 'still';
   /** A short translated line (under 60 characters), shown in a speech bubble and read aloud. */
   say?: string;
 };
@@ -36,10 +38,10 @@ const fadeOut = FadeOut.duration(heroMotion.crossFade).reduceMotion(ReduceMotion
  * Its flame is the streak (HeroStreakProvider). It moves only while its screen is in view and the
  * app is in the foreground; with reduce motion it holds still poses and cross-fades between them.
  */
-export function Hero({ mood, size = 'm', say }: HeroProps) {
+export function Hero({ mood, size = 'm', say, roadMotion }: HeroProps) {
   const reduceMotion = useReducedMotion();
   const active = useHeroActive();
-  const flame = useFlameStreak(active);
+  const flame = useFlameStreak(active && !roadMotion);
   const px = sizes.hero[size];
   const width = useSharedValue(px);
 
@@ -64,9 +66,10 @@ export function Hero({ mood, size = 'm', say }: HeroProps) {
             <HeroFigure
               mood={mood}
               px={px}
-              moving={active && !reduceMotion}
+              moving={active && !reduceMotion && roadMotion !== 'still'}
+              flameOnly={Boolean(roadMotion)}
               still={reduceMotion}
-              extras={px >= sizes.heroExtrasMin}
+              extras={!roadMotion && px >= sizes.heroExtrasMin}
               flame={flame}
             />
           </Animated.View>

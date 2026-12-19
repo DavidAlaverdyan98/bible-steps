@@ -9,9 +9,8 @@ import { Hero } from './Hero';
 import { HeroStreakProvider, resetHeroFlameMemory } from './HeroStreak';
 
 jest.mock('react-native-reanimated', () => {
-  const actual = jest.requireActual<typeof import('react-native-reanimated')>(
-    'react-native-reanimated',
-  );
+  const actual =
+    jest.requireActual<typeof import('react-native-reanimated')>('react-native-reanimated');
   return {
     __esModule: true,
     ...actual,
@@ -108,6 +107,24 @@ describe('the App lamp (D36, HERO-SPEC)', () => {
     await render(<Hero mood="cheer" size="l" />);
     expect(opacityOf('hero-sparkles')).toBe(1);
   });
+
+  it.each([true, false])(
+    'S05: road runs only flame flicker when allowed (reduced %s)',
+    async (reduced) => {
+      reduceMotion(reduced);
+      jest.mocked(withTiming).mockClear();
+      const view = await render(<Hero mood="idle" roadMotion="flame" />);
+      expect(withTiming).toHaveBeenCalledTimes(reduced ? 0 : 1);
+      if (!reduced)
+        expect(withTiming).toHaveBeenCalledWith(
+          1,
+          expect.objectContaining({ duration: heroMotion.flicker / 2 }),
+        );
+      jest.mocked(withTiming).mockClear();
+      await view.rerender(<Hero mood="idle" roadMotion="still" />);
+      expect(withTiming).not.toHaveBeenCalled();
+    },
+  );
 
   it('D36: decorative; its line is real text', async () => {
     await render(<Hero mood="wave" say="Hi!" />);

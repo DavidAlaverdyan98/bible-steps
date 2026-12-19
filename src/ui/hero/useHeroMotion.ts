@@ -35,6 +35,7 @@ export function useHeroMotion(
   still: boolean,
   unit: number,
   flame: FlameStreak,
+  flameOnly = false,
 ) {
   const lift = useSharedValue(0); // drawing units, negative is up
   const squash = useSharedValue(1);
@@ -93,6 +94,7 @@ export function useHeroMotion(
     };
 
     loop(flicker, -1, 1, mood === 'sleepy' ? m.flicker * 1.6 : m.flicker);
+    if (flameOnly) return () => cancelAnimation(flicker);
     switch (mood) {
       case 'idle':
         loop(breathe, 0, 1, m.breathe);
@@ -191,6 +193,7 @@ export function useHeroMotion(
   }, [
     mood,
     moving,
+    flameOnly,
     lift,
     squash,
     shake,

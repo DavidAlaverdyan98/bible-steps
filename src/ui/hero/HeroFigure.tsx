@@ -57,6 +57,7 @@ export type HeroFigureProps = {
   px: number;
   /** Loops and reactions run (not with reduce motion, nor off screen or in the background). */
   moving: boolean;
+  flameOnly?: boolean;
   /** Reduce motion: still poses, and fades instead of growth. */
   still: boolean;
   /** Thought dots, zzz, sparkles and wave lines (not below 64 px). */
@@ -65,10 +66,10 @@ export type HeroFigureProps = {
 };
 
 /** The App lamp in one mood (docs/hero/HERO-SPEC.md), with its motions. */
-export function HeroFigure({ mood, px, moving, still, extras, flame }: HeroFigureProps) {
+export function HeroFigure({ mood, px, moving, still, extras, flame, flameOnly }: HeroFigureProps) {
   const { scheme } = useTheme();
   const unit = px / 220;
-  const { toH, fromH, styles: s } = useHeroMotion(mood, moving, still, unit, flame);
+  const { toH, fromH, styles: s } = useHeroMotion(mood, moving, still, unit, flame, flameOnly);
   const shadow = heroColors.shadow[scheme];
   const flameOrigin = { transformOrigin: at(100, 90) };
 

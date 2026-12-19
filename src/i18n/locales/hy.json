@@ -351,6 +351,11 @@
     "leaveBody": "Այս վարժանքի պատասխանները չեն պահպանվի։"
   },
   "path": {
+    "done": "Դաս {{number, number}}, {{title}}, անցած է",
+    "current": "Դաս {{number, number}}, {{title}}, ընթացիկ դաս",
+    "locked": "Դաս {{number, number}}, {{title}}, դեռ բաց չէ",
+    "unlocked": "Դաս {{number, number}}, {{title}}, բաց է",
+    "start": "Սկսել · {{number, number}}",
     "notDownloaded": "Այս մակարդակը կներբեռնվի, երբ առցանց լինեք։"
   },
   "reminders": {
