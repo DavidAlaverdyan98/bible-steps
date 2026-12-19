@@ -4,10 +4,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { Text } from './Text';
-import { fontFamily, roadColors, sizes, spacing } from './tokens';
-
-// The night footer in both themes until the tab bar follows the theme too.
-const c = roadColors.dark;
+import { useRoadColors } from './theme';
+import { fontFamily, radius, roadSizes, sizes, spacing } from './tokens';
 
 function TabIcon({ name, color }: { name: string; color: string }) {
   if (name === 'index')
@@ -32,7 +30,10 @@ type RoadTabBarProps = Pick<BottomTabBarProps, 'state' | 'insets' | 'navigateToT
   emitter: Pick<BottomTabBarProps['emitter'], 'emit'>;
 };
 
-/** S05. Keep Expo Router's press events and allow the labels to grow and wrap. */
+/**
+ * S05, D85: follows the theme (night footer in dark mode, white footer in light mode). Keep Expo
+ * Router's press events and allow the labels to grow and wrap.
+ */
 export function RoadTabBar({
   state,
   descriptors,
@@ -40,12 +41,14 @@ export function RoadTabBar({
   emitter,
   navigateToTab,
 }: RoadTabBarProps) {
+  const c = useRoadColors();
   return (
     <View
       testID="road-tabs"
       accessibilityRole="tablist"
       style={[
         styles.bar,
+        { backgroundColor: c.tabBar, borderTopColor: c.border },
         { paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right },
       ]}
     >
@@ -70,7 +73,12 @@ export function RoadTabBar({
             }}
             onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
           >
-            <TabIcon name={route.name} color={color} />
+            <View
+              testID={selected ? 'tab-pill' : undefined}
+              style={[styles.pill, selected && { backgroundColor: c.tabPill }]}
+            >
+              <TabIcon name={route.name} color={color} />
+            </View>
             <Text
               variant="caption"
               align="center"
@@ -88,9 +96,7 @@ export function RoadTabBar({
 
 const styles = StyleSheet.create({
   bar: {
-    backgroundColor: c.tabBar,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: c.border,
     flexDirection: 'row',
   },
   tab: {
@@ -103,5 +109,13 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   selected: { fontFamily: fontFamily[800] },
-  pressed: { backgroundColor: c.panel },
+  // The selected icon sits on a rounded pill (gold glow at night, light amber by day).
+  pill: {
+    width: roadSizes.tabPillWidth,
+    height: roadSizes.tabPillHeight,
+    borderRadius: radius.round,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pressed: { opacity: 0.75 },
 });

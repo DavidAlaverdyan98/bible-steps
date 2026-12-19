@@ -138,8 +138,8 @@ scroll to its first lesson. With reduced motion show it immediately and jump the
 On open or course switch, centre the last unlocked lesson. Respect manual scrolling.
 No header bar: the course and streak are pills on the scene. The level card shows only the
 level number, title, "N of M lamps lit" and a gold bar (R14).
-The night footer blends into the road. Learn shows gold steps and a bold label. On other
-tabs the same footer highlights the selected icon and label in gold.
+The footer follows the theme and blends into the road. The selected tab shows its icon on a pill
+(gold glow at night, light amber by day) with a bold label, on every tab.
 
 Finished lamps offer Repeat. The current hero and Start open the next lesson. Other open lessons
 offer Start, and numbered unavailable lamps cannot be pressed (D9, D41). Unavailable packs keep

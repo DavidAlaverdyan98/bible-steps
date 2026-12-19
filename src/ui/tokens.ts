@@ -262,6 +262,8 @@ const nightRoad = {
   tabBar: '#101D32',
   tabMuted: '#94A9CC',
   tabActive: dark.gold,
+  /** The pill behind the selected tab's icon: a warm gold glow on the night footer. */
+  tabPill: '#3D3A26',
   panel: '#1C2E4A',
   /** The level card: `panel`, a little see-through over the scene (text checked on panel and sky). */
   glass: 'rgba(28, 46, 74, 0.86)',
@@ -312,6 +314,7 @@ const dayRoad: RoadColors = {
   tabBar: '#FFFFFF',
   tabMuted: '#6A5641',
   tabActive: '#8A4F00',
+  tabPill: '#FFE8A8',
   panel: '#FFFFFF',
   glass: 'rgba(255, 255, 255, 0.9)',
   pillEdge: '#E6D5B5',
@@ -361,6 +364,9 @@ export const roadSizes = {
   dot: 12,
   /** The level card's progress bar. */
   bar: 10,
+  /** The pill behind the selected tab's icon. */
+  tabPillWidth: 56,
+  tabPillHeight: 32,
   /** Me's week row: one small lamp a day. */
   weekLamp: 40,
 } as const;

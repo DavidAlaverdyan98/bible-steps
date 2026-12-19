@@ -1,18 +1,21 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { i18n, setUiLanguage } from '@/i18n';
 import { RoadTabBar } from './RoadTabBar';
+import { ThemeOverride } from './theme';
 import { roadColors, sizes } from './tokens';
-
-const c = roadColors.dark;
 
 const routes = ['index', 'courses', 'friends', 'me'].map((name) => ({ name, key: name + '-key' }));
 const insets = { bottom: 30, top: 0, left: 0, right: 0 };
 
 afterEach(() => setUiLanguage('en'));
 
-it.each(['en', 'hy'] as const)(
-  'S05: %s labels, targets, selected colour and router events',
-  async (lang) => {
+it.each([
+  ['en', 'dark'],
+  ['hy', 'light'],
+] as const)(
+  'S05, D85: %s labels, targets, selected colour and pill, router events (%s theme)',
+  async (lang, scheme) => {
+    const c = roadColors[scheme];
     await setUiLanguage(lang);
     const emit = jest.fn().mockReturnValue({ defaultPrevented: false });
     const navigateToTab = jest.fn();
@@ -27,13 +30,15 @@ it.each(['en', 'hy'] as const)(
       routes.map(({ key }, i) => [key, { options: { title: labels[i] } }]),
     );
     const tabs = (index: number) => (
-      <RoadTabBar
-        state={{ index, routes }}
-        insets={insets}
-        emitter={{ emit }}
-        navigateToTab={navigateToTab}
-        descriptors={descriptors}
-      />
+      <ThemeOverride scheme={scheme}>
+        <RoadTabBar
+          state={{ index, routes }}
+          insets={insets}
+          emitter={{ emit }}
+          navigateToTab={navigateToTab}
+          descriptors={descriptors}
+        />
+      </ThemeOverride>
     );
     const view = await render(tabs(0));
     expect(screen.getByTestId('road-tabs')).toHaveStyle({
@@ -41,6 +46,9 @@ it.each(['en', 'hy'] as const)(
       backgroundColor: c.tabBar,
     });
     expect(screen.getAllByRole('tab')).toHaveLength(4);
+    // One pill, behind the selected icon only.
+    expect(screen.getAllByTestId('tab-pill')).toHaveLength(1);
+    expect(screen.getByTestId('tab-pill')).toHaveStyle({ backgroundColor: c.tabPill });
     for (const [i, label] of labels.entries()) {
       const tab = screen.getByRole('tab', { name: label, selected: i === 0 });
       expect(tab).toHaveStyle({ minWidth: sizes.touchTarget, minHeight: sizes.touchTarget });

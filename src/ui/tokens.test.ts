@@ -109,11 +109,17 @@ it('S05: the night bar fill stands out from its track', () => {
   );
 });
 
-it('D29: selected and muted tabs both have text contrast against the fixed night footer', () => {
-  const road = roadColors.dark;
-  for (const ink of [road.tabActive, road.tabMuted]) {
-    expect(contrastRatio(ink, road.tabBar)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio(ink, road.panel)).toBeGreaterThanOrEqual(4.5);
-  }
-  expect(road.tabActive).toBe(colors.dark.gold);
+it.each(schemes)(
+  'D29, D85: tab labels and icons stay readable on the %s footer and pill',
+  (scheme) => {
+    const road = roadColors[scheme];
+    for (const ink of [road.tabActive, road.tabMuted]) {
+      expect(contrastRatio(ink, road.tabBar)).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrastRatio(road.tabActive, road.tabPill)).toBeGreaterThanOrEqual(4.5);
+  },
+);
+
+it('S05: the night footer keeps lamp gold for the selected tab', () => {
+  expect(roadColors.dark.tabActive).toBe(colors.dark.gold);
 });

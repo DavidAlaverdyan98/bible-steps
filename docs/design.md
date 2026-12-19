@@ -103,10 +103,12 @@ wrap instead of cutting text.
 
 ## Tab bar
 
-Learn, Courses, Friends and Me share the night footer in both themes. The deep navy
-background (roadColors.tabBar) extends through the bottom safe area, with a thin divider
-against the scene. Use steps, book, people and person outlines. The selected icon and
-bold label use lamp gold (#FFD43B). Muted blue-grey labels and icons still meet 4.5:1.
+Learn, Courses, Friends and Me share one footer that follows the theme with the road (D85):
+deep navy in dark mode, white in light mode (`roadColors.*.tabBar`), extending through the bottom
+safe area with a thin divider against the scene. Use steps, book, people and person outlines. The
+selected tab has a rounded pill behind its icon (`tabPill`: a gold glow at night, light amber by
+day), and its icon and bold label use `tabActive` (lamp gold at night, warm brown by day). Muted
+labels and icons, and the selected icon on its pill, meet 4.5:1 in both themes.
 Give each tab at least 48 dp in both directions. Allow the bar to grow for wrapped labels
 at 200% text size. Announce the tab name and selected state.
 

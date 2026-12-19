@@ -122,4 +122,12 @@ describe('ComponentGallery (S25)', () => {
     expect(screen.getByLabelText('Simple Bible: 7 of 15 lessons')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Edit profile' })).toBeOnTheScreen();
   });
+
+  it('S05, D85: the tab bar sample moves its pill to the tapped tab', async () => {
+    await render(<ComponentGallery theme="dark" onThemeChange={() => {}} />);
+    expect(screen.getByRole('tab', { name: 'Learn', selected: true })).toBeOnTheScreen();
+    await userEvent.press(screen.getByRole('tab', { name: 'Me' }));
+    expect(screen.getByRole('tab', { name: 'Me', selected: true })).toBeOnTheScreen();
+    expect(screen.getAllByTestId('tab-pill')).toHaveLength(1);
+  });
 });
