@@ -17,7 +17,10 @@ export function roadStops(count: number, width: number, height: number) {
     function half(edge: number, y: number, end: boolean) {
       const control = end ? edge : (x + edge) / 2;
       const dy = (y - middle) / 3;
-      return `M ${x} ${middle} C ${x} ${middle + dy} ${control} ${y - dy} ${edge} ${y}`;
+      const curve = `M ${x} ${middle} C ${x} ${middle + dy} ${control} ${y - dy} ${edge} ${y}`;
+      // Extend past the clip edge, so a diagonal stroke fills both corners.
+      const next = 2 * edge - x;
+      return end ? curve : curve + ` S ${next} ${y + 2 * dy} ${next} ${y + 3 * dy}`;
     }
     return {
       x,

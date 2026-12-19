@@ -257,3 +257,37 @@ export const springs = {
 export function courseColorId(courseId: string): CourseColorId {
   return courseId in courseColors.light ? (courseId as CourseColorId) : 'simple-bible';
 }
+
+/** S05 keeps a night sky in both themes. */
+export const roadColors = {
+  sky: '#142239',
+  panel: '#1C2E4A',
+  border: '#354D70',
+  text: '#F7FAFF',
+  muted: '#C1D0E9',
+  star: '#E0ECFF',
+  gold: '#FFDC67',
+  sunrise: '#F8C73F',
+  horizon: '#B39545',
+  trail: '#2B4063',
+  trailEdge: '#203251',
+  sand: '#DEC582',
+  sandEdge: '#FDE7A2',
+  clay: '#CC8146',
+  base: '#84452A',
+  lip: '#FFE0A6',
+  cold: '#829AC4',
+  coldBase: '#50668E',
+  action: '#126FC2',
+  actionEdge: '#08477E',
+} as const;
+
+export const roadSizes = {
+  row: 88,
+  lamp: 64,
+  glow: 120,
+  heroGlow: 184,
+  sunrise: 92,
+  track: 40,
+  rim: 4,
+} as const;

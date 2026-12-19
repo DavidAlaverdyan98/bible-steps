@@ -1,5 +1,5 @@
 import { contrastRatio } from './contrast';
-import { colors, courseColors, type ColorScheme, type Colors } from './tokens';
+import { roadColors as road, colors, courseColors, type ColorScheme, type Colors } from './tokens';
 
 const schemes: ColorScheme[] = ['light', 'dark'];
 
@@ -63,4 +63,17 @@ describe.each(schemes)('D29: contrast in the %s theme', (scheme) => {
       expect(contrastRatio(course.label, course.fill)).toBeGreaterThanOrEqual(3);
     },
   );
+});
+
+describe('S05: permanent night palette', () => {
+  it('keeps labels and controls readable on the road', () => {
+    for (const bg of [road.sky, road.panel, road.trail]) {
+      for (const fg of [road.text, road.muted, road.gold]) {
+        expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    expect(contrastRatio(road.text, road.action)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(road.cold, road.trail)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(road.base, road.sand)).toBeGreaterThanOrEqual(3);
+  });
 });
