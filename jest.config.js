@@ -1,6 +1,23 @@
+const path = require('node:path');
+const { resolveBabelOptions } = require('jest-expo/src/resolveBabelOptions');
+
+// jest-expo's Babel setup, plus the React Compiler that the app runs (app.json
+// experiments.reactCompiler). Without it, tests run code the phone never sees: a component called
+// as a plain function works in Jest but crashes on the phone with "Invalid hook call".
+const babelOptions = resolveBabelOptions(__dirname);
+
 /** @type {import('jest').Config} */
 module.exports = {
   preset: 'jest-expo',
+  transform: {
+    '\\.[jt]sx?$': [
+      // The babel-jest that jest-expo itself uses (Jest 30), as in jest-expo/jest-preset.js.
+      require.resolve('babel-jest', {
+        paths: [path.dirname(require.resolve('jest-expo/package.json'))],
+      }),
+      { ...babelOptions, caller: { ...babelOptions.caller, supportsReactCompiler: true } },
+    ],
+  },
   moduleNameMapper: {
     '^@/assets/(.*)$': '<rootDir>/assets/$1',
     '^@/(.*)$': '<rootDir>/src/$1',

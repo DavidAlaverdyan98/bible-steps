@@ -20,7 +20,9 @@ export default function TabsLayout() {
   if (!onboardingDone) return <Redirect href="/onboarding" />;
   return (
     <Tabs
-      tabBar={RoadTabBar}
+      // A render function, not the component itself: React Navigation calls tabBar as a plain
+      // function, and RoadTabBar uses hooks (the React Compiler's memo cache).
+      tabBar={(props) => <RoadTabBar {...props} />}
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.background } }}
     >
       <Tabs.Screen name="index" options={{ title: t('tabs.home') }} />
