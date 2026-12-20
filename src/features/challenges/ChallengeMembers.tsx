@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type HostInstance } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { ChallengeMember } from '@/api/challengesApi';
 import type { Lang } from '@/domain/types.ts';
@@ -10,7 +10,7 @@ import { BlockSheet, ReportSheet, type Person } from '@/features/friends/SafetyS
 import { formatNumber } from '@/i18n/format';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
-import { Sheet } from '@/ui/Sheet';
+import { HeroSheet } from '@/ui/HeroSheet';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { borderWidth, spacing } from '@/ui/tokens';
@@ -33,7 +33,6 @@ export function ChallengeMembers({ members, friendsDeps, onBlocked }: ChallengeM
   const { colors } = useTheme();
   const [open, setOpen] = useState<Open>(null);
   const [reported, setReported] = useState(false);
-  const cancelRef = useRef<HostInstance>(null);
 
   return (
     <View style={styles.list}>
@@ -87,36 +86,26 @@ export function ChallengeMembers({ members, friendsDeps, onBlocked }: ChallengeM
 
       {open && friendsDeps ? (
         <>
-          <Sheet
+          <HeroSheet
             visible={open.kind === 'menu'}
+            title={open.person.username}
+            line={t('challenges.memberLine')}
             onRequestClose={() => setOpen(null)}
-            focusRef={cancelRef}
+            primary={{ label: t('common.cancel'), onPress: () => setOpen(null) }}
           >
-            <View style={styles.sheet}>
-              <Text variant="heading" accessibilityRole="header">
-                {open.person.username}
-              </Text>
-              <Button
-                label={t('friends.profile.block')}
-                variant="secondary"
-                onPress={() => setOpen({ kind: 'block', person: open.person })}
-                fullWidth
-              />
-              <Button
-                label={t('friends.profile.report')}
-                variant="secondary"
-                onPress={() => setOpen({ kind: 'report', person: open.person })}
-                fullWidth
-              />
-              <Button
-                ref={cancelRef}
-                label={t('common.cancel')}
-                variant="ghost"
-                onPress={() => setOpen(null)}
-                fullWidth
-              />
-            </View>
-          </Sheet>
+            <Button
+              label={t('friends.profile.block')}
+              variant="secondary"
+              onPress={() => setOpen({ kind: 'block', person: open.person })}
+              fullWidth
+            />
+            <Button
+              label={t('friends.profile.report')}
+              variant="secondary"
+              onPress={() => setOpen({ kind: 'report', person: open.person })}
+              fullWidth
+            />
+          </HeroSheet>
           <BlockSheet
             visible={open.kind === 'block'}
             person={open.person}
@@ -146,5 +135,4 @@ export function ChallengeMembers({ members, friendsDeps, onBlocked }: ChallengeM
 const styles = StyleSheet.create({
   list: { gap: spacing.xs },
   trailing: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  sheet: { gap: spacing.m },
 });

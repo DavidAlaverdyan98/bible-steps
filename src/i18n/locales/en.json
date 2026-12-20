@@ -596,6 +596,8 @@
     }
   },
   "challenges": {
+    "memberLine": "Choose an option to see what happens next.",
+    "inviteLine": "Who would you like to learn with?",
     "section": "Challenges",
     "start": "Start a challenge",
     "sectionEmpty": "Set a goal for the week with friends, and learn together.",

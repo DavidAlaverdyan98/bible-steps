@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, StyleSheet, View, type HostInstance } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
 import type { ChallengeSummary } from '@/api/challengesApi';
 import type { Friend } from '@/api/friendsApi';
@@ -17,7 +17,7 @@ import { Hero } from '@/ui/hero/Hero';
 import { IconButton } from '@/ui/IconButton';
 import { ProgressBar } from '@/ui/ProgressBar';
 import { Screen } from '@/ui/Screen';
-import { Sheet } from '@/ui/Sheet';
+import { HeroSheet } from '@/ui/HeroSheet';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
@@ -70,7 +70,6 @@ export function ChallengeScreen(props: ChallengeScreenProps) {
   const [open, setOpen] = useState<'leave' | 'decline' | 'invite' | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<ChallengesError | null>(null);
-  const cancelRef = useRef<HostInstance>(null);
 
   if (!challenge) {
     return (
@@ -104,6 +103,11 @@ export function ChallengeScreen(props: ChallengeScreenProps) {
     if (!reply.ok) setError(reply.error ?? 'failed');
     return reply.ok;
   };
+  const failure = error ? (
+    <Text color="errorText" accessibilityLiveRegion="polite">
+      {t(`challenges.errors.${error}`)}
+    </Text>
+  ) : null;
   const leave = async () => {
     if (await act('leave', () => leaveChallenge(deps, c.id))) {
       setOpen(null);
@@ -180,17 +184,16 @@ export function ChallengeScreen(props: ChallengeScreenProps) {
             label={t('challenges.decline')}
             variant="ghost"
             disabled={busy !== null}
-            onPress={() => setOpen('decline')}
+            onPress={() => {
+              setError(null);
+              setOpen('decline');
+            }}
             fullWidth
           />
         </View>
       ) : null}
 
-      {error ? (
-        <Text color="errorText" accessibilityLiveRegion="polite">
-          {t(`challenges.errors.${error}`)}
-        </Text>
-      ) : null}
+      {!open && failure}
 
       <ChallengeMembers members={c.members} friendsDeps={friendsDeps} onBlocked={onReload} />
 
@@ -199,7 +202,10 @@ export function ChallengeScreen(props: ChallengeScreenProps) {
           label={t('challenges.invite')}
           variant="secondary"
           icon="person-add"
-          onPress={() => setOpen('invite')}
+          onPress={() => {
+            setError(null);
+            setOpen('invite');
+          }}
           fullWidth
         />
       ) : null}
@@ -207,87 +213,80 @@ export function ChallengeScreen(props: ChallengeScreenProps) {
         <Button
           label={t('challenges.leave')}
           variant="ghost"
-          onPress={() => setOpen('leave')}
+          onPress={() => {
+            setError(null);
+            setOpen('leave');
+          }}
           fullWidth
         />
       ) : null}
 
-      <Sheet
+      <HeroSheet
         visible={open === 'leave' || open === 'decline'}
-        onRequestClose={() => setOpen(null)}
-        focusRef={cancelRef}
+        variant="warning"
+        title={t(open === 'decline' ? 'challenges.declineTitle' : 'challenges.leaveTitle')}
+        line={t(open === 'decline' ? 'challenges.declineBody' : 'challenges.leaveBody')}
+        onRequestClose={busy ? undefined : () => setOpen(null)}
+        primary={{
+          label: t('common.cancel'),
+          onPress: () => setOpen(null),
+          disabled: busy !== null,
+        }}
+        secondary={{
+          label: t(open === 'decline' ? 'challenges.decline' : 'challenges.leave'),
+          loading: busy === 'leave',
+          onPress: () => void leave(),
+        }}
       >
-        <View style={styles.sheet}>
-          <Text variant="heading" accessibilityRole="header">
-            {t(open === 'decline' ? 'challenges.declineTitle' : 'challenges.leaveTitle')}
-          </Text>
-          <Text>{t(open === 'decline' ? 'challenges.declineBody' : 'challenges.leaveBody')}</Text>
-          <Button
-            label={t(open === 'decline' ? 'challenges.decline' : 'challenges.leave')}
-            variant="danger"
-            loading={busy === 'leave'}
-            onPress={() => void leave()}
-            fullWidth
-          />
-          <Button
-            ref={cancelRef}
-            label={t('common.cancel')}
-            variant="ghost"
-            onPress={() => setOpen(null)}
-            fullWidth
-          />
-        </View>
-      </Sheet>
-
-      <Sheet
+        {failure}
+      </HeroSheet>
+      <HeroSheet
         visible={open === 'invite'}
-        onRequestClose={() => setOpen(null)}
-        focusRef={cancelRef}
-        listBody
-        footer={
-          <Button
-            ref={cancelRef}
-            label={t('common.cancel')}
-            variant="ghost"
-            onPress={() => setOpen(null)}
-            fullWidth
+        onRequestClose={busy ? undefined : () => setOpen(null)}
+        title={t('challenges.inviteTitle')}
+        line={t('challenges.inviteLine')}
+        primary={{
+          label: t('common.cancel'),
+          onPress: () => setOpen(null),
+          disabled: busy !== null,
+        }}
+        renderList={(header) => (
+          <FlatList
+            style={styles.list}
+            contentContainerStyle={styles.sheet}
+            data={invitable}
+            keyExtractor={(f) => f.userId}
+            ListHeaderComponent={
+              <>
+                {header}
+                {failure}
+              </>
+            }
+            ListEmptyComponent={<Text>{t('challenges.inviteNone')}</Text>}
+            renderItem={({ item: f }) => (
+              <PersonRow
+                stackActions
+                username={f.username}
+                avatarId={f.avatarId}
+                trailing={
+                  <Button
+                    label={t('challenges.inviteAction')}
+                    spokenLabel={t('challenges.inviteLabel', { username: f.username })}
+                    variant="secondary"
+                    loading={busy === f.userId}
+                    disabled={busy !== null}
+                    onPress={() =>
+                      void act(f.userId, () => inviteToChallenge(deps, c.id, f.userId)).then(
+                        (done) => done && setOpen(null),
+                      )
+                    }
+                  />
+                }
+              />
+            )}
           />
-        }
-      >
-        <FlatList
-          style={styles.list}
-          contentContainerStyle={styles.sheet}
-          data={invitable}
-          keyExtractor={(f) => f.userId}
-          ListHeaderComponent={
-            <Text variant="heading" accessibilityRole="header">
-              {t('challenges.inviteTitle')}
-            </Text>
-          }
-          ListEmptyComponent={<Text>{t('challenges.inviteNone')}</Text>}
-          renderItem={({ item: f }) => (
-            <PersonRow
-              stackActions
-              username={f.username}
-              avatarId={f.avatarId}
-              trailing={
-                <Button
-                  label={t('challenges.inviteAction')}
-                  spokenLabel={t('challenges.inviteLabel', { username: f.username })}
-                  variant="secondary"
-                  loading={busy === f.userId}
-                  disabled={busy !== null}
-                  onPress={() =>
-                    void act(f.userId, () => inviteToChallenge(deps, c.id, f.userId)).then(
-                      (done) => done && setOpen(null),
-                    )
-                  }
-                />
-              }
-            />
-          )}
-        />
-      </Sheet>
+        )}
+      />
     </Screen>
   );
 }

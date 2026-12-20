@@ -21,10 +21,8 @@ const variants = {
 } as const;
 export type HeroSheetVariant = keyof typeof variants;
 type Action = Omit<ButtonProps, 'variant' | 'fullWidth' | 'ref'>;
-type Props = Pick<
-  SheetProps,
-  'visible' | 'onRequestClose' | 'focusRef' | 'screen' | 'listBody' | 'footer'
-> & {
+type Props = Pick<SheetProps, 'visible' | 'onRequestClose' | 'focusRef' | 'screen'> & {
+  renderList?: (header: ReactNode) => ReactNode;
   variant?: HeroSheetVariant;
   title: string;
   line?: string | null;
@@ -62,7 +60,7 @@ export function HeroSheet({
   children,
   primary,
   secondary,
-  footer,
+  renderList,
   ...props
 }: Props) {
   const { t } = useTranslation();
@@ -71,7 +69,7 @@ export function HeroSheet({
   const titleRef = useRef<HostInstance>(null);
   const { tone, color, mood } = variants[variant];
   const feedback = variant === 'correct' || variant === 'wrong';
-  const { onRequestClose, listBody } = props;
+  const { onRequestClose } = props;
   const available = Math.min(width, sizes.contentMaxWidth) - 2 * spacing.l - sizes.touchTarget;
   const beside = available >= sizes.hero.m + spacing.s + sizes.feedbackTextMin * fontScale;
   const destructive = secondary?.destructive;
@@ -96,7 +94,25 @@ export function HeroSheet({
       )}
     </>
   );
-  const pinned = feedback || listBody || props.screen;
+  const header = (
+    <View style={styles.header}>
+      <View
+        ref={titleRef}
+        accessible={!primary}
+        collapsable={false}
+        style={[styles.words, beside && styles.beside]}
+      >
+        <Text variant="title" color={color}>
+          {title}
+        </Text>
+        {line ? <Text variant="label">{line}</Text> : null}
+      </View>
+      {onRequestClose && (
+        <IconButton icon="close" label={t('common.close')} onPress={onRequestClose} />
+      )}
+    </View>
+  );
+  const pinned = feedback || renderList || (props.screen && !secondary);
   return (
     <Sheet
       {...props}
@@ -107,25 +123,17 @@ export function HeroSheet({
       edgeDecoration={
         <EdgeHero mood={mood} glow={variant === 'correct' || variant === 'celebration'} />
       }
-      footer={footer ?? (pinned ? actions : undefined)}
+      listBody={!!renderList}
+      footer={pinned ? actions : undefined}
     >
-      <View style={styles.header}>
-        <View
-          ref={titleRef}
-          accessible={!primary}
-          collapsable={false}
-          style={[styles.words, beside && styles.beside]}
-        >
-          <Text variant="title" color={color}>
-            {title}
-          </Text>
-          {line ? <Text variant="label">{line}</Text> : null}
-        </View>
-        {onRequestClose && (
-          <IconButton icon="close" label={t('common.close')} onPress={onRequestClose} />
-        )}
-      </View>
-      {children}
+      {renderList ? (
+        renderList(header)
+      ) : (
+        <>
+          {header}
+          {children}
+        </>
+      )}
       {!pinned && actions}
     </Sheet>
   );
