@@ -119,6 +119,14 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Improvements & nits
 
+- [ ] **Unused template packages** (Dec 20, 2026, docs sync). `package.json` still lists packages
+  from the create-expo template that no file in `src/` imports: `@expo/ui`, expo-glass-effect,
+  expo-symbols, expo-image, expo-device, expo-linking, expo-system-ui,
+  react-native-gesture-handler. They add native code and download size (budget: 50 MB,
+  `docs/architecture.md`). Fix: remove the ones that are truly unused (check `app.json` plugins and
+  peer dependencies first), bump `version` in `app.json` (D90) and make new builds; best done
+  together with the next native change (Step 5: PostHog, Sentry).
+
 - [ ] **A lesson can link to only one chapter** (`src/content/schema.ts`, `PassageRefSchema`) — the
   curriculum has passages over several chapters (GEN 2–3, GEN 6–9, GEN 12; 15, EXO 19–20, EXO 25; 40),
   but `passageRef` holds one chapter, so "Read the passage" opens only the first and the reader

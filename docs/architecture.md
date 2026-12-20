@@ -1,6 +1,7 @@
 # Architecture
 
-An offline-first phone app. In Step 1 everything lives on the phone. From Step 2, Supabase owns
+An offline-first phone app (whether it stays offline-first is open question O15 in
+`docs/decisions.md`). In Step 1 everything lives on the phone. From Step 2, Supabase owns
 accounts, friends, challenges and the **official** daily totals, streaks and challenge points (R29),
 so changing the phone's clock or data can't fake progress. The business rules are written once, in
 `src/domain/`, and run on both sides.
@@ -53,7 +54,7 @@ flowchart LR
 | IDs | expo-crypto `randomUUID()` | Step 1 |
 | Tests | jest-expo, `@testing-library/react-native`, fast-check | Step 1 |
 | Tooling | ESLint (`expo lint`), Prettier, tsx, cross-env | Step 1 |
-| Sharing builds and fixes | EAS Build, EAS Update (expo-updates) | Task 1.9 |
+| Sharing builds and fixes | EAS Build, EAS Update (expo-updates); runtime version = `version` in `app.json`, bumped on every native change (D90) | Task 1.9 |
 | Development builds | expo-dev-client (D35) | Step 2 |
 | Server | Supabase: Postgres with RLS, Auth, Edge Functions (Deno), Storage | Step 2 |
 | Client | `@supabase/supabase-js` | Step 2 |
@@ -63,40 +64,59 @@ flowchart LR
 | Function database access | `npm:postgres` with a direct connection, for transactions | Step 2 |
 | Files | not used: lesson packs live in the SQLite key-value store (D65) | Step 3 |
 | Notifications | expo-notifications (local reminders, inexact, D66; push in Step 4) | Step 3 |
+| Push delivery | Expo push service; on Android through Firebase Cloud Messaging (FCM V1, D79), on iPhone through APNs (once there is an Apple account) | Step 4 |
 | Sharing | expo-sharing and react-native-view-shot (the S16 certificate, D67; in the Task 3.6 development build), react-native-qrcode-svg (invites) | Steps 3–4 |
 | Analytics | posthog-react-native, EU hosting, after consent (R41) | Step 5 |
 | Crash reports | `@sentry/react-native`, no personal data | Step 5 |
 
-Anything not in this table needs David's OK first (AGENTS.md).
+Anything not in this table needs David's OK first (AGENTS.md). `package.json` also still holds
+packages from the create-expo template that no code imports (`@expo/ui`, expo-glass-effect,
+expo-symbols, expo-image, expo-device, expo-linking, expo-system-ui,
+react-native-gesture-handler); removing one is a native change (D90), see the backlog.
 
 ## Folder layout
 
 ```text
 src/
   app/                      routes (Expo Router); thin screens
-    _layout.tsx             fonts, theme, i18n, redirect to onboarding
-    (tabs)/_layout.tsx      Home, Me (+ Courses in Step 3, Friends in Step 4)
-    (tabs)/index.tsx        Home
-    (tabs)/me.tsx           Me and settings
-    onboarding/             language.tsx, course.tsx, goal.tsx
-    lesson/[lessonId].tsx   lesson player
+    _layout.tsx             fonts, theme, i18n, redirect to onboarding, sheet host (D88)
+    +native-intent.tsx      invite links into the app (D77)
+    (tabs)/_layout.tsx      Home, Courses, Friends, Me (the road-style tab bar, RoadTabBar)
+    (tabs)/index.tsx        Home with the lamp-lit road (S04, S05)
+    (tabs)/courses.tsx      Courses (S14)
+    (tabs)/friends.tsx      Friends (S19)
+    (tabs)/me.tsx           Me (S10, D87)
+    settings/               index.tsx (Settings, D87), blocked.tsx (blocked users)
+    onboarding/             index.tsx (language), course.tsx, goal.tsx
+    course/[courseId].tsx   one course's road
+    lesson/[lessonId].tsx   lesson player (with S09 and S16 inside)
+    practice.tsx            Practice (S15)
+    sign-up.tsx, account.tsx  sign-up and consent (S11), account (S13)
+    profile/edit.tsx        username and avatar (S18)
+    friends/                add.tsx (S20), [userId].tsx (S21)
+    invite/[code].tsx       invite landing (S22)
+    challenge/              [id].tsx (S23), new.tsx (S24)
     dev/components.tsx      component gallery (development only)
   domain/                   pure business rules, fully tested
   content/                  schema.ts, rules.ts, loader.ts, generated/bundled.ts, packs.ts (Step 3)
   state/                    Zustand stores and selector hooks
   data/                     storage adapter; sync engine (Step 2)
   api/                      Supabase client, typed function calls, database types (Step 2)
-  features/                 onboarding, home, lesson, exercises, settings, account, catalog,
-                            practice, friends, challenges
-  ui/                       tokens, theme, components; hero/ (the App lamp, D36)
+  features/                 onboarding, home, lesson, exercises, me, account, courses, practice,
+                            reminders, milestones, hero, profile, friends, challenges, push, dev
+  ui/                       tokens, theme, components (HeroSheet, D88; RoadTabBar; SceneCard …);
+                            hero/ (the App lamp, D36)
   i18n/                     setup, locales/en.json, locales/hy.json
-  lib/                      clock, ids, log, moments (haptics, sounds, hero reactions); notifications (3);
-                            analytics, crash (5)
-  config/                   env.ts (validated EXPO_PUBLIC_* variables), reader.ts (D25)
-assets/                     fonts; hero/hero.riv and sounds/ (Step 3)
-content/                    lessons (docs/content-format.md)
-scripts/                    validate-content, bundle-content; sync-domain, publish-catalog (2);
-                            build-packs (3)
+  lib/                      clock, ids, log, moments (haptics, sounds, hero reactions), sounds,
+                            notifications, shareImage, speed (3); analytics, crash (5)
+  config/                   env.ts (validated EXPO_PUBLIC_* variables), reader.ts (D25),
+                            support.ts (D80), inviteDomain.ts (D77)
+assets/                     images (icon, splash, notification icon), sounds/ (D73); fonts come
+                            from @expo-google-fonts; the hero is drawn in code (no animation files)
+content/                    lessons in courses/<course>/<lang>/ (docs/content-format.md), glossary-hy.md
+scripts/                    validate-content, bundle-content, check-strings, strings-report,
+                            check-release-bundle; sync-domain, publish-catalog, functions-test (2);
+                            build-packs, upload-packs (3); start-local, username-words (4)
 supabase/                   migrations/, functions/, tests/ (Step 2)
 docs/, steps/               the plan
 ```
@@ -165,6 +185,16 @@ pending; the phone keeps 60 days of synced results and prunes older ones (the se
 | `reminders.ts` | `reminderSchedule(now, settings, studiedToday)` → next 7 reminders | R21, D71 | 3 |
 | `username.ts` | `checkUsername(name, lists)` | R37, D19 | 4 |
 | `challenge.ts` | `pointsFor(result, challenge, member)`, `memberPoints`, `challengeWindow`, `challengeProgress`, `timeLeft`, `isRecounting`, limits (`canHoldAnother`, `hasRoomFor`, `isChallengeTarget`), `orderMembers` | R38, R39, D21, D38, D78 | 4 |
+| `preview.ts` | the phone's preview on top of the server's snapshot | R29, D60 | 2 |
+| `ownership.ts` | whose unsent results are whose on a shared phone | D18, D63 | 2 |
+| `consent.ts` | the consent fields at sign-up | R27, D22, D57, D58 | 2 |
+| `enrollment.ts` | the courses a user takes; a removed course stays inactive | R2, R3, R5, R6 | 3 |
+| `completion.ts` | level and course complete | R4, D67 | 3 |
+| `usernameSuggestion.ts`, `avatars.ts` | a username suggested from the email; the preset avatars | R26, R37, D74, D83 | 4 |
+| `friends.ts`, `inviteLink.ts` | friendship pairs, invites, rate-limit windows; invite link format | R34–R36, D20, D75–D77 | 4 |
+| `push.ts` | who gets which challenge notice, and its words | R40, D79 | 4 |
+| `totals.ts` | all-time totals on Me (`lifetimeTotals`, `previewTotals`) | R10, R29, D86 | 4 |
+| `week.ts` | the Monday-first week on Me | D87 | 4 |
 
 Key shapes:
 
@@ -367,7 +397,8 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 ## Notifications
 
 - **Reminders (Step 3, R21):** local notifications, no server. Schedule one-off reminders for the next
-  7 days at the chosen time (default 19:00), cancel today's once the goal is met, and reschedule each
+  7 days at the chosen time (default 19:00), cancel today's once a lesson or Practice is finished
+  today (D71), and reschedule each
   time the app opens. Android channel "Reminders". Permission is asked only after the first lesson of
   the second day (S17), never at launch. Inexact (no exact-alarm permission); a tap opens Home (D66).
   Code: `src/domain/reminders.ts` (the schedule), `src/data/reminderSync.ts` (cancel and schedule
@@ -402,10 +433,9 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 |---|---|---|
 | `EXPO_PUBLIC_CONTENT_CHANNEL` | 1 | `development`, `preview` or `production` (D27) |
 | `EXPO_PUBLIC_FEEDBACK_URL` | 1 | Google Form for testers (optional) |
-| `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` | 2 | the publishable (anon) key is safe in the app because RLS protects the data |
+| `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | 2 | the publishable key is safe in the app because RLS protects the data |
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` | 2 | Google sign-in |
 | `EXPO_PUBLIC_PRIVACY_URL`, `EXPO_PUBLIC_TERMS_URL` | 2 | placeholders until Step 5 |
-| `EXPO_PUBLIC_CONTENT_BASE_URL` | 3 | public bucket for lesson packs |
 | `EXPO_PUBLIC_POSTHOG_KEY`, `EXPO_PUBLIC_POSTHOG_HOST`, `EXPO_PUBLIC_SENTRY_DSN` | 5 | |
 
 - `src/config/env.ts` validates every variable at startup with Zod; nothing else reads `process.env`.
@@ -414,8 +444,10 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 - `.env.local` (gitignored) holds David's development values. EAS environment variables hold build
   values per profile.
 - **Secrets never go into the app.** The Supabase secret (service-role) key is used only by Edge
-  Functions (Supabase provides it to them) and by `catalog:publish` on David's PC, from
-  `.env.server.local` (gitignored). The Sentry auth token, FCM and APNs credentials live in EAS.
+  Functions (Supabase provides it to them) and by `catalog:publish` and `packs:upload` on David's
+  PC, from `.env.server.local` (gitignored). The Sentry auth token, FCM and APNs credentials live in
+  EAS; `google-services.json` is the EAS file variable `GOOGLE_SERVICES_JSON` (D79). Lesson packs
+  are read from the Supabase URL's public bucket `content`, so they need no variable of their own.
 
 | EAS profile | Used for | Content channel | Update channel |
 |---|---|---|---|
@@ -427,7 +459,7 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 |---|---|---|
 | local (Docker) | free | development and automated tests |
 | `bible-steps-dev` | free (pauses after a week without use) | phone testing |
-| `bible-steps-prod` | Pro, $25 a month from the beta | real users, daily backups |
+| `bible-steps-prod` | Pro, $25 a month from the beta | real users, daily backups (created in Step 5) |
 
 ## Testing
 
