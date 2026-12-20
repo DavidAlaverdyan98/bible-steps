@@ -1,6 +1,5 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { HostInstance } from 'react-native';
 
 import { shouldOfferReminders } from '@/domain/reminders.ts';
 import type { SessionResult } from '@/domain/types.ts';
@@ -8,9 +7,7 @@ import { formatTime } from '@/i18n/format';
 import { askNotificationPermission } from '@/lib/notifications';
 import { useContentLanguage, useMyResults } from '@/state/selectors';
 import { useSettings } from '@/state/settings';
-import { Button } from '@/ui/Button';
-import { Sheet } from '@/ui/Sheet';
-import { Text } from '@/ui/Text';
+import { HeroSheet } from '@/ui/HeroSheet';
 
 /**
  * S17 (R21, D66): after a finished lesson on the second day with lessons, once: "Want a gentle
@@ -30,7 +27,6 @@ export function ReminderOffer({ result }: { result: SessionResult }) {
       ),
   );
   const [asking, setAsking] = useState(false);
-  const yesRef = useRef<HostInstance>(null);
 
   const notNow = () => useSettings.getState().markRemindersAsked();
   const yes = () => {
@@ -42,19 +38,13 @@ export function ReminderOffer({ result }: { result: SessionResult }) {
   };
 
   return (
-    <Sheet visible={offer && !reminders.asked} onRequestClose={notNow} focusRef={yesRef}>
-      <Text variant="heading" accessibilityRole="header">
-        {t('reminders.offerTitle', { time: formatTime(reminders.time, lang) })}
-      </Text>
-      <Text color="textMuted">{t('reminders.offerNote')}</Text>
-      <Button
-        ref={yesRef}
-        label={t('reminders.offerYes')}
-        onPress={yes}
-        disabled={asking}
-        fullWidth
-      />
-      <Button label={t('reminders.offerNo')} variant="secondary" onPress={notNow} fullWidth />
-    </Sheet>
+    <HeroSheet
+      visible={offer && !reminders.asked}
+      onRequestClose={asking ? undefined : notNow}
+      title={t('reminders.offerTitle', { time: formatTime(reminders.time, lang) })}
+      line={t('reminders.offerNote')}
+      primary={{ label: t('reminders.offerNo'), onPress: notNow, disabled: asking }}
+      secondary={{ label: t('reminders.offerYes'), onPress: yes, disabled: asking }}
+    />
   );
 }

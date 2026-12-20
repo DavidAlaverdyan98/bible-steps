@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, StyleSheet, View, type HostInstance } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 
 import { reminderTimeOptions } from '@/domain/reminders.ts';
 import { formatTime } from '@/i18n/format';
@@ -11,7 +11,7 @@ import { useSettings } from '@/state/settings';
 import { Button } from '@/ui/Button';
 import { ListItem } from '@/ui/ListItem';
 import { OptionCard } from '@/ui/OptionCard';
-import { Sheet } from '@/ui/Sheet';
+import { HeroSheet } from '@/ui/HeroSheet';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
@@ -29,7 +29,6 @@ export function ReminderSettings({ inline = false }: { inline?: boolean }) {
   const reminders = useSettings((s) => s.reminders);
   const { permission, refresh } = useNotificationPermission();
   const [choosing, setChoosing] = useState(false);
-  const closeRef = useRef<HostInstance>(null);
 
   const turn = (on: boolean) => {
     if (!on) {
@@ -92,10 +91,12 @@ export function ReminderSettings({ inline = false }: { inline?: boolean }) {
         />
       ) : null}
 
-      <Sheet visible={choosing} onRequestClose={() => setChoosing(false)} focusRef={closeRef}>
-        <Text variant="heading" accessibilityRole="header">
-          {t('me.reminderTime')}
-        </Text>
+      <HeroSheet
+        visible={choosing}
+        onRequestClose={() => setChoosing(false)}
+        title={t('me.reminderTime')}
+        line={t('me.remindersLine')}
+      >
         <View
           accessibilityRole="radiogroup"
           accessibilityLabel={t('me.reminderTime')}
@@ -103,14 +104,7 @@ export function ReminderSettings({ inline = false }: { inline?: boolean }) {
         >
           {times(reminders.time)}
         </View>
-        <Button
-          ref={closeRef}
-          label={t('common.close')}
-          variant="ghost"
-          onPress={() => setChoosing(false)}
-          fullWidth
-        />
-      </Sheet>
+      </HeroSheet>
     </View>
   );
 }
