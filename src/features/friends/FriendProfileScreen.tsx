@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type HostInstance } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { Friend } from '@/api/friendsApi';
 import { DEFAULT_AVATAR_ID } from '@/domain/avatars.ts';
@@ -9,7 +9,7 @@ import { Button } from '@/ui/Button';
 import { EmptyState } from '@/ui/EmptyState';
 import { IconButton } from '@/ui/IconButton';
 import { Screen } from '@/ui/Screen';
-import { Sheet } from '@/ui/Sheet';
+import { HeroSheet } from '@/ui/HeroSheet';
 import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
@@ -37,7 +37,6 @@ export function FriendProfileScreen({ friend, deps, onBack, onGone }: FriendProf
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<FriendsError | null>(null);
   const [reported, setReported] = useState(false);
-  const cancelRef = useRef<HostInstance>(null);
 
   if (!friend) {
     return (
@@ -116,33 +115,26 @@ export function FriendProfileScreen({ friend, deps, onBack, onGone }: FriendProf
         />
       </View>
 
-      <Sheet visible={open === 'remove'} onRequestClose={close} focusRef={cancelRef}>
-        <View style={styles.sheet}>
-          <Text variant="heading" accessibilityRole="header">
-            {t('friends.profile.removeTitle', { username: name })}
+      <HeroSheet
+        visible={open === 'remove'}
+        variant="danger"
+        onRequestClose={busy ? undefined : close}
+        title={t('friends.profile.removeTitle', { username: name })}
+        line={t('friends.profile.removeBody')}
+        primary={{ label: t('common.cancel'), onPress: close, disabled: busy }}
+        secondary={{
+          label: t('friends.profile.remove'),
+          destructive: true,
+          loading: busy,
+          onPress: () => void remove(),
+        }}
+      >
+        {error ? (
+          <Text color="errorText" accessibilityLiveRegion="polite">
+            {t(`friends.errors.${error}`)}
           </Text>
-          <Text>{t('friends.profile.removeBody')}</Text>
-          {error ? (
-            <Text color="errorText" accessibilityLiveRegion="polite">
-              {t(`friends.errors.${error}`)}
-            </Text>
-          ) : null}
-          <Button
-            label={t('friends.profile.remove')}
-            variant="danger"
-            loading={busy}
-            onPress={() => void remove()}
-            fullWidth
-          />
-          <Button
-            ref={cancelRef}
-            label={t('common.cancel')}
-            variant="ghost"
-            onPress={close}
-            fullWidth
-          />
-        </View>
-      </Sheet>
+        ) : null}
+      </HeroSheet>
 
       <BlockSheet
         visible={open === 'block'}
@@ -171,5 +163,4 @@ export function FriendProfileScreen({ friend, deps, onBack, onGone }: FriendProf
 const styles = StyleSheet.create({
   top: { alignItems: 'center', gap: spacing.s },
   section: { gap: spacing.s },
-  sheet: { gap: spacing.m },
 });

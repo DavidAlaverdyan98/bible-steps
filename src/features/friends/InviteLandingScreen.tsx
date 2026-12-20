@@ -1,15 +1,11 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import type { InviterPreview } from '@/api/friendsApi';
 import { DEFAULT_AVATAR_ID } from '@/domain/avatars.ts';
 import { Avatar } from '@/ui/Avatar';
-import { Button } from '@/ui/Button';
-import { Hero } from '@/ui/hero/Hero';
-import { Screen } from '@/ui/Screen';
+import { HeroSheet } from '@/ui/HeroSheet';
 import { Text } from '@/ui/Text';
-import { spacing } from '@/ui/tokens';
 
 import { withSession, type FriendsDeps, type FriendsError } from './friendsFlow';
 
@@ -76,79 +72,67 @@ export function InviteLandingScreen({
   const name = inviter?.username ?? null;
   const avatar = inviter?.avatarId ?? DEFAULT_AVATAR_ID;
 
-  let body: ReactNode;
-  if (!deps && state.step !== 'error') {
-    body = (
-      <>
-        <Text align="center">{t('friends.invite.someone')}</Text>
-        <Text align="center" color="textMuted">
-          {t('friends.invite.needAccount')}
-        </Text>
-        <Button label={t('friends.invite.signUp')} onPress={onSignUp} fullWidth />
-        <Button
-          label={t('friends.invite.signIn')}
-          variant="secondary"
-          onPress={onSignIn}
-          fullWidth
-        />
-      </>
+  const title = t('friends.invite.title');
+  const leave = { label: t('friends.invite.toFriends'), onPress: onToFriends };
+  if (!deps && state.step !== 'error')
+    return (
+      <HeroSheet
+        screen
+        visible
+        title={title}
+        line={t('friends.invite.someone')}
+        onRequestClose={onLater}
+        primary={{ label: t('friends.invite.signUp'), onPress: onSignUp }}
+        secondary={{ label: t('friends.invite.signIn'), onPress: onSignIn }}
+      >
+        <Text color="textMuted">{t('friends.invite.needAccount')}</Text>
+      </HeroSheet>
     );
-  } else if (state.step === 'preview') {
-    body = <Text color="textMuted">{t('common.loading')}</Text>;
-  } else if (state.step === 'error') {
-    body = (
-      <>
-        <Text align="center" color="errorText" accessibilityLiveRegion="polite">
-          {t(`friends.errors.${state.error}`)}
-        </Text>
-        <Button label={t('friends.invite.toFriends')} onPress={onToFriends} fullWidth />
-      </>
+  if (state.step === 'preview')
+    return (
+      <HeroSheet screen visible title={title} line={t('common.loading')} onRequestClose={onLater} />
     );
-  } else if (state.step === 'sent') {
-    body = (
-      <>
-        <Text align="center" color="successText" accessibilityLiveRegion="polite">
-          {t('friends.invite.sent', { username: name ?? '' })}
+  if (state.step === 'error' || state.step === 'sent') {
+    const failed = state.step === 'error';
+    return (
+      <HeroSheet
+        screen
+        visible
+        title={title}
+        variant={failed ? 'warning' : 'info'}
+        primary={leave}
+        onRequestClose={onToFriends}
+      >
+        <Text
+          variant="label"
+          color={failed ? 'errorText' : 'successText'}
+          accessibilityLiveRegion="polite"
+        >
+          {failed
+            ? t(`friends.errors.${state.error}`)
+            : t('friends.invite.sent', { username: name ?? '' })}
         </Text>
-        <Button label={t('friends.invite.toFriends')} onPress={onToFriends} fullWidth />
-      </>
-    );
-  } else {
-    body = (
-      <>
-        {name ? (
-          <>
-            <Avatar id={avatar} size="l" accessibilityLabel={t(`profile.avatars.${avatar}`)} />
-            <Text variant="heading" align="center">
-              {t('friends.invite.invitedBy', { username: name })}
-            </Text>
-          </>
-        ) : (
-          <Text align="center">{t('friends.invite.someone')}</Text>
-        )}
-        <Button
-          label={t('friends.invite.send')}
-          loading={state.step === 'sending'}
-          onPress={() => void send(state.inviter)}
-          fullWidth
-        />
-        <Button label={t('friends.invite.later')} variant="ghost" onPress={onLater} fullWidth />
-      </>
+      </HeroSheet>
     );
   }
-
+  const sending = state.step === 'sending';
   return (
-    <Screen scroll>
-      <Text variant="title">{t('friends.invite.title')}</Text>
-      <View style={styles.hero}>
-        <Hero mood={state.step === 'sent' ? 'cheer' : 'wave'} size="m" />
-      </View>
-      <View style={styles.body}>{body}</View>
-    </Screen>
+    <HeroSheet
+      screen
+      visible
+      title={title}
+      line={name ? t('friends.invite.invitedBy', { username: name }) : t('friends.invite.someone')}
+      onRequestClose={sending ? undefined : onLater}
+      primary={{ label: t('friends.invite.later'), onPress: onLater, disabled: sending }}
+      secondary={{
+        label: t('friends.invite.send'),
+        loading: sending,
+        onPress: () => void send(state.inviter),
+      }}
+    >
+      {name ? (
+        <Avatar id={avatar} size="l" accessibilityLabel={t(`profile.avatars.${avatar}`)} />
+      ) : null}
+    </HeroSheet>
   );
 }
-
-const styles = StyleSheet.create({
-  hero: { alignItems: 'center' },
-  body: { alignItems: 'center', gap: spacing.m },
-});
