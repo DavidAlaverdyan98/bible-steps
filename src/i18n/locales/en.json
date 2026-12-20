@@ -39,11 +39,11 @@
       "1": "You got it!",
       "2": "Nice!",
       "3": "Great!",
-      "4": "Well done!"
+      "4": "Your lamp burns brighter."
     },
     "wrong": {
       "1": "Close! Here's the answer.",
-      "2": "Good try! Here's the answer."
+      "2": "Every step counts. Let’s look at it together."
     },
     "lessonComplete": {
       "1_one": "Great work. {{count, number}} minute well spent.",
@@ -158,7 +158,8 @@
     "sampleDeeper": "Deeper Bible",
     "sampleBooks": "Books, themes and background for those who know the stories.",
     "sampleApologetics": "Apologetics",
-    "sampleQuestions": "Common questions about faith and how Christians answer them."
+    "sampleQuestions": "Common questions about faith and how Christians answer them.",
+    "sampleExplanation": "Grass gets its green colour from chlorophyll."
   },
   "lesson": {
     "readPassage": "Read the passage",
@@ -169,7 +170,7 @@
     "options": "Answers",
     "correct": "Correct!",
     "notQuite": "Not quite",
-    "rightAnswer": "Right answer:",
+    "rightAnswer": "Correct answer",
     "comesBack": "This one comes back at the end of the lesson.",
     "threeInARow": "Three in a row!",
     "plusMinutes_one": "+{{count, number}} minute",
@@ -204,7 +205,8 @@
     "placed": "{{position, number}}. {{text}}",
     "rightPlace": "right place",
     "wrongPlace": "wrong place",
-    "orderEmpty": "Tap the events in the right order."
+    "orderEmpty": "Tap the events in the right order.",
+    "gotIt": "Got it"
   },
   "onboarding": {
     "hello": "Hi! Let's learn the Bible together, a few minutes a day.",

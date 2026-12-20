@@ -105,7 +105,7 @@ describe('a lesson with all five exercise types (R15)', () => {
       await check();
       expect(screen.getByText('Not quite')).toBeOnTheScreen();
       expect(screen.getByText(/Ant: Small; Elephant: Big; Owl: Night/)).toBeOnTheScreen();
-      await next();
+      await tap(i18n.t('lesson.gotIt'));
 
       // Put in order: tap a placed item to take it back; a wrong order is wrong.
       await item('Go to school');
@@ -120,7 +120,7 @@ describe('a lesson with all five exercise types (R15)', () => {
       expect(
         screen.getByText(/1\. Wake up; 2\. Eat breakfast; 3\. Go to school/),
       ).toBeOnTheScreen();
-      await next();
+      await tap(i18n.t('lesson.gotIt'));
 
       // Fill the gap: the chosen word fills the gap; a wrong word shows the whole sentence.
       expect(screen.getByLabelText('Sentence: Grass is blank in spring.')).toBeOnTheScreen();
@@ -128,7 +128,7 @@ describe('a lesson with all five exercise types (R15)', () => {
       expect(screen.getByLabelText('Sentence: Grass is red in spring.')).toBeOnTheScreen();
       await check();
       expect(screen.getByText(/Grass is green in spring\./)).toBeOnTheScreen();
-      await next();
+      await tap(i18n.t('lesson.gotIt'));
 
       // The three wrong ones come back at the end.
       for (const exercise of [pairs, order, gap]) await answerRight(exercise);

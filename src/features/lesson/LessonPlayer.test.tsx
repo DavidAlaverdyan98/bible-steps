@@ -34,12 +34,12 @@ async function play(entry: LessonEntry = fakeEntry(), onExit = jest.fn()) {
   return onExit;
 }
 
-/** Answers the exercise on screen: Check, then Continue. */
-async function answerWith(text: string) {
+/** Answers the exercise on screen: Check, then Continue or Got it. */
+async function answerWith(text: string, action = 'Continue') {
   await pick(text);
   await press('Check');
   remember();
-  await press('Continue');
+  await press(action);
 }
 
 describe('LessonPlayer', () => {
@@ -62,7 +62,9 @@ describe('LessonPlayer', () => {
     expect(screen.getByText("Close! Here's the answer.")).toBeOnTheScreen();
     expect(screen.getByText('Beta is the fake answer.')).toBeOnTheScreen();
     expect(screen.getByText('This one comes back at the end of the lesson.')).toBeOnTheScreen();
-    await press('Continue');
+    expect(screen.getByRole('header', { name: 'Correct answer' })).toBeOnTheScreen();
+    expect(screen.getByTestId('hero-oops', { includeHiddenElements: true })).toBeOnTheScreen();
+    await press('Got it');
 
     await answerWith('True');
     await answerWith('Red');
@@ -72,6 +74,8 @@ describe('LessonPlayer', () => {
     await pick('Beta');
     await press('Check');
     expect(screen.getByText('Correct!')).toBeOnTheScreen();
+    expect(screen.getByTestId('hero-happy', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.queryByTestId('hero-cheer', { includeHiddenElements: true })).toBeNull();
     expect(screen.getByText('You got it!')).toBeOnTheScreen();
     await press('Continue');
 
@@ -190,7 +194,7 @@ describe('LessonPlayer', () => {
     // The fixture's passage reference is chapter 2, verses 1-5: it must never reach the screen.
     await play();
     await press('Start');
-    await answerWith('Alpha');
+    await answerWith('Alpha', 'Got it');
     for (const text of ['True', 'Red', 'False', 'Three', 'Beta']) await answerWith(text);
     remember();
     expect(seen.length).toBeGreaterThan(20);

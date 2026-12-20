@@ -111,6 +111,18 @@ describe('ComponentGallery (S25)', () => {
     expect(screen.getByText('Right!')).toBeOnTheScreen();
   });
 
+  it('S08, D36: opens both feedback panels with the real actions', async () => {
+    await render(<ComponentGallery theme="dark" onThemeChange={jest.fn()} />);
+    await userEvent.press(screen.getByRole('button', { name: 'Right answer sheet' }));
+    expect(screen.getByRole('header', { name: 'Correct!' })).toBeOnTheScreen();
+    await userEvent.press(screen.getByRole('button', { name: 'Continue' }));
+    await userEvent.press(screen.getByRole('button', { name: 'Wrong answer sheet' }));
+    expect(screen.getByRole('header', { name: 'Not quite' })).toBeOnTheScreen();
+    expect(screen.getByText(i18n.t('dev.sampleExplanation'))).toBeOnTheScreen();
+    await userEvent.press(screen.getByRole('button', { name: 'Got it' }));
+    expect(screen.queryByText(i18n.t('dev.sampleExplanation'))).toBeNull();
+  });
+
   it('S14: shows course progress, the active badge and an available course in both languages', async () => {
     await render(<ComponentGallery theme="dark" onThemeChange={jest.fn()} />);
     expect(screen.getByText('7 of 15 lamps lit')).toBeOnTheScreen();

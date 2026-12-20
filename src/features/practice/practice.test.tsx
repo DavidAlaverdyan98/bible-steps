@@ -146,6 +146,32 @@ describe('Practice (S15)', () => {
     },
   );
 
+  it.each(['en', 'hy'] as const)(
+    'R16, D64: wrong feedback explains without a lesson repeat (%s)',
+    async (lang) => {
+      setUiLanguage(lang);
+      wrongOn('2027-01-11');
+      await render(<PracticeScreen onExit={jest.fn()} random={() => 0} moments={quietMoments} />);
+      const e = shown();
+      const wrong =
+        e.type === 'true_false'
+          ? i18n.t(e.answer ? 'lesson.false' : 'lesson.true')
+          : e.type === 'multiple_choice' || e.type === 'fill_gap'
+            ? e.options.find((_, i) => i !== e.answer)
+            : undefined;
+      if (!wrong) throw new Error('No alternative');
+      await tap(new RegExp('^' + escape(wrong) + ','), 'radio');
+      await tap(i18n.t('common.check'));
+      expect(screen.getByText(i18n.t('lesson.notQuite'))).toBeOnTheScreen();
+      expect(screen.getByText(e.explain)).toBeOnTheScreen();
+      expect(screen.queryByText(i18n.t('lesson.comesBack'))).toBeNull();
+      await tap(i18n.t('lesson.gotIt'));
+      expect(
+        useProgress.getState().results.find((r) => r.kind === 'practice')?.practiceAnswers,
+      ).toEqual([{ exerciseId: e.id, correct: false }]);
+    },
+  );
+
   it('R18: after a right answer the item is due in 3 days, so Home hides Practice', async () => {
     wrongOn('2027-01-11');
     await render(<PracticeScreen onExit={() => {}} random={() => 0} moments={quietMoments} />);

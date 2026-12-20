@@ -53,6 +53,14 @@ describe.each(schemes)('D29: contrast in the %s theme', (scheme) => {
     },
   );
 
+  it('S08: feedback actions and the answer box meet 4.5:1', () => {
+    expect(contrastRatio(c.onSuccess, c.correctAction)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(c.onAcknowledge, c.acknowledge)).toBeGreaterThanOrEqual(4.5);
+    for (const text of [c.errorText, c.text, c.textMuted]) {
+      expect(contrastRatio(text, c.answerBox)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it.each(fillPairs)('label %s on fill %s is at least 3:1', (label, fill) => {
     expect(contrastRatio(c[label], c[fill])).toBeGreaterThanOrEqual(3);
   });

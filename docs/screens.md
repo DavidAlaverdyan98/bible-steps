@@ -55,7 +55,7 @@ one of these screens, open its picture.
 | S05 | [Lamp-lit road](sketches/S05-lamp-road.png) |
 | S06 | [S06-lesson-intro.png](sketches/S06-lesson-intro.png) |
 | S07 | [S07-exercise.png](sketches/S07-exercise.png) |
-| S08 | [S08-feedback.png](sketches/S08-feedback.png) |
+| S08 | Correct [day](sketches/S08-correct-day.png) · [night](sketches/S08-correct-night.png), wrong [day](sketches/S08-wrong-day.png) · [night](sketches/S08-wrong-night.png) |
 | S09 | [S09-lesson-complete.png](sketches/S09-lesson-complete.png) |
 | S11 | [S11-sign-up-and-consent.png](sketches/S11-sign-up-and-consent.png) |
 | S14 | [Day](sketches/S14-courses-day.png) · [Night](sketches/S14-courses-night.png) |
@@ -165,13 +165,15 @@ disabled until an answer is chosen. × and Android back ask "Leave the lesson? T
 lesson's progress won't be saved." with Leave and Stay.
 
 **S08 Feedback (R16, D26).** A sheet slides up over the exercise.
-- Right: success colour, check icon, "Correct!", light haptic.
-- Wrong: error colour, × icon, "Not quite", "Right answer: …", the explanation, and when it will
-  repeat: "This one comes back at the end of the lesson."
-- A small hero reacts: `cheer` when right, `oops` when wrong (D36, D37); from Step 3 a short sound
-  plays.
-- "Continue" at the bottom. The screen reader reads the result and the explanation, and focus moves
-  to Continue. Colour is never the only signal (icon + words).
+- Right answers show "Correct!", an encouraging line and a green "Continue". The hero is
+  `happy` with a warm glow. D36 reserves `cheer` for completions. R14 excludes the numbered
+  reference shown in the sketches.
+- Wrong answers show "Not quite", a kind line, the correct answer and its explanation together,
+  then an orange "Got it". The hero looks surprised (`oops`). Only questions that will repeat
+  say "This one comes back at the end of the lesson."
+- The hero sits on the top edge. Sounds and haptics follow D37. With reduced motion the panel
+  fades in and the hero stays still. The screen reader announces the result and the explanation,
+  then focus moves to the action.
 
 **S09 Lesson complete (R8, R10).** "+4 minutes"; the today ring moving toward the goal; streak
 preview; confetti, the minutes counting up and the hero celebrating (none of the movement with

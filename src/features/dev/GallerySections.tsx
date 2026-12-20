@@ -17,12 +17,14 @@ import { OptionCard, type OptionState } from '@/ui/OptionCard';
 import { MilestoneStone } from '@/ui/PathStone';
 import { ProgressBar } from '@/ui/ProgressBar';
 import { ProgressRing } from '@/ui/ProgressRing';
-import { Sheet, type SheetTone } from '@/ui/Sheet';
+import { Sheet } from '@/ui/Sheet';
 import { SpeechBubble } from '@/ui/SpeechBubble';
 import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
+import { FeedbackSheet } from '../lesson/FeedbackSheet';
+import type { Checked } from '../lesson/useLessonPlayer';
 import { RoadSample } from './RoadSample';
 
 /* The component gallery's content (S25, development only). Section names are component names. */
@@ -148,7 +150,20 @@ export function Learning() {
 
 export function HeroAndFeedback() {
   const { t } = useTranslation();
-  const [sheet, setSheet] = useState<SheetTone | null>(null);
+  const [sheet, setSheet] = useState(false);
+  const [checked, setChecked] = useState<Checked | null>(null);
+  const showFeedback = (correct: boolean) =>
+    setChecked({
+      moment: correct ? moments.correct() : moments.wrong(),
+      feedback: {
+        exerciseId: 'sample-gap',
+        correct,
+        correctResponse: { type: 'fill_gap', choice: 0 },
+        explain: t('dev.sampleExplanation'),
+        willRepeat: false,
+        rightInARow: correct ? 1 : 0,
+      },
+    });
   const [burst, setBurst] = useState(0);
   const continueRef = useRef<HostInstance>(null);
   return (
@@ -195,19 +210,19 @@ export function HeroAndFeedback() {
         <Button
           label={t('dev.openSheet')}
           variant="secondary"
-          onPress={() => setSheet('neutral')}
+          onPress={() => setSheet(true)}
           fullWidth
         />
         <Button
           label={t('dev.openSuccessSheet')}
-          variant="success"
-          onPress={() => setSheet('success')}
+          variant="correct"
+          onPress={() => showFeedback(true)}
           fullWidth
         />
         <Button
           label={t('dev.openErrorSheet')}
-          variant="danger"
-          onPress={() => setSheet('error')}
+          variant="acknowledge"
+          onPress={() => showFeedback(false)}
           fullWidth
         />
         <Button
@@ -221,30 +236,16 @@ export function HeroAndFeedback() {
         />
       </Section>
       <Confetti burstKey={burst} />
-      <Sheet
-        visible={sheet !== null}
-        tone={sheet ?? 'neutral'}
-        onRequestClose={() => setSheet(null)}
-        focusRef={continueRef}
-      >
-        <Text
-          variant="heading"
-          color={sheet === 'success' ? 'successText' : sheet === 'error' ? 'errorText' : 'text'}
-        >
-          {sheet === 'success'
-            ? t('hero.correct.1')
-            : sheet === 'error'
-              ? t('hero.wrong.1')
-              : t('dev.sampleTitle')}
-        </Text>
+      <FeedbackSheet
+        checked={checked}
+        rightAnswer={t('dev.sampleGapOptions1')}
+        onContinue={() => setChecked(null)}
+      />
+      <Sheet visible={sheet} onRequestClose={() => setSheet(false)} focusRef={continueRef}>
+        <Text variant="heading">{t('dev.sampleTitle')}</Text>
         <Text>{t('dev.sampleSheet')}</Text>
         <View ref={continueRef} collapsable={false}>
-          <Button
-            label={t('common.continue')}
-            variant={sheet === 'success' ? 'success' : sheet === 'error' ? 'danger' : 'primary'}
-            onPress={() => setSheet(null)}
-            fullWidth
-          />
+          <Button label={t('common.continue')} onPress={() => setSheet(false)} fullWidth />
         </View>
       </Sheet>
     </>

@@ -8,7 +8,8 @@ import { Text } from './Text';
 import { useTheme } from './theme';
 import { radius, sizes, spacing, type Colors } from './tokens';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'success' | 'danger' | 'ghost';
+export type ButtonVariant =
+  'primary' | 'secondary' | 'success' | 'danger' | 'ghost' | 'correct' | 'acknowledge';
 
 export type ButtonProps = {
   label: string;
@@ -39,6 +40,8 @@ const looks: Record<ButtonVariant, Look> = {
   primary: { face: 'primary', edge: 'primaryEdge', label: 'onPrimary' },
   secondary: { face: 'surface', edge: 'edge', label: 'primaryText', border: 'border' },
   success: { face: 'success', edge: 'successEdge', label: 'onSuccess' },
+  correct: { face: 'correctAction', edge: 'correctEdge', label: 'onSuccess' },
+  acknowledge: { face: 'acknowledge', edge: 'acknowledgeEdge', label: 'onAcknowledge' },
   danger: { face: 'error', edge: 'errorEdge', label: 'onError' },
   ghost: { face: 'background', edge: null, label: 'primaryText' },
 };

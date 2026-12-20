@@ -55,7 +55,7 @@ export function ExerciseView({
   closeLabel,
 }: ExerciseViewProps) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, road } = useTheme();
   const { exercise, order } = stage;
   // Pick-one types keep the chosen option; match and order report their whole answer.
   const [selected, setSelected] = useState<number | null>(null);
@@ -131,6 +131,7 @@ export function ExerciseView({
     <>
       <Screen
         scroll
+        background={road.sky}
         footer={
           <Button
             label={t('common.check')}

@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode, type RefObject } from 'react';
+import { useEffect, type ReactElement, type ReactNode, type RefObject } from 'react';
 import {
   AccessibilityInfo,
   KeyboardAvoidingView,
@@ -28,6 +28,8 @@ export type SheetProps = {
   tone?: SheetTone;
   children: ReactNode;
   footer?: ReactNode;
+  /** S08: leave the exercise visible, with the hero straddling the top edge. */
+  edgeDecoration?: ReactElement | null;
   /** A virtualized list supplies its own scroll container. */
   listBody?: boolean;
   /** Android back, or a tap on the dimmed area. Leave out to make the sheet stay until acted on. */
@@ -38,15 +40,15 @@ export type SheetProps = {
 
 const tones: Record<SheetTone, { fill: keyof Colors; border: keyof Colors }> = {
   neutral: { fill: 'surface', border: 'border' },
-  success: { fill: 'successSoft', border: 'success' },
-  error: { fill: 'errorSoft', border: 'error' },
+  success: { fill: 'successSoft', border: 'correctBorder' },
+  error: { fill: 'errorSoft', border: 'answerBorder' },
 };
 
 const slideUp = SlideInDown.springify()
   .damping(springs.sheet.damping)
   .stiffness(springs.sheet.stiffness)
   .reduceMotion(ReduceMotion.Never);
-const fadeIn = FadeIn.duration(motion.fade);
+const fadeIn = FadeIn.duration(motion.fade).reduceMotion(ReduceMotion.Never);
 
 /** A bottom sheet for feedback and confirmations. Focus moves into it when it opens. */
 export function Sheet({
@@ -54,7 +56,8 @@ export function Sheet({
   tone = 'neutral',
   children,
   footer,
-  listBody=false,
+  edgeDecoration,
+  listBody = false,
   onRequestClose,
   focusRef,
 }: SheetProps) {
@@ -81,7 +84,10 @@ export function Sheet({
     >
       <View style={styles.fill}>
         <Pressable
-          style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }]}
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: edgeDecoration ? undefined : colors.scrim },
+          ]}
           onPress={onRequestClose}
           accessible={false}
           importantForAccessibility="no"
@@ -89,32 +95,52 @@ export function Sheet({
         <KeyboardAvoidingView
           pointerEvents="box-none"
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={[styles.fill, {paddingTop: insets.top, paddingLeft: insets.left, paddingRight: insets.right}]}
-        >
-        <Animated.View
-          entering={reduceMotion ? fadeIn : slideUp}
-          accessibilityViewIsModal
           style={[
-            styles.sheet,
+            styles.fill,
             {
-              backgroundColor: colors[look.fill],
-              borderColor: colors[look.border],
-              paddingBottom: spacing.l + insets.bottom,
+              paddingTop: insets.top + (edgeDecoration ? sizes.feedbackOverhang : 0),
+              paddingLeft: insets.left,
+              paddingRight: insets.right,
             },
           ]}
         >
-          {listBody ? children : (
-            <ScrollView
-              style={styles.scroll}
-              contentContainerStyle={styles.content}
-              keyboardShouldPersistTaps="handled"
-              keyboardDismissMode="on-drag"
-            >
-              {children}
-            </ScrollView>
-          )}
-          {footer}
-        </Animated.View>
+          <Animated.View
+            entering={reduceMotion ? fadeIn : slideUp}
+            accessibilityViewIsModal
+            style={[
+              styles.sheet,
+              edgeDecoration && styles.decorated,
+              {
+                backgroundColor: colors[look.fill],
+                borderColor: colors[look.border],
+                paddingBottom: spacing.l + insets.bottom,
+              },
+            ]}
+          >
+            {edgeDecoration && (
+              <View
+                style={styles.decoration}
+                pointerEvents="none"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              >
+                {edgeDecoration}
+              </View>
+            )}
+            {listBody ? (
+              children
+            ) : (
+              <ScrollView
+                style={styles.scroll}
+                contentContainerStyle={styles.content}
+                keyboardShouldPersistTaps="handled"
+                keyboardDismissMode="on-drag"
+              >
+                {children}
+              </ScrollView>
+            )}
+            {footer}
+          </Animated.View>
         </KeyboardAvoidingView>
       </View>
     </Modal>
@@ -123,11 +149,13 @@ export function Sheet({
 
 const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: 'flex-end' },
-  scroll: {flexGrow:0,flexShrink:1},
-  content: {gap:spacing.m},
+  scroll: { flexGrow: 0, flexShrink: 1 },
+  content: { gap: spacing.m },
+  decoration: { position: 'absolute', top: -sizes.feedbackOverhang, left: spacing.l },
+  decorated: { paddingTop: sizes.hero.m - sizes.feedbackOverhang },
   sheet: {
-    maxHeight:'100%',
-    flexShrink:1,
+    maxHeight: '100%',
+    flexShrink: 1,
     borderTopLeftRadius: radius.sheet,
     borderTopRightRadius: radius.sheet,
     borderTopWidth: borderWidth.thin,

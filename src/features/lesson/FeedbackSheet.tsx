@@ -1,21 +1,26 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, StyleSheet, View, type HostInstance } from 'react-native';
+import {
+  AccessibilityInfo,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type HostInstance,
+} from 'react-native';
+import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 
 import { Button } from '@/ui/Button';
-import { Hero } from '@/ui/hero/Hero';
+import { Hero, type HeroMood } from '@/ui/hero/Hero';
 import { PopIn } from '@/ui/PopIn';
 import { Sheet } from '@/ui/Sheet';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
-import { sizes, spacing } from '@/ui/tokens';
+import { borderWidth, radius, sizes, spacing } from '@/ui/tokens';
 
 import type { Checked } from './useLessonPlayer';
 
 export type FeedbackSheetProps = {
   checked: Checked | null;
-  /** The right option's text, shown after a wrong answer. */
   rightAnswer: string;
   onContinue: () => void;
 };
@@ -23,101 +28,132 @@ export type FeedbackSheetProps = {
 /** D38: the banner after this many right answers in a row. */
 const IN_A_ROW = 3;
 
-/** S08: right or wrong, the right answer and why, and whether it comes back (R16, D26). */
+function FeedbackHero({ mood, glow }: { mood: HeroMood; glow: boolean }) {
+  const { road } = useTheme();
+  return (
+    <View>
+      {glow && (
+        <Svg width={sizes.feedbackGlow} height={sizes.feedbackGlow} style={styles.glow}>
+          <Defs>
+            <RadialGradient id="answerGlow" cx="50%" cy="50%" rx="50%" ry="50%">
+              <Stop offset="0" stopColor={road.glow} stopOpacity={0.7} />
+              <Stop offset="0.5" stopColor={road.glow} stopOpacity={0.24} />
+              <Stop offset="1" stopColor={road.glow} stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Circle cx="50%" cy="50%" r="50%" fill="url(#answerGlow)" />
+        </Svg>
+      )}
+      <Hero mood={mood} size="m" />
+    </View>
+  );
+}
+
+/** S08 for lessons and Practice. The player fires the moment exactly once, at Check. */
 export function FeedbackSheet({ checked, rightAnswer, onContinue }: FeedbackSheetProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const { width, fontScale } = useWindowDimensions();
   const continueRef = useRef<HostInstance>(null);
   const feedback = checked?.feedback;
   const correct = feedback?.correct ?? false;
-  const streakBanner = correct && feedback?.rightInARow === IN_A_ROW;
+  const title = correct ? t('lesson.correct') : t('lesson.notQuite');
   const momentLine = checked?.moment.line
     ? t(checked.moment.line.key, checked.moment.line.values ?? {})
     : null;
+  const repeat = feedback?.willRepeat ? t('lesson.comesBack') : null;
+  const spoken = feedback
+    ? [
+        correct && feedback.rightInARow === IN_A_ROW && t('lesson.threeInARow'),
+        title,
+        momentLine,
+        !correct && t('lesson.rightAnswer'),
+        !correct && rightAnswer,
+        !correct && feedback.explain,
+        repeat,
+      ]
+        .filter(Boolean)
+        .join(' ')
+    : '';
 
-  const spoken = !feedback
-    ? ''
-    : correct
-      ? [streakBanner ? t('lesson.threeInARow') : '', t('lesson.correct')].join(' ').trim()
-      : [
-          t('lesson.notQuite'),
-          `${t('lesson.rightAnswer')} ${rightAnswer}.`,
-          feedback.explain,
-          feedback.willRepeat ? t('lesson.comesBack') : '',
-        ]
-          .join(' ')
-          .trim();
-
-  // The result and the explanation are read out; focus then sits on Continue (Sheet's focusRef).
   useEffect(() => {
     if (spoken) AccessibilityInfo.announceForAccessibilityWithOptions(spoken, { queue: true });
   }, [spoken]);
 
-  const tone = correct ? 'successText' : 'errorText';
+  // On a narrow screen or with large type the heading uses the full width below the lamp.
+  const textWidth =
+    Math.min(width, sizes.contentMaxWidth) - sizes.hero.m - spacing.s - 2 * spacing.l;
+  const beside = textWidth >= sizes.feedbackTextMin * fontScale;
   return (
     <Sheet
-      visible={feedback !== undefined}
+      visible={!!checked}
       tone={correct ? 'success' : 'error'}
       focusRef={continueRef}
+      edgeDecoration={checked && <FeedbackHero mood={checked.moment.mood} glow={correct} />}
       footer={
         <Button
           ref={continueRef}
-          label={t('common.continue')}
-          variant={correct ? 'success' : 'danger'}
+          label={correct ? t('common.continue') : t('lesson.gotIt')}
+          variant={correct ? 'correct' : 'acknowledge'}
           onPress={onContinue}
           fullWidth
         />
       }
     >
-      <View style={styles.header}>
+      <View style={beside && styles.beside}>
         {correct ? (
-          <PopIn trigger={feedback ? 1 : 0}>
-            <Ionicons
-              name="checkmark-circle"
-              size={sizes.iconLarge}
-              color={colors[tone]}
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-            />
+          <PopIn>
+            <Text variant="title" color="successText">
+              {title}
+            </Text>
           </PopIn>
         ) : (
-          <Ionicons
-            name="close-circle"
-            size={sizes.iconLarge}
-            color={colors[tone]}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          />
+          <Text variant="title" color="errorText">
+            {title}
+          </Text>
         )}
-        <View style={styles.title}>
-          <Text variant="title" color={tone}>
-            {correct ? t('lesson.correct') : t('lesson.notQuite')}
-          </Text>
-          {momentLine ? (
-            <Text variant="label" color={tone}>
-              {momentLine}
-            </Text>
-          ) : null}
-        </View>
-        {checked ? <Hero mood={checked.moment.mood} size="s" /> : null}
+        {momentLine && <Text variant="label">{momentLine}</Text>}
       </View>
-      {feedback && !correct ? (
+      {feedback && !correct && (
         <>
-          <Text color="errorText">
-            <Text variant="label" color="errorText">
+          <View
+            style={[
+              styles.answer,
+              { backgroundColor: colors.answerBox, borderColor: colors.answerBorder },
+            ]}
+          >
+            <Text
+              variant="caption"
+              accessibilityRole="header"
+              color="errorText"
+              style={styles.caps}
+            >
               {t('lesson.rightAnswer')}
-            </Text>{' '}
-            {rightAnswer}
-          </Text>
-          <Text>{feedback.explain}</Text>
-          {feedback.willRepeat ? <Text color="textMuted">{t('lesson.comesBack')}</Text> : null}
+            </Text>
+            <Text variant="button">{rightAnswer}</Text>
+            <Text variant="label" color="textMuted">
+              {feedback.explain}
+            </Text>
+          </View>
+          {repeat && (
+            <Text variant="caption" color="textMuted">
+              {repeat}
+            </Text>
+          )}
         </>
-      ) : null}
+      )}
     </Sheet>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.s },
-  title: { flex: 1 },
+  glow: { position: 'absolute', left: (sizes.hero.m - sizes.feedbackGlow) / 2, top: spacing.xs },
+  beside: { paddingLeft: sizes.hero.m + spacing.s },
+  answer: {
+    borderRadius: radius.m,
+    borderWidth: borderWidth.thin,
+    padding: spacing.m,
+    gap: spacing.xs,
+  },
+  caps: { textTransform: 'uppercase' },
 });
