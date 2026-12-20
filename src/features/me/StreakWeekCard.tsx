@@ -64,9 +64,16 @@ export function StreakWeekCard({ streak, week }: StreakWeekCardProps) {
                   day.state === 'ahead' && styles.ahead,
                 ]}
               >
-                <ClayLamp lit={day.state === 'lit'} size={roadSizes.weekLamp} />
+                <ClayLamp lit={day.state === 'lit'} size="100%" />
               </View>
-              <Text variant="caption" color="textMuted" align="center">
+              <Text
+                variant="caption"
+                color="textMuted"
+                align="center"
+                style={styles.label}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+              >
                 {t(`me.weekdayShort.${key}`)}
               </Text>
             </View>
@@ -80,14 +87,14 @@ export function StreakWeekCard({ streak, week }: StreakWeekCardProps) {
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.m },
   words: { flex: 1, gap: spacing.xs },
-  week: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    rowGap: spacing.s,
-  },
-  day: { alignItems: 'center', gap: spacing.xs, minWidth: roadSizes.weekLamp },
+  week: { flexDirection: 'row', flexWrap: 'nowrap' },
+  day: { flex: 1, minWidth: 0, alignItems: 'center', gap: spacing.xs },
+  label: { width: '100%' },
   lamp: {
+    // The dashed ring and its padding must fit inside one seventh of the row.
+    width: '100%',
+    maxWidth: roadSizes.weekLamp + 2 * borderWidth.thin + spacing.xs,
+    aspectRatio: 1,
     borderRadius: radius.m / 2,
     borderWidth: borderWidth.thin,
     borderColor: 'transparent',

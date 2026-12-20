@@ -10,7 +10,7 @@ export const ClayLamp = memo(function ClayLamp({
 }: {
   lit: boolean;
   /** Smaller on Me's week row. */
-  size?: number;
+  size?: number | '100%';
 }) {
   const c = useRoadColors();
   const rim = lit ? c.base : c.coldBase;

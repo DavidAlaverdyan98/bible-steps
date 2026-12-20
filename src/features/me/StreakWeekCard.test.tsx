@@ -1,0 +1,44 @@
+import { render, screen, within } from '@testing-library/react-native';
+import * as RN from 'react-native';
+
+import { localDate } from '@/domain/time.ts';
+import { weekLamps } from '@/domain/week.ts';
+import { i18n } from '@/i18n';
+import { ThemeOverride } from '@/ui/theme';
+
+import { StreakWeekCard } from './StreakWeekCard';
+
+afterEach(async () => {
+  jest.restoreAllMocks();
+  await i18n.changeLanguage('en');
+});
+
+it.each([280, 320, 390, 768])(
+  'D87, D28: seven flexible Armenian days at %i dp with 200%% text',
+  async (width) => {
+    jest
+      .spyOn(RN, 'useWindowDimensions')
+      .mockReturnValue({ width, height: 640, fontScale: 2, scale: 2 });
+    await i18n.changeLanguage('hy');
+    const week = weekLamps(localDate('2027-01-13'), (date) => date === '2027-01-11');
+    await render(
+      <ThemeOverride scheme="dark">
+        <StreakWeekCard streak={1} week={week} />
+      </ThemeOverride>,
+    );
+    const row = screen.getByLabelText('Այս շաբաթ');
+    expect(row).toHaveStyle({ flexDirection: 'row', flexWrap: 'nowrap' });
+    const days = within(row).getAllByLabelText(/՝/);
+    expect(days).toHaveLength(7);
+    expect(days[0]).toHaveProp('accessibilityLabel', 'Երկուշաբթի՝ դաս է անցած');
+    expect(days[6]).toHaveProp('accessibilityLabel', 'Կիրակի՝ այս շաբաթ, ավելի ուշ');
+    for (const day of days) {
+      expect(day).toHaveStyle({ flex: 1, minWidth: 0 });
+      const label = within(day).getByText(/^[Ա-և]+$/);
+      expect(label).toHaveStyle({ width: '100%' });
+      expect(label).toHaveProp('numberOfLines', 1);
+      expect(label).toHaveProp('adjustsFontSizeToFit', true);
+      expect(label).toHaveProp('maxFontSizeMultiplier', 2);
+    }
+  },
+);
