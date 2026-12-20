@@ -39,7 +39,7 @@ The two courses differ on purpose:
 
 | Level | Title | Lessons (passage) |
 |---|---|---|
-| 1 ✅ | Foundations in Genesis | A world God calls good (GEN 1) · The first wrong choice (GEN 3) · The ark comes to rest on Ararat (GEN 8) · Abram sets out (GEN 12) · Joseph forgives his brothers (GEN 50) |
+| 1 ✅ | Beginnings in Genesis | A world God calls good (GEN 1) · The first wrong choice (GEN 3) · The ark comes to rest on Ararat (GEN 8) · Abram sets out (GEN 12) · Joseph forgives his brothers (GEN 50) |
 | 2 ✅ | Exodus: the God who rescues | Slavery and the name of God (EXO 3) · What the Passover means (EXO 12) · The covenant at Sinai (EXO 19–20) · God lives among his people (EXO 25; 40) · The Day of Atonement (LEV 16) |
 | 3 | Law and land | Forty years in the desert (NUM 14) · "Hear, O Israel" (DEU 6) · Choose life (DEU 30) · Joshua takes over (JOS 1) · Every promise kept (JOS 21) |
 | 4 | Judges and Ruth | The cycle of the judges (JDG 2) · Deborah leads (JDG 4–5) · Strength in weakness: Gideon (JDG 7) · Loyal love: Ruth (RUT 1–4) · "Everyone did as they saw fit" (JDG 21) |

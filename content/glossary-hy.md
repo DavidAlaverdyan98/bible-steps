@@ -4,6 +4,11 @@ Terms to use the same way in every lesson and screen. This is a starting list: c
 reviewers, correct it, and add terms as lessons need them. When churches use different words, choose
 the most widely understood one and note the others.
 
+**Bible names and terms follow the New Etchmiadzin translation** (Նոր Էջմիածնի թարգմանություն), the
+Armenian version that "Read the passage" opens (O4 and D25 in `docs/decisions.md`, D89). The lesson
+should use the same names as the passage the reader opens. Terms still waiting for the reviewer are
+listed under "Bible terms to confirm" below; once confirmed, they hold for all future lessons.
+
 | English | Eastern Armenian | Notes |
 |---|---|---|
 | the Bible | Աստվածաշունչ | |
@@ -58,34 +63,45 @@ the most widely understood one and note the others.
 | the tree of the knowledge of good and evil | բարու և չարի գիտության ծառը | AI draft, to check |
 | rainbow | ծիածան | AI draft, to check |
 | covenant | ուխտ | AI draft, to check |
-| the tower of Babel | Բաբելոնի աշտարակը | the city name itself: check how the reviewers' Bible renders Babel; AI draft |
 | Shinar | Սենաար | AI draft, to check |
 | bricks, tar | աղյուս, կուպր | AI draft, to check |
-| Exodus (the book) | Ելք (Ելից գիրքը) | Deeper Bible level 2; AI draft, to check |
-| Leviticus (the book) | Ղևտացոց (Ղևտացոց գիրքը) | AI draft, to check |
 | Moses, Pharaoh, Egypt | Մովսես, փարավոն, Եգիպտոս | AI draft, to check |
 | Israelites | իսրայելացիներ | AI draft, to check |
 | Abraham, Isaac | Աբրահամ, Իսահակ | AI draft, to check |
-| Horeb, Jethro, Midian | Քորեբ, Հոթոր, Մադիամ | Jethro may be «Յոթոր» in the reviewers' Bible; AI draft |
 | the burning bush | այրվող մորենին | AI draft, to check |
-| the LORD (God's name) | Տեր | AI draft, to check |
-| Passover | Պասեք | chosen to keep it apart from Easter (Զատիկ); older Armenian Bibles say Զատիկ; AI draft |
 | bread without yeast | բաղարջ հաց | AI draft, to check |
-| the Last Supper | Վերջին ընթրիքը | the Armenian Church also says «Խորհրդավոր ընթրիք»; AI draft |
 | Mount Sinai | Սինա լեռ | AI draft, to check |
 | the Ten Commandments | Տասը պատվիրանները | AI draft, to check |
 | the Sabbath | շաբաթ (շաբաթ օրը) | AI draft, to check |
-| the tabernacle | խորան | the Bible says «վկայության խորան»; AI draft |
-| the ark of the covenant | ուխտի տապանակ | keeps it apart from Noah's ark (տապան); AI draft |
 | the tablets of the law | օրենքի տախտակները | AI draft, to check |
-| the atonement cover (mercy seat) | քավության կափարիչ | the Bible may say «քավարան»; AI draft |
 | the Day of Atonement | Քավության օր | AI draft, to check |
 | high priest, Aaron | քահանայապետ, Ահարոն | AI draft, to check |
-| the Most Holy Place | Սրբություն սրբոց | AI draft, to check |
 | incense, curtain, goat | խունկ, վարագույր, նոխազ | AI draft, to check |
-| the Word (in the Gospel of John) | Բանը | AI draft, to check |
-| the Letter to the Hebrews | Եբրայեցիներին ուղղված թուղթը | AI draft, to check |
 | Paul | Պողոս | AI draft, to check |
+
+## Bible terms to confirm
+
+The reviewer checks each term against the New Etchmiadzin translation, writes the confirmed form in
+the last column, and notes any other word chosen on purpose. After that, the lessons are updated to
+match and the row moves to the table above. First raised by Simple Bible level 3 and Deeper Bible
+level 2 (Dec 20, 2026).
+
+| English | Draft used in lessons | Other forms to check | Used in | Confirmed form |
+|---|---|---|---|---|
+| Passover | Պասեք | Զատիկ (also Easter, so possibly confusing) | db-2-02 | |
+| the tower of Babel; the city Babel | Բաբելոնի աշտարակը; Բաբել | the city's name in the translation | sb-3-04 (title, exercise 6) | |
+| Jethro | Հոթոր | Յոթոր | db-2-01 | |
+| Horeb, Midian | Քորեբ, Մադիամ | | db-2-01 | |
+| the LORD (God's name) | Տեր | how the translation renders the name; db-2-01 exercise 6 says «Տեր» | db-2-01 | |
+| the tabernacle | խորան | վկայության խորան | db-2-04 | |
+| the ark of the covenant | ուխտի տապանակ | must differ from Noah's ark (տապան) | db-2-04, db-2-05 | |
+| the atonement cover (mercy seat) | քավության կափարիչ | քավարան | db-2-05 | |
+| the Most Holy Place | Սրբություն սրբոց | | db-2-05 | |
+| the Last Supper | Վերջին ընթրիքը | Խորհրդավոր ընթրիք (Armenian Church usage) | db-2-02 | |
+| the Word (Gospel of John) | Բանը; «Բանը մարմին դարձավ» (paraphrase) | Բանն մարմին եղև (the familiar wording) | db-2-04 | |
+| Exodus (the book) | Ելք, «Ելից գրքում» | | db-2-01 to db-2-04, Deeper Bible level 2 title | |
+| Leviticus (the book) | Ղևտացոց, «Ղևտացոց գրքում» | | db-2-05 | |
+| the Letter to the Hebrews | Եբրայեցիներին ուղղված թուղթը | | db-2-05 | |
 
 ## App words
 

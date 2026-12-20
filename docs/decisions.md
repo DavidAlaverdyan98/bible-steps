@@ -251,6 +251,13 @@ user token. The functions connect to Postgres directly, which bypasses RLS, so e
 filters by the user ID taken from the verified token. One small pool (at most 3 connections) per
 function instance, never one per request.
 
+**D89 — Bible names and terms in Armenian lessons** · `CONFIRMED` (Dec 20, 2026, David)
+Bible names and terms in Armenian lessons follow the New Etchmiadzin translation, the Armenian
+version "Read the passage" opens (O4, D25), so the lesson and the passage use the same words. The
+reviewer confirms each term once in `content/glossary-hy.md` ("Bible terms to confirm"), and later
+lessons use the confirmed form. Where that translation's word would confuse readers (for example
+Passover and Easter), the reviewer chooses and the glossary notes it.
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`
