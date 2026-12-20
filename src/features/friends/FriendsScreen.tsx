@@ -5,6 +5,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { FriendRequest, PersonAction } from '@/api/friendsApi';
 import { getCourses } from '@/content/loader';
 import type { Lang } from '@/domain/types.ts';
+import { moments } from '@/lib/moments';
 import { Button } from '@/ui/Button';
 import { EmptyState } from '@/ui/EmptyState';
 import { Screen } from '@/ui/Screen';
@@ -57,6 +58,7 @@ export function FriendsScreen({
     setActionError(null);
     const reply = await withSession(() => deps.api.act(action, request.userId), deps.refresh);
     if (!reply.ok) setActionError(reply.error);
+    else if (action === 'accept_request') moments.friend();
     await onReload();
     setBusy(null);
   };

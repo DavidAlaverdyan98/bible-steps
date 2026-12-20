@@ -8,7 +8,7 @@ import { err, ok, type Result } from '@/lib/result';
 /** Every reminder this app schedules has an ID that starts with this; nothing else is touched. */
 export const REMINDER_PREFIX = 'reminder-';
 
-export type ReminderNote = { id: string; at: Date; title: string; body: string };
+export type ReminderNote = { id: string; at: Date; title: string; body: string; sound: boolean };
 
 export type ReminderPort = {
   /** The notifications may be shown (the user allowed them). */
@@ -22,6 +22,7 @@ export type ReminderInput = {
   now: Date;
   timeZone: string;
   settings: ReminderSettings;
+  sound: boolean;
   /** D71: today already has a finished lesson or Practice. */
   studiedToday: boolean;
   text: (date: LocalDate) => { title: string; body: string };
@@ -52,6 +53,7 @@ export async function rescheduleReminders(
       await port.schedule({
         id: `${REMINDER_PREFIX}${slot.date}`,
         at: new Date(slot.at),
+        sound: input.sound,
         ...input.text(slot.date),
       });
     }

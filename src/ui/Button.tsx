@@ -2,6 +2,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { Ref } from 'react';
 import { ActivityIndicator, StyleSheet, View, type HostInstance } from 'react-native';
 
+import { moments } from '@/lib/moments';
+
 import type { IconName } from './IconButton';
 import { Pressable3D } from './Pressable3D';
 import { Text } from './Text';
@@ -23,6 +25,8 @@ export type ButtonProps = {
   label: string;
   onPress: () => void;
   variant?: ButtonVariant;
+  /** Check and other actions with their own feedback can opt out. */
+  pressSound?: boolean;
   disabled?: boolean;
   loading?: boolean;
   /** Full width, for the main action at the bottom of a screen. */
@@ -68,6 +72,7 @@ export function Button({
   label,
   onPress,
   variant = 'primary',
+  pressSound = ['primary', 'safe', 'success', 'correct', 'acknowledge'].includes(variant),
   disabled = false,
   loading = false,
   fullWidth = false,
@@ -88,7 +93,10 @@ export function Button({
       accessibilityHint={hint}
       accessibilityState={{ disabled: inactive, busy: loading }}
       disabled={inactive}
-      onPress={onPress}
+      onPress={() => {
+        if (pressSound) moments.button();
+        onPress();
+      }}
       faceColor={colors[look.face]}
       edgeColor={look.edge ? colors[look.edge] : null}
       borderColor={look.border ? colors[look.border] : undefined}

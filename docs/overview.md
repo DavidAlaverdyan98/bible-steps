@@ -25,7 +25,7 @@ Work happens on branch `step-4`, which now holds Steps 3 and 4 plus the redesign
 
 ## What changed since Documentation 1.0
 
-Documentation 1.0 (Dec 8, 2026) described the plan; since then Steps 1–4 were built and several core choices changed. The full record is in `docs/decisions.md` (D1–D90).
+Documentation 1.0 (Dec 8, 2026) described the plan; since then Steps 1–4 were built and several core choices changed. The full record is in `docs/decisions.md` (D1–D91).
 
 | Date | Change | Decision |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ The design is built around one idea from Psalm 119:105: a lamp that lights the p
 - **Header and tab bar.** Course and streak as rounded pills over the scene, a see-through level card with a gold “lamps lit” bar; the active tab has a pill behind its icon.
 - **Hero sheets (D88).** Every pop-up is the same rounded panel with the hero on its top edge: answer feedback (happy for correct, oops with the right answer for wrong), warnings, danger confirmations and celebrations. It slides up in about 180 ms with no bounce, and its buttons work from the first frame.
 - **Celebration rule (D36).** A correct answer gets the small “happy” reaction; the full “cheer” with sparkles is kept for completions: lesson, goal, level and course.
-- **Sound and haptics.** Six short CC0 sounds from Kenney (tap, correct, wrong, lesson complete, streak, level complete), one sound per screen, all fired from `src/lib/moments.ts`; they follow the silent switch and a Sound effects setting.
+- **Sound and haptics.** Seventeen original lamp sounds (D91) follow the silent switch and the Sound effects setting. In-app cues go through `src/lib/moments.ts`. The phone plays the bundled reminder when the app is in the background.
 - **Accessibility.** Labels on every control, 48 dp touch targets, contrast checked in both modes, reduce motion respected, layouts tested at 200% text and in Armenian.
 
 The design sketches live in `docs/sketches/` (road, Me, Courses and feedback sheets, night and day) and on the design canvas “Bible Steps lesson path concepts”.
@@ -92,7 +92,7 @@ The app is one Expo (React Native) codebase for Android and iPhone; Supabase is 
 | Phone features | expo-notifications, expo-sharing + react-native-view-shot, expo-network, Google Sign-In | Apple sign-in prepared |
 | Server | Supabase: Postgres with Row Level Security, Auth, Storage, Edge Functions in Deno | Functions: sync, enrollment, update-profile, delete-account, friends, challenges |
 | Push | Expo Push Service + Firebase Cloud Messaging (FCM V1) | Android only until the Apple account (APNs) |
-| Builds | EAS Build (development, preview, production) and EAS Update | Runtime version = app version, now 1.1.0 (D90) |
+| Builds | EAS Build (development, preview, production) and EAS Update | Runtime version = app version, now 1.1.1 (D90, D91) |
 | Testing | Jest + React Native Testing Library, fast-check, pgTAP, Deno tests, GitHub Actions CI | `npm run verify` runs everything |
 
 **Environments.** There is one cloud Supabase project today, `bible-steps` (ref `uraqheudeaftdeywbfkv`, the dev server); development and preview builds both use it. A separate production project comes in Step 5. A local copy of Supabase runs in Docker for safe server work.

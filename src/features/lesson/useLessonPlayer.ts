@@ -203,7 +203,7 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
     check,
     proceed,
     toMilestone,
-    select: () => moments.select(),
+    select: moments.select,
     mismatch: () => moments.mismatch(),
     progress: stage.name === 'exercise' ? progress(stage.session) : null,
   };

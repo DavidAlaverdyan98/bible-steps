@@ -177,16 +177,15 @@ the hero shows a still pose. Celebrations never block the Continue button for mo
 
 ## Sound (Step 3)
 
-Six short MP3 sound effects (under 1 second, D73): select (`tap.mp3`), right (`correct.mp3`), wrong
-(`wrong.mp3`), lesson complete (`lesson-complete.mp3`), streak extended (`streak.mp3`), and level /
-course complete (`level-complete.mp3`). Only one sound plays per screen, with priority:
-level/course complete > streak extended > goal met > lesson complete. On S09, the first finished
-lesson or Practice of the day (D71) plays `streak.mp3`; meeting today's daily goal on a later
-session cheers with confetti and plays `lesson-complete.mp3` (no separate sound). A "Sound effects"
-switch in Settings (on by default) turns them off. They follow the phone's silent switch, mix with other
-audio, and never carry meaning alone (the screen always says the same thing). Sounds are made by
-David or come with a licence that allows use in an app (CC0 or bought); the licence is noted in
-`assets/sounds/LICENSES.md`.
+The 17 original MP3 cues (D91) share soft wood, clay, bells and plucked strings. Main actions,
+selections, pairs, placements and ordinary sheets each have a cue. Feedback and celebration sheets
+use the result sound alone. S09 plays one celebration in this order (D73, D91) — streak, daily goal,
+then lesson or Practice completion. S16 uses the level or course cue. The road plays a sparkle
+when the next level appears. Confirmed social events use the friend and group cues.
+
+Sound effects can be turned off in Settings. Sounds respect silent mode, mix with other audio and
+never carry meaning alone. The phone uses a bundled WAV for background reminders. See
+`assets/sounds/LICENSES.md` for the cue list and commercial use.
 
 ## Haptics
 

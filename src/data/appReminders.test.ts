@@ -85,6 +85,18 @@ describe('reminders in the app (R21)', () => {
     expect(mockPhone.notes()).toEqual([]);
   });
 
+  it('R21, D91: muting and unmuting replaces all scheduled sounds without duplicate reminders', async () => {
+    stop = startReminders();
+    await flush();
+    expect(mockPhone.notes().map((n) => n.sound)).toEqual(Array(7).fill(true));
+    useSettings.getState().setSoundEffects(false);
+    await flush();
+    expect(mockPhone.notes().map((n) => n.sound)).toEqual(Array(7).fill(false));
+    useSettings.getState().setSoundEffects(true);
+    await flush();
+    expect(mockPhone.notes().map((n) => n.sound)).toEqual(Array(7).fill(true));
+  });
+
   it('R1, R21: the reminder text follows the app language', async () => {
     stop = startReminders();
     await flush();

@@ -10,6 +10,9 @@ mark an item `[x]` with its commit hash once fixed.
   `src/domain/streak.test.ts:241` ("replaying 2,000 days takes under 5 ms") measured 11.7 ms
   during one full `npm run verify` on David's PC and passes alone. A flaky check can block verify.
   Fix: take the median of several runs, or run the timing check in its own Jest project.
+  Seen again Dec 20, 2026 (reminder-sound guard), together with
+  `src/features/lesson/LessonPlayer.test.tsx:239` (R14 bundled-lesson scan, en and hy), which
+  also timed out under full-suite load and passes alone. Fix: give that scan a longer timeout.
 
 - [ ] **Review the [whole-app audit](audit.md)** (Dec 18, 2026). The report groups the findings,
   file and line references, impact, fixes and regression checks in one place. Finding 31 still

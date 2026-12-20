@@ -5,6 +5,7 @@ import QRCode from 'react-native-qrcode-svg';
 
 import type { FoundUser, Invite } from '@/api/friendsApi';
 import { inviteUrl } from '@/domain/inviteLink.ts';
+import { moments } from '@/lib/moments';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { IconButton } from '@/ui/IconButton';
@@ -110,8 +111,9 @@ export function AddFriendScreen({ deps, domain, onBack }: AddFriendScreenProps) 
     setFindError(null);
     const reply = await withSession(() => deps.api.sendRequest(user.userId), deps.refresh);
     setFindBusy(false);
-    if (reply.ok) setFound({ state: 'sent', user, status: reply.value });
-    else setFindError(reply.error);
+    if (!reply.ok) return setFindError(reply.error);
+    if (reply.value === 'accepted') moments.friend();
+    setFound({ state: 'sent', user, status: reply.value });
   };
 
   const until = invite

@@ -1,7 +1,9 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, useWindowDimensions, type HostInstance } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
+
+import { moments } from '@/lib/moments';
 
 import { Button, type ButtonProps } from './Button';
 import { Hero, type HeroMood } from './hero/Hero';
@@ -77,7 +79,12 @@ export function HeroSheet({
   const titleRef = useRef<HostInstance>(null);
   const { tone, color, mood } = variants[variant];
   const feedback = variant === 'correct' || variant === 'wrong';
-  const { onRequestClose } = props;
+  const { onRequestClose, visible } = props;
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (visible && !wasOpen.current && !feedback && variant !== 'celebration') moments.sheetOpen();
+    wasOpen.current = visible;
+  }, [visible, feedback, variant]);
   const available = Math.min(width, sizes.contentMaxWidth) - 2 * spacing.l - sizes.touchTarget;
   const beside = available >= sizes.hero.m + spacing.s + sizes.feedbackTextMin * fontScale;
   const destructive = secondary?.destructive;

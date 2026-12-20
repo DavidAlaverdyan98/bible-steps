@@ -13,6 +13,7 @@ const input = (overrides: Partial<ReminderInput> = {}): ReminderInput => ({
   timeZone: 'Asia/Yerevan',
   settings: { enabled: true, time: '19:00' },
   studiedToday: false,
+  sound: true,
   text: (date) => ({ title: 'Bible Steps', body: `line for ${date}` }),
   ...overrides,
 });
@@ -26,6 +27,7 @@ describe('rescheduleReminders', () => {
       id: `${REMINDER_PREFIX}2027-01-11`,
       at: new Date('2027-01-11T15:00:00Z'),
       title: 'Bible Steps',
+      sound: true,
       body: 'line for 2027-01-11',
     });
     expect(notes.filter((n) => n.id.endsWith('2027-01-11'))).toHaveLength(1);

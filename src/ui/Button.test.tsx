@@ -1,5 +1,6 @@
 import { render, screen, userEvent } from '@testing-library/react-native';
 
+import { moments } from '@/lib/moments';
 import { Button } from './Button';
 
 describe('Button', () => {
@@ -8,6 +9,21 @@ describe('Button', () => {
     await render(<Button label="Check" onPress={onPress} />);
     await userEvent.press(screen.getByRole('button', { name: 'Check' }));
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('D91: only active main actions without dedicated feedback play the button cue', async () => {
+    const sound = jest.spyOn(moments, 'button');
+    try {
+      const view = await render(<Button label="Start" onPress={jest.fn()} />);
+      await userEvent.press(screen.getByRole('button', { name: 'Start' }));
+      await view.rerender(<Button label="Check" onPress={jest.fn()} pressSound={false} />);
+      await userEvent.press(screen.getByRole('button', { name: 'Check' }));
+      await view.rerender(<Button label="Start" onPress={jest.fn()} disabled />);
+      await userEvent.press(screen.getByRole('button', { name: 'Start' }));
+      expect(sound).toHaveBeenCalledTimes(1);
+    } finally {
+      sound.mockRestore();
+    }
   });
 
   it('does nothing and says so when disabled', async () => {

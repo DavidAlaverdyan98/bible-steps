@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { InviterPreview } from '@/api/friendsApi';
 import { DEFAULT_AVATAR_ID } from '@/domain/avatars.ts';
+import { moments } from '@/lib/moments';
 import { Avatar } from '@/ui/Avatar';
 import { HeroSheet } from '@/ui/HeroSheet';
 import { Text } from '@/ui/Text';
@@ -65,6 +66,7 @@ export function InviteLandingScreen({
     if (!deps || code === null) return;
     setState({ step: 'sending', inviter });
     const reply = await withSession(() => deps.api.openInvite(code), deps.refresh);
+    if (reply.ok && reply.value === 'accepted') moments.friend();
     setState(reply.ok ? { step: 'sent', inviter } : { step: 'error', error: reply.error, inviter });
   };
 

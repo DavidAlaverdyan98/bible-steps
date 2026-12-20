@@ -3,6 +3,7 @@ import { Dimensions, FlatList, View } from 'react-native';
 
 import { fakeCourse, fakeLesson } from '@/content/fixtures';
 import { CourseSchema, LessonSchema } from '@/content/schema';
+import { moments } from '@/lib/moments';
 import type { LessonWithState } from '@/state/selectors';
 
 import { useReducedMotion } from 'react-native-reanimated';
@@ -94,6 +95,7 @@ jest.mock('react-native-reanimated', () => ({
 
 it.each([true, false])('D67: reveal the next road once, reduced motion %s', async (reduced) => {
   jest.useFakeTimers();
+  const unlock = jest.spyOn(moments, 'unlock');
   jest.mocked(useReducedMotion).mockReturnValue(reduced);
   try {
     const path = (done: boolean) => (
@@ -124,8 +126,10 @@ it.each([true, false])('D67: reveal the next road once, reduced motion %s', asyn
     expect(screen.getAllByText('Level 3')).toHaveLength(1);
     await view.rerender(path(true));
     expect(useRoadReveal.getState().pending).toBeNull();
+    expect(unlock).toHaveBeenCalledTimes(1);
     await view.unmount();
   } finally {
+    unlock.mockRestore();
     jest.mocked(useReducedMotion).mockReturnValue(false);
     jest.useRealTimers();
   }

@@ -32,6 +32,7 @@ function input(): ReminderInput {
     now: now(),
     timeZone: deviceTimeZone(),
     settings: useSettings.getState().reminders,
+    sound: useSettings.getState().soundEffects,
     studiedToday: studiedToday(),
     text: (date) => ({
       title: i18n.t('reminders.title'),
@@ -47,8 +48,8 @@ function input(): ReminderInput {
  * whenever something that decides them changes: the reminder settings, the goal, the app language,
  * a finished lesson or Practice, or the server's numbers. Returns the function that stops it.
  */
-export function startReminders(): () => void {
-  setUpNotifications();
+export function startReminders(onChallenge?: () => void): () => void {
+  setUpNotifications(onChallenge);
   const scheduler = createReminderScheduler(expoReminderPort, input, (result) => {
     if (!result.ok && result.error === 'failed') log.warn('Reminders could not be scheduled');
   });
@@ -57,7 +58,7 @@ export function startReminders(): () => void {
     void setChallengeChannel(i18n.t('push.channel')).catch(() =>
       log.warn('The challenge channel could not be set'),
     );
-    void setReminderChannel(i18n.t('reminders.channel'))
+    void setReminderChannel(i18n.t('reminders.channel'), i18n.t('reminders.silentChannel'))
       .catch(() => log.warn('The reminder channel could not be set'))
       .then(scheduler.run);
   };
@@ -67,6 +68,7 @@ export function startReminders(): () => void {
     useSettings.subscribe((s, before) => {
       if (
         s.reminders !== before.reminders ||
+        s.soundEffects !== before.soundEffects ||
         s.goalHistory !== before.goalHistory ||
         s.uiLanguage !== before.uiLanguage
       ) {

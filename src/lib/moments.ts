@@ -62,10 +62,16 @@ export function createMoments({ haptics, sounds, soundEnabled, random, later }: 
     later(haptics.light, CELEBRATION_SECOND_TAP_MS);
   };
   return {
+    button: () => play('button'),
+    sheetOpen: () => play('sheetOpen'),
+    unlock: () => play('unlock'),
+    friend: () => play('friend'),
+    challengeDone: () => play('challengeDone'),
+    reminder: () => play('reminder'),
     /** An option or tile was chosen. */
-    select(): MomentResult {
+    select(cue: 'tap' | 'match' | 'place' = 'tap'): MomentResult {
       haptics.selection();
-      play('tap');
+      play(cue);
       return { mood: 'idle', line: null, confetti: false };
     },
     /** A right answer: a small hop (happy). Cheer is kept for completions (HERO-SPEC). */
@@ -82,7 +88,7 @@ export function createMoments({ haptics, sounds, soundEnabled, random, later }: 
     /** A wrong pair in match pairs, cleared at once: a gentle tap, no line (graded at Check). */
     mismatch(): MomentResult {
       haptics.warning();
-      play('wrong');
+      play('mismatch');
       return { mood: 'idle', line: null, confetti: false };
     },
     lessonComplete(minutes: number, isPractice = false): MomentResult {
@@ -97,10 +103,10 @@ export function createMoments({ haptics, sounds, soundEnabled, random, later }: 
         confetti: true,
       };
     },
-    /** S09 when today's daily goal is just met: cheer + confetti + lesson-complete sound (D73). */
+    /** S09 when today's daily goal is just met: cheer, confetti and its own bell flourish (D91). */
     goalMet(): MomentResult {
       celebrate();
-      play('lessonComplete');
+      play('goalMet');
       return { mood: 'cheer', line: { key: pick(random, HERO_LINES.goalMet) }, confetti: true };
     },
     /** S09 on the first finished lesson/Practice of the day: streak sound + flame growth (D71, D73). */
@@ -126,7 +132,7 @@ export function createMoments({ haptics, sounds, soundEnabled, random, later }: 
     /** S16: the whole course; the one big celebration. */
     courseComplete(): MomentResult {
       celebrate();
-      play('levelComplete');
+      play('courseComplete');
       return {
         mood: 'cheer',
         line: { key: pick(random, HERO_LINES.courseComplete) },

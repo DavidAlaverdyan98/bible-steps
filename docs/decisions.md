@@ -728,7 +728,7 @@ sounds, a "Three in a row!" banner inside a lesson (nothing saved), cooperative 
 hearts or lives, gems, coins or a shop, leagues or rankings, and anything that punishes mistakes or
 compares people. Adding one of these needs a new decision.
 
-**D73 — Sound effects and celebration priority (Task 3.11)** · `CONFIRMED` (Dec 15, 2026, David)
+**D73 — Sound effects and celebration priority (Task 3.11, sound files and mapping updated by D91)** · `CONFIRMED` (Dec 15, 2026, David)
 - **Format:** six short `.mp3` files in `assets/sounds/` (`tap`, `correct`, `wrong`,
   `lesson-complete`, `streak`, `level-complete`), converted from Kenney's CC0 pack so the same
   files play on both iPhone (`AVPlayer` does not play `.ogg`) and Android (`ExoPlayer`).
@@ -780,6 +780,18 @@ All app pop-ups use the day and night HeroSheet design. S09, S16 and S22 use the
 inside their existing routes. Quiet sync and offline status stays inline. System dialogs stay native.
 Safe choices are primary. Only a final destructive action gets a red tint. Slide up in 180 ms
 with ease-out, down in 120 ms, instantly with reduced motion. Input never waits for motion.
+
+**D91 — Lamp sounds and reminder delivery (D37, D66, D73, D79, D90)** · `CONFIRMED` (Dec 20, 2026, David)
+- Replace D73's six Kenney clips with the 17 original cues in `assets/sounds/`. Production and
+  commercial use are documented in `assets/sounds/LICENSES.md`. Keep the silent switch, mixing,
+  Sound effects setting and celebration priority. Goal and course completion have distinct sounds.
+- A pair, placement, main action and panel opening have their own cues. Feedback and celebrations
+  take precedence over the panel. The new level sounds once when revealed on the road.
+- Friend acceptance, a friend joining the creator's challenge and a group reaching its target use
+  in-app cues on confirmed changes. Keep D79's challenge notification delivery and mute setting.
+- Bundle `reminder.wav` for background reminders and bump the app version to `1.1.1` (D90).
+  In the foreground the app plays the reminder once. Turning Sound effects off reschedules
+  reminders silently. On Android use separate audible and silent channels.
 
 ## Open decisions for David
 

@@ -17,7 +17,7 @@ export type OrderEventsExerciseProps = {
   checked: boolean;
   /** The answer once every item is placed, otherwise null. */
   onAnswer: (response: Response | null) => void;
-  onSelect: () => void;
+  onSelect: (cue?: 'place') => void;
 };
 
 /** Put events in order (S07): tap items to build the sequence; tap a placed one to take it back. */
@@ -33,7 +33,7 @@ export function OrderEventsExercise({
   const count = exercise.items.length;
   const update = (next: readonly number[]) => {
     setPlaced(next);
-    onSelect();
+    onSelect(next.length > placed.length ? 'place' : undefined);
     onAnswer(orderResponse(next, count));
   };
   const bank = order.filter((i) => !placed.includes(i));

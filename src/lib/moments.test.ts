@@ -71,7 +71,7 @@ describe('moments', () => {
     expect(sounds.play).toHaveBeenCalledWith('correct');
   });
 
-  it('D37: a wrong answer is "oops" with a gentle warning and wrong sound, never sad', () => {
+  it('D37: a wrong answer is "oops" with a gentle warning and muted knock, never sad', () => {
     const { haptics, sounds, moments } = setup(0.99);
     expect(moments.wrong()).toEqual({
       mood: 'oops',
@@ -82,11 +82,11 @@ describe('moments', () => {
     expect(sounds.play).toHaveBeenCalledWith('wrong');
   });
 
-  it('D37: a wrong pair in match pairs is a gentle warning and wrong sound; hero waits for Check', () => {
+  it('D37: a wrong pair in match pairs is a gentle warning and muted knock; hero waits for Check', () => {
     const { haptics, sounds, moments } = setup();
     expect(moments.mismatch()).toEqual({ mood: 'idle', line: null, confetti: false });
     expect(haptics.warning).toHaveBeenCalledTimes(1);
-    expect(sounds.play).toHaveBeenCalledWith('wrong');
+    expect(sounds.play).toHaveBeenCalledWith('mismatch');
   });
 
   it('D37: lesson complete celebrates with confetti, minutes, success pattern and sound', () => {
@@ -112,14 +112,14 @@ describe('moments', () => {
     });
   });
 
-  it('D36, D37, D71, D73: goal met uses lesson-complete; streak uses streak; level/course use level-complete', () => {
+  it('D36, D37, D71, D73: D91: goal, streak, level and course each get their own sound', () => {
     const { sounds, moments } = setup();
     expect(moments.goalMet()).toEqual({
       mood: 'cheer',
       line: { key: 'hero.goalMet.1' },
       confetti: true,
     });
-    expect(sounds.play).toHaveBeenLastCalledWith('lessonComplete');
+    expect(sounds.play).toHaveBeenLastCalledWith('goalMet');
 
     expect(moments.streakExtended()).toEqual({
       mood: 'cheer',
@@ -141,7 +141,42 @@ describe('moments', () => {
       line: { key: 'hero.courseComplete.1' },
       confetti: true,
     });
-    expect(sounds.play).toHaveBeenLastCalledWith('levelComplete');
+    expect(sounds.play).toHaveBeenLastCalledWith('courseComplete');
+    expect(sounds.play).toHaveBeenCalledTimes(4);
+  });
+
+  it('D91: small actions and social events respect the switch and use distinct cues', () => {
+    const { moments, sounds, setSoundEnabled } = setup();
+    const trigger = () => {
+      moments.button();
+      moments.select('match');
+      moments.select('place');
+      moments.sheetOpen();
+      moments.unlock();
+      moments.friend();
+      moments.challengeDone();
+      moments.reminder();
+      moments.mismatch();
+      moments.goalMet();
+      moments.courseComplete();
+    };
+    trigger();
+    expect(sounds.play.mock.calls.flat()).toEqual([
+      'button',
+      'match',
+      'place',
+      'sheetOpen',
+      'unlock',
+      'friend',
+      'challengeDone',
+      'reminder',
+      'mismatch',
+      'goalMet',
+      'courseComplete',
+    ]);
+    setSoundEnabled(false);
+    trigger();
+    expect(sounds.play).toHaveBeenCalledTimes(11);
   });
 
   it('D37: turning Sound effects off silences every sound while keeping haptics', () => {

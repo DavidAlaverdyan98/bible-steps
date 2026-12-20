@@ -80,7 +80,7 @@ function FillGapBody({
       selected={selected}
       checked={checked}
       onSelect={(index) => {
-        moments.select();
+        moments.select('place');
         setSelected(index);
         onAnswer({ type: 'fill_gap', choice: index });
       }}
@@ -127,7 +127,7 @@ export function ExerciseSamples() {
           <MatchPairsExercise
             {...p}
             exercise={pairs}
-            onSelect={() => moments.select()}
+            onSelect={moments.select}
             onMismatch={() => moments.mismatch()}
           />
         )}
@@ -136,9 +136,7 @@ export function ExerciseSamples() {
         key={`order-${events.prompt}`}
         name="OrderEventsExercise"
         exercise={events}
-        body={(p) => (
-          <OrderEventsExercise {...p} exercise={events} onSelect={() => moments.select()} />
-        )}
+        body={(p) => <OrderEventsExercise {...p} exercise={events} onSelect={moments.select} />}
       />
       <Sample
         key={`gap-${gap.text}`}

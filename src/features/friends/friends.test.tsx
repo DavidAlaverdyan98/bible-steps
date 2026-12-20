@@ -6,6 +6,7 @@ import type { Friend, FriendRequest } from '@/api/friendsApi';
 import { fakeFriendsApi } from '@/api/testingFriends';
 import { memoryKeyValue } from '@/data/keyValue';
 import { i18n } from '@/i18n';
+import { moments } from '@/lib/moments';
 import { ok } from '@/lib/result';
 
 import { AddFriendScreen } from './AddFriendScreen';
@@ -96,6 +97,7 @@ describe('S19 Friends', () => {
   });
 
   it('R34: accepting a request makes a friend; cancelling an outgoing one sends cancel', async () => {
+    const friend = jest.spyOn(moments, 'friend');
     const { fake } = await show({ requests: [ANNA, ARAM] });
     await fireEvent.press(screen.getByRole('button', { name: 'Accept the request from anna.m' }));
     await waitFor(() => expect(screen.getByText('anna.m')).toBeOnTheScreen());
@@ -105,6 +107,8 @@ describe('S19 Friends', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Cancel your request to aram' }));
     await waitFor(() => expect(screen.queryByText('aram')).toBeNull());
     expect(fake.calls).toContainEqual({ method: 'cancel_request', args: ['r-aram'] });
+    expect(friend).toHaveBeenCalledTimes(1);
+    friend.mockRestore();
   });
 
   it('R34: with no one yet, the empty state explains invites and offers Add friend', async () => {

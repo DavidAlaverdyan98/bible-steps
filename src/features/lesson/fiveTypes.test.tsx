@@ -76,6 +76,29 @@ describe('a lesson with all five exercise types (R15)', () => {
     },
   );
 
+  it('R15, D91: right pairs chime and placements click, including the gap', async () => {
+    const select = jest.spyOn(quietMoments, 'select');
+    try {
+      for (const exercise of await play()) await answerRight(exercise);
+      expect(select.mock.calls.map(([cue]) => cue ?? 'tap')).toEqual([
+        'tap',
+        'tap',
+        'tap',
+        'match',
+        'tap',
+        'match',
+        'tap',
+        'match',
+        'place',
+        'place',
+        'place',
+        'place',
+      ]);
+    } finally {
+      select.mockRestore();
+    }
+  });
+
   it('R15, D26: a wrong pair and a wrong order are graded wrong, show the right answer and come back', async () => {
     jest.useFakeTimers();
     const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');

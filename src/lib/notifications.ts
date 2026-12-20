@@ -2,6 +2,7 @@
    exact-alarm permission, a few minutes late is fine (D66). Challenge notifications (R40, D79) are
    pushed by the server through Expo to this phone's Expo push token. */
 
+import * as Application from 'expo-application';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
@@ -12,34 +13,81 @@ import { Platform } from 'react-native';
 import type { ReminderPort } from '@/data/reminderSync';
 import { CHALLENGE_CHANNEL } from '@/domain/push.ts';
 import { log } from '@/lib/log';
+import { moments } from '@/lib/moments';
 
-/** Android channel for reminders (users can tune it in the phone's settings). */
-export const REMINDER_CHANNEL = 'reminders';
+// Android cannot replace the sound of an existing channel, including the original 'reminders'.
+export const REMINDER_CHANNEL = 'reminders-lamp';
+export const SILENT_REMINDER_CHANNEL = 'reminders-silent';
+/** The original channel, with the phone's default sound: used by builds without the WAV. */
+export const DEFAULT_SOUND_REMINDER_CHANNEL = 'reminders';
+const REMINDER_SOUND = 'reminder.wav';
+
+/** The first native app version that bundles `reminder.wav` (D90, D91). */
+const REMINDER_SOUND_SINCE = [1, 1, 1] as const;
+
+/**
+ * True if a native app of this version bundles `reminder.wav`. Older builds (and unknown versions)
+ * get the default sound, so expo-notifications never looks for a file the app doesn't have.
+ */
+export function bundlesReminderSound(nativeVersion: string | null): boolean {
+  if (!nativeVersion) return false;
+  const parts = nativeVersion.split('.').map((p) => Number.parseInt(p, 10));
+  for (const [i, min] of REMINDER_SOUND_SINCE.entries()) {
+    const part = parts[i] ?? 0;
+    if (Number.isNaN(part)) return false;
+    if (part !== min) return part > min;
+  }
+  return true;
+}
+
+function hasReminderSound(): boolean {
+  return bundlesReminderSound(Application.nativeApplicationVersion);
+}
 
 const REMINDER_KIND = 'reminder';
 
 const CHALLENGE_KIND = 'challenge';
 
-/** Shown while the app is open, too (silent: no sound, no badge). */
-export function setUpNotifications(): void {
+/** In the foreground the app plays the cue once. The OS handles background delivery. */
+export function setUpNotifications(onChallenge?: () => void): void {
   Notifications.setNotificationHandler({
-    handleNotification: () =>
-      Promise.resolve({
+    handleNotification: ({ request }) => {
+      const kind = request.content.data?.kind;
+      if (kind === REMINDER_KIND) moments.reminder();
+      // The push carries no event subtype. Refresh once and let confirmed changes pick the cue.
+      if (kind === CHALLENGE_KIND) onChallenge?.();
+      return Promise.resolve({
         shouldShowBanner: true,
         shouldShowList: true,
         shouldPlaySound: false,
         shouldSetBadge: false,
-      }),
+      });
+    },
   });
 }
 
 /** The Android channel, named in the app's language; calling it again renames it. */
-export async function setReminderChannel(name: string): Promise<void> {
+export async function setReminderChannel(name: string, silentName: string): Promise<void> {
   if (Platform.OS !== 'android') return;
-  await Notifications.setNotificationChannelAsync(REMINDER_CHANNEL, {
-    name,
-    importance: AndroidImportance.DEFAULT,
-  });
+  // A channel keeps its first sound, so 'reminders-lamp' is only made once the WAV is bundled.
+  const audible = hasReminderSound()
+    ? Notifications.setNotificationChannelAsync(REMINDER_CHANNEL, {
+        name,
+        importance: AndroidImportance.DEFAULT,
+        sound: REMINDER_SOUND,
+      })
+    : Notifications.setNotificationChannelAsync(DEFAULT_SOUND_REMINDER_CHANNEL, {
+        name,
+        importance: AndroidImportance.DEFAULT,
+      });
+  await Promise.all([
+    audible,
+    Notifications.setNotificationChannelAsync(SILENT_REMINDER_CHANNEL, {
+      name: silentName,
+      importance: AndroidImportance.LOW,
+      sound: null,
+    }),
+  ]);
 }
 
 /** The challenge channel, named in the app's language. */
@@ -106,14 +154,22 @@ export const expoReminderPort: ReminderPort = {
   scheduledIds: async () =>
     (await Notifications.getAllScheduledNotificationsAsync()).map((n) => n.identifier),
   cancel: (id) => Notifications.cancelScheduledNotificationAsync(id),
-  schedule: async ({ id, at, title, body }) => {
+  schedule: async ({ id, at, title, body, sound }) => {
+    const custom = hasReminderSound();
+    const audibleChannel = custom ? REMINDER_CHANNEL : DEFAULT_SOUND_REMINDER_CHANNEL;
     await Notifications.scheduleNotificationAsync({
       identifier: id,
-      content: { title, body, data: { kind: REMINDER_KIND } },
+      content: {
+        title,
+        body,
+        // true is the phone's default sound.
+        sound: sound ? (custom ? REMINDER_SOUND : true) : false,
+        data: { kind: REMINDER_KIND },
+      },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
         date: at,
-        channelId: REMINDER_CHANNEL,
+        channelId: sound ? audibleChannel : SILENT_REMINDER_CHANNEL,
       },
     });
   },

@@ -21,6 +21,7 @@ function fakeBackend() {
     const player: jest.Mocked<SoundPlayer> = {
       seekTo: jest.fn((_seconds: number) => Promise.resolve()),
       play: jest.fn(),
+      pause: jest.fn(),
       remove: jest.fn(),
     };
     players.set(source, player);
@@ -62,6 +63,38 @@ describe('sounds', () => {
     expect(correct?.play).toHaveBeenCalledTimes(2);
   });
 
+  it('D91: all 17 cues load, a new cue stops the old one and stale seeks stay silent', async () => {
+    const { backend, players } = fakeBackend();
+    const bank = createSoundBank(backend, fakeSources);
+    bank.play('button');
+    bank.play('correct');
+    await flush();
+    expect(players.size).toBe(17);
+    expect(players.get(fakeSources.button)?.play).not.toHaveBeenCalled();
+    expect(players.get(fakeSources.correct)?.play).toHaveBeenCalledTimes(1);
+    bank.play('levelComplete');
+    expect(players.get(fakeSources.correct)?.pause).toHaveBeenCalledTimes(1);
+    bank.stop();
+    await flush();
+    expect(players.get(fakeSources.levelComplete)?.play).not.toHaveBeenCalled();
+  });
+
+  it('D91: ordinary buttons and panels cannot interrupt a celebration', async () => {
+    const { backend, players } = fakeBackend();
+    const bank = createSoundBank(backend, fakeSources);
+    bank.play('courseComplete');
+    await flush();
+    const celebration = players.get(fakeSources.courseComplete);
+    if (!celebration) throw new Error('Missing course player');
+    Object.defineProperty(celebration, 'playing', { value: true });
+    bank.play('button');
+    bank.play('sheetOpen');
+    await flush();
+    expect(celebration.pause).not.toHaveBeenCalled();
+    expect(players.get(fakeSources.button)?.play).not.toHaveBeenCalled();
+    expect(players.get(fakeSources.sheetOpen)?.play).not.toHaveBeenCalled();
+  });
+
   it('fails quietly when audio mode, player creation or playback throws', async () => {
     const backend: SoundBackend = {
       setAudioMode: () => Promise.reject(new Error('no audio')),
@@ -69,6 +102,7 @@ describe('sounds', () => {
         if (source === fakeSources.tap) throw new Error('bad file');
         return {
           seekTo: () => Promise.reject(new Error('seek failed')),
+          pause: jest.fn(),
           play: () => {
             throw new Error('play failed');
           },

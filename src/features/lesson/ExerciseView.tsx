@@ -27,7 +27,7 @@ export type ExerciseViewProps = {
   stage: Extract<PlayerStage, { name: 'exercise' }>;
   progress: { done: number; total: number };
   courseId?: CourseColorId;
-  onSelect: () => void;
+  onSelect: (cue?: 'match' | 'place') => void;
   onMismatch: () => void;
   onCheck: (response: Response) => void;
   onContinue: () => void;
@@ -71,7 +71,7 @@ export function ExerciseView({
     : built;
   const choose = (index: number) => {
     setSelected(index);
-    onSelect();
+    onSelect(exercise.type === 'fill_gap' ? 'place' : undefined);
   };
   // D70: Continue → this exercise on screen (each exercise is a new ExerciseView).
   useEffect(() => afterPaint(() => speed.exerciseShown()), []);
@@ -135,6 +135,7 @@ export function ExerciseView({
         footer={
           <Button
             label={t('common.check')}
+            pressSound={false}
             disabled={response === null || checked}
             onPress={() => {
               if (response !== null) onCheck(response);

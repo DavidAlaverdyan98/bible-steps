@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'react-native-reanimated';
 import { create } from 'zustand';
 
+import { moments } from '@/lib/moments';
 import { useHeroActive } from '@/ui/hero/useHeroActive';
 import { motion } from '@/ui/tokens';
 import type { RoadRow } from './roadRows';
@@ -23,6 +24,8 @@ export function useRevealRows(courseId: string | undefined, rows: RoadRow[]) {
   useEffect(() => {
     if (!pending || !active || pending.courseId !== courseId || boundary < 0) return;
     const reveal = () => {
+      if (useRoadReveal.getState().pending !== pending) return;
+      if (boundary > 0) moments.unlock();
       setRevealing(pending);
       useRoadReveal.setState({ pending: null });
     };

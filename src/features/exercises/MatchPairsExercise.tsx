@@ -16,7 +16,7 @@ export type MatchPairsExerciseProps = {
   checked: boolean;
   /** The answer once every pair is matched, otherwise null. */
   onAnswer: (response: Response | null) => void;
-  onSelect: () => void;
+  onSelect: (cue?: 'match') => void;
   /** A wrong pair was tried (a gentle haptic, D36). */
   onMismatch: () => void;
 };
@@ -59,7 +59,7 @@ export function MatchPairsExercise({
       onMismatch();
       AccessibilityInfo.announceForAccessibility(t('lesson.notAPair'));
     } else {
-      onSelect();
+      onSelect('match');
     }
     onAnswer(matchResponse(next));
   };

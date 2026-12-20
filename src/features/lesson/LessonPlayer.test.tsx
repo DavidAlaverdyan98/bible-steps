@@ -178,23 +178,25 @@ describe('LessonPlayer', () => {
 
     // 1st lesson today (0 -> 4 min, streak 0 -> 1): streakExtended plays `streak` once.
     await finishOnce();
-    expect(played.filter((s) => s === 'streak' || s === 'lessonComplete')).toEqual(['streak']);
+    expect(
+      played.filter((s) => s === 'streak' || s === 'goalMet' || s === 'lessonComplete'),
+    ).toEqual(['streak']);
     expect(screen.getByText('Another day on the path!')).toBeOnTheScreen();
     await screen.unmount();
 
     // 2nd lesson today (4 -> 8 min, goal 10 unmet, streak already 1): lessonComplete.
     await finishOnce();
-    expect(played.filter((s) => s === 'streak' || s === 'lessonComplete')).toEqual([
-      'lessonComplete',
-    ]);
+    expect(
+      played.filter((s) => s === 'streak' || s === 'goalMet' || s === 'lessonComplete'),
+    ).toEqual(['lessonComplete']);
     expect(screen.getByText('Great work. 4 minutes well spent.')).toBeOnTheScreen();
     await screen.unmount();
 
-    // 3rd lesson today (8 -> 12 min >= 10): goalMet cheers + plays `lessonComplete` once.
+    // 3rd lesson today (8 -> 12 min >= 10): goalMet cheers + plays its own cue once (D91).
     await finishOnce();
-    expect(played.filter((s) => s === 'streak' || s === 'lessonComplete')).toEqual([
-      'lessonComplete',
-    ]);
+    expect(
+      played.filter((s) => s === 'streak' || s === 'goalMet' || s === 'lessonComplete'),
+    ).toEqual(['goalMet']);
     expect(screen.getByText('Goal met. See you tomorrow!')).toBeOnTheScreen();
   });
 

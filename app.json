@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bible Steps",
     "slug": "bible-steps",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "runtimeVersion": {
       "policy": "appVersion"
     },
@@ -48,6 +48,7 @@
         "expo-notifications",
         {
           "icon": "./assets/images/notification-icon.png",
+          "sounds": ["./assets/sounds/reminder.wav"],
           "color": "#1C7ED6"
         }
       ],

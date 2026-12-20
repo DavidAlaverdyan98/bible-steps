@@ -7,8 +7,9 @@ import { useEffect } from 'react';
 import '@/config/env';
 import { startPacks } from '@/data/appPacks';
 import { startReminders } from '@/data/appReminders';
-import { accountDeps, startSyncTriggers } from '@/features/account/appAccount';
+import { accountDeps, startSyncTriggers, syncAccount } from '@/features/account/appAccount';
 import { checkAccountAtStart, followProfileChanges } from '@/features/account/upkeep';
+import { followSocialSounds } from '@/features/friends/socialSounds';
 import { followAccountForFriends } from '@/features/friends/appFriends';
 import { appPushDeps, followSignInForPush } from '@/features/push/appPush';
 import { refreshPushToken } from '@/features/push/pushFlow';
@@ -18,7 +19,8 @@ import { initI18n } from '@/i18n';
 import { useHydrated } from '@/state/hydration';
 import { followSavedLanguage } from '@/state/language';
 import { useNotificationTaps } from '@/lib/notifications';
-import { prepareSounds } from '@/lib/sounds';
+import { useSettings } from '@/state/settings';
+import { prepareSounds, stopSounds } from '@/lib/sounds';
 import { useAppFonts } from '@/ui/fonts';
 import { SheetHost } from '@/ui/SheetHost';
 import { useTheme } from '@/ui/theme';
@@ -38,9 +40,13 @@ export default function RootLayout() {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
 
-  // D37: load the six short sound effects once, after startup has painted.
+  // D37: load the sound effects once, after startup has painted.
   useEffect(() => {
-    if (ready) prepareSounds();
+    if (!ready) return;
+    prepareSounds();
+    return useSettings.subscribe((s, before) => {
+      if (before.soundEffects && !s.soundEffects) stopSounds();
+    });
   }, [ready]);
 
   // R22, R24: downloaded lesson packs, with or without an account.
@@ -48,7 +54,13 @@ export default function RootLayout() {
 
   // R21: gentle reminders, kept in step with the goal and the settings; a tap opens Home.
   // R40: a tapped challenge notification opens that challenge.
-  useEffect(() => (ready ? startReminders() : undefined), [ready]);
+  useEffect(() => {
+    if (!ready) return;
+    return startReminders(() => {
+      const deps = accountDeps();
+      if (deps) void syncAccount(deps);
+    });
+  }, [ready]);
   useNotificationTaps();
 
   // Signed in: check the session and the terms version, send what waits, follow goal changes,
@@ -66,12 +78,14 @@ export default function RootLayout() {
     const stopSync = startSyncTriggers(deps);
     // Another account, or none: forget the friends list and the saved invite (D59, D77).
     const stopFriends = followAccountForFriends();
+    const stopSocialSounds = followSocialSounds();
     const stopPush = followSignInForPush();
     return () => {
       stopProfile();
       stopCourses();
       stopSync();
       stopFriends();
+      stopSocialSounds();
       stopPush();
     };
   }, [ready]);

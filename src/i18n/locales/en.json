@@ -439,6 +439,7 @@
   "reminders": {
     "title": "Bible Steps",
     "channel": "Reminders",
+    "silentChannel": "Silent reminders",
     "lines": {
       "0": "A few minutes with the Bible today?",
       "1": "Your next step is ready whenever you are.",
