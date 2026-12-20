@@ -8,6 +8,8 @@ import { useProgress } from '@/state/progress';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 import { fakeResult } from '@/state/testing';
 
+import { SheetHost } from '@/ui/SheetHost';
+
 import { choiceOf, isChoice } from '../exercises/choice';
 import { LessonPlayer, LessonUnavailable } from './LessonPlayer';
 import { allText, fakeEntry, quietMoments } from './testing';
@@ -49,6 +51,34 @@ describe('LessonPlayer', () => {
     useSettings.setState(DEFAULT_SETTINGS);
     useAccount.setState({ ...SIGNED_OUT });
   });
+
+  it.each([
+    ['Beta', 'Continue'],
+    ['Alpha', 'Got it'],
+  ] as const)(
+    'D88: %s feedback and the next answer work before animation timers run',
+    async (option, action) => {
+      jest.useFakeTimers();
+      try {
+        await render(
+          <SheetHost>
+            <LessonPlayer
+              entry={fakeEntry()}
+              onExit={jest.fn()}
+              random={() => 0}
+              moments={quietMoments}
+            />
+          </SheetHost>,
+        );
+        await press('Start');
+        await answerWith(option, action);
+        await pick('True');
+        expect(screen.getByRole('button', { name: 'Check' })).toBeEnabled();
+      } finally {
+        jest.useRealTimers();
+      }
+    },
+  );
 
   it('R15, R16, D26: one wrong answer comes back at the end; exactly one result is saved', async () => {
     await play();

@@ -11,6 +11,8 @@ import { useServer } from '@/state/server';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 import { fakeResult } from '@/state/testing';
 
+import { SheetHost } from '@/ui/SheetHost';
+
 import { HomeScreen } from '../home/HomeScreen';
 import { quietMoments } from '../lesson/testing';
 import { PracticeScreen } from './PracticeScreen';
@@ -102,6 +104,40 @@ describe('Practice (S15)', () => {
     wrongOn('2027-01-11');
     await home();
     expect(screen.getByRole('button', { name: 'Practice · 1 due' })).toBeTruthy();
+  });
+
+  it('D88: Practice accepts the next choice while feedback exits', async () => {
+    jest.useFakeTimers();
+    try {
+      const ids = lesson.exercises
+        .filter(
+          (e) => e.type === 'multiple_choice' || e.type === 'true_false' || e.type === 'fill_gap',
+        )
+        .map((e) => e.id);
+      useProgress.setState({
+        results: [
+          fakeResult({
+            lessonId: lesson.id,
+            localDate: localDate('2027-01-11'),
+            finishedAt: '2027-01-11T08:04:00.000Z',
+            wrongExerciseIds: ids,
+          }),
+        ],
+      });
+      await render(
+        <SheetHost>
+          <PracticeScreen onExit={jest.fn()} random={() => 0} moments={quietMoments} />
+        </SheetHost>,
+      );
+      const choose = () => fireEvent.press(screen.getAllByRole('radio')[0]!);
+      await choose();
+      await tap('Check');
+      await tap(/^(Continue|Got it)$/);
+      await choose();
+      expect(screen.getByRole('button', { name: 'Check' })).toBeEnabled();
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('R20: a removed course has nothing due', async () => {
