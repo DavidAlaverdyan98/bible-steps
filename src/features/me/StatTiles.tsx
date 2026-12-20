@@ -6,14 +6,16 @@ import type { MeTotals } from '@/state/me';
 import { useContentLanguage } from '@/state/selectors';
 import { SceneCard } from '@/ui/SceneCard';
 import { Text } from '@/ui/Text';
-import { sizes, spacing } from '@/ui/tokens';
+import { spacing } from '@/ui/tokens';
 
 function Tile({ value, word, label }: { value: string; word: string; label: string }) {
   return (
     <View style={styles.tile} accessible accessibilityRole="text" accessibilityLabel={label}>
-      <SceneCard style={styles.face}>
-        <Text variant="heading">{value}</Text>
-        <Text variant="caption" color="textMuted">
+      <SceneCard stretch style={styles.face}>
+        <Text variant="heading" numberOfLines={1} adjustsFontSizeToFit>
+          {value}
+        </Text>
+        <Text variant="caption" color="textMuted" numberOfLines={2} adjustsFontSizeToFit>
           {word}
         </Text>
       </SceneCard>
@@ -52,8 +54,7 @@ export function StatTiles({ totals }: { totals: MeTotals }) {
 }
 
 const styles = StyleSheet.create({
-  // Three across; at large text sizes they wrap instead of cutting the words.
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.m },
-  tile: { flexGrow: 1, flexBasis: '28%', minWidth: sizes.touchTarget * 2 },
-  face: { gap: spacing.xs / 2, padding: spacing.m },
+  row: { flexDirection: 'row', flexWrap: 'nowrap', alignItems: 'stretch', gap: spacing.s },
+  tile: { flex: 1, minWidth: 0 },
+  face: { gap: spacing.xs / 2, paddingVertical: spacing.m, paddingHorizontal: spacing.s },
 });

@@ -8,20 +8,30 @@ import { borderWidth, edgeDepth, radius, spacing } from './tokens';
 export function SceneCard({
   children,
   style,
+  stretch = false,
 }: {
   children: ReactNode;
+  /** Fill the height of the tallest sibling in a row of tiles. */
+  stretch?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   const c = useRoadColors();
   return (
-    <View style={styles.outer}>
+    <View style={[styles.outer, stretch && styles.stretch]}>
       <View
         style={[
           StyleSheet.absoluteFill,
           { top: edgeDepth, backgroundColor: c.pillEdge, borderRadius: radius.m },
         ]}
       />
-      <View style={[styles.face, { backgroundColor: c.panel, borderColor: c.border }, style]}>
+      <View
+        style={[
+          styles.face,
+          stretch && styles.stretch,
+          { backgroundColor: c.panel, borderColor: c.border },
+          style,
+        ]}
+      >
         {children}
       </View>
     </View>
@@ -29,6 +39,7 @@ export function SceneCard({
 }
 
 const styles = StyleSheet.create({
+  stretch: { flexGrow: 1 },
   outer: { paddingBottom: edgeDepth },
   face: {
     borderRadius: radius.m,

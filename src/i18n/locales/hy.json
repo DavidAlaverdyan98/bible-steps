@@ -321,7 +321,7 @@
     "statMinutes_one": "րոպե",
     "statMinutes_other": "րոպե",
     "statMinutesWord": "րոպե",
-    "statBest": "ամենաերկար շարք",
+    "statBest": "լավագույն շարք",
     "statLessonsLabel_one": "Անցած է {{count, number}} դաս",
     "statLessonsLabel_other": "Անցած է {{count, number}} դաս",
     "statMinutesLabel_one": "Սովորել եմ {{count, number}} րոպե",

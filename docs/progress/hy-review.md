@@ -113,7 +113,7 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `me.remindersOff` | Անջատված է | Off | new | to check |
 | `me.settings` | Կարգավորումներ | Settings | new | to check |
 | `me.soundEffects` | Ձայնային էֆեկտներ | Sound effects | new | to check |
-| `me.statBest` | ամենաերկար շարք | best streak | new | to check |
+| `me.statBest` | լավագույն շարք | best streak | new | to check |
 | `me.statBestLabel_one` | Ամենաերկար շարքը՝ {{count, number}} օր | Best streak: {{count, number}} day | new | to check |
 | `me.statBestLabel_other` | Ամենաերկար շարքը՝ {{count, number}} օր | Best streak: {{count, number}} days | new | to check |
 | `me.statLessonsLabel_one` | Անցած է {{count, number}} դաս | {{count, number}} lesson finished | new | to check |
