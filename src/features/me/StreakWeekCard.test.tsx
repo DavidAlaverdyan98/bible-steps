@@ -32,9 +32,11 @@ it.each([280, 320, 390, 768])(
     expect(days).toHaveLength(7);
     expect(days[0]).toHaveProp('accessibilityLabel', 'Երկուշաբթի՝ դաս է անցած');
     expect(days[6]).toHaveProp('accessibilityLabel', 'Կիրակի՝ այս շաբաթ, ավելի ուշ');
-    for (const day of days) {
+    const short = ['Երկ', 'Երք', 'Չրք', 'Հնգ', 'Ուր', 'Շբթ', 'Կիր'];
+    for (const [index, day] of days.entries()) {
       expect(day).toHaveStyle({ flex: 1, minWidth: 0 });
       const label = within(day).getByText(/^[Ա-և]+$/);
+      expect(label).toHaveTextContent(short[index]!, { exact: true });
       expect(label).toHaveStyle({ width: '100%' });
       expect(label).toHaveProp('numberOfLines', 1);
       expect(label).toHaveProp('adjustsFontSizeToFit', true);

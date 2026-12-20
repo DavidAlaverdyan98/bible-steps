@@ -154,13 +154,13 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `me.weekday.thu` | Հինգշաբթի | Thursday | new | to check |
 | `me.weekday.tue` | Երեքշաբթի | Tuesday | new | to check |
 | `me.weekday.wed` | Չորեքշաբթի | Wednesday | new | to check |
-| `me.weekdayShort.fri` | Ու | F | new | to check |
-| `me.weekdayShort.mon` | Եկ | M | new | to check |
-| `me.weekdayShort.sat` | Շբ | S | new | to check |
-| `me.weekdayShort.sun` | Կր | S | new | to check |
-| `me.weekdayShort.thu` | Հգ | T | new | to check |
-| `me.weekdayShort.tue` | Եք | T | new | to check |
-| `me.weekdayShort.wed` | Չք | W | new | to check |
+| `me.weekdayShort.fri` | Ուր | F | new | to check |
+| `me.weekdayShort.mon` | Երկ | M | new | to check |
+| `me.weekdayShort.sat` | Շբթ | S | new | to check |
+| `me.weekdayShort.sun` | Կիր | S | new | to check |
+| `me.weekdayShort.thu` | Հնգ | T | new | to check |
+| `me.weekdayShort.tue` | Երք | T | new | to check |
+| `me.weekdayShort.wed` | Չրք | W | new | to check |
 
 ## Sign up and account (S11, S13)
 
