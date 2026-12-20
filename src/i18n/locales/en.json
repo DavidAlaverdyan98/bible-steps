@@ -65,6 +65,7 @@
     }
   },
   "home": {
+    "chooseCourseLine": "Which course would you like to explore?",
     "devGallery": "Component gallery (development)",
     "morning": "Good morning",
     "afternoon": "Good afternoon",

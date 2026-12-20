@@ -5,8 +5,7 @@ import type { HostInstance } from 'react-native';
 import { getCourses } from '@/content/loader';
 import { useContentLanguage } from '@/state/selectors';
 import { Button } from '@/ui/Button';
-import { Sheet } from '@/ui/Sheet';
-import { Text } from '@/ui/Text';
+import { HeroSheet } from '@/ui/HeroSheet';
 
 export type CourseSwitcherProps = {
   visible: boolean;
@@ -34,22 +33,25 @@ export function CourseSwitcher({
   const titleOf = (id: string) =>
     (courses.ok ? courses.value.find((c) => c.id === id)?.title[lang] : undefined) ?? id;
   return (
-    <Sheet visible={visible} onRequestClose={onClose} focusRef={firstRef}>
-      <Text variant="heading" accessibilityRole="header">
-        {t('home.yourCourses')}
-      </Text>
+    <HeroSheet
+      visible={visible}
+      onRequestClose={onClose}
+      focusRef={firstRef}
+      title={t('home.yourCourses')}
+      line={t('home.chooseCourseLine')}
+    >
       {courseIds.map((id, i) => (
         <Button
           key={id}
           ref={i === 0 ? firstRef : undefined}
           label={titleOf(id)}
           spokenLabel={id === currentId ? t('home.current', { course: titleOf(id) }) : undefined}
-          variant={id === currentId ? 'primary' : 'secondary'}
+          variant={id === currentId ? 'safe' : 'secondary'}
           onPress={() => onChoose(id)}
           fullWidth
         />
       ))}
-      <Button label={t('home.allCourses')} variant="ghost" onPress={onAllCourses} fullWidth />
-    </Sheet>
+      <Button label={t('home.allCourses')} variant="secondary" onPress={onAllCourses} fullWidth />
+    </HeroSheet>
   );
 }
