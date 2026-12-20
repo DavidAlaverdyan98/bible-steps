@@ -4,6 +4,12 @@ Which document covers what, and when to read it. When two documents disagree:
 `docs/product.md` (the rules) and `docs/decisions.md` (how to read them) win over everything else,
 and the code is the truth for how something is built today.
 
+## The big picture
+
+| Doc | Covers | Read it |
+|---|---|---|
+| [overview.md](overview.md) | Documentation 2.0: status, what changed since 1.0, product, design, architecture, how we work, content plan, roadmap, open decisions and risks, maintenance | first, for orientation; where it differs, `decisions.md` wins |
+
 ## The rules
 
 | Doc | Covers | Read it |

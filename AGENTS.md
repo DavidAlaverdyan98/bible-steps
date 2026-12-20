@@ -11,12 +11,14 @@ Windows. Explain what you did in plain words.
 ## Read before any task
 
 1. The task you were given in `steps/NN-*.md`. Do only that task.
-2. `docs/product.md`: rules R1–R41. They are the source of truth.
-3. `docs/decisions.md`: how to read the rules where they leave room (D1…). Binding, whatever the status.
-4. Only the docs the task names: `docs/architecture.md`, `docs/screens.md`, `docs/design.md`,
+2. `docs/overview.md`: the big picture (status, what changed, how we work, the roadmap). Where it
+   differs from the decisions, the decisions win.
+3. `docs/product.md`: rules R1–R41. They are the source of truth.
+4. `docs/decisions.md`: how to read the rules where they leave room (D1…). Binding, whatever the status.
+5. Only the docs the task names: `docs/architecture.md`, `docs/screens.md`, `docs/design.md`,
    `docs/content-format.md`, `docs/curriculum.md`, `docs/privacy.md`, `docs/sharing.md`.
    `docs/README.md` says which doc covers what.
-5. For a screen, its picture in `docs/sketches/` if there is one. It shows layout and content; the look
+6. For a screen, its picture in `docs/sketches/` if there is one. It shows layout and content; the look
    (colours, type, components) comes from `docs/design.md`.
 
 If neither the rules nor the decisions answer a question, stop and ask. When David answers, record
