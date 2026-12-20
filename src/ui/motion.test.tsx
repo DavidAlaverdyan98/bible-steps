@@ -144,7 +144,7 @@ describe('Sheet', () => {
     expect(screen.queryByText('Correct!')).toBeNull();
   });
 
-  it('fades instead of sliding with reduce motion', async () => {
+  it('D88: appears immediately with reduce motion', async () => {
     reduceMotion(true);
     await render(<SheetHarness visible />);
     expect(screen.getByText('Continue')).toBeOnTheScreen();

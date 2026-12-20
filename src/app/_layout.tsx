@@ -20,6 +20,7 @@ import { followSavedLanguage } from '@/state/language';
 import { useNotificationTaps } from '@/lib/notifications';
 import { prepareSounds } from '@/lib/sounds';
 import { useAppFonts } from '@/ui/fonts';
+import { SheetHost } from '@/ui/SheetHost';
 import { useTheme } from '@/ui/theme';
 
 initI18n();
@@ -79,9 +80,14 @@ export default function RootLayout() {
   return (
     <HeroStreakBridge>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      <Stack
-        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
-      />
+      <SheetHost>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.background },
+          }}
+        />
+      </SheetHost>
     </HeroStreakBridge>
   );
 }

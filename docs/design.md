@@ -163,7 +163,7 @@ All motion uses react-native-reanimated, and every reaction is triggered through
 |---|---|---|
 | Press | button or option drops 4 px onto its edge | 100 ms |
 | Select | option pops slightly (scale 1 → 1.03 → 1) | 150 ms |
-| Right answer | check icon pops in; sheet slides up with a spring; hero hops (happy) | 250 ms |
+| Right answer | check icon pops in; sheet slides up with ease-out (180 ms); hero hops (happy) | 250 ms |
 | Wrong answer | the chosen option shakes (3 small moves); sheet slides up; hero "oops" | 300 ms |
 | Progress | the bar fills with a spring and a light shine | 300 ms |
 | Three right in a row | a short "Three in a row!" banner above the bar (nothing saved) | 1 s |
@@ -268,7 +268,7 @@ app icon is designed with the hero (O1; the hero is decided, D36).
 | `ProgressRing` | today's minutes against the goal (react-native-svg); turns `gold` when met |
 | `StreakChip` | flame + number; label "Streak: 5 days" |
 | `Badge` | small pill: Draft, Not translated yet, Locked |
-| `Sheet` | bottom sheet for feedback (success or error colours) and confirmations; focus moves into it |
+| `HeroSheet` | D88 rounded panel with lamp, title, kind line, optional box and safe primary action. Opens in 180 ms, closes in 120 ms, instant with reduced motion. Focus moves inside. |
 | `Hero` | the hero (see above) |
 | `SpeechBubble` | the hero's line; accessible text |
 | `Confetti` | Reanimated particles in course and gold colours; nothing with reduce motion |

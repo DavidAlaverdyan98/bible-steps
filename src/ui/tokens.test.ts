@@ -53,6 +53,13 @@ describe.each(schemes)('D29: contrast in the %s theme', (scheme) => {
     },
   );
 
+  it('D88: sheet actions, warnings and celebrations meet 4.5:1', () => {
+    expect(contrastRatio(c.onPrimary, c.sheetAction)).toBeGreaterThanOrEqual(4.5);
+    for (const ink of [c.warmText, c.text, c.textMuted]) {
+      expect(contrastRatio(ink, c.warmSoft)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it('S08: feedback actions and the answer box meet 4.5:1', () => {
     expect(contrastRatio(c.onSuccess, c.correctAction)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(c.onAcknowledge, c.acknowledge)).toBeGreaterThanOrEqual(4.5);

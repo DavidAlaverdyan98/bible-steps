@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 
 /** Expo Router's focus, read from its context; outside a screen (component tests) it throws. */
-function useScreenInView(): boolean {
+export function useScreenInView(): boolean {
   try {
     return useIsFocused();
   } catch {

@@ -9,7 +9,15 @@ import { useTheme } from './theme';
 import { radius, sizes, spacing, type Colors } from './tokens';
 
 export type ButtonVariant =
-  'primary' | 'secondary' | 'success' | 'danger' | 'ghost' | 'correct' | 'acknowledge';
+  | 'safe'
+  | 'destructive'
+  | 'primary'
+  | 'secondary'
+  | 'success'
+  | 'danger'
+  | 'ghost'
+  | 'correct'
+  | 'acknowledge';
 
 export type ButtonProps = {
   label: string;
@@ -37,6 +45,13 @@ type Look = {
 };
 
 const looks: Record<ButtonVariant, Look> = {
+  safe: { face: 'sheetAction', edge: 'primaryEdge', label: 'onPrimary' },
+  destructive: {
+    face: 'errorSoft',
+    edge: 'answerBorder',
+    border: 'answerBorder',
+    label: 'errorText',
+  },
   primary: { face: 'primary', edge: 'primaryEdge', label: 'onPrimary' },
   secondary: { face: 'surface', edge: 'edge', label: 'primaryText', border: 'border' },
   success: { face: 'success', edge: 'successEdge', label: 'onSuccess' },

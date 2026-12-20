@@ -5,6 +5,9 @@ export type ColorScheme = 'light' | 'dark';
 
 const light = {
   // Brand and status
+  sheetAction: '#166AB6',
+  warmSoft: '#FFF8E8',
+  warmText: '#914900',
   primary: '#1C7ED6',
   primaryEdge: '#1864AB',
   onPrimary: '#FFFFFF',
@@ -51,6 +54,9 @@ const light = {
 export type Colors = { [K in keyof typeof light]: string };
 
 const dark: Colors = {
+  sheetAction: '#4DABF7',
+  warmSoft: '#362919',
+  warmText: '#FFD078',
   primary: '#4DABF7',
   primaryEdge: '#1C7ED6',
   onPrimary: '#0B1F33',
@@ -262,6 +268,8 @@ export const heroColors = {
 
 /** Durations in ms (docs/design.md, "Motion"). */
 export const motion = {
+  sheetOpen: 180,
+  sheetClose: 120,
   press: 100,
   select: 150,
   correct: 250,
@@ -308,7 +316,6 @@ export const heroMotion = {
 } as const;
 
 export const springs = {
-  sheet: { damping: 18, stiffness: 180 },
   progress: { damping: 16, stiffness: 180 },
   pop: { damping: 10, stiffness: 220 },
   /** The hero's size and its flame growing with the streak. */

@@ -1,0 +1,161 @@
+import { useRef, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View, useWindowDimensions, type HostInstance } from 'react-native';
+import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
+
+import { Button, type ButtonProps } from './Button';
+import { Hero, type HeroMood } from './hero/Hero';
+import { IconButton } from './IconButton';
+import { Sheet, type SheetProps } from './Sheet';
+import { Text } from './Text';
+import { useTheme } from './theme';
+import { borderWidth, radius, sizes, spacing } from './tokens';
+
+const variants = {
+  info: { tone: 'info', color: 'primaryText', mood: 'thinking' },
+  warning: { tone: 'warning', color: 'warmText', mood: 'oops' },
+  danger: { tone: 'danger', color: 'text', mood: 'sleepy' },
+  celebration: { tone: 'celebration', color: 'warmText', mood: 'cheer' },
+  correct: { tone: 'success', color: 'successText', mood: 'happy' },
+  wrong: { tone: 'error', color: 'errorText', mood: 'oops' },
+} as const;
+export type HeroSheetVariant = keyof typeof variants;
+type Action = Omit<ButtonProps, 'variant' | 'fullWidth' | 'ref'>;
+type Props = Pick<
+  SheetProps,
+  'visible' | 'onRequestClose' | 'focusRef' | 'screen' | 'listBody' | 'footer'
+> & {
+  variant?: HeroSheetVariant;
+  title: string;
+  line?: string | null;
+  children?: ReactNode;
+  primary?: Action;
+  secondary?: Action & { destructive?: boolean };
+};
+
+function EdgeHero({ mood, glow }: { mood: HeroMood; glow: boolean }) {
+  const { road } = useTheme();
+  return (
+    <View>
+      {glow && (
+        <Svg width={sizes.feedbackGlow} height={sizes.feedbackGlow} style={styles.glow}>
+          <Defs>
+            <RadialGradient id="answerGlow" cx="50%" cy="50%" rx="50%" ry="50%">
+              <Stop offset="0" stopColor={road.glow} stopOpacity={0.7} />
+              <Stop offset="0.5" stopColor={road.glow} stopOpacity={0.24} />
+              <Stop offset="1" stopColor={road.glow} stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Circle cx="50%" cy="50%" r="50%" fill="url(#answerGlow)" />
+        </Svg>
+      )}
+      <Hero mood={mood} size="m" />
+    </View>
+  );
+}
+
+/** The safe action is always first. Only the final, explicit destructive action gets red. */
+export function HeroSheet({
+  variant = 'info',
+  title,
+  line,
+  children,
+  primary,
+  secondary,
+  footer,
+  ...props
+}: Props) {
+  const { t } = useTranslation();
+  const { width, fontScale } = useWindowDimensions();
+  const actionRef = useRef<HostInstance>(null);
+  const titleRef = useRef<HostInstance>(null);
+  const { tone, color, mood } = variants[variant];
+  const feedback = variant === 'correct' || variant === 'wrong';
+  const { onRequestClose, listBody } = props;
+  const available = Math.min(width, sizes.contentMaxWidth) - 2 * spacing.l - sizes.touchTarget;
+  const beside = available >= sizes.hero.m + spacing.s + sizes.feedbackTextMin * fontScale;
+  const destructive = secondary?.destructive;
+  const actions = (
+    <>
+      {primary && (
+        <Button
+          {...primary}
+          ref={actionRef}
+          fullWidth
+          variant={
+            variant === 'correct' || variant === 'celebration'
+              ? 'correct'
+              : variant === 'wrong'
+                ? 'acknowledge'
+                : 'safe'
+          }
+        />
+      )}
+      {secondary && (
+        <Button {...secondary} variant={destructive ? 'destructive' : 'secondary'} fullWidth />
+      )}
+    </>
+  );
+  const pinned = feedback || listBody || props.screen;
+  return (
+    <Sheet
+      {...props}
+      tone={tone}
+      transparent={feedback}
+      dismissOnBackdrop={!feedback}
+      focusRef={props.focusRef ?? (primary ? actionRef : titleRef)}
+      edgeDecoration={
+        <EdgeHero mood={mood} glow={variant === 'correct' || variant === 'celebration'} />
+      }
+      footer={footer ?? (pinned ? actions : undefined)}
+    >
+      <View style={styles.header}>
+        <View
+          ref={titleRef}
+          accessible={!primary}
+          collapsable={false}
+          style={[styles.words, beside && styles.beside]}
+        >
+          <Text variant="title" color={color}>
+            {title}
+          </Text>
+          {line ? <Text variant="label">{line}</Text> : null}
+        </View>
+        {onRequestClose && (
+          <IconButton icon="close" label={t('common.close')} onPress={onRequestClose} />
+        )}
+      </View>
+      {children}
+      {!pinned && actions}
+    </Sheet>
+  );
+}
+
+export function SheetBox({ children, answer = false }: { children: ReactNode; answer?: boolean }) {
+  const { colors } = useTheme();
+  return (
+    <View
+      style={[
+        styles.box,
+        {
+          backgroundColor: answer ? colors.answerBox : colors.surface,
+          borderColor: answer ? colors.answerBorder : colors.border,
+        },
+      ]}
+    >
+      {children}
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  glow: { position: 'absolute', left: (sizes.hero.m - sizes.feedbackGlow) / 2, top: spacing.xs },
+  header: { flexDirection: 'row', alignItems: 'flex-start' },
+  words: { flex: 1, gap: spacing.xs },
+  beside: { paddingLeft: sizes.hero.m + spacing.s },
+  box: {
+    borderRadius: radius.m,
+    borderWidth: borderWidth.thin,
+    padding: spacing.m,
+    gap: spacing.xs,
+  },
+});

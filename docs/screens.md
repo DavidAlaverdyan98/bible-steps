@@ -172,7 +172,7 @@ lesson's progress won't be saved." with Leave and Stay.
   then an orange "Got it". The hero looks surprised (`oops`). Only questions that will repeat
   say "This one comes back at the end of the lesson."
 - The hero sits on the top edge. Sounds and haptics follow D37. With reduced motion the panel
-  fades in and the hero stays still. The screen reader announces the result and the explanation,
+  appears instantly and the hero stays still. The screen reader announces the result and the explanation,
   then focus moves to the action.
 
 **S09 Lesson complete (R8, R10).** "+4 minutes"; the today ring moving toward the goal; streak

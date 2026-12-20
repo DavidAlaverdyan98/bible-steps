@@ -768,6 +768,12 @@ compares people. Adding one of these needs a new decision.
   Sync now, language, goal, reminders, challenge notifications, sound effects, feedback, contact us,
   about, reset (not in store builds) and the development tools (development and preview builds).
 
+**D88 — Shared hero sheets (S08, D36, D37, D61, D67)** · `CONFIRMED` (Dec 20, 2026, David)
+All app pop-ups use the day and night HeroSheet design. S09, S16 and S22 use the same panel
+inside their existing routes. Quiet sync and offline status stays inline. System dialogs stay native.
+Safe choices are primary. Only a final destructive action gets a red tint. Slide up in 180 ms
+with ease-out, down in 120 ms, instantly with reduced motion. Input never waits for motion.
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then

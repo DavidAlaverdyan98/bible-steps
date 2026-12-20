@@ -1,6 +1,6 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type HostInstance } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { moments } from '@/lib/moments';
 import { Badge } from '@/ui/Badge';
@@ -17,7 +17,7 @@ import { OptionCard, type OptionState } from '@/ui/OptionCard';
 import { MilestoneStone } from '@/ui/PathStone';
 import { ProgressBar } from '@/ui/ProgressBar';
 import { ProgressRing } from '@/ui/ProgressRing';
-import { Sheet } from '@/ui/Sheet';
+import { HeroSheet, type HeroSheetVariant } from '@/ui/HeroSheet';
 import { SpeechBubble } from '@/ui/SpeechBubble';
 import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
@@ -150,7 +150,7 @@ export function Learning() {
 
 export function HeroAndFeedback() {
   const { t } = useTranslation();
-  const [sheet, setSheet] = useState(false);
+  const [sheet, setSheet] = useState<Exclude<HeroSheetVariant, 'correct' | 'wrong'> | null>(null);
   const [checked, setChecked] = useState<Checked | null>(null);
   const showFeedback = (correct: boolean) =>
     setChecked({
@@ -165,7 +165,13 @@ export function HeroAndFeedback() {
       },
     });
   const [burst, setBurst] = useState(0);
-  const continueRef = useRef<HostInstance>(null);
+  const close = () => setSheet(null);
+  const samples = {
+    info: [t('dev.openSheet'), t('dev.sampleTitle'), t('dev.sampleSheet')],
+    warning: [t('lesson.leaveTitle'), t('lesson.leaveTitle'), t('lesson.leaveBody')],
+    danger: [t('me.reset'), t('me.resetTitle'), t('me.resetSureBody')],
+    celebration: [t('ui.goalMet'), t('ui.goalMet'), t('hero.goalMet.1')],
+  } as const;
   return (
     <>
       <Section name="Hero">
@@ -207,12 +213,15 @@ export function HeroAndFeedback() {
         <SoundToggle label={t('dev.sampleSound')} />
       </Section>
       <Section name="Sheet · Confetti">
-        <Button
-          label={t('dev.openSheet')}
-          variant="secondary"
-          onPress={() => setSheet(true)}
-          fullWidth
-        />
+        {(['info', 'warning', 'danger', 'celebration'] as const).map((kind) => (
+          <Button
+            key={kind}
+            label={samples[kind][0]}
+            variant="secondary"
+            onPress={() => setSheet(kind)}
+            fullWidth
+          />
+        ))}
         <Button
           label={t('dev.openSuccessSheet')}
           variant="correct"
@@ -241,13 +250,29 @@ export function HeroAndFeedback() {
         rightAnswer={t('dev.sampleGapOptions1')}
         onContinue={() => setChecked(null)}
       />
-      <Sheet visible={sheet} onRequestClose={() => setSheet(false)} focusRef={continueRef}>
-        <Text variant="heading">{t('dev.sampleTitle')}</Text>
-        <Text>{t('dev.sampleSheet')}</Text>
-        <View ref={continueRef} collapsable={false}>
-          <Button label={t('common.continue')} onPress={() => setSheet(false)} fullWidth />
-        </View>
-      </Sheet>
+      {sheet && (
+        <HeroSheet
+          visible
+          variant={sheet}
+          title={samples[sheet][1]}
+          line={samples[sheet][2]}
+          onRequestClose={close}
+          primary={{
+            label:
+              sheet === 'danger' || sheet === 'warning' ? t('common.cancel') : t('common.continue'),
+            onPress: close,
+          }}
+          secondary={
+            sheet === 'danger' || sheet === 'warning'
+              ? {
+                  label: sheet === 'danger' ? t('me.resetFinal') : t('lesson.leave'),
+                  destructive: sheet === 'danger',
+                  onPress: close,
+                }
+              : undefined
+          }
+        />
+      )}
     </>
   );
 }

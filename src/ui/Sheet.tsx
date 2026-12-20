@@ -2,7 +2,7 @@ import { useEffect, type ReactElement, type ReactNode, type RefObject } from 're
 import {
   AccessibilityInfo,
   KeyboardAvoidingView,
-  Modal,
+  BackHandler,
   Platform,
   ScrollView,
   Pressable,
@@ -11,20 +11,26 @@ import {
   type HostInstance,
 } from 'react-native';
 import Animated, {
-  FadeIn,
-  ReduceMotion,
-  SlideInDown,
+  Easing,
+  useAnimatedStyle,
   useReducedMotion,
+  useSharedValue,
+  withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SheetLayer } from './SheetHost';
 import { useTheme } from './theme';
-import { borderWidth, motion, radius, sizes, spacing, springs, type Colors } from './tokens';
+import { borderWidth, motion, radius, sizes, spacing, type Colors } from './tokens';
 
-export type SheetTone = 'neutral' | 'success' | 'error';
+export type SheetTone =
+  'info' | 'warning' | 'celebration' | 'danger' | 'neutral' | 'success' | 'error';
 
 export type SheetProps = {
   visible: boolean;
+  screen?: boolean;
+  transparent?: boolean;
+  dismissOnBackdrop?: boolean;
   tone?: SheetTone;
   children: ReactNode;
   footer?: ReactNode;
@@ -39,20 +45,30 @@ export type SheetProps = {
 };
 
 const tones: Record<SheetTone, { fill: keyof Colors; border: keyof Colors }> = {
+  info: { fill: 'primarySoft', border: 'primary' },
+  warning: { fill: 'warmSoft', border: 'streak' },
+  celebration: { fill: 'warmSoft', border: 'gold' },
+  danger: { fill: 'surface', border: 'answerBorder' },
   neutral: { fill: 'surface', border: 'border' },
   success: { fill: 'successSoft', border: 'correctBorder' },
   error: { fill: 'errorSoft', border: 'answerBorder' },
 };
 
-const slideUp = SlideInDown.springify()
-  .damping(springs.sheet.damping)
-  .stiffness(springs.sheet.stiffness)
-  .reduceMotion(ReduceMotion.Never);
-const fadeIn = FadeIn.duration(motion.fade).reduceMotion(ReduceMotion.Never);
+export function Sheet(props: SheetProps) {
+  if (props.screen) return props.visible ? <Panel {...props} closing={false} /> : null;
+  return (
+    <SheetLayer
+      visible={props.visible}
+      render={(closing) => <Panel {...props} closing={closing} />}
+    />
+  );
+}
 
-/** A bottom sheet for feedback and confirmations. Focus moves into it when it opens. */
-export function Sheet({
-  visible,
+function Panel({
+  closing,
+  screen,
+  transparent,
+  dismissOnBackdrop = true,
   tone = 'neutral',
   children,
   footer,
@@ -60,90 +76,110 @@ export function Sheet({
   listBody = false,
   onRequestClose,
   focusRef,
-}: SheetProps) {
+}: SheetProps & { closing: boolean }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
 
+  const offset = useSharedValue(reduceMotion ? 0 : 1);
   useEffect(() => {
-    if (!visible || !focusRef) return;
-    const timer = setTimeout(() => {
-      if (focusRef.current) AccessibilityInfo.sendAccessibilityEvent(focusRef.current, 'focus');
-    }, motion.correct);
+    if (reduceMotion) return;
+    offset.set(
+      withTiming(closing ? 1 : 0, {
+        duration: closing ? motion.sheetClose : motion.sheetOpen,
+        easing: closing ? Easing.in(Easing.quad) : Easing.out(Easing.cubic),
+      }),
+    );
+  }, [offset, closing, reduceMotion]);
+  const slide = useAnimatedStyle(() => ({
+    transform: [
+      { translateY: (offset.get() * 100 + '%') as `${number}%` },
+      { translateY: offset.get() * sizes.feedbackOverhang },
+    ],
+  }));
+  useEffect(() => {
+    if (closing || screen) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      onRequestClose?.();
+      return true;
+    });
+    return () => sub.remove();
+  }, [closing, screen, onRequestClose]);
+  useEffect(() => {
+    if (closing || !focusRef) return;
+    const timer = setTimeout(
+      () => {
+        if (focusRef.current) AccessibilityInfo.sendAccessibilityEvent(focusRef.current, 'focus');
+      },
+      reduceMotion ? 0 : motion.sheetOpen,
+    );
     return () => clearTimeout(timer);
-  }, [visible, focusRef]);
+  }, [closing, focusRef, reduceMotion]);
 
   const look = tones[tone];
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="none"
-      onRequestClose={onRequestClose}
-      statusBarTranslucent
-    >
-      <View style={styles.fill}>
-        <Pressable
+    <View style={[styles.fill, screen && { backgroundColor: colors.background }]}>
+      <Pressable
+        style={[
+          StyleSheet.absoluteFill,
+          { backgroundColor: transparent || screen ? undefined : colors.scrim },
+        ]}
+        onPress={dismissOnBackdrop && !screen ? onRequestClose : undefined}
+        accessible={false}
+        importantForAccessibility="no"
+      />
+      <KeyboardAvoidingView
+        pointerEvents="box-none"
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={[
+          styles.fill,
+          {
+            paddingTop: insets.top + (edgeDecoration ? sizes.feedbackOverhang : 0),
+            paddingLeft: insets.left,
+            paddingRight: insets.right,
+          },
+        ]}
+      >
+        <Animated.View
+          onAccessibilityEscape={onRequestClose}
+          accessibilityViewIsModal
           style={[
-            StyleSheet.absoluteFill,
-            { backgroundColor: edgeDecoration ? undefined : colors.scrim },
-          ]}
-          onPress={onRequestClose}
-          accessible={false}
-          importantForAccessibility="no"
-        />
-        <KeyboardAvoidingView
-          pointerEvents="box-none"
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={[
-            styles.fill,
+            styles.sheet,
+            !reduceMotion && slide,
+            edgeDecoration && styles.decorated,
             {
-              paddingTop: insets.top + (edgeDecoration ? sizes.feedbackOverhang : 0),
-              paddingLeft: insets.left,
-              paddingRight: insets.right,
+              backgroundColor: colors[look.fill],
+              borderColor: colors[look.border],
+              paddingBottom: spacing.l + insets.bottom,
             },
           ]}
         >
-          <Animated.View
-            entering={reduceMotion ? fadeIn : slideUp}
-            accessibilityViewIsModal
-            style={[
-              styles.sheet,
-              edgeDecoration && styles.decorated,
-              {
-                backgroundColor: colors[look.fill],
-                borderColor: colors[look.border],
-                paddingBottom: spacing.l + insets.bottom,
-              },
-            ]}
-          >
-            {edgeDecoration && (
-              <View
-                style={styles.decoration}
-                pointerEvents="none"
-                accessibilityElementsHidden
-                importantForAccessibility="no-hide-descendants"
-              >
-                {edgeDecoration}
-              </View>
-            )}
-            {listBody ? (
-              children
-            ) : (
-              <ScrollView
-                style={styles.scroll}
-                contentContainerStyle={styles.content}
-                keyboardShouldPersistTaps="handled"
-                keyboardDismissMode="on-drag"
-              >
-                {children}
-              </ScrollView>
-            )}
-            {footer}
-          </Animated.View>
-        </KeyboardAvoidingView>
-      </View>
-    </Modal>
+          {edgeDecoration && (
+            <View
+              style={styles.decoration}
+              pointerEvents="none"
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            >
+              {edgeDecoration}
+            </View>
+          )}
+          {listBody ? (
+            children
+          ) : (
+            <ScrollView
+              style={styles.scroll}
+              contentContainerStyle={styles.content}
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="on-drag"
+            >
+              {children}
+            </ScrollView>
+          )}
+          {footer}
+        </Animated.View>
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
