@@ -49,6 +49,9 @@ export const SAME_IN_BOTH = [
 
 const PLACEHOLDER = 'TODO-HY';
 const ARMENIAN = /[Ա-և]/;
+// A stop ends the string (possibly inside quotes) or precedes another sentence.
+// Leave separators inside clock times, URLs and label/value pairs alone.
+const LATIN_SENTENCE_STOP = /:[»”’"')\]]*(?:\s*$|\s+[«“"'(]?\p{Lu}|[Ա-Ֆ])/u;
 const PLURAL = /_(one|other)$/;
 
 /** Every string in a nested JSON object, keyed by its dotted path. */
@@ -96,6 +99,11 @@ export function checkStrings(en: Strings, hy: Strings): string[] {
     }
   }
   for (const [key, text] of Object.entries(hy)) {
+    if (LATIN_SENTENCE_STOP.test(text)) {
+      issues.push(
+        `hy: ${key} uses ":" as a sentence end. Use the Armenian full stop "։" (U+0589).`,
+      );
+    }
     const enText = en[key];
     if (enText !== undefined && placeholders(text).join() !== placeholders(enText).join()) {
       issues.push(`hy: ${key} has different placeholders from en`);

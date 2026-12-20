@@ -42,3 +42,12 @@ it.each([280, 320, 390, 768])(
     }
   },
 );
+
+it('D87, D68: the lit streak uses Armenian full stops in the card and its spoken label', async () => {
+  await i18n.changeLanguage('hy');
+  const today = localDate('2027-01-13');
+  await render(<StreakWeekCard streak={1} week={weekLamps(today, (date) => date === today)} />);
+  const line = 'Ձեր ճրագը վառվում է\u0589 Կհանդիպենք վաղը\u0589';
+  expect(screen.getByText(line)).toBeOnTheScreen();
+  expect(screen.getByLabelText('Անընդմեջ օրեր՝ 1\u0589 ' + line)).toBeOnTheScreen();
+});

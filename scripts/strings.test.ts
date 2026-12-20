@@ -57,6 +57,30 @@ describe('UI string checks (Task 3.8)', () => {
     expect(issues).toContain('en: b_one has no b_other');
   });
 
+  it.each([
+    'Վառվում է:',
+    'Վառվում է: Կհանդիպենք վաղը։',
+    '«Վառվում է:»',
+    'Դաս {{number, number}}:  ',
+  ])('D68: detects a Latin colon ending an Armenian sentence in %s', (text) => {
+    const issues = checkStrings({ card: text }, { card: text });
+    expect(issues).toHaveLength(1);
+    expect(issues[0]).toContain('hy: card uses ":"');
+  });
+
+  it('D68: keeps Armenian full stops, time separators, URLs and English colons', () => {
+    expect(
+      checkStrings(
+        { card: 'Next: 7:00 PM.', link: 'Open https://example.com', name: 'Name: {{name}}' },
+        {
+          card: 'Վառվում է։ Կհանդիպենք 19:00-ին։',
+          link: 'Բացել https://example.com',
+          name: 'Անուն: {{name}}',
+        },
+      ),
+    ).toEqual([]);
+  });
+
   it('D68: a number placeholder without ", number" is listed', () => {
     expect(checkStrings({ a: '{{minutes}} min' }, { a: '{{minutes}} րոպե' })).toContain(
       'en: a shows {{minutes}} without ", number" (D68)',

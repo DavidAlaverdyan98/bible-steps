@@ -36,7 +36,7 @@ export function StreakWeekCard({ streak, week }: StreakWeekCardProps) {
         <View
           accessible
           accessibilityRole="text"
-          accessibilityLabel={`${t('me.streakLabel', { count: streak })}. ${t(line)}`}
+          accessibilityLabel={t('me.streakLabel', { count: streak, line: t(line) })}
           style={styles.words}
         >
           <Text variant="title" color="streakText">

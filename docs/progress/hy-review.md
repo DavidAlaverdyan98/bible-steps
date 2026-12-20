@@ -129,8 +129,8 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `me.streakDays_one` | {{count, number}} օր | {{count, number}} day | new | to check |
 | `me.streakDays_other` | {{count, number}} օր | {{count, number}} days | new | to check |
 | `me.streakKeep` | Ձեր ճրագը վառվում է։ Պահեք այն վառ նաև այսօր։ | Your lamp is burning. Keep it lit today. | new | to check |
-| `me.streakLabel_one` | Անընդմեջ օրեր՝ {{count, number}} | Streak: {{count, number}} day | new | to check |
-| `me.streakLabel_other` | Անընդմեջ օրեր՝ {{count, number}} | Streak: {{count, number}} days | new | to check |
+| `me.streakLabel_one` | Անընդմեջ օրեր՝ {{count, number}}։ {{line}} | Streak: {{count, number}} day. {{line}} | new | to check |
+| `me.streakLabel_other` | Անընդմեջ օրեր՝ {{count, number}}։ {{line}} | Streak: {{count, number}} days. {{line}} | new | to check |
 | `me.streakLit` | Ձեր ճրագը վառվում է։ Կհանդիպենք վաղը։ | Your lamp is burning. See you tomorrow. | new | to check |
 | `me.streakStart` | Վառեք Ձեր ճրագը մեկ կարճ դասով։ | Light your lamp with one short lesson. | new | to check |
 | `me.sync` | Սինխրոնիզացիա | Sync status | new | checked |
