@@ -92,19 +92,61 @@ export const avatarColors = {
 } as const;
 
 /** One colour per course: stones, banner, catalog card. A new course adds a row first. */
-export type CourseColor = { fill: string; edge: string; label: string };
+export type CourseColor = {
+  fill: string;
+  edge: string;
+  label: string;
+  action: string;
+  actionEdge: string;
+};
 export type CourseColorId = 'simple-bible' | 'deeper-bible' | 'apologetics';
 
 export const courseColors: Record<ColorScheme, Record<CourseColorId, CourseColor>> = {
   light: {
-    'simple-bible': { fill: '#2F9E44', edge: '#237A33', label: '#FFFFFF' },
-    'deeper-bible': { fill: '#4C6EF5', edge: '#3B5BDB', label: '#FFFFFF' },
-    apologetics: { fill: '#AE3EC9', edge: '#9C36B5', label: '#FFFFFF' },
+    'simple-bible': {
+      fill: '#2F9E44',
+      edge: '#237A33',
+      label: '#FFFFFF',
+      action: '#237A33',
+      actionEdge: '#195F27',
+    },
+    'deeper-bible': {
+      fill: '#4C6EF5',
+      edge: '#3B5BDB',
+      label: '#FFFFFF',
+      action: '#3B5BDB',
+      actionEdge: '#2D45B2',
+    },
+    apologetics: {
+      fill: '#AE3EC9',
+      edge: '#9C36B5',
+      label: '#FFFFFF',
+      action: '#9C36B5',
+      actionEdge: '#792893',
+    },
   },
   dark: {
-    'simple-bible': { fill: '#51CF66', edge: '#2F9E44', label: '#0B2A12' },
-    'deeper-bible': { fill: '#748FFC', edge: '#4C6EF5', label: '#0F1420' },
-    apologetics: { fill: '#DA77F2', edge: '#AE3EC9', label: '#0F1420' },
+    'simple-bible': {
+      fill: '#51CF66',
+      edge: '#2F9E44',
+      label: '#0B2A12',
+      action: '#51CF66',
+      actionEdge: '#2F9E44',
+    },
+    'deeper-bible': {
+      fill: '#748FFC',
+      edge: '#4C6EF5',
+      label: '#0F1420',
+      action: '#91A7FF',
+      actionEdge: '#4C6EF5',
+    },
+    apologetics: {
+      fill: '#DA77F2',
+      edge: '#AE3EC9',
+      label: '#0F1420',
+      action: '#DA77F2',
+      actionEdge: '#AE3EC9',
+    },
   },
 };
 
@@ -156,6 +198,9 @@ export const sizes = {
   progressRingStroke: 12,
   icon: 24,
   iconLarge: 32,
+  courseTile: 64,
+  courseTextMin: 160,
+  courseBadge: 11,
   iconMilestone: 40,
   contentMaxWidth: 560,
   screenPadding: 16,

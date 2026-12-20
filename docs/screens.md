@@ -58,7 +58,7 @@ one of these screens, open its picture.
 | S08 | [S08-feedback.png](sketches/S08-feedback.png) |
 | S09 | [S09-lesson-complete.png](sketches/S09-lesson-complete.png) |
 | S11 | [S11-sign-up-and-consent.png](sketches/S11-sign-up-and-consent.png) |
-| S14 | [S14-course-catalog.png](sketches/S14-course-catalog.png) |
+| S14 | [Day](sketches/S14-courses-day.png) · [Night](sketches/S14-courses-night.png) |
 | S15 | [S15-practice.png](sketches/S15-practice.png) |
 | S19 | [S19-friends.png](sketches/S19-friends.png) |
 | S23 | [S23-challenge.png](sketches/S23-challenge.png) |
@@ -214,7 +214,9 @@ sign-in mode (from S01) the checkboxes are skipped for existing accounts that al
 ## Courses and Practice (Step 3)
 
 **S14 Course catalog (R2, R3, R5, R6).** Every course as a card: title, description, levels, your
-progress if added. Buttons: Add / Continue / Remove from my courses (keeps progress, R5). No limits.
+progress if added. Buttons: Add / Continue / Remove from my courses (keeps progress, R5).
+Courses are unlimited and share one daily goal (R6, R7).
+“Learning now” marks the course shown on Home (R9).
 
 **S15 Practice (R17–R20, D8).** Header "Practice · 12 due today"; the hero (`thinking`) says a short
 line at the start. Exercises of any type from any

@@ -85,6 +85,28 @@ describe('Courses (S14)', () => {
     await press('Add Deeper Bible');
     expect(active()).toEqual(['simple-bible', 'deeper-bible']);
     expect(screen.getByRole('button', { name: 'Continue Deeper Bible' })).toBeOnTheScreen();
+    await press('Add Apologetics');
+    await press('Add TEST – do not ship');
+    expect(active()).toHaveLength(4);
+    expect(screen.queryByText('Add a course')).toBeNull();
+  });
+
+  it('R6, R7, R9: an unlimited shared goal and one badge following Home’s choice', async () => {
+    useSettings.getState().addCourse('simple-bible', T1);
+    useSettings.getState().addCourse('deeper-bible', '2027-01-02T10:00:00Z');
+    useCourseChoice.getState().choose('simple-bible');
+    await render(<CoursesScreen onOpenCourse={jest.fn()} />);
+    expect(
+      screen.getByText('Learn as many courses as you like. Your daily goal is shared.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'My courses' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Add a course' })).toBeOnTheScreen();
+    expect(screen.getByText('Learning now')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Simple Bible, learning now')).toBeOnTheScreen();
+    expect(screen.getByText('0 of 2 lamps lit')).toBeOnTheScreen();
+    expect(screen.getAllByText('Level 1')).toHaveLength(2);
+    await press('Remove Simple Bible from my courses');
+    expect(screen.getByLabelText('Deeper Bible, learning now')).toBeOnTheScreen();
   });
 
   it('R5: removing and adding again keeps the progress', async () => {
@@ -94,7 +116,7 @@ describe('Courses (S14)', () => {
     });
     const onOpenCourse = jest.fn();
     await render(<CoursesScreen onOpenCourse={onOpenCourse} />);
-    expect(screen.getByText('1 of 2 lessons done')).toBeOnTheScreen();
+    expect(screen.getByText('1 of 2 lamps lit')).toBeOnTheScreen();
     await press('Continue Simple Bible');
     expect(onOpenCourse).toHaveBeenCalledWith('simple-bible');
 
@@ -102,10 +124,10 @@ describe('Courses (S14)', () => {
     expect(remove.props.accessibilityHint).toBe('Your progress is kept.');
     await press('Remove Simple Bible from my courses');
     expect(active()).toEqual([]);
-    expect(screen.getByText('1 of 2 lessons done')).toBeOnTheScreen();
+    expect(screen.getByText('1 of 2 lamps lit')).toBeOnTheScreen();
     await press('Add Simple Bible');
     expect(active()).toEqual(['simple-bible']);
-    expect(screen.getByText('1 of 2 lessons done')).toBeOnTheScreen();
+    expect(screen.getByText('1 of 2 lamps lit')).toBeOnTheScreen();
     expect(useProgress.getState().results).toHaveLength(1);
   });
 });

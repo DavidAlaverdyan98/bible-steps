@@ -111,6 +111,16 @@ describe('ComponentGallery (S25)', () => {
     expect(screen.getByText('Right!')).toBeOnTheScreen();
   });
 
+  it('S14: shows course progress, the active badge and an available course in both languages', async () => {
+    await render(<ComponentGallery theme="dark" onThemeChange={jest.fn()} />);
+    expect(screen.getByText('7 of 15 lamps lit')).toBeOnTheScreen();
+    expect(screen.getByText('Learning now')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Add Apologetics' })).toBeEnabled();
+    await userEvent.press(screen.getByRole('button', { name: 'Հայերեն' }));
+    expect(screen.getByText(i18n.t('courses.learning'))).toBeOnTheScreen();
+    expect(screen.getByText(i18n.t('path.litOf', { count: 7, total: 15 }))).toBeOnTheScreen();
+  });
+
   it('S10: shows the Me parts: week lamps, stats and course progress', async () => {
     await render(<ComponentGallery theme="light" onThemeChange={() => {}} />);
     expect(screen.getByLabelText('Wednesday: no lesson')).toBeOnTheScreen();

@@ -11,6 +11,7 @@ import { ThemeOverride } from '@/ui/theme';
 import type { ColorScheme } from '@/ui/tokens';
 import { spacing } from '@/ui/tokens';
 
+import { CourseSample } from './CourseSample';
 import { ExerciseSamples } from './ExerciseSamples';
 import { HeroAndFeedback, Learning, TextAndButtons } from './GallerySections';
 import { MeSample } from './MeSample';
@@ -62,6 +63,7 @@ function GalleryContent({ theme, onThemeChange }: Props) {
       <Learning />
       <ExerciseSamples />
       <HeroAndFeedback />
+      <CourseSample />
       <MeSample />
       <TabBarSample />
       <Text variant="label">{t('profile.avatarLabel')}</Text>

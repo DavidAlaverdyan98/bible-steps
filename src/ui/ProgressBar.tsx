@@ -66,6 +66,7 @@ export function ProgressBar({
           { backgroundColor: fillColor },
           height !== undefined && { minWidth: height },
           fillStyle,
+          fraction === 0 && styles.empty,
         ]}
       >
         <View style={[styles.shine, { backgroundColor: theme.colors.shine }]} />
@@ -77,6 +78,7 @@ export function ProgressBar({
 const styles = StyleSheet.create({
   track: { height: sizes.progressBar, borderRadius: radius.round, overflow: 'hidden', flex: 1 },
   fill: { height: '100%', borderRadius: radius.round, minWidth: sizes.progressBar },
+  empty: { minWidth: 0, opacity: 0 },
   shine: {
     position: 'absolute',
     top: sizes.progressBar / 4,

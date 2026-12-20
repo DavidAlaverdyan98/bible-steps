@@ -153,7 +153,12 @@
     "speedNoStartMark": "This phone does not report its launch time. Time the start with a screen recording.",
     "speedNext": "Continue → next exercise: last {{last, number}} ms, slowest {{slowest, number}} ms (budget {{budget, number}} ms)",
     "speedNotYet": "Not measured yet. Close the app fully, open it, then play a lesson.",
-    "speedOver": "Over budget"
+    "speedOver": "Over budget",
+    "sampleStories": "The main stories of the Bible, one small step at a time.",
+    "sampleDeeper": "Deeper Bible",
+    "sampleBooks": "Books, themes and background for those who know the stories.",
+    "sampleApologetics": "Apologetics",
+    "sampleQuestions": "Common questions about faith and how Christians answer them."
   },
   "lesson": {
     "readPassage": "Read the passage",
@@ -386,12 +391,17 @@
     "removeHint": "Your progress is kept.",
     "levels_one": "{{count, number}} level",
     "levels_other": "{{count, number}} levels",
-    "progress": "{{done, number}} of {{total, number}} lessons done",
     "back": "Back",
     "notFound": "This course is not available.",
     "addLabel": "Add {{course}}",
     "continueLabel": "Continue {{course}}",
-    "removeLabel": "Remove {{course}} from my courses"
+    "removeLabel": "Remove {{course}} from my courses",
+    "subtitle": "Learn as many courses as you like. Your daily goal is shared.",
+    "addSection": "Add a course",
+    "addCourse": "Add course",
+    "learning": "Learning now",
+    "learningLabel": "{{course}}, learning now",
+    "languages": "Armenian and English"
   },
   "practice": {
     "header_one": "Practice · {{count, number}} due today",

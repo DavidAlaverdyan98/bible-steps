@@ -1,110 +1,190 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import type { Course } from '@/content/schema';
-import { useContentLanguage, useLessonStates } from '@/state/selectors';
-import { Button } from '@/ui/Button';
-import { Card } from '@/ui/Card';
+import { Pressable3D } from '@/ui/Pressable3D';
 import { ProgressBar } from '@/ui/ProgressBar';
+import { SceneCard } from '@/ui/SceneCard';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { courseColorId, radius, sizes, spacing } from '@/ui/tokens';
 
+import { CourseIcon } from './CourseIcon';
+
 export type CourseCardProps = {
-  course: Course;
-  /** In my courses now. */
-  active: boolean;
-  /** Ever added: its progress is shown, also after it was removed (R5). */
-  added: boolean;
-  onAdd: () => void;
-  onContinue: () => void;
-  onRemove: () => void;
+  id: string;
+  title: string;
+  description: string;
+  levels: number;
+  total: number;
+  bilingual: boolean;
+  /** R5: still present after removal. */
+  progress?: { level: number; done: number };
+  learning: boolean;
+  onAction: () => void;
+  /** Enrolled courses offer Continue and Remove. All others offer Add. */
+  onRemove?: () => void;
 };
 
-/** One course in the catalog (S14): title, description, levels, progress, and its actions. */
 export function CourseCard({
-  course,
-  active,
-  added,
-  onAdd,
-  onContinue,
+  id,
+  title,
+  description,
+  levels,
+  total,
+  bilingual,
+  progress,
+  learning,
+  onAction,
   onRemove,
 }: CourseCardProps) {
   const { t } = useTranslation();
-  const lang = useContentLanguage();
-  const { course: colorsOf } = useTheme();
-  const color = colorsOf(courseColorId(course.id));
-  const lessons = useLessonStates(course.id);
-  const done = lessons.filter((l) => l.state === 'done').length;
-  const title = course.title[lang];
+  const { course, road } = useTheme();
+  const colorId = courseColorId(id);
+  const color = course(colorId);
+  const muted = { value: road.muted };
   return (
-    <Card>
-      <View style={styles.row}>
-        <View
-          style={[styles.icon, { backgroundColor: color.fill }]}
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-        >
-          <Ionicons name="book" size={sizes.icon} color={color.label} />
-        </View>
+    <SceneCard style={styles.card}>
+      <View style={[styles.stripe, { backgroundColor: color.fill }]} />
+      <View style={styles.intro}>
+        <CourseIcon id={colorId} />
         <View style={styles.text}>
-          <Text variant="heading" accessibilityRole="header">
-            {title}
-          </Text>
-          <Text color="textMuted">{course.description[lang]}</Text>
-          <Text variant="caption" color="textMuted">
-            {t('courses.levels', { count: course.levels.length })}
+          <View
+            accessible
+            accessibilityRole="header"
+            accessibilityLabel={learning ? t('courses.learningLabel', { course: title }) : title}
+            style={styles.row}
+          >
+            <Text variant="button" style={styles.wrap}>
+              {title}
+            </Text>
+            {learning && (
+              <View style={[styles.badge, { backgroundColor: road.tabPill }]}>
+                <Ionicons name="flame" size={spacing.m} color={road.streak} />
+                <Text variant="caption" color={{ value: road.tabActive }} style={styles.badgeText}>
+                  {t('courses.learning')}
+                </Text>
+              </View>
+            )}
+          </View>
+          <Text variant="caption" color={muted}>
+            {description}
           </Text>
         </View>
       </View>
-      {added && lessons.length > 0 ? (
+      {progress ? (
         <View style={styles.progress}>
-          <ProgressBar done={done} total={lessons.length} courseId={courseColorId(course.id)} />
-          <Text variant="caption" color="textMuted">
-            {t('courses.progress', { done, total: lessons.length })}
-          </Text>
+          <View style={styles.row}>
+            <Text variant="caption" color={muted}>
+              {t('ui.level', { number: progress.level })}
+            </Text>
+            <Text variant="caption" color={muted}>
+              {t('path.litOf', { count: progress.done, total })}
+            </Text>
+          </View>
+          <View
+            style={styles.bar}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            <ProgressBar
+              done={progress.done}
+              total={total}
+              height={spacing.s}
+              colors={{ fill: color.fill, track: road.barTrack }}
+            />
+          </View>
         </View>
-      ) : null}
-      {active ? (
-        <>
-          <Button
-            label={t('courses.continue')}
-            spokenLabel={t('courses.continueLabel', { course: title })}
-            onPress={onContinue}
-            fullWidth
-          />
-          <Button
-            label={t('courses.remove')}
-            spokenLabel={t('courses.removeLabel', { course: title })}
-            hint={t('courses.removeHint')}
-            variant="ghost"
-            onPress={onRemove}
-            fullWidth
-          />
-        </>
       ) : (
-        <Button
-          label={t('courses.add')}
-          spokenLabel={t('courses.addLabel', { course: title })}
-          variant="secondary"
-          onPress={onAdd}
-          fullWidth
-        />
+        <Text variant="caption" color={muted}>
+          {[
+            t('courses.levels', { count: levels }),
+            total ? t('onboarding.lessonCount', { count: total }) : t('home.noLessons'),
+            total && bilingual ? t('courses.languages') : '',
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </Text>
       )}
-    </Card>
+      <View style={styles.row}>
+        <Pressable3D
+          accessibilityRole="button"
+          accessibilityLabel={t(onRemove ? 'courses.continueLabel' : 'courses.addLabel', {
+            course: title,
+          })}
+          onPress={onAction}
+          faceColor={onRemove ? color.action : road.panel}
+          edgeColor={onRemove ? color.actionEdge : color.action}
+          borderColor={onRemove ? undefined : color.action}
+          radius={radius.m}
+          faceStyle={styles.action}
+          style={styles.wrap}
+        >
+          <Text
+            variant="label"
+            align="center"
+            color={{ value: onRemove ? color.label : color.action }}
+          >
+            {onRemove ? t('courses.continue') : t('courses.addCourse')}
+          </Text>
+        </Pressable3D>
+        {onRemove && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('courses.removeLabel', { course: title })}
+            accessibilityHint={t('courses.removeHint')}
+            onPress={onRemove}
+            style={styles.remove}
+          >
+            <Ionicons name="remove-circle-outline" size={sizes.icon} color={road.muted} />
+          </Pressable>
+        )}
+      </View>
+    </SceneCard>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: spacing.l, alignItems: 'flex-start' },
-  icon: {
-    width: sizes.touchTarget + spacing.l,
-    height: sizes.touchTarget + spacing.l,
-    borderRadius: radius.m,
+  card: {
+    overflow: 'hidden',
+    padding: spacing.m,
+    paddingBottom: spacing.xs,
+    paddingTop: spacing.xl,
+    gap: spacing.s,
+  },
+  stripe: { position: 'absolute', top: 0, left: 0, right: 0, height: spacing.s },
+  intro: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.m },
+  text: { flexGrow: 1, flexBasis: sizes.courseTextMin, gap: spacing.xs },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: spacing.xs,
+    alignItems: 'center',
+  },
+  wrap: { maxWidth: '100%' },
+  badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: radius.round,
+    paddingHorizontal: spacing.s,
+    paddingVertical: spacing.xs,
+    gap: spacing.xs,
+    maxWidth: '100%',
+  },
+  badgeText: { fontSize: sizes.courseBadge, textTransform: 'uppercase', flexShrink: 1 },
+  progress: { gap: spacing.xs },
+  bar: { flexDirection: 'row' },
+  action: {
+    minHeight: sizes.touchTarget,
+    paddingHorizontal: spacing.l,
+    paddingVertical: spacing.s,
+    justifyContent: 'center',
+  },
+  remove: {
+    width: sizes.touchTarget,
+    height: sizes.touchTarget,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: 1, gap: spacing.xs },
-  progress: { gap: spacing.xs },
 });

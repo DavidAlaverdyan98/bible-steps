@@ -69,6 +69,14 @@ describe.each(schemes)('D85: the road scene in the %s theme', (scheme) => {
   const road = roadColors[scheme];
   const theme = colors[scheme];
 
+  it('S14: the course actions and Learning now badge meet 4.5:1', () => {
+    for (const color of Object.values(courseColors[scheme])) {
+      expect(contrastRatio(color.action, road.panel)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(color.label, color.action)).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrastRatio(road.tabActive, road.tabPill)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('keeps labels and controls readable on the road', () => {
     for (const bg of [road.sky, road.panel, road.trail]) {
       for (const fg of [road.text, road.muted, road.gold]) {
