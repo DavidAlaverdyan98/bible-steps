@@ -14,7 +14,8 @@ Windows. Explain what you did in plain words.
 2. `docs/product.md`: rules R1–R41. They are the source of truth.
 3. `docs/decisions.md`: how to read the rules where they leave room (D1…). Binding, whatever the status.
 4. Only the docs the task names: `docs/architecture.md`, `docs/screens.md`, `docs/design.md`,
-   `docs/content-format.md`, `docs/privacy.md`.
+   `docs/content-format.md`, `docs/curriculum.md`, `docs/privacy.md`, `docs/sharing.md`.
+   `docs/README.md` says which doc covers what.
 5. For a screen, its picture in `docs/sketches/` if there is one. It shows layout and content; the look
    (colours, type, components) comes from `docs/design.md`.
 
@@ -100,10 +101,11 @@ Expo (latest SDK) + React Native + TypeScript (strict) · Expo Router, routes in
 persisted in `expo-sqlite/kv-store` · Zod · i18next + react-i18next + expo-localization · Noto Sans
 Armenian · Reanimated, expo-haptics · Jest (jest-expo), React Native Testing Library, fast-check.
 From Step 2: Supabase (Auth with Apple and Google, Postgres with RLS, Edge Functions in Deno) and
-development builds with EAS. EAS Update arrives in Task 1.9. Step 3 adds the animated hero (the App
-lamp, drawn in code with react-native-svg + Reanimated, D36; no Rive), sound effects (expo-audio),
-expo-notifications, and certificate sharing (react-native-view-shot + expo-sharing); Step 5 adds
-PostHog and Sentry.
+development builds with EAS, and EAS Update (runtime version = the app version, D90). Built in
+Step 3: the animated hero (the App lamp, drawn in code with react-native-svg + Reanimated, D36; no
+Rive), sound effects (expo-audio), expo-notifications, and certificate sharing (react-native-view-shot
++ expo-sharing). Built in Step 4: push notifications through Expo (FCM on Android, D79) and invite QR
+codes (react-native-qrcode-svg). Step 5 adds PostHog and Sentry.
 
 Install Expo and React Native packages with `npx expo install <package>` so versions match the SDK.
 When unsure about an Expo API, read the docs for the SDK in `package.json` (docs.expo.dev) instead of
@@ -114,6 +116,7 @@ guessing from memory.
 | Command | What it does |
 |---|---|
 | `npx expo start --dev-client` | Run the app in its development build (from Step 2; Step 1 used Expo Go) |
+| `npm run start:local` | Run the development build against the local Supabase over Wi-Fi (D81) |
 | `npm run verify` | typecheck + lint + tests + content check; must pass before every report |
 | `npm test -- <pattern>` | Run matching tests |
 | `npm run validate:content` | Check lessons against docs/content-format.md |
@@ -122,7 +125,13 @@ guessing from memory.
 | `npm run strings:report` | Rewrite docs/progress/hy-review.md: Armenian strings to check, by screen |
 | `npm run bundle:content` | Regenerate the bundled-lesson index after adding or moving lessons |
 
-Step 2 adds `db:test`, `db:types`, `sync:domain`, `functions:test` and `catalog:publish`.
+| `npm run db:reset` / `db:test` / `db:types` | Rebuild the local database, run the pgTAP tests, regenerate `src/api/database.types.ts` |
+| `npm run sync:domain` | Copy `src/domain` into `supabase/functions/_shared/domain` (`check:domain` checks the copy) |
+| `npm run functions:test` | Run the Edge Function tests (Deno) |
+| `npm run db:username-words` | Write the username word lists as a migration (D80; `check:username-words` checks it) |
+| `npm run catalog:publish -- --target dev` | Publish the lesson catalog to a Supabase project (David runs it on cloud projects) |
+| `npm run packs:build` | Build the lesson packs (levels 2 and up) into `dist/packs/` |
+| `npm run packs:upload -- --target dev` | Publish the catalog, build the packs and upload them to Storage, manifest last (D65; David runs it on cloud projects) |
 
 ## Windows
 
