@@ -1,8 +1,22 @@
-# Sharing the app with testers (Task 1.9)
+# Builds, updates, the server and sharing with testers
 
 You run these commands yourself, in PowerShell, from the project folder. They log in to your Expo
 account, build in Expo's cloud and publish updates; the agent never does that for you.
 `npx eas-cli@latest` always uses the newest EAS command-line tool, so nothing needs installing.
+
+The sections follow the order in which they were built (Task 1.9, then Steps 2–4). In short, today:
+
+- **Day to day:** the development build on your Android phone, with `npx expo start --dev-client`
+  (cloud `bible-steps-dev`) or `npm run start:local` (the local Supabase in Docker, D81).
+- **Testers:** a `preview` APK (`eas build -p android --profile preview`) and fixes as EAS updates
+  to the `preview` channel.
+- **Native change** (a package with native code, a config plugin, a native `app.json` setting):
+  bump `version` in `app.json` in the same commit, then new builds (D90).
+- **Lessons:** `npm run packs:upload -- --target dev` publishes the catalog and the packs
+  (levels 2 and up); level 1 ships inside the app, so publish the catalog before a build.
+- **Push (Android):** FCM credentials in EAS, see "Push notifications" below. iPhone builds, Apple
+  sign-in and iPhone push wait for the Apple Developer account.
+- **Production** (`bible-steps-prod`, store builds): Step 5.
 
 ## One-time setup
 
@@ -52,8 +66,8 @@ To run the release version of the code with exactly the values a preview build g
 npx eas-cli@latest env:exec preview "npx expo start --no-dev --minify"
 ```
 
-Open it in Expo Go. A problem in the JavaScript shows up there as an error screen with a message,
-instead of the installed app just closing.
+Open it in the development build (in Step 1 this was Expo Go). A problem in the JavaScript shows up
+there as an error screen with a message, instead of the installed app just closing.
 
 ## Publish the catalog first (from Step 2)
 
@@ -67,6 +81,7 @@ npm run catalog:publish -- --target dev
 
 If you forget, phones send results for lessons the server doesn't know, and the server rejects them as
 `unknown_lesson` (D46). Publishing again when nothing changed is harmless: it changes nothing.
+`npm run packs:upload -- --target dev` (Step 3) publishes the catalog first too, then the packs.
 
 ## Android: build and share
 
@@ -375,21 +390,21 @@ npx supabase functions deploy delete-account
    `lesson_results` has lesson 1 with status `accepted`.
 3. Second phone → "I already have an account" → sign in with the same account → Home, with your
    goal, language, course, finished lessons and official streak.
-4. Me → Account → Sign out: the phone goes back to the first screen.
+4. Me → All settings → Account → Sign out: the phone goes back to the first screen.
 
 ## The phone's sync engine (from Task 2.7)
 
-No new build is needed: the installed development build works after a reload (D62). Nothing
+No new build was needed in Task 2.7: the development build worked after a reload. Nothing
 changes on the server.
 
-1. Signed in, finish a lesson online: Complete says "Saving…", then "Saved". Me → Sync status says
+1. Signed in, finish a lesson online: Complete says "Saving…", then "Saved". Me → All settings →
+   Sync status says
    "Everything is saved" with the time.
 2. Airplane mode on → finish a lesson: Complete says "Will save when you're online"; Home already
-   counts its minutes (a preview); Me → Sync status says "1 lesson waiting to be saved".
-3. Airplane mode off, then pull down on Home (or Me → Sync now, or switch away from the app and
-   back): Me says "Everything is saved", and in the dashboard `lesson_results` has the lesson with
-   status `accepted`. Without any of these it still saves on the next retry, at most 5 minutes later
-   (D62: no network listener until the next build).
+   counts its minutes (a preview); Sync status says "1 lesson waiting to be saved".
+3. Airplane mode off: it saves as soon as the network is back (D62), or pull down on Home (or
+   Settings → Sync now, or switch away from the app and back). Settings says "Everything is
+   saved", and in the dashboard `lesson_results` has the lesson with status `accepted`.
 4. Open the app on the second phone with the same account: after it syncs (or a pull down on Home)
    both phones show the same streak and the same finished lessons.
 5. Change the phone's clock a day ahead and open the app: the official numbers don't move; the next
@@ -400,7 +415,7 @@ changes on the server.
 Deploy the new version first (Task 2.8 changed it: a user who is already gone counts as deleted):
 `npx supabase functions deploy delete-account`. Then reload the app.
 
-1. Signed in, with a lesson or two done: Me → Account → Delete account. The first sheet lists what
+1. Signed in, with a lesson or two done: Me → All settings → Account → Delete account. The first sheet lists what
    is deleted; Cancel deletes nothing.
 2. Delete account → Continue → Delete forever: the app goes back to the first screen (S01).
 3. Dashboard → Authentication → Users: the user is gone. Table Editor: no row with that user's ID in
@@ -413,3 +428,26 @@ Deploy the new version first (Task 2.8 changed it: a user who is already gone co
 
 Not yet: revoking the Apple token on deletion (O13). Use Apple sign-in only on your own test
 accounts until it is built.
+
+## Push notifications (from Task 4.6)
+
+Challenge notices go through Expo's push service; on Android, Expo hands them to Google's Firebase
+Cloud Messaging (FCM V1, D79). Once, for Android:
+
+1. Create a Firebase project and register the Android app `am.david.biblesteps`.
+2. Download `google-services.json` and upload it as the EAS file variable `GOOGLE_SERVICES_JSON`
+   (visibility `secret`) for the `development`, `preview` and (Step 5) `production` environments.
+   `app.config.ts` reads it; the file never goes into Git.
+3. Firebase → Project Settings → Service accounts → Generate new private key, then
+   `npx eas-cli@latest credentials -p android` → the profile → Push Notifications → FCM V1 service
+   account key.
+
+iPhone, once there is an Apple Developer account: add an APNs key with
+`npx eas-cli@latest credentials -p ios`; no code changes. Full checks:
+`docs/checklists/step-4-acceptance.md`.
+
+## Local Supabase over Wi-Fi (from Task 4.8)
+
+`npm run start:local` starts Metro with the local stack's address, so the same development build
+works against Docker on your PC (test accounts A, B and C, D81) and against `bible-steps-dev`
+(`npx expo start --dev-client`), without a rebuild. Steps: `docs/checklists/step-4-acceptance.md`.
