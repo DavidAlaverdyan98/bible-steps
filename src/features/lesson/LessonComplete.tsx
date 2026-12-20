@@ -5,13 +5,11 @@ import { StyleSheet, View } from 'react-native';
 import type { SessionResult } from '@/domain/types.ts';
 import type { MomentResult } from '@/lib/moments';
 import { useSaveState, useStreak, useTodayGoal, useTodayMinutes } from '@/state/selectors';
-import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { Confetti } from '@/ui/Confetti';
 import { CountUp } from '@/ui/CountUp';
-import { Hero } from '@/ui/hero/Hero';
+import { HeroSheet } from '@/ui/HeroSheet';
 import { ProgressRing } from '@/ui/ProgressRing';
-import { Screen } from '@/ui/Screen';
 import { StreakChip } from '@/ui/StreakChip';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
@@ -58,66 +56,73 @@ export function LessonComplete({
   const met = minutes >= goal;
 
   return (
-    <Screen scroll footer={<Button label={t('common.continue')} onPress={onContinue} fullWidth />}>
-      <LocalSaveWarning />
-      <View style={styles.center}>
-        <Hero
-          mood={moment.mood}
-          size="l"
-          say={moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
-        />
-        <CountUp
-          to={result.estMinutes}
-          format={(count) => t('lesson.plusMinutes', { count })}
-          variant="display"
-          color="primaryText"
-          align="center"
-        />
-        {summary ? (
-          <Text variant="heading" align="center">
-            {summary}
-          </Text>
-        ) : null}
-      </View>
-      <View style={styles.today}>
-        <ProgressRing minutes={minutes} goal={goal} fromMinutes={fromMinutes} />
-        <View style={styles.status}>
-          {met ? (
-            <View style={styles.goalMet}>
-              <Ionicons
-                name="checkmark-circle"
-                size={sizes.icon}
-                color={colors.successText}
-                accessibilityElementsHidden
-                importantForAccessibility="no-hide-descendants"
-              />
-              <Text variant="heading" color="successText">
-                {t('ui.goalMet')}
-              </Text>
-            </View>
-          ) : null}
-          <StreakChip days={streak.current} fromDays={fromStreak} />
-          {save ? (
-            // D61: said quietly; a screen reader hears the change.
-            <Text variant="caption" color="textMuted" accessibilityLiveRegion="polite">
-              {t(SAVE_TEXT[save])}
+    <>
+      <HeroSheet
+        screen
+        visible
+        variant="celebration"
+        title={t(
+          result.kind === 'practice' ? 'lesson.practiceCompleteTitle' : 'lesson.completeTitle',
+        )}
+        line={moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
+        onRequestClose={onContinue}
+        primary={{ label: t('common.continue'), onPress: onContinue }}
+      >
+        <LocalSaveWarning />
+        <View style={styles.center}>
+          <CountUp
+            to={result.estMinutes}
+            format={(count) => t('lesson.plusMinutes', { count })}
+            variant="display"
+            color="primaryText"
+            align="center"
+          />
+          {summary ? (
+            <Text variant="heading" align="center">
+              {summary}
             </Text>
           ) : null}
         </View>
-      </View>
-      {reflection ? (
-        <Card>
-          <View style={styles.reflection}>
-            <Text variant="label" color="textMuted">
-              {t('lesson.thinkAbout')}
-            </Text>
-            <Text>{reflection}</Text>
+        <View style={styles.today}>
+          <ProgressRing minutes={minutes} goal={goal} fromMinutes={fromMinutes} />
+          <View style={styles.status}>
+            {met ? (
+              <View style={styles.goalMet}>
+                <Ionicons
+                  name="checkmark-circle"
+                  size={sizes.icon}
+                  color={colors.successText}
+                  accessibilityElementsHidden
+                  importantForAccessibility="no-hide-descendants"
+                />
+                <Text variant="heading" color="successText">
+                  {t('ui.goalMet')}
+                </Text>
+              </View>
+            ) : null}
+            <StreakChip days={streak.current} fromDays={fromStreak} />
+            {save ? (
+              // D61: said quietly; a screen reader hears the change.
+              <Text variant="caption" color="textMuted" accessibilityLiveRegion="polite">
+                {t(SAVE_TEXT[save])}
+              </Text>
+            ) : null}
           </View>
-        </Card>
-      ) : null}
+        </View>
+        {reflection ? (
+          <Card>
+            <View style={styles.reflection}>
+              <Text variant="label" color="textMuted">
+                {t('lesson.thinkAbout')}
+              </Text>
+              <Text>{reflection}</Text>
+            </View>
+          </Card>
+        ) : null}
+      </HeroSheet>
       <Confetti burstKey={moment.confetti ? 1 : 0} courseId={courseColorId(result.courseId)} />
       <ReminderOffer result={result} />
-    </Screen>
+    </>
   );
 }
 

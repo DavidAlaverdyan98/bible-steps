@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import Animated, {
   Easing,
+  SlideOutDown,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -19,7 +20,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SheetLayer } from './SheetHost';
+import { SheetLayer, useSheetCovered } from './SheetHost';
 import { useTheme } from './theme';
 import { borderWidth, motion, radius, sizes, spacing, type Colors } from './tokens';
 
@@ -54,6 +55,9 @@ const tones: Record<SheetTone, { fill: keyof Colors; border: keyof Colors }> = {
   error: { fill: 'errorSoft', border: 'answerBorder' },
 };
 
+// Route panels leave with their screen. The host manages the exit of pop-ups over a screen.
+const screenExit = SlideOutDown.duration(motion.sheetClose).easing(Easing.in(Easing.quad));
+
 export function Sheet(props: SheetProps) {
   if (props.screen) return props.visible ? <Panel {...props} closing={false} /> : null;
   return (
@@ -80,6 +84,7 @@ function Panel({
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
+  const covered = useSheetCovered();
 
   const offset = useSharedValue(reduceMotion ? 0 : 1);
   useEffect(() => {
@@ -106,7 +111,7 @@ function Panel({
     return () => sub.remove();
   }, [closing, screen, onRequestClose]);
   useEffect(() => {
-    if (closing || !focusRef) return;
+    if (closing || covered || !focusRef) return;
     const timer = setTimeout(
       () => {
         if (focusRef.current) AccessibilityInfo.sendAccessibilityEvent(focusRef.current, 'focus');
@@ -114,7 +119,7 @@ function Panel({
       reduceMotion ? 0 : motion.sheetOpen,
     );
     return () => clearTimeout(timer);
-  }, [closing, focusRef, reduceMotion]);
+  }, [closing, covered, focusRef, reduceMotion]);
 
   const look = tones[tone];
   return (
@@ -141,8 +146,9 @@ function Panel({
         ]}
       >
         <Animated.View
+          exiting={screen && !reduceMotion ? screenExit : undefined}
           onAccessibilityEscape={onRequestClose}
-          accessibilityViewIsModal
+          accessibilityViewIsModal={!closing}
           style={[
             styles.sheet,
             !reduceMotion && slide,

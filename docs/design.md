@@ -163,8 +163,8 @@ All motion uses react-native-reanimated, and every reaction is triggered through
 |---|---|---|
 | Press | button or option drops 4 px onto its edge | 100 ms |
 | Select | option pops slightly (scale 1 → 1.03 → 1) | 150 ms |
-| Right answer | check icon pops in; sheet slides up with ease-out (180 ms); hero hops (happy) | 250 ms |
-| Wrong answer | the chosen option shakes (3 small moves); sheet slides up; hero "oops" | 300 ms |
+| Right answer | sheet slides up with ease-out, hero hops independently (happy) | 180 ms |
+| Wrong answer | sheet slides up with ease-out, the option shakes independently and the hero reacts (oops) | 180 ms |
 | Progress | the bar fills with a spring and a light shine | 300 ms |
 | Three right in a row | a short "Three in a row!" banner above the bar (nothing saved) | 1 s |
 | Lesson complete | confetti burst, "+4" counts up, today's ring fills, hero cheers; if a streak day was added, the hero's flame grows from the old size to the new | 1.5 s |

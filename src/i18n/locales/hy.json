@@ -163,6 +163,8 @@
     "sampleExplanation": "Խոտի կանաչ գույնը քլորոֆիլից է։"
   },
   "lesson": {
+    "completeTitle": "Դասն ավարտված է",
+    "practiceCompleteTitle": "Վարժանքն ավարտված է",
     "readPassage": "Կարդալ հատվածը",
     "start": "Սկսել",
     "closeLesson": "Փակել դասը",

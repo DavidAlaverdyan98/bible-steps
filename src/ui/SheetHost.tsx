@@ -17,6 +17,13 @@ import { motion, type ColorScheme } from './tokens';
 
 type Entry = { id: string; scheme: ColorScheme; render: (closing: boolean) => ReactNode };
 type State = { entry: Entry; closing: boolean } | null;
+const Covered = createContext(false);
+
+/** A screen panel yields focus to a prompt above it (S17 over S09). */
+export function useSheetCovered() {
+  return useContext(Covered);
+}
+
 const Host = createContext<Dispatch<SetStateAction<State>> | null>(null);
 
 /** Keep the last panel above the navigator while it slides out. The next screen owns input
@@ -40,7 +47,7 @@ export function SheetHost({ children }: { children: ReactNode }) {
         accessibilityElementsHidden={active}
         importantForAccessibility={active ? 'no-hide-descendants' : 'auto'}
       >
-        {children}
+        <Covered.Provider value={active}>{children}</Covered.Provider>
       </View>
       {state && (active || !reduced) && (
         <View

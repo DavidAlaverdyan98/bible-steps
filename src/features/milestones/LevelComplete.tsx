@@ -3,11 +3,9 @@ import { StyleSheet, View } from 'react-native';
 
 import type { ContentLanguage } from '@/content/schema';
 import type { MomentResult } from '@/lib/moments';
-import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
-import { Hero } from '@/ui/hero/Hero';
+import { HeroSheet } from '@/ui/HeroSheet';
 import { MilestoneStone } from '@/ui/PathStone';
-import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import { courseColorId, spacing } from '@/ui/tokens';
 
@@ -31,17 +29,17 @@ export function LevelComplete(props: LevelCompleteProps) {
   const next = useLevelInfo(courseId, nextLevel, lang);
 
   return (
-    <Screen scroll footer={<Button label={t('common.continue')} onPress={onContinue} fullWidth />}>
+    <HeroSheet
+      screen
+      visible
+      variant="celebration"
+      title={t('milestone.levelTitle', { number: level })}
+      line={moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
+      onRequestClose={onContinue}
+      primary={{ label: t('common.continue'), onPress: onContinue }}
+    >
       <View style={styles.center}>
-        <Hero
-          mood={moment.mood}
-          size="l"
-          say={moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
-        />
         <MilestoneStone courseId={courseColorId(courseId)} />
-        <Text variant="title" align="center">
-          {t('milestone.levelTitle', { number: level })}
-        </Text>
         <Text color="textMuted" align="center">
           {done ? t('milestone.levelOf', { course: courseTitle, level: done.title }) : courseTitle}
         </Text>
@@ -57,7 +55,7 @@ export function LevelComplete(props: LevelCompleteProps) {
           </View>
         </Card>
       ) : null}
-    </Screen>
+    </HeroSheet>
   );
 }
 

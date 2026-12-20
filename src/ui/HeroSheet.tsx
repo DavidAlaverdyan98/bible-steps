@@ -31,7 +31,15 @@ type Props = Pick<SheetProps, 'visible' | 'onRequestClose' | 'focusRef' | 'scree
   secondary?: Action & { destructive?: boolean };
 };
 
-function EdgeHero({ mood, glow }: { mood: HeroMood; glow: boolean }) {
+function EdgeHero({
+  mood,
+  glow,
+  completion,
+}: {
+  mood: HeroMood;
+  glow: boolean;
+  completion: boolean;
+}) {
   const { road } = useTheme();
   return (
     <View>
@@ -47,7 +55,7 @@ function EdgeHero({ mood, glow }: { mood: HeroMood; glow: boolean }) {
           <Circle cx="50%" cy="50%" r="50%" fill="url(#answerGlow)" />
         </Svg>
       )}
-      <Hero mood={mood} size="m" />
+      <Hero mood={mood} size="m" showStreakGrowth={completion} />
     </View>
   );
 }
@@ -112,7 +120,7 @@ export function HeroSheet({
       )}
     </View>
   );
-  const pinned = feedback || renderList || (props.screen && !secondary);
+  const pinned = feedback || !!renderList || (props.screen && !secondary);
   return (
     <Sheet
       {...props}
@@ -121,7 +129,11 @@ export function HeroSheet({
       dismissOnBackdrop={!feedback}
       focusRef={props.focusRef ?? (primary ? actionRef : titleRef)}
       edgeDecoration={
-        <EdgeHero mood={mood} glow={variant === 'correct' || variant === 'celebration'} />
+        <EdgeHero
+          completion={variant === 'celebration'}
+          mood={mood}
+          glow={variant === 'correct' || variant === 'celebration'}
+        />
       }
       listBody={!!renderList}
       footer={pinned ? actions : undefined}

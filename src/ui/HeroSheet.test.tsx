@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
+import { BackHandler } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import { Button } from './Button';
@@ -69,6 +70,11 @@ it.each(['light', 'dark'] as const)(
         />
       </ThemeOverride>,
     );
+    expect(screen.getAllByRole('button').map((button) => button.props.accessibilityLabel)).toEqual([
+      'Close',
+      'Keep',
+      'Remove',
+    ]);
     await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Keep' }));
     expect(close).toHaveBeenCalledTimes(2);
@@ -77,3 +83,17 @@ it.each(['light', 'dark'] as const)(
     expect(remove).toHaveBeenCalledTimes(1);
   },
 );
+
+it('D88: Android Back takes the safe action even during entry', async () => {
+  const add = jest.spyOn(BackHandler, 'addEventListener');
+  try {
+    await render(<Example next={jest.fn()} />);
+    const back = add.mock.calls.at(-1)?.[1];
+    await act(() => {
+      expect(back?.({ type: 'hardwareBackPress', timeStamp: 0 })).toBe(true);
+    });
+    expect(screen.getByRole('button', { name: 'Next answer' })).toBeEnabled();
+  } finally {
+    add.mockRestore();
+  }
+});

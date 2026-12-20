@@ -13,8 +13,7 @@ import { useSettings } from '@/state/settings';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { Confetti } from '@/ui/Confetti';
-import { Hero } from '@/ui/hero/Hero';
-import { Screen } from '@/ui/Screen';
+import { HeroSheet } from '@/ui/HeroSheet';
 import { Text } from '@/ui/Text';
 import { courseColorId, spacing } from '@/ui/tokens';
 
@@ -60,67 +59,66 @@ export function CourseComplete(props: CourseCompleteProps) {
   };
 
   return (
-    <Screen scroll footer={<Button label={t('common.continue')} onPress={onContinue} fullWidth />}>
-      <View style={styles.center}>
-        <Hero
-          mood={moment.mood}
-          size="l"
-          say={moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
+    <>
+      <HeroSheet
+        screen
+        visible
+        variant="celebration"
+        title={t('milestone.courseTitle')}
+        line={moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
+        onRequestClose={onContinue}
+        primary={{ label: t('common.continue'), onPress: onContinue }}
+      >
+        <Certificate ref={certificate} courseTitle={courseTitle} date={when} />
+        <Button
+          label={t('milestone.share')}
+          variant="secondary"
+          onPress={share}
+          disabled={sharing}
+          fullWidth
         />
-        <Text variant="title" align="center">
-          {t('milestone.courseTitle')}
-        </Text>
-      </View>
-      <Certificate ref={certificate} courseTitle={courseTitle} date={when} />
-      <Button
-        label={t('milestone.share')}
-        variant="secondary"
-        onPress={share}
-        disabled={sharing}
-        fullWidth
-      />
-      {shareFailed ? (
-        <Text color="textMuted" accessibilityLiveRegion="polite">
-          {t('milestone.shareFailed')}
-        </Text>
-      ) : null}
-      {shown.length > 0 ? (
-        <View style={styles.others}>
-          <Text variant="heading" accessibilityRole="header">
-            {t('milestone.othersTitle')}
+        {shareFailed ? (
+          <Text color="textMuted" accessibilityLiveRegion="polite">
+            {t('milestone.shareFailed')}
           </Text>
-          {shown.map((c) => {
-            const isAdded = added.includes(c.id);
-            return (
-              <Card key={c.id}>
-                <View style={styles.course}>
-                  <Text variant="label">{c.title[lang]}</Text>
-                  <Text color="textMuted">{c.description[lang]}</Text>
-                  <Button
-                    label={isAdded ? t('milestone.added') : t('courses.add')}
-                    spokenLabel={
-                      isAdded ? undefined : t('courses.addLabel', { course: c.title[lang] })
-                    }
-                    variant="secondary"
-                    disabled={isAdded}
-                    onPress={() => {
-                      actions.add(c.id);
-                      setAdded((a) => [...a, c.id]);
-                    }}
-                  />
-                </View>
-              </Card>
-            );
-          })}
-        </View>
-      ) : null}
+        ) : null}
+        {shown.length > 0 ? (
+          <View style={styles.others}>
+            <Text variant="heading" accessibilityRole="header">
+              {t('milestone.othersTitle')}
+            </Text>
+            {shown.map((c) => {
+              const isAdded = added.includes(c.id);
+              return (
+                <Card key={c.id}>
+                  <View style={styles.course}>
+                    <Text variant="label">{c.title[lang]}</Text>
+                    <Text color="textMuted">{c.description[lang]}</Text>
+                    <Button
+                      label={isAdded ? t('milestone.added') : t('courses.add')}
+                      spokenLabel={
+                        isAdded ? undefined : t('courses.addLabel', { course: c.title[lang] })
+                      }
+                      variant="secondary"
+                      disabled={isAdded}
+                      onPress={() => {
+                        actions.add(c.id);
+                        setAdded((a) => [...a, c.id]);
+                      }}
+                    />
+                  </View>
+                </Card>
+              );
+            })}
+          </View>
+        ) : null}
+      </HeroSheet>
       <Confetti burstKey={moment.confetti ? 1 : 0} courseId={courseColorId(courseId)} />
-    </Screen>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  center: { alignItems: 'center', gap: spacing.m },
   others: { gap: spacing.m },
   course: { gap: spacing.s },
 });

@@ -59,5 +59,8 @@ describe('the streak moment on the Complete screen (D36)', () => {
 
     expect(screen.getByLabelText('Streak: 1 day')).toBeOnTheScreen();
     expect(screen.getByTestId(flameId(0, 1), hidden)).toBeOnTheScreen();
+    // S17 appears at the same time. Its lamp already shows the new day.
+    expect(screen.getByTestId('hero-thinking', hidden)).toBeOnTheScreen();
+    expect(screen.getByTestId(flameId(1, 1), hidden)).toBeOnTheScreen();
   });
 });

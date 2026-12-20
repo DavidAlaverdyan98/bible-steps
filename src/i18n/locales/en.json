@@ -163,6 +163,8 @@
     "sampleExplanation": "Grass gets its green colour from chlorophyll."
   },
   "lesson": {
+    "completeTitle": "Lesson complete",
+    "practiceCompleteTitle": "Practice complete",
     "readPassage": "Read the passage",
     "start": "Start",
     "closeLesson": "Close the lesson",
