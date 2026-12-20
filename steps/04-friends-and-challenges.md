@@ -1,5 +1,7 @@
 # Step 4 — Friends and challenges
 
+> **Built.** Where this differs, docs/decisions.md wins.
+
 **In short:** usernames and preset avatars, friends through invite links or exact usernames, remove,
 block and report, weekly group challenges, and push notifications for them.
 

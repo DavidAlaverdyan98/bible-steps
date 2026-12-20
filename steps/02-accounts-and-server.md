@@ -1,5 +1,7 @@
 # Step 2 — Accounts and server
 
+> **Built.** Where this differs, docs/decisions.md wins.
+
 **In short:** sign in with Apple or Google after the first lesson, keep the official progress on a
 Supabase server, check every result so nobody can cheat, and let people delete their account.
 

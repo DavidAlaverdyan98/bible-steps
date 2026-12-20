@@ -1,5 +1,7 @@
 # Step 1 — Simple MVP
 
+> **Built.** Where this differs, docs/decisions.md wins.
+
 **In short:** one course, five lessons, two exercise types, wrong answers coming back, a daily goal
 and a streak, in Armenian and English, all on the phone. No server, no accounts, no paid services.
 

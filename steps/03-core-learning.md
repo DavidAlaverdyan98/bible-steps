@@ -1,5 +1,7 @@
 # Step 3 — Core learning
 
+> **Built.** Where this differs, docs/decisions.md wins.
+
 **In short:** all five exercise types, more courses, Practice with the review queue, a shared daily
 goal across courses, gentle reminders, lessons downloaded as packs, and a full polish pass.
 
