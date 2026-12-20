@@ -111,7 +111,7 @@ Always pass `--environment preview`. Without it, the update would be made with y
 settings; if `EXPO_PUBLIC_CONTENT_CHANNEL` were unset there, it would mean `production`, which hides
 every draft lesson.
 
-The runtime version is the app version, `version` in `app.json` (D74). An update only reaches
+The runtime version is the app version, `version` in `app.json` (D90). An update only reaches
 builds with the same version. Every native change (a package with native code, a config plugin, a
 native setting in `app.json` or `app.config.ts`) bumps the version in the same commit; then make a
 new build and share the new link, because older builds stop receiving updates. The update's

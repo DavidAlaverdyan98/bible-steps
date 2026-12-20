@@ -41,7 +41,7 @@ mark an item `[x]` with its commit hash once fixed.
   `bible-steps-dev` (Step 3 and Step 4 Gates combined).
 
 - [ ] **EAS build fails at "Configure expo-updates" with the fingerprint policy** (`app.json`
-  `runtimeVersion`, D72 → D74) — preview and development builds failed on EAS although
+  `runtimeVersion`, D72 → D90) — preview and development builds failed on EAS although
   `npx expo-updates runtimeversion:resolve` worked locally, so the hash differs between this PC and
   EAS. Back on `appVersion` for now, which relies on remembering to bump `version` on native changes.
   *Fix:* run `npx expo-updates fingerprint:generate --platform android` locally and compare its

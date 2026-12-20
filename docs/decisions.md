@@ -653,7 +653,7 @@ Step 1 runs in Expo Go only: no package that needs native code outside Expo Go. 
 Google (Step 2) needs development builds made with EAS; from then on the app runs in its own
 development build, not in Expo Go.
 
-**D72 — Runtime version: the fingerprint policy** · `SUPERSEDED` by D74 (Dec 17, 2026)
+**D72 — Runtime version: the fingerprint policy** · `SUPERSEDED` by D90 (Dec 17, 2026)
 `app.json` uses `"runtimeVersion": { "policy": "fingerprint" }` (it was `appVersion`). The runtime
 version is a hash of everything that shapes the native app: native dependencies, config plugins and
 the evaluated app config. An EAS Update only reaches builds with the same
@@ -672,7 +672,7 @@ update made after adding a native package went to older builds and crashed them)
 - **Checking.** EAS shows the runtime version of each build and of each update; they must match.
   Locally, `npx expo-updates runtimeversion:resolve --platform android` (or `ios`) prints it.
 
-**D74 — Runtime version follows the app version; bump it on every native change** · `CONFIRMED` (Dec 17, 2026, David)
+**D90 — Runtime version follows the app version; bump it on every native change** · `CONFIRMED` (Dec 17, 2026, David; numbered D74 until Dec 20, 2026, when it was renumbered because D74 is the username rules)
 Supersedes D72. EAS builds failed at "Configure expo-updates" with the fingerprint policy (preview
 and development profiles), although `runtimeversion:resolve` worked locally. Until that mismatch is
 understood, `app.json` is back on `"runtimeVersion": { "policy": "appVersion" }`.

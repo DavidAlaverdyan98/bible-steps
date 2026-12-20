@@ -91,7 +91,7 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
 - change `app.json` identifiers (`ios.bundleIdentifier`, `android.package`, `scheme`);
 - change native code (a new or upgraded native package, a config plugin, or a native setting in
   `app.json`): the change must also bump `version` in `app.json`, or updates will reach builds
-  that lack the new native code (D74);
+  that lack the new native code (D90);
 - delete user data, or any file you didn't create in this task.
 
 ## Stack (details and versions: docs/architecture.md)
