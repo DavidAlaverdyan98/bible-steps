@@ -8,7 +8,7 @@ import type { LessonWithState } from '@/state/selectors';
 import { useReducedMotion } from 'react-native-reanimated';
 import { motion, roadSizes, maxFontSizeMultiplier } from '@/ui/tokens';
 import { useRoadReveal } from './useRoadReveal';
-import { CoursePath, roadOffset } from './CoursePath';
+import { CoursePath, roadEnd, roadOffset } from './CoursePath';
 import { roadRows } from './roadRows';
 
 const course = CourseSchema.parse(fakeCourse());
@@ -141,11 +141,22 @@ it('R4: completed levels stay below a single final finish', () => {
   ]);
 });
 
-it('D16: measures the header and banner before centring a distant lamp', () => {
-  expect(roadOffset(1, 0, 88, 260, 180)).toBeNull();
-  expect(roadOffset(1, 600, 88, 260, 0)).toBeNull();
-  expect(roadOffset(300, 600, 88, 260, 180)).toBe(260 + 180 + 299 * 88 + 44 - 300);
-  expect(roadOffset(1, 600, 176, 260, 280)).toBe(260 + 280 + 88 - 300);
+it('D16: measures the header, banner and content before centring a distant lamp', () => {
+  // A long road: lamp 300 has another 300 below it, so it can be centred.
+  const content = 260 + 180 + 600 * 88 + roadEnd;
+  expect(roadOffset(1, 0, 88, 260, 180, content)).toBeNull();
+  expect(roadOffset(1, 600, 88, 260, 0, content)).toBeNull();
+  expect(roadOffset(1, 600, 88, 260, 180, 0)).toBeNull();
+  expect(roadOffset(300, 600, 88, 260, 180, content)).toBe(260 + 180 + 299 * 88 + 44 - 300);
+  expect(roadOffset(1, 600, 176, 260, 280, content)).toBe(260 + 280 + 88 - 300);
+});
+
+it.each([
+  [500, 260 + 180 + 5 * 88 + roadEnd - 500],
+  [900, 0],
+])('S05: on a %i dp screen the first lesson never scrolls past the end of the road', (h, end) => {
+  const content = 260 + 180 + 5 * 88 + roadEnd;
+  expect(roadOffset(5, h, 88, 260, 180, content)).toBe(end);
 });
 
 it('D37: centres the highest unlock on open, restored progress and a course switch, respecting drag and reduced motion', async () => {
@@ -175,26 +186,85 @@ it('D37: centres the highest unlock on open, restored progress and a course swit
           nativeEvent: { layout: { width: 320, height, x: 0, y: 0 } },
         });
       }
+      await fireEvent(screen.getByTestId('course-road'), 'contentSizeChange', 320, content);
     };
     const row = Math.ceil(
       roadSizes.row *
         Math.min(maxFontSizeMultiplier, Math.max(1, Dimensions.get('window').fontScale)),
     );
+    // Header, banner, five lamps and the small end below lesson 1.
+    const content = 260 + 180 + 5 * row + roadEnd;
+    const centre = (lamps: number) => Math.min(140 + lamps * row, content - 600);
     const view = await render(path('a', 0));
     expect(scroll).not.toHaveBeenCalled();
     await measure();
-    expect(scroll).toHaveBeenLastCalledWith({ offset: 140 + 4.5 * row, animated: false });
+    expect(scroll).toHaveBeenLastCalledWith({ offset: centre(4.5), animated: false });
     await view.rerender(path('a', 3));
-    expect(scroll).toHaveBeenLastCalledWith({ offset: 140 + 1.5 * row, animated: false });
+    expect(scroll).toHaveBeenLastCalledWith({ offset: centre(1.5), animated: false });
     await fireEvent(screen.getByTestId('course-road'), 'scrollBeginDrag', { nativeEvent: {} });
     scroll.mockClear();
     await view.rerender(path('a', 4));
     expect(scroll).not.toHaveBeenCalled();
     await view.rerender(path('b', 2));
     await measure();
-    expect(scroll).toHaveBeenLastCalledWith({ offset: 140 + 2.5 * row, animated: false });
+    expect(scroll).toHaveBeenLastCalledWith({ offset: centre(2.5), animated: false });
   } finally {
     scroll.mockRestore();
     jest.mocked(useReducedMotion).mockReturnValue(false);
   }
 });
+
+it.each([500, 900])(
+  'S05, R4: on a %i dp screen the road ends just below lesson 1 and hidden levels add nothing',
+  async (viewport) => {
+    const scroll = jest.spyOn(FlatList.prototype, 'scrollToOffset').mockImplementation(() => {});
+    jest.mocked(useReducedMotion).mockReturnValue(true);
+    try {
+      await render(
+        <CoursePath
+          course={course}
+          lang="en"
+          header={<View />}
+          onStone={jest.fn()}
+          onOpen={jest.fn()}
+          lessons={[
+            ...Array.from({ length: 5 }, (_, i) => item(i + 1, i === 0 ? 'current' : 'locked')),
+            item(1, 'locked', 2),
+            item(2, 'locked', 2),
+            item(1, 'locked', 3),
+          ]}
+        />,
+      );
+      // Only level 1 is on the road: one banner and its five lamps, no later levels.
+      expect(screen.getAllByRole('header')).toHaveLength(1);
+      expect(screen.getAllByRole('button', { name: /^Lesson / })).toHaveLength(5);
+      expect(screen.getByTestId('road-end')).toHaveStyle({ height: roadEnd });
+      for (const [name, height] of [
+        ['course-road', viewport],
+        ['road-header', 260],
+        ['road-banner', 180],
+      ] as const) {
+        await fireEvent(screen.getByTestId(name), 'layout', {
+          nativeEvent: { layout: { width: 320, height, x: 0, y: 0 } },
+        });
+      }
+      const row = Math.ceil(
+        roadSizes.row *
+          Math.min(maxFontSizeMultiplier, Math.max(1, Dimensions.get('window').fontScale)),
+      );
+      const content = 260 + 180 + 5 * row + roadEnd;
+      // The scroll waits for the content height, so it never aims past the end.
+      expect(scroll).not.toHaveBeenCalled();
+      await fireEvent(screen.getByTestId('course-road'), 'contentSizeChange', 320, content);
+      // At most, the end of the road meets the bottom of the screen: never empty sky below it.
+      expect(scroll).toHaveBeenLastCalledWith({
+        offset: Math.max(0, content - viewport),
+        animated: false,
+      });
+      expect(screen.getByTestId('road-end')).toHaveStyle({ height: roadEnd });
+    } finally {
+      scroll.mockRestore();
+      jest.mocked(useReducedMotion).mockReturnValue(false);
+    }
+  },
+);

@@ -29,18 +29,26 @@ export type CoursePathProps = {
   onOpen: (lessonId: string) => void;
 };
 
-/** Only the top banner and header wrap. All lamps up to the target have equal height. */
+/**
+ * Only the top banner and header wrap. All lamps up to the target have equal height. The road
+ * ends at the first lesson, so a lamp near the bottom stops short of the centre: never scroll
+ * past the end of the content (iOS would leave empty sky until the next touch).
+ */
 export function roadOffset(
   index: number,
   viewport: number,
   height: number,
   header: number,
   banner: number,
+  content: number,
 ) {
-  if (index < 0 || !viewport || !header || !banner) return null;
+  if (index < 0 || !viewport || !header || !banner || !content) return null;
   const centre = index === 0 ? banner / 2 : banner + (index - 0.5) * height;
-  return Math.max(0, header + centre - viewport / 2);
+  return Math.max(0, Math.min(header + centre - viewport / 2, content - viewport));
 }
+
+/** Below the first lesson: just enough room to clear the tab bar, never a half-screen gap. */
+export const roadEnd = spacing.l;
 
 const initialRows = 10;
 const keyOf = (row: RoadRow) => row.key;
@@ -86,12 +94,15 @@ export function CoursePath({
       : rows.findIndex((r) => r.kind === 'lamp' && r.state !== 'locked');
   const [viewport, setViewport] = useState(0);
   const [headerHeight, setHeaderHeight] = useState(0);
+  const [content, setContent] = useState(0);
   const [top, setTop] = useState({ key: '', height: 0 });
   const first = rows[0]?.key;
   const dragged = useRef(false);
   const padding = Math.max(0, (viewport - height) / 2);
   const offset =
-    first === top.key ? roadOffset(target, viewport, height, headerHeight, top.height) : null;
+    first === top.key
+      ? roadOffset(target, viewport, height, headerHeight, top.height, content)
+      : null;
   const destination = rows[target]?.key;
   const last = useRef<{ destination: string | undefined; offset: number } | null>(null);
   useEffect(() => {
@@ -111,6 +122,7 @@ export function CoursePath({
         setViewport(layout.height);
         setMeasured(layout.width);
       }}
+      onContentSizeChange={(_, contentHeight) => setContent(contentHeight)}
       ListHeaderComponent={
         <View
           testID="road-header"
@@ -122,7 +134,10 @@ export function CoursePath({
       }
       ListFooterComponent={
         rows.length ? (
-          <View style={{ height: padding, backgroundColor: roadColors.sky }} />
+          <View
+            testID="road-end"
+            style={{ height: roadEnd, backgroundColor: roadColors.sky }}
+          />
         ) : undefined
       }
       refreshing={refresh?.refreshing ?? false}
