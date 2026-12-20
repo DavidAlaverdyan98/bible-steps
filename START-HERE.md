@@ -1,10 +1,12 @@
 # Start here: build Bible Steps with an AI agent
 
-This folder is a fresh start. It holds the plan, and the AI agent (Claude Code or Cursor) will create
-the app's code here, step by step, beginning with a simple MVP. Your old project, `my-bible-app`, is
-untouched and nothing here depends on it, except the five lesson drafts copied into `content/`.
+This folder holds the app and its plan. The AI agent (Claude Code or Cursor) builds it step by step,
+one task at a time. Steps 1–4 are built (Dec 2026): the app runs on Android in development and
+preview builds, against the cloud project `bible-steps-dev`. Steps 5 and 6 (beta, release, launch)
+are next. Your old project, `my-bible-app`, is untouched and nothing here depends on it.
 
-The same specification, laid out for reading: `Bible Steps — Documentation.pdf`, one folder up.
+`Bible Steps — Documentation.pdf`, one folder up, is the original specification from before the
+build; where it differs from `docs/`, `docs/` wins. `docs/README.md` says which doc covers what.
 
 ## What's in this folder
 
@@ -13,33 +15,42 @@ The same specification, laid out for reading: `Bible Steps — Documentation.pdf
 | `START-HERE.md` | you | this guide |
 | `AGENTS.md` | the agent | rules every AI agent follows (Cursor reads it directly) |
 | `CLAUDE.md` | Claude Code | loads AGENTS.md, plus a few Claude Code habits |
-| `setup/reviewer-agent.md` | Claude Code | a reviewer that checks finished work with fresh eyes; Task 1.1 moves it to `.claude/agents/reviewer.md` |
-| `docs/` | both | the specification: rules, decisions, screens, design, content, architecture, privacy; `docs/sketches/` has pictures of the main screens |
+| `.claude/agents/reviewer.md` | Claude Code | a reviewer that checks finished work with fresh eyes |
+| `docs/` | both | the specification: rules, decisions, screens, design, content, architecture, privacy, sharing; `docs/README.md` is the map; `docs/sketches/` has pictures of the main screens |
+| `docs/progress/` | both | logs of each step, the backlog of bugs and improvements, your own list (`my-list.md`) |
 | `steps/` | both | the build plan: six steps, each split into tasks you give the agent one at a time |
-| `content/` | you | lessons: five English drafts of Simple Bible level 1, and an Armenian glossary |
+| `content/` | you | lessons in `content/courses/` (Simple Bible, Deeper Bible, the test course), and the Armenian glossary; the plan of all lessons is `docs/curriculum.md` |
+| `src/`, `supabase/`, `scripts/` | the agent | the app, the server (database and Edge Functions) and the npm scripts |
 
 ## The six steps
 
-| Step | File | What you get | Before the next step |
+| Step | File | What you get | Status |
 |---|---|---|---|
-| 1 | `steps/01-mvp.md` | Simple MVP on your phone: onboarding, 5 lessons, 2 exercise types, daily goal, streak. No server. | Gate 1 and Gate 2 |
-| 2 | `steps/02-accounts-and-server.md` | Sign in with Apple or Google; the server keeps the official progress and stops cheating; account deletion | two-phone test |
-| 3 | `steps/03-core-learning.md` | All five exercise types, more courses, Practice, reminders, lessons downloaded as packs, the animated hero and sounds | two weeks of daily use |
-| 4 | `steps/04-friends-and-challenges.md` | Usernames, friends, invite links, block and report, weekly group challenges, push notifications | three-account test |
-| 5 | `steps/05-beta-and-release.md` | Analytics, crash reports, website and legal pages, store listings, beta test | Gate 3 |
-| 6 | `steps/06-launch-and-after.md` | Launch, hotfixes, weekly routine, the next features | — |
+| 1 | `steps/01-mvp.md` | Simple MVP on your phone: onboarding, 5 lessons, 2 exercise types, daily goal, streak. No server. | built |
+| 2 | `steps/02-accounts-and-server.md` | Sign in with Apple or Google; the server keeps the official progress and stops cheating; account deletion | built (Apple sign-in waits for the Apple account) |
+| 3 | `steps/03-core-learning.md` | All five exercise types, more courses, Practice, reminders, lessons downloaded as packs, the animated hero and sounds | built |
+| 4 | `steps/04-friends-and-challenges.md` | Usernames, friends, invite links, block and report, weekly group challenges, push notifications | built (iPhone push waits for the Apple account) |
+| 5 | `steps/05-beta-and-release.md` | Production server, analytics, crash reports, website and legal pages, store listings, the Android closed test, then iPhone | next |
+| 6 | `steps/06-launch-and-after.md` | Launch, hotfixes, daily and weekly routine, the next features | — |
 
-Your roadmap's dates at about 10 hours a week: Step 1 from Jan 11 to Mar 14 2027, then testers and
-pastors until Apr 4; Step 2 Apr 5 – Jun 27; Step 3 Jun 28 – Nov 14; Step 4 Nov 15 – Jan 9 2028;
-Step 5 Jan 10 – Feb 20; launch Feb 21 2028. With the agent writing most of the code, the coding may
-go faster; lesson writing and reviewers usually set the real pace.
+Steps 1–4 were written as a plan before the code. Where they differ from what was built,
+`docs/decisions.md` wins.
+
+**Current estimate:** launch in March–April 2027. Android goes first; the iPhone follows once you
+have the Apple Developer account. Lesson writing, the reviewers and Google Play's 14-day closed test
+set the pace now, not the code.
+
+**Plan vs actual:** the roadmap planned Steps 1–4 for Jan 2027 – Jan 2028 and launch on Feb 21, 2028;
+with the agent writing the code, Steps 1–4 were built Dec 8–20, 2026.
 
 ## One-time setup (Windows)
 
 1. Install Node.js LTS (nodejs.org) and Git for Windows (git-scm.com).
 2. Install Claude Code (official guide at docs.claude.com) and/or Cursor (cursor.com).
-3. Install Expo Go on your Android phone and your iPhone.
-4. Create a free Expo account at expo.dev. You'll need it in Task 1.9 to share the app.
+3. Create a free Expo account at expo.dev, and install EAS CLI (`npm install -g eas-cli`).
+4. Install the app's development build on your phone (`docs/sharing.md`, "Development builds").
+   Expo Go was enough for Step 1 only; since Step 2 the app needs its own build.
+5. Docker Desktop, for the local Supabase (`npx supabase start`, `npm run start:local`).
 
 Each later step lists the accounts it needs under "Before you start".
 
@@ -54,7 +65,9 @@ Each later step lists the accounts it needs under "Before you start".
    ```
 
 3. Read the plan, answer its questions, then say "OK, go".
-4. When it reports, do the phone checks it lists: `npx expo start`, then scan the QR code in Expo Go.
+4. When it reports, do the phone checks it lists: `npx expo start --dev-client` (or
+   `npm run start:local` against the local Supabase), then open the app's development build and
+   scan the QR code.
 5. If everything works, say "Commit with your message". Then clear the context (`/clear` in Claude
    Code, a new chat in Cursor) before the next task.
 
@@ -147,20 +160,23 @@ To undo the whole run: `git reset --hard before-auto-run-step-1`.
 
 ## Your work outside the code
 
-- **Lessons.** Edit the five English drafts and check every claim against the passage. The agent can
-  draft the Armenian versions (Task 1.10); you correct them. Two reviewers approve each lesson before
-  it reaches a store build. Rules: `docs/content-format.md`.
+- **Lessons.** The plan of every lesson is `docs/curriculum.md`; the lessons are in
+  `content/courses/`. Check every claim against the passage. The agent can draft the Armenian
+  versions; you and the reviewers correct them, using the terms in `content/glossary-hy.md` (D89).
+  Two reviewers approve each lesson before it reaches a store build. Rules: `docs/content-format.md`.
 - **The hero.** Decided: the App lamp (D36). Its drawings and specification are in `docs/hero/`
   (`HERO-SPEC.md`, one SVG per mood, the flame at four streak lengths, `hero-overview.png`); the app
   draws and animates it in code, so no animation files or tools are needed. To change the hero,
   change those drawings and the spec. Rules for the hero: `docs/design.md`, "The hero".
-- **People.** Friends for Gate 1, five new testers and two reviewers for Gate 2, at least 12 testers
-  for the Google Play beta.
-- **Money.** About $135 in year 1 at minimum: Apple Developer $99 a year, Google Play $25 once, a
-  domain about $11 a year. Supabase Pro at $25 a month from the beta, for daily backups.
+- **People.** Two lesson reviewers, and at least 12 testers with Android phones who keep the app
+  installed for 14 days in a row for Google Play's closed test (new personal accounts need it before
+  production). iPhone testers join later, through TestFlight.
+- **Money.** About $135 in year 1 at minimum: Google Play $25 once, a domain about $11 a year, Apple
+  Developer $99 a year (when the iPhone version starts). Supabase Pro at $25 a month for the
+  production project, for daily backups.
 
 ## Open decisions
 
-The end of `docs/decisions.md` lists the choices only you can make (the Armenian form of address,
-which Bible versions the reader opens, the bundle ID and others). Each has a default, so you can start
-now; confirm each one before the step that needs it.
+The end of `docs/decisions.md` lists the choices only you can make (the app name, the domain, the
+legal check, offline-first or online-first (O15) and others). Each has a default or a "decide by"
+point; confirm each one before the step that needs it.
