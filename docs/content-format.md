@@ -8,16 +8,19 @@ enforces every rule marked **(rule)**.
 
 ```text
 content/
-  glossary-hy.md                          Armenian church terms to use consistently
+  glossary-hy.md                          Armenian church and Bible terms to use consistently (D89)
   courses/
-    simple-bible/
+    simple-bible/                         also deeper-bible/, and test-course/ (development only, D69)
       course.json                         the course
       en/level-1/sb-1-01.json             one file per lesson per language
       hy/level-1/sb-1-01.json             same ID in every language (D17)
 ```
 
+The plan of every lesson (titles, passages, what launches first) is `docs/curriculum.md`.
+
 After adding or moving lesson files, run `npm run bundle:content` (level 1 is bundled into the app,
-R22), then `npm run validate:content`.
+R22), then `npm run validate:content`. Levels 2 and up reach phones as packs:
+`npm run packs:upload -- --target dev` (David runs it; it publishes the catalog first, D65).
 
 ## Course: `course.json`
 
@@ -150,7 +153,9 @@ Example of each:
 - Keep sentences short; a lesson takes 3–5 minutes.
 - Armenian: natural Eastern Armenian, the form of address chosen in O3, the terms in
   `content/glossary-hy.md`, Armenian punctuation (`։` full stop, `՝` pause, `՞` question mark on the
-  stressed vowel, «» quotes).
+  stressed vowel, «» quotes). Bible names and terms follow the New Etchmiadzin translation that
+  "Read the passage" opens; a term not yet confirmed goes under "Bible terms to confirm" in the
+  glossary for the reviewer (D89).
 
 ## Review workflow
 

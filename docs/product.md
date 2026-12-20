@@ -34,9 +34,12 @@ Accounts are for people aged 16 and over until a legal check sets the real minim
 
 | Course | Code | For | Status |
 |---|---|---|---|
-| Simple Bible | `sb` | the best-known stories, for anyone starting out | levels 1–2: five drafts each, in hy and en |
-| Deeper Bible | `db` | books, themes and background, for people who know the stories | level 1 (Genesis): five drafts, in hy and en |
-| Apologetics | `ap` | common questions about faith and how Christians answer them | planned (Step 3) |
+| Simple Bible | `sb` | the best-known stories, for anyone starting out | levels 1–3 drafted (five lessons each, hy and en); 20 levels planned |
+| Deeper Bible | `db` | books, themes and background, for people who know the stories | levels 1–2 drafted (five lessons each, hy and en); 20 levels planned |
+| Apologetics | `ap` | common questions about faith and how Christians answer them | planned for after launch |
+
+The plan of every lesson, and what launches first (Simple Bible levels 1–6, Deeper Bible levels
+1–4), is in `docs/curriculum.md`.
 
 Every course is open: none requires finishing another (R3). A course has levels, a level has lessons,
 and a lesson has 5 to 8 exercises.

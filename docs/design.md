@@ -156,8 +156,8 @@ title, state and any level ending. Allow 200% text, 48 dp targets, 4.5:1 text co
 
 ## Motion
 
-All motion uses react-native-reanimated, and every reaction is triggered through one module,
-`src/lib/moments.ts` (D37), so sounds and the animated hero plug in later without touching screens.
+All motion uses react-native-reanimated, and every reaction (haptics, sounds, hero moods,
+confetti) is triggered through one module, `src/lib/moments.ts` (D37), never from screens.
 
 | Moment | What moves | Time |
 |---|---|---|
@@ -169,10 +169,11 @@ All motion uses react-native-reanimated, and every reaction is triggered through
 | Three right in a row | a short "Three in a row!" banner above the bar (nothing saved) | 1 s |
 | Lesson complete | confetti burst, "+4" counts up, today's ring fills, hero cheers; if a streak day was added, the hero's flame grows from the old size to the new | 1.5 s |
 | Goal met / streak extended | the flame grows and the streak number flips up | 1 s |
-| Level complete | the milestone stone lights up; hero cheers (jumps) | 1.5 s |
+| Level complete | S16 in its HeroSheet panel, hero cheers (jumps); back on the road the sun rises at the level's end and the next road fades in (S05) | 1.5 s |
+| Pop-up (HeroSheet, D88) | slides up with ease-out, down on close; input never waits for it | 180 ms up, 120 ms down |
 
-With "reduce motion" on: no shaking, bouncing or confetti; short fades only; the hero shows a still
-pose. Celebrations never block the Continue button for more than 1 second.
+With "reduce motion" on: no shaking, bouncing or confetti; short fades only; pop-ups appear at once;
+the hero shows a still pose. Celebrations never block the Continue button for more than 1 second.
 
 ## Sound (Step 3)
 
@@ -182,7 +183,7 @@ course complete (`level-complete.mp3`). Only one sound plays per screen, with pr
 level/course complete > streak extended > goal met > lesson complete. On S09, the first finished
 lesson or Practice of the day (D71) plays `streak.mp3`; meeting today's daily goal on a later
 session cheers with confetti and plays `lesson-complete.mp3` (no separate sound). A "Sound effects"
-switch in Me (on by default) turns them off. They follow the phone's silent switch, mix with other
+switch in Settings (on by default) turns them off. They follow the phone's silent switch, mix with other
 audio, and never carry meaning alone (the screen always says the same thing). Sounds are made by
 David or come with a licence that allows use in an app (CC0 or bought); the licence is noted in
 `assets/sounds/LICENSES.md`.
@@ -232,7 +233,7 @@ lengths, and `hero-overview.png`).
 | Course complete | S16 | `cheer` | "You finished the whole course. Well done!" |
 | Practice start | S15 | `thinking` | "Let's go over a few tricky ones." |
 | Loading, sync | anywhere | `thinking` | — |
-| Late evening, goal not met | Home | `sleepy` | "There's still time for a short lesson." |
+| Late evening (from 20:00), goal not met | Home | `sleepy` | "There's still time for a short lesson." |
 | Challenge goal reached | S23 | `cheer` | "Your group did it!" |
 | Empty states and errors | any | `idle` / `oops` | "Nothing to practise today. Nice." |
 
@@ -261,14 +262,20 @@ app icon is designed with the hero (O1; the hero is decided, D36).
 | `Card` | surface, radius 16, border + 3D edge, optional press feedback |
 | `OptionCard` | answer option with radio semantics: role `radio`, checked state, label "<text>, option 2 of 4"; 3D; selected and right/wrong states |
 | `Tile` | match-pairs and put-in-order item: role `button`, selected state, a label that names its state in words (matched, right place, wrong place); 3D; shakes on a wrong pair (not with reduce motion) |
-| `RoadLamp` | done, current, unlocked and not yet open on the night or day scene |
+| `RoadLamp` (`src/features/home/`, drawn with `ClayLamp`) | done, current, unlocked and not yet open on the night or day scene |
 | `LevelBanner` | the level card: level number, title, "N of M lamps lit", gold bar |
 | `RoadPill` | chunky pill on the road scene (course, streak); a button only with `onPress` |
 | `ProgressBar` | thick (16), rounded, in the course colour (or fixed scene colours and a thinner height), spring fill with a shine; announces "3 of 7" |
 | `ProgressRing` | today's minutes against the goal (react-native-svg); turns `gold` when met |
 | `StreakChip` | flame + number; label "Streak: 5 days" |
 | `Badge` | small pill: Draft, Not translated yet, Locked |
-| `HeroSheet` | D88 rounded panel with lamp, title, kind line, optional box and safe primary action. Opens in 180 ms, closes in 120 ms, instant with reduced motion. Focus moves inside. |
+| `HeroSheet` | D88 rounded panel with lamp, title, kind line, optional box and safe primary action. Opens in 180 ms, closes in 120 ms, instant with reduced motion. Focus moves inside. Every pop-up uses it (shown through `Sheet` and `SheetHost`). |
+| `RoadTabBar` | the tab bar (see "Tab bar") |
+| `SceneCard` | a card on the road scene, in the scene's day or night colours |
+| `Pressable3D` | the 3D press behaviour that Button, Card and OptionCard share |
+| `Checkbox` | S11's consent boxes, with an optional link |
+| `Avatar` | a preset avatar (Christian symbols, D83) in a circle |
+| `CountUp`, `PopIn` | the counting minutes and the pop of a new number (S09) |
 | `Hero` | the hero (see above) |
 | `SpeechBubble` | the hero's line; accessible text |
 | `Confetti` | Reanimated particles in course and gold colours; nothing with reduce motion |

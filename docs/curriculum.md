@@ -63,7 +63,9 @@ The two courses differ on purpose:
 ## Order of work
 
 1. Write one level at a time (5 lessons × hy + en), as drafts.
-2. David and the reviewer check it; mark approved; `npm run catalog:publish -- --target dev` and
-   `npm run packs:upload -- --target dev`.
+2. David and the reviewer check it, with the Armenian terms in `content/glossary-hy.md` (D89); mark
+   approved; `npm run packs:upload -- --target dev` (it runs `catalog:publish` first). Level 1 is
+   bundled in the app instead: after a change there, `npm run bundle:content`, `catalog:publish`,
+   then an EAS update.
 3. Launch with Simple Bible levels 1–6 and Deeper Bible levels 1–4. Add the rest after launch: new
    levels go out as packs, no app update needed.

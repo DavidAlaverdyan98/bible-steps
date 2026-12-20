@@ -16,7 +16,7 @@ the legal texts themselves are drafted in Step 5 and checked by a lawyer (O7).
 | Consent and terms acceptance, with dates and version | server | proof of consent (R27) | account deleted | — |
 | Username and preset avatar | server, Step 4 | friends can find and recognise you | changed or account deleted | your friends only |
 | Friends, blocks, reports, challenges | server, Step 4 | the social features | account deleted (reports: see below) | the people involved |
-| Push token | server, Step 4 | challenge notifications | sign-out, dead token, or account deleted | Expo, Apple, Google (delivery) |
+| Push token | server, Step 4 | challenge notifications | sign-out, dead token, or account deleted | Expo's push service, then Google's Firebase Cloud Messaging (Android) or Apple's APNs (iPhone), for delivery only (D79) |
 | Push tickets (ticket ID and token) | server, Step 4 | find dead tokens (D79) | receipt checked, 24 hours at most, or account deleted | — |
 | Usage events with a random install ID | PostHog (EU), Step 5 | improve the app | 1 year | PostHog (processor) |
 | Crash reports without personal data | Sentry, Step 5 | fix crashes | 90 days | Sentry (processor) |
@@ -38,7 +38,7 @@ membership, free text of any kind except an optional report note (Step 4).
 
 ## Deleting an account (R28)
 
-- **In the app:** Me → Account → Delete account. The screen lists what is deleted, asks twice, then
+- **In the app:** Me → All settings → Account → Delete account (D87). The screen lists what is deleted, asks twice, then
   the `delete-account` function deletes the auth user, and every row cascades: profile, results,
   daily activity, streak, review items, enrollments, friendships, invites, challenge memberships,
   push tokens. Blocks are deleted. Reports this user made about others are kept with the reporter's ID
@@ -82,7 +82,7 @@ membership, free text of any kind except an optional report note (Step 4).
 - Reports land in `blocks_reports`; David checks open reports daily, acts on objectionable content
   within 24 hours, and never leaves a report open more than 7 days (D82), in the SQL editor through
   the `admin` schema, which the API never exposes (D80). How: `docs/runbooks/moderation.md`.
-- A contact email is published in the app (Me → Contact us) and on the website.
+- A contact email is published in the app (Me → All settings → Contact us) and on the website.
 
 ## Store checklists
 
@@ -114,4 +114,5 @@ membership, free text of any kind except an optional report note (Step 4).
   lawyer confirms what applies and the wording of the consent text.
 - Minimum age for accounts (D22).
 - Privacy policy and terms in Armenian and English (Step 5).
-- Processors (Supabase, PostHog, Sentry, Expo) and where they store data.
+- Processors (Supabase, PostHog, Sentry, Expo, Google Firebase Cloud Messaging for Android push)
+  and where they store data; Apple and Google also sign people in.

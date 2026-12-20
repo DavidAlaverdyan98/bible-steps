@@ -131,7 +131,7 @@ issues or email**.
 
 - Never copy usernames, report notes or user IDs into Git, issues, chat, analytics or email.
 - Never contact a user about a report except to answer an email they sent to the support address
-  (Me → Contact us). Answer from that address.
+  (Me → All settings → Contact us). Answer from that address.
 - Never search for a reported person outside the app.
 
 ## Adding a word to the filter

@@ -54,7 +54,7 @@ Dark mode: keep the lamp's own colours (it is a character, not UI). Only the sha
 | oops | Wrong answer | Hand on head, worried brows, "o" mouth | Quick shake (x ±4 px, 3 times); flame dips and leans |
 | thinking | Hint, loading | Eyes look up-left, hand at chin | Thought dots appear one by one |
 | reading | Lesson intro, a verse | Holding an open book, eyes down | Pupils move slowly left to right; blink now and then |
-| sleepy | No lesson yet today | Eyes closed, tiny flame | Slow breathing; "z z" floats up and fades |
+| sleepy | Home late in the evening (from 20:00) while today's goal isn't met | Eyes closed, tiny flame | Slow breathing; "z z" floats up and fades |
 
 All moods also blink: every 3–6 s, the eyes squash to scaleY 0.1 for ~120 ms. Not in cheer or sleepy.
 

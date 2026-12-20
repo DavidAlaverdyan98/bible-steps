@@ -119,6 +119,13 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Improvements & nits
 
+- [ ] **Stepping-stone names left in the code** (Dec 20, 2026, docs sync). The road uses lamps now
+  (D85), but `src/ui/PathStone.tsx` still exports `MilestoneStone` (used only by the gallery,
+  `src/features/dev/GallerySections.tsx:145`), the lamp artwork lives in `src/ui/StoneArtwork.tsx`
+  and the lesson sheet is `src/features/home/StoneSheet.tsx`. The old names mislead the next
+  reader. Fix: delete `MilestoneStone` if the gallery no longer needs it, rename the files to
+  lamp names (`LampArtwork.tsx`, `LessonSheet.tsx`), no behaviour change.
+
 - [ ] **Unused template packages** (Dec 20, 2026, docs sync). `package.json` still lists packages
   from the create-expo template that no file in `src/` imports: `@expo/ui`, expo-glass-effect,
   expo-symbols, expo-image, expo-device, expo-linking, expo-system-ui,

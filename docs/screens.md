@@ -1,7 +1,8 @@
 # Screens
 
-Every screen the app will have, with the step that builds it. Layout, colours and components come
-from `docs/design.md`; words come from the translation files, never hard-coded.
+Every screen the app has, with the step that built it (Steps 1–4 are built; Step 5 adds a few
+settings). Layout, colours and components come from `docs/design.md`; words come from the
+translation files, never hard-coded.
 
 ## Navigation map
 
@@ -31,7 +32,8 @@ flowchart TD
   S15 --> S07
   S14 --> S05["S05 Course path"]
   S05 --> S06
-  S10 --> S13["S13 Account (Step 2)"]
+  S10 --> SET["Settings (D87)"]
+  SET --> S13["S13 Account (Step 2)"]
   S19 --> S20["S20 Add friend"]
   S19 --> S21["S21 Friend profile"]
   S19 --> S23["S23 Challenge"]
@@ -39,6 +41,14 @@ flowchart TD
 ```
 
 The tabs are **Learn** (Home), **Courses**, **Friends** and **Me**. Practice opens from Learn.
+Settings is its own screen, opened from Me (D87).
+
+**Pop-ups (D88).** Every pop-up in the app is a HeroSheet: the day or night panel with the lamp, a
+title, a kind line and the actions; the safe choice is the primary button, and only a final
+destructive action is tinted red. That covers S08 feedback, leaving a lesson, S17, the course
+switcher, lesson sheets on the road, setting pickers, sign-out and delete account, block and
+report. S09, S16 and S22 use the same panel inside their own routes. Quiet sync and offline notes
+stay inline; system permission dialogs stay native.
 
 <!-- pdf:skip-start -->
 ## Sketches
@@ -68,7 +78,7 @@ one of these screens, open its picture.
 
 | ID | Screen | Route | Step |
 |---|---|---|---|
-| S01 | Language | `onboarding/language` | 1 (+ "I already have an account" in 2) |
+| S01 | Language | `onboarding/index` | 1 (+ "I already have an account" in 2) |
 | S02 | First course | `onboarding/course` | 1 |
 | S03 | Daily goal | `onboarding/goal` | 1 |
 | S04 | Home | `(tabs)/index` | 1, grows in 3 and 4 |
@@ -77,14 +87,14 @@ one of these screens, open its picture.
 | S07 | Exercise | inside the lesson route | 1 (2 types), 3 (5 types) |
 | S08 | Feedback | sheet over S07 | 1 |
 | S09 | Lesson complete | inside the lesson route | 1 |
-| S10 | Me and settings | `(tabs)/me`, `settings` (D87) | 1, grows in 2, 3 and 5 |
+| S10 | Me and settings | `(tabs)/me`, `settings`, `settings/blocked` (D87) | 1, grows in 2, 3, 4 and 5 |
 | S11 | Sign up and consent | `sign-up` | 2 |
 | S12 | (merged into S11) | — | — |
 | S13 | Account | `account` | 2 |
 | S14 | Course catalog | `(tabs)/courses` | 3 |
 | S15 | Practice | `practice` | 3 |
 | S16 | Level and course complete | inside the lesson route | 3 |
-| S17 | Reminder permission | sheet after the first lesson day | 3 |
+| S17 | Reminder permission | sheet after the first lesson of the second day | 3 |
 | S18 | Username and avatar | `profile/edit` | 4 |
 | S19 | Friends | `(tabs)/friends` | 4 |
 | S20 | Add friend | `friends/add` | 4 |
@@ -162,7 +172,7 @@ longer. Body by type:
 - *Fill the gap* (Step 3): the sentence with a gap, then a word bank of 2–4 options.
 Options are 3D cards; a wrong choice shakes briefly (not with reduce motion). Bottom: "Check",
 disabled until an answer is chosen. × and Android back ask "Leave the lesson? This
-lesson's progress won't be saved." with Leave and Stay.
+lesson's progress won't be saved." with Leave and Stay, in a HeroSheet (D88).
 
 **S08 Feedback (R16, D26).** A sheet slides up over the exercise.
 - Right answers show "Correct!", an encouraging line and a green "Continue". The hero is
@@ -181,9 +191,11 @@ reduce motion); when today's goal is met, the ring turns gold and the flame grow
 text box). From Step 2, a quiet sync note ("Saved" or "Will save when you're online"). "Continue" →
 Home, or → S11 after the very first lesson if not signed in.
 
-**S16 Level and course complete (Step 3).** After the last lesson of a level: "Level 1 complete" and
-what the next level is about. After the last lesson of a course: "Course complete" with the date, a
-simple certificate card that can be shared as an image, and suggestions of other courses.
+**S16 Level and course complete (Step 3, D67).** After the last lesson of a level: "Level 1
+complete" and what the next level is about. After the last lesson of a course: "Course complete"
+with the date, a simple certificate card that can be shared as an image, and suggestions of other
+courses. Shown in the HeroSheet panel inside the lesson route (D88); back on the road, the sunrise
+plays once (S05).
 
 ## Me and settings
 
@@ -225,9 +237,10 @@ line at the start. Exercises of any type from any
 lesson of active courses, weakest first; same exercise and feedback components as lessons; ends with
 a short summary (items strengthened). Empty state: "Nothing to practise today. Nice."
 
-**S17 Reminder permission (R21).** Shown once, after the first finished lesson of the second day:
-"Want a gentle reminder at 19:00 if you haven't reached your goal?" Yes (asks the system permission)
-/ Not now.
+**S17 Reminder permission (R21, D66, D71).** Shown once, after the first finished lesson of the
+second day: "Want a gentle reminder at 19:00 on days you haven't studied yet?" Yes (asks the system
+permission) / Not now. The reminder is skipped on a day with a finished lesson or Practice, not
+when the goal is met (D71).
 
 ## Friends and challenges (Step 4)
 

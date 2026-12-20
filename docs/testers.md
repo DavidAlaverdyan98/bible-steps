@@ -20,7 +20,7 @@ Your phone may ask you to allow installing apps from your browser; allow it for 
 The lessons are early drafts and still being reviewed, so they're marked "Draft". The app may update
 itself when you open it; if something looks old, close it fully and open it again.
 
-**Feedback:** Me → Send feedback. Tell me what you liked and anything confusing or broken (which
+**Feedback:** Me → All settings → Send feedback. Tell me what you liked and anything confusing or broken (which
 screen, what you did). It's anonymous. Thank you!
 
 ## Հայերեն
@@ -43,5 +43,5 @@ screen, what you did). It's anonymous. Thank you!
 Դասերը դեռ նախնական սևագրեր են և վերանայվում են, ուստի նշված են «Սևագիր»։ Հավելվածը կարող է
 թարմացվել բացելիս․ եթե ինչ-որ բան հին է թվում, ամբողջովին փակեք և նորից բացեք։
 
-**Կարծիք՝** Ես → Ուղարկել կարծիք։ Գրեք, թե ինչն է դուր եկել, և ինչն է անհասկանալի կամ չի
+**Կարծիք՝** Ես → Բոլոր կարգավորումները → Ուղարկել կարծիք։ Գրեք, թե ինչն է դուր եկել, և ինչն է անհասկանալի կամ չի
 աշխատում (որ էկրանը, ինչ արեցիք)։ Այն անանուն է։ Շնորհակալություն։
