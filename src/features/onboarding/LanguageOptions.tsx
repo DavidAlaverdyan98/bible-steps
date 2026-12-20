@@ -5,12 +5,16 @@ import type { Lang } from '@/domain/types.ts';
 import { Button } from '@/ui/Button';
 import { spacing } from '@/ui/tokens';
 
-export type LanguageOptionsProps = { current: Lang; onChoose: (language: Lang) => void };
+export type LanguageOptionsProps = {
+  current: Lang;
+  inSheet?: boolean;
+  onChoose: (language: Lang) => void;
+};
 
 const LANGUAGES: Lang[] = ['hy', 'en'];
 
 /** «Հայերեն» and "English", each written in its own language (R1, S01). */
-export function LanguageOptions({ current, onChoose }: LanguageOptionsProps) {
+export function LanguageOptions({ current, inSheet, onChoose }: LanguageOptionsProps) {
   const { t } = useTranslation();
   return (
     <View style={styles.list}>
@@ -18,7 +22,7 @@ export function LanguageOptions({ current, onChoose }: LanguageOptionsProps) {
         <Button
           key={language}
           label={t(`common.languageName.${language}`)}
-          variant={language === current ? 'primary' : 'secondary'}
+          variant={language === current ? (inSheet ? 'safe' : 'primary') : 'secondary'}
           onPress={() => onChoose(language)}
           fullWidth
         />

@@ -1,9 +1,9 @@
 import Constants from 'expo-constants';
 import * as WebBrowser from 'expo-web-browser';
-import { useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { Linking, StyleSheet, View, type HostInstance } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 
 import { env } from '@/config/env';
 import { SUPPORT_EMAIL, supportMailto } from '@/config/support';
@@ -18,7 +18,7 @@ import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
 import { ListItem } from '@/ui/ListItem';
 import { Screen } from '@/ui/Screen';
-import { Sheet } from '@/ui/Sheet';
+import { HeroSheet } from '@/ui/HeroSheet';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
@@ -81,8 +81,6 @@ export function SettingsScreen({
   const [syncing, setSyncing] = useState(false);
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
-  const resetCancelRef = useRef<HostInstance>(null);
-  const resetSureCancelRef = useRef<HostInstance>(null);
   const canReset = env.contentChannel !== 'production';
   const version = Constants.expoConfig?.version ?? '?';
 
@@ -179,43 +177,31 @@ export function SettingsScreen({
       <LanguageSheet visible={open === 'language'} onClose={close} />
       <GoalSheet visible={open === 'goal'} onClose={close} />
       {/* Two confirmations before anything is deleted. */}
-      <Sheet visible={open === 'reset'} onRequestClose={close} focusRef={resetCancelRef}>
-        <Text variant="heading">{t('me.resetTitle')}</Text>
-        <Text>{t('me.resetBody')}</Text>
-        <Button
-          label={t('me.resetConfirm')}
-          variant="danger"
-          onPress={() => setOpen('resetSure')}
-          fullWidth
-        />
-        <Button
-          ref={resetCancelRef}
-          label={t('common.cancel')}
-          variant="secondary"
-          onPress={close}
-          fullWidth
-        />
-      </Sheet>
-      <Sheet visible={open === 'resetSure'} onRequestClose={close} focusRef={resetSureCancelRef}>
-        <Text variant="heading">{t('me.resetSureTitle')}</Text>
-        <Text>{t('me.resetSureBody')}</Text>
-        <Button
-          label={t('me.resetFinal')}
-          variant="danger"
-          onPress={() => {
+      <HeroSheet
+        visible={open === 'reset'}
+        onRequestClose={close}
+        variant="danger"
+        title={t('me.resetTitle')}
+        line={t('me.resetBody')}
+        primary={{ label: t('common.cancel'), onPress: close }}
+        secondary={{ label: t('me.resetConfirm'), onPress: () => setOpen('resetSure') }}
+      />
+      <HeroSheet
+        visible={open === 'resetSure'}
+        onRequestClose={close}
+        variant="danger"
+        title={t('me.resetSureTitle')}
+        line={t('me.resetSureBody')}
+        primary={{ label: t('common.cancel'), onPress: close }}
+        secondary={{
+          label: t('me.resetFinal'),
+          destructive: true,
+          onPress: () => {
             useProgress.getState().resetAll();
             close();
-          }}
-          fullWidth
-        />
-        <Button
-          ref={resetSureCancelRef}
-          label={t('common.cancel')}
-          variant="secondary"
-          onPress={close}
-          fullWidth
-        />
-      </Sheet>
+          },
+        }}
+      />
     </>
   );
 }

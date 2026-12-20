@@ -64,6 +64,15 @@ describe('Settings (D87)', () => {
     open.mockRestore();
   });
 
+  it('D88: Close cancels the last reset step', async () => {
+    await render(<MeScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /^Reset progress/ }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Reset' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByText('Yes, delete my progress')).toBeNull();
+    expect(useProgress.getState().results).toHaveLength(1);
+  });
+
   it('Reset progress needs two confirmations', async () => {
     await render(<MeScreen />);
     await fireEvent.press(screen.getByRole('button', { name: /^Reset progress/ }));
