@@ -119,6 +119,12 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Improvements & nits
 
+- [ ] **A lesson can link to only one chapter** (`src/content/schema.ts`, `PassageRefSchema`) — the
+  curriculum has passages over several chapters (GEN 2–3, GEN 6–9, GEN 12; 15, EXO 19–20, EXO 25; 40),
+  but `passageRef` holds one chapter, so "Read the passage" opens only the first and the reader
+  has to read on. sb-3-02, sb-3-03, sb-3-05, db-2-03 and db-2-04 note this in `meta.notes`.
+  *Fix if it matters:* an optional `endChapter` (or a list of refs) in the schema and `readerUrl`.
+  *(Content: Simple Bible level 3, Deeper Bible level 2, Dec 20, 2026)*
 - [x] **CourseComplete confetti colour** (`src/features/milestones/CourseComplete.tsx:117`) — Pass
   `courseId={courseColorId(courseId)}` to `<Confetti>` so Deeper Bible and Apologetics completions
   burst in their own course colour instead of Simple Bible's green. *(Step 3 review, Dec 15, 2026)* — fixed in `9413136`.

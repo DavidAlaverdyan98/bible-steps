@@ -1,0 +1,91 @@
+{
+  "id": "sb-3-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 3,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The garden and the first choice",
+  "passageLabel": "The garden of Eden in the book of Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 2,
+    "verses": "8-25"
+  },
+  "estMinutes": 4,
+  "summary": "God plants a garden in Eden and gives the first man and woman everything in it, except the fruit of one tree. A serpent tempts them, they eat that fruit, and then they hide from God. God sends them out of the garden, but first he makes clothes for them himself.",
+  "exercises": [
+    {
+      "id": "sb-3-02-e1",
+      "type": "multiple_choice",
+      "prompt": "Which tree did God tell the man not to eat from?",
+      "options": [
+        "The tree of the knowledge of good and evil",
+        "The tree of life",
+        "The fig tree",
+        "The olive tree"
+      ],
+      "answer": 0,
+      "explain": "The man could eat from every other tree in the garden, but not from the tree of the knowledge of good and evil."
+    },
+    {
+      "id": "sb-3-02-e2",
+      "type": "true_false",
+      "statement": "The Bible says the fruit was an apple.",
+      "answer": false,
+      "explain": "The story never says what kind of fruit it was; the apple came later, from paintings and retellings."
+    },
+    {
+      "id": "sb-3-02-e3",
+      "type": "multiple_choice",
+      "prompt": "What did the serpent tell the woman?",
+      "options": [
+        "That she would not die, but would be like God",
+        "That the fruit was poisonous",
+        "That God would give her another garden",
+        "That the man had already eaten it"
+      ],
+      "answer": 0,
+      "explain": "The serpent twisted God's warning: it said they would not die, but would know good and evil, like God."
+    },
+    {
+      "id": "sb-3-02-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God puts the man in the garden",
+        "God makes the woman",
+        "The serpent speaks to the woman",
+        "The man and the woman eat the fruit",
+        "They hide from God among the trees"
+      ],
+      "explain": "The story moves from God's good gifts, to the temptation, to the shame of hiding."
+    },
+    {
+      "id": "sb-3-02-e5",
+      "type": "fill_gap",
+      "text": "To cover themselves, they sewed together ___ leaves.",
+      "options": [
+        "fig",
+        "palm",
+        "olive"
+      ],
+      "answer": 0,
+      "explain": "Once their eyes were opened, they were ashamed of being naked and made coverings from fig leaves."
+    },
+    {
+      "id": "sb-3-02-e6",
+      "type": "true_false",
+      "statement": "Before sending them out of the garden, God made clothes for the man and the woman.",
+      "answer": true,
+      "explain": "Even after they disobeyed, God still cared for them and clothed them with garments made of skin."
+    }
+  ],
+  "reflection": "The first people hid from God when they had done wrong. What helps you come back to God instead of hiding?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": [],
+    "notes": "Plan passage: GEN 2–3. passageRef holds one chapter, so it starts at the garden in GEN 2; the reader continues into GEN 3."
+  }
+}

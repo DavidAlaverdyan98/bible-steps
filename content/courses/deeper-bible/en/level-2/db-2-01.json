@@ -1,0 +1,108 @@
+{
+  "id": "db-2-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 2,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Slavery and the name of God",
+  "passageLabel": "Moses and the burning bush in the book of Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 3,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "The Israelites are slaves in Egypt when God appears to Moses in a bush that burns but is not burned up. God says he has seen his people's suffering and heard their cry, and he sends Moses to Pharaoh to bring them out. When Moses asks for God's name, God gives a name linked to the verb that means to be, the name of the God who is and who will be with his people.",
+  "exercises": [
+    {
+      "id": "db-2-01-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did God appear to Moses?",
+      "options": [
+        "In a bush that burned but did not burn up",
+        "In a dream at night",
+        "In Pharaoh's palace",
+        "On the bank of the river Nile"
+      ],
+      "answer": 0,
+      "explain": "At Horeb, the mountain of God, Moses saw a bush on fire that was not consumed, and God called to him from it."
+    },
+    {
+      "id": "db-2-01-e2",
+      "type": "true_false",
+      "statement": "God told Moses to take off his sandals because the ground was holy.",
+      "answer": true,
+      "explain": "The place where Moses stood was holy because God was present there."
+    },
+    {
+      "id": "db-2-01-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses keeps his father-in-law's flock",
+        "He sees the burning bush",
+        "God calls him by name",
+        "God sends him to Pharaoh",
+        "Moses asks for God's name"
+      ],
+      "explain": "The scene moves from an ordinary working day to a call that will change Israel's history."
+    },
+    {
+      "id": "db-2-01-e4",
+      "type": "fill_gap",
+      "text": "God says he has seen his people's suffering and has come down to ___ them.",
+      "options": [
+        "rescue",
+        "test",
+        "leave"
+      ],
+      "answer": 0,
+      "explain": "This is the heart of Exodus: God sees, hears, knows and comes down to save."
+    },
+    {
+      "id": "db-2-01-e5",
+      "type": "match_pairs",
+      "prompt": "Match each name with who or what it is.",
+      "pairs": [
+        {
+          "left": "Horeb",
+          "right": "The mountain where Moses saw the bush"
+        },
+        {
+          "left": "Jethro",
+          "right": "Moses' father-in-law, whose flock he kept"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "The king of Egypt"
+        },
+        {
+          "left": "Abraham, Isaac and Jacob",
+          "right": "The ancestors God had made promises to"
+        }
+      ],
+      "explain": "God's call ties a shepherd in Midian, about to face the king of Egypt, back to the promises made in Genesis."
+    },
+    {
+      "id": "db-2-01-e6",
+      "type": "multiple_choice",
+      "prompt": "What does God's name tell Moses about him?",
+      "options": [
+        "That God is, and will be with his people",
+        "That God's name must stay secret",
+        "That God belongs only to this mountain",
+        "That Moses must choose a name for God"
+      ],
+      "answer": 0,
+      "explain": "God's name is linked to the verb that means to be: he is the God who exists and is present. Many English Bibles print this name as LORD in capital letters."
+    }
+  ],
+  "reflection": "God told Moses he had seen and heard his people's suffering. What would you like to tell God today, knowing that he sees and hears?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: the explanation of God's name (linked to the verb to be) is the usual reading; check the wording, and how the reviewers' Armenian Bible renders the name."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "sb-3-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 3,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Noah builds the ark",
+  "passageLabel": "Noah and the flood in the book of Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 6,
+    "verses": "9-22"
+  },
+  "estMinutes": 4,
+  "summary": "The world is full of violence, but Noah walks with God. God tells him to build a great boat, the ark, and to take his family and pairs of every kind of animal into it before the flood. When the waters go down, God promises never again to destroy the earth with a flood and sets the rainbow in the sky as a sign.",
+  "exercises": [
+    {
+      "id": "sb-3-03-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did God choose Noah?",
+      "options": [
+        "Noah lived rightly and walked with God",
+        "Noah was the strongest man alive",
+        "Noah was a king",
+        "Noah was the best boat builder"
+      ],
+      "answer": 0,
+      "explain": "In a world full of violence, Noah lived rightly and walked with God."
+    },
+    {
+      "id": "sb-3-03-e2",
+      "type": "true_false",
+      "statement": "Noah did everything God told him to do.",
+      "answer": true,
+      "explain": "Genesis says that Noah did everything just as God had commanded him."
+    },
+    {
+      "id": "sb-3-03-e3",
+      "type": "match_pairs",
+      "prompt": "Match each thing with its part in the story.",
+      "pairs": [
+        {
+          "left": "The ark",
+          "right": "The boat that kept them safe"
+        },
+        {
+          "left": "The dove",
+          "right": "The bird Noah sent out to look for dry land"
+        },
+        {
+          "left": "The olive leaf",
+          "right": "A sign that the waters were going down"
+        },
+        {
+          "left": "The rainbow",
+          "right": "The sign of God's promise"
+        }
+      ],
+      "explain": "Each of these shows God keeping Noah's family safe and giving the world a new start."
+    },
+    {
+      "id": "sb-3-03-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Noah to build the ark",
+        "Noah's family and the animals go in",
+        "Rain falls for forty days and forty nights",
+        "The dove comes back with an olive leaf",
+        "God sets the rainbow in the sky"
+      ],
+      "explain": "The story moves from God's warning, through the flood, to a new start and a promise."
+    },
+    {
+      "id": "sb-3-03-e5",
+      "type": "fill_gap",
+      "text": "The ark came to rest on the mountains of ___.",
+      "options": [
+        "Ararat",
+        "Sinai",
+        "Lebanon"
+      ],
+      "answer": 0,
+      "explain": "As the waters went down, the ark settled on the mountains of Ararat."
+    },
+    {
+      "id": "sb-3-03-e6",
+      "type": "multiple_choice",
+      "prompt": "What did God promise after the flood?",
+      "options": [
+        "Never again to destroy all life with a flood",
+        "That it would never rain again",
+        "That Noah would live forever",
+        "That the ark would stay on the mountain forever"
+      ],
+      "answer": 0,
+      "explain": "God made a covenant with Noah and with every living creature, and the rainbow is the sign of that promise."
+    }
+  ],
+  "reflection": "God kept Noah and his family safe through the flood. What worry could you hand over to God today?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": [],
+    "notes": "Plan passage: GEN 6–9. passageRef holds one chapter, so it starts in GEN 6; the reader continues through the flood, the dove and the rainbow."
+  }
+}

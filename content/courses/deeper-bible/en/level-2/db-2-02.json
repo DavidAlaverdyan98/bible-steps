@@ -1,0 +1,102 @@
+{
+  "id": "db-2-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 2,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "What the Passover means",
+  "passageLabel": "The first Passover in the book of Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 12,
+    "verses": "1-28"
+  },
+  "estMinutes": 4,
+  "summary": "On the night before Israel leaves Egypt, each family is to kill a lamb, put its blood on the doorframes of their house and eat the meal in haste, ready to travel. God promises that when he sees the blood, he will pass over that house when judgment falls on Egypt. The meal is to be kept every year, so that each generation remembers how God set his people free.",
+  "exercises": [
+    {
+      "id": "db-2-02-e1",
+      "type": "multiple_choice",
+      "prompt": "What did each family put on the doorframes of their house?",
+      "options": [
+        "The blood of the lamb",
+        "Olive oil",
+        "A sign with their name",
+        "Palm branches"
+      ],
+      "answer": 0,
+      "explain": "The blood on the sides and the top of the doorframe was the sign that God would pass over that house."
+    },
+    {
+      "id": "db-2-02-e2",
+      "type": "match_pairs",
+      "prompt": "Match each part of the meal with what it meant.",
+      "pairs": [
+        {
+          "left": "The lamb",
+          "right": "Killed for each household, its blood a sign"
+        },
+        {
+          "left": "Bread without yeast",
+          "right": "Made in haste, with no time for the dough to rise"
+        },
+        {
+          "left": "Sandals on, staff in hand",
+          "right": "Ready to leave at once"
+        },
+        {
+          "left": "The name Passover",
+          "right": "God passing over the marked houses"
+        }
+      ],
+      "explain": "Every detail of the meal told the story of a sudden escape that God himself brought about."
+    },
+    {
+      "id": "db-2-02-e3",
+      "type": "true_false",
+      "statement": "The Israelites were to eat the meal slowly, as a long celebration.",
+      "answer": false,
+      "explain": "They ate dressed for travel and in a hurry, because God was about to bring them out."
+    },
+    {
+      "id": "db-2-02-e4",
+      "type": "fill_gap",
+      "text": "When children asked what the meal meant, parents were to tell how the Lord ___ the houses of the Israelites.",
+      "options": [
+        "passed over",
+        "built",
+        "counted"
+      ],
+      "answer": 0,
+      "explain": "The festival was to be explained to every new generation, so that the rescue would never be forgotten."
+    },
+    {
+      "id": "db-2-02-e5",
+      "type": "multiple_choice",
+      "prompt": "How does the New Testament connect the Passover with Jesus?",
+      "options": [
+        "Jesus' Last Supper takes place at Passover, and he is called the Passover lamb",
+        "Jesus is born during the Passover",
+        "Jesus ends the Passover on Mount Sinai",
+        "The New Testament never mentions the Passover"
+      ],
+      "answer": 0,
+      "explain": "The Gospels place the Last Supper at Passover time, and Paul speaks of Christ as the Passover lamb, given for his people."
+    },
+    {
+      "id": "db-2-02-e6",
+      "type": "true_false",
+      "statement": "The Passover was meant to be kept only once, on the night it happened.",
+      "answer": false,
+      "explain": "God told Israel to keep it every year as a lasting festival, for all their generations."
+    }
+  ],
+  "reflection": "The Passover was retold every year so that no one would forget God's rescue. What has God done in your life that you want to remember?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Passover is «Պասեք» here, to keep it apart from Easter (Զատիկ); older Armenian Bibles call it Զատիկ. Exercise 5 goes beyond Exodus on purpose (Deeper Bible explains how it fits); the \"no time to rise\" detail comes later in the same chapter."
+  }
+}

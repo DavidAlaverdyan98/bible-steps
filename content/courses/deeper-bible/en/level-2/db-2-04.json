@@ -1,0 +1,102 @@
+{
+  "id": "db-2-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 2,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "God lives among his people",
+  "passageLabel": "The tabernacle and the ark in the book of Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 25,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "At Sinai, God asks the people to bring gifts, freely given, to make a holy tent, the tabernacle, so that he can live among them. At its heart is the ark of the covenant, a gold-covered chest holding the tablets of the law, with two golden cherubim over its cover. When the tent is finished, the cloud covers it and God's glory fills it, and from then on the cloud leads Israel on their journey.",
+  "exercises": [
+    {
+      "id": "db-2-04-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did God ask Israel to make the tabernacle?",
+      "options": [
+        "So that he could live among his people",
+        "So that Moses would have a house",
+        "To keep the people's gold safe",
+        "To impress the nations around them"
+      ],
+      "answer": 0,
+      "explain": "God told them to make a holy place for him, so that he could live among them."
+    },
+    {
+      "id": "db-2-04-e2",
+      "type": "true_false",
+      "statement": "Everyone was ordered to give the same amount for the tabernacle.",
+      "answer": false,
+      "explain": "God asked for gifts from everyone whose heart moved them to give."
+    },
+    {
+      "id": "db-2-04-e3",
+      "type": "match_pairs",
+      "prompt": "Match each object with what it was.",
+      "pairs": [
+        {
+          "left": "The tabernacle",
+          "right": "The holy tent where God lived among Israel"
+        },
+        {
+          "left": "The ark of the covenant",
+          "right": "A chest covered with gold"
+        },
+        {
+          "left": "The tablets of the law",
+          "right": "What was kept inside the ark"
+        },
+        {
+          "left": "The cherubim",
+          "right": "Two golden figures with wings spread over the cover"
+        }
+      ],
+      "explain": "Every part of the tabernacle said the same thing: the holy God had chosen to live with his people."
+    },
+    {
+      "id": "db-2-04-e4",
+      "type": "fill_gap",
+      "text": "When the tent was finished, the ___ covered it and God's glory filled it.",
+      "options": [
+        "cloud",
+        "river",
+        "wind"
+      ],
+      "answer": 0,
+      "explain": "The cloud showed that God had truly come to live in the tent; even Moses could not go in."
+    },
+    {
+      "id": "db-2-04-e5",
+      "type": "true_false",
+      "statement": "When the cloud lifted from the tent, Israel set out on their journey.",
+      "answer": true,
+      "explain": "The cloud by day and the fire by night showed Israel that God was leading them all the way."
+    },
+    {
+      "id": "db-2-04-e6",
+      "type": "multiple_choice",
+      "prompt": "How does John's Gospel echo the tabernacle?",
+      "options": [
+        "It says the Word came and lived among us, with a word that recalls a tent",
+        "It describes Jesus building a new tent",
+        "It says the ark was found in Jerusalem",
+        "It asks Christians to rebuild the tabernacle"
+      ],
+      "answer": 0,
+      "explain": "John writes that the Word became flesh and lived among us; the Greek word he uses comes from the word for a tent, recalling the tabernacle where God's glory lived."
+    }
+  ],
+  "reflection": "God wanted to live among his people, not far away from them. Where would you like to notice God's presence this week?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": [],
+    "notes": "Plan passage: EXO 25; 40. passageRef holds one chapter, so it links to EXO 25; the cloud and the glory filling the tent (exercises 4 and 5) come from EXO 40. Exercise 6 points ahead to the Gospel of John on purpose."
+  }
+}

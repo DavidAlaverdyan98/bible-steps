@@ -28,6 +28,17 @@
         "hy": "Հիսուսի բժշկություններն ու հրաշքները, Նրա պատմած առակները և մարդիկ, որոնց Նա հանդիպեց։",
         "en": "Healings, miracles, stories Jesus told and people he met."
       }
+    },
+    {
+      "level": 3,
+      "title": {
+        "hy": "Սկզբում",
+        "en": "In the beginning"
+      },
+      "about": {
+        "hy": "Ինչպես Աստված ստեղծեց աշխարհը և ինչպես սկսվեց Իր ժողովրդի պատմությունը։",
+        "en": "How God made the world, and how the story of his people began."
+      }
     }
   ]
 }

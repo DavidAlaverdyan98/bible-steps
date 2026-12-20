@@ -33,35 +33,36 @@ jest.mock('@/lib/shareImage', () => ({
 jest.mock('../account/appAccount', () => ({ accountDeps: () => null }));
 
 /**
- * Deeper Bible's last level-1 lesson, played with the fake exercises (no Bible text, AGENTS #1).
- * Deeper Bible has a single level in course.json; if it gains a second one, use a course that has one.
+ * The test course's last level-1 lesson, played with the fake exercises (no Bible text, AGENTS #1).
+ * The test course (development channel only, D69) has a single level in course.json; the real
+ * courses have more. If it gains a second one, use a course that has one.
  */
 const last = () => ({
   lesson: LessonSchema.parse(
     fakeLesson({
-      id: 'db-1-05',
-      course: 'deeper-bible',
-      position: 5,
-      exercises: fakeExercises('db-1-05'),
+      id: 'tst-1-02',
+      course: 'test-course',
+      position: 2,
+      exercises: fakeExercises('tst-1-02'),
     }),
   ),
   isDraft: true,
   isFallbackLanguage: false,
 });
-const doneBefore = ['db-1-01', 'db-1-02', 'db-1-03', 'db-1-04'].map((lessonId, i) =>
+const doneBefore = ['tst-1-01'].map((lessonId, i) =>
   fakeResult({
     clientResultId: `00000000-0000-4000-8000-00000000000${i}`,
-    courseId: 'deeper-bible',
+    courseId: 'test-course',
     lessonId,
   }),
 );
 const level2: ManifestEntry = {
-  course: 'deeper-bible',
+  course: 'test-course',
   lang: 'en',
   level: 2,
   version: 1,
   sha256: 'a'.repeat(64),
-  path: 'packs/deeper-bible/en/level-2-aaaaaaaaaaaaaaaa.json',
+  path: 'packs/test-course/en/level-2-aaaaaaaaaaaaaaaa.json',
   lessons: 1,
   bytes: 100,
   title: { hy: 'Երկրորդ մակարդակ', en: 'A made-up second level' },
@@ -95,7 +96,7 @@ describe('S16 level and course complete (D67)', () => {
     useSettings.setState({
       ...DEFAULT_SETTINGS,
       activeCourses: [
-        { courseId: 'deeper-bible', addedAt: '2027-01-01T08:00:00.000Z', active: true },
+        { courseId: 'test-course', addedAt: '2027-01-01T08:00:00.000Z', active: true },
       ],
     });
     usePacks.getState().apply([], []);
@@ -111,7 +112,7 @@ describe('S16 level and course complete (D67)', () => {
     expect(screen.getByRole('header', { name: 'Course complete' })).toBeOnTheScreen();
     expect(screen.getByText('You finished the whole course. Well done!')).toBeOnTheScreen();
     expect(
-      screen.getByLabelText('Certificate: Deeper Bible, course complete, January 11, 2027'),
+      screen.getByLabelText('Certificate: TEST – do not ship, course complete, January 11, 2027'),
     ).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Share the certificate' }));
     expect(mockShare).toHaveBeenCalledWith(expect.anything(), 'Share your certificate');
@@ -126,7 +127,7 @@ describe('S16 level and course complete (D67)', () => {
       screen.getByTestId('milestone-stone-lit', { includeHiddenElements: true }),
     ).toBeOnTheScreen();
     expect(screen.getByText('Level 1 complete')).toBeOnTheScreen();
-    expect(screen.getByText('Deeper Bible · Beginnings in Genesis')).toBeOnTheScreen();
+    expect(screen.getByText('TEST – do not ship · Test level')).toBeOnTheScreen();
     expect(
       screen.getByRole('header', { name: 'Next: Level 2 · A made-up second level' }),
     ).toBeOnTheScreen();
@@ -136,7 +137,7 @@ describe('S16 level and course complete (D67)', () => {
   });
 
   it('S16, D67: shown once: finishing the last lesson again goes straight back', async () => {
-    useProgress.setState({ results: [...doneBefore, fakeResult({ courseId: 'deeper-bible', lessonId: 'db-1-05' })] });
+    useProgress.setState({ results: [...doneBefore, fakeResult({ courseId: 'test-course', lessonId: 'tst-1-02' })] });
     const onExit = await finishLast();
     expect(onExit).toHaveBeenCalledTimes(1);
     expect(screen.queryByText('Course complete')).toBeNull();
@@ -148,10 +149,10 @@ describe('S16 level and course complete (D67)', () => {
       snapshot: fakeServerState({
         courses: [
           {
-            courseId: 'deeper-bible',
+            courseId: 'test-course',
             active: true,
-            currentLessonId: 'db-1-05',
-            completedLessonIds: ['db-1-01', 'db-1-02', 'db-1-03', 'db-1-04', 'db-1-05'],
+            currentLessonId: 'tst-1-02',
+            completedLessonIds: ['tst-1-01', 'tst-1-02'],
           },
         ],
       }),
@@ -161,7 +162,7 @@ describe('S16 level and course complete (D67)', () => {
   });
 
   it('S16: a level that leaves more lessons open shows nothing extra', async () => {
-    useProgress.setState({ results: doneBefore.slice(0, 2) });
+    useProgress.setState({ results: [] });
     const onExit = await finishLast();
     expect(onExit).toHaveBeenCalledTimes(1);
   });
@@ -187,7 +188,7 @@ describe('S16 level and course complete (D67)', () => {
     await fireEvent.press(screen.getByRole('button', { name: i18n.t('common.continue') }));
     expect(screen.getByRole('header', { name: 'Դասընթացն ավարտված է' })).toBeOnTheScreen();
     expect(
-      screen.getByLabelText(/^Վկայական՝ Խորացված Աստվածաշունչ, դասընթացն ավարտված է, /),
+      screen.getByLabelText(/^Վկայական՝ TEST – do not ship, դասընթացն ավարտված է, /),
     ).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Կիսվել վկայականով' })).toBeOnTheScreen();
     await i18n.changeLanguage('en');

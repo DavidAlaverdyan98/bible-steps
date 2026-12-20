@@ -1,0 +1,107 @@
+{
+  "id": "sb-3-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 3,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "God makes the world",
+  "passageLabel": "The creation of the world in the book of Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 1,
+    "verses": "1-31"
+  },
+  "estMinutes": 4,
+  "summary": "At the very start, God makes the heavens and the earth. Over six days he speaks, and light, sky, land and plants, sun, moon and stars, fish and birds, and then animals appear. Last of all God makes people in his image, and he sees that everything he has made is very good.",
+  "exercises": [
+    {
+      "id": "sb-3-01-e1",
+      "type": "multiple_choice",
+      "prompt": "How does God make things in this story?",
+      "options": [
+        "He speaks, and it comes to be",
+        "He builds them with his hands",
+        "He plants them like seeds",
+        "He finds them already there"
+      ],
+      "answer": 0,
+      "explain": "Again and again God simply speaks, and what he says comes to be."
+    },
+    {
+      "id": "sb-3-01-e2",
+      "type": "order_events",
+      "prompt": "Put these in the order God made them.",
+      "items": [
+        "Light",
+        "Dry land and plants",
+        "Sun, moon and stars",
+        "Fish and birds",
+        "Animals and people"
+      ],
+      "explain": "God first makes light and space, then fills the world, and people come last, on the sixth day."
+    },
+    {
+      "id": "sb-3-01-e3",
+      "type": "true_false",
+      "statement": "God made people on the first day.",
+      "answer": false,
+      "explain": "People came last, on the sixth day, when everything else was ready for them."
+    },
+    {
+      "id": "sb-3-01-e4",
+      "type": "match_pairs",
+      "prompt": "Match each day with what God made on it.",
+      "pairs": [
+        {
+          "left": "First day",
+          "right": "Light"
+        },
+        {
+          "left": "Second day",
+          "right": "The sky"
+        },
+        {
+          "left": "Fourth day",
+          "right": "Sun, moon and stars"
+        },
+        {
+          "left": "Sixth day",
+          "right": "Animals and people"
+        }
+      ],
+      "explain": "Genesis counts the days one by one, and each day brings something new."
+    },
+    {
+      "id": "sb-3-01-e5",
+      "type": "fill_gap",
+      "text": "Each time, God saw that what he had made was ___.",
+      "options": [
+        "good",
+        "small",
+        "strange"
+      ],
+      "answer": 0,
+      "explain": "Day after day God looks at his work and sees that it is good; at the end he sees that everything is very good."
+    },
+    {
+      "id": "sb-3-01-e6",
+      "type": "multiple_choice",
+      "prompt": "What did God tell the first people to do?",
+      "options": [
+        "Fill the earth and rule over the living creatures",
+        "Build a city with a tall tower",
+        "Stay inside a walled garden",
+        "Rest every day of the week"
+      ],
+      "answer": 0,
+      "explain": "God blessed the first people, told them to have children and fill the earth, and put them in charge of the fish, the birds and every living creature."
+    }
+  ],
+  "reflection": "Look closely at one thing in nature today. What does it tell you about the God who made it?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": []
+  }
+}

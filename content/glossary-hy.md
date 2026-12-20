@@ -54,6 +54,38 @@ the most widely understood one and note the others.
 | tax collector | մաքսավոր | AI draft, to check |
 | sycamore-fig tree | ժանտաթզենի | AI draft, to check |
 | the Son of Man | Մարդու Որդին | AI draft, to check |
+| Eden | Եդեմ | AI draft, to check |
+| the tree of the knowledge of good and evil | բարու և չարի գիտության ծառը | AI draft, to check |
+| rainbow | ծիածան | AI draft, to check |
+| covenant | ուխտ | AI draft, to check |
+| the tower of Babel | Բաբելոնի աշտարակը | the city name itself: check how the reviewers' Bible renders Babel; AI draft |
+| Shinar | Սենաար | AI draft, to check |
+| bricks, tar | աղյուս, կուպր | AI draft, to check |
+| Exodus (the book) | Ելք (Ելից գիրքը) | Deeper Bible level 2; AI draft, to check |
+| Leviticus (the book) | Ղևտացոց (Ղևտացոց գիրքը) | AI draft, to check |
+| Moses, Pharaoh, Egypt | Մովսես, փարավոն, Եգիպտոս | AI draft, to check |
+| Israelites | իսրայելացիներ | AI draft, to check |
+| Abraham, Isaac | Աբրահամ, Իսահակ | AI draft, to check |
+| Horeb, Jethro, Midian | Քորեբ, Հոթոր, Մադիամ | Jethro may be «Յոթոր» in the reviewers' Bible; AI draft |
+| the burning bush | այրվող մորենին | AI draft, to check |
+| the LORD (God's name) | Տեր | AI draft, to check |
+| Passover | Պասեք | chosen to keep it apart from Easter (Զատիկ); older Armenian Bibles say Զատիկ; AI draft |
+| bread without yeast | բաղարջ հաց | AI draft, to check |
+| the Last Supper | Վերջին ընթրիքը | the Armenian Church also says «Խորհրդավոր ընթրիք»; AI draft |
+| Mount Sinai | Սինա լեռ | AI draft, to check |
+| the Ten Commandments | Տասը պատվիրանները | AI draft, to check |
+| the Sabbath | շաբաթ (շաբաթ օրը) | AI draft, to check |
+| the tabernacle | խորան | the Bible says «վկայության խորան»; AI draft |
+| the ark of the covenant | ուխտի տապանակ | keeps it apart from Noah's ark (տապան); AI draft |
+| the tablets of the law | օրենքի տախտակները | AI draft, to check |
+| the atonement cover (mercy seat) | քավության կափարիչ | the Bible may say «քավարան»; AI draft |
+| the Day of Atonement | Քավության օր | AI draft, to check |
+| high priest, Aaron | քահանայապետ, Ահարոն | AI draft, to check |
+| the Most Holy Place | Սրբություն սրբոց | AI draft, to check |
+| incense, curtain, goat | խունկ, վարագույր, նոխազ | AI draft, to check |
+| the Word (in the Gospel of John) | Բանը | AI draft, to check |
+| the Letter to the Hebrews | Եբրայեցիներին ուղղված թուղթը | AI draft, to check |
+| Paul | Պողոս | AI draft, to check |
 
 ## App words
 

@@ -1,0 +1,108 @@
+{
+  "id": "db-2-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 2,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The covenant at Sinai",
+  "passageLabel": "Israel at Mount Sinai in the book of Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 19,
+    "verses": "1-25"
+  },
+  "estMinutes": 4,
+  "summary": "Not long after leaving Egypt, Israel camps at Mount Sinai, and God offers them a covenant: they will be his own treasured people, a kingdom of priests and a holy nation. God comes down on the mountain in fire, smoke and thunder and gives the Ten Commandments. The commandments begin by reminding Israel that God has already set them free, so the law shows how a rescued people should live.",
+  "exercises": [
+    {
+      "id": "db-2-03-e1",
+      "type": "multiple_choice",
+      "prompt": "What picture does God use for how he brought Israel out of Egypt?",
+      "options": [
+        "Carrying them on eagles' wings",
+        "Leading them with a shepherd's staff",
+        "Pulling them out of a deep well",
+        "Building them a bridge"
+      ],
+      "answer": 0,
+      "explain": "God reminds Israel that he carried them as if on eagles' wings and brought them to himself."
+    },
+    {
+      "id": "db-2-03-e2",
+      "type": "true_false",
+      "statement": "God gave the commandments before he rescued Israel from Egypt.",
+      "answer": false,
+      "explain": "The rescue came first; the commandments open by reminding Israel that God had already brought them out of slavery."
+    },
+    {
+      "id": "db-2-03-e3",
+      "type": "fill_gap",
+      "text": "God said Israel would be a kingdom of priests and a holy ___.",
+      "options": [
+        "nation",
+        "city",
+        "army"
+      ],
+      "answer": 0,
+      "explain": "Out of all the nations of the earth, Israel was called to belong wholly to God."
+    },
+    {
+      "id": "db-2-03-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Israel camps in front of the mountain",
+        "God offers Israel a covenant",
+        "The people promise to do all God has said",
+        "God comes down on the mountain in fire and smoke",
+        "God gives the Ten Commandments"
+      ],
+      "explain": "First God's offer, then the people's yes, then God coming down with his words: the covenant is a promise on both sides."
+    },
+    {
+      "id": "db-2-03-e5",
+      "type": "match_pairs",
+      "prompt": "Match each commandment with what it protects.",
+      "pairs": [
+        {
+          "left": "Keeping the Sabbath",
+          "right": "Rest for everyone, even servants and animals"
+        },
+        {
+          "left": "Honouring parents",
+          "right": "The family"
+        },
+        {
+          "left": "Not stealing",
+          "right": "What belongs to others"
+        },
+        {
+          "left": "Not giving false testimony",
+          "right": "The truth about your neighbour"
+        }
+      ],
+      "explain": "In everyday life, the commandments protect love for God and love for one's neighbour."
+    },
+    {
+      "id": "db-2-03-e6",
+      "type": "multiple_choice",
+      "prompt": "How did the people react to the thunder, lightning and smoke?",
+      "options": [
+        "They trembled and asked Moses to speak to them instead",
+        "They climbed the mountain to see God",
+        "They held a great feast",
+        "They left the camp and went home"
+      ],
+      "answer": 0,
+      "explain": "Faced with God's holiness, the people were afraid and asked Moses to stand between them and God."
+    }
+  ],
+  "reflection": "God rescued Israel first and then gave them the commandments. How does knowing that God already loves you change the way you think about obeying him?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": [],
+    "notes": "Plan passage: EXO 19–20. passageRef holds one chapter, so it starts in EXO 19; the commandments and the last exercise come from EXO 20. Churches number the commandments differently, so the lesson does not number them."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "sb-3-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 3,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The tower of Babel",
+  "passageLabel": "The tower of Babel in the book of Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 11,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "After the flood, the whole world speaks one language. On a plain in Shinar, people start to build a city with a tower reaching to the sky, to make a name for themselves and to stay in one place. God mixes up their language so that they cannot understand each other, and they stop building and spread out over the earth.",
+  "exercises": [
+    {
+      "id": "sb-3-04-e1",
+      "type": "multiple_choice",
+      "prompt": "How many languages did people speak at the start of the story?",
+      "options": [
+        "One language",
+        "Two languages",
+        "A different one for every family"
+      ],
+      "answer": 0,
+      "explain": "At first the whole world had one language and used the same words."
+    },
+    {
+      "id": "sb-3-04-e2",
+      "type": "fill_gap",
+      "text": "Instead of stone, they built with ___.",
+      "options": [
+        "bricks",
+        "wood",
+        "gold"
+      ],
+      "answer": 0,
+      "explain": "They baked bricks hard in the fire and used tar to hold them together."
+    },
+    {
+      "id": "sb-3-04-e3",
+      "type": "multiple_choice",
+      "prompt": "Why did the people want to build the tower?",
+      "options": [
+        "To make a name for themselves",
+        "To escape another flood",
+        "To give thanks to God",
+        "To watch for enemies"
+      ],
+      "answer": 0,
+      "explain": "They wanted to become famous and to keep from being scattered over the earth."
+    },
+    {
+      "id": "sb-3-04-e4",
+      "type": "true_false",
+      "statement": "The people finished the tower and the city.",
+      "answer": false,
+      "explain": "Once they could no longer understand each other, they stopped building the city."
+    },
+    {
+      "id": "sb-3-04-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Everyone speaks one language",
+        "People settle on a plain in Shinar",
+        "They start building a city and a tower",
+        "God mixes up their language",
+        "People spread out over the earth"
+      ],
+      "explain": "The people wanted to stay together and become great; in the end they were scattered, just as they had feared."
+    },
+    {
+      "id": "sb-3-04-e6",
+      "type": "true_false",
+      "statement": "The city was called Babel because there God mixed up the language of the people.",
+      "answer": true,
+      "explain": "Genesis links the name Babel with a Hebrew word that means to mix up or confuse."
+    }
+  ],
+  "reflection": "The builders wanted to make a name for themselves. Where are you tempted to prove yourself, and how could you trust God there instead?",
+  "meta": {
+    "author": "AI draft (Claude), to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: the Armenian Bible may render the name Babel differently; check the last exercise against the reviewers' Bible."
+  }
+}
