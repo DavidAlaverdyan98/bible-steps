@@ -1,11 +1,10 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type HostInstance } from 'react-native';
 
 import { Button } from '@/ui/Button';
 import { ListItem } from '@/ui/ListItem';
 import { Screen } from '@/ui/Screen';
-import { Sheet } from '@/ui/Sheet';
+import { HeroSheet } from '@/ui/HeroSheet';
 import { Text } from '@/ui/Text';
 
 import { DeleteAccount, type DeleteAccountProps } from './DeleteAccount';
@@ -33,7 +32,6 @@ export function AccountScreen({
   const { t } = useTranslation();
   const [open, setOpen] = useState<Open>(null);
   const [busy, setBusy] = useState(false);
-  const cancelRef = useRef<HostInstance>(null);
   const close = () => setOpen(null);
 
   const start = async () => {
@@ -64,23 +62,15 @@ export function AccountScreen({
         />
         <DeleteAccount deleteAccount={deleteAccount} onDeleted={onDeleted} disabled={busy} />
       </Screen>
-      <Sheet visible={open?.kind === 'confirm'} onRequestClose={close} focusRef={cancelRef}>
-        <Text variant="heading">{t('account.signOutTitle')}</Text>
-        <Text>{t('account.signOutBody')}</Text>
-        <Button
-          label={t('account.signOut')}
-          onPress={() => void finish()}
-          loading={busy}
-          fullWidth
-        />
-        <Button
-          ref={cancelRef}
-          label={t('common.cancel')}
-          variant="secondary"
-          onPress={close}
-          fullWidth
-        />
-      </Sheet>
+      <HeroSheet
+        visible={open?.kind === 'confirm'}
+        variant="warning"
+        onRequestClose={busy ? undefined : close}
+        title={t('account.signOutTitle')}
+        line={t('account.signOutBody')}
+        primary={{ label: t('common.cancel'), onPress: close, disabled: busy }}
+        secondary={{ label: t('account.signOut'), onPress: () => void finish(), loading: busy }}
+      />
       <LoseUnsavedSheet
         count={open?.kind === 'unsaved' ? open.count : 0}
         onLose={() => void finish()}

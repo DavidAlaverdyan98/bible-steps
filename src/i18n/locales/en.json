@@ -336,6 +336,7 @@
     "accountNote": "Email, sign out, delete account"
   },
   "account": {
+    "otherLessonsLine": "You can keep this progress private on this phone.",
     "title": "Save your progress",
     "body": "Keep your streak, learn on any phone, add friends later.",
     "signInTitle": "Welcome back",

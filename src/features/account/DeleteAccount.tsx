@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, StyleSheet, View, type HostInstance } from 'react-native';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 
 import type { ApiError } from '@/api/backend';
 import type { Result } from '@/lib/result';
 import { Button } from '@/ui/Button';
-import { Sheet } from '@/ui/Sheet';
+import { HeroSheet, SheetBox } from '@/ui/HeroSheet';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
@@ -34,7 +34,6 @@ export function DeleteAccount({ deleteAccount, onDeleted, disabled = false }: De
   const [step, setStep] = useState<'list' | 'sure' | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const cancelRef = useRef<HostInstance>(null);
   const close = () => setStep(null);
 
   const confirm = async () => {
@@ -62,7 +61,7 @@ export function DeleteAccount({ deleteAccount, onDeleted, disabled = false }: De
     <>
       <Button
         label={t('account.delete')}
-        variant="danger"
+        variant="secondary"
         disabled={disabled}
         onPress={() => {
           setError(null);
@@ -75,57 +74,43 @@ export function DeleteAccount({ deleteAccount, onDeleted, disabled = false }: De
           {error}
         </Text>
       ) : null}
-      <Sheet visible={step === 'list'} onRequestClose={close} focusRef={cancelRef}>
-        <Text variant="heading">{t('account.deleteTitle')}</Text>
-        <Text>{t('account.deleteIntro')}</Text>
-        <View style={styles.list} accessibilityRole="list">
-          {ITEMS.map((key) => (
-            <View key={key} style={styles.item}>
-              <Text accessibilityElementsHidden importantForAccessibility="no">
-                •
-              </Text>
-              <Text style={styles.itemText}>{t(key)}</Text>
-            </View>
-          ))}
-        </View>
-        <Text variant="label">{t('account.deleteCannotUndo')}</Text>
-        <Button
-          label={t('common.continue')}
-          variant="danger"
-          onPress={() => setStep('sure')}
-          fullWidth
-        />
-        <Button
-          ref={cancelRef}
-          label={t('common.cancel')}
-          variant="secondary"
-          onPress={close}
-          fullWidth
-        />
-      </Sheet>
-      <Sheet
-        visible={step === 'sure'}
-        onRequestClose={busy ? undefined : close}
-        focusRef={cancelRef}
+      <HeroSheet
+        visible={step === 'list'}
+        variant="danger"
+        onRequestClose={close}
+        title={t('account.deleteTitle')}
+        line={t('account.deleteIntro')}
+        primary={{ label: t('common.cancel'), onPress: close }}
+        secondary={{ label: t('common.continue'), onPress: () => setStep('sure') }}
       >
-        <Text variant="heading">{t('account.deleteSureTitle')}</Text>
-        <Text>{t('account.deleteSureBody')}</Text>
-        <Button
-          label={t('account.deleteFinal')}
-          variant="danger"
-          onPress={() => void confirm()}
-          loading={busy}
-          fullWidth
-        />
-        <Button
-          ref={cancelRef}
-          label={t('common.cancel')}
-          variant="secondary"
-          onPress={close}
-          disabled={busy}
-          fullWidth
-        />
-      </Sheet>
+        <SheetBox>
+          <View style={styles.list} accessibilityRole="list">
+            {ITEMS.map((key) => (
+              <View key={key} style={styles.item}>
+                <Text accessibilityElementsHidden importantForAccessibility="no">
+                  •
+                </Text>
+                <Text style={styles.itemText}>{t(key)}</Text>
+              </View>
+            ))}
+          </View>
+        </SheetBox>
+        <Text variant="label">{t('account.deleteCannotUndo')}</Text>
+      </HeroSheet>
+      <HeroSheet
+        visible={step === 'sure'}
+        variant="danger"
+        onRequestClose={busy ? undefined : close}
+        title={t('account.deleteSureTitle')}
+        line={t('account.deleteSureBody')}
+        primary={{ label: t('common.cancel'), onPress: close, disabled: busy }}
+        secondary={{
+          label: t('account.deleteFinal'),
+          destructive: true,
+          onPress: () => void confirm(),
+          loading: busy,
+        }}
+      />
     </>
   );
 }

@@ -1,10 +1,6 @@
-import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { HostInstance } from 'react-native';
 
-import { Button } from '@/ui/Button';
-import { Sheet } from '@/ui/Sheet';
-import { Text } from '@/ui/Text';
+import { HeroSheet } from '@/ui/HeroSheet';
 
 export type OtherAccountsLessonsProps = {
   /** How many unsaved lessons from other accounts are on this phone; 0 hides the sheet. */
@@ -19,25 +15,19 @@ export type OtherAccountsLessonsProps = {
  */
 export function OtherAccountsLessons({ count, onDelete, onKeep }: OtherAccountsLessonsProps) {
   const { t } = useTranslation();
-  const keepRef = useRef<HostInstance>(null);
   return (
-    <Sheet visible={count > 0} onRequestClose={onKeep} focusRef={keepRef}>
-      <Text variant="heading" accessibilityRole="header">
-        {t('account.otherLessons', { count })}
-      </Text>
-      <Button
-        label={t('account.otherLessonsDelete', { count })}
-        variant="danger"
-        onPress={onDelete}
-        fullWidth
-      />
-      <Button
-        ref={keepRef}
-        label={t('account.otherLessonsKeep', { count })}
-        variant="secondary"
-        onPress={onKeep}
-        fullWidth
-      />
-    </Sheet>
+    <HeroSheet
+      visible={count > 0}
+      variant="danger"
+      onRequestClose={onKeep}
+      title={t('account.otherLessons', { count })}
+      line={t('account.otherLessonsLine')}
+      primary={{ label: t('account.otherLessonsKeep', { count }), onPress: onKeep }}
+      secondary={{
+        label: t('account.otherLessonsDelete', { count }),
+        destructive: true,
+        onPress: onDelete,
+      }}
+    />
   );
 }
