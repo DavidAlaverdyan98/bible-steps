@@ -5,6 +5,7 @@ import { TERMS_VERSION } from '@/domain/config.ts';
 import { localDate } from '@/domain/time.ts';
 import { err, ok } from '@/lib/result';
 import { createAccountStore } from '@/state/account';
+import { createLampChoiceStore } from '@/state/lampChoice';
 import { createProgressStore } from '@/state/progress';
 import { createServerStore } from '@/state/server';
 import { createSettingsStore } from '@/state/settings';
@@ -33,6 +34,7 @@ async function setup(opts: { session?: 'ok' | 'gone' | 'offline'; profile?: Prof
     progress: createProgressStore(memoryKeyValue()),
     settings: createSettingsStore(memoryKeyValue()),
     server: createServerStore(memoryKeyValue()),
+    lamps: createLampChoiceStore(memoryKeyValue()),
   };
   await Promise.all(Object.values(stores).map(hydrated));
   stores.account.getState().signedIn('user-1', null, 'none');

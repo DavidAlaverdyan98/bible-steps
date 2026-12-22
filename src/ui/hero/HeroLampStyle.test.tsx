@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react-native';
 
 import { Hero } from './Hero';
+import { LampStyleProvider } from './LampStyleContext';
 import { LAMP_STYLES } from './lampStyles';
 import { HERO_MOODS, type HeroMood } from './moods';
 import { hasOpenEyes } from './parts';
@@ -88,4 +89,26 @@ describe('lamp styles on the hero (D92)', () => {
       }
     },
   );
+
+  it('D92: a hero inside LampStyleProvider wears the provided lamp', async () => {
+    await render(<Hero mood="idle" size="m" lampStyle="apricot" />);
+    const apricot = drawing('hero-idle');
+    await render(
+      <LampStyleProvider lamp="apricot">
+        <Hero mood="idle" size="m" />
+      </LampStyleProvider>,
+    );
+    expect(drawing('hero-idle')).toEqual(apricot);
+  });
+
+  it('D92: an explicit lampStyle wins over the provided lamp', async () => {
+    await render(<Hero mood="idle" size="m" />);
+    const original = drawing('hero-idle');
+    await render(
+      <LampStyleProvider lamp="apricot">
+        <Hero mood="idle" size="m" lampStyle="original" />
+      </LampStyleProvider>,
+    );
+    expect(drawing('hero-idle')).toEqual(original);
+  });
 });

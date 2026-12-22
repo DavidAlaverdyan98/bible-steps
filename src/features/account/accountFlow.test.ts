@@ -7,6 +7,7 @@ import { TERMS_VERSION } from '@/domain/config.ts';
 import { localDate } from '@/domain/time.ts';
 import { err, ok } from '@/lib/result';
 import { createAccountStore } from '@/state/account';
+import { createLampChoiceStore } from '@/state/lampChoice';
 import { createProgressStore } from '@/state/progress';
 import { createServerStore } from '@/state/server';
 import type { ServerState } from '@/state/schemas';
@@ -154,6 +155,7 @@ async function setup(profile: Profile, opts: FakeOpts & { onboarded?: boolean } 
     progress: createProgressStore(memoryKeyValue()),
     settings: createSettingsStore(memoryKeyValue()),
     server: createServerStore(memoryKeyValue()),
+    lamps: createLampChoiceStore(memoryKeyValue()),
   };
   await Promise.all(Object.values(stores).map(hydrated));
   if (opts.onboarded !== false) {
@@ -423,6 +425,23 @@ describe('account flow', () => {
     expect(stores.account.getState().userId).toBe('user-1');
     expect(stores.progress.getState().results).toHaveLength(1);
     expect(stores.settings.getState().onboardingDone).toBe(true);
+  });
+
+  it('D92: deleting the account forgets only its own chosen lamp', async () => {
+    const { deps, stores } = await setup(consented);
+    await signIn(deps, 'google', 'sign_in');
+    stores.lamps.getState().choose('user-1', 'apricot');
+    stores.lamps.getState().choose('someone-else', 'sevan');
+    expect(await deleteAccount(deps)).toEqual(ok(true));
+    expect(stores.lamps.getState().byUser).toEqual({ 'someone-else': 'sevan' });
+  });
+
+  it('D92: offline, a failed delete keeps the chosen lamp', async () => {
+    const { deps, stores } = await setup(consented, { offline: true });
+    await signIn(deps, 'google', 'sign_in');
+    stores.lamps.getState().choose('user-1', 'apricot');
+    expect(await deleteAccount(deps)).toEqual(err({ kind: 'offline' }));
+    expect(stores.lamps.getState().byUser).toEqual({ 'user-1': 'apricot' });
   });
 
   it('D59, R28: a native sign-out that fails never stops clearing the phone', async () => {

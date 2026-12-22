@@ -15,7 +15,8 @@ import { SpeechBubble } from '../SpeechBubble';
 import { heroMotion, sizes, spacing, springs } from '../tokens';
 import { HERO_ASPECT, HeroFigure } from './HeroFigure';
 import { useFlameStreak } from './HeroStreak';
-import { DEFAULT_LAMP_STYLE, type LampStyleId } from './lampStyles';
+import { useLampStyle } from './LampStyleContext';
+import type { LampStyleId } from './lampStyles';
 import type { HeroMood, HeroSize } from './moods';
 import { useHeroActive } from './useHeroActive';
 
@@ -31,7 +32,10 @@ export type HeroProps = {
   roadMotion?: 'flame' | 'still';
   /** A short translated line (under 60 characters), shown in a speech bubble and read aloud. */
   say?: string;
-  /** The lamp style (D92). Default: the original lamp. The flame never changes with it. */
+  /**
+   * The lamp style (D92). Default: the one `LampStyleProvider` gives (the signed-in user's lamp),
+   * else the original. The flame never changes with it.
+   */
   lampStyle?: LampStyleId;
 };
 
@@ -50,8 +54,9 @@ export function Hero({
   say,
   roadMotion,
   showStreakGrowth = true,
-  lampStyle = DEFAULT_LAMP_STYLE,
+  lampStyle,
 }: HeroProps) {
+  const contextLamp = useLampStyle();
   const reduceMotion = useReducedMotion();
   const active = useHeroActive();
   const flame = useFlameStreak(active && !roadMotion && showStreakGrowth);
@@ -84,7 +89,7 @@ export function Hero({
               still={reduceMotion}
               extras={!roadMotion && px >= sizes.heroExtrasMin}
               flame={flame}
-              lampStyleId={lampStyle}
+              lampStyleId={lampStyle ?? contextLamp}
             />
           </Animated.View>
         </LayoutAnimationConfig>

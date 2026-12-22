@@ -9,6 +9,7 @@ import type { LocalDate } from '@/domain/time.ts';
 import { log } from '@/lib/log';
 import { err, ok, type Result } from '@/lib/result';
 import type { createAccountStore } from '@/state/account';
+import type { createLampChoiceStore } from '@/state/lampChoice';
 import type { createProgressStore } from '@/state/progress';
 import type { createServerStore } from '@/state/server';
 import type { createSettingsStore } from '@/state/settings';
@@ -27,6 +28,8 @@ export type AccountDeps = {
     progress: ReturnType<typeof createProgressStore>;
     settings: ReturnType<typeof createSettingsStore>;
     server: ReturnType<typeof createServerStore>;
+    /** D92: the lamp each account chose on this phone; forgotten when its account is deleted. */
+    lamps: ReturnType<typeof createLampChoiceStore>;
   };
   /** The sync engine (src/data/sync.ts), built on the same stores and server. */
   sync: Pick<SyncEngine, 'syncNow' | 'reset'>;
@@ -306,6 +309,8 @@ export async function deleteAccount(deps: AccountDeps): Promise<Result<true, Api
     deleted = await deps.backend.deleteAccount();
   }
   if (!deleted.ok) return deleted;
+  const userId = deps.stores.account.getState().userId;
+  if (userId !== null) deps.stores.lamps.getState().forget(userId);
   // The user is gone on the server; ending the session here can only fail harmlessly.
   await deps.backend.signOut();
   clearPhone(deps);

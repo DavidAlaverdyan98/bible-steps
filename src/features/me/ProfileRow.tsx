@@ -8,6 +8,7 @@ import { formatMonthYear } from '@/i18n/format';
 import { useContentLanguage } from '@/state/selectors';
 import { Avatar } from '@/ui/Avatar';
 import { Button } from '@/ui/Button';
+import { SupporterBadge } from '@/ui/SupporterBadge';
 import { Text } from '@/ui/Text';
 import { useRoadColors } from '@/ui/theme';
 import { borderWidth, radius, sizes, spacing } from '@/ui/tokens';
@@ -20,10 +21,18 @@ export type ProfileRowProps = {
   firstDay: LocalDate | null;
   /** Signed in: Me → Profile (S18). */
   onEdit?: (() => void) | undefined;
+  /** D92: an active supporter sees their badge next to their name. */
+  supporter?: boolean;
 };
 
 /** S10: avatar, @username, "Learning since December 2026" and Edit. */
-export function ProfileRow({ username, avatarId, firstDay, onEdit }: ProfileRowProps) {
+export function ProfileRow({
+  username,
+  avatarId,
+  firstDay,
+  onEdit,
+  supporter = false,
+}: ProfileRowProps) {
   const { t } = useTranslation();
   const lang = useContentLanguage();
   const c = useRoadColors();
@@ -39,7 +48,10 @@ export function ProfileRow({ username, avatarId, firstDay, onEdit }: ProfileRowP
         )}
       </View>
       <View style={styles.text}>
-        <Text variant="heading">{name}</Text>
+        <View style={styles.name}>
+          <Text variant="heading">{name}</Text>
+          {supporter ? <SupporterBadge /> : null}
+        </View>
         {firstDay ? (
           <Text variant="caption" color="textMuted">
             {t('me.learningSince', { date: formatMonthYear(firstDay, lang) })}
@@ -70,4 +82,5 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   text: { flex: 1, minWidth: '40%', gap: spacing.xs / 2 },
+  name: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },
 });

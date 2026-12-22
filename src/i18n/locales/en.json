@@ -164,7 +164,14 @@
     "sampleExplanation": "Grass gets its green colour from chlorophyll.",
     "lampStyles": "Lamp styles",
     "lampSmall": "Small sizes",
-    "supporterBadge": "Supporter badge"
+    "supporterBadge": "Supporter badge",
+    "support": "Support (D92)",
+    "supportFlag": "Support on (this run only)",
+    "supportState": "Test data",
+    "supportNone": "Not a supporter",
+    "supportActive": "Supporter",
+    "supportCancelled": "Cancelled, still paid",
+    "supportEnded": "Support ended"
   },
   "lesson": {
     "completeTitle": "Lesson complete",
@@ -678,6 +685,22 @@
     "saveFailed": "Couldn't save this setting. Please try again."
   },
   "support": {
-    "badge": "Supporter"
+    "badge": "Supporter",
+    "myLamps": "My lamps",
+    "alwaysYours": "Always yours",
+    "month": "Month {{month, number}}",
+    "newThisMonth": "New this month",
+    "inUse": "In use",
+    "nextLamp": "Next lamp",
+    "inDays_one": "In {{count, number}} day",
+    "inDays_other": "In {{count, number}} days",
+    "supportEnds": "Support ends",
+    "flameNote": "Your flame still shows your streak.",
+    "keptNote": "Lamps you’ve collected stay yours.",
+    "showBadge": "Show my badge to others",
+    "showBadgeNote": "Off means only you can see it.",
+    "plan": "Supporter · {{price}} a month",
+    "manage": "Manage or cancel",
+    "supportRow": "Support Bible Steps"
   }
 }

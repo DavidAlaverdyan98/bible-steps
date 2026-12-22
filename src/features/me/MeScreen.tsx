@@ -3,10 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { AvatarId } from '@/domain/avatars.ts';
+import { isActiveSupporter, showsSupportRow } from '@/domain/support.ts';
 import { formatTime } from '@/i18n/format';
 import { useCourseProgress, useLifetimeTotals, useWeekLamps } from '@/state/me';
 import { useContentLanguage, useStreak } from '@/state/selectors';
 import { useSettings } from '@/state/settings';
+import { lampStyle } from '@/ui/hero/lampStyles';
 import { IconButton } from '@/ui/IconButton';
 import { ListItem } from '@/ui/ListItem';
 import { SceneCard } from '@/ui/SceneCard';
@@ -16,6 +18,7 @@ import { useRoadColors } from '@/ui/theme';
 import { spacing } from '@/ui/tokens';
 
 import { useNotificationPermission } from '../reminders/useNotificationPermission';
+import { useHeroLamp, useSupportEnabled, useSupportInfo } from '../support/useSupport';
 import { MyCoursesCard } from './MyCoursesCard';
 import { ProfileRow } from './ProfileRow';
 import { GoalSheet, LanguageSheet, ReminderSheet } from './SettingSheets';
@@ -32,13 +35,24 @@ export type MeScreenProps = {
   onOpenProfile?: (() => void) | undefined;
   /** The gear and "All settings": the Settings screen (D87). */
   onOpenSettings: () => void;
+  /** D92, support on: My lamps. */
+  onOpenLamps?: (() => void) | undefined;
+  /** D92, support on: "Support Bible Steps". Undefined hides the row. */
+  onOpenSupport?: (() => void) | undefined;
 };
 
 /**
  * S10 (D87): profile, the streak and this week's lamps, all-time stats (D86), my courses, and the
  * three quick settings. Everything else is one tap away in Settings.
  */
-export function MeScreen({ username, avatarId, onOpenProfile, onOpenSettings }: MeScreenProps) {
+export function MeScreen({
+  username,
+  avatarId,
+  onOpenProfile,
+  onOpenSettings,
+  onOpenLamps,
+  onOpenSupport,
+}: MeScreenProps) {
   const { t } = useTranslation();
   const lang = useContentLanguage();
   const road = useRoadColors();
@@ -50,6 +64,10 @@ export function MeScreen({ username, avatarId, onOpenProfile, onOpenSettings }: 
   const week = useWeekLamps();
   const totals = useLifetimeTotals();
   const courses = useCourseProgress();
+  // D92: with the support flag off (or signed out) the info is "not a supporter": nothing shows.
+  const supportOn = useSupportEnabled();
+  const support = useSupportInfo();
+  const lamp = useHeroLamp();
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
 
@@ -66,12 +84,23 @@ export function MeScreen({ username, avatarId, onOpenProfile, onOpenSettings }: 
           username={username}
           avatarId={avatarId ?? null}
           firstDay={totals.firstDay}
+          supporter={isActiveSupporter(support.status)}
           onEdit={onOpenProfile}
         />
         <StreakWeekCard streak={streak.current} week={week} />
         <StatTiles totals={totals} />
         <MyCoursesCard courses={courses} />
         <SceneCard style={styles.list}>
+          {onOpenLamps && support.collected.length > 0 ? (
+            <ListItem
+              title={t('support.myLamps')}
+              value={lampStyle(lamp).name[lang]}
+              onPress={onOpenLamps}
+            />
+          ) : null}
+          {supportOn && onOpenSupport && showsSupportRow(support.status) ? (
+            <ListItem title={t('support.supportRow')} onPress={onOpenSupport} />
+          ) : null}
           <ListItem
             title={t('me.goal')}
             value={t('me.goalShort', { count: goal })}

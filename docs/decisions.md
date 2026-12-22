@@ -803,10 +803,22 @@ It is built behind a flag that is off by default, and real payments come after l
 shop, coins and paid lessons stay ruled out.
 - Built so far: the lamp styles (`src/ui/hero/lampStyles.ts`, colours in `lampStyleColors`,
   patterns in `src/ui/hero/patterns.tsx`; `<Hero lampStyle>`, default `original`) and
-  `<SupporterBadge />`, shown only on the development screen `/dev/lamps`.
+  `<SupporterBadge />` (on `/dev/lamps`, and with the flag on next to an active supporter's name
+  on Me); My lamps (`/support/lamps`, from Me).
 - Each style also has `accent` (thought dots, wave lines) and `zzz` colours: decorative, at least
   2.4:1 on both the day and the night background, as visible as the original lamp's own. The
   inline badge (18 px) grows with the phone's text size, up to 200%.
+- The flag is `SUPPORT_ENABLED` in `src/config/supportFlag.ts` (off); development builds can turn
+  it on for one run from the dev gallery. Screens read support data only through `SupportSource`
+  (`src/features/support/supportSource.ts`), a fake for now with four states: not a supporter,
+  supporter, cancelled but still in the paid period (counts as active: badge, plan, "Manage or
+  cancel", and the end date in place of the next lamp), and ended (no badge, plan, badge switch or
+  next lamp; collected lamps stay and can be chosen; "Support Bible Steps" comes back). Step 4f
+  swaps in the real source.
+- The chosen lamp is saved on the phone per account (Dec 22, 2026, David): another account on the
+  same phone doesn't get it, it is forgotten when the account is deleted, and a saved lamp the
+  person hasn't collected shows the original. Every hero wears it for the signed-in user;
+  sign-up and onboarding always show the original lamp. No server copy.
 
 ## Open decisions for David
 

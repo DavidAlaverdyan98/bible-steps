@@ -11,6 +11,7 @@ import { followSyncTriggers } from '@/data/syncTriggers';
 import { useChallenges } from '@/features/challenges/challengesFlow';
 import { deviceTimeZone, now, today } from '@/lib/clock';
 import { useAccount } from '@/state/account';
+import { useLampChoice } from '@/state/lampChoice';
 import { useProgress } from '@/state/progress';
 import { useServer } from '@/state/server';
 import { useSettings } from '@/state/settings';
@@ -40,6 +41,7 @@ export function accountDeps(): AccountDeps | null {
       progress: useProgress,
       settings: useSettings,
       server: useServer,
+      lamps: useLampChoice,
     };
     deps = {
       backend,

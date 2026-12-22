@@ -58,3 +58,12 @@ export function formatDateTime(iso: string, lang: Lang, timeZone?: string): stri
 export function formatNumber(value: number, lang: Lang): string {
   return new Intl.NumberFormat(localeFor(lang)).format(value);
 }
+
+/** An amount of money, e.g. "$3" (D92: the supporter's own plan; nobody else ever sees it). */
+export function formatPrice(amount: number, currency: string, lang: Lang): string {
+  return new Intl.NumberFormat(localeFor(lang), {
+    style: 'currency',
+    currency,
+    ...(Number.isInteger(amount) && { minimumFractionDigits: 0, maximumFractionDigits: 0 }),
+  }).format(amount);
+}

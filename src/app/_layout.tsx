@@ -15,6 +15,7 @@ import { appPushDeps, followSignInForPush } from '@/features/push/appPush';
 import { refreshPushToken } from '@/features/push/pushFlow';
 import { followServerCourses } from '@/features/courses/courseFlow';
 import { HeroStreakBridge } from '@/features/hero/HeroStreakBridge';
+import { SupportLampProvider } from '@/features/support/SupportLampProvider';
 import { initI18n } from '@/i18n';
 import { useHydrated } from '@/state/hydration';
 import { followSavedLanguage } from '@/state/language';
@@ -93,15 +94,17 @@ export default function RootLayout() {
   if (!ready) return null;
   return (
     <HeroStreakBridge>
-      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      <SheetHost>
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: colors.background },
-          }}
-        />
-      </SheetHost>
+      <SupportLampProvider>
+        <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+        <SheetHost>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: colors.background },
+            }}
+          />
+        </SheetHost>
+      </SupportLampProvider>
     </HeroStreakBridge>
   );
 }

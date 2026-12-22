@@ -164,7 +164,14 @@
     "sampleExplanation": "Խոտի կանաչ գույնը քլորոֆիլից է։",
     "lampStyles": "Ճրագի ոճեր",
     "lampSmall": "Փոքր չափեր",
-    "supporterBadge": "Աջակցի նշան"
+    "supporterBadge": "Աջակցի նշան",
+    "support": "Աջակցություն (D92)",
+    "supportFlag": "Աջակցությունը միացված է (միայն այս անգամ)",
+    "supportState": "Փորձնական տվյալներ",
+    "supportNone": "Աջակից չէ",
+    "supportActive": "Աջակից",
+    "supportCancelled": "Չեղարկված, դեռ վճարված",
+    "supportEnded": "Աջակցությունն ավարտվել է"
   },
   "lesson": {
     "completeTitle": "Դասն ավարտված է",
@@ -678,6 +685,22 @@
     "saveFailed": "Չհաջողվեց պահպանել այս կարգավորումը։ Խնդրում ենք կրկին փորձել։"
   },
   "support": {
-    "badge": "Աջակից"
+    "badge": "Աջակից",
+    "myLamps": "Իմ ճրագները",
+    "alwaysYours": "Միշտ Ձերն է",
+    "month": "{{month, number}}-րդ ամիս",
+    "newThisMonth": "Նոր է այս ամիս",
+    "inUse": "Օգտագործվում է",
+    "nextLamp": "Հաջորդ ճրագը",
+    "inDays_one": "{{count, number}} օրից",
+    "inDays_other": "{{count, number}} օրից",
+    "supportEnds": "Աջակցությունն ավարտվում է",
+    "flameNote": "Ձեր կրակը դեռ ցույց է տալիս անընդմեջ օրերը։",
+    "keptNote": "Ձեր հավաքած ճրագները մնում են Ձերը։",
+    "showBadge": "Ցույց տալ իմ նշանը ուրիշներին",
+    "showBadgeNote": "Անջատված լինելու դեպքում այն տեսնում եք միայն Դուք։",
+    "plan": "Աջակից · ամսական {{price}}",
+    "manage": "Կառավարել կամ չեղարկել",
+    "supportRow": "Աջակցել Bible Steps-ին"
   }
 }

@@ -15,6 +15,7 @@ import { CourseSample } from './CourseSample';
 import { ExerciseSamples } from './ExerciseSamples';
 import { HeroAndFeedback, Learning, TextAndButtons } from './GallerySections';
 import { MeSample } from './MeSample';
+import { SupportDevPanel } from './SupportDevPanel';
 import { TabBarSample } from './TabBarSample';
 
 export type GalleryTheme = ColorScheme | 'system';
@@ -59,6 +60,7 @@ function GalleryContent({ theme, onThemeChange }: Props) {
           />
         ))}
       </View>
+      <SupportDevPanel />
       <TextAndButtons />
       <Learning />
       <ExerciseSamples />

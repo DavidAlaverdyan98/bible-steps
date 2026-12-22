@@ -14,6 +14,10 @@ export default function MeTab() {
       avatarId={signedIn ? avatarId : null}
       onOpenProfile={signedIn ? () => router.push('/profile/edit') : undefined}
       onOpenSettings={() => router.push('/settings')}
+      onOpenLamps={() => router.push('/support/lamps')}
+      // D92: opens the support screen built in 4b-2; until then a development-only row that does
+      // nothing.
+      onOpenSupport={__DEV__ ? () => undefined : undefined}
     />
   );
 }

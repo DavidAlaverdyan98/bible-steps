@@ -122,6 +122,22 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Improvements & nits
 
+- [ ] **A lamp choice stays after the account is deleted on another phone** (Dec 22, 2026, My lamps
+  review). `src/features/account/accountFlow.ts:246` (`endAccountHere`, D63) can't tell a deleted
+  account from a revoked session, so like unsent lessons it keeps that account's entry in
+  `lampChoice.byUser` in case the same person signs in again. Only an ID and a lamp name stay, and
+  only on this phone. Fix, if David prefers: call `stores.lamps.getState().forget(userId)` there too.
+
+- [ ] **"Support Bible Steps" on Me does nothing yet** (Dec 22, 2026, My lamps). In development
+  builds with the support flag on, `src/app/(tabs)/me.tsx:20` shows the row with an empty action
+  until Task 4b-2 builds the support screen. Fix: in 4b-2, point it at that screen.
+
+- [ ] **The chosen lamp stays on one phone** (Dec 22, 2026, My lamps; possible later improvement,
+  not planned for 4f). `src/state/lampChoice.ts:1` keeps each account's chosen lamp on this phone
+  only, so a supporter signing in on a second phone sees the original lamp until they choose again.
+  Fix, if testers ask: save the choice on the profile through an Edge Function (D24) and read it at
+  sign-in, keeping the "collected, else original" check (`src/domain/support.ts`).
+
 - [ ] **Lamp style names are not in the Armenian review list** (Dec 22, 2026, support lamps).
   `src/ui/hero/lampStyles.ts:39` keeps each lamp's English and Armenian name in the style list
   (D92, so a new lamp is one entry), so `npm run strings:report` and `check:strings` don't see

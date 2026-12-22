@@ -11,11 +11,19 @@ import {
 import { StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
+import { LampStyleProvider, useLampStyle } from './hero/LampStyleContext';
+import type { LampStyleId } from './hero/lampStyles';
 import { useScreenInView } from './hero/useHeroActive';
 import { ThemeOverride, useTheme } from './theme';
 import { motion, type ColorScheme } from './tokens';
 
-type Entry = { id: string; scheme: ColorScheme; render: (closing: boolean) => ReactNode };
+/** The theme and the lamp (D92) where the sheet was opened: it is drawn above, outside them. */
+type Entry = {
+  id: string;
+  scheme: ColorScheme;
+  lamp: LampStyleId;
+  render: (closing: boolean) => ReactNode;
+};
 type State = { entry: Entry; closing: boolean } | null;
 const Covered = createContext(false);
 
@@ -59,7 +67,9 @@ export function SheetHost({ children }: { children: ReactNode }) {
           importantForAccessibility={active ? 'auto' : 'no-hide-descendants'}
         >
           <ThemeOverride scheme={state.entry.scheme}>
-            {state.entry.render(state.closing)}
+            <LampStyleProvider lamp={state.entry.lamp}>
+              {state.entry.render(state.closing)}
+            </LampStyleProvider>
           </ThemeOverride>
         </View>
       )}
@@ -72,11 +82,12 @@ export function SheetLayer({ visible, render }: { visible: boolean; render: Entr
   const focused = useScreenInView();
   const id = useId();
   const { scheme } = useTheme();
+  const lamp = useLampStyle();
   useLayoutEffect(() => {
     if (!focused || !visible || !host) return;
-    host({ entry: { id, scheme, render }, closing: false });
+    host({ entry: { id, scheme, lamp, render }, closing: false });
     return () => host((state) => (state?.entry.id === id ? { ...state, closing: true } : state));
-  }, [focused, visible, host, id, scheme, render]);
+  }, [focused, visible, host, id, scheme, lamp, render]);
   return visible && !host ? render(false) : null;
 }
 const styles = StyleSheet.create({ fill: { flex: 1 } });

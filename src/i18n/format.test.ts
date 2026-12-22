@@ -1,6 +1,13 @@
 import { localDate } from '@/domain/time.ts';
 
-import { formatDateTime, formatLongDate, formatNumber, formatTime, localeFor } from './format';
+import {
+  formatDateTime,
+  formatLongDate,
+  formatNumber,
+  formatPrice,
+  formatTime,
+  localeFor,
+} from './format';
 import { initI18n, setUiLanguage } from './index';
 
 describe('formatting with Intl (D68)', () => {
@@ -43,6 +50,12 @@ describe('formatting with Intl (D68)', () => {
     expect(formatNumber(1234, 'en')).toBe('1,234');
     expect(formatNumber(1234, 'hy')).not.toBe('1,234');
     expect(formatNumber(5, 'hy')).toBe('5');
+  });
+
+  it('D92: a plan amount is written with its currency, without cents when whole', () => {
+    expect(formatPrice(3, 'USD', 'en')).toBe('$3');
+    expect(formatPrice(2.5, 'USD', 'en')).toBe('$2.50');
+    expect(formatPrice(3, 'USD', 'hy')).toMatch(/^3\s\$$/);
   });
 
   it('D68: numbers inside translated strings go through Intl', () => {

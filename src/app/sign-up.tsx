@@ -20,6 +20,7 @@ import {
 } from '@/features/account/localTestAccounts';
 import { takePendingInvite } from '@/features/friends/friendsFlow';
 import { SignUpScreen, type SignUpMode } from '@/features/account/SignUpScreen';
+import { OriginalLamp } from '@/features/support/SupportLampProvider';
 import { log } from '@/lib/log';
 import { err } from '@/lib/result';
 import { useSettings } from '@/state/settings';
@@ -52,45 +53,48 @@ export default function SignUpRoute() {
   const unavailable = () => Promise.resolve(err({ kind: 'not_configured' as const }));
   const localOn = __DEV__ && localTestSignInEnabled(__DEV__, env.contentChannel, env.supabase);
 
+  // D92: sign-up always shows the original lamp.
   return (
-    <SignUpScreen
-      mode={mode}
-      appleShown={apple}
-      privacyUrl={env.privacyUrl}
-      termsUrl={env.termsUrl}
-      onProvider={(provider) =>
-        deps ? signIn(deps, provider, mode === 'sign_in' ? 'sign_in' : 'sign_up') : unavailable()
-      }
-      localAccounts={localOn ? LOCAL_TEST_ACCOUNTS : undefined}
-      onLocalAccount={
-        localOn
-          ? (id) => {
-              const creds = localTestCredentials(id);
-              if (!deps || !creds) return unavailable();
-              return signInLocalDev(deps, creds, mode === 'sign_in' ? 'sign_in' : 'sign_up');
-            }
-          : undefined
-      }
-      onAccept={() => (deps ? acceptConsent(deps) : unavailable())}
-      onCancel={async () => {
-        if (!deps) return unavailable();
-        const outcome = await cancelConsent(deps);
-        if (!outcome.ok) return outcome;
-        takePendingInvite();
-        router.replace(useSettings.getState().onboardingDone ? '/' : '/onboarding');
-        return outcome;
-      }}
-      onOpenLink={(url) => {
-        WebBrowser.openBrowserAsync(url).catch(() =>
-          log.warn('A document link could not be opened'),
-        );
-      }}
-      onDone={done}
-      otherAccountsLessons={() => (deps ? unsavedFromOtherAccounts(deps) : 0)}
-      onDeleteOtherAccountsLessons={() => {
-        if (deps) deleteOtherAccountsLessons(deps);
-      }}
-      unsavedBeforeCancel={() => (deps ? unsavedBeforeCancel(deps) : 0)}
-    />
+    <OriginalLamp>
+      <SignUpScreen
+        mode={mode}
+        appleShown={apple}
+        privacyUrl={env.privacyUrl}
+        termsUrl={env.termsUrl}
+        onProvider={(provider) =>
+          deps ? signIn(deps, provider, mode === 'sign_in' ? 'sign_in' : 'sign_up') : unavailable()
+        }
+        localAccounts={localOn ? LOCAL_TEST_ACCOUNTS : undefined}
+        onLocalAccount={
+          localOn
+            ? (id) => {
+                const creds = localTestCredentials(id);
+                if (!deps || !creds) return unavailable();
+                return signInLocalDev(deps, creds, mode === 'sign_in' ? 'sign_in' : 'sign_up');
+              }
+            : undefined
+        }
+        onAccept={() => (deps ? acceptConsent(deps) : unavailable())}
+        onCancel={async () => {
+          if (!deps) return unavailable();
+          const outcome = await cancelConsent(deps);
+          if (!outcome.ok) return outcome;
+          takePendingInvite();
+          router.replace(useSettings.getState().onboardingDone ? '/' : '/onboarding');
+          return outcome;
+        }}
+        onOpenLink={(url) => {
+          WebBrowser.openBrowserAsync(url).catch(() =>
+            log.warn('A document link could not be opened'),
+          );
+        }}
+        onDone={done}
+        otherAccountsLessons={() => (deps ? unsavedFromOtherAccounts(deps) : 0)}
+        onDeleteOtherAccountsLessons={() => {
+          if (deps) deleteOtherAccountsLessons(deps);
+        }}
+        unsavedBeforeCancel={() => (deps ? unsavedBeforeCancel(deps) : 0)}
+      />
+    </OriginalLamp>
   );
 }
