@@ -7,6 +7,7 @@ import { useTheme } from '../theme';
 import { heroColors } from '../tokens';
 import { flamePaths } from './flame';
 import type { FlameStreak } from './HeroStreak';
+import { lampStyle, type LampStyleId } from './lampStyles';
 import type { HeroMood } from './moods';
 import {
   ArmsBack,
@@ -63,11 +64,15 @@ export type HeroFigureProps = {
   /** Thought dots, zzz, sparkles and wave lines (not below 64 px). */
   extras: boolean;
   flame: FlameStreak;
+  /** The lamp style (D92): body, arms, handle, brows and collar; never the flame. */
+  lampStyleId: LampStyleId;
 };
 
 /** The App lamp in one mood (docs/hero/HERO-SPEC.md), with its motions. */
-export function HeroFigure({ mood, px, moving, still, extras, flame, flameOnly }: HeroFigureProps) {
+export function HeroFigure(props: HeroFigureProps) {
+  const { mood, px, moving, still, extras, flame, flameOnly, lampStyleId } = props;
   const { scheme } = useTheme();
+  const { colors: look, pattern } = lampStyle(lampStyleId);
   const unit = px / 220;
   const { toH, fromH, styles: s } = useHeroMotion(mood, moving, still, unit, flame, flameOnly);
   const shadow = heroColors.shadow[scheme];
@@ -86,12 +91,12 @@ export function HeroFigure({ mood, px, moving, still, extras, flame, flameOnly }
       <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: at(100, 202) }, s.body]}>
         {mood === 'wave' ? (
           <Layer style={[{ transformOrigin: at(152, 140) }, s.arm]} testID="hero-wave-arm">
-            <WaveArm />
+            <WaveArm look={look} />
           </Layer>
         ) : null}
         <Layer>
-          <ArmsBack mood={mood} />
-          <Lamp />
+          <ArmsBack mood={mood} look={look} />
+          <Lamp look={look} pattern={pattern} />
         </Layer>
         {fromH !== null && still ? (
           <Layer style={s.oldFlame}>
@@ -112,6 +117,7 @@ export function HeroFigure({ mood, px, moving, still, extras, flame, flameOnly }
         {hasOpenEyes(mood) ? (
           <Animated.View
             style={[StyleSheet.absoluteFill, { transformOrigin: at(100, 136) }, s.eyes]}
+            testID="hero-eyes"
           >
             <Layer>
               <EyeWhites />
@@ -122,31 +128,35 @@ export function HeroFigure({ mood, px, moving, still, extras, flame, flameOnly }
           </Animated.View>
         ) : null}
         <Layer>
-          <FaceLines mood={mood} />
-          <ArmsFront mood={mood} />
-          {mood === 'reading' ? <Book /> : null}
+          <FaceLines mood={mood} look={look} />
+          <ArmsFront mood={mood} look={look} />
         </Layer>
+        {mood === 'reading' ? (
+          <Layer testID="hero-book">
+            <Book />
+          </Layer>
+        ) : null}
         {extras && mood === 'thinking' ? (
           <>
             <Layer style={s.dots[0]} testID="hero-thought-dots">
-              <ThoughtDot index={0} />
+              <ThoughtDot index={0} look={look} />
             </Layer>
             <Layer style={s.dots[1]}>
-              <ThoughtDot index={1} />
+              <ThoughtDot index={1} look={look} />
             </Layer>
             <Layer style={s.dots[2]}>
-              <ThoughtDot index={2} />
+              <ThoughtDot index={2} look={look} />
             </Layer>
           </>
         ) : null}
         {extras && mood === 'wave' ? (
           <Layer testID="hero-wave-lines">
-            <WaveLines />
+            <WaveLines look={look} />
           </Layer>
         ) : null}
         {extras && mood === 'sleepy' ? (
           <Layer style={s.zzz} testID="hero-zzz">
-            <Zzz />
+            <Zzz look={look} />
           </Layer>
         ) : null}
       </Animated.View>

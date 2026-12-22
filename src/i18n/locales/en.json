@@ -88,7 +88,8 @@
     "split_one": "About {{count, number}} min of {{course}} today",
     "split_other": "About {{count, number}} min of {{course}} today",
     "practice_one": "Practice · {{count, number}} due",
-    "practice_other": "Practice · {{count, number}} due"
+    "practice_other": "Practice · {{count, number}} due",
+    "devLampStyles": "Lamp styles (development)"
   },
   "dev": {
     "title": "Component gallery",
@@ -160,7 +161,10 @@
     "sampleBooks": "Books, themes and background for those who know the stories.",
     "sampleApologetics": "Apologetics",
     "sampleQuestions": "Common questions about faith and how Christians answer them.",
-    "sampleExplanation": "Grass gets its green colour from chlorophyll."
+    "sampleExplanation": "Grass gets its green colour from chlorophyll.",
+    "lampStyles": "Lamp styles",
+    "lampSmall": "Small sizes",
+    "supporterBadge": "Supporter badge"
   },
   "lesson": {
     "completeTitle": "Lesson complete",
@@ -672,5 +676,8 @@
     "setting": "Challenge notifications",
     "settingNote": "When a friend joins your challenge or your group reaches its target",
     "saveFailed": "Couldn't save this setting. Please try again."
+  },
+  "support": {
+    "badge": "Supporter"
   }
 }

@@ -41,6 +41,11 @@ export default function SettingsRoute() {
                   variant="secondary"
                   onPress={() => router.push('/dev/components')}
                 />
+                <Button
+                  label={t('home.devLampStyles')}
+                  variant="secondary"
+                  onPress={() => router.push('/dev/lamps')}
+                />
                 <DevProgressPanel />
               </>
             ) : null}

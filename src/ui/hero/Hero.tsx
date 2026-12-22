@@ -15,10 +15,12 @@ import { SpeechBubble } from '../SpeechBubble';
 import { heroMotion, sizes, spacing, springs } from '../tokens';
 import { HERO_ASPECT, HeroFigure } from './HeroFigure';
 import { useFlameStreak } from './HeroStreak';
+import { DEFAULT_LAMP_STYLE, type LampStyleId } from './lampStyles';
 import type { HeroMood, HeroSize } from './moods';
 import { useHeroActive } from './useHeroActive';
 
 export type { HeroMood, HeroSize } from './moods';
+export type { LampStyleId } from './lampStyles';
 
 export type HeroProps = {
   mood: HeroMood;
@@ -29,6 +31,8 @@ export type HeroProps = {
   roadMotion?: 'flame' | 'still';
   /** A short translated line (under 60 characters), shown in a speech bubble and read aloud. */
   say?: string;
+  /** The lamp style (D92). Default: the original lamp. The flame never changes with it. */
+  lampStyle?: LampStyleId;
 };
 
 // With reduce motion, moods change by a short cross-fade: allowed even then (HERO-SPEC).
@@ -40,7 +44,14 @@ const fadeOut = FadeOut.duration(heroMotion.crossFade).reduceMotion(ReduceMotion
  * Its flame is the streak (HeroStreakProvider). It moves only while its screen is in view and the
  * app is in the foreground; with reduce motion it holds still poses and cross-fades between them.
  */
-export function Hero({ mood, size = 'm', say, roadMotion, showStreakGrowth = true }: HeroProps) {
+export function Hero({
+  mood,
+  size = 'm',
+  say,
+  roadMotion,
+  showStreakGrowth = true,
+  lampStyle = DEFAULT_LAMP_STYLE,
+}: HeroProps) {
   const reduceMotion = useReducedMotion();
   const active = useHeroActive();
   const flame = useFlameStreak(active && !roadMotion && showStreakGrowth);
@@ -73,6 +84,7 @@ export function Hero({ mood, size = 'm', say, roadMotion, showStreakGrowth = tru
               still={reduceMotion}
               extras={!roadMotion && px >= sizes.heroExtrasMin}
               flame={flame}
+              lampStyleId={lampStyle}
             />
           </Animated.View>
         </LayoutAnimationConfig>

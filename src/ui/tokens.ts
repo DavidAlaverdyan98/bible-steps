@@ -242,20 +242,19 @@ export const sizes = {
   /** The quiet zone around a QR code, which scanners need. */
   qrQuietZone: 16,
   confettiPiece: 10,
+  /** The supporter badge (D92): readable down to inline, next to a username. */
+  supporterBadge: { inline: 18, s: 24, m: 40, l: 96 },
 } as const;
 
 /**
  * The hero's own colours (docs/hero/HERO-SPEC.md). It is a character, not UI: the same in light
- * and dark mode, except its shadow.
+ * and dark mode, except its shadow. The lamp's body, arms, handle and collar come from its lamp
+ * style (lampStyleColors); everything here is the same in every style.
  */
 export const heroColors = {
-  body: '#1C7ED6',
-  edge: '#1864AB',
-  highlight: '#4DABF7',
   gold: '#FAB005',
   goldDark: '#E8A200',
   ink: '#10233B',
-  brow: '#0B3C6E',
   eye: '#FFFFFF',
   tongue: '#F06A5A',
   flameOuter: '#FF922B',
@@ -264,6 +263,102 @@ export const heroColors = {
   paper: '#FFF8E6',
   paperLines: '#C9B48A',
   shadow: { light: { color: '#000000', opacity: 0.1 }, dark: { color: '#FFFFFF', opacity: 0.16 } },
+} as const;
+
+/**
+ * Each lamp style's colours (D92, docs/sketches/support/lamp-*.svg): body, edge (the darker rim,
+ * the handle and front arms), highlight, brows and collar, plus its pattern's colours. `accent`
+ * (thought dots, wave lines) and `zzz` must show on both the day and the night background. The flame,
+ * eyes, mouth, sparkles and book are not here: they never change. `original` is today's lamp.
+ */
+export const lampStyleColors = {
+  original: {
+    body: '#1C7ED6',
+    edge: '#1864AB',
+    highlight: '#4DABF7',
+    brow: '#0B3C6E',
+    collar: '#FAB005',
+    collarShade: '#E8A200',
+    accent: '#4DABF7',
+    zzz: '#1864AB',
+  },
+  pomegranate: {
+    body: '#D6293E',
+    edge: '#991B2C',
+    highlight: '#FF8D97',
+    brow: '#6B0F1C',
+    collar: '#FAB005',
+    collarShade: '#E8A200',
+    accent: '#D6293E',
+    zzz: '#D6293E',
+    seed: '#FFB3BC',
+    crown: '#E8A200',
+  },
+  apricot: {
+    body: '#FFAE4F',
+    edge: '#DB7A1B',
+    highlight: '#FFE3B8',
+    brow: '#9A4B06',
+    collar: '#74B816',
+    collarShade: '#5C940D',
+    accent: '#DB7A1B',
+    zzz: '#DB7A1B',
+    cheek: '#FF6B4A',
+    leaf: '#74B816',
+    leafVein: '#4C7A0A',
+  },
+  sevan: {
+    body: '#22B8CF',
+    edge: '#0B7285',
+    highlight: '#A5F0F8',
+    brow: '#07505E',
+    collar: '#FAB005',
+    collarShade: '#E8A200',
+    accent: '#0B7285',
+    zzz: '#0B7285',
+    water: '#0C8599',
+    foam: '#E3FAFC',
+  },
+  stone: {
+    body: '#DB9278',
+    edge: '#A35F47',
+    highlight: '#F6CDB9',
+    brow: '#6B3524',
+    collar: '#8D6E63',
+    collarShade: '#6D5148',
+    accent: '#A35F47',
+    zzz: '#A35F47',
+  },
+  stars: {
+    body: '#4A5BD4',
+    edge: '#2B367F',
+    highlight: '#AEBBFF',
+    brow: '#1B2459',
+    collar: '#CED4DA',
+    collarShade: '#ADB5BD',
+    accent: '#4A5BD4',
+    zzz: '#4A5BD4',
+    star: '#FFE066',
+    starWhite: '#FFFFFF',
+  },
+  olive: {
+    body: '#7F9F3B',
+    edge: '#55701F',
+    highlight: '#CFE39A',
+    brow: '#374B12',
+    collar: '#C08A4A',
+    collarShade: '#9A6A33',
+    accent: '#7F9F3B',
+    zzz: '#7F9F3B',
+    leaf: '#EAF3CF',
+  },
+} as const;
+
+/** The supporter badge (D92, docs/sketches/support/supporter-badge.svg); its flame is the hero's. */
+export const supporterBadgeColors = {
+  petal: '#FAB005',
+  petalShade: '#C77700',
+  disc: '#1864AB',
 } as const;
 
 /** Durations in ms (docs/design.md, "Motion"). */

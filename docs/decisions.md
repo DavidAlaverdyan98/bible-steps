@@ -793,6 +793,21 @@ with ease-out, down in 120 ms, instantly with reduced motion. Input never waits 
   In the foreground the app plays the reminder once. Turning Sound effects off reschedules
   reminders silently. On Android use separate audible and silent channels.
 
+**D92 — Optional support (changes one v1 non-goal)** · `CONFIRMED` (Dec 22, 2026, David)
+People may support Bible Steps monthly or once, through Google Play billing, and Apple in-app
+purchase later. All lessons and learning features stay free. Monthly supporters get a badge and a
+new lamp style each month, the same at every amount. One-time gifts get only a thank-you. The badge
+is hidden from others unless the supporter turns it on, and nobody else ever sees an amount.
+Collected lamps are kept after cancelling. The app says 'support', never 'donation' or 'charity'.
+It is built behind a flag that is off by default, and real payments come after launch. Ads, a
+shop, coins and paid lessons stay ruled out.
+- Built so far: the lamp styles (`src/ui/hero/lampStyles.ts`, colours in `lampStyleColors`,
+  patterns in `src/ui/hero/patterns.tsx`; `<Hero lampStyle>`, default `original`) and
+  `<SupporterBadge />`, shown only on the development screen `/dev/lamps`.
+- Each style also has `accent` (thought dots, wave lines) and `zzz` colours: decorative, at least
+  2.4:1 on both the day and the night background, as visible as the original lamp's own. The
+  inline badge (18 px) grows with the phone's text size, up to 200%.
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then

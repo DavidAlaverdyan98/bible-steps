@@ -122,6 +122,18 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Improvements & nits
 
+- [ ] **Lamp style names are not in the Armenian review list** (Dec 22, 2026, support lamps).
+  `src/ui/hero/lampStyles.ts:39` keeps each lamp's English and Armenian name in the style list
+  (D92, so a new lamp is one entry), so `npm run strings:report` and `check:strings` don't see
+  them. A reviewer should check the seven `hy` names there. Fix: when the lamp picker is built,
+  let `scripts/strings-report.ts` also read `LAMP_STYLES` names.
+
+- [ ] **The web build stops at start-up** (Dec 22, 2026, support lamps). Opening any route with
+  `npx expo start --web` throws in `Notifications.useLastNotificationResponse`
+  (`src/lib/notifications.ts:208`), which expo-notifications doesn't support on web. Web isn't a
+  target, but it would let reviews take screenshots without a phone. Fix: skip the hook when
+  `Platform.OS === 'web'`.
+
 - [ ] **Stepping-stone names left in the code** (Dec 20, 2026, docs sync). The road uses lamps now
   (D85), but `src/ui/PathStone.tsx` still exports `MilestoneStone` (used only by the gallery,
   `src/features/dev/GallerySections.tsx:145`), the lamp artwork lives in `src/ui/StoneArtwork.tsx`

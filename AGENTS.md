@@ -44,7 +44,8 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
    `src/config/env.ts`. Never open, print or edit `.env.local`, `.env.server.local` or any other
    secret file; when a secret is needed, tell David which variable to set and where.
 7. **No scope creep.** No feed, chat, posts, comments, public leaderboards, payments or ads (see
-   "v1 non-goals" in `docs/product.md`). Build what the task asks, nothing more.
+   "v1 non-goals" in `docs/product.md`); the one exception is optional support as D92 describes.
+   Build what the task asks, nothing more.
 8. **Every user-facing string is translated** (`hy` and `en`) and every screen is accessible:
    screen-reader labels and roles, text up to 200%, contrast at least 4.5:1, reduced motion respected.
 9. **Playful, never guilt.** A bright, game-like design with the hero and celebrations, but a
