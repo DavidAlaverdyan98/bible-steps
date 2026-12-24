@@ -335,6 +335,17 @@ that store answers "not available" and the other keeps working.
 The app has a switch per store (`SUPPORT_GOOGLE_ENABLED`, `SUPPORT_APPLE_ENABLED`, both off), added
 with the support screen, next to `SUPPORT_ENABLED` in `src/config/supportFlag.ts`.
 
+### Deploying the support functions (David runs these)
+
+```
+npx supabase functions deploy verify-support
+npx supabase functions deploy support-google-notify --no-verify-jwt
+npx supabase functions deploy support-apple-notify --no-verify-jwt
+```
+
+The two notify functions take no Supabase sign-in (`verify_jwt: false` in `supabase/config.jsonc`):
+they check Google's or Apple's own signature instead.
+
 ### Database settings (SQL Editor)
 
 - **Let test purchases count on the dev project** (license testers, sandbox). Off by default, and

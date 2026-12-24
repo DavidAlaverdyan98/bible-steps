@@ -1,4 +1,6 @@
 import { contrastRatio } from '../contrast';
+import { SUPPORTER_LAMP_IDS } from '@/domain/supportPurchase.ts';
+
 import { colors, heroColors } from '../tokens';
 import { DEFAULT_LAMP_STYLE, LAMP_STYLES, lampStyle } from './lampStyles';
 
@@ -17,6 +19,12 @@ describe('lamp styles (D92)', () => {
     ]);
     expect(DEFAULT_LAMP_STYLE).toBe('original');
     expect(lampStyle('sevan').name.en).toBe('Lake Sevan');
+  });
+
+  it('D92: the server gives lamps in LAMP_STYLES order, skipping the original', () => {
+    expect([...SUPPORTER_LAMP_IDS]).toEqual(
+      LAMP_STYLES.map((s) => s.id).filter((id) => id !== DEFAULT_LAMP_STYLE),
+    );
   });
 
   it('D92: ids are unique and every style is named in English and Armenian', () => {

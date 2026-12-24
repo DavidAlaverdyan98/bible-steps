@@ -51,7 +51,15 @@ function stop(child: ChildProcess): void {
   else process.kill(-child.pid, 'SIGTERM');
 }
 
-const FUNCTIONS = ['sync', 'update-profile', 'delete-account', 'enrollment', 'friends', 'challenges'];
+const FUNCTIONS = [
+  'sync',
+  'update-profile',
+  'delete-account',
+  'enrollment',
+  'friends',
+  'challenges',
+  'verify-support',
+];
 
 /**
  * Waits until `supabase functions serve` says it is serving (a runtime left from an earlier run may

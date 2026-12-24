@@ -62,6 +62,8 @@ flowchart LR
 | Network status | expo-network | Step 2 |
 | Database tests | pgTAP via `supabase test db` | Step 2 |
 | Function database access | `npm:postgres` with a direct connection, for transactions | Step 2 |
+| Store purchases (server) | `npm:@apple/app-store-server-library@4.0.0`, pinned exactly (Apple's own signed-data checks and App Store Server API); Google Play through its REST API with WebCrypto, no library (D92) | 4f |
+| Store purchases (app) | expo-iap (native: installed in Step 4f with a version bump, D90, D92) | 4f |
 | Files | not used: lesson packs live in the SQLite key-value store (D65) | Step 3 |
 | Notifications | expo-notifications (local reminders, inexact, D66; push in Step 4) | Step 3 |
 | Push delivery | Expo push service; on Android through Firebase Cloud Messaging (FCM V1, D79), on iPhone through APNs (once there is an Apple account) | Step 4 |
@@ -288,7 +290,7 @@ Every table has RLS on. Clients may only `SELECT` their own rows (friends' data 
 
 ### Edge Functions
 
-All in Deno and TypeScript. Each one verifies the user's JWT and takes the user ID only from the
+All in Deno and TypeScript. Each one (except the two store-notice functions, which check the store's own signature instead) verifies the user's JWT and takes the user ID only from the
 verified token, validates its input with Zod (unknown fields rejected), and answers errors as
 `{ error: { code, message } }` with the right HTTP status, never with SQL or stack traces. Pure logic
 comes from `_shared/domain` (generated from `src/domain`, D23); handlers take `now()` and the database
@@ -302,6 +304,8 @@ as parameters so they can be tested.
 | `enrollment` | add a course, or remove it from my courses (the progress stays, R5) | 3 |
 | `friends` | invites, exact username search, requests, remove, block, report | 4 |
 | `challenges` | list, create, invite, join, leave (D78); `friends` block and remove cancel pending invitations | 4 |
+| `verify-support` | the app sends a store purchase (Google token or Apple transaction ID); the server asks that store, saves it, acknowledges or consumes it on Google, gives at most one lamp per paid period, and says if the person already supports through the other store (D92) | 4f |
+| `support-google-notify`, `support-apple-notify` | store notices, without a user JWT: each proves it comes from the store (Google: Pub/Sub OIDC token; Apple: signed payload chained to Apple Root CA G3), then the server asks the store for the current state (D92) | 4f |
 
 ### Sync API
 

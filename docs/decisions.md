@@ -838,6 +838,22 @@ shop, coins and paid lessons stay ruled out.
   - Deleting an account deletes its purchases and lamps (R28). It doesn't cancel the store
     subscription: the app warns first (backlog), and Google and Apple keep their own payment
     records.
+- Checking purchases (Dec 24, 2026, David; `supabase/functions/_shared/support/`, rules in
+  `src/domain/supportPurchase.ts`):
+  - Each purchase is tied to our user with the store's own field (Google
+    `obfuscatedExternalAccountId`, Apple `appAccountToken`), set to the user's random UUID, never
+    an email. A saved purchase keeps its owner; another user is refused. If the account it was tied
+    to was deleted while the person kept paying, the next account that restores it gets it. A notice
+    for a deleted account (or none) saves nothing and answers OK.
+  - Every notice is only a hint: it must prove it comes from the store, then the server asks the
+    store for the current state. If saving fails the function answers an error so the store sends
+    it again. Pending payments give nothing until paid. Google purchases are acknowledged (also the
+    new one after a plan change) and gifts consumed, only after they are saved.
+  - Apple's signed data is checked with Apple's own library, pinned at 4.0.0: Apple Root CA G3
+    only, online revocation checks on, the bundle ID, the environment and (production) the app's
+    Apple ID. Test certificates live only in `supabase/functions/_shared/support/testdata/`.
+  - Both stores paid at once: both records are kept, one lamp a month, nothing is cancelled by us;
+    `verify-support` returns `otherStores` so the app can stop someone paying twice.
 
 ## Open decisions for David
 

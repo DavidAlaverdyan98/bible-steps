@@ -135,6 +135,21 @@ mark an item `[x]` with its commit hash once fixed.
   Apple's manage-subscriptions sheet (`https://apps.apple.com/account/subscriptions`). Deleting
   must still work without cancelling.
 
+- [ ] **Answer Apple's refund questions (CONSUMPTION_REQUEST)** (Dec 24, 2026, D92, support Part 3).
+  `supabase/functions/_shared/support/apple.ts` treats `CONSUMPTION_REQUEST` like any notice (it
+  looks the transaction up again) but never sends consumption information, which Apple uses when
+  deciding a refund (within 12 hours). Not required. *Fix if wanted:* call Send Consumption
+  Information from `support-apple-notify` with no personal data.
+
+- [ ] **Answer 503, not 401, when Google's signing keys can't be fetched** (Dec 24, 2026, D92).
+  `supabase/functions/_shared/support/google_auth.ts` (`verifyPushToken`) turns a failed fetch of
+  Google's keys into "forged" (401). Pub/Sub retries either way, so nothing is lost, but the log
+  reads as an attack. *Fix:* return a separate `unavailable` error and answer 503.
+
+- [ ] **Rate-limit verify-support** (Dec 24, 2026, D92). Each call asks a store's API; a signed-in
+  user could call it in a loop. *Fix:* reuse the social rate-limit pattern (`social_rate_events`)
+  with a `support` kind, e.g. 30 calls an hour.
+
 ## Improvements & nits
 
 - [ ] **A lamp choice stays after the account is deleted on another phone** (Dec 22, 2026, My lamps

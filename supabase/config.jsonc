@@ -457,7 +457,10 @@
     "delete-account": { "verify_jwt": false },
     "enrollment": { "verify_jwt": false },
     "friends": { "verify_jwt": false },
-    "challenges": { "verify_jwt": false }
+    "challenges": { "verify_jwt": false },
+    "verify-support": { "verify_jwt": false },
+    "support-google-notify": { "verify_jwt": false },
+    "support-apple-notify": { "verify_jwt": false }
   },
 
   "edge_runtime": {
