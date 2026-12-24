@@ -819,6 +819,12 @@ shop, coins and paid lessons stay ruled out.
   same phone doesn't get it, it is forgotten when the account is deleted, and a saved lamp the
   person hasn't collected shows the original. Every hero wears it for the signed-in user;
   sign-up and onboarding always show the original lamp. No server copy.
+- Store setup (Dec 24, 2026, David; `docs/runbooks/support-setup.md`): the purchase library is
+  expo-iap, installed in Step 4f on its own branch with the version bump (D90). Google plan changes
+  use "Charge at the next billing date"; Apple subscription levels are ordered by price (highest
+  first). Each store has its own app switch (`SUPPORT_GOOGLE_ENABLED`, `SUPPORT_APPLE_ENABLED`),
+  added with the support screen, both off. The database stores product and plan IDs only, never
+  prices.
 
 ## Open decisions for David
 

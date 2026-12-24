@@ -47,7 +47,7 @@ and the code is the truth for how something is built today.
 |---|---|---|
 | [sharing.md](sharing.md) | EAS builds and updates, development builds, the Supabase projects, sign-in setup, push credentials, the local stack, sharing with testers | when you build, deploy or share |
 | [testers.md](testers.md) | the message to send testers, in English and Armenian | when inviting testers |
-| [runbooks/](runbooks/) | how to do recurring work: [moderation.md](runbooks/moderation.md) today; release, hotfix and weekly routines come in Step 6 | when doing that work |
+| [runbooks/](runbooks/) | how to do recurring work: [moderation.md](runbooks/moderation.md) and [support-setup.md](runbooks/support-setup.md) (store setup for D92) today; release, hotfix and weekly routines come in Step 6 | when doing that work |
 | [checklists/](checklists/) | phone checks, acceptance tests and reviews for each step | at the end of a step or task |
 
 ## Progress
