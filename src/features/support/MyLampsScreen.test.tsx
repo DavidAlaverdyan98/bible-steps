@@ -16,16 +16,19 @@ async function lamps(state: FakeSupportState, inUse: LampStyleId = 'original', s
   const onChoose = jest.fn();
   const onBadgeVisible = jest.fn((_visible: boolean) => Promise.resolve(saves));
   const onBack = jest.fn();
+  const onManage = jest.fn();
   await render(
     <MyLampsScreen
       info={fakeSupportInfo(state, day, false)}
       inUse={inUse}
       onChoose={onChoose}
       onBadgeVisible={onBadgeVisible}
+      onManage={onManage}
+      otherStoreName={null}
       onBack={onBack}
     />,
   );
-  return { onChoose, onBadgeVisible, onBack };
+  return { onChoose, onBadgeVisible, onBack, onManage };
 }
 
 const manage = () => screen.queryByRole('button', { name: 'Manage or cancel' });

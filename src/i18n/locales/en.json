@@ -191,7 +191,8 @@
     "supportRestoreRestored": "Restored",
     "supportRestoreNothing": "Nothing",
     "supportRestoreOffline": "Offline",
-    "supportRestoreFailed": "Failed"
+    "supportRestoreFailed": "Failed",
+    "supportFakeStore": "Use test data instead of the store"
   },
   "lesson": {
     "completeTitle": "Lesson complete",
@@ -784,6 +785,10 @@
     "thanksPlanChanged": "Your plan is now {{price}} a month.",
     "seeLamps": "See my lamps",
     "backToLearning": "Back to learning",
-    "badgeSaveFailed": "Your badge setting couldn’t be saved. Please try again."
+    "badgeSaveFailed": "Your badge setting couldn’t be saved. Please try again.",
+    "resultUnconfirmed": "Your payment went through, but we couldn’t confirm it yet. Bible Steps checks it again the next time it opens.",
+    "manageOtherStore": "You pay through {{store}}. Change or cancel it there.",
+    "deleteWarning": "Deleting your account doesn’t stop your monthly support: it keeps renewing in {{store}} until you cancel it there.",
+    "deleteWarningLink": "Cancel in {{store}}"
   }
 }

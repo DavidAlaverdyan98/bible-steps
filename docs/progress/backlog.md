@@ -328,3 +328,15 @@ mark an item `[x]` with its commit hash once fixed.
   status 404 (from `404.html`). Both usually work (Apple fetches through its CDN; browsers show the
   page), but check with Apple's and Google's validators after O10. *Fix if needed:* host the
   site on Cloudflare Pages or Netlify, which allow headers and rewrites. *(Task 4.4, Dec 15, 2026)*
+- [ ] **The payment sheet could wait forever** (`src/features/support/payments.ts`, `buy`) — the
+  button stays busy until the store sends a purchase or an error. expo-iap sends one for every
+  outcome we know of, but if a store ever sends neither, the screen waits until it is closed.
+  *Fix:* after a few minutes without an answer, stop waiting and show "try again"; a late purchase
+  is still checked by the listener. Check on real phones first. *(Support Step 4, Dec 24, 2026)*
+- [ ] **A cancelled plan in this store shows "Change" instead of "Resume"** (`src/domain/supportOffers.ts`,
+  `monthlyAction`) — buying the same amount again after cancelling isn't offered as "resume".
+  Google and Apple both let people resume in their own subscription page. *Fix:* a "resume" label
+  that opens Manage, once tested with license and sandbox testers. *(Support Step 4, Dec 24, 2026)*
+- [ ] **Screenshots of the support screens** (night, day, small phone, 200% text) — not made: the
+  screens open only on a phone with a store, not on web. *Fix:* take them on David's phone with the
+  fake store. *(Support Steps 2–4, Dec 24, 2026)*

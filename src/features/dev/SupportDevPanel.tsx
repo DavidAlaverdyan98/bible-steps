@@ -82,6 +82,7 @@ export function SupportDevPanel() {
   const enabled = useSupportEnabled();
   const storeOverride = useSupportFlagOverride((s) => s.storeOverride);
   const fake = useFakeSupport();
+  const fakeStore = useSupportFlagOverride((s) => s.fakeStore);
   return (
     <Card>
       <View style={styles.stack}>
@@ -95,6 +96,13 @@ export function SupportDevPanel() {
           toggle={{
             value: storeOverride ?? false,
             onChange: (on) => useSupportFlagOverride.getState().setStore(on),
+          }}
+        />
+        <ListItem
+          title={t('dev.supportFakeStore')}
+          toggle={{
+            value: fakeStore,
+            onChange: (on) => useSupportFlagOverride.setState({ fakeStore: on }),
           }}
         />
         <Choice

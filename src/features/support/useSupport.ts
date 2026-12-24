@@ -9,11 +9,10 @@ import { useAccount } from '@/state/account';
 import { useLampChoice } from '@/state/lampChoice';
 import { DEFAULT_LAMP_STYLE, LAMP_STYLES, type LampStyleId } from '@/ui/hero/lampStyles';
 
+import { realSupportSource } from './appSupport';
 import { fakeSupportSource } from './fakeSupportSource';
 import { NO_SUPPORT, type SupportInfo, type SupportSource } from './supportSource';
 
-/** D92: the support data the app uses. Step 4f replaces the fake with the real source here. */
-export const supportSource: SupportSource = fakeSupportSource;
 
 /**
  * Development builds: the dev gallery's overrides of the support flag and of this phone's store
@@ -22,14 +21,52 @@ export const supportSource: SupportSource = fakeSupportSource;
 export const useSupportFlagOverride = create<{
   override: boolean | null;
   storeOverride: boolean | null;
+  /** Development builds use the fake store and test data unless this is turned off. */
+  fakeStore: boolean;
   set: (on: boolean | null) => void;
   setStore: (on: boolean | null) => void;
 }>()((set) => ({
   override: null,
   storeOverride: null,
+  fakeStore: true,
   set: (override) => set({ override }),
   setStore: (storeOverride) => set({ storeOverride }),
 }));
+
+/** Release builds always use the real store; development builds the fake one unless turned off. */
+export function usesFakeStore(): boolean {
+  return __DEV__ && useSupportFlagOverride.getState().fakeStore;
+}
+
+function useFake(): boolean {
+  return useSupportFlagOverride((s) => __DEV__ && s.fakeStore);
+}
+
+const pick = (): SupportSource => (usesFakeStore() ? fakeSupportSource : realSupportSource);
+
+/**
+ * D92: the support data the app uses: the real store and server, or (development builds) the fake.
+ * Both sources' hooks always run, so switching in the dev gallery keeps the hook order.
+ */
+export const supportSource: SupportSource = {
+  useInfo: () => {
+    const fake = useFake();
+    const a = fakeSupportSource.useInfo();
+    const b = realSupportSource.useInfo();
+    return fake ? a : b;
+  },
+  useOffers: () => {
+    const fake = useFake();
+    const a = fakeSupportSource.useOffers();
+    const b = realSupportSource.useOffers();
+    return fake ? a : b;
+  },
+  setBadgeVisible: (visible) => pick().setBadgeVisible(visible),
+  reloadOffers: () => pick().reloadOffers(),
+  buy: (offer) => pick().buy(offer),
+  restore: () => pick().restore(),
+  manage: (store) => pick().manage(store),
+};
 
 export function useSupportEnabled(): boolean {
   const override = useSupportFlagOverride((s) => s.override);

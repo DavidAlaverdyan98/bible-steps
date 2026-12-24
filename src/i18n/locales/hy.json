@@ -191,7 +191,8 @@
     "supportRestoreRestored": "Վերականգնված",
     "supportRestoreNothing": "Ոչինչ",
     "supportRestoreOffline": "Անցանց",
-    "supportRestoreFailed": "Ձախողված"
+    "supportRestoreFailed": "Ձախողված",
+    "supportFakeStore": "Օգտագործել փորձնական տվյալներ խանութի փոխարեն"
   },
   "lesson": {
     "completeTitle": "Դասն ավարտված է",
@@ -784,6 +785,10 @@
     "thanksPlanChanged": "Ձեր պլանն այժմ ամսական {{price}} է։",
     "seeLamps": "Տեսնել իմ ճրագները",
     "backToLearning": "Վերադառնալ ուսմանը",
-    "badgeSaveFailed": "Չհաջողվեց պահպանել նշանի կարգավորումը։ Խնդրում ենք կրկին փորձել։"
+    "badgeSaveFailed": "Չհաջողվեց պահպանել նշանի կարգավորումը։ Խնդրում ենք կրկին փորձել։",
+    "resultUnconfirmed": "Ձեր վճարումը կատարվել է, բայց դեռ չհաջողվեց այն հաստատել։ Bible Steps-ը կրկին կստուգի այն հաջորդ անգամ բացելիս։",
+    "manageOtherStore": "Դուք վճարում եք {{store}}-ի միջոցով։ Փոխեք կամ չեղարկեք այն այնտեղ։",
+    "deleteWarning": "Հաշիվը ջնջելը չի դադարեցնում Ձեր ամսական աջակցությունը․ այն կշարունակի թարմացվել {{store}}-ում, մինչև այնտեղ չեղարկեք։",
+    "deleteWarningLink": "Չեղարկել {{store}}-ում"
   }
 }

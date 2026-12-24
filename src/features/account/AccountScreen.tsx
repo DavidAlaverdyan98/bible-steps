@@ -28,6 +28,7 @@ export function AccountScreen({
   onSignedOut,
   deleteAccount,
   onDeleted,
+  renewingSupport = null,
 }: AccountScreenProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState<Open>(null);
@@ -60,7 +61,12 @@ export function AccountScreen({
           loading={busy && open === null}
           fullWidth
         />
-        <DeleteAccount deleteAccount={deleteAccount} onDeleted={onDeleted} disabled={busy} />
+        <DeleteAccount
+          deleteAccount={deleteAccount}
+          onDeleted={onDeleted}
+          disabled={busy}
+          renewingSupport={renewingSupport}
+        />
       </Screen>
       <HeroSheet
         visible={open?.kind === 'confirm'}

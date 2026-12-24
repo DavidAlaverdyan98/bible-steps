@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 
 import type { ChallengesApi } from '@/api/challengesApi';
+import type { SupportApi } from '@/api/supportApi';
 import type { FriendsApi } from '@/api/friendsApi';
 import { appleAvailable, nativeIdToken, nativeSignOut } from '@/api/nativeSignIn';
 import { supabaseBackend } from '@/api/supabaseBackend';
@@ -26,6 +27,7 @@ import { syncAccount } from './upkeep';
 let deps: AccountDeps | null | undefined;
 let friends: FriendsApi | null = null;
 let challenges: ChallengesApi | null = null;
+let support: SupportApi | null = null;
 
 export function accountDeps(): AccountDeps | null {
   if (deps === undefined) {
@@ -36,6 +38,7 @@ export function accountDeps(): AccountDeps | null {
     const backend = supabaseBackend(env.supabase);
     friends = backend.friends;
     challenges = backend.challenges;
+    support = backend.support;
     const stores = {
       account: useAccount,
       progress: useProgress,
@@ -69,6 +72,12 @@ export function accountDeps(): AccountDeps | null {
     };
   }
   return deps;
+}
+
+/** D92: the support server, on the same Supabase session; null when accounts are off. */
+export function supportApi(): SupportApi | null {
+  accountDeps();
+  return support;
 }
 
 /** The friends API (R34–R36), on the same Supabase session; null when accounts are off. */

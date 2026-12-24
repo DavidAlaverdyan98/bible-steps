@@ -873,6 +873,20 @@ shop, coins and paid lessons stay ruled out.
   support ends the badge goes for everyone and the setting is kept. Older apps ignore the new
   field; the new app reads a missing field as false, and an older server refusing the setting
   puts the switch back. This adds the `supporter` field to R35.
+- Real payments (Dec 24, 2026, David; expo-iap 6.8.0, app version 1.2.0, `src/features/support/`):
+  prices are the store's own text; nothing is typed in the code. The thank-you, badge and lamp
+  appear only when verify-support answers that it saved a paid, running purchase (status active,
+  cancelled-but-paid or grace period). The app finishes a purchase in the store (iOS finish,
+  Google acknowledge or consume) only after that; if the app closes, goes offline or the server
+  fails, the purchase stays open and is checked again at the next start and after signing in
+  (also on a new phone). Pending payments give nothing and aren't sent until the store says they
+  are paid. Another account's purchase is refused and left open. On Google another monthly amount
+  replaces the running plan with replacement mode `deferred` (charged at the next billing date);
+  on Apple the subscription group does it. "Manage or cancel" opens the store the plan was bought
+  in (the store's web page from a phone of the other kind). Before deleting the account, a plan
+  that will renew gets a warning and a link to cancel; deleting still works. Development builds
+  use the fake store unless "Use test data" is turned off in the dev gallery; release builds
+  always use the real one.
 
 ## Open decisions for David
 

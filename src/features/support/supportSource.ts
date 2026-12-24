@@ -43,7 +43,9 @@ export type PurchaseError =
   | 'failed'
   | 'offline'
   /** The store purchase belongs to another Bible Steps account. */
-  | 'other_account';
+  | 'other_account'
+  /** Paid, but the server couldn't save it yet: it is checked again at the next start. */
+  | 'unconfirmed';
 
 /** After `verify-support` confirmed it: what the thank-you screen shows. */
 export type PurchaseDone = { kind: PurchaseKind; lamp: LampStyleId | null };
@@ -69,6 +71,8 @@ export type SupportSource = {
   buy: (offer: SupportOffer) => Promise<PurchaseResult>;
   /** "Restore purchases": ask the store for this person's purchases and send them to the server. */
   restore: () => Promise<RestoreResult>;
+  /** "Manage or cancel": the store's own page for the plan, in the store it was bought in. */
+  manage: (store: SupportStore) => void;
 };
 
 /** Not a supporter: what everyone without an account, or with the flag off, has. */

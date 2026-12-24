@@ -179,6 +179,7 @@ export const fakeSupportSource: SupportSource = {
       useFakeSupport.setState({ offers: 'ready' });
   },
   buy: fakeBuy,
+  manage: () => undefined,
   restore: async () => {
     const s = useFakeSupport.getState();
     await wait(s.delayMs);

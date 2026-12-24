@@ -18,6 +18,7 @@ const PURCHASE_TEXT = {
   failed: 'support.resultFailed',
   offline: 'support.resultOffline',
   other_account: 'support.resultOtherAccount',
+  unconfirmed: 'support.resultUnconfirmed',
 } as const;
 const RESTORE_TEXT = {
   restored: 'support.restoreDone',
@@ -33,7 +34,7 @@ export function ResultLine({ message, storeName }: { message: Message; storeName
     message.kind === 'purchase' ? PURCHASE_TEXT[message.error] : RESTORE_TEXT[message.result];
   const problem =
     (message.kind === 'purchase' &&
-      ['failed', 'offline', 'other_account'].includes(message.error)) ||
+      ['failed', 'offline', 'other_account', 'unconfirmed'].includes(message.error)) ||
     (message.kind === 'restore' && ['failed', 'offline'].includes(message.result));
   return (
     <Text

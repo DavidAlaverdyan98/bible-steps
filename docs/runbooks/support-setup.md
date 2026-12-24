@@ -393,6 +393,13 @@ they check Google's or Apple's own signature instead.
 
 ## 7. How the server confirms purchases
 
+The app's side (`src/features/support/payments.ts`, D92 "Real payments"): it asks the store for
+prices, opens the payment sheet with the user's UUID, sends the proof to `verify-support`, and only
+when the server saved a paid purchase does it show the thank-you and finish the purchase in the
+store. Anything else leaves the purchase open; the app checks open purchases at every start and
+after signing in. Google acknowledges or consumes on the server, so the app's own finish there may
+find it already done; that is expected and harmless.
+
 1. **Purchase:** the app sends the store and its proof (Google `purchaseToken`, Apple `transactionId`) to `verify-support`; the user's UUID is already inside it (`obfuscatedAccountId` / `appAccountToken`).
 2. The server asks the store itself (Google `subscriptionsv2` / `productsv2`; Apple Get Transaction Info / Get All Subscription Statuses, signature checked); it never trusts the phone's price, plan or dates.
 3. It refuses a purchase tied to another user, saves it, **acknowledges** a Google subscription (within 3 days, or Google refunds it) and **consumes** a Google gift; on Apple the app finishes the transaction.

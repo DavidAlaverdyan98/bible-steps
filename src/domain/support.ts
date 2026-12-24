@@ -24,6 +24,14 @@ export function showsSupportRow(status: SupportStatus): boolean {
   return status === 'none' || status === 'ended';
 }
 
+/**
+ * Before deleting the account: warn that deleting doesn't stop a plan that will renew (active,
+ * not cancelled). The store keeps charging until it is cancelled there.
+ */
+export function warnsBeforeDelete(status: SupportStatus): boolean {
+  return status === 'active';
+}
+
 export type HeroLampInput = {
   /** The support flag (src/config/supportFlag.ts). */
   enabled: boolean;

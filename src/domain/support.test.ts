@@ -3,6 +3,7 @@ import {
   daysUntil,
   heroLamp,
   isActiveSupporter,
+  warnsBeforeDelete,
   ORIGINAL_LAMP,
   showsSupportRow,
   type SupportStatus,
@@ -12,6 +13,13 @@ const collected = ['pomegranate', 'apricot'];
 const on = { enabled: true, signedIn: true, collected };
 
 describe('support (D92)', () => {
+  test('D92: only a plan that will renew gets the warning before deleting the account', () => {
+    expect(warnsBeforeDelete('active')).toBe(true);
+    expect(warnsBeforeDelete('cancelled')).toBe(false);
+    expect(warnsBeforeDelete('ended')).toBe(false);
+    expect(warnsBeforeDelete('none')).toBe(false);
+  });
+
   test('D92: active and cancelled-in-paid-period count as supporters; none and ended do not', () => {
     const cases: [SupportStatus, boolean][] = [
       ['none', false],

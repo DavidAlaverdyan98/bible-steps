@@ -16,6 +16,11 @@ export type DeleteAccountProps = {
   deleteAccount: () => Promise<Result<true, ApiError>>;
   /** After deleting: back to S01. */
   onDeleted: () => void;
+  /**
+   * D92: a monthly plan that will renew. Deleting doesn't stop it: the sheet says so and links to
+   * where it is cancelled. Deleting still works.
+   */
+  renewingSupport?: { storeName: string; onCancel: () => void } | null;
 };
 
 const ITEMS = [
@@ -29,7 +34,12 @@ const ITEMS = [
  * S13's Delete account (R28, docs/privacy.md): what is deleted, then a second, final question.
  * If the server can't be reached or refuses, nothing is deleted and the screen says so.
  */
-export function DeleteAccount({ deleteAccount, onDeleted, disabled = false }: DeleteAccountProps) {
+export function DeleteAccount({
+  deleteAccount,
+  onDeleted,
+  disabled = false,
+  renewingSupport = null,
+}: DeleteAccountProps) {
   const { t } = useTranslation();
   const [step, setStep] = useState<'list' | 'sure' | null>(null);
   const [busy, setBusy] = useState(false);
@@ -95,6 +105,18 @@ export function DeleteAccount({ deleteAccount, onDeleted, disabled = false }: De
             ))}
           </View>
         </SheetBox>
+        {renewingSupport ? (
+          <View style={styles.list}>
+            <Text color="warmText">
+              {t('support.deleteWarning', { store: renewingSupport.storeName })}
+            </Text>
+            <Button
+              label={t('support.deleteWarningLink', { store: renewingSupport.storeName })}
+              variant="ghost"
+              onPress={renewingSupport.onCancel}
+            />
+          </View>
+        ) : null}
         <Text variant="label">{t('account.deleteCannotUndo')}</Text>
       </HeroSheet>
       <HeroSheet

@@ -145,6 +145,8 @@ export type SupportSummary = {
   isCancelled: boolean;
   paidUntil: string | null;
   lamps: string[];
+  /** D92: the user's own "Show my badge to others". */
+  badgeVisible: boolean;
 };
 
 /** The same answer the app reads with get_support_status(), for this user (one definition). */
@@ -158,6 +160,7 @@ export async function supportSummary(tx: TransactionSql, userId: string): Promis
       is_cancelled: boolean;
       paid_until: Date | null;
       lamps: string[];
+      badge_visible: boolean;
     }[]
   >`select * from public.get_support_status()`;
   await tx`select set_config('request.jwt.claims', '', true)`;
@@ -168,5 +171,6 @@ export async function supportSummary(tx: TransactionSql, userId: string): Promis
     isCancelled: row?.is_cancelled ?? false,
     paidUntil: iso(row?.paid_until ?? null),
     lamps: row?.lamps ?? [],
+    badgeVisible: row?.badge_visible ?? false,
   };
 }
