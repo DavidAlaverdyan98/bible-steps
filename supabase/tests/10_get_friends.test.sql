@@ -48,8 +48,8 @@ select is(
     where p.pronamespace = 'public'::regnamespace
       and p.proname = 'get_friends'
       and cols.mode = 't'),
-  array['friend_id', 'username', 'avatar_id', 'current_streak', 'active_course_ids'],
-  'R35: get_friends() exposes only the five R35 fields and nothing else');
+  array['friend_id', 'username', 'avatar_id', 'current_streak', 'active_course_ids', 'supporter'],
+  'R35, D92: get_friends() exposes only the five R35 fields and the supporter badge flag');
 
 set local role anon;
 set local request.jwt.claims = '{"role":"anon"}';

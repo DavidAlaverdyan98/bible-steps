@@ -314,6 +314,29 @@ Deno.test({ name: 'update-profile', ...opts }, async (t) => {
         await get.body?.cancel();
       },
     );
+
+    await t.step('D92: the badge setting is saved; support itself can never be sent', async () => {
+      const u = await newUser();
+      assertEquals(
+        (await profileOf(await update(u.token, { dailyGoal: 5 }))).showSupporterBadge,
+        false,
+      );
+      const on = await profileOf(await update(u.token, { showSupporterBadge: true }));
+      assertEquals(on.showSupporterBadge, true);
+      const off = await profileOf(await update(u.token, { showSupporterBadge: false }));
+      assertEquals(off.showSupporterBadge, false);
+      for (const bad of [
+        { supporter: true },
+        { isSupporter: true },
+        { showSupporterBadge: 'yes' },
+      ]) {
+        const res = await update(u.token, bad);
+        assertEquals(res.status, 400, JSON.stringify(bad));
+        await res.body?.cancel();
+      }
+      const purchases = await sql`select 1 from public.support_purchases where user_id = ${u.id}`;
+      assertEquals(purchases.length, 0);
+    });
   } finally {
     await cleanUp();
   }

@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { DEFAULT_AVATAR_ID, type AvatarId } from '@/domain/avatars.ts';
+import { useSupportEnabled } from '@/features/support/useSupport';
 import { Avatar } from '@/ui/Avatar';
+import { SupporterBadge } from '@/ui/SupporterBadge';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { sizes, spacing } from '@/ui/tokens';
@@ -15,6 +17,11 @@ export type PersonRowProps = {
   /** Shown on the right: a streak, or buttons. */
   trailing?: ReactNode;
   stackActions?: boolean;
+  /**
+   * D92: the server said this person shows the supporter badge. Shown only with support on; the
+   * server never says more than this one yes or no.
+   */
+  supporter?: boolean;
   /** Makes the row a button (opens the friend's profile). */
   onPress?: { action: () => void; label: string };
 };
@@ -27,15 +34,20 @@ export function PersonRow({
   trailing,
   stackActions,
   onPress,
+  supporter = false,
 }: PersonRowProps) {
   const { t } = useTranslation();
+  const badge = useSupportEnabled() && supporter;
   const { colors } = useTheme();
   const shown = avatarId ?? DEFAULT_AVATAR_ID;
   const body = (
     <>
       <Avatar id={shown} size="s" accessibilityLabel={t(`profile.avatars.${shown}`)} />
       <View style={styles.text}>
-        <Text variant="label">{username}</Text>
+        <View style={styles.name}>
+          <Text variant="label">{username}</Text>
+          {badge ? <SupporterBadge /> : null}
+        </View>
         {subtitle ? (
           <Text variant="caption" color="textMuted">
             {subtitle}
@@ -56,7 +68,7 @@ export function PersonRow({
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={onPress.label}
+        accessibilityLabel={badge ? `${onPress.label}, ${t('support.badge')}` : onPress.label}
         onPress={onPress.action}
         style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.surfaceAlt }]}
       >
@@ -75,6 +87,7 @@ export function PersonRow({
 
 const styles = StyleSheet.create({
   stacked: { gap: spacing.s, paddingBottom: spacing.s },
+  name: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

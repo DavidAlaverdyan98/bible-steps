@@ -22,6 +22,8 @@ export const ChallengeMemberSchema = z.object({
   userId: z.string(),
   username: z.string().nullable(),
   avatarId: avatar,
+  /** D92: shows the supporter badge; missing from servers older than the badge. */
+  supporter: z.boolean().optional().default(false),
   points: z.int().nonnegative(),
   status: z.enum(['joined', 'invited']),
   isMe: z.boolean(),

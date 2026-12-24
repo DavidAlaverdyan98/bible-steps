@@ -55,6 +55,7 @@ export function ChallengeMembers({ members, friendsDeps, onBlocked }: ChallengeM
             <PersonRow
               username={name}
               avatarId={m.avatarId}
+              supporter={m.supporter}
               {...(m.status === 'invited' && { subtitle: t('challenges.invited') })}
               trailing={
                 <View style={styles.trailing}>

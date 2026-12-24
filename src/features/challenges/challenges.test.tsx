@@ -18,6 +18,7 @@ const friend = (n: number): Friend => ({
   avatarId: null,
   streak: 0,
   courseIds: [],
+  supporter: false,
 });
 
 beforeEach(async () => {

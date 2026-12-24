@@ -863,6 +863,16 @@ shop, coins and paid lessons stay ruled out.
   the plan. The thank-you shows only what the support data says (never text from the link). The
   screens open only with the flag and this phone's store switch on and someone signed in, from Me
   (never from a lesson); every other way in, links included, leads back to Me.
+- Who sees the badge (Dec 24, 2026, David; `supabase/migrations/20261224130000_support_badge.sql`):
+  `profiles.show_supporter_badge`, off by default, saved only through update-profile. Others get one
+  boolean, `supporter`, from the server (`get_friends()`, challenge members and creator): true only
+  while the person is an active supporter AND the setting is on; otherwise false, with nothing
+  saying a badge is hidden. Nobody else can read the amount, plan, dates or purchases, and no
+  client can make itself a supporter. The badge shows next to the name in the friends list, friend
+  profiles and challenges (with the support flag on); people always see their own on Me. When
+  support ends the badge goes for everyone and the setting is kept. Older apps ignore the new
+  field; the new app reads a missing field as false, and an older server refusing the setting
+  puts the switch back. This adds the `supporter` field to R35.
 
 ## Open decisions for David
 

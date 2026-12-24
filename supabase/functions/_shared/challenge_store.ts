@@ -237,18 +237,27 @@ export async function blockedPairs(tx: Tx, ids: readonly string[]): Promise<Set<
 
 export const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
-export type Identity = { username: string | null; avatarId: string | null };
+/** D92: `supporter` only for an active supporter who shows the badge (shows_supporter_badge). */
+export type Identity = { username: string | null; avatarId: string | null; supporter: boolean };
 
 export async function readIdentities(
   tx: Tx,
   ids: readonly string[],
 ): Promise<Map<string, Identity>> {
   if (ids.length === 0) return new Map();
-  const rows = await tx<{ user_id: string; username: string | null; avatar_id: string | null }[]>`
-    select user_id, username::text as username, avatar_id
+  const rows = await tx<
+    { user_id: string; username: string | null; avatar_id: string | null; supporter: boolean }[]
+  >`
+    select user_id, username::text as username, avatar_id,
+           public.shows_supporter_badge(user_id) as supporter
       from public.profiles
      where user_id = any(${[...ids]}::uuid[])`;
-  return new Map(rows.map((r) => [r.user_id, { username: r.username, avatarId: r.avatar_id }]));
+  return new Map(
+    rows.map((r) => [
+      r.user_id,
+      { username: r.username, avatarId: r.avatar_id, supporter: r.supporter },
+    ]),
+  );
 }
 
 /** D78: the user's challenge creates and invites in the past hour. */

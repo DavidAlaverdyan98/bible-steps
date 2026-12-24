@@ -31,6 +31,8 @@ export const ProfileSchema = z.object({
   username: z.string().nullable().default(null),
   avatarId: z.enum(AVATAR_IDS).nullable().default(null),
   challengePushMuted: z.boolean().default(false),
+  // D92: missing from servers older than the badge setting: off.
+  showSupporterBadge: z.boolean().default(false),
   usernameReset: z.boolean().default(false),
   consentLearningDataAt: z.string().nullable(),
   termsVersion: z.string().nullable(),
@@ -43,6 +45,8 @@ export type Profile = ConsentRecord & {
   username: string | null;
   avatarId: AvatarId | null;
   challengePushMuted: boolean;
+  /** D92: "Show my badge to others". */
+  showSupporterBadge: boolean;
   /** D80: David renamed the username; ask for a new one until one is saved. */
   usernameReset: boolean;
 };
@@ -54,6 +58,8 @@ export type ProfileUpdate = {
   username?: string;
   avatarId?: AvatarId;
   challengePushMuted?: boolean;
+  /** D92: "Show my badge to others". */
+  showSupporterBadge?: boolean;
   /** R40, D79: this phone's Expo push token, after the user allowed notifications. */
   pushToken?: { token: string; platform: 'ios' | 'android' };
   /** R40, D79: at sign-out, so this phone stops getting the account's notifications. */

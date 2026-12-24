@@ -12,9 +12,9 @@ jest.setTimeout(15000);
 
 const day = localDate('2027-01-13');
 
-async function lamps(state: FakeSupportState, inUse: LampStyleId = 'original') {
+async function lamps(state: FakeSupportState, inUse: LampStyleId = 'original', saves = true) {
   const onChoose = jest.fn();
-  const onBadgeVisible = jest.fn();
+  const onBadgeVisible = jest.fn((_visible: boolean) => Promise.resolve(saves));
   const onBack = jest.fn();
   await render(
     <MyLampsScreen
@@ -65,6 +65,16 @@ describe('My lamps (D92)', () => {
     expect(toggle).toHaveProp('value', false);
     if (toggle) await fireEvent(toggle, 'valueChange', true);
     expect(onBadgeVisible).toHaveBeenCalledWith(true);
+  });
+
+  it('D92: if saving the badge setting fails, the switch goes back and says so', async () => {
+    await lamps('active', 'original', false);
+    const toggle = badgeSwitch();
+    if (toggle) await fireEvent(toggle, 'valueChange', true);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Your badge setting couldn’t be saved. Please try again.',
+    );
+    expect(badgeSwitch()).toHaveProp('value', false);
   });
 
   it('D92: cancelled in the paid period shows the end date instead of the next lamp', async () => {

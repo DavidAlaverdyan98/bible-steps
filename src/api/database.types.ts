@@ -322,6 +322,7 @@ export type Database = {
           consent_learning_data_at: string | null;
           created_at: string;
           daily_goal_minutes: number;
+          show_supporter_badge: boolean;
           terms_accepted_at: string | null;
           terms_version: string | null;
           time_zone: string | null;
@@ -339,6 +340,7 @@ export type Database = {
           consent_learning_data_at?: string | null;
           created_at?: string;
           daily_goal_minutes?: number;
+          show_supporter_badge?: boolean;
           terms_accepted_at?: string | null;
           terms_version?: string | null;
           time_zone?: string | null;
@@ -355,6 +357,7 @@ export type Database = {
           consent_learning_data_at?: string | null;
           created_at?: string;
           daily_goal_minutes?: number;
+          show_supporter_badge?: boolean;
           terms_accepted_at?: string | null;
           terms_version?: string | null;
           time_zone?: string | null;
@@ -500,6 +503,105 @@ export type Database = {
         };
         Relationships: [];
       };
+      support_lamps: {
+        Row: {
+          created_at: string;
+          id: number;
+          lamp_id: string | null;
+          period_end: string;
+          period_start: string;
+          purchase_id: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: never;
+          lamp_id?: string | null;
+          period_end: string;
+          period_start: string;
+          purchase_id: number;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: never;
+          lamp_id?: string | null;
+          period_end?: string;
+          period_start?: string;
+          purchase_id?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'support_lamps_purchase_id_fkey';
+            columns: ['purchase_id'];
+            isOneToOne: false;
+            referencedRelation: 'support_purchases';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      support_purchases: {
+        Row: {
+          created_at: string;
+          id: number;
+          is_test: boolean;
+          kind: string;
+          order_id: string | null;
+          paid_until: string | null;
+          plan_id: string | null;
+          product_id: string;
+          replaces_id: number | null;
+          status: string;
+          store: string;
+          store_purchase_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: never;
+          is_test: boolean;
+          kind: string;
+          order_id?: string | null;
+          paid_until?: string | null;
+          plan_id?: string | null;
+          product_id: string;
+          replaces_id?: number | null;
+          status: string;
+          store: string;
+          store_purchase_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: never;
+          is_test?: boolean;
+          kind?: string;
+          order_id?: string | null;
+          paid_until?: string | null;
+          plan_id?: string | null;
+          product_id?: string;
+          replaces_id?: number | null;
+          status?: string;
+          store?: string;
+          store_purchase_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'support_purchases_replaces_id_fkey';
+            columns: ['replaces_id'];
+            isOneToOne: true;
+            referencedRelation: 'support_purchases';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       time_zone_changes: {
         Row: {
           changed_at: string;
@@ -554,9 +656,25 @@ export type Database = {
           avatar_id: string;
           current_streak: number;
           friend_id: string;
+          supporter: boolean;
           username: string;
         }[];
       };
+      get_support_status: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          badge_visible: boolean;
+          is_cancelled: boolean;
+          is_supporter: boolean;
+          lamps: string[];
+          paid_until: string;
+          plan_id: string;
+          store: string;
+        }[];
+      };
+      is_active_supporter: { Args: { p_user: string }; Returns: boolean };
+      shows_supporter_badge: { Args: { p_user: string }; Returns: boolean };
+      support_counts_test_purchases: { Args: Record<PropertyKey, never>; Returns: boolean };
     };
     Enums: {
       [_ in never]: never;

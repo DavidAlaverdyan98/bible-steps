@@ -71,7 +71,7 @@ describe('friends flow', () => {
   it('R34, R35: loads requests and friends together, and keeps the list if a reload fails', async () => {
     const store = createFriendsStore();
     const fake = fakeFriendsApi({
-      friends: [{ userId: 'f1', username: 'hayk_s', avatarId: null, streak: 12, courseIds: [] }],
+      friends: [{ userId: 'f1', username: 'hayk_s', avatarId: null, streak: 12, courseIds: [], supporter: false }],
       requests: [{ userId: 'r1', username: 'anna.m', avatarId: null, direction: 'incoming' }],
     });
     await loadFriends({ api: fake.api, refresh: refreshOk }, store);

@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { Friend } from '@/api/friendsApi';
 import { DEFAULT_AVATAR_ID } from '@/domain/avatars.ts';
+import { useSupportEnabled } from '@/features/support/useSupport';
 import { Avatar } from '@/ui/Avatar';
 import { Button } from '@/ui/Button';
 import { EmptyState } from '@/ui/EmptyState';
@@ -11,6 +12,7 @@ import { IconButton } from '@/ui/IconButton';
 import { Screen } from '@/ui/Screen';
 import { HeroSheet } from '@/ui/HeroSheet';
 import { StreakChip } from '@/ui/StreakChip';
+import { SupporterBadge } from '@/ui/SupporterBadge';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
@@ -32,6 +34,7 @@ type Open = 'remove' | 'block' | 'report' | null;
 /** S21 Friend profile (R35, R36): what a friend shares, and Remove, Block, Report. No messages. */
 export function FriendProfileScreen({ friend, deps, onBack, onGone }: FriendProfileScreenProps) {
   const { t } = useTranslation();
+  const supportOn = useSupportEnabled();
   const courseNames = useCourseNames();
   const [open, setOpen] = useState<Open>(null);
   const [busy, setBusy] = useState(false);
@@ -48,6 +51,8 @@ export function FriendProfileScreen({ friend, deps, onBack, onGone }: FriendProf
   }
 
   const name = friend.username;
+  // D92: the badge only when the server says so, and only with support on.
+  const badge = supportOn && friend.supporter;
   const courses = courseNames(friend.courseIds);
   const avatar = friend.avatarId ?? DEFAULT_AVATAR_ID;
 
@@ -75,7 +80,10 @@ export function FriendProfileScreen({ friend, deps, onBack, onGone }: FriendProf
       <IconButton icon="arrow-back" label={t('friends.profile.back')} onPress={onBack} />
       <View style={styles.top}>
         <Avatar id={avatar} size="l" accessibilityLabel={t(`profile.avatars.${avatar}`)} />
-        <Text variant="title">{name}</Text>
+        <View style={styles.name}>
+          <Text variant="title">{name}</Text>
+          {badge ? <SupporterBadge /> : null}
+        </View>
         <StreakChip days={friend.streak} />
       </View>
 
@@ -162,5 +170,12 @@ export function FriendProfileScreen({ friend, deps, onBack, onGone }: FriendProf
 
 const styles = StyleSheet.create({
   top: { alignItems: 'center', gap: spacing.s },
+  name: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.xs,
+    flexWrap: 'wrap',
+  },
   section: { gap: spacing.s },
 });

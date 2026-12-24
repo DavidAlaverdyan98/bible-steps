@@ -20,6 +20,7 @@ the legal texts themselves are drafted in Step 5 and checked by a lawyer (O7).
 | Push tickets (ticket ID and token) | server, Step 4 | find dead tokens (D79) | receipt checked, 24 hours at most, or account deleted | — |
 | Support purchases (D92): store (Google or Apple), test or real, product and plan ID, monthly or once, status, paid-until date, the store's purchase ID and order ID, and which plan replaced which | server | check payments with the store, show the badge and plan (R29) | account deleted | Google or Apple (we ask them for the purchase's state); the purchase and order IDs are never readable by the app and never logged |
 | Collected lamps (D92): lamp ID and the paid period it came from | server | My lamps; one lamp per paid month | account deleted (kept after cancelling or a refund) | — |
+| "Show my badge to others" (D92), off by default | server (profile) | show the supporter badge to friends and challenge members | changed or account deleted (kept when support ends) | friends and challenge members see only one yes or no: yes only while you support AND the setting is on; never the amount, plan, dates or purchases, and nothing says a badge is hidden |
 | Usage events with a random install ID | PostHog (EU), Step 5 | improve the app | 1 year | PostHog (processor) |
 | Crash reports without personal data | Sentry, Step 5 | fix crashes | 90 days | Sentry (processor) |
 

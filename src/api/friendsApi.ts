@@ -24,6 +24,8 @@ export type Friend = {
   avatarId: AvatarId | null;
   streak: number;
   courseIds: string[];
+  /** D92: shows the supporter badge (active supporter AND badge turned on). */
+  supporter: boolean;
 };
 export type FriendRequest = {
   userId: string;
@@ -43,6 +45,8 @@ export const FriendRowSchema = z
     avatar_id: avatar,
     current_streak: z.number().int().nonnegative(),
     active_course_ids: z.array(z.string()).nullable(),
+    // D92: missing from servers older than the badge: no badge.
+    supporter: z.boolean().optional().default(false),
   })
   .transform((r): Friend => ({
     userId: r.friend_id,
@@ -50,6 +54,7 @@ export const FriendRowSchema = z
     avatarId: r.avatar_id,
     streak: r.current_streak,
     courseIds: r.active_course_ids ?? [],
+    supporter: r.supporter,
   }));
 export const RequestRowSchema = z
   .object({

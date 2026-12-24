@@ -17,6 +17,8 @@ export type MemberSummary = {
   userId: string;
   username: string | null;
   avatarId: string | null;
+  /** D92: an active supporter who shows the badge; false tells nothing more. */
+  supporter: boolean;
   points: number;
   status: 'joined' | 'invited';
   isMe: boolean;
@@ -33,7 +35,7 @@ export type ChallengeSummary = {
   /** When the viewer joined (null while invited): the phone's preview counts only later results. */
   myJoinedAt: string | null;
   createdByMe: boolean;
-  creator: { username: string | null; avatarId: string | null } | null;
+  creator: { username: string | null; avatarId: string | null; supporter: boolean } | null;
   /** Everyone who joined or left, hidden members included (D78). */
   total: number;
   /** People joined or invited, hidden ones included (R38): creator only; null for non-creators (D78). */
@@ -159,7 +161,9 @@ async function buildSummaries(
       myStatus: me.status,
       myJoinedAt: me.joinedAt,
       createdByMe,
-      creator: creator ? { username: creator.username, avatarId: creator.avatarId } : null,
+      creator: creator
+        ? { username: creator.username, avatarId: creator.avatarId, supporter: creator.supporter }
+        : null,
       total: challengeProgress(
         c.target,
         own.filter((m) => m.status !== 'invited').map((m) => m.points),
@@ -174,6 +178,7 @@ async function buildSummaries(
         userId: m.userId,
         username: identities.get(m.userId)?.username ?? null,
         avatarId: identities.get(m.userId)?.avatarId ?? null,
+        supporter: identities.get(m.userId)?.supporter ?? false,
         points: m.points,
         status: m.status === 'invited' ? 'invited' : 'joined',
         isMe: m.userId === viewerId,

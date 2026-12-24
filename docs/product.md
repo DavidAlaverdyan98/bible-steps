@@ -172,7 +172,7 @@ is finished, and reschedule every time the app opens.
 | ID | Rule | Step |
 |---|---|---|
 | R25 | People can try the first lesson without an account; sign-up with Apple or Google comes right after it, and that lesson's progress carries over. | 2 |
-| R26 | An account stores only a username, a preset avatar, the sign-in ID and email from Apple or Google, the time zone and learning progress (the daily goal is part of learning progress, D1), and, for people who choose to support the app, their store purchases and collected lamps (D92). | 2 (username and avatar: 4; support: D92) |
+| R26 | An account stores only a username, a preset avatar, the sign-in ID and email from Apple or Google, the time zone and learning progress (the daily goal is part of learning progress, D1), and, for people who choose to support the app, their store purchases, collected lamps and whether to show their supporter badge to others (off by default, D92). | 2 (username and avatar: 4; support: D92) |
 | R27 | Sign-up asks for explicit consent to store learning data and acceptance of the terms, with links to both documents. | 2 |
 | R28 | Users can delete their account in the app and on a web page; deletion removes the profile, progress, friends and challenges. | 2 (app), 5 (web page) |
 
@@ -191,7 +191,7 @@ is finished, and reschedule every time the app opens.
 | ID | Rule | Step |
 |---|---|---|
 | R34 | Friends are added through an invite link or an exact username search, and both people must accept. | 4 |
-| R35 | Friends see only each other's `friend_id`, `username`, `avatar_id`, `current_streak` and `active_course_ids` (and nothing else, D75); there are no photos, posts or messages in v1. | 4 |
+| R35 | Friends see only each other's `friend_id`, `username`, `avatar_id`, `current_streak` and `active_course_ids` (and nothing else, D75), plus, since D92, one `supporter` yes or no: yes only for an active supporter who turned their badge on; there are no photos, posts or messages in v1. | 4 |
 | R36 | Users can remove, block and report a friend; a blocked user can't find or invite them again. | 4 |
 | R37 | Usernames pass a filter of offensive words, and the developer can rename a reported username. | 4 |
 

@@ -23,6 +23,7 @@ const HAYK: Friend = {
   avatarId: 'hills',
   streak: 12,
   courseIds: [],
+  supporter: false,
 };
 const ANNA: FriendRequest = {
   userId: 'r-anna',

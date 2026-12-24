@@ -1,5 +1,7 @@
 import { Redirect, router } from 'expo-router';
 
+import { accountDeps } from '@/features/account/appAccount';
+import { saveBadgeVisible } from '@/features/support/badgeSetting';
 import { MyLampsScreen } from '@/features/support/MyLampsScreen';
 import {
   chooseLamp,
@@ -20,7 +22,11 @@ export default function MyLampsRoute() {
       info={info}
       inUse={inUse}
       onChoose={chooseLamp}
-      onBadgeVisible={supportSource.setBadgeVisible}
+      onBadgeVisible={async (visible) => {
+        const saved = await saveBadgeVisible(accountDeps()?.backend ?? null, visible);
+        if (saved) supportSource.setBadgeVisible(visible);
+        return saved;
+      }}
       onBack={() => router.back()}
     />
   );

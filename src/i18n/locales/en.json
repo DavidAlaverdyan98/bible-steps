@@ -783,6 +783,7 @@
     "thanksNewLamp": "Your new monthly lamp",
     "thanksPlanChanged": "Your plan is now {{price}} a month.",
     "seeLamps": "See my lamps",
-    "backToLearning": "Back to learning"
+    "backToLearning": "Back to learning",
+    "badgeSaveFailed": "Your badge setting couldn’t be saved. Please try again."
   }
 }

@@ -21,6 +21,7 @@ const profile: Profile = {
   username: 'anna',
   avatarId: 'sunrise',
   challengePushMuted: false,
+  showSupporterBadge: false,
   usernameReset: false,
   consentLearningDataAt: AT,
   termsVersion: TERMS_VERSION,

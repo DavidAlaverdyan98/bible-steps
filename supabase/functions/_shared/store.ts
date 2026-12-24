@@ -337,6 +337,8 @@ export type Account = {
   username: string | null;
   avatarId: string | null;
   challengePushMuted: boolean;
+  /** D92: "Show my badge to others" (off by default). */
+  showSupporterBadge: boolean;
   /** D80: David renamed the username; the app asks for a new one until one is saved. */
   usernameReset: boolean;
   consentLearningDataAt: string | null;
@@ -356,6 +358,7 @@ export async function readAccount(tx: Tx, userId: string): Promise<Account | nul
       username: string | null;
       avatar_id: string | null;
       challenge_push_muted: boolean;
+      show_supporter_badge: boolean;
       username_reset: boolean;
       consent: Date | null;
       terms_version: string | null;
@@ -363,7 +366,7 @@ export async function readAccount(tx: Tx, userId: string): Promise<Account | nul
       age: Date | null;
     }[]
   >`select daily_goal_minutes as goal, ui_language as lang, time_zone as zone,
-       username::text as username, avatar_id, challenge_push_muted,
+       username::text as username, avatar_id, challenge_push_muted, show_supporter_badge,
        username_reset_at is not null as username_reset,
        consent_learning_data_at as consent, terms_version, terms_accepted_at as terms,
        age_confirmed_at as age
@@ -377,6 +380,7 @@ export async function readAccount(tx: Tx, userId: string): Promise<Account | nul
     username: r.username,
     avatarId: r.avatar_id,
     challengePushMuted: r.challenge_push_muted,
+    showSupporterBadge: r.show_supporter_badge,
     usernameReset: r.username_reset,
     consentLearningDataAt: iso(r.consent),
     termsVersion: r.terms_version,
@@ -417,6 +421,11 @@ export async function saveUsername(
 
 export async function saveAvatar(tx: Tx, userId: string, avatarId: string): Promise<void> {
   await tx`update public.profiles set avatar_id = ${avatarId} where user_id = ${userId}`;
+}
+
+/** D92: the badge setting. Support itself is never written here: only the store checks set it. */
+export async function saveShowSupporterBadge(tx: Tx, userId: string, show: boolean): Promise<void> {
+  await tx`update public.profiles set show_supporter_badge = ${show} where user_id = ${userId}`;
 }
 
 export async function saveChallengePushMuted(

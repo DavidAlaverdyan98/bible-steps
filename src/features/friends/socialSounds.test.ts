@@ -25,7 +25,7 @@ describe('social sound cues', () => {
 
   it('R34, D91: an outgoing request becoming a friendship sounds once', () => {
     const person = { userId: 'u', username: 'test', avatarId: null };
-    const friend = { ...person, courseIds: [], streak: 0 };
+    const friend = { ...person, courseIds: [], streak: 0, supporter: false };
     friends().loaded([], [{ ...person, direction: 'outgoing' }]);
     friends().loaded([friend], []);
     friends().loaded([friend], []);

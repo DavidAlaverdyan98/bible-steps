@@ -23,9 +23,9 @@ export function summary(over: Partial<ChallengeSummary> = {}): ChallengeSummary 
     seats: 3,
     leftUserIds: [],
     members: [
-      { userId: 'u-me', username: 'me_user', avatarId: null, points: 5, status: 'joined', isMe: true },
-      { userId: 'u-hayk', username: 'hayk_s', avatarId: 'hills', points: 8, status: 'joined', isMe: false },
-      { userId: 'u-mariam', username: 'mariam.k', avatarId: null, points: 5, status: 'joined', isMe: false },
+      { userId: 'u-me', username: 'me_user', avatarId: null, points: 5, status: 'joined', isMe: true, supporter: false },
+      { userId: 'u-hayk', username: 'hayk_s', avatarId: 'hills', points: 8, status: 'joined', isMe: false, supporter: false },
+      { userId: 'u-mariam', username: 'mariam.k', avatarId: null, points: 5, status: 'joined', isMe: false, supporter: false },
     ],
     ...over,
   };

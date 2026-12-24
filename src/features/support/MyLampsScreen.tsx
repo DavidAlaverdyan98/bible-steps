@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -24,7 +25,8 @@ export type MyLampsScreenProps = {
   /** The lamp the hero wears now. */
   inUse: LampStyleId;
   onChoose: (lamp: LampStyleId) => void;
-  onBadgeVisible: (visible: boolean) => void;
+  /** Saves "Show my badge to others" on the server; false if it couldn't (the switch goes back). */
+  onBadgeVisible: (visible: boolean) => Promise<boolean>;
   onBack: () => void;
 };
 
@@ -50,6 +52,16 @@ export function MyLampsScreen({
   const { fontScale } = useWindowDimensions();
   const cell = fontScale > ONE_COLUMN_FONT_SCALE ? styles.full : styles.half;
   const active = isActiveSupporter(info.status);
+  // The switch moves at once; if saving fails it goes back and says so.
+  const [pendingBadge, setPendingBadge] = useState<boolean | null>(null);
+  const [badgeFailed, setBadgeFailed] = useState(false);
+  const changeBadge = async (visible: boolean) => {
+    setPendingBadge(visible);
+    setBadgeFailed(false);
+    const saved = await onBadgeVisible(visible);
+    setPendingBadge(null);
+    setBadgeFailed(!saved);
+  };
   const lamps: { id: LampStyleId; note: string }[] = [
     { id: 'original', note: t('support.alwaysYours') },
     ...info.collected.map((id, i) => ({
@@ -108,10 +120,18 @@ export function MyLampsScreen({
                 <ListItem
                   title={t('support.showBadge')}
                   subtitle={t('support.showBadgeNote')}
-                  toggle={{ value: info.badgeVisible, onChange: onBadgeVisible }}
+                  toggle={{
+                    value: pendingBadge ?? info.badgeVisible,
+                    onChange: (v) => void changeBadge(v),
+                  }}
                 />
               </View>
             </View>
+            {badgeFailed ? (
+              <Text accessibilityRole="alert" accessibilityLiveRegion="polite" color="errorText">
+                {t('support.badgeSaveFailed')}
+              </Text>
+            ) : null}
           </SceneCard>
           {info.plan ? (
             <View style={styles.plan}>

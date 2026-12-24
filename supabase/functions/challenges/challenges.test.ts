@@ -103,7 +103,16 @@ Deno.test({ name: 'challenges actions', ...opts }, async (t) => {
       // D78: non-friend members see only username, avatar and contribution.
       const [seenByC] = await list(c);
       const keys = seenByC?.members.map((m) => Object.keys(m).sort());
-      assertEquals(keys?.[0], ['avatarId', 'isMe', 'points', 'status', 'userId', 'username']);
+      // D92: plus one boolean, whether the badge shows; never the amount or plan.
+      assertEquals(keys?.[0], [
+        'avatarId',
+        'isMe',
+        'points',
+        'status',
+        'supporter',
+        'userId',
+        'username',
+      ]);
       // An ended challenge can't be joined.
       assertEquals(
         await errCode(
@@ -244,6 +253,39 @@ Deno.test({ name: 'challenges actions', ...opts }, async (t) => {
       );
       await create(a, [b], plusHours(NOW, 1.01));
     });
+
+    await t.step(
+      'D92: members see the badge only for an active supporter who turned it on',
+      async () => {
+        const a = await person('a');
+        const b = await person('b');
+        await befriend(a, b);
+        const made = await create(a, [b]);
+        await join(b, made.id, plusHours(NOW, 1));
+        const badgeOf = async (viewer: typeof a, who: typeof a) => {
+          const [seen] = (await list(viewer, plusHours(NOW, 2))).filter((x) => x.id === made.id);
+          return seen?.members.find((m) => m.userId === who.id)?.supporter;
+        };
+        await sql`insert into public.support_purchases (user_id, store, is_test, kind, product_id,
+                   plan_id, status, paid_until, store_purchase_id, order_id)
+                 values (${a.id}, 'google', false, 'monthly', 'supporter', 'monthly-3', 'active',
+                   ${plusHours(NOW, 24 * 20)}, ${'tok-' + a.id}, ${'GPA.' + a.id})`;
+        // Setting off (the default): no badge, and nothing hints that one is hidden.
+        assertEquals(await badgeOf(b, a), false);
+        await sql`update public.profiles set show_supporter_badge = true where user_id = ${a.id}`;
+        assertEquals(await badgeOf(b, a), true);
+        // The setting alone gives no badge.
+        await sql`update public.profiles set show_supporter_badge = true where user_id = ${b.id}`;
+        assertEquals(await badgeOf(a, b), false);
+        // Support ended: the badge is gone for everyone, the setting stays.
+        await sql`update public.support_purchases set status = 'expired',
+                   paid_until = now() - interval '1 day' where user_id = ${a.id}`;
+        assertEquals(await badgeOf(b, a), false);
+        const [kept] = await sql<{ show: boolean }[]>`
+        select show_supporter_badge as show from public.profiles where user_id = ${a.id}`;
+        assertEquals(kept?.show, true);
+      },
+    );
   } finally {
     await cleanUp();
   }

@@ -161,6 +161,7 @@ export function FriendsScreen({
                 key={f.userId}
                 username={f.username}
                 avatarId={f.avatarId}
+                supporter={f.supporter}
                 subtitle={courses}
                 trailing={<StreakChip days={f.streak} />}
                 onPress={{

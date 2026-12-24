@@ -20,6 +20,7 @@ const BASE_PROFILE: Profile = {
   username: 'David_2026',
   avatarId: 'hills',
   challengePushMuted: false,
+  showSupporterBadge: false,
   usernameReset: false,
   consentLearningDataAt: '2027-01-11T09:00:00.000Z',
   termsVersion: '2026-12-09',

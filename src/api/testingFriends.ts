@@ -97,7 +97,7 @@ export function fakeFriendsApi(
         data.requests = data.requests.filter((r) => r.userId !== userId);
         if (action === 'accept_request') {
           const r = seed.requests?.find((q) => q.userId === userId);
-          if (r) data.friends.push({ ...r, streak: 0, courseIds: [] });
+          if (r) data.friends.push({ ...r, streak: 0, courseIds: [], supporter: false });
         }
       }
       return Promise.resolve(ok(true as const));

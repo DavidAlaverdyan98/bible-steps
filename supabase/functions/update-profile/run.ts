@@ -17,7 +17,7 @@ import * as store from '../_shared/store.ts';
 
 /* POST /functions/v1/update-profile: daily goal (D1), language, consent (R27, D22, D57),
    username and preset avatar (R26, R37, D19, D74), challenge push mute and this phone's push token
-   (R40, D79). */
+   (R40, D79), and the supporter badge setting (D92). */
 
 /** An Expo push token: `ExponentPushToken[…]` (or the older `ExpoPushToken[…]`). */
 const PushTokenSchema = z
@@ -39,6 +39,8 @@ export const UpdateProfileSchema = z
     username: z.string().optional(),
     avatarId: z.enum(AVATAR_IDS).optional(),
     challengePushMuted: z.boolean().optional(),
+    // D92: "Show my badge to others". Whether someone IS a supporter is never sent by the app.
+    showSupporterBadge: z.boolean().optional(),
     // R40, D79: saved after the phone allowed notifications; forgotten at sign-out.
     pushToken: z
       .strictObject({ token: PushTokenSchema, platform: z.enum(['ios', 'android']) })
@@ -131,6 +133,10 @@ export async function runUpdateProfile(
   if (input.avatarId !== undefined) await store.saveAvatar(tx, userId, input.avatarId);
   if (input.challengePushMuted !== undefined) {
     await store.saveChallengePushMuted(tx, userId, input.challengePushMuted);
+  }
+
+  if (input.showSupporterBadge !== undefined) {
+    await store.saveShowSupporterBadge(tx, userId, input.showSupporterBadge);
   }
 
   if (input.forgetPushToken !== undefined) {
