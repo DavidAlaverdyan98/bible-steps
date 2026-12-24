@@ -89,7 +89,7 @@ select is(
   array['blocks_reports', 'challenge_members', 'course_enrollment', 'daily_activity',
         'friendships', 'invites', 'lesson_results', 'profiles', 'push_tickets', 'push_tokens',
         'review_items',
-        'social_rate_events', 'streaks', 'time_zone_changes'],
+        'social_rate_events', 'streaks', 'support_lamps', 'support_purchases', 'time_zone_changes'],
   'R28: every user table cascades from auth.users'
 );
 

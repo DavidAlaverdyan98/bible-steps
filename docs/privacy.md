@@ -18,10 +18,13 @@ the legal texts themselves are drafted in Step 5 and checked by a lawyer (O7).
 | Friends, blocks, reports, challenges | server, Step 4 | the social features | account deleted (reports: see below) | the people involved |
 | Push token | server, Step 4 | challenge notifications | sign-out, dead token, or account deleted | Expo's push service, then Google's Firebase Cloud Messaging (Android) or Apple's APNs (iPhone), for delivery only (D79) |
 | Push tickets (ticket ID and token) | server, Step 4 | find dead tokens (D79) | receipt checked, 24 hours at most, or account deleted | — |
+| Support purchases (D92): store (Google or Apple), test or real, product and plan ID, monthly or once, status, paid-until date, the store's purchase ID and order ID, and which plan replaced which | server | check payments with the store, show the badge and plan (R29) | account deleted | Google or Apple (we ask them for the purchase's state); the purchase and order IDs are never readable by the app and never logged |
+| Collected lamps (D92): lamp ID and the paid period it came from | server | My lamps; one lamp per paid month | account deleted (kept after cancelling or a refund) | — |
 | Usage events with a random install ID | PostHog (EU), Step 5 | improve the app | 1 year | PostHog (processor) |
 | Crash reports without personal data | Sentry, Step 5 | fix crashes | 90 days | Sentry (processor) |
 
 **Never collected:** real names beyond what Apple or Google return, photos, contacts, location,
+prices or payment details (the stores handle payment; we store product and plan IDs only, D92),
 answers' content beyond right or wrong, reflections (they are not even typed in v1), church
 membership, free text of any kind except an optional report note (Step 4).
 
@@ -41,8 +44,12 @@ membership, free text of any kind except an optional report note (Step 4).
 - **In the app:** Me → All settings → Account → Delete account (D87). The screen lists what is deleted, asks twice, then
   the `delete-account` function deletes the auth user, and every row cascades: profile, results,
   daily activity, streak, review items, enrollments, friendships, invites, challenge memberships,
-  push tokens. Blocks are deleted. Reports this user made about others are kept with the reporter's ID
+  push tokens, support purchases and collected lamps (D92). Blocks are deleted. Reports this user made about others are kept with the reporter's ID
   removed (set to null), for moderation history.
+- **Support (D92):** deleting the account doesn't cancel a store subscription. Google and Apple
+  keep their own payment records, which we don't control; our copy is deleted. Before deleting,
+  the app warns a supporter whose plan will renew and links to the store they pay through
+  (backlog: support screens and the deletion web page).
 - **Apple:** an account made with Sign in with Apple must also have its Apple token revoked when it
   is deleted (Apple's rule). Not built yet: open item O13, due before the first real Apple sign-in
   by any iPhone tester.

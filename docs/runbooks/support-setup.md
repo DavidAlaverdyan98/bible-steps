@@ -335,6 +335,15 @@ that store answers "not available" and the other keeps working.
 The app has a switch per store (`SUPPORT_GOOGLE_ENABLED`, `SUPPORT_APPLE_ENABLED`, both off), added
 with the support screen, next to `SUPPORT_ENABLED` in `src/config/supportFlag.ts`.
 
+### Database settings (SQL Editor)
+
+- **Let test purchases count on the dev project** (license testers, sandbox). Off by default, and
+  always off on the production project:
+  `update admin.support_settings set count_test_purchases = true;`
+  (local Supabase: the same line in `http://127.0.0.1:54323`; a `db reset` turns it off again).
+- **Paid months that found no lamp left** (time to draw a new lamp style):
+  `select user_id, period_start, period_end from public.support_lamps where lamp_id is null order by period_start;`
+
 ---
 
 ## 6. What each store requires on the purchase screen

@@ -128,6 +128,16 @@ Deno.test({ name: 'delete-account', ...opts }, async (t) => {
                 values (${crypto.randomUUID()}, ${u.id}, ${`ExponentPushToken[${u.id}]`})`;
       await sql`insert into public.social_rate_events (user_id, kind, target_id)
                 values (${u.id}, 'request', ${other.id})`;
+      // Support (D92): a monthly purchase and the lamp it gave.
+      const [purchase] = await sql<{ id: string }[]>`
+        insert into public.support_purchases (user_id, store, is_test, kind, product_id, plan_id,
+          status, paid_until, store_purchase_id)
+        values (${u.id}, 'google', true, 'monthly', 'supporter', 'monthly-1', 'active',
+                now() + interval '30 days', ${`token-${u.id}`})
+        returning id`;
+      await sql`insert into public.support_lamps (user_id, purchase_id, lamp_id, period_start,
+                  period_end)
+                values (${u.id}, ${purchase!.id}, 'pomegranate', now(), now() + interval '30 days')`;
 
       // Every linked table must hold a row first, or "none left" would prove nothing for it: a new
       // table fails here until this test fills it.

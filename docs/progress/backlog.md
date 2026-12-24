@@ -120,6 +120,21 @@ mark an item `[x]` with its commit hash once fixed.
   certificate → SHA-256 into `sha256_cert_fingerprints` as a second entry, republish the website
   and check with Google's Statement List Tester (`website/README.md`, step 4). *(Dec 18, 2026)*
 
+- [ ] **Warn before deleting an account that still pays for support** (Dec 24, 2026, D92, support
+  Part 2). Deleting the account deletes `support_purchases` and `support_lamps`
+  (`supabase/migrations/20261224120000_support_purchases.sql`) but never cancels the store
+  subscription, so the person would keep paying. Apple asks apps to say so and to ask the person
+  to cancel first ([Offering account deletion](https://developer.apple.com/support/offering-account-deletion-in-your-app/));
+  Google asks that extra steps such as cancelling be clearly explained
+  ([Account deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111)).
+  *Fix:* on the delete-account screen (`src/app/account.tsx`, Step 4f support
+  screens) and on the account deletion web page (Step 5), show the warning only when the plan will
+  renew (status active or grace period, not cancelled), with a link to the store the person pays
+  through: Google's subscription center
+  (`https://play.google.com/store/account/subscriptions?sku=supporter&package=<package>`) or
+  Apple's manage-subscriptions sheet (`https://apps.apple.com/account/subscriptions`). Deleting
+  must still work without cancelling.
+
 ## Improvements & nits
 
 - [ ] **A lamp choice stays after the account is deleted on another phone** (Dec 22, 2026, My lamps

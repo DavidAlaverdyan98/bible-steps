@@ -825,6 +825,19 @@ shop, coins and paid lessons stay ruled out.
   first). Each store has its own app switch (`SUPPORT_GOOGLE_ENABLED`, `SUPPORT_APPLE_ENABLED`),
   added with the support screen, both off. The database stores product and plan IDs only, never
   prices.
+- Database (Dec 24, 2026, David; `supabase/migrations/20261224120000_support_purchases.sql`):
+  - A paid period gives a lamp only if it starts on or after the end of the last period that gave
+    that user a lamp, in either store, so plan changes (an Apple upgrade starts a new period at
+    once) and support in both stores never give extra lamps. When every lamp is collected, the
+    period is still recorded, with no lamp.
+  - A Google plan change links the new row to the old one; only the newest counts. A replaced
+    plan is not a refund. A cancelled plan counts until paid-until, a grace period counts, account
+    hold and billing retry don't, and a refund ends support at once.
+  - Test purchases (Google license testers, Apple sandbox, including App Review) count only where
+    `admin.support_settings.count_test_purchases` is on: off by default and in production.
+  - Deleting an account deletes its purchases and lamps (R28). It doesn't cancel the store
+    subscription: the app warns first (backlog), and Google and Apple keep their own payment
+    records.
 
 ## Open decisions for David
 
