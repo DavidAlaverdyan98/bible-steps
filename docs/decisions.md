@@ -887,6 +887,10 @@ shop, coins and paid lessons stay ruled out.
   that will renew gets a warning and a link to cancel; deleting still works. Development builds
   use the fake store unless "Use test data" is turned off in the dev gallery; release builds
   always use the real one.
+- Plan change text (Dec 24, 2026, David; `planChange` in `src/domain/supportOffers.ts`): Google: the
+  new amount starts at the next payment. Apple: a higher amount starts now, with a refund for the
+  unused part of the current month; a lower amount starts at the next renewal. The screen note
+  and the thank-you both say this.
 
 ## Open decisions for David
 

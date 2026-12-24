@@ -789,6 +789,10 @@
     "resultUnconfirmed": "Your payment went through, but we couldn’t confirm it yet. Bible Steps checks it again the next time it opens.",
     "manageOtherStore": "You pay through {{store}}. Change or cancel it there.",
     "deleteWarning": "Deleting your account doesn’t stop your monthly support: it keeps renewing in {{store}} until you cancel it there.",
-    "deleteWarningLink": "Cancel in {{store}}"
+    "deleteWarningLink": "Cancel in {{store}}",
+    "changeNoteUpgrade": "Your new amount starts today, and you get a refund from {{store}} for the unused part of this month. You never pay for two plans.",
+    "changeNoteDowngrade": "Your new amount starts when your plan renews. You never pay for two plans.",
+    "thanksPlanNextPayment": "Your new amount, {{price}} a month, starts at your next payment.",
+    "thanksPlanNextRenewal": "Your plan changes to {{price}} a month when it renews."
   }
 }

@@ -34,14 +34,13 @@ export default function SupportRoute() {
       onBuy={supportSource.buy}
       onRestore={supportSource.restore}
       onReload={supportSource.reloadOffers}
-      onDone={(done) => {
-        const changed = done.kind === 'monthly' && info.plan?.store === store;
+      onDone={(done, offer, change) => {
         router.replace({
           pathname: '/support/thanks',
           params: {
             kind: done.kind,
             ...(done.lamp ? { lamp: done.lamp } : {}),
-            ...(changed ? { changed: '1' } : {}),
+            ...(change ? { changed: change, to: String(offer.amount) } : {}),
           },
         });
       }}

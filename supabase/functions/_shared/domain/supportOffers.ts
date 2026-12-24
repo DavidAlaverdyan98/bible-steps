@@ -116,3 +116,18 @@ export function monthlyAction(input: {
   if (plan.store !== phoneStore) return 'other_store';
   return plan.amount === amount ? 'current' : 'change';
 }
+
+/**
+ * When a new monthly amount starts, which is what the screen says (D92):
+ * - Google: all amounts are base plans of one subscription; the new amount is charged from the
+ *   next payment.
+ * - Apple: a higher amount starts now, and Apple refunds the unused part of the current month; a
+ *   lower amount starts at the next renewal.
+ */
+export type PlanChange = 'next_payment' | 'now_refund' | 'next_renewal';
+export const PLAN_CHANGES: readonly PlanChange[] = ['next_payment', 'now_refund', 'next_renewal'];
+
+export function planChange(store: SupportStore, from: number, to: number): PlanChange {
+  if (store === 'google') return 'next_payment';
+  return to > from ? 'now_refund' : 'next_renewal';
+}
