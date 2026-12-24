@@ -129,3 +129,31 @@ export function savedOutcome(status: PurchaseStatus): VerifyOutcome {
 export function shouldVerify(state: 'pending' | 'purchased' | 'unknown'): boolean {
   return state === 'purchased';
 }
+
+/** Google Play Billing's subscription replacement modes (expo-iap's names). */
+export type GoogleReplacementMode =
+  | 'with-time-proration'
+  | 'charge-prorated-price'
+  | 'charge-full-price'
+  | 'without-proration'
+  | 'deferred'
+  | 'keep-existing';
+
+/**
+ * All 8 monthly amounts are base plans of one Google subscription ("supporter"). For a change
+ * between base plans of the same subscription Google allows only these two modes.
+ */
+export const GOOGLE_BASE_PLAN_MODES: readonly GoogleReplacementMode[] = [
+  'charge-full-price',
+  'without-proration',
+];
+
+/**
+ * D92: changing the monthly amount on Google. The new plan replaces the old one at once; the
+ * paid-until date stays, and the new amount is charged from the next payment. Nobody pays twice.
+ */
+export const GOOGLE_PLAN_CHANGE_MODE: GoogleReplacementMode = 'without-proration';
+
+export function googleAllowsMode(mode: GoogleReplacementMode): boolean {
+  return GOOGLE_BASE_PLAN_MODES.includes(mode);
+}

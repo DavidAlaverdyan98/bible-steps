@@ -881,7 +881,9 @@ shop, coins and paid lessons stay ruled out.
   fails, the purchase stays open and is checked again at the next start and after signing in
   (also on a new phone). Pending payments give nothing and aren't sent until the store says they
   are paid. Another account's purchase is refused and left open. On Google another monthly amount
-  replaces the running plan with replacement mode `deferred` (charged at the next billing date);
+  replaces the running plan with replacement mode `without-proration` (the plan changes at once,
+  paid-until stays, the new amount is charged from the next payment; for base plans of one
+  subscription Google allows only this or `charge-full-price`);
   on Apple the subscription group does it. "Manage or cancel" opens the store the plan was bought
   in (the store's web page from a phone of the other kind). Before deleting the account, a plan
   that will renew gets a warning and a link to cancel; deleting still works. Development builds

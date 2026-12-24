@@ -173,12 +173,12 @@ export function iapPort(store: SupportStore): StorePort {
               skus: [ref.productId],
               subscriptionOffers: offerToken ? [{ sku: ref.productId, offerToken }] : [],
               obfuscatedAccountId: accountId,
-              // D92: a plan change replaces the running plan from the next billing date.
+              // D92: a plan change replaces the running plan (mode from GOOGLE_PLAN_CHANGE_MODE).
               ...(replaces !== null && {
-                purchaseToken: replaces,
+                purchaseToken: replaces.token,
                 subscriptionProductReplacementParams: {
                   oldProductId: GOOGLE_SUBSCRIPTION_ID,
-                  replacementMode: 'deferred' as const,
+                  replacementMode: replaces.mode,
                 },
               }),
             },

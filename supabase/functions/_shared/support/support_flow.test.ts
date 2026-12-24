@@ -237,6 +237,28 @@ Deno.test({ name: 'support: Google and Apple', sanitizeOps: false, sanitizeResou
         assertEquals(body.support.lamps, ['pomegranate']);
       });
 
+      if (s === 'google') {
+        await t.step('D92 google: a change without proration: the plan changes now, paid-until stays, no new lamp', async () => {
+          const u = await newUser();
+          const first = pid();
+          const paidUntil = at(30);
+          store.set(first, monthly(s, first, u.id, { start: at(-1), end: paidUntil, plan: '3' }));
+          await verified(u.token, s, first);
+          // WITHOUT_PRORATION: Google gives a new token linked to the old one, with the same expiry.
+          let previous = first;
+          for (const plan of ['10', '1'] as const) {
+            const next = pid();
+            store.set(next, monthly(s, next, u.id, { start: at(0), end: paidUntil, plan, replaces: previous }));
+            const body = await verified(u.token, s, next);
+            assertEquals(body.support.planId, `monthly-${plan}`, 'the new plan counts at once');
+            assertEquals(Date.parse(body.support.paidUntil ?? ''), Date.parse(paidUntil), 'paid-until stays');
+            assertEquals(body.support.lamps, ['pomegranate'], 'no new lamp');
+            previous = next;
+          }
+          assertEquals((await rows(u.id)).map((r) => r.status), ['replaced', 'replaced', 'active']);
+        });
+      }
+
       await t.step(`D92 ${s}: three upgrades in one day give one lamp`, async () => {
         const u = await newUser();
         let id = pid();

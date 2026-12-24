@@ -1,4 +1,6 @@
 import {
+  GOOGLE_PLAN_CHANGE_MODE,
+  googleAllowsMode,
   newLamp,
   savedOutcome,
   shouldFinish,
@@ -108,5 +110,19 @@ describe('support payments (D92)', () => {
     expect(shouldVerify('pending')).toBe(false);
     expect(shouldVerify('unknown')).toBe(false);
     expect(shouldVerify('purchased')).toBe(true);
+  });
+
+  test('D92: a Google plan change uses without-proration, one of the two modes Google allows', () => {
+    expect(GOOGLE_PLAN_CHANGE_MODE).toBe('without-proration');
+    expect(googleAllowsMode('without-proration')).toBe(true);
+    expect(googleAllowsMode('charge-full-price')).toBe(true);
+    for (const m of [
+      'deferred',
+      'with-time-proration',
+      'charge-prorated-price',
+      'keep-existing',
+    ] as const) {
+      expect(googleAllowsMode(m)).toBe(false);
+    }
   });
 });

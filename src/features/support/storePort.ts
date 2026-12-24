@@ -1,5 +1,6 @@
 import type { PurchaseProof } from '@/api/supportApi';
 import type { OfferRef } from '@/domain/supportOffers.ts';
+import type { GoogleReplacementMode } from '@/domain/supportPayments.ts';
 import type { PurchaseKind, SupportStore } from '@/domain/supportPurchase.ts';
 
 import type { SupportOffer } from './supportSource';
@@ -39,9 +40,13 @@ export type StorePort = {
   /**
    * Opens the store's payment sheet. The outcome arrives through `listen`; rejects with a
    * `StoreError` when the store refuses at once. `replaces`: Google plan change, the running
-   * plan's token (the new plan starts at the next billing date).
+   * plan's token and the replacement mode.
    */
-  buy(request: { ref: OfferRef; accountId: string; replaces: string | null }): Promise<void>;
+  buy(request: {
+    ref: OfferRef;
+    accountId: string;
+    replaces: { token: string; mode: GoogleReplacementMode } | null;
+  }): Promise<void>;
   /** Every purchase update and purchase error, also ones that finish after the app reopened. */
   listen(
     onPurchase: (purchase: StorePurchase) => void,

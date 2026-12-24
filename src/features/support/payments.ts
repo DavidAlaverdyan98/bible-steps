@@ -4,6 +4,7 @@ import type { ApiError } from '@/api/backend';
 import type { SupportApi } from '@/api/supportApi';
 import { offerRef } from '@/domain/supportOffers.ts';
 import {
+  GOOGLE_PLAN_CHANGE_MODE,
   newLamp,
   savedOutcome,
   shouldFinish,
@@ -161,7 +162,8 @@ export function createPayments(deps: PaymentsDeps) {
     const ref = offerRef(port.store, offer.kind, offer.amount);
     if (!ref) return fail('failed');
     const before = state.getState().summary?.lamps ?? [];
-    const replaces = offer.kind === 'monthly' ? await runningGoogleToken() : null;
+    const running = offer.kind === 'monthly' ? await runningGoogleToken() : null;
+    const replaces = running ? { token: running, mode: GOOGLE_PLAN_CHANGE_MODE } : null;
 
     const answer = new Promise<StorePurchase | StoreError>((resolve) => {
       waiting = { productId: ref.productId, resolve };

@@ -1,6 +1,10 @@
 import type { ApiError } from '@/api/backend';
 import type { PurchaseProof, SupportApi, VerifyReply } from '@/api/supportApi';
-import type { SupportSummary } from '@/domain/supportPayments.ts';
+import {
+  googleAllowsMode,
+  type GoogleReplacementMode,
+  type SupportSummary,
+} from '@/domain/supportPayments.ts';
 import type { SupportStore } from '@/domain/supportPurchase.ts';
 import { err, ok, type Result } from '@/lib/result';
 
@@ -63,6 +67,10 @@ function fakeStore(store: SupportStore = 'google') {
     store,
     offers: () => Promise.resolve({ ok: true, offers: [...offers.monthly, ...offers.once] }),
     buy: (request) => {
+      // Like Google Play: base plans of one subscription only change with the modes it allows.
+      if (store === 'google' && request.replaces && !googleAllowsMode(request.replaces.mode)) {
+        return Promise.reject(new StoreError('developer-error'));
+      }
       port.bought.push(request);
       const answer = port.next.shift();
       if (answer === 'reject-cancel') return Promise.reject(new StoreError('user-cancelled'));
@@ -278,15 +286,42 @@ describe.each(['google', 'apple'] as const)('real payments, %s (D92)', (store) =
 });
 
 describe('plan changes (D92)', () => {
-  it('D92: on Google another amount replaces the running plan (charged at the next billing date)', async () => {
+  it('D92: on Google another amount replaces the running plan without proration', async () => {
     const { s, server, payments } = setup('google');
     server.summary = { ...NONE, isSupporter: true, store: 'google', planId: 'monthly-3' };
     await payments.refresh();
     s.owned = [purchase('google', { token: 'old-token' })];
     s.next.push(purchase('google', { token: 'new-token', basePlanId: 'monthly-5' }));
     await payments.buy(monthly(5));
-    expect(s.bought[0]?.replaces).toBe('old-token');
+    expect(s.bought[0]?.replaces).toEqual({ token: 'old-token', mode: 'without-proration' });
     expect(s.bought[0]?.ref).toMatchObject({ productId: 'supporter', basePlanId: 'monthly-5' });
+  });
+
+  it('D92: the fake Google store refuses every replacement mode Google does not allow', async () => {
+    const { s } = setup('google');
+    const ref = {
+      kind: 'monthly' as const,
+      amount: 5,
+      productId: 'supporter',
+      basePlanId: 'monthly-5',
+    };
+    const modes: GoogleReplacementMode[] = [
+      'with-time-proration',
+      'charge-prorated-price',
+      'charge-full-price',
+      'without-proration',
+      'deferred',
+      'keep-existing',
+    ];
+    const accepted: GoogleReplacementMode[] = [];
+    for (const mode of modes) {
+      const ok = await s.port
+        .buy({ ref, accountId: USER, replaces: { token: 't', mode } })
+        .then(() => true)
+        .catch((e: unknown) => !(e instanceof StoreError));
+      if (ok) accepted.push(mode);
+    }
+    expect(accepted).toEqual(['charge-full-price', 'without-proration']);
   });
 
   it('D92: a first plan replaces nothing; on Apple the subscription group handles it', async () => {
