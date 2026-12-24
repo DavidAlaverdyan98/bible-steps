@@ -4,7 +4,6 @@ import { StyleSheet, View } from 'react-native';
 
 import {
   DEFAULT_AMOUNT,
-  MONTHLY_AMOUNTS,
   monthlyAction,
   needsConfirmation,
   planChange,
@@ -22,7 +21,7 @@ import { Text } from '@/ui/Text';
 import { useRoadColors } from '@/ui/theme';
 import { spacing } from '@/ui/tokens';
 
-import { AmountGrid, KindSwitch, MoreToggle } from './AmountChoice';
+import { AmountGrid, KindSwitch } from './AmountChoice';
 import { OffersStatus, ResultLine, SupportLinks, type Message } from './SupportParts';
 import { OnceNote, OtherStoreCard, PerksCard } from './SupportNotes';
 import type {
@@ -50,8 +49,6 @@ export type SupportScreenProps = {
   onBack: () => void;
 };
 
-const SMALL_MONTHLY: readonly number[] = MONTHLY_AMOUNTS;
-
 const CHANGE_NOTES = {
   next_payment: 'support.changeNote',
   now_refund: 'support.changeNoteUpgrade',
@@ -74,7 +71,6 @@ export function SupportScreen(props: SupportScreenProps) {
     monthly: planHere ?? DEFAULT_AMOUNT.monthly,
     once: DEFAULT_AMOUNT.once,
   });
-  const [more, setMore] = useState(planHere !== null && !SMALL_MONTHLY.includes(planHere));
   const [confirm, setConfirm] = useState<SupportOffer | null>(null);
   const [busy, setBusy] = useState<'buy' | 'restore' | null>(null);
   const [message, setMessage] = useState<Message | null>(null);
@@ -82,8 +78,6 @@ export function SupportScreen(props: SupportScreenProps) {
   const storeName = t(store === 'google' ? 'support.storeGoogle' : 'support.storeApple');
   const ready = offers.state === 'ready' ? offers : null;
   const list = ready ? (kind === 'monthly' ? ready.monthly : ready.once) : [];
-  const shown =
-    kind === 'monthly' && !more ? list.filter((o) => SMALL_MONTHLY.includes(o.amount)) : list;
   const offer = list.find((o) => o.amount === amount[kind]) ?? null;
   const action =
     kind === 'monthly'
@@ -198,33 +192,16 @@ export function SupportScreen(props: SupportScreenProps) {
               )}
             />
           ) : (
-            <>
-              <AmountGrid
-                offers={shown}
-                selected={amount[kind]}
-                current={kind === 'monthly' ? planHere : null}
-                columns={kind === 'monthly' ? 4 : 3}
-                onSelect={(a) => {
-                  setAmount((prev) => ({ ...prev, [kind]: a }));
-                  setMessage(null);
-                }}
-              />
-              {kind === 'monthly' ? (
-                <MoreToggle
-                  open={more}
-                  onPress={() => {
-                    // Hiding the large amounts goes back to the default if one of them was chosen.
-                    if (more && !SMALL_MONTHLY.includes(amount.monthly)) {
-                      setAmount((prev) => ({
-                        ...prev,
-                        monthly: planHere ?? DEFAULT_AMOUNT.monthly,
-                      }));
-                    }
-                    setMore(!more);
-                  }}
-                />
-              ) : null}
-            </>
+            <AmountGrid
+              offers={list}
+              selected={amount[kind]}
+              current={kind === 'monthly' ? planHere : null}
+              columns={kind === 'monthly' ? 4 : 3}
+              onSelect={(a) => {
+                setAmount((prev) => ({ ...prev, [kind]: a }));
+                setMessage(null);
+              }}
+            />
           )}
           {kind === 'monthly' ? <PerksCard /> : <OnceNote />}
         </>

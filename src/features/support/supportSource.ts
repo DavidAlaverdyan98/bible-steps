@@ -71,8 +71,11 @@ export type SupportSource = {
   buy: (offer: SupportOffer) => Promise<PurchaseResult>;
   /** "Restore purchases": ask the store for this person's purchases and send them to the server. */
   restore: () => Promise<RestoreResult>;
-  /** "Manage or cancel": the store's own page for the plan, in the store it was bought in. */
-  manage: (store: SupportStore) => void;
+  /**
+   * "Manage or cancel": the store's own page for the plan, in the store it was bought in. False if
+   * it couldn't open (the screen says so).
+   */
+  manage: (store: SupportStore) => Promise<boolean>;
 };
 
 /** Not a supporter: what everyone without an account, or with the flag off, has. */

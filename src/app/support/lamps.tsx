@@ -32,9 +32,7 @@ export default function MyLampsRoute() {
         if (saved) supportSource.setBadgeVisible(visible);
         return saved;
       }}
-      onManage={() => {
-        if (planStore) supportSource.manage(planStore);
-      }}
+      onManage={() => (planStore ? supportSource.manage(planStore) : Promise.resolve(false))}
       otherStoreName={
         planStore && planStore !== here
           ? t(planStore === 'google' ? 'support.storeGoogle' : 'support.storeApple')

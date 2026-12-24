@@ -12,11 +12,16 @@ jest.setTimeout(15000);
 
 const day = localDate('2027-01-13');
 
-async function lamps(state: FakeSupportState, inUse: LampStyleId = 'original', saves = true) {
+async function lamps(
+  state: FakeSupportState,
+  inUse: LampStyleId = 'original',
+  saves = true,
+  opens = true,
+) {
   const onChoose = jest.fn();
   const onBadgeVisible = jest.fn((_visible: boolean) => Promise.resolve(saves));
   const onBack = jest.fn();
-  const onManage = jest.fn();
+  const onManage = jest.fn(() => Promise.resolve(opens));
   await render(
     <MyLampsScreen
       info={fakeSupportInfo(state, day, false)}
@@ -31,7 +36,7 @@ async function lamps(state: FakeSupportState, inUse: LampStyleId = 'original', s
   return { onChoose, onBadgeVisible, onBack, onManage };
 }
 
-const manage = () => screen.queryByRole('button', { name: 'Manage or cancel' });
+const manage = () => screen.queryByRole('link', { name: 'Manage or cancel' });
 const badgeSwitch = () => screen.queryByLabelText('Show my badge to others');
 
 describe('My lamps (D92)', () => {
@@ -103,5 +108,17 @@ describe('My lamps (D92)', () => {
     const { onBack } = await lamps('active');
     await fireEvent.press(screen.getByRole('button', { name: 'Back' }));
     expect(onBack).toHaveBeenCalled();
+  });
+
+  it('D92: Manage or cancel opens the store page; if it cannot, a short message says so', async () => {
+    const opened = await lamps('active');
+    await fireEvent.press(screen.getByRole('link', { name: 'Manage or cancel' }));
+    expect(opened.onManage).toHaveBeenCalled();
+    expect(screen.queryByRole('alert')).toBeNull();
+    await lamps('active', 'original', true, false);
+    await fireEvent.press(screen.getByRole('link', { name: 'Manage or cancel' }));
+    expect(
+      await screen.findByText('The subscriptions page couldn’t open. Please try again.'),
+    ).toBeTruthy();
   });
 });

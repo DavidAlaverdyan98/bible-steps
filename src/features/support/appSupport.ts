@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Linking , Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { useStore } from 'zustand';
 
 import { storeForPlatform } from '@/domain/supportOffers.ts';
@@ -75,6 +75,12 @@ export const realSupportSource: SupportSource = {
       store === here
         ? iapPort(store).manage()
         : Linking.openURL(manageUrl(store)).then(() => undefined);
-    open.catch(() => log.warn('The store subscription page could not be opened'));
+    return open.then(
+      () => true,
+      () => {
+        log.warn('The store subscription page could not be opened');
+        return false;
+      },
+    );
   },
 };

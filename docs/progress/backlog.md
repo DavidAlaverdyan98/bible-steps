@@ -340,3 +340,8 @@ mark an item `[x]` with its commit hash once fixed.
 - [ ] **Screenshots of the support screens** (night, day, small phone, 200% text) — not made: the
   screens open only on a phone with a store, not on web. *Fix:* take them on David's phone with the
   fake store. *(Support Steps 2–4, Dec 24, 2026)*
+- [ ] **The D4 streak timing test fails on a busy PC** (`src/domain/streak.test.ts`, "D4: replaying
+  2,000 days takes under 5 ms") — in `npm run verify` it measured 10.6 ms three times in a row while
+  other apps used the CPU; alone it passes, and the next full run passed. *Fix:* run it in its own
+  Jest project with one worker, or measure CPU time instead of wall time; keep the 5 ms limit.
+  *(Support phone-test fixes, Dec 24, 2026)*

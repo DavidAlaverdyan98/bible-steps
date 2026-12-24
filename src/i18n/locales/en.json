@@ -731,8 +731,6 @@
     "monthly": "Monthly",
     "once": "Once",
     "amounts": "Amount",
-    "moreAmounts": "More amounts",
-    "fewerAmounts": "Fewer amounts",
     "perksTitle": "Your thank-you for monthly support",
     "perkBadge": "A supporter badge on your profile",
     "perkLamp": "A new lamp style every month",
@@ -793,6 +791,7 @@
     "changeNoteUpgrade": "Your new amount starts today, and you get a refund from {{store}} for the unused part of this month. You never pay for two plans.",
     "changeNoteDowngrade": "Your new amount starts when your plan renews. You never pay for two plans.",
     "thanksPlanNextPayment": "Your new amount, {{price}} a month, starts at your next payment.",
-    "thanksPlanNextRenewal": "Your plan changes to {{price}} a month when it renews."
+    "thanksPlanNextRenewal": "Your plan changes to {{price}} a month when it renews.",
+    "manageFailed": "The subscriptions page couldn’t open. Please try again."
   }
 }

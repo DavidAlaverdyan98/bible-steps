@@ -11,6 +11,7 @@ import { SceneCard } from '@/ui/SceneCard';
 import { Screen } from '@/ui/Screen';
 import { SupporterBadge } from '@/ui/SupporterBadge';
 import { Text } from '@/ui/Text';
+import { TextLink } from '@/ui/TextLink';
 import { useRoadColors } from '@/ui/theme';
 import { sizes, spacing } from '@/ui/tokens';
 
@@ -48,12 +49,15 @@ export function SupportThanksScreen(props: SupportThanksScreenProps) {
       {monthly ? (
         <Button label={t('support.seeLamps')} onPress={props.onSeeLamps} fullWidth />
       ) : null}
-      <Button
-        label={t('support.backToLearning')}
-        variant={monthly ? 'ghost' : 'primary'}
-        onPress={props.onBackToLearning}
-        fullWidth
-      />
+      {monthly ? (
+        <TextLink
+          label={t('support.backToLearning')}
+          role="button"
+          onPress={props.onBackToLearning}
+        />
+      ) : (
+        <Button label={t('support.backToLearning')} onPress={props.onBackToLearning} fullWidth />
+      )}
     </View>
   );
   return (
@@ -76,7 +80,7 @@ export function SupportThanksScreen(props: SupportThanksScreenProps) {
                 accessibilityElementsHidden
                 importantForAccessibility="no-hide-descendants"
               >
-                <SupporterBadge size="s" />
+                <SupporterBadge size="m" />
               </View>
               <View style={styles.flex}>
                 <Text variant="label">{t('support.thanksBadge')}</Text>
@@ -111,7 +115,7 @@ export function SupportThanksScreen(props: SupportThanksScreenProps) {
 
 const styles = StyleSheet.create({
   hero: { alignItems: 'center', paddingVertical: spacing.m },
-  footer: { gap: spacing.s },
+  footer: { gap: spacing.xs, alignItems: 'stretch' },
   stack: { gap: spacing.m },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.m },
   icon: { width: sizes.hero.s, alignItems: 'center' },

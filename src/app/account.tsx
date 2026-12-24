@@ -22,7 +22,7 @@ export default function AccountRoute() {
     plan && warnsBeforeDelete(support.status)
       ? {
           storeName: t(plan.store === 'google' ? 'support.storeGoogle' : 'support.storeApple'),
-          onCancel: () => supportSource.manage(plan.store),
+          onCancel: () => void supportSource.manage(plan.store),
         }
       : null;
   return (

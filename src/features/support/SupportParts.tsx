@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Button } from '@/ui/Button';
 import { SceneCard } from '@/ui/SceneCard';
 import { Text } from '@/ui/Text';
+import { TextLink } from '@/ui/TextLink';
 import { spacing } from '@/ui/tokens';
 
 import type { PurchaseError, RestoreResult, SupportOffers } from './supportSource';
@@ -96,31 +97,30 @@ export function SupportLinks({
   const { t } = useTranslation();
   return (
     <View style={styles.links}>
-      <Button
+      <TextLink
         label={t('support.restore')}
-        variant="ghost"
+        role="button"
         onPress={onRestore}
-        loading={restoring}
+        busy={restoring}
         disabled={disabled}
       />
-      <View style={styles.row}>
-        {termsUrl ? (
-          <Button label={t('support.terms')} variant="ghost" onPress={() => onOpenLink(termsUrl)} />
-        ) : null}
-        {privacyUrl ? (
-          <Button
-            label={t('support.privacy')}
-            variant="ghost"
-            onPress={() => onOpenLink(privacyUrl)}
-          />
-        ) : null}
-      </View>
+      {termsUrl || privacyUrl ? (
+        <View style={styles.row}>
+          {termsUrl ? (
+            <TextLink label={t('support.terms')} onPress={() => onOpenLink(termsUrl)} />
+          ) : null}
+          {privacyUrl ? (
+            <TextLink label={t('support.privacy')} onPress={() => onOpenLink(privacyUrl)} />
+          ) : null}
+        </View>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   stack: { gap: spacing.s, alignItems: 'center' },
-  links: { alignItems: 'center', gap: spacing.xs },
-  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.s },
+  // Restore on its own line; Terms and Privacy side by side, wrapping to two lines if needed.
+  links: { alignItems: 'center' },
+  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: spacing.m },
 });
