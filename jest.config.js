@@ -25,8 +25,13 @@ module.exports = {
   // Reanimated's own Jest resolver: picks its non-native files so it runs without a phone.
   resolver: 'react-native-reanimated/jest/resolver',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-  // Prevent UI suites from flaking at 5 s when the PC is busy (e.g. during verify with coverage).
-  maxWorkers: '50%',
+  // 75% of the CPUs measured fastest (Dec 24, 2026, 16 threads: 50% 67 s, 75% 55 s, 15 workers
+  // 59 s). testTimeout below keeps UI suites from flaking at 5 s when the PC is busy.
+  maxWorkers: '75%',
+  // On CI, Jest's transform cache goes to .cache/ so the workflow can keep it between runs. On
+  // Windows it stays in the system temp folder: inside the project, new cache files were locked
+  // (EPERM) while other programs scanned them.
+  ...(process.env.CI ? { cacheDirectory: '<rootDir>/.cache/jest' } : {}),
   testTimeout: 15000,
   // Business rules need 95% branch coverage (checked by npm run verify, which runs --coverage).
   collectCoverageFrom: ['src/domain/**/*.ts', '!src/domain/**/*.test.ts'],

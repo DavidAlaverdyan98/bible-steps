@@ -149,7 +149,7 @@ To undo the whole run: `git reset --hard before-auto-run-step-1`.
 
 ## Habits that keep quality up
 
-- Commit after every task that passes `npm run verify`.
+- Commit after every task that passes `npm run verify` (use `npm run verify:quick` for the commits in between).
 - Don't accept code you can't explain. Ask: "Explain this change for someone new to React Native."
 - Say what must not change ("don't touch src/domain").
 - Keep decisions in `docs/decisions.md`, not in chat history.
