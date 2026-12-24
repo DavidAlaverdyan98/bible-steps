@@ -1,0 +1,125 @@
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { Button } from '@/ui/Button';
+import { SceneCard } from '@/ui/SceneCard';
+import { Text } from '@/ui/Text';
+import { spacing } from '@/ui/tokens';
+
+import type { PurchaseError, RestoreResult, SupportOffers } from './supportSource';
+
+/** What the screen says after a purchase or "Restore purchases" that didn't end in a thank-you. */
+export type Message =
+  { kind: 'purchase'; error: PurchaseError } | { kind: 'restore'; result: RestoreResult };
+
+const PURCHASE_TEXT = {
+  cancelled: 'support.resultCancelled',
+  pending: 'support.resultPending',
+  failed: 'support.resultFailed',
+  offline: 'support.resultOffline',
+  other_account: 'support.resultOtherAccount',
+} as const;
+const RESTORE_TEXT = {
+  restored: 'support.restoreDone',
+  nothing: 'support.restoreNothing',
+  offline: 'support.resultOffline',
+  failed: 'support.restoreFailed',
+} as const;
+
+/** Read aloud as soon as it appears. A cancelled payment is not an error: no red. */
+export function ResultLine({ message, storeName }: { message: Message; storeName: string }) {
+  const { t } = useTranslation();
+  const key =
+    message.kind === 'purchase' ? PURCHASE_TEXT[message.error] : RESTORE_TEXT[message.result];
+  const problem =
+    (message.kind === 'purchase' &&
+      ['failed', 'offline', 'other_account'].includes(message.error)) ||
+    (message.kind === 'restore' && ['failed', 'offline'].includes(message.result));
+  return (
+    <Text
+      accessibilityRole="alert"
+      accessibilityLiveRegion="polite"
+      align="center"
+      color={problem ? 'errorText' : 'text'}
+    >
+      {t(key, { store: storeName })}
+    </Text>
+  );
+}
+
+/** Loading, offline or not available: what shows instead of the amounts. */
+export function OffersStatus({
+  state,
+  onReload,
+}: {
+  state: Exclude<SupportOffers['state'], 'ready'>;
+  onReload: () => void;
+}) {
+  const { t } = useTranslation();
+  const text =
+    state === 'loading'
+      ? 'support.loadingPrices'
+      : state === 'offline'
+        ? 'support.offline'
+        : 'support.unavailable';
+  return (
+    <SceneCard>
+      <View style={styles.stack}>
+        <Text align="center" accessibilityLiveRegion="polite">
+          {t(text)}
+        </Text>
+        {state === 'offline' ? (
+          <Button label={t('support.tryAgain')} variant="secondary" onPress={onReload} />
+        ) : null}
+      </View>
+    </SceneCard>
+  );
+}
+
+/** Terms, privacy policy and "Restore purchases" (both stores ask for them). */
+export function SupportLinks({
+  termsUrl,
+  privacyUrl,
+  onOpenLink,
+  onRestore,
+  restoring,
+  disabled,
+}: {
+  termsUrl: string | undefined;
+  privacyUrl: string | undefined;
+  onOpenLink: (url: string) => void;
+  onRestore: () => void;
+  restoring: boolean;
+  disabled: boolean;
+}) {
+  const { t } = useTranslation();
+  return (
+    <View style={styles.links}>
+      <Button
+        label={t('support.restore')}
+        variant="ghost"
+        onPress={onRestore}
+        loading={restoring}
+        disabled={disabled}
+      />
+      <View style={styles.row}>
+        {termsUrl ? (
+          <Button label={t('support.terms')} variant="ghost" onPress={() => onOpenLink(termsUrl)} />
+        ) : null}
+        {privacyUrl ? (
+          <Button
+            label={t('support.privacy')}
+            variant="ghost"
+            onPress={() => onOpenLink(privacyUrl)}
+          />
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  stack: { gap: spacing.s, alignItems: 'center' },
+  links: { alignItems: 'center', gap: spacing.xs },
+  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.s },
+});

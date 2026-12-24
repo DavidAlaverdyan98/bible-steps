@@ -45,6 +45,8 @@ export const SAME_IN_BOTH = [
   'milestone.certificateBrand',
   'milestone.levelOf',
   'reminders.title',
+  'support.storeApple',
+  'support.storeGoogle',
 ] as const;
 
 const PLACEHOLDER = 'TODO-HY';

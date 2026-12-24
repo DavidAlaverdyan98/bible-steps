@@ -854,6 +854,15 @@ shop, coins and paid lessons stay ruled out.
     Apple ID. Test certificates live only in `supabase/functions/_shared/support/testdata/`.
   - Both stores paid at once: both records are kept, one lamp a month, nothing is cancelled by us;
     `verify-support` returns `otherStores` so the app can stop someone paying twice.
+- Support screens (Dec 24, 2026, David; `/support`, `/support/thanks`, rules in
+  `src/domain/supportOffers.ts`): monthly 1, 3, 5, 10 (3 chosen), "More amounts" adds 50, 100,
+  300, 500; once 10, 30, 50, 100, 500, 999.99 (30 chosen). The button names the amount; 50 and above
+  asks once more. Prices are the store's own text (the tiles drop a zero fraction). The words about
+  cancelling name only this phone's store. Support already running through the other store shows
+  the plan and where to manage it, with no monthly buy button; in this store another amount changes
+  the plan. The thank-you shows only what the support data says (never text from the link). The
+  screens open only with the flag and this phone's store switch on and someone signed in, from Me
+  (never from a lesson); every other way in, links included, leads back to Me.
 
 ## Open decisions for David
 

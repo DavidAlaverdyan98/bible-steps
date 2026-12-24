@@ -14,7 +14,7 @@ describe('fake support data (D92)', () => {
 
   test('D92: a supporter has a plan, lamps and a next lamp date', () => {
     const info = fakeSupportInfo('active', day, false);
-    expect(info.plan).toEqual({ amount: 3, currency: 'USD' });
+    expect(info.plan).toEqual({ amount: 3, currency: 'USD', store: 'google' });
     expect(info.collected.length).toBeGreaterThan(0);
     expect(info.nextLampOn).toBe('2027-01-25');
     expect(info.endsOn).toBeNull();
