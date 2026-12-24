@@ -873,6 +873,10 @@ shop, coins and paid lessons stay ruled out.
   support ends the badge goes for everyone and the setting is kept. Older apps ignore the new
   field; the new app reads a missing field as false, and an older server refusing the setting
   puts the switch back. This adds the `supporter` field to R35.
+- Plan change text (Dec 24, 2026, David; `planChange` in `src/domain/supportOffers.ts`): Google: the
+  new amount starts at the next payment. Apple: a higher amount starts now, with a refund for the
+  unused part of the current month; a lower amount starts at the next renewal. The screen note
+  and the thank-you both say this.
 
 ## Open decisions for David
 

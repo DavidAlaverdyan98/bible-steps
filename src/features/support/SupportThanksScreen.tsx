@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import type { PlanChange } from '@/domain/supportOffers.ts';
 import { StyleSheet, View } from 'react-native';
 
 import type { PurchaseKind } from '@/domain/supportPurchase.ts';
@@ -13,6 +14,12 @@ import { Text } from '@/ui/Text';
 import { useRoadColors } from '@/ui/theme';
 import { sizes, spacing } from '@/ui/tokens';
 
+const CHANGED = {
+  next_payment: 'support.thanksPlanNextPayment',
+  now_refund: 'support.thanksPlanChanged',
+  next_renewal: 'support.thanksPlanNextRenewal',
+} as const;
+
 export type SupportThanksScreenProps = {
   kind: PurchaseKind;
   username: string | null;
@@ -20,8 +27,8 @@ export type SupportThanksScreenProps = {
   lamp: LampStyleId | null;
   /** Monthly: true when this was the first lamp ever ("Your first monthly lamp"). */
   firstLamp: boolean;
-  /** A plan change: the new monthly price. */
-  changedTo: string | null;
+  /** A plan change: the new monthly price, and when it starts (D92). */
+  change: { price: string; when: PlanChange } | null;
   onSeeLamps: () => void;
   onBackToLearning: () => void;
 };
@@ -31,7 +38,7 @@ export type SupportThanksScreenProps = {
  * server confirmed the purchase. Monthly: the badge and the new lamp. Once: only a thank-you.
  */
 export function SupportThanksScreen(props: SupportThanksScreenProps) {
-  const { kind, username, lamp, firstLamp, changedTo } = props;
+  const { kind, username, lamp, firstLamp, change } = props;
   const { t } = useTranslation();
   const lang = useContentLanguage();
   const road = useRoadColors();
@@ -58,7 +65,7 @@ export function SupportThanksScreen(props: SupportThanksScreenProps) {
         {username ? t('support.thanksTitle', { username }) : t('support.thanksTitleNoName')}
       </Text>
       <Text color="textMuted" align="center">
-        {changedTo ? t('support.thanksPlanChanged', { price: changedTo }) : t('support.thanksBody')}
+        {change ? t(CHANGED[change.when], { price: change.price }) : t('support.thanksBody')}
       </Text>
       {monthly ? (
         <SceneCard>

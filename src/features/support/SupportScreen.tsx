@@ -7,6 +7,8 @@ import {
   MONTHLY_AMOUNTS,
   monthlyAction,
   needsConfirmation,
+  planChange,
+  type PlanChange,
 } from '@/domain/supportOffers.ts';
 import type { PurchaseKind, SupportStore } from '@/domain/supportPurchase.ts';
 import { formatPrice } from '@/i18n/format';
@@ -41,7 +43,7 @@ export type SupportScreenProps = {
   onRestore: () => Promise<RestoreResult>;
   onReload: () => void;
   /** After the server confirmed a purchase: the thank-you screen. */
-  onDone: (done: PurchaseDone, offer: SupportOffer) => void;
+  onDone: (done: PurchaseDone, offer: SupportOffer, change: PlanChange | null) => void;
   onOpenLink: (url: string) => void;
   termsUrl: string | undefined;
   privacyUrl: string | undefined;
@@ -49,6 +51,12 @@ export type SupportScreenProps = {
 };
 
 const SMALL_MONTHLY: readonly number[] = MONTHLY_AMOUNTS;
+
+const CHANGE_NOTES = {
+  next_payment: 'support.changeNote',
+  now_refund: 'support.changeNoteUpgrade',
+  next_renewal: 'support.changeNoteDowngrade',
+} as const;
 
 /**
  * D92, the support screen (docs/sketches/support/screens/Support*.png): monthly or once, the
@@ -87,13 +95,22 @@ export function SupportScreen(props: SupportScreenProps) {
         })
       : 'buy';
 
+  // A plan change in this store: when the new amount starts (D92).
+  const changeOf = (to: number): PlanChange | null =>
+    planHere !== null &&
+    monthlyAction({ status: info.status, plan: info.plan, phoneStore: store, amount: to }) ===
+      'change'
+      ? planChange(store, planHere, to)
+      : null;
+
   const buy = async (chosen: SupportOffer) => {
+    const change = chosen.kind === 'monthly' ? changeOf(chosen.amount) : null;
     setConfirm(null);
     setMessage(null);
     setBusy('buy');
     const result = await props.onBuy(chosen);
     setBusy(null);
-    if (result.ok) props.onDone(result.value, chosen);
+    if (result.ok) props.onDone(result.value, chosen, change);
     else setMessage({ kind: 'purchase', error: result.error });
   };
   const restore = async () => {
@@ -138,7 +155,9 @@ export function SupportScreen(props: SupportScreenProps) {
           {kind === 'once'
             ? t('support.oncePayNote', { price: offer.price, store: storeName })
             : action === 'change'
-              ? t('support.changeNote')
+              ? t(CHANGE_NOTES[planChange(store, planHere ?? 0, offer.amount)], {
+                  store: storeName,
+                })
               : t('support.renewNote', { price: offer.price, store: storeName })}
         </Text>
       </View>

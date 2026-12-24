@@ -10,6 +10,7 @@ import {
   ONCE_AMOUNTS,
   shortPrice,
   storeForPlatform,
+  planChange,
 } from './supportOffers.ts';
 
 describe('support offers (D92)', () => {
@@ -80,5 +81,22 @@ describe('support offers (D92)', () => {
     expect(monthlyAction({ ...base, phoneStore: 'apple', status: 'active', plan })).toBe(
       'other_store',
     );
+  });
+});
+
+describe('plan change timing (D92)', () => {
+  test('D92: Google: a new amount, higher or lower, starts at the next payment', () => {
+    expect(planChange('google', 3, 10)).toBe('next_payment');
+    expect(planChange('google', 10, 3)).toBe('next_payment');
+  });
+
+  test('D92: Apple: a higher amount starts now, with a refund for the unused part', () => {
+    expect(planChange('apple', 3, 5)).toBe('now_refund');
+    expect(planChange('apple', 10, 500)).toBe('now_refund');
+  });
+
+  test('D92: Apple: a lower amount starts at the next renewal', () => {
+    expect(planChange('apple', 5, 3)).toBe('next_renewal');
+    expect(planChange('apple', 500, 1)).toBe('next_renewal');
   });
 });

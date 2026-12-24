@@ -177,6 +177,62 @@ describe('support screen (D92)', () => {
     expect(screen.getByRole('button', { name: 'Change to $5 a month' })).toBeTruthy();
   });
 
+  it('D92: Google plan change: the new amount starts at the next payment', async () => {
+    const props = await open({}, 'active', 'google');
+    await fireEvent.press(radio('$5'));
+    expect(
+      screen.getByText('Your new amount starts at your next payment. You never pay for two plans.'),
+    ).toBeTruthy();
+    await fireEvent.press(radio('$1'));
+    expect(
+      screen.getByText('Your new amount starts at your next payment. You never pay for two plans.'),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Change to $1 a month' }));
+    expect(props.onDone).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ amount: 1 }),
+      'next_payment',
+    );
+  });
+
+  it('D92: Apple higher amount: starts now, with a refund for the unused part', async () => {
+    const props = await open({ store: 'apple' }, 'active', 'apple');
+    await fireEvent.press(radio('$5'));
+    expect(
+      screen.getByText(
+        'Your new amount starts today, and you get a refund from the App Store for the unused part of this month. You never pay for two plans.',
+      ),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Change to $5 a month' }));
+    expect(props.onDone).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ amount: 5 }),
+      'now_refund',
+    );
+  });
+
+  it('D92: Apple lower amount: starts at the next renewal', async () => {
+    const props = await open({ store: 'apple' }, 'active', 'apple');
+    await fireEvent.press(radio('$1'));
+    expect(
+      screen.getByText(
+        'Your new amount starts when your plan renews. You never pay for two plans.',
+      ),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Change to $1 a month' }));
+    expect(props.onDone).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ amount: 1 }),
+      'next_renewal',
+    );
+  });
+
+  it('D92: a first monthly plan is not a plan change', async () => {
+    const props = await open();
+    await fireEvent.press(screen.getByRole('button', { name: 'Support with $3 a month' }));
+    expect(props.onDone).toHaveBeenCalledWith(expect.anything(), expect.anything(), null);
+  });
+
   it('D92: long store prices still show in full', async () => {
     await open({ offers: { state: 'ready', ...fakeOffers('long') } });
     expect(radio('AMD 1,170')).toBeTruthy();

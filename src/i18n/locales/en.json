@@ -784,6 +784,10 @@
     "thanksPlanChanged": "Your plan is now {{price}} a month.",
     "seeLamps": "See my lamps",
     "backToLearning": "Back to learning",
-    "badgeSaveFailed": "Your badge setting couldn’t be saved. Please try again."
+    "badgeSaveFailed": "Your badge setting couldn’t be saved. Please try again.",
+    "changeNoteUpgrade": "Your new amount starts today, and you get a refund from {{store}} for the unused part of this month. You never pay for two plans.",
+    "changeNoteDowngrade": "Your new amount starts when your plan renews. You never pay for two plans.",
+    "thanksPlanNextPayment": "Your new amount, {{price}} a month, starts at your next payment.",
+    "thanksPlanNextRenewal": "Your plan changes to {{price}} a month when it renews."
   }
 }

@@ -169,6 +169,24 @@ describe('support screens (D92)', () => {
     expect(screen.queryByRole('button', { name: 'See my lamps' })).toBeNull();
   });
 
+  it.each([
+    ['next_payment', 'Your new amount, $5.00 a month, starts at your next payment.'],
+    ['now_refund', 'Your plan is now $5.00 a month.'],
+    ['next_renewal', 'Your plan changes to $5.00 a month when it renews.'],
+  ])('D92: after a plan change (%s) the thank-you says when it starts', async (when, text) => {
+    useSupportFlagOverride.setState({ override: true, storeOverride: true });
+    await renderRouter(routes, { initialUrl: `/support/thanks?kind=monthly&changed=${when}&to=5` });
+    expect(await screen.findByText(text)).toBeTruthy();
+  });
+
+  it('D92: a plan change link with an amount or timing we do not sell says only thank you', async () => {
+    useSupportFlagOverride.setState({ override: true, storeOverride: true });
+    await renderRouter(routes, { initialUrl: '/support/thanks?kind=monthly&changed=soon&to=7' });
+    expect(
+      await screen.findByText('You’re helping Bible Steps stay free for everyone.'),
+    ).toBeTruthy();
+  });
+
   it('D92: a lamp in the link that this account has not collected is not shown', async () => {
     useSupportFlagOverride.setState({ override: true, storeOverride: true });
     await renderRouter(routes, { initialUrl: '/support/thanks?kind=monthly&lamp=olive' });
