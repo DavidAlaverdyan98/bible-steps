@@ -328,3 +328,8 @@ mark an item `[x]` with its commit hash once fixed.
   status 404 (from `404.html`). Both usually work (Apple fetches through its CDN; browsers show the
   page), but check with Apple's and Google's validators after O10. *Fix if needed:* host the
   site on Cloudflare Pages or Netlify, which allow headers and rewrites. *(Task 4.4, Dec 15, 2026)*
+- [ ] **The D4 streak timing test fails on a busy PC** (`src/domain/streak.test.ts`, "D4: replaying
+  2,000 days takes under 5 ms") — in `npm run verify` it measured 10.6 ms three times in a row while
+  other apps used the CPU; alone it passes, and the next full run passed. *Fix:* run it in its own
+  Jest project with one worker, or measure CPU time instead of wall time; keep the 5 ms limit.
+  *(Support phone-test fixes, Dec 24, 2026)*

@@ -55,13 +55,13 @@ describe('support screen (D92)', () => {
     await i18n.changeLanguage('en');
   });
 
-  it('D92: monthly shows 1, 3, 5, 10 with 3 chosen; More amounts adds 50 to 500', async () => {
+  it('D92: monthly shows every amount, 1 to 500, at once with 3 chosen', async () => {
     await open();
-    for (const label of ['$1', '$3', '$5', '$10']) expect(radio(label)).toBeTruthy();
-    expect(screen.queryByRole('radio', { name: '$50' })).toBeNull();
+    for (const label of ['$1', '$3', '$5', '$10', '$50', '$100', '$300', '$500']) {
+      expect(radio(label)).toBeTruthy();
+    }
     expect(checked('$3')).toBe(true);
-    await fireEvent.press(screen.getByRole('button', { name: 'More amounts' }));
-    for (const label of ['$50', '$100', '$300', '$500']) expect(radio(label)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /amounts/ })).toBeNull();
   });
 
   it('D92: once shows 10 to 999.99 with 30 chosen and says nothing renews', async () => {
@@ -98,7 +98,6 @@ describe('support screen (D92)', () => {
 
   it('D92: 50 and above asks once more; "Choose another amount" pays nothing', async () => {
     const props = await open();
-    await fireEvent.press(screen.getByRole('button', { name: 'More amounts' }));
     await fireEvent.press(radio('$50'));
     await fireEvent.press(screen.getByRole('button', { name: 'Support with $50 a month' }));
     expect(props.onBuy).not.toHaveBeenCalled();
@@ -147,8 +146,8 @@ describe('support screen (D92)', () => {
 
   it('D92: terms, privacy policy and Restore purchases are there', async () => {
     const props = await open();
-    await fireEvent.press(screen.getByRole('button', { name: 'Terms of use' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Privacy policy' }));
+    await fireEvent.press(screen.getByRole('link', { name: 'Terms of use' }));
+    await fireEvent.press(screen.getByRole('link', { name: 'Privacy policy' }));
     expect(props.onOpenLink).toHaveBeenCalledWith('https://example.com/terms');
     expect(props.onOpenLink).toHaveBeenCalledWith('https://example.com/privacy');
     await fireEvent.press(screen.getByRole('button', { name: 'Restore purchases' }));

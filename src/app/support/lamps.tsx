@@ -2,6 +2,7 @@ import { Redirect, router } from 'expo-router';
 
 import { accountDeps } from '@/features/account/appAccount';
 import { saveBadgeVisible } from '@/features/support/badgeSetting';
+import { openManagePage } from '@/features/support/manageLink';
 import { MyLampsScreen } from '@/features/support/MyLampsScreen';
 import {
   chooseLamp,
@@ -27,6 +28,7 @@ export default function MyLampsRoute() {
         if (saved) supportSource.setBadgeVisible(visible);
         return saved;
       }}
+      onManage={() => (info.plan ? openManagePage(info.plan.store) : Promise.resolve(false))}
       onBack={() => router.back()}
     />
   );

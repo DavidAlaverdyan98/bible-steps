@@ -4,7 +4,6 @@ import {
   DEFAULT_AMOUNT,
   monthlyAction,
   MONTHLY_AMOUNTS,
-  MORE_MONTHLY_AMOUNTS,
   needsConfirmation,
   offerRef,
   ONCE_AMOUNTS,
@@ -14,9 +13,8 @@ import {
 } from './supportOffers.ts';
 
 describe('support offers (D92)', () => {
-  test('D92: monthly 1, 3, 5, 10 (3 chosen), more 50–500; once 10–999.99 (30 chosen)', () => {
-    expect(MONTHLY_AMOUNTS).toEqual([1, 3, 5, 10]);
-    expect(MORE_MONTHLY_AMOUNTS).toEqual([50, 100, 300, 500]);
+  test('D92: monthly 1 to 500 (3 chosen); once 10 to 999.99 (30 chosen), all shown at once', () => {
+    expect(MONTHLY_AMOUNTS).toEqual([1, 3, 5, 10, 50, 100, 300, 500]);
     expect(ONCE_AMOUNTS).toEqual([10, 30, 50, 100, 500, 999.99]);
     expect(DEFAULT_AMOUNT).toEqual({ monthly: 3, once: 30 });
   });

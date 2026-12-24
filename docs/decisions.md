@@ -855,9 +855,13 @@ shop, coins and paid lessons stay ruled out.
   - Both stores paid at once: both records are kept, one lamp a month, nothing is cancelled by us;
     `verify-support` returns `otherStores` so the app can stop someone paying twice.
 - Support screens (Dec 24, 2026, David; `/support`, `/support/thanks`, rules in
-  `src/domain/supportOffers.ts`): monthly 1, 3, 5, 10 (3 chosen), "More amounts" adds 50, 100,
-  300, 500; once 10, 30, 50, 100, 500, 999.99 (30 chosen). The button names the amount; 50 and above
-  asks once more. Prices are the store's own text (the tiles drop a zero fraction). The words about
+  `src/domain/supportOffers.ts`): every amount shows at once, with no "More amounts": monthly 1,
+  3, 5, 10, 50, 100, 300, 500 in two rows of four (3 chosen); once 10, 30, 50, 100, 500, 999.99 in
+  two rows of three (30 chosen). Where a price wouldn't fit whole (narrow phone, large text, long
+  local prices) the tiles use fewer columns; a price is never cut. The button names the amount; 50
+  and above asks once more. "Manage or cancel" opens the subscriptions page of the store the plan
+  was bought in as a web link (https://play.google.com/store/account/subscriptions or
+  https://apps.apple.com/account/subscriptions), and says so if it can't open. Prices are the store's own text (the tiles drop a zero fraction). The words about
   cancelling name only this phone's store. Support already running through the other store shows
   the plan and where to manage it, with no monthly buy button; in this store another amount changes
   the plan. The thank-you shows only what the support data says (never text from the link). The

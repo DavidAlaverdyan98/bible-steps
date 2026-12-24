@@ -6,7 +6,6 @@ import { daysUntil, isActiveSupporter } from '@/domain/support.ts';
 import { formatLongDate, formatPrice } from '@/i18n/format';
 import { today } from '@/lib/clock';
 import { useContentLanguage } from '@/state/selectors';
-import { Button } from '@/ui/Button';
 import { lampStyle, type LampStyleId } from '@/ui/hero/lampStyles';
 import { IconButton } from '@/ui/IconButton';
 import { ListItem } from '@/ui/ListItem';
@@ -14,6 +13,7 @@ import { SceneCard } from '@/ui/SceneCard';
 import { Screen } from '@/ui/Screen';
 import { SupporterBadge } from '@/ui/SupporterBadge';
 import { Text } from '@/ui/Text';
+import { TextLink } from '@/ui/TextLink';
 import { useRoadColors } from '@/ui/theme';
 import { spacing } from '@/ui/tokens';
 
@@ -27,6 +27,8 @@ export type MyLampsScreenProps = {
   onChoose: (lamp: LampStyleId) => void;
   /** Saves "Show my badge to others" on the server; false if it couldn't (the switch goes back). */
   onBadgeVisible: (visible: boolean) => Promise<boolean>;
+  /** "Manage or cancel": the plan's store subscriptions page; false if it couldn't open. */
+  onManage: () => Promise<boolean>;
   onBack: () => void;
 };
 
@@ -44,6 +46,7 @@ export function MyLampsScreen({
   inUse,
   onChoose,
   onBadgeVisible,
+  onManage,
   onBack,
 }: MyLampsScreenProps) {
   const { t } = useTranslation();
@@ -55,6 +58,11 @@ export function MyLampsScreen({
   // The switch moves at once; if saving fails it goes back and says so.
   const [pendingBadge, setPendingBadge] = useState<boolean | null>(null);
   const [badgeFailed, setBadgeFailed] = useState(false);
+  const [manageFailed, setManageFailed] = useState(false);
+  const manage = async () => {
+    setManageFailed(false);
+    setManageFailed(!(await onManage()));
+  };
   const changeBadge = async (visible: boolean) => {
     setPendingBadge(visible);
     setBadgeFailed(false);
@@ -146,8 +154,17 @@ export function MyLampsScreen({
               </Text>
             </View>
           ) : null}
-          {/* Step 4f opens the store's subscription page here. */}
-          <Button label={t('support.manage')} variant="ghost" onPress={() => undefined} />
+          <TextLink label={t('support.manage')} onPress={() => void manage()} />
+          {manageFailed ? (
+            <Text
+              accessibilityRole="alert"
+              accessibilityLiveRegion="polite"
+              color="errorText"
+              align="center"
+            >
+              {t('support.manageFailed')}
+            </Text>
+          ) : null}
         </>
       ) : null}
     </Screen>

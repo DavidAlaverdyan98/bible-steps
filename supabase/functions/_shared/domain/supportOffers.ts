@@ -16,9 +16,8 @@ import {
  * only pick products; the price shown is always the store's own text.
  */
 
-/** Monthly amounts shown first; "More amounts" adds the larger ones. */
-export const MONTHLY_AMOUNTS = [1, 3, 5, 10] as const;
-export const MORE_MONTHLY_AMOUNTS = [50, 100, 300, 500] as const;
+/** Every amount is shown at once: monthly in two rows of four, once in two rows of three. */
+export const MONTHLY_AMOUNTS = [1, 3, 5, 10, 50, 100, 300, 500] as const;
 export const ONCE_AMOUNTS = [10, 30, 50, 100, 500, 999.99] as const;
 /** The amount chosen when the screen opens. */
 export const DEFAULT_AMOUNT: Record<PurchaseKind, number> = { monthly: 3, once: 30 };
@@ -31,7 +30,7 @@ export function needsConfirmation(amount: number): boolean {
 
 /** Every amount of one kind, in screen order. */
 export function amountsFor(kind: PurchaseKind): readonly number[] {
-  return kind === 'monthly' ? [...MONTHLY_AMOUNTS, ...MORE_MONTHLY_AMOUNTS] : ONCE_AMOUNTS;
+  return kind === 'monthly' ? MONTHLY_AMOUNTS : ONCE_AMOUNTS;
 }
 
 /** A store product for one amount. Google names the subscription and its base plan apart. */
