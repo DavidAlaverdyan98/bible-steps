@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 
 import type { ChallengeSummary } from '@/api/challengesApi';
+import { counted } from '@/domain/pace.ts';
 import { useProgress } from '@/state/progress';
 
 import { useChallenges, withPreview } from './challengesFlow';
@@ -10,7 +11,8 @@ export function useShownChallenges(): ChallengeSummary[] {
   const challenges = useChallenges((s) => s.challenges);
   const results = useProgress((s) => s.results);
   return useMemo(() => {
-    const pending = results.filter((r) => r.sync === 'pending');
+    // D71: not those the server will find too fast or over the hourly limit.
+    const pending = counted(results).filter((r) => r.sync === 'pending');
     return challenges.map((c) => withPreview(c, pending));
   }, [challenges, results]);
 }

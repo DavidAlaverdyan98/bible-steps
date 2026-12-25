@@ -155,11 +155,12 @@ no "network is back" trigger (D62): after going online, pull down on Home or tap
 |---|---|---|
 | `rejected`, `future_clock`; official streak unchanged; phone back to the official numbers | [ ] | [ ] |
 
-### 5. A lesson finished faster than 15 seconds per exercise → progress only, flagged
+### 5. A lesson finished faster than 5 seconds per exercise → progress only, flagged
 
 1. Note today's minutes on Home.
-2. Android: lesson 5 again, as fast as you can: under 105 seconds for its seven exercises (the time
-   starts at the intro's Start button). iPhone: a repeat of lesson 1 or 2, under 90 seconds.
+2. Android: lesson 5 again, as fast as you can: under 35 seconds for its seven exercises (the time
+   starts at the intro's Start button). iPhone: a repeat of lesson 1 or 2, under 30 seconds.
+   Complete says "It was very quick…" and shows no minutes or new streak day (D93).
 3. Q1: `progress_only` with flag `too_fast`, `minutes` 0. Today's minutes on Home go back to what
    they were. Android: lesson 5 is done ("You've finished every lesson for now").
 

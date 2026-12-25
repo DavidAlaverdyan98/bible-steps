@@ -112,7 +112,8 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
 
     await t.step('R30, D11: too fast is progress only, flagged, and still unlocks', async () => {
       const u = await newUser();
-      const res = await ok(await sync(u.token, body([result(1, { seconds: 30 })])));
+      // 6 exercises: 30 seconds at least (5 s each); 29 is just under.
+      const res = await ok(await sync(u.token, body([result(1, { seconds: 29 })])));
       assertEquals(
         res.verdicts.map((v) => [v.status, v.flags, v.minutes]),
         [['progress_only', ['too_fast'], 0]],
@@ -123,6 +124,16 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
         (await rows(u.id)).map((r) => r.flags),
         [['too_fast']],
       );
+    });
+
+    await t.step('R30, D10: exactly 5 seconds per exercise is accepted', async () => {
+      const u = await newUser();
+      const res = await ok(await sync(u.token, body([result(1, { seconds: 30 })])));
+      assertEquals(
+        res.verdicts.map((v) => [v.status, v.flags, v.minutes]),
+        [['accepted', [], 4]],
+      );
+      assertEquals(res.state.streak.current, 1);
     });
 
     await t.step(

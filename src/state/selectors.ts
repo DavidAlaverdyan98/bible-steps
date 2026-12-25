@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { env } from '@/config/env';
 import { getLessons, type LessonEntry } from '@/content/loader';
 import { dailyTotals, dayRecords, goalFor, goalMet, minutesByCourse } from '@/domain/dailyGoal.ts';
+import { counted, forecast, type PhoneFlag } from '@/domain/pace.ts';
 import { computeStreak, type StreakState } from '@/domain/streak.ts';
 import { visibleTo } from '@/domain/ownership.ts';
 import {
@@ -44,7 +45,9 @@ export function minutesOn(
   snapshot: OfficialState | null,
   date: LocalDate,
 ): number {
-  return snapshot ? previewMinutes(snapshot, results, date) : (dailyTotals(results).get(date) ?? 0);
+  return snapshot
+    ? previewMinutes(snapshot, results, date)
+    : (dailyTotals(counted(results)).get(date) ?? 0);
 }
 
 /** D2, R29: a fresh reply defines today even when the phone clock or zone differs. */
@@ -73,7 +76,7 @@ export function useTodayMinutes(): number {
 export function useTodayByCourse(): ReadonlyMap<string, number> {
   const today = useProgressDay();
   const results = usePreviewResults();
-  return useMemo(() => minutesByCourse(results, today), [results, today]);
+  return useMemo(() => minutesByCourse(counted(results), today), [results, today]);
 }
 
 /** R10: today's goal is met (the goal that applies today, D1). */
@@ -172,6 +175,23 @@ export function useFirstDay(): boolean {
 /** Signed in with consent: results are sent (R27). */
 function useSyncing(): boolean {
   return useAccount((s) => s.userId !== null && s.consent === 'none');
+}
+
+const NONE: readonly PhoneFlag[] = [];
+
+/**
+ * R30, D11, D71: why a result adds no minutes or streak day: the server's flags once it judged it
+ * `progress_only`, or the phone's forecast while it is unsent (`too_fast`, `rate_limit`). Empty
+ * when it counts (or is gone).
+ */
+export function useNotCounted(clientResultId: string): readonly string[] {
+  const results = useMyResults();
+  return useMemo(() => {
+    const r = results.find((x) => x.clientResultId === clientResultId);
+    if (!r || r.sync === 'accepted') return NONE;
+    if (r.sync === 'progress_only' || r.sync === 'rejected') return r.flags ?? NONE;
+    return forecast(results).get(r) ?? NONE;
+  }, [results, clientResultId]);
 }
 
 /** D61: what Complete says about a result; null when not signed in or the result is gone. */

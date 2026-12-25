@@ -4,13 +4,12 @@
 import {
   FUTURE_CLOCK_TOLERANCE_MINUTES,
   LATE_WINDOW_HOURS,
-  LESSON_SECONDS_PER_EXERCISE,
   MAX_LESSONS_PER_HOUR,
   MAX_PRACTICE_PER_HOUR,
   PRACTICE_ITEMS_PER_MINUTE,
   PRACTICE_MAX_ITEMS,
-  PRACTICE_SECONDS_PER_ITEM,
 } from './config.ts';
+import { minSeconds as leastSeconds } from './pace.ts';
 import { err, ok, type Result } from './result.ts';
 import { localDateFor, type LocalDate } from './time.ts';
 import { lessonStates } from './unlock.ts';
@@ -155,9 +154,11 @@ export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Ve
 
   // Progress only: completion counts, minutes don't (D10–D12).
   const lesson = lessonCheck?.kind === 'unlocked' ? lessonCheck.lesson : null;
-  const minSeconds = lesson
-    ? LESSON_SECONDS_PER_EXERCISE * lesson.exerciseCount
-    : PRACTICE_SECONDS_PER_ITEM * result.exerciseCount;
+  // R30, D10: the same rule the phone's preview uses; a lesson's count is the catalog's.
+  const minSeconds = leastSeconds(
+    result.kind,
+    lesson ? lesson.exerciseCount : result.exerciseCount,
+  );
   const perHour = isLesson ? MAX_LESSONS_PER_HOUR : MAX_PRACTICE_PER_HOUR;
   const inLastHour = ctx.recentAccepted.filter((r) => {
     const t = Date.parse(r.finishedAt);

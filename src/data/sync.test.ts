@@ -1,6 +1,7 @@
 import { fakeSyncServer } from '@/api/testing';
 import { summary } from '@/api/testingChallenges';
 import { memoryKeyValue } from '@/data/keyValue';
+import { tooFast } from '@/domain/pace.ts';
 import { doneLessonIds, previewStreak } from '@/domain/preview.ts';
 import { localDate } from '@/domain/time.ts';
 import { ok } from '@/lib/result';
@@ -197,7 +198,8 @@ describe('sync engine', () => {
     await engine.syncNow(); // the app-open call: nothing done yet
     finish('a', { estMinutes: 10 });
     expect(streakNow()).toBe(1); // the preview counts the unsent lesson
-    // The server finds it too fast (D11: progress only, no minutes).
+    // The server doesn't count it for a reason the phone can't see, e.g. the hourly limit with
+    // another phone's lessons (D11: progress only, no minutes).
     fake.control.decide = () => 'progress_only';
     await engine.syncNow();
     expect(streakNow()).toBe(0);
@@ -206,6 +208,40 @@ describe('sync engine', () => {
     await engine.syncNow();
     expect(streakNow()).toBe(12);
   });
+
+  it.each([
+    ['just under the limit', 29, 0],
+    ['exactly at the limit', 30, 1],
+  ])(
+    'R30, D71: a lesson %s keeps the same streak after a sync and a goal change',
+    async (_name, seconds, streak) => {
+      const { stores, fake, engine, finish, syncOf } = await setup();
+      const streakNow = () => {
+        const snapshot = stores.server.getState().snapshot;
+        if (!snapshot) throw new Error('no snapshot');
+        const s = previewStreak(snapshot, stores.progress.getState().results, TODAY);
+        return s.ok ? s.value.current : -1;
+      };
+      // The fake server judges with the same rule as the real one (6 exercises: 30 seconds).
+      fake.control.decide = (r) => (tooFast(r) ? 'progress_only' : 'accepted');
+      await engine.syncNow(); // the app-open call: nothing done yet
+      const finishedAt = '2027-01-11T08:04:00.000Z';
+      finish('a', {
+        finishedAt,
+        startedAt: new Date(Date.parse(finishedAt) - seconds * 1000).toISOString(),
+      });
+      const seen = [streakNow()];
+      await engine.syncNow();
+      expect(syncOf('a')).toBe(streak === 0 ? 'progress_only' : 'accepted');
+      seen.push(streakNow());
+      // A profile change: the goal goes to 15 minutes, and the next reply carries it.
+      fake.control.goal = 15;
+      await engine.syncNow();
+      expect(stores.server.getState().snapshot?.dailyGoal).toBe(15);
+      seen.push(streakNow());
+      expect(seen).toEqual([streak, streak, streak]);
+    },
+  );
 
   it('R29: a reply that never comes times out as offline and is retried', async () => {
     const { stores, fake, clock, engine, finish, syncOf } = await setup();
@@ -439,7 +475,10 @@ describe('challenges in the sync reply (D78)', () => {
         });
         const reply = await orig(request);
         return reply.ok
-          ? ok({ ...reply.value, state: { ...reply.value.state, challenges: [summary({ id: 'ch-1' })] } })
+          ? ok({
+              ...reply.value,
+              state: { ...reply.value.state, challenges: [summary({ id: 'ch-1' })] },
+            })
           : reply;
       };
     });

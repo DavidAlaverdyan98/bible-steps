@@ -25,7 +25,7 @@ export const TIME_ZONE_CHANGE_MIN_HOURS = 24;
    data (R33). */
 
 /** R30, D10: a lesson takes at least this many seconds per distinct exercise. */
-export const LESSON_SECONDS_PER_EXERCISE = 15;
+export const LESSON_SECONDS_PER_EXERCISE = 5;
 /** D10: a Practice session takes at least this many seconds per item. */
 export const PRACTICE_SECONDS_PER_ITEM = 5;
 /** R30, D10: at most this many accepted lessons in the hour before a result. */

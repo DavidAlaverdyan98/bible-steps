@@ -28,11 +28,12 @@ jest.mock('@/config/env', () => ({
 }));
 
 let n = 0;
-/** A lesson finished at `finishedAt` (UTC), on its Yerevan date. */
+/** A lesson finished at `finishedAt` (UTC), on its Yerevan date, after 4 minutes of work. */
 function finished(finishedAt: string, localDate: string, lessonId = 'sb-1-01', estMinutes = 4) {
   n += 1;
   return fakeResult({
     clientResultId: `id-${n}`,
+    startedAt: new Date(Date.parse(finishedAt) - 4 * 60_000).toISOString(),
     finishedAt,
     localDate: d(localDate),
     lessonId,

@@ -6,6 +6,24 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **A lesson synced more than 48 hours late loses its streak day without a word** (Dec 25,
+  2026, fair minimum lesson time). `src/domain/serverChecks.ts` (`late`, D12) marks it
+  `progress_only`; the phone counted it while offline (it can't know when the next sync comes), so
+  the streak drops at that sync and nothing says why. Needs David's choice: a quiet note on Me →
+  Sync status like D61's ("1 lesson was saved too late for the streak"), or count late days for
+  the streak (changes R31). *(Fair minimum lesson time, Dec 25, 2026)*
+- [ ] **No note when a lesson is over the hourly limit** (`src/features/lesson/LessonComplete.tsx`).
+  The 11th lesson in an hour now shows no minutes and no new streak day (D93), but no explanation.
+  *Fix:* a short note like the too-quick one, once David gives the en and hy text.
+  *(Fair minimum lesson time, Dec 25, 2026)*
+- [ ] **A catalog change ahead of the phone's lessons can lock a result** (`checkLesson` in
+  `src/domain/serverChecks.ts`, unlock rule in `src/domain/unlock.ts`). A lesson is unlocked up to
+  one past the furthest one finished. If `catalog:publish` inserts a lesson at a user's current
+  place before their phone has that content, the lesson the phone offers is two past on the
+  server: `rejected` as `locked`, removed from the phone with its streak day, and only Me → Sync
+  status says "1 lesson couldn't be saved" (D61). *Fix:* add lessons only at the end of a course,
+  or ship the content to phones before publishing the catalog. *(Fair minimum lesson time, Dec 25, 2026)*
+
 - [ ] **D4 timing test flakes under full-suite load** (Dec 19, 2026, review of night-day-me).
   `src/domain/streak.test.ts:241` ("replaying 2,000 days takes under 5 ms") measured 11.7 ms
   during one full `npm run verify` on David's PC and passes alone. A flaky check can block verify.

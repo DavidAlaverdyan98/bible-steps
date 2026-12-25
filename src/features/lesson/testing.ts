@@ -1,6 +1,7 @@
 import type { LessonEntry } from '@/content/loader';
 import { fakeLesson } from '@/content/fixtures';
 import { LessonSchema } from '@/content/schema';
+import { setClockForTests } from '@/lib/clock';
 import { createMoments } from '@/lib/moments';
 
 /* Test helpers for the lesson player. Made-up text only, never Scripture. */
@@ -131,4 +132,23 @@ export function fiveTypeEntry(): LessonEntry {
   return fakeEntry({
     lesson: LessonSchema.parse(fakeLesson({ exercises: fiveTypeExercises('fc-1-01') })),
   });
+}
+
+let ahead = 0;
+
+/**
+ * R30, D10: the time a person really spends. Tests play a lesson in milliseconds, which the server
+ * (and the phone's preview) treat as too fast; this moves the test clock on by `seconds`. Call
+ * `resetTestClock` after the test.
+ */
+export function takeTime(seconds = 60): void {
+  ahead += seconds * 1000;
+  const shift = ahead;
+  setClockForTests({ now: () => new Date(Date.now() + shift) });
+}
+
+/** Puts the phone's clock back after `takeTime`. */
+export function resetTestClock(): void {
+  ahead = 0;
+  setClockForTests(null);
 }

@@ -1,4 +1,5 @@
 import { DEFAULT_GOAL } from './config.ts';
+import { counted, type Forecastable } from './pace.ts';
 import type { DayRecord } from './streak.ts';
 import { compareLocalDate, type LocalDate } from './time.ts';
 import type { SessionResult } from './types.ts';
@@ -30,19 +31,15 @@ export function goalMet(minutes: number, goal: number): boolean {
   return minutes >= goal;
 }
 
-/** A result that never counts for the streak: the server didn't accept it (D11, D71). */
-function notAccepted(r: Partial<Pick<SessionResult, 'sync'>>): boolean {
-  return r.sync === 'progress_only' || r.sync === 'rejected';
-}
-
 /**
  * R10, D71: one record per day with a finished lesson or Practice, oldest first, for the phone's
- * own streak (no account yet). The daily goal plays no part.
+ * own streak (no account yet). The daily goal plays no part. Only results the server counts (or
+ * will count): not those it didn't accept, nor unsent ones it will find too fast (R30, D11).
  */
 export function dayRecords(
-  results: readonly (Pick<SessionResult, 'localDate'> & Partial<Pick<SessionResult, 'sync'>>)[],
+  results: readonly (Pick<SessionResult, 'localDate'> & Forecastable)[],
 ): DayRecord[] {
-  const dates = new Set(results.filter((r) => !notAccepted(r)).map((r) => r.localDate));
+  const dates = new Set(counted(results).map((r) => r.localDate));
   return [...dates].sort(compareLocalDate).map((date) => ({ date, studied: true }));
 }
 

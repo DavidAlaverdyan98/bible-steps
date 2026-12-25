@@ -109,6 +109,42 @@ describe('preview: the official snapshot plus what is not sent yet (R29, D60)', 
     expect(s.current).toBe(6);
   });
 
+  describe('R30, D10, D71: a lesson the server will find too fast', () => {
+    /** An unsent 6-exercise lesson on the 20th that took `seconds` (the limit is 30). */
+    const timed = (seconds: number, sync: SessionResult['sync'] = 'pending') => {
+      const finishedAt = '2027-01-20T10:00:00.000Z';
+      return {
+        ...r('2027-01-20', 4, sync),
+        kind: 'lesson' as const,
+        exerciseCount: 6,
+        finishedAt,
+        startedAt: new Date(Date.parse(finishedAt) - seconds * 1000).toISOString(),
+      };
+    };
+    const on = d('2027-01-20');
+
+    it('R30, D71: just under the limit adds no minutes, streak day or studied day', () => {
+      expect(previewMinutes(official(), [timed(29.999)], on)).toBe(0);
+      expect(streakOf(official(), [timed(29.999)], on).current).toBe(6);
+      expect(studiedOn(official(), [timed(29.999)], on)).toBe(false);
+      expect(studiedOn(null, [timed(29.999, 'local')], on)).toBe(false);
+    });
+
+    it('R30, D71: exactly at the limit counts as usual', () => {
+      expect(previewMinutes(official(), [timed(30)], on)).toBe(4);
+      expect(streakOf(official(), [timed(30)], on).current).toBe(7);
+      expect(studiedOn(official(), [timed(30)], on)).toBe(true);
+    });
+
+    it('R29, D71: the streak stays the same once the server judges it', () => {
+      // Before the sync the preview already leaves the quick lesson out…
+      const before = streakOf(official(), [timed(20)], on).current;
+      // …and after it the server's progress_only verdict changes nothing.
+      const after = streakOf(official(), [timed(20, 'progress_only')], on).current;
+      expect([before, after]).toEqual([6, 6]);
+    });
+  });
+
   it('D60: a phone clock behind the server shows the official streak', () => {
     expect(streakOf(official(), [r('2027-01-19', 20)], d('2027-01-19')).current).toBe(6);
   });

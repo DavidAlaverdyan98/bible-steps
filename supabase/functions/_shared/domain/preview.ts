@@ -3,6 +3,7 @@
 
 import { KEEP_SYNCED_DAYS } from './config.ts';
 import { dailyTotals, dayRecords } from './dailyGoal.ts';
+import { counted, type Forecastable } from './pace.ts';
 import { ok, type Result } from './result.ts';
 import { computeStreak, type DayRecord, type StreakError, type StreakState } from './streak.ts';
 import { addDays, compareLocalDate, localDateFor, type LocalDate } from './time.ts';
@@ -30,7 +31,14 @@ export type OfficialState = {
   courses: readonly { courseId: string; completedLessonIds: readonly string[] }[];
 };
 
-type Unsent = Pick<SessionResult, 'localDate' | 'estMinutes' | 'sync'>;
+type Unsent = Pick<SessionResult, 'localDate' | 'estMinutes' | 'sync'> & Forecastable;
+
+/** D71: the unsent results the server will (probably) count; judged ones are in the snapshot. */
+function countedUnsent<T extends Forecastable & Pick<SessionResult, 'sync'>>(
+  results: readonly T[],
+): T[] {
+  return counted(results).filter(isUnsent);
+}
 
 /** Not yet judged by the server: saved on the phone (`local`) or waiting to be sent. */
 export function isUnsent(r: Pick<SessionResult, 'sync'>): boolean {
@@ -59,7 +67,7 @@ export function previewResult(
 }
 
 function unsentTotals(results: readonly Unsent[]): ReadonlyMap<LocalDate, number> {
-  return dailyTotals(results.filter(isUnsent));
+  return dailyTotals(countedUnsent(results));
 }
 
 /** R8, R29: a day's minutes: the official ones plus the unsent results of that day. */
@@ -88,18 +96,17 @@ export function previewStreak(
   const t0 = official.today;
   const { current, longest } = official.streak;
   const t0Day = official.days.find((x) => x.date === t0);
-  const counted = t0Day ? t0Day.sessions > 0 : (official.todayMinutes ?? 0) > 0;
-  const lastStudied = counted
+  const t0Counted = t0Day ? t0Day.sessions > 0 : (official.todayMinutes ?? 0) > 0;
+  const lastStudied = t0Counted
     ? t0
     : (official.days.filter((x) => x.sessions > 0).at(-1)?.date ?? null);
   if (compareLocalDate(today, t0) < 0) {
     // The phone's clock is behind the server's: nothing to add.
     return ok({ current, longest, lastStreakDate: lastStudied });
   }
-  const after = counted ? t0 : addDays(t0, -1);
+  const after = t0Counted ? t0 : addDays(t0, -1);
   const unsent = new Set(
-    results
-      .filter(isUnsent)
+    countedUnsent(results)
       .map((r) => r.localDate)
       .filter((x) => compareLocalDate(x, after) > 0),
   );
@@ -123,11 +130,11 @@ export function previewStreak(
  */
 export function studiedOn(
   official: Pick<OfficialState, 'days'> | null,
-  results: readonly Pick<SessionResult, 'localDate' | 'sync'>[],
+  results: readonly (Pick<SessionResult, 'localDate' | 'sync'> & Forecastable)[],
   date: LocalDate,
 ): boolean {
   if ((official?.days.find((x) => x.date === date)?.sessions ?? 0) > 0) return true;
-  const mine = official ? results.filter(isUnsent) : results;
+  const mine = official ? countedUnsent(results) : results;
   return dayRecords(mine).some((x) => x.date === date);
 }
 

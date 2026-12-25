@@ -85,6 +85,20 @@ describe('daily goal', () => {
     ];
     expect(dayRecords(results)).toEqual([{ date: '2027-01-14', studied: true }]);
   });
+
+  it('R30, D71: a lesson saved without an account that was too fast adds no streak day', () => {
+    const lesson = (date: string, seconds: number) => ({
+      ...r(date, 4),
+      sync: 'local' as const,
+      kind: 'lesson' as const,
+      exerciseCount: 6,
+      startedAt: `${date}T10:00:00.000Z`,
+      finishedAt: new Date(Date.parse(`${date}T10:00:00.000Z`) + seconds * 1000).toISOString(),
+    });
+    expect(dayRecords([lesson('2027-01-12', 29), lesson('2027-01-13', 30)])).toEqual([
+      { date: '2027-01-13', studied: true },
+    ]);
+  });
 });
 
 describe('dailyActivity (the server, Step 2)', () => {

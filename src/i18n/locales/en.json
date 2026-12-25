@@ -221,6 +221,7 @@
     "localSaveFailed": "We couldn’t save on this phone. Try again before closing the app.",
     "retrySave": "Try again",
     "saveLater": "Will save when you're online",
+    "tooQuick": "Lesson finished! It was very quick, so it doesn't count for today's streak. Take a little more time with the next one.",
     "fillGap": "Fill the gap",
     "gap": "blank",
     "sentence": "Sentence: {{text}}",

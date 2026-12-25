@@ -181,7 +181,7 @@ is finished, and reschedule every time the app opens.
 | ID | Rule | Step |
 |---|---|---|
 | R29 | Only the server writes the official daily totals, streaks and challenge points; the phone shows a preview and corrects itself from the server. | 2 |
-| R30 | The server accepts a finished lesson only if it is unlocked for that user, took at least 15 seconds per exercise, and the user finished no more than 10 lessons in the past hour. | 2 |
+| R30 | The server accepts a finished lesson only if it is unlocked for that user, took at least 5 seconds per exercise, and the user finished no more than 10 lessons in the past hour. | 2 |
 | R31 | Results recorded offline are accepted up to 48 hours later; older ones add progress but not streak days or challenge points. | 2 |
 | R32 | The saved time zone can change at most once a day. | 2 |
 | R33 | Unusual patterns are flagged for the developer to review, not blocked automatically. The numbers in R30 and R31 are starting values, kept in one config module so beta data can tune them. | 2 |
