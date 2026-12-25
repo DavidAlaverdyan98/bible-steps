@@ -49,3 +49,6 @@ coverage/
 # GOOGLE_SERVICES_JSON. The FCM service-account key never goes in this folder.
 google-services.json
 GoogleService-Info.plist
+
+# verify caches (TypeScript, Jest); CI keeps them between runs
+.cache/

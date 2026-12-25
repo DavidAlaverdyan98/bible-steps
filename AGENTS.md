@@ -63,9 +63,13 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
 2. **Plan**: files to add or change, tests to write, open questions. Wait for David's "OK" unless he
    told you to go ahead (auto run, see START-HERE.md).
 3. **Tests first** for anything in `src/domain/`. Then build in small steps.
-4. **Verify**: `npm run verify` must pass (from Task 1.1 on). Fix failures. Never weaken, skip or
-   delete a test; no `@ts-ignore`, no `eslint-disable`, no `any`. Run it again just before you
-   report, and show only its summary lines.
+4. **Verify**: run `npm run verify:quick` before each commit; it checks what changed. Run the full
+   `npm run verify` at the end of a task, before a merge into main, and always when payments, the
+   database, sign-in, sync or `src/domain/` changed; it must pass (from Task 1.1 on). If something
+   fails, re-run only what failed (the step, or `npm test -- <file>`) until it passes, then run
+   the full check once. Never repeat a full run when no file changed. Never weaken, skip or delete
+   a test; no `@ts-ignore`, no `eslint-disable`, no `any`. Show only the summary lines (the
+   times table).
 5. **Review ★ tasks**: for a task marked ★ in a step file, have the change reviewed with fresh eyes
    (a separate review pass that hasn't seen your reasoning) against the task's "Done when" list
    before you report, and fix every blocker it finds.
@@ -120,7 +124,8 @@ guessing from memory.
 |---|---|
 | `npx expo start --dev-client` | Run the app in its development build (from Step 2; Step 1 used Expo Go) |
 | `npm run start:local` | Run the development build against the local Supabase over Wi-Fi (D81) |
-| `npm run verify` | typecheck + lint + tests + content check; must pass before every report |
+| `npm run verify` | The full check: typecheck + lint + every test with coverage + content, strings and domain checks, each timed; CI runs it on every push |
+| `npm run verify:quick` | Daily check of what changed: incremental typecheck, lint and related tests of the changed files, the other checks only if their files changed (`-- --since=<ref>` for committed work) |
 | `npm test -- <pattern>` | Run matching tests |
 | `npm run validate:content` | Check lessons against docs/content-format.md |
 | `npm run check:strings` | Check the hy and en UI strings (missing, TODO-HY, plurals, number formats) |

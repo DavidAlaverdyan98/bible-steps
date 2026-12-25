@@ -10,7 +10,7 @@ import { flameHeight } from '@/ui/hero/flame';
 import { resetHeroFlameMemory } from '@/ui/hero/HeroStreak';
 
 import { LessonPlayer } from '../lesson/LessonPlayer';
-import { fakeEntry, quietMoments } from '../lesson/testing';
+import { fakeEntry, quietMoments, resetTestClock, takeTime } from '../lesson/testing';
 import { HeroStreakBridge } from './HeroStreakBridge';
 
 jest.mock('expo-crypto', () => ({
@@ -42,6 +42,8 @@ describe('the streak moment on the Complete screen (D36)', () => {
     });
   });
 
+  afterEach(() => resetTestClock());
+
   it('D36: finishing a lesson that adds a streak day grows the flame from the old size', async () => {
     await render(
       <HeroStreakBridge>
@@ -55,6 +57,7 @@ describe('the streak moment on the Complete screen (D36)', () => {
     );
     expect(screen.getByTestId(flameId(0, 0), hidden)).toBeOnTheScreen(); // the intro's hero
     await fireEvent.press(screen.getByRole('button', { name: 'Start' }));
+    takeTime(); // a real pace (R30): the lesson adds a streak day
     for (const text of ['Beta', 'True', 'Red', 'False', 'Three']) await answer(text);
 
     expect(screen.getByLabelText('Streak: 1 day')).toBeOnTheScreen();

@@ -120,6 +120,26 @@ Deno.test({ name: 'update-profile', ...opts }, async (t) => {
       },
     );
 
+    await t.step(
+      'R30, D71: a lesson just under and exactly at the limit keep their streak after a sync and a profile change',
+      async () => {
+        // 6 exercises: 30 seconds at least. [seconds, streak the first sync gives]
+        for (const [seconds, streak] of [
+          [29, 0],
+          [30, 1],
+        ] as const) {
+          const u = await newUser();
+          const first = await ok(await sync(u.token, body([result(1, { seconds })])));
+          assertEquals(first.verdicts[0]?.status, streak === 0 ? 'progress_only' : 'accepted');
+          const seen = [first.state.streak.current];
+          seen.push((await ok(await sync(u.token, body([])))).state.streak.current);
+          await profileOf(await update(u.token, { dailyGoal: 5, username: `pace_${seconds}` }));
+          seen.push((await ok(await sync(u.token, body([])))).state.streak.current);
+          assertEquals(seen, [streak, streak, streak]);
+        }
+      },
+    );
+
     await t.step('D1: sending the same goal again writes no row', async () => {
       const u = await newUser();
       await ok(await sync(u.token, body([])));

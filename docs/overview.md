@@ -115,7 +115,7 @@ Agents write the code, David decides and runs everything that touches the cloud,
 
 **Agents and tools.** Claude Code (main builder) and optionally Codex or Google Antigravity, run in Cursor’s terminal or through T3 Code. This chat is for planning, reviews, designs and Armenian checks.
 
-**Rules agents never break.** Never open `.env.local` or `.env.server.local`; never push, deploy, run cloud migrations or publish builds or updates (they give David the commands); no new native packages without asking; one commit per item with tests; `npm run verify` before every commit.
+**Rules agents never break.** Never open `.env.local` or `.env.server.local`; never push, deploy, run cloud migrations or publish builds or updates (they give David the commands); no new native packages without asking; one commit per item with tests; `npm run verify:quick` before every commit and the full `npm run verify` at the end of a task (AGENTS.md, step 4).
 
 **Branches.**
 

@@ -62,7 +62,7 @@ Deno.test({ name: 'challenge points', ...opts }, async (t) => {
           // Repeating it: no point (R39, D9).
           result(2, { minutesAgo: 50 }),
           // Too fast: progress_only, no point (D11).
-          result(3, { minutesAgo: 40, seconds: 30 }),
+          result(3, { minutesAgo: 40, seconds: 29 }),
           // Practice: 6 items count, 5 don't (D78).
           practice(items(6)),
           practice(items(5)),
@@ -189,7 +189,10 @@ Deno.test({ name: 'challenge points', ...opts }, async (t) => {
         );
         if (!outcome.ok) throw new Error(outcome.code);
         const reply = outcome.response;
-        assertEquals(reply.verdicts.map((v) => v.status), ['accepted']);
+        assertEquals(
+          reply.verdicts.map((v) => v.status),
+          ['accepted'],
+        );
         assertEquals(reply.state.todayMinutes > 0, true);
         assertEquals('challenges' in reply.state, false);
         // The recount was undone with its savepoint; the result itself was saved.

@@ -12,7 +12,7 @@ import { SheetHost } from '@/ui/SheetHost';
 
 import { choiceOf, isChoice } from '../exercises/choice';
 import { LessonPlayer, LessonUnavailable } from './LessonPlayer';
-import { allText, fakeEntry, quietMoments } from './testing';
+import { allText, fakeEntry, quietMoments, resetTestClock, takeTime } from './testing';
 
 jest.mock('expo-crypto', () => ({
   randomUUID: () => jest.requireActual<typeof import('node:crypto')>('node:crypto').randomUUID(),
@@ -51,6 +51,7 @@ describe('LessonPlayer', () => {
     useSettings.setState(DEFAULT_SETTINGS);
     useAccount.setState({ ...SIGNED_OUT });
   });
+  afterEach(() => resetTestClock());
 
   it.each([
     ['Beta', 'Continue'],
@@ -101,6 +102,7 @@ describe('LessonPlayer', () => {
     await answerWith('False');
     await answerWith('Three');
     expect(screen.getByText('Fake prompt one?')).toBeOnTheScreen(); // back at the end
+    takeTime(); // a real pace (R30): the result counts
     await pick('Beta');
     await press('Check');
     expect(screen.getByText('Correct!')).toBeOnTheScreen();
@@ -173,6 +175,7 @@ describe('LessonPlayer', () => {
         <LessonPlayer entry={fakeEntry()} onExit={jest.fn()} random={() => 0} moments={tracked} />,
       );
       await press('Start');
+      takeTime(); // a real pace (R30): the result counts
       for (const text of ['Beta', 'True', 'Red', 'False', 'Three']) await answerWith(text);
     };
 
@@ -198,6 +201,29 @@ describe('LessonPlayer', () => {
       played.filter((s) => s === 'streak' || s === 'goalMet' || s === 'lessonComplete'),
     ).toEqual(['goalMet']);
     expect(screen.getByText('Goal met. See you tomorrow!')).toBeOnTheScreen();
+  });
+
+  it('R30, D71: a lesson played too quickly plays no streak celebration and says why', async () => {
+    const played: string[] = [];
+    const tracked = createMoments({
+      haptics: { selection: () => {}, success: () => {}, warning: () => {}, light: () => {} },
+      sounds: { play: (name) => played.push(name) },
+      soundEnabled: () => true,
+      random: () => 0,
+      later: () => {},
+    });
+    await render(
+      <LessonPlayer entry={fakeEntry()} onExit={jest.fn()} random={() => 0} moments={tracked} />,
+    );
+    await press('Start');
+    // No takeTime: 5 exercises in a few milliseconds, under the 25 seconds needed.
+    for (const text of ['Beta', 'True', 'Red', 'False', 'Three']) await answerWith(text);
+    expect(played.filter((s) => s === 'streak' || s === 'goalMet')).toEqual([]);
+    expect(screen.getByText(/It was very quick, so it doesn't count/)).toBeOnTheScreen();
+    expect(screen.getByLabelText('Streak: 0 days')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('+4 minutes')).toBeNull();
+    // Still finished: the result is saved and unlocks the next lesson.
+    expect(useProgress.getState().results).toHaveLength(1);
   });
 
   it('D31: leaving mid-lesson asks first and saves nothing', async () => {

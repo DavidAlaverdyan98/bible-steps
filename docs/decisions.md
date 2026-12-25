@@ -50,7 +50,7 @@ Removed with R12: no grace days are earned or held.
 - **Only accepted results.** On the server a day counts only with an `accepted` result. A
   `progress_only` result (too fast, over the hourly limit, `too_long`, or older than 48 hours, D11,
   D12, R31) and a `rejected` one add no streak day. The phone's preview counts unsent results and
-  skips those the server didn't accept.
+  skips those the server didn't accept, or won't (too fast or over the hourly limit, D93).
 - **A missed day ends it.** A day with nothing finished sets the streak to 0. There are no grace
   days: none are earned, held or used, and the hero's flame has no "dimmer" look (D36).
 - **Travel still protects (R13).** A protected date (D3, D50) is still not a missed day, at most
@@ -83,9 +83,9 @@ earliest due date. If the goal is already met, a Practice session has 6 items.
 Allowed from the lesson path. A repeat adds minutes to today's total (it is real study) but adds no
 challenge points (R39) and changes no unlocks. It still has to pass the R30 checks to count.
 
-**D10 — The R30 checks, exactly** · `DEFAULT`
+**D10 — The R30 checks, exactly** · `DEFAULT` (duration changed Dec 25, 2026, David: 15 s → 5 s, D93)
 - *Unlocked:* the lesson's position is at or before the user's current position in that course (D16).
-- *Duration:* `finished_at − started_at ≥ 15 s × exerciseCount`, where exerciseCount is the number of
+- *Duration:* `finished_at − started_at ≥ 5 s × exerciseCount`, where exerciseCount is the number of
   distinct exercises in the lesson (repeats at the end don't count).
 - *Rate:* at most 10 accepted lesson results with `finished_at` in the 60 minutes before this one.
 - *Practice:* at least 5 s per item, at most 10 accepted Practice sessions per hour, and at most 30
@@ -897,6 +897,20 @@ shop, coins and paid lessons stay ruled out.
   new amount starts at the next payment. Apple: a higher amount starts now, with a refund for the
   unused part of the current month; a lower amount starts at the next renewal. The screen note
   and the thank-you both say this.
+
+**D93 — A fair minimum lesson time, and a preview that never takes a day back (R30, D10, D11, D71)** · `CONFIRMED` (Dec 25, 2026, David)
+Beta testers' real lessons were marked `too_fast` (6 exercises in 59 s and 81 s, 7 in 64 s): the
+phone showed a new streak day, then the sync set it back to 0. So:
+- The minimum is 5 seconds per distinct exercise (`LESSON_SECONDS_PER_EXERCISE`); Practice stays
+  at 5 seconds per item. The rule is `minSeconds` in `src/domain/pace.ts`, used by the server's
+  check and by the phone.
+- The phone's preview (minutes, streak, the week's lamps, today's reminder, challenge points and
+  the Complete moments) leaves out an unsent result the server will not count: too fast, or over
+  the hourly limit counting this phone's accepted and unsent results (`forecast` in
+  `src/domain/pace.ts`). Once judged, the server's verdict wins.
+- Complete shows no "+N minutes" for such a result. A lesson that was too fast also says, kindly:
+  "Lesson finished! It was very quick, so it doesn't count for today's streak. Take a little more
+  time with the next one." It still counts as finished and unlocks the next lesson (D11).
 
 ## Open decisions for David
 

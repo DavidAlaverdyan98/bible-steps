@@ -177,9 +177,9 @@ describe('judgeResult', () => {
     expect(judge(lesson('sb-1-05', -10)).flags).toEqual(['future_clock', 'locked']);
   });
 
-  it('R30, D10, D11: under 15 seconds per exercise is progress only and flagged', () => {
-    // The catalog says 6 exercises: at least 90 seconds. The phone's count is ignored.
-    expect(judge({ ...lesson('sb-1-01', 10, 89), exerciseCount: 1 })).toEqual({
+  it('R30, D10, D11: just under 5 seconds per exercise is progress only and flagged', () => {
+    // The catalog says 6 exercises: at least 30 seconds. The phone's count is ignored.
+    expect(judge({ ...lesson('sb-1-01', 10, 29.999), exerciseCount: 1 })).toEqual({
       status: 'progress_only',
       flags: ['too_fast'],
       localDate: '2027-01-20',
@@ -189,8 +189,13 @@ describe('judgeResult', () => {
     });
   });
 
-  it('R30, D10: exactly 15 seconds per exercise is enough', () => {
-    expect(judge(lesson('sb-1-01', 10, 90)).status).toBe('accepted');
+  it('R30, D10: exactly 5 seconds per exercise is enough', () => {
+    expect(judge(lesson('sb-1-01', 10, 30)).status).toBe('accepted');
+  });
+
+  it('R30, D10: the lessons from the beta report (6 exercises in 59 s and 81 s) are accepted', () => {
+    expect(judge(lesson('sb-1-01', 10, 59)).status).toBe('accepted');
+    expect(judge(lesson('sb-1-01', 10, 81)).status).toBe('accepted');
   });
 
   it('R30, D10: an 11th accepted lesson within the hour is progress only and flagged', () => {
@@ -247,7 +252,7 @@ describe('judgeResult', () => {
   });
 
   it('D11: too fast and late together are progress only with both flags', () => {
-    expect(judge(lesson('sb-1-01', 49 * 60, 30)).flags).toEqual(['too_fast', 'late']);
+    expect(judge(lesson('sb-1-01', 49 * 60, 29)).flags).toEqual(['too_fast', 'late']);
   });
 
   it('D9, R39: a repeat counts its minutes but no challenge points', () => {
@@ -459,7 +464,7 @@ describe('R33: flagged for review, not blocked', () => {
   it('R33: unusual patterns keep their progress and are flagged, not rejected', () => {
     const recent = Array.from({ length: 10 }, (_, i) => accepted('lesson', 15 + i * 4));
     const unusual = [
-      judge(lesson('sb-1-01', 10, 30)), // too fast
+      judge(lesson('sb-1-01', 10, 29)), // too fast
       judge(lesson('sb-1-01'), ctx({ recentAccepted: recent })), // rate limit
       judge(lesson('sb-1-01', 60 * 49)), // late
       judge(practice(31, 10, 600)), // too long
@@ -472,7 +477,7 @@ describe('R33: flagged for review, not blocked', () => {
 
   it('R33: the R30 and R31 numbers are the starting values in the config module', () => {
     expect([LESSON_SECONDS_PER_EXERCISE, MAX_LESSONS_PER_HOUR, LATE_WINDOW_HOURS]).toEqual([
-      15, 10, 48,
+      5, 10, 48,
     ]);
     expect(PRACTICE_MAX_ITEMS).toBe(30);
   });

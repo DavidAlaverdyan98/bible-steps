@@ -4,7 +4,13 @@ import { StyleSheet, View } from 'react-native';
 
 import type { SessionResult } from '@/domain/types.ts';
 import type { MomentResult } from '@/lib/moments';
-import { useSaveState, useStreak, useTodayGoal, useTodayMinutes } from '@/state/selectors';
+import {
+  useNotCounted,
+  useSaveState,
+  useStreak,
+  useTodayGoal,
+  useTodayMinutes,
+} from '@/state/selectors';
 import { Card } from '@/ui/Card';
 import { Confetti } from '@/ui/Confetti';
 import { CountUp } from '@/ui/CountUp';
@@ -54,6 +60,11 @@ export function LessonComplete({
   const streak = useStreak();
   const save = useSaveState(result.clientResultId);
   const met = minutes >= goal;
+  // R30, D11, D71: a result the server won't count shows no minutes earned, and a lesson finished
+  // too quickly says so kindly. It is still finished: it unlocks the next lesson.
+  const notCounted = useNotCounted(result.clientResultId);
+  const counts = notCounted.length === 0;
+  const tooQuick = result.kind === 'lesson' && notCounted.includes('too_fast');
 
   return (
     <>
@@ -64,19 +75,26 @@ export function LessonComplete({
         title={t(
           result.kind === 'practice' ? 'lesson.practiceCompleteTitle' : 'lesson.completeTitle',
         )}
-        line={moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
+        line={counts && moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
         onRequestClose={onContinue}
         primary={{ label: t('common.continue'), onPress: onContinue }}
       >
         <LocalSaveWarning />
         <View style={styles.center}>
-          <CountUp
-            to={result.estMinutes}
-            format={(count) => t('lesson.plusMinutes', { count })}
-            variant="display"
-            color="primaryText"
-            align="center"
-          />
+          {counts ? (
+            <CountUp
+              to={result.estMinutes}
+              format={(count) => t('lesson.plusMinutes', { count })}
+              variant="display"
+              color="primaryText"
+              align="center"
+            />
+          ) : null}
+          {tooQuick ? (
+            <Text align="center" accessibilityLiveRegion="polite">
+              {t('lesson.tooQuick')}
+            </Text>
+          ) : null}
           {summary ? (
             <Text variant="heading" align="center">
               {summary}

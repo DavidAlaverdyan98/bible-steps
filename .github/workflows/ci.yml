@@ -1,5 +1,6 @@
 name: CI
 
+# The full check on every push to any branch, and on pull requests.
 on: [push, pull_request]
 
 jobs:
@@ -12,4 +13,14 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
+      # TypeScript's incremental cache, Jest's transform cache and ESLint's cache: they only speed
+      # the check up; a stale cache is checked and rebuilt, never trusted.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .cache
+            .expo/cache/eslint
+          key: verify-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            verify-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
       - run: npm run verify
