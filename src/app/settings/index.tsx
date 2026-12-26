@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { env } from '@/config/env';
 import { accountDeps, syncAccount } from '@/features/account/appAccount';
+import { AllLevelsSwitch } from '@/features/dev/allLevels';
 import { DevProgressPanel } from '@/features/dev/DevProgressPanel';
 import { SpeedPanel } from '@/features/dev/SpeedPanel';
 import { SettingsScreen } from '@/features/me/SettingsScreen';
@@ -46,6 +47,7 @@ export default function SettingsRoute() {
                   variant="secondary"
                   onPress={() => router.push('/dev/lamps')}
                 />
+                <AllLevelsSwitch />
                 <DevProgressPanel />
               </>
             ) : null}

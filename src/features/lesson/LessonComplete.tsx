@@ -11,6 +11,7 @@ import {
   useTodayGoal,
   useTodayMinutes,
 } from '@/state/selectors';
+import { Badge } from '@/ui/Badge';
 import { Card } from '@/ui/Card';
 import { Confetti } from '@/ui/Confetti';
 import { CountUp } from '@/ui/CountUp';
@@ -40,6 +41,8 @@ export type LessonCompleteProps = {
   reflection?: string;
   /** Practice: "4 items strengthened" (S15). */
   summary?: string;
+  /** D95: the lesson played in test mode; nothing was saved or earned. */
+  testMode?: boolean;
   onContinue: () => void;
 };
 
@@ -51,6 +54,7 @@ export function LessonComplete({
   fromStreak,
   reflection,
   summary,
+  testMode = false,
   onContinue,
 }: LessonCompleteProps) {
   const { t } = useTranslation();
@@ -63,7 +67,7 @@ export function LessonComplete({
   // R30, D11, D71: a result the server won't count shows no minutes earned, and a lesson finished
   // too quickly says so kindly. It is still finished: it unlocks the next lesson.
   const notCounted = useNotCounted(result.clientResultId);
-  const counts = notCounted.length === 0;
+  const counts = notCounted.length === 0 && !testMode;
   const tooQuick = result.kind === 'lesson' && notCounted.includes('too_fast');
 
   return (
@@ -81,6 +85,12 @@ export function LessonComplete({
       >
         <LocalSaveWarning />
         <View style={styles.center}>
+          {testMode ? (
+            <>
+              <Badge label={t('ui.badge.testMode')} tone="info" />
+              <Text align="center">{t('lesson.testModeNothingSaved')}</Text>
+            </>
+          ) : null}
           {counts ? (
             <CountUp
               to={result.estMinutes}
@@ -139,7 +149,7 @@ export function LessonComplete({
         ) : null}
       </HeroSheet>
       <Confetti burstKey={moment.confetti ? 1 : 0} courseId={courseColorId(result.courseId)} />
-      <ReminderOffer result={result} />
+      {testMode ? null : <ReminderOffer result={result} />}
     </>
   );
 }

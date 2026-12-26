@@ -15,10 +15,16 @@ import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { sizes, spacing } from '@/ui/tokens';
 
-export type LessonIntroProps = { entry: LessonEntry; onStart: () => void; onClose: () => void };
+export type LessonIntroProps = {
+  entry: LessonEntry;
+  /** D95: a locked lesson opened with "Show all levels" on; it saves nothing. */
+  testMode?: boolean;
+  onStart: () => void;
+  onClose: () => void;
+};
 
 /** S06: what the lesson is about, the link to read the passage, and Start. Never a reference (R14). */
-export function LessonIntro({ entry, onStart, onClose }: LessonIntroProps) {
+export function LessonIntro({ entry, testMode = false, onStart, onClose }: LessonIntroProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { lesson, isDraft, isFallbackLanguage } = entry;
@@ -35,6 +41,7 @@ export function LessonIntro({ entry, onStart, onClose }: LessonIntroProps) {
       <IconButton icon="close" label={t('lesson.closeLesson')} onPress={onClose} />
       <View style={styles.badgeRow}>
         <View style={styles.badges}>
+          {testMode ? <Badge label={t('ui.badge.testMode')} tone="info" /> : null}
           {isDraft ? <Badge label={t('ui.badge.draft')} /> : null}
           {isFallbackLanguage ? <Badge label={t('ui.badge.notTranslated')} tone="info" /> : null}
         </View>

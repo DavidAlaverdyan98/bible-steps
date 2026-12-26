@@ -28,7 +28,8 @@
     "badge": {
       "draft": "Draft",
       "notTranslated": "Not translated yet",
-      "locked": "Locked"
+      "locked": "Locked",
+      "testMode": "Test mode"
     }
   },
   "hero": {
@@ -191,7 +192,9 @@
     "supportRestoreRestored": "Restored",
     "supportRestoreNothing": "Nothing",
     "supportRestoreOffline": "Offline",
-    "supportRestoreFailed": "Failed"
+    "supportRestoreFailed": "Failed",
+    "showAllLevels": "Show all levels",
+    "showAllLevelsHint": "See every level of every course. Locked lessons open in test mode: finishing one saves nothing."
   },
   "lesson": {
     "completeTitle": "Lesson complete",
@@ -241,7 +244,8 @@
     "rightPlace": "right place",
     "wrongPlace": "wrong place",
     "orderEmpty": "Tap the events in the right order.",
-    "gotIt": "Got it"
+    "gotIt": "Got it",
+    "testModeNothingSaved": "Nothing was saved, and nothing counts for today."
   },
   "onboarding": {
     "hello": "Hi! Let's learn the Bible together, a few minutes a day.",

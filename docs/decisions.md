@@ -280,6 +280,20 @@ lamps or purchases:
   A result of an old lesson that was still unsent when the new build arrived is refused by the
   server as an unknown lesson (D11): open the old build online and let it sync first.
 
+**D95 — "Show all levels": a development-build switch to check every lesson (R4, S05, D69)** · `CONFIRMED` (Dec 26, 2026, David)
+The road shows only the current level (S05), so checking 500 lessons would mean playing through
+them. Development builds get a switch for that; everyone else keeps the road as designed:
+- **Where.** Me → Settings, with the other development tools (D87). Off at every start, never
+  saved. Only a development build (`__DEV__`) on the development channel shows it.
+- **Never in other builds.** `src/features/dev/allLevels.tsx` is swapped by Metro for an empty
+  twin on every channel but development (as D69, D81), and `check:release-bundle` fails if its
+  marker appears in a preview or production bundle.
+- **On.** Every level of every downloaded course shows on the road, in the app language. Locked
+  lessons open from their stone in **test mode**: a "Test mode" badge on the intro and the Complete
+  screen, and finishing saves no result, so no progress, minutes, streak, Practice items,
+  challenge points, level reveal or sync. Unlocked lessons play and save as normal.
+- **Off.** The road is exactly the designed one.
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`

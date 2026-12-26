@@ -3,6 +3,8 @@ const {
   DEV_BUNDLE_EMPTY,
   LOCAL_AUTH,
   LOCAL_AUTH_EMPTY,
+  ALL_LEVELS,
+  ALL_LEVELS_EMPTY,
   bundlesTestCourse,
   guardTestCourse,
 } = require('./metro-dev-content');
@@ -16,7 +18,9 @@ const context = {
         ? DEV_BUNDLE
         : moduleName === './localTestAccounts'
           ? LOCAL_AUTH
-          : OTHER,
+          : moduleName === './allLevels'
+            ? ALL_LEVELS
+            : OTHER,
   }),
 };
 const resolveWith = (channel, mod = './generated/devBundled') =>
@@ -49,6 +53,19 @@ describe('D69, D81: dev-only modules in Metro bundles', () => {
       });
     },
   );
+
+  it('D95: only the development channel bundles the "Show all levels" switch', () => {
+    expect(resolveWith('development', './allLevels')).toEqual({
+      type: 'sourceFile',
+      filePath: ALL_LEVELS,
+    });
+    for (const channel of ['preview', 'production', undefined]) {
+      expect(resolveWith(channel, './allLevels')).toEqual({
+        type: 'sourceFile',
+        filePath: ALL_LEVELS_EMPTY,
+      });
+    }
+  });
 
   it('D69: every other module resolves as usual', () => {
     const resolve = guardTestCourse(() => 'production');

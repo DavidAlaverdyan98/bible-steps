@@ -3,6 +3,7 @@ import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { Course } from '@/content/schema';
+import { useShowAllLevels } from '@/features/dev/allLevels';
 import type { Lang } from '@/domain/types.ts';
 import { usePacks } from '@/state/packs';
 import type { LessonWithState } from '@/state/selectors';
@@ -65,14 +66,15 @@ export function CoursePath({
   onOpen,
 }: CoursePathProps) {
   const known = usePacks((s) => s.known);
+  const showAll = useShowAllLevels();
   const roadColors = useRoadColors();
   const { fontScale, width: screenWidth } = useWindowDimensions();
   const [measured, setMeasured] = useState(0);
   const width = measured || Math.min(screenWidth, sizes.contentMaxWidth);
   const height = Math.ceil(roadSizes.row * Math.max(1, Math.min(fontScale, maxFontSizeMultiplier)));
   const allRows = useMemo(
-    () => (course ? roadRows(course, lang, lessons, known, width, height) : []),
-    [course, lang, lessons, known, width, height],
+    () => (course ? roadRows(course, lang, lessons, known, width, height, showAll) : []),
+    [course, lang, lessons, known, width, height, showAll],
   );
   const { rows, rising, revealing, animate } = useRevealRows(course?.id, allRows);
   const list = useRef<FlatList<RoadRow>>(null);

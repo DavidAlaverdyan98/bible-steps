@@ -28,7 +28,8 @@
     "badge": {
       "draft": "Սևագիր",
       "notTranslated": "Դեռ թարգմանված չէ",
-      "locked": "Փակ է"
+      "locked": "Փակ է",
+      "testMode": "Փորձնական ռեժիմ"
     }
   },
   "hero": {
@@ -191,7 +192,9 @@
     "supportRestoreRestored": "Վերականգնված",
     "supportRestoreNothing": "Ոչինչ",
     "supportRestoreOffline": "Անցանց",
-    "supportRestoreFailed": "Ձախողված"
+    "supportRestoreFailed": "Ձախողված",
+    "showAllLevels": "Ցույց տալ բոլոր մակարդակները",
+    "showAllLevelsHint": "Տեսեք բոլոր դասընթացների բոլոր մակարդակները։ Փակ դասերը բացվում են փորձնական ռեժիմում՝ դրանք ավարտելիս ոչինչ չի պահվում։"
   },
   "lesson": {
     "completeTitle": "Դասն ավարտված է",
@@ -241,7 +244,8 @@
     "rightPlace": "ճիշտ տեղում է",
     "wrongPlace": "սխալ տեղում է",
     "orderEmpty": "Հպեք իրադարձություններին ճիշտ հերթականությամբ։",
-    "gotIt": "Հասկացա"
+    "gotIt": "Հասկացա",
+    "testModeNothingSaved": "Ոչինչ չի պահվել, և ոչինչ չի հաշվվում այսօրվա համար։"
   },
   "onboarding": {
     "hello": "Բարև։ Եկե՛ք միասին սովորենք Աստվածաշունչը՝ օրական մի քանի րոպե։",

@@ -1,5 +1,5 @@
-// D69, D81: keeps the test course and dev-only local test accounts out of every bundle except the
-// development channel's. metro.config.js uses this; scripts/metro-dev-content.test.js checks it.
+// D69, D81, D95: keeps the test course, dev-only local test accounts and the "Show all levels"
+// switch out of every bundle except the development channel's. metro.config.js uses this; scripts/metro-dev-content.test.js checks it.
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
@@ -7,10 +7,13 @@ const DEV_BUNDLE = path.join(ROOT, 'src/content/generated/devBundled.ts');
 const DEV_BUNDLE_EMPTY = path.join(ROOT, 'src/content/generated/devBundled.empty.ts');
 const LOCAL_AUTH = path.join(ROOT, 'src/features/account/localTestAccounts.ts');
 const LOCAL_AUTH_EMPTY = path.join(ROOT, 'src/features/account/localTestAccounts.empty.ts');
+const ALL_LEVELS = path.join(ROOT, 'src/features/dev/allLevels.tsx');
+const ALL_LEVELS_EMPTY = path.join(ROOT, 'src/features/dev/allLevels.empty.tsx');
 
 const DEV_ONLY_SWAPS = [
   [DEV_BUNDLE, DEV_BUNDLE_EMPTY],
   [LOCAL_AUTH, LOCAL_AUTH_EMPTY],
+  [ALL_LEVELS, ALL_LEVELS_EMPTY],
 ];
 
 function samePath(a, b) {
@@ -47,6 +50,8 @@ module.exports = {
   DEV_BUNDLE_EMPTY,
   LOCAL_AUTH,
   LOCAL_AUTH_EMPTY,
+  ALL_LEVELS,
+  ALL_LEVELS_EMPTY,
   bundlesTestCourse,
   guardTestCourse,
 };

@@ -10,6 +10,8 @@ import { fakeResult } from '@/state/testing';
 
 import { SheetHost } from '@/ui/SheetHost';
 
+import { useRoadReveal } from '../home/useRoadReveal';
+
 import { LessonPlayer, LessonUnavailable } from './LessonPlayer';
 import { allText, answerRight, fakeEntry, quietMoments, resetTestClock, takeTime } from './testing';
 
@@ -222,6 +224,38 @@ describe('LessonPlayer', () => {
     expect(screen.getByLabelText('Streak: 0 days')).toBeOnTheScreen();
     expect(screen.queryByLabelText('+4 minutes')).toBeNull();
     // Still finished: the result is saved and unlocks the next lesson.
+    expect(useProgress.getState().results).toHaveLength(1);
+  });
+
+  it('D95: a lesson in test mode is labelled and saves nothing, however it is played', async () => {
+    useRoadReveal.setState({ pending: null });
+    takeTime();
+    await render(
+      <LessonPlayer
+        entry={fakeEntry()}
+        testMode
+        onExit={jest.fn()}
+        random={() => 0}
+        moments={quietMoments}
+      />,
+    );
+    expect(screen.getByText('Test mode')).toBeOnTheScreen();
+    await press('Start');
+    for (const text of ['Beta', 'True', 'Red', 'False', 'Three']) await answerWith(text);
+    expect(screen.getByText('Nothing was saved, and nothing counts for today.')).toBeOnTheScreen();
+    expect(screen.getByText('Test mode')).toBeOnTheScreen();
+    expect(screen.queryByLabelText(/^\+\d+ minutes?$/)).toBeNull();
+    // No result: no progress, minutes, streak, Practice items, challenge points or sync.
+    expect(useProgress.getState().results).toEqual([]);
+    expect(useRoadReveal.getState().pending).toBeNull();
+  });
+
+  it('D95: the same lesson outside test mode saves its result as usual', async () => {
+    takeTime();
+    await play();
+    expect(screen.queryByText('Test mode')).toBeNull();
+    await press('Start');
+    for (const text of ['Beta', 'True', 'Red', 'False', 'Three']) await answerWith(text);
     expect(useProgress.getState().results).toHaveLength(1);
   });
 
