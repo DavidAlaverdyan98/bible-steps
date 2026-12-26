@@ -1,0 +1,94 @@
+{
+  "id": "db-11-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 11,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Ten words of freedom",
+  "passageLabel": "The Ten Commandments in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 20,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "The commandments begin with a sentence that is not a command: I am the Lord who brought you out of slavery. God gives them to people who are already free, so that they can stay free. The first ones protect the relationship with God, and the others protect the neighbour.",
+  "exercises": [
+    {
+      "id": "db-11-01-e21",
+      "type": "true_false",
+      "statement": "The opening sentence speaks of God's rescue and not of the people's duty.",
+      "answer": true,
+      "explain": "Whoever forgets this sentence will misread all the others."
+    },
+    {
+      "id": "db-11-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Why does the text say that Israel should rest on the seventh day?",
+      "options": [
+        "It was too hot to work",
+        "The animals were tired",
+        "God rested after creation",
+        "The king ordered it"
+      ],
+      "answer": 2,
+      "explain": "In Deuteronomy a second reason is given: you were slaves yourselves."
+    },
+    {
+      "id": "db-11-01-e23",
+      "type": "fill_gap",
+      "text": "I am the Lord your God, who brought you out of the house of ___.",
+      "options": [
+        "stone",
+        "slavery",
+        "prayer"
+      ],
+      "answer": 1,
+      "explain": "Every commandment is a fence around freedom."
+    },
+    {
+      "id": "db-11-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "No other gods",
+          "right": "One loyalty"
+        },
+        {
+          "left": "The Sabbath",
+          "right": "Rest for all, servants too"
+        },
+        {
+          "left": "Honour father and mother",
+          "right": "Care between generations"
+        },
+        {
+          "left": "Do not covet",
+          "right": "Even the heart matters"
+        }
+      ],
+      "explain": "The last commandment goes behind the deed to the wish."
+    },
+    {
+      "id": "db-11-01-e25",
+      "type": "order_events",
+      "prompt": "Put the commandments in order.",
+      "items": [
+        "No other gods",
+        "Remember the Sabbath day",
+        "Honour your father and mother",
+        "Do not steal"
+      ],
+      "explain": "The way leads from God through the family to the neighbour."
+    }
+  ],
+  "reflection": "Which commandment protects something that is precious to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches and Jewish tradition number the commandments in different ways. The lesson does not number them."
+  }
+}

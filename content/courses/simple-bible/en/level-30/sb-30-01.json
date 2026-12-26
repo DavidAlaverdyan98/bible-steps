@@ -1,0 +1,93 @@
+{
+  "id": "sb-30-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 30,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The ark in the temple",
+  "passageLabel": "Solomon brings the ark into the temple",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 8,
+    "verses": "1-11"
+  },
+  "estMinutes": 3,
+  "summary": "Solomon has finished building the temple in Jerusalem. The priests carry the ark, with the two stone tablets inside, into the innermost room. A cloud fills the house, and the priests cannot go on with their service.",
+  "exercises": [
+    {
+      "id": "sb-30-01-e21",
+      "type": "true_false",
+      "statement": "The two tablets that Moses had put there were in the ark.",
+      "answer": true,
+      "explain": "God's word stood at the heart of the temple."
+    },
+    {
+      "id": "sb-30-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What filled the temple?",
+      "options": [
+        "Birds",
+        "Music from heaven",
+        "Water",
+        "A cloud"
+      ],
+      "answer": 3,
+      "explain": "The cloud was the sign of God's glory, as in the tent in the desert."
+    },
+    {
+      "id": "sb-30-01-e23",
+      "type": "fill_gap",
+      "text": "The ark stood under the wings of the ___.",
+      "options": [
+        "cherubim",
+        "doves",
+        "eagles"
+      ],
+      "answer": 0,
+      "explain": "Two great winged figures spread their wings over it."
+    },
+    {
+      "id": "sb-30-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Solomon",
+          "right": "Built the temple"
+        },
+        {
+          "left": "The priests",
+          "right": "Carried the ark"
+        },
+        {
+          "left": "The ark",
+          "right": "Held the two tablets"
+        },
+        {
+          "left": "The cloud",
+          "right": "Showed God's glory"
+        }
+      ],
+      "explain": "God who had travelled with them in a tent now met them in a house."
+    },
+    {
+      "id": "sb-30-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people gather",
+        "The priests lift the ark",
+        "The ark is set in its place",
+        "The cloud fills the house"
+      ],
+      "explain": "The builders had finished, and then God came."
+    }
+  ],
+  "reflection": "In which place do you feel close to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,97 +6,88 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "God lives among his people",
-  "passageLabel": "The tabernacle and the ark in the book of Exodus",
+  "title": "All things hold together in him",
+  "passageLabel": "A hymn about Christ in the letter to the Colossians",
   "passageRef": {
-    "book": "EXO",
-    "chapter": 25,
-    "verses": "1-22"
+    "book": "COL",
+    "chapter": 1,
+    "verses": "15-20"
   },
   "estMinutes": 4,
-  "summary": "At Sinai, God asks the people to bring gifts, freely given, to make a holy tent, the tabernacle, so that he can live among them. At its heart is the ark of the covenant, a gold-covered chest holding the tablets of the law, with two golden cherubim over its cover. When the tent is finished, the cloud covers it and God's glory fills it, and from then on the cloud leads Israel on their journey.",
+  "summary": "Paul writes of Christ as the image of the invisible God. All things were created through him and for him, and in him everything holds together. The one through whom the world was made is also the one through whom God makes peace by the cross.",
   "exercises": [
     {
-      "id": "db-2-04-e1",
+      "id": "db-2-04-e21",
+      "type": "true_false",
+      "statement": "According to this passage Christ belongs only to the church and has nothing to do with creation.",
+      "answer": false,
+      "explain": "He is Lord of creation and head of the church."
+    },
+    {
+      "id": "db-2-04-e22",
       "type": "multiple_choice",
-      "prompt": "Why did God ask Israel to make the tabernacle?",
+      "prompt": "How did God make peace, according to this hymn?",
       "options": [
-        "So that he could live among his people",
-        "So that Moses would have a house",
-        "To keep the people's gold safe",
-        "To impress the nations around them"
+        "Through a strong army",
+        "Through the wisdom of kings",
+        "Through new laws",
+        "Through the blood of the cross"
+      ],
+      "answer": 3,
+      "explain": "Creation and the cross belong to the same love."
+    },
+    {
+      "id": "db-2-04-e23",
+      "type": "fill_gap",
+      "text": "He is the ___ of the invisible God.",
+      "options": [
+        "image",
+        "servant",
+        "rival"
       ],
       "answer": 0,
-      "explain": "God told them to make a holy place for him, so that he could live among them."
+      "explain": "Whoever wants to know what God is like can look at Christ."
     },
     {
-      "id": "db-2-04-e2",
-      "type": "true_false",
-      "statement": "Everyone was ordered to give the same amount for the tabernacle.",
-      "answer": false,
-      "explain": "God asked for gifts from everyone whose heart moved them to give."
-    },
-    {
-      "id": "db-2-04-e3",
+      "id": "db-2-04-e24",
       "type": "match_pairs",
-      "prompt": "Match each object with what it was.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The tabernacle",
-          "right": "The holy tent where God lived among Israel"
+          "left": "Image",
+          "right": "Makes the invisible visible"
         },
         {
-          "left": "The ark of the covenant",
-          "right": "A chest covered with gold"
+          "left": "Firstborn",
+          "right": "Has the first place"
         },
         {
-          "left": "The tablets of the law",
-          "right": "What was kept inside the ark"
+          "left": "Head",
+          "right": "Leads and gives life to the body"
         },
         {
-          "left": "The cherubim",
-          "right": "Two golden figures with wings spread over the cover"
+          "left": "Reconcile",
+          "right": "Make peace again"
         }
       ],
-      "explain": "Every part of the tabernacle said the same thing: the holy God had chosen to live with his people."
+      "explain": "The first half of the hymn speaks of creation, and the second half of new creation."
     },
     {
-      "id": "db-2-04-e4",
-      "type": "fill_gap",
-      "text": "When the tent was finished, the ___ covered it and God's glory filled it.",
-      "options": [
-        "cloud",
-        "river",
-        "wind"
+      "id": "db-2-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the hymn.",
+      "items": [
+        "He is the image of God",
+        "All things were created through him",
+        "He is the head of the church",
+        "Through him God reconciles all things"
       ],
-      "answer": 0,
-      "explain": "The cloud showed that God had truly come to live in the tent; even Moses could not go in."
-    },
-    {
-      "id": "db-2-04-e5",
-      "type": "true_false",
-      "statement": "When the cloud lifted from the tent, Israel set out on their journey.",
-      "answer": true,
-      "explain": "The cloud by day and the fire by night showed Israel that God was leading them all the way."
-    },
-    {
-      "id": "db-2-04-e6",
-      "type": "multiple_choice",
-      "prompt": "How does John's Gospel echo the tabernacle?",
-      "options": [
-        "It says the Word came and lived among us, with a word that recalls a tent",
-        "It describes Jesus building a new tent",
-        "It says the ark was found in Jerusalem",
-        "It asks Christians to rebuild the tabernacle"
-      ],
-      "answer": 0,
-      "explain": "John writes that the Word became flesh and lived among us; the Greek word he uses comes from the word for a tent, recalling the tabernacle where God's glory lived."
+      "explain": "Wisdom was beside God at creation. Paul gives this place to Christ."
     }
   ],
-  "reflection": "God wanted to live among his people, not far away from them. Where would you like to notice God's presence this week?",
+  "reflection": "What in your life needs someone to hold it together?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
-    "reviewedBy": [],
-    "notes": "Plan passage: EXO 25; 40. passageRef holds one chapter, so it links to EXO 25; the cloud and the glory filling the tent (exercises 4 and 5) come from EXO 40. Exercise 6 points ahead to the Gospel of John on purpose."
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
   }
 }

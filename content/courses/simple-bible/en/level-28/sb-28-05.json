@@ -1,0 +1,93 @@
+{
+  "id": "sb-28-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 28,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Two men pray",
+  "passageLabel": "The Pharisee and the tax collector in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 18,
+    "verses": "9-14"
+  },
+  "estMinutes": 3,
+  "summary": "Two men go to the temple to pray, and the Pharisee thanks God that he is better than others. The tax collector stands far off, does not dare to look up and says only: God, have mercy on me, a sinner. Jesus says that this man went home right with God.",
+  "exercises": [
+    {
+      "id": "sb-28-05-e21",
+      "type": "true_false",
+      "statement": "The Pharisee asked God for mercy.",
+      "answer": false,
+      "explain": "He listed his good deeds and compared himself with others."
+    },
+    {
+      "id": "sb-28-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the tax collector do while he prayed?",
+      "options": [
+        "He looked around",
+        "He sang loudly",
+        "He beat his breast",
+        "He counted his money"
+      ],
+      "answer": 2,
+      "explain": "It was a sign of deep sorrow."
+    },
+    {
+      "id": "sb-28-05-e23",
+      "type": "fill_gap",
+      "text": "The Pharisee said that he fasted ___ a week.",
+      "options": [
+        "once",
+        "every day",
+        "twice"
+      ],
+      "answer": 2,
+      "explain": "His deeds were not bad, but he used them to look down on another man."
+    },
+    {
+      "id": "sb-28-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Pharisee",
+          "right": "Trusted in himself"
+        },
+        {
+          "left": "The tax collector",
+          "right": "Asked for mercy"
+        },
+        {
+          "left": "The temple",
+          "right": "Where both prayed"
+        },
+        {
+          "left": "Jesus",
+          "right": "Told who was heard"
+        }
+      ],
+      "explain": "Both men prayed in the same place, but with very different hearts."
+    },
+    {
+      "id": "sb-28-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Two men go to pray",
+        "The Pharisee lists his good deeds",
+        "The tax collector asks for mercy",
+        "He goes home right with God"
+      ],
+      "explain": "The shorter prayer was the deeper one."
+    }
+  ],
+  "reflection": "Do you sometimes compare yourself with others when you pray?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

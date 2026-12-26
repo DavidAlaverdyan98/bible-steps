@@ -1,0 +1,93 @@
+{
+  "id": "sb-49-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 49,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Kindness on Malta",
+  "passageLabel": "Paul on the island of Malta",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 28,
+    "verses": "1-10"
+  },
+  "estMinutes": 3,
+  "summary": "The people of Malta welcome the shipwrecked travellers with unusual kindness and light a fire against the cold and rain. A snake bites Paul, but he is not harmed. Paul prays for the sick father of Publius and lays his hands on him, and he is healed.",
+  "exercises": [
+    {
+      "id": "sb-49-05-e21",
+      "type": "true_false",
+      "statement": "The islanders sent the wet strangers away.",
+      "answer": false,
+      "explain": "They lit a fire and welcomed them all."
+    },
+    {
+      "id": "sb-49-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What happened to Paul after the snake bite?",
+      "options": [
+        "He lost his hand",
+        "He was not harmed",
+        "He went blind",
+        "He fell asleep"
+      ],
+      "answer": 1,
+      "explain": "He shook the snake off into the fire."
+    },
+    {
+      "id": "sb-49-05-e23",
+      "type": "fill_gap",
+      "text": "The people lit a ___ because it was raining and cold.",
+      "options": [
+        "candle",
+        "fire",
+        "lamp"
+      ],
+      "answer": 1,
+      "explain": "A simple deed was a great help that day."
+    },
+    {
+      "id": "sb-49-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The islanders",
+          "right": "Showed great kindness"
+        },
+        {
+          "left": "The snake",
+          "right": "Came out of the wood"
+        },
+        {
+          "left": "Publius",
+          "right": "Welcomed them to his house"
+        },
+        {
+          "left": "His father",
+          "right": "Was healed"
+        }
+      ],
+      "explain": "The travellers received kindness and gave it back."
+    },
+    {
+      "id": "sb-49-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They come safely to land",
+        "The people light a fire",
+        "The snake bites Paul",
+        "Paul prays for the sick man"
+      ],
+      "explain": "The good news travelled on, even by way of a shipwreck."
+    }
+  ],
+  "reflection": "What small kindness from a stranger do you still remember?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

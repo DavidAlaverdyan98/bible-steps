@@ -1,0 +1,93 @@
+{
+  "id": "sb-38-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 38,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Three friends will not bow",
+  "passageLabel": "The golden statue in Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 3,
+    "verses": "1-18"
+  },
+  "estMinutes": 3,
+  "summary": "King Nebuchadnezzar sets up a huge golden statue and orders everyone to bow when the music plays. Shadrach, Meshach and Abednego refuse. They tell the king that God can save them, and even if he does not, they will not worship the statue.",
+  "exercises": [
+    {
+      "id": "sb-38-02-e21",
+      "type": "true_false",
+      "statement": "The friends were ready to be faithful even if God did not save them.",
+      "answer": true,
+      "explain": "Their trust did not depend on getting what they hoped for."
+    },
+    {
+      "id": "sb-38-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What was the signal to bow down?",
+      "options": [
+        "A flag",
+        "Music",
+        "A loud shout",
+        "A bell"
+      ],
+      "answer": 1,
+      "explain": "When all kinds of instruments sounded, everyone had to fall down."
+    },
+    {
+      "id": "sb-38-02-e23",
+      "type": "fill_gap",
+      "text": "The statue was made of ___.",
+      "options": [
+        "gold",
+        "wood",
+        "clay"
+      ],
+      "answer": 0,
+      "explain": "The king wanted to show his greatness."
+    },
+    {
+      "id": "sb-38-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The king",
+          "right": "Demanded worship"
+        },
+        {
+          "left": "The three friends",
+          "right": "Remained standing"
+        },
+        {
+          "left": "The accusers",
+          "right": "Told the king about them"
+        },
+        {
+          "left": "The furnace",
+          "right": "Was the punishment"
+        }
+      ],
+      "explain": "Everyone bent down, and so those who stood could easily be seen."
+    },
+    {
+      "id": "sb-38-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The statue is set up",
+        "The music plays",
+        "The friends are accused",
+        "They answer the king"
+      ],
+      "explain": "They spoke with respect but without fear."
+    }
+  ],
+  "reflection": "When is it hard for you to stand while others bow?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

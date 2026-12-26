@@ -1,0 +1,93 @@
+{
+  "id": "sb-37-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 37,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Jesus weeps over the city",
+  "passageLabel": "Jesus looks at Jerusalem in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 19,
+    "verses": "41-44"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus comes near Jerusalem, sees the city and weeps. He says that it has not known what would bring it peace. Hard days are coming, because it did not recognise the time when God came to it.",
+  "exercises": [
+    {
+      "id": "sb-37-04-e21",
+      "type": "true_false",
+      "statement": "Jesus wept because he loved the city.",
+      "answer": true,
+      "explain": "He did not speak of its fall with joy or anger but with tears."
+    },
+    {
+      "id": "sb-37-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say the city did not know?",
+      "options": [
+        "The hour of the feast",
+        "The name of its king",
+        "What would bring it peace",
+        "The way to Rome"
+      ],
+      "answer": 2,
+      "explain": "Peace was standing at its gate, and people did not see it."
+    },
+    {
+      "id": "sb-37-04-e23",
+      "type": "fill_gap",
+      "text": "Jesus said that not one ___ would be left on another.",
+      "options": [
+        "tree",
+        "coin",
+        "stone"
+      ],
+      "answer": 2,
+      "explain": "The city would be destroyed once more, as in the days of Babylon."
+    },
+    {
+      "id": "sb-37-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jesus",
+          "right": "Wept over the city"
+        },
+        {
+          "left": "Jerusalem",
+          "right": "Did not recognise its time"
+        },
+        {
+          "left": "The enemies",
+          "right": "Would surround the city"
+        },
+        {
+          "left": "Peace",
+          "right": "Was offered to it"
+        }
+      ],
+      "explain": "Like Jeremiah, Jesus warned with tears."
+    },
+    {
+      "id": "sb-37-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus comes near",
+        "He sees the city",
+        "He weeps",
+        "He speaks of the coming trouble"
+      ],
+      "explain": "His tears show God's heart for people who are lost."
+    }
+  ],
+  "reflection": "For which city or people would you like to pray?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

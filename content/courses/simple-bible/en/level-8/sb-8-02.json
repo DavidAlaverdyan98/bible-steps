@@ -1,0 +1,93 @@
+{
+  "id": "sb-8-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 8,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Jacob gets a new name",
+  "passageLabel": "Jacob wrestles in the night, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 32,
+    "verses": "22-32"
+  },
+  "estMinutes": 3,
+  "summary": "Jacob is on his way home and is afraid to meet Esau. In the night a man wrestles with him until dawn, and Jacob will not let go without a blessing. He receives a new name, Israel, and walks away limping.",
+  "exercises": [
+    {
+      "id": "sb-8-02-e21",
+      "type": "true_false",
+      "statement": "Jacob left the fight without any injury.",
+      "answer": false,
+      "explain": "His hip was hurt, and he limped. He carried both the blessing and the wound."
+    },
+    {
+      "id": "sb-8-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jacob ask for?",
+      "options": [
+        "Sleep",
+        "Gold",
+        "A horse",
+        "A blessing"
+      ],
+      "answer": 3,
+      "explain": "Years before he had taken a blessing by a trick. Now he asked for one openly."
+    },
+    {
+      "id": "sb-8-02-e23",
+      "type": "fill_gap",
+      "text": "Jacob's new name was ___.",
+      "options": [
+        "Israel",
+        "Joseph",
+        "Abraham"
+      ],
+      "answer": 0,
+      "explain": "The name is linked with struggling with God, and his whole people later carried it."
+    },
+    {
+      "id": "sb-8-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The river",
+          "right": "Jabbok"
+        },
+        {
+          "left": "The new name",
+          "right": "Israel"
+        },
+        {
+          "left": "The place",
+          "right": "Peniel, the face of God"
+        },
+        {
+          "left": "The hip",
+          "right": "Was hurt in the fight"
+        }
+      ],
+      "explain": "Jacob said he had seen God face to face and stayed alive."
+    },
+    {
+      "id": "sb-8-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob sends his family across the river",
+        "A man wrestles with him",
+        "He receives a new name",
+        "The sun rises as he limps away"
+      ],
+      "explain": "Before he met his brother, Jacob met God."
+    }
+  ],
+  "reflection": "What are you struggling with before God now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-41-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 41,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The empty tomb",
+  "passageLabel": "Easter morning in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "While it is still dark, Mary Magdalene finds the stone rolled away and runs to the disciples. Peter and the other disciple race to the tomb and see the linen cloths lying in order. The other disciple sees and believes, though they do not yet understand the Scripture.",
+  "exercises": [
+    {
+      "id": "db-41-03-e21",
+      "type": "true_false",
+      "statement": "The disciples expected the resurrection and were waiting at the tomb.",
+      "answer": false,
+      "explain": "Nobody was waiting. The empty tomb took them by surprise."
+    },
+    {
+      "id": "db-41-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What was the first explanation of Mary Magdalene?",
+      "options": [
+        "He is risen",
+        "The gardener is asleep",
+        "We are at the wrong tomb",
+        "They have taken the Lord away"
+      ],
+      "answer": 3,
+      "explain": "Only the meeting with Jesus himself will change her mind."
+    },
+    {
+      "id": "db-41-03-e23",
+      "type": "fill_gap",
+      "text": "He saw and ___, although he did not yet understand everything.",
+      "options": [
+        "wept",
+        "slept",
+        "believed"
+      ],
+      "answer": 2,
+      "explain": "Faith can begin before all questions are answered."
+    },
+    {
+      "id": "db-41-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary Magdalene",
+          "right": "Comes while it is still dark"
+        },
+        {
+          "left": "The other disciple",
+          "right": "Runs faster"
+        },
+        {
+          "left": "Peter",
+          "right": "Goes in first"
+        },
+        {
+          "left": "The cloths",
+          "right": "Lie there, folded and separate"
+        }
+      ],
+      "explain": "Robbers would hardly have taken the time to put the cloths in order."
+    },
+    {
+      "id": "db-41-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Mary sees the stone rolled away",
+        "She runs to the disciples",
+        "The two run to the tomb",
+        "The other disciple sees and believes"
+      ],
+      "explain": "The first day of the week begins in the dark, like the first day of creation."
+    }
+  ],
+  "reflection": "Which small sign has helped you to believe?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

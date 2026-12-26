@@ -6,103 +6,88 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "The Day of Atonement",
-  "passageLabel": "The Day of Atonement in the book of Leviticus",
+  "title": "God has spoken",
+  "passageLabel": "The opening of the letter to the Hebrews",
   "passageRef": {
-    "book": "LEV",
-    "chapter": 16,
-    "verses": "1-34"
+    "book": "HEB",
+    "chapter": 1,
+    "verses": "1-4"
   },
   "estMinutes": 4,
-  "summary": "Once a year, on the Day of Atonement, the high priest enters the Most Holy Place behind the curtain, where God appears in the cloud above the ark. He offers sacrifices for himself and for the people, then lays his hands on a live goat, confesses Israel's sins over it and sends it away into the wilderness. The day shows that God gives his people a way for their sin to be covered and carried away, so that they can be clean before him.",
+  "summary": "In the past God spoke to the ancestors many times and in many ways through the prophets. Now he has spoken through his Son. The Son is the radiance of God's glory, through whom the world was made, and he upholds all things by his powerful word.",
   "exercises": [
     {
-      "id": "db-2-05-e1",
-      "type": "multiple_choice",
-      "prompt": "How often could the high priest go into the Most Holy Place?",
-      "options": [
-        "Once a year, on the Day of Atonement",
-        "Every morning",
-        "Whenever he wished",
-        "Every Sabbath"
-      ],
-      "answer": 0,
-      "explain": "Aaron was not to go behind the curtain whenever he chose; it was to happen once a year, on this day."
-    },
-    {
-      "id": "db-2-05-e2",
-      "type": "order_events",
-      "prompt": "Put the high priest's steps in order.",
-      "items": [
-        "He bathes and puts on plain linen clothes",
-        "He offers a bull for his own sins",
-        "He brings incense and blood behind the curtain",
-        "He confesses the people's sins over the live goat",
-        "The goat is sent away into the wilderness"
-      ],
-      "explain": "The priest is first made ready and cleansed himself; only then can he act for the whole people."
-    },
-    {
-      "id": "db-2-05-e3",
+      "id": "db-2-05-e21",
       "type": "true_false",
-      "statement": "Both goats were sacrificed on the altar.",
-      "answer": false,
-      "explain": "Lots were cast: one goat was offered to the Lord, and the other was kept alive and sent into the wilderness carrying the people's sins."
+      "statement": "The letter says that God really did speak through the prophets of the past.",
+      "answer": true,
+      "explain": "The Son completes what the prophets began and does not cancel it."
     },
     {
-      "id": "db-2-05-e4",
-      "type": "fill_gap",
-      "text": "The high priest laid both hands on the live goat and ___ the people's sins over it.",
+      "id": "db-2-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the Son do before he sat down at God's right hand?",
       "options": [
-        "confessed",
-        "wrote",
-        "sang"
+        "He built a temple",
+        "He made purification for sins",
+        "He chose a king",
+        "He wrote a book"
       ],
-      "answer": 0,
-      "explain": "By confessing the sins over the goat, the priest showed them being laid on it and carried far away."
+      "answer": 1,
+      "explain": "Sitting down shows that the work is finished."
     },
     {
-      "id": "db-2-05-e5",
+      "id": "db-2-05-e23",
+      "type": "fill_gap",
+      "text": "The Son is the ___ of God's glory.",
+      "options": [
+        "memory",
+        "shadow",
+        "radiance"
+      ],
+      "answer": 2,
+      "explain": "Light and its shining cannot be separated."
+    },
+    {
+      "id": "db-2-05-e24",
       "type": "match_pairs",
-      "prompt": "Match each part of the day with what it was.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The Most Holy Place",
-          "right": "The inner room where the ark stood"
+          "left": "In the past",
+          "right": "Through the prophets"
         },
         {
-          "left": "The curtain",
-          "right": "Separated the inner room from the rest of the tent"
+          "left": "In these last days",
+          "right": "Through the Son"
         },
         {
-          "left": "The incense",
-          "right": "Its smoke covered the atonement cover"
+          "left": "The heir",
+          "right": "All things belong to him"
         },
         {
-          "left": "The live goat",
-          "right": "Carried the people's sins away"
+          "left": "The right hand",
+          "right": "The place of honour"
         }
       ],
-      "explain": "Every detail showed how holy God is and how seriously he takes sin, and also how much he wants to forgive."
+      "explain": "In a few lines the letter goes from creation to the throne."
     },
     {
-      "id": "db-2-05-e6",
-      "type": "multiple_choice",
-      "prompt": "How does the Letter to the Hebrews read the Day of Atonement?",
-      "options": [
-        "Christ, as high priest, entered God's presence once for all with his own sacrifice",
-        "Christians must keep the day with two goats",
-        "The goats were a picture of the apostles",
-        "The letter never mentions the high priest"
+      "id": "db-2-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "God spoke through the prophets",
+        "God has spoken through his Son",
+        "The Son made purification for sins",
+        "He sat down at the right hand of God"
       ],
-      "answer": 0,
-      "explain": "Hebrews says the yearly sacrifices pointed ahead to Christ, who offered himself once for all."
+      "explain": "In Genesis God said, and it was. Here his clearest word is a person."
     }
   ],
-  "reflection": "On this day the people's sins were confessed and carried far away. Is there something you would like to bring to God and leave with him today?",
+  "reflection": "What does God say to you most clearly through Jesus?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: the live goat is the one Leviticus assigns to Azazel; the lesson does not name it, since its meaning is debated. Exercise 6 points ahead to the Letter to the Hebrews on purpose."
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
   }
 }

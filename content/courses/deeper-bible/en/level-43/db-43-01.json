@@ -1,0 +1,93 @@
+{
+  "id": "db-43-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 43,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "How good and pleasant",
+  "passageLabel": "A psalm about brothers and sisters living together",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 133,
+    "verses": "1-3"
+  },
+  "estMinutes": 4,
+  "summary": "In only a few lines a pilgrim song praises something simple and rare: that brothers and sisters live together in unity. It is like precious oil that runs down over the beard of Aaron, and like the dew of high Hermon falling on the hills of Zion. There God gives his blessing, life for evermore.",
+  "exercises": [
+    {
+      "id": "db-43-01-e21",
+      "type": "true_false",
+      "statement": "Both pictures in the psalm show something flowing down from above.",
+      "answer": true,
+      "explain": "Unity is not made by force. It comes as a gift from God."
+    },
+    {
+      "id": "db-43-01-e22",
+      "type": "multiple_choice",
+      "prompt": "With whose name is the oil connected?",
+      "options": [
+        "Joseph",
+        "Solomon",
+        "Aaron",
+        "Samson"
+      ],
+      "answer": 2,
+      "explain": "The oil that anointed the high priest spread its fragrance to all."
+    },
+    {
+      "id": "db-43-01-e23",
+      "type": "fill_gap",
+      "text": "How good it is when brothers and sisters live together in ___.",
+      "options": [
+        "silence",
+        "wealth",
+        "unity"
+      ],
+      "answer": 2,
+      "explain": "Pilgrims from different tribes sang this on their way to Jerusalem."
+    },
+    {
+      "id": "db-43-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The oil",
+          "right": "Consecrates and smells sweet"
+        },
+        {
+          "left": "The dew",
+          "right": "Gives life to dry land"
+        },
+        {
+          "left": "Hermon",
+          "right": "A high mountain in the north"
+        },
+        {
+          "left": "Zion",
+          "right": "The place of blessing"
+        }
+      ],
+      "explain": "North and south meet in one small song."
+    },
+    {
+      "id": "db-43-01-e25",
+      "type": "order_events",
+      "prompt": "Put the pictures in the order of the psalm.",
+      "items": [
+        "How good it is to live in unity",
+        "The oil on Aaron's head",
+        "The dew of Hermon",
+        "The Lord's blessing of life"
+      ],
+      "explain": "Those who had shared the road also shared the song."
+    }
+  ],
+  "reflection": "Where have you experienced that being together is good and pleasant?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

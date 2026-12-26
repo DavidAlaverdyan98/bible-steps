@@ -1,0 +1,93 @@
+{
+  "id": "sb-48-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 48,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Saul meets Jesus",
+  "passageLabel": "The road to Damascus",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 9,
+    "verses": "1-19"
+  },
+  "estMinutes": 3,
+  "summary": "Saul travels to Damascus to arrest the followers of Jesus. A light from heaven throws him to the ground, and a voice asks: why are you persecuting me? Blind for three days, he is visited by Ananias, who calls him brother, and he can see again.",
+  "exercises": [
+    {
+      "id": "sb-48-03-e21",
+      "type": "true_false",
+      "statement": "Ananias was afraid at first to go to Saul.",
+      "answer": true,
+      "explain": "He knew what Saul had done, but he obeyed the Lord."
+    },
+    {
+      "id": "sb-48-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Who spoke to Saul on the road?",
+      "options": [
+        "Stephen",
+        "Peter",
+        "Moses",
+        "Jesus"
+      ],
+      "answer": 3,
+      "explain": "Whoever hurt his friends was hurting him."
+    },
+    {
+      "id": "sb-48-03-e23",
+      "type": "fill_gap",
+      "text": "Ananias greeted Saul with the word ___.",
+      "options": [
+        "stranger",
+        "enemy",
+        "brother"
+      ],
+      "answer": 2,
+      "explain": "One word showed that God had forgiven him."
+    },
+    {
+      "id": "sb-48-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The light",
+          "right": "Shone around Saul"
+        },
+        {
+          "left": "Saul",
+          "right": "Saw nothing for three days"
+        },
+        {
+          "left": "Ananias",
+          "right": "Laid his hands on him"
+        },
+        {
+          "left": "Damascus",
+          "right": "The city he was going to"
+        }
+      ],
+      "explain": "Stephen's prayer began to find its answer here."
+    },
+    {
+      "id": "sb-48-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul sets out for Damascus",
+        "A light surrounds him",
+        "Ananias comes to him",
+        "Saul is baptised"
+      ],
+      "explain": "The enemy became a messenger to the nations."
+    }
+  ],
+  "reflection": "Whom would you find it hard to call brother or sister?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

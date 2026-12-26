@@ -1,0 +1,93 @@
+{
+  "id": "sb-31-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 31,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Fed by ravens",
+  "passageLabel": "Elijah by the brook in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 17,
+    "verses": "1-7"
+  },
+  "estMinutes": 3,
+  "summary": "King Ahab leads the people to worship the idol Baal. The prophet Elijah tells him that there will be no rain. God hides Elijah by a brook, and ravens bring him bread and meat every morning and every evening.",
+  "exercises": [
+    {
+      "id": "sb-31-02-e21",
+      "type": "true_false",
+      "statement": "Elijah drank water from the brook until it dried up.",
+      "answer": true,
+      "explain": "He lived through the drought together with everyone else, one day at a time."
+    },
+    {
+      "id": "sb-31-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Who brought food to Elijah by the brook?",
+      "options": [
+        "Merchants",
+        "Soldiers",
+        "Ravens",
+        "Shepherds"
+      ],
+      "answer": 2,
+      "explain": "God can use helpers that nobody expects."
+    },
+    {
+      "id": "sb-31-02-e23",
+      "type": "fill_gap",
+      "text": "Elijah told Ahab that there would be no dew and no ___.",
+      "options": [
+        "wind",
+        "rain",
+        "snow"
+      ],
+      "answer": 1,
+      "explain": "People believed that Baal gave rain. God showed who really gives it."
+    },
+    {
+      "id": "sb-31-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ahab",
+          "right": "The king of Israel"
+        },
+        {
+          "left": "Elijah",
+          "right": "God's prophet"
+        },
+        {
+          "left": "The brook",
+          "right": "Cherith"
+        },
+        {
+          "left": "Baal",
+          "right": "An idol"
+        }
+      ],
+      "explain": "Elijah stood almost alone against the king's false worship."
+    },
+    {
+      "id": "sb-31-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elijah speaks to Ahab",
+        "God sends him to the brook",
+        "Ravens bring him food",
+        "The brook dries up"
+      ],
+      "explain": "God led him to the next place only when it was time."
+    }
+  ],
+  "reflection": "How has God cared for you in an unusual way?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-46-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 46,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The righteous shall live by faith",
+  "passageLabel": "Habakkuk waits for God's answer",
+  "passageRef": {
+    "book": "HAB",
+    "chapter": 2,
+    "verses": "1-4"
+  },
+  "estMinutes": 4,
+  "summary": "Habakkuk has complained to God about violence and injustice, and now he stands on his watchtower and waits. God tells him to write the vision clearly, for it will surely come even if it seems slow. In the middle stands a short sentence that will change the world: the righteous shall live by faith.",
+  "exercises": [
+    {
+      "id": "db-46-01-e21",
+      "type": "true_false",
+      "statement": "God allows Habakkuk to ask hard questions.",
+      "answer": true,
+      "explain": "The prophet complains twice, and God answers him both times."
+    },
+    {
+      "id": "db-46-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Where does Habakkuk wait for the answer?",
+      "options": [
+        "On his watchtower",
+        "By the sea",
+        "In the king's palace",
+        "In a cave"
+      ],
+      "answer": 0,
+      "explain": "Waiting is active here: he keeps looking."
+    },
+    {
+      "id": "db-46-01-e23",
+      "type": "fill_gap",
+      "text": "If it seems slow, ___ for it.",
+      "options": [
+        "search",
+        "wait",
+        "pay"
+      ],
+      "answer": 1,
+      "explain": "God's time is not late, even when it feels late to us."
+    },
+    {
+      "id": "db-46-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The watchtower",
+          "right": "Looking out for God"
+        },
+        {
+          "left": "The tablets",
+          "right": "The vision is to be written clearly"
+        },
+        {
+          "left": "The proud",
+          "right": "Trust in themselves"
+        },
+        {
+          "left": "The righteous",
+          "right": "Live by faith"
+        }
+      ],
+      "explain": "In Hebrew the word also means faithfulness: trust that holds on."
+    },
+    {
+      "id": "db-46-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Habakkuk stands at his watch",
+        "God says: write the vision",
+        "If it seems slow, wait",
+        "The righteous shall live by faith"
+      ],
+      "explain": "Paul will build his letter to the Romans on this line."
+    }
+  ],
+  "reflection": "For which answer from God are you waiting on your watchtower?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-34-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 34,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "In the beginning was the Word",
+  "passageLabel": "The opening of John's Gospel",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 1,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "John begins like Genesis: in the beginning. The Word was with God, and the Word was God, and through him everything was made. The light shines in the darkness, and although his own did not receive him, all who do receive him gain the right to become children of God.",
+  "exercises": [
+    {
+      "id": "db-34-02-e21",
+      "type": "true_false",
+      "statement": "According to John, the darkness has not overcome the light.",
+      "answer": true,
+      "explain": "The light shines on, even where people do not receive it."
+    },
+    {
+      "id": "db-34-02-e22",
+      "type": "multiple_choice",
+      "prompt": "With which book of the Bible do the first words of John connect?",
+      "options": [
+        "Genesis",
+        "Exodus",
+        "Isaiah",
+        "Psalms"
+      ],
+      "answer": 0,
+      "explain": "Whoever hears in the beginning thinks at once of creation."
+    },
+    {
+      "id": "db-34-02-e23",
+      "type": "fill_gap",
+      "text": "To all who received him he gave the right to become ___ of God.",
+      "options": [
+        "servants",
+        "judges",
+        "children"
+      ],
+      "answer": 2,
+      "explain": "Here being born does not depend on ancestry but on God."
+    },
+    {
+      "id": "db-34-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Word",
+          "right": "Was God"
+        },
+        {
+          "left": "The light",
+          "right": "Shines in the darkness"
+        },
+        {
+          "left": "John the Baptist",
+          "right": "A witness to the light"
+        },
+        {
+          "left": "His own",
+          "right": "Did not receive him"
+        }
+      ],
+      "explain": "John the Baptist himself was not the light but pointed to it."
+    },
+    {
+      "id": "db-34-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "In the beginning was the Word",
+        "All things were made through him",
+        "The light shines in the darkness",
+        "Those who receive him become children of God"
+      ],
+      "explain": "Other Gospels begin in Bethlehem. John begins before the world."
+    }
+  ],
+  "reflection": "Where have you seen light that darkness could not put out?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

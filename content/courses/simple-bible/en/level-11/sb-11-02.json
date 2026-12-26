@@ -1,0 +1,93 @@
+{
+  "id": "sb-11-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 11,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A baby in a basket",
+  "passageLabel": "The baby Moses in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 2,
+    "verses": "1-10"
+  },
+  "estMinutes": 3,
+  "summary": "A mother hides her baby boy for three months. When she can hide him no longer, she puts him in a basket among the reeds of the river. Pharaoh's daughter finds him, feels pity and raises him as her son, Moses.",
+  "exercises": [
+    {
+      "id": "sb-11-02-e21",
+      "type": "true_false",
+      "statement": "The baby's own mother was paid to nurse him.",
+      "answer": true,
+      "explain": "His sister offered to find a nurse and brought their mother."
+    },
+    {
+      "id": "sb-11-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Who watched the basket from a distance?",
+      "options": [
+        "The baby's father",
+        "The baby's sister",
+        "A soldier",
+        "A fisherman"
+      ],
+      "answer": 1,
+      "explain": "She was brave and quick, and spoke to the princess at the right moment."
+    },
+    {
+      "id": "sb-11-02-e23",
+      "type": "fill_gap",
+      "text": "The princess found the basket among the ___ of the river.",
+      "options": [
+        "boats",
+        "rocks",
+        "reeds"
+      ],
+      "answer": 2,
+      "explain": "His mother had covered the basket with tar so that water could not get in."
+    },
+    {
+      "id": "sb-11-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The mother",
+          "right": "Made the basket safe"
+        },
+        {
+          "left": "The sister",
+          "right": "Kept watch"
+        },
+        {
+          "left": "Pharaoh's daughter",
+          "right": "Took pity on the baby"
+        },
+        {
+          "left": "Moses",
+          "right": "Was drawn out of the water"
+        }
+      ],
+      "explain": "Three women saved the child whom Pharaoh wanted to kill."
+    },
+    {
+      "id": "sb-11-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The mother hides the baby",
+        "She puts him in a basket",
+        "The princess finds him",
+        "The princess names him Moses"
+      ],
+      "explain": "Moses grew up in the very house of the king who feared his people."
+    }
+  ],
+  "reflection": "Which small act of care could protect someone near you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

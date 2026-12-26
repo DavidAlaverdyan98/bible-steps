@@ -1,0 +1,93 @@
+{
+  "id": "db-14-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 14,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "King and priest",
+  "passageLabel": "A royal psalm of David",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 110,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "In this psalm God speaks to a king whom David calls my lord and seats him at his right hand. In Israel kings and priests were usually separate, but this king is also a priest for ever, like Melchizedek. No psalm is quoted more often in the New Testament.",
+  "exercises": [
+    {
+      "id": "db-14-03-e21",
+      "type": "true_false",
+      "statement": "The king in this psalm is also a priest.",
+      "answer": true,
+      "explain": "In him two tasks come together that were normally separate."
+    },
+    {
+      "id": "db-14-03-e22",
+      "type": "multiple_choice",
+      "prompt": "After whom is this priesthood named?",
+      "options": [
+        "Melchizedek",
+        "Samuel",
+        "Eli",
+        "Aaron"
+      ],
+      "answer": 0,
+      "explain": "He was the king of Salem who once blessed Abraham."
+    },
+    {
+      "id": "db-14-03-e23",
+      "type": "fill_gap",
+      "text": "Sit at my right ___.",
+      "options": [
+        "tent",
+        "gate",
+        "hand"
+      ],
+      "answer": 2,
+      "explain": "This is the place of honour beside God."
+    },
+    {
+      "id": "db-14-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The right hand",
+          "right": "The place of honour"
+        },
+        {
+          "left": "Melchizedek",
+          "right": "King and priest"
+        },
+        {
+          "left": "God's oath",
+          "right": "He will not change his mind"
+        },
+        {
+          "left": "Zion",
+          "right": "From there the king rules"
+        }
+      ],
+      "explain": "Jesus himself asked about this psalm: how can David call his son lord?"
+    },
+    {
+      "id": "db-14-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Sit at my right hand",
+        "The Lord sends your sceptre from Zion",
+        "You are a priest for ever",
+        "He drinks from the brook by the way"
+      ],
+      "explain": "The psalm waits for someone greater than David's sons."
+    }
+  ],
+  "reflection": "What does it mean to you that the one who rules also prays for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

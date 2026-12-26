@@ -1,0 +1,93 @@
+{
+  "id": "db-49-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 49,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The Lamb is worthy",
+  "passageLabel": "The scroll with seven seals in Revelation",
+  "passageRef": {
+    "book": "REV",
+    "chapter": 5,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "In heaven there is a scroll with seven seals, and no one is worthy to open it. John weeps bitterly. Then he hears of the Lion of Judah who has conquered, and when he looks, he sees a Lamb as though slain, and all creation begins to sing.",
+  "exercises": [
+    {
+      "id": "db-49-05-e21",
+      "type": "true_false",
+      "statement": "John hears of a lion but sees a lamb.",
+      "answer": true,
+      "explain": "God conquers not by devouring but by giving himself."
+    },
+    {
+      "id": "db-49-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did John weep?",
+      "options": [
+        "The singing had stopped",
+        "He was homesick",
+        "No one could open the scroll",
+        "He was ill"
+      ],
+      "answer": 2,
+      "explain": "Without the opened scroll, history would remain without meaning."
+    },
+    {
+      "id": "db-49-05-e23",
+      "type": "fill_gap",
+      "text": "Worthy is the ___ that was slain.",
+      "options": [
+        "Lamb",
+        "eagle",
+        "king"
+      ],
+      "answer": 0,
+      "explain": "The song grows until every creature sings along."
+    },
+    {
+      "id": "db-49-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The scroll",
+          "right": "God's plan for the world"
+        },
+        {
+          "left": "The lion",
+          "right": "Heard by John"
+        },
+        {
+          "left": "The lamb",
+          "right": "Seen by John"
+        },
+        {
+          "left": "The bowls of incense",
+          "right": "The prayers of God's people"
+        }
+      ],
+      "explain": "Not a single whispered prayer has been lost. They are kept in golden bowls."
+    },
+    {
+      "id": "db-49-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "No one can open the scroll",
+        "John weeps",
+        "The Lamb takes the scroll",
+        "All creation sings"
+      ],
+      "explain": "From the ram of Abraham and the Passover lamb runs a line to this throne."
+    }
+  ],
+  "reflection": "What does it do to you that a wounded Lamb, and not a lion, stands at the centre of heaven?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

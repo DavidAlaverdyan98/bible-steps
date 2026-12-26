@@ -1,0 +1,93 @@
+{
+  "id": "db-13-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 13,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Here I am",
+  "passageLabel": "A psalm about obedience and offering",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 40,
+    "verses": "6-10"
+  },
+  "estMinutes": 4,
+  "summary": "David says that God did not desire sacrifice and offering for their own sake. God opened his ears instead, so that he could listen. Then he said: here I am, your law is within my heart; the best gift is a person who is ready.",
+  "exercises": [
+    {
+      "id": "db-13-03-e21",
+      "type": "true_false",
+      "statement": "The psalm says that willing obedience is more important than offerings.",
+      "answer": true,
+      "explain": "The offering was meant to express a heart and never to replace it."
+    },
+    {
+      "id": "db-13-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What has God opened for the singer?",
+      "options": [
+        "A door",
+        "His purse",
+        "His ears",
+        "A book of numbers"
+      ],
+      "answer": 2,
+      "explain": "Listening is the beginning of obedience."
+    },
+    {
+      "id": "db-13-03-e23",
+      "type": "fill_gap",
+      "text": "I delight to do your ___, O my God.",
+      "options": [
+        "work",
+        "will",
+        "battle"
+      ],
+      "answer": 1,
+      "explain": "Obedience here is joy and not only duty."
+    },
+    {
+      "id": "db-13-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Open ears",
+          "right": "Ready to listen"
+        },
+        {
+          "left": "Here I am",
+          "right": "Ready to go"
+        },
+        {
+          "left": "The law in the heart",
+          "right": "Obedience from within"
+        },
+        {
+          "left": "The great assembly",
+          "right": "There he tells of God's faithfulness"
+        }
+      ],
+      "explain": "Abraham too answered here I am."
+    },
+    {
+      "id": "db-13-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "You did not desire sacrifice",
+        "You opened my ears",
+        "Here I am",
+        "I told of your faithfulness"
+      ],
+      "explain": "The letter to the Hebrews later hears in these words the voice of Christ."
+    }
+  ],
+  "reflection": "To what could you say today: here I am?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

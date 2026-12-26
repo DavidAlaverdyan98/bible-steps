@@ -4,6 +4,7 @@ import { persist } from 'zustand/middleware';
 
 import { fromOtherAccounts, keptAfterAccountEnds, visibleTo } from '@/domain/ownership.ts';
 import { keepResult } from '@/domain/preview.ts';
+import { retireResult } from '@/domain/retiredLessons.ts';
 import type { SessionResult } from '@/domain/types.ts';
 import type { KeyValue } from '@/data/keyValue';
 import { deviceKeyValue, jsonStorage, progressWriter } from '@/data/storage';
@@ -56,21 +57,33 @@ export type Progress = ProgressData & {
   prune: (now: Date) => void;
 };
 
-export const PROGRESS_VERSION = 1;
+export const PROGRESS_VERSION = 2;
 
 /**
  * Version 0 is anything saved before versions were set: results get the fields added since then
- * (`sync` is 'local' in Step 1). Nothing is dropped here; `mergeProgress` checks each result.
+ * (`sync` is 'local' in Step 1). Version 1 is anything saved before the 50 old lessons were
+ * replaced: their results move to the retired ID, once (D94). Nothing is dropped here;
+ * `mergeProgress` checks each result.
  */
 export function migrateProgress(saved: unknown, version: number): unknown {
   if (version >= PROGRESS_VERSION || typeof saved !== 'object' || saved === null) return saved;
+  const v1 =
+    version >= 1
+      ? saved
+      : {
+          rejected: [],
+          results: resultsOf(saved).map((r: unknown) => ({ sync: 'local', ...(r as object) })),
+        };
+  const results = resultsOf(v1).map((r) => {
+    const parsed = SessionResultSchema.safeParse(r);
+    return parsed.success ? retireResult(parsed.data) : r;
+  });
+  return { ...(v1 as object), results };
+}
+
+function resultsOf(saved: unknown): unknown[] {
   const results: unknown = (saved as { results?: unknown }).results;
-  return {
-    rejected: [],
-    results: Array.isArray(results)
-      ? results.map((r: unknown) => ({ sync: 'local', ...(r as object) }))
-      : [],
-  };
+  return Array.isArray(results) ? results : [];
 }
 
 /** D43: a saved result that fails the check is dropped; the rest are kept. */

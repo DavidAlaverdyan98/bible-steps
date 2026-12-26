@@ -1,0 +1,93 @@
+{
+  "id": "db-8-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 8,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Merciful and gracious",
+  "passageLabel": "God proclaims his name to Moses",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 34,
+    "verses": "5-8"
+  },
+  "estMinutes": 4,
+  "summary": "Israel has just worshipped a golden calf, and the first tablets are broken. At this very moment God comes down and explains his name: merciful and gracious, slow to anger, rich in love and faithfulness. He forgives, and he does not treat guilt as if it were nothing.",
+  "exercises": [
+    {
+      "id": "db-8-02-e21",
+      "type": "true_false",
+      "statement": "God spoke these words when the people had just obeyed him well.",
+      "answer": false,
+      "explain": "He spoke them after the golden calf, when they needed mercy most."
+    },
+    {
+      "id": "db-8-02-e22",
+      "type": "multiple_choice",
+      "prompt": "How did Moses respond to the proclamation of the name?",
+      "options": [
+        "He argued",
+        "He ran away",
+        "He bowed down and worshipped",
+        "He wrote a song"
+      ],
+      "answer": 2,
+      "explain": "To know God's heart leads to worship."
+    },
+    {
+      "id": "db-8-02-e23",
+      "type": "fill_gap",
+      "text": "Slow to ___ and rich in love.",
+      "options": [
+        "speech",
+        "anger",
+        "help"
+      ],
+      "answer": 1,
+      "explain": "In Hebrew the phrase says literally: long of nose, which means that anger takes a long time to rise."
+    },
+    {
+      "id": "db-8-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Merciful",
+          "right": "Feels like a mother for her child"
+        },
+        {
+          "left": "Slow to anger",
+          "right": "Gives time"
+        },
+        {
+          "left": "Faithfulness",
+          "right": "Keeps his word"
+        },
+        {
+          "left": "Forgives",
+          "right": "Takes guilt away"
+        }
+      ],
+      "explain": "These words are quoted again and again in the Old Testament."
+    },
+    {
+      "id": "db-8-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God comes down in the cloud",
+        "He passes by Moses",
+        "He proclaims his name",
+        "Moses bows down"
+      ],
+      "explain": "At the bush the name was I am. Here we hear how he is."
+    }
+  ],
+  "reflection": "Which of these words about God do you need most today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

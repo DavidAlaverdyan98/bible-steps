@@ -1,0 +1,93 @@
+{
+  "id": "db-33-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 33,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The emperor and the manger",
+  "passageLabel": "The birth of Jesus in Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "1-20"
+  },
+  "estMinutes": 4,
+  "summary": "Luke begins with the powerful: Emperor Augustus has the whole world counted. But the real news happens in a manger in Bethlehem, and it is told first to shepherds in the night. The titles Saviour and Lord, used for the emperor, the angels give to a newborn child.",
+  "exercises": [
+    {
+      "id": "db-33-04-e21",
+      "type": "true_false",
+      "statement": "The news of the birth of Jesus was brought first to shepherds.",
+      "answer": true,
+      "explain": "They had little standing among people, and God chose them as the first witnesses."
+    },
+    {
+      "id": "db-33-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What is the sign for the shepherds?",
+      "options": [
+        "A child in a manger",
+        "A golden crown",
+        "A loud trumpet",
+        "A star over the palace"
+      ],
+      "answer": 0,
+      "explain": "God's sign is so small that one has to bend down."
+    },
+    {
+      "id": "db-33-04-e23",
+      "type": "fill_gap",
+      "text": "Glory to God in the highest, and on earth ___.",
+      "options": [
+        "silence",
+        "peace",
+        "gold"
+      ],
+      "answer": 1,
+      "explain": "Rome too promised peace, but by the sword."
+    },
+    {
+      "id": "db-33-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Augustus",
+          "right": "Counts his subjects"
+        },
+        {
+          "left": "The shepherds",
+          "right": "Hear the news first"
+        },
+        {
+          "left": "The manger",
+          "right": "The first bed of the Saviour"
+        },
+        {
+          "left": "Mary",
+          "right": "Keeps everything in her heart"
+        }
+      ],
+      "explain": "Without knowing it, the emperor helps the word of Micah to come true."
+    },
+    {
+      "id": "db-33-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph and Mary go to Bethlehem",
+        "The child is born",
+        "The angel speaks to the shepherds",
+        "The shepherds tell what they saw"
+      ],
+      "explain": "Power looks from above, and God comes from below."
+    }
+  ],
+  "reflection": "In what small and quiet place could you miss God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

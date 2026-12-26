@@ -1,0 +1,93 @@
+{
+  "id": "db-18-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 18,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "We want a king",
+  "passageLabel": "Israel asks Samuel for a king",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 8,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "The elders ask for a king, because they want to be like all the other nations. God tells Samuel that they are not rejecting him but God as their king. Samuel warns what a human king will take from them, but they insist, and God lets them have their way.",
+  "exercises": [
+    {
+      "id": "db-18-01-e21",
+      "type": "true_false",
+      "statement": "God told Samuel to listen to the people although their wish hurt him.",
+      "answer": true,
+      "explain": "God does not force people to trust him."
+    },
+    {
+      "id": "db-18-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Which word does Samuel repeat in his warning about the king?",
+      "options": [
+        "He will forget",
+        "He will sing",
+        "He will take",
+        "He will give"
+      ],
+      "answer": 2,
+      "explain": "Sons, daughters, fields and flocks: he will take them all."
+    },
+    {
+      "id": "db-18-01-e23",
+      "type": "fill_gap",
+      "text": "We want to be like all the other ___.",
+      "options": [
+        "nations",
+        "prophets",
+        "families"
+      ],
+      "answer": 0,
+      "explain": "But Israel had been called to be different for the sake of the nations."
+    },
+    {
+      "id": "db-18-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The elders",
+          "right": "Ask for a king"
+        },
+        {
+          "left": "Samuel",
+          "right": "Is hurt and prays"
+        },
+        {
+          "left": "God",
+          "right": "Has been rejected as king"
+        },
+        {
+          "left": "A human king",
+          "right": "Will take from them"
+        }
+      ],
+      "explain": "Samuel's warning would come true in the time of Solomon."
+    },
+    {
+      "id": "db-18-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The elders come to Samuel",
+        "Samuel prays",
+        "He warns the people",
+        "The people insist"
+      ],
+      "explain": "Even through a wrong wish God would open a way for his promise."
+    }
+  ],
+  "reflection": "Where do you want to be like everyone else, and what does it cost you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

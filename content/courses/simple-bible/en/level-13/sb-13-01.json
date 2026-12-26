@@ -1,0 +1,93 @@
+{
+  "id": "sb-13-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 13,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The river turns to blood",
+  "passageLabel": "The first plague in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 7,
+    "verses": "14-25"
+  },
+  "estMinutes": 3,
+  "summary": "Pharaoh's heart is hard, and he will not let the people go. The staff strikes the river, and the water turns to blood. This is the first of ten plagues, but Pharaoh goes home and pays no attention.",
+  "exercises": [
+    {
+      "id": "sb-13-01-e21",
+      "type": "true_false",
+      "statement": "After the first plague Pharaoh let the people go.",
+      "answer": false,
+      "explain": "He turned away and did not take it to heart."
+    },
+    {
+      "id": "sb-13-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What happened to the fish in the river?",
+      "options": [
+        "They died",
+        "They turned to gold",
+        "They jumped out",
+        "They grew bigger"
+      ],
+      "answer": 0,
+      "explain": "The river smelled bad, and the Egyptians could not drink from it."
+    },
+    {
+      "id": "sb-13-01-e23",
+      "type": "fill_gap",
+      "text": "The people of Egypt dug around the river to find ___ to drink.",
+      "options": [
+        "water",
+        "milk",
+        "wine"
+      ],
+      "answer": 0,
+      "explain": "The river that gave Egypt life could no longer help them."
+    },
+    {
+      "id": "sb-13-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Met Pharaoh by the river"
+        },
+        {
+          "left": "The staff",
+          "right": "Struck the water"
+        },
+        {
+          "left": "The Nile",
+          "right": "Turned to blood"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "Did not listen"
+        }
+      ],
+      "explain": "The signs were to show Pharaoh who the Lord is."
+    },
+    {
+      "id": "sb-13-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses goes to meet Pharaoh",
+        "The staff strikes the water",
+        "The fish die",
+        "Pharaoh goes back to his house"
+      ],
+      "explain": "God gave Pharaoh warning after warning before the last plague."
+    }
+  ],
+  "reflection": "What warning is it wise for you not to ignore?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

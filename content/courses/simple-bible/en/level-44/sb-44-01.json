@@ -1,0 +1,94 @@
+{
+  "id": "sb-44-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 44,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The one who carried our pain",
+  "passageLabel": "The suffering servant in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 53,
+    "verses": "1-7"
+  },
+  "estMinutes": 3,
+  "summary": "Isaiah speaks of a servant who is despised and full of sorrow. People think that God has struck him, but he carries the pain and guilt of others. Like a lamb led away he does not open his mouth.",
+  "exercises": [
+    {
+      "id": "sb-44-01-e21",
+      "type": "true_false",
+      "statement": "The servant suffered because of his own guilt.",
+      "answer": false,
+      "explain": "Isaiah says that he was wounded for our wrongs."
+    },
+    {
+      "id": "sb-44-01-e22",
+      "type": "multiple_choice",
+      "prompt": "To what is the servant compared?",
+      "options": [
+        "An eagle that flies",
+        "A lamb that stays silent",
+        "A lion that roars",
+        "A fox that hides"
+      ],
+      "answer": 1,
+      "explain": "He did not defend himself."
+    },
+    {
+      "id": "sb-44-01-e23",
+      "type": "fill_gap",
+      "text": "All of us like ___ have gone astray.",
+      "options": [
+        "rivers",
+        "birds",
+        "sheep"
+      ],
+      "answer": 2,
+      "explain": "Each of us turned to our own way."
+    },
+    {
+      "id": "sb-44-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "People",
+          "right": "Turned their faces away"
+        },
+        {
+          "left": "The servant",
+          "right": "Carried our pain"
+        },
+        {
+          "left": "The lamb",
+          "right": "Did not open its mouth"
+        },
+        {
+          "left": "We",
+          "right": "Went astray like sheep"
+        }
+      ],
+      "explain": "The Ethiopian official was reading these very words when Philip met him."
+    },
+    {
+      "id": "sb-44-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "He is despised by people",
+        "He carries our pain",
+        "We went astray like sheep",
+        "He is silent like a lamb"
+      ],
+      "explain": "Christians recognise the way of Jesus to the cross here."
+    }
+  ],
+  "reflection": "What does it mean to you that someone carried your burden?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The New Testament applies this passage to Jesus. Jewish readers often understand the servant differently."
+  }
+}

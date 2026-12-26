@@ -1,0 +1,93 @@
+{
+  "id": "db-8-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 8,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The name above every name",
+  "passageLabel": "A hymn about Christ in Philippians",
+  "passageRef": {
+    "book": "PHP",
+    "chapter": 2,
+    "verses": "5-11"
+  },
+  "estMinutes": 4,
+  "summary": "Paul quotes or writes a hymn that follows Christ on his way down and up again. Though he was in the form of God, he took the form of a servant and was obedient to death on a cross. Therefore God gave him the name above every name, so that every tongue confesses: Jesus Christ is Lord.",
+  "exercises": [
+    {
+      "id": "db-8-05-e21",
+      "type": "true_false",
+      "statement": "Paul uses the hymn to show that Christians should compete for honour.",
+      "answer": false,
+      "explain": "He wants them to be humble towards one another, as Christ was."
+    },
+    {
+      "id": "db-8-05-e22",
+      "type": "multiple_choice",
+      "prompt": "How deep did Christ's way down go?",
+      "options": [
+        "To a shepherd's tent",
+        "To death on a cross",
+        "To a strange city",
+        "To a poor house only"
+      ],
+      "answer": 1,
+      "explain": "The cross was the most shameful death in the Roman world."
+    },
+    {
+      "id": "db-8-05-e23",
+      "type": "fill_gap",
+      "text": "Every tongue will confess that Jesus Christ is ___.",
+      "options": [
+        "Lord",
+        "teacher",
+        "servant"
+      ],
+      "answer": 0,
+      "explain": "In Greek Bibles, Lord stood for the holy name of God."
+    },
+    {
+      "id": "db-8-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Form of God",
+          "right": "Where he began"
+        },
+        {
+          "left": "Form of a servant",
+          "right": "What he took upon himself"
+        },
+        {
+          "left": "The cross",
+          "right": "The lowest point"
+        },
+        {
+          "left": "The highest name",
+          "right": "Given to him by God"
+        }
+      ],
+      "explain": "God's greatness is seen in how far he comes down."
+    },
+    {
+      "id": "db-8-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the way of Christ in the hymn.",
+      "items": [
+        "He is in the form of God",
+        "He becomes a servant",
+        "He dies on the cross",
+        "God exalts him"
+      ],
+      "explain": "I am at the bush, I am in the temple, and here the name before which every knee bows."
+    }
+  ],
+  "reflection": "Where could you go one step down in order to serve someone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

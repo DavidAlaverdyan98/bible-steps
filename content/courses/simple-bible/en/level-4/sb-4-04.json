@@ -1,0 +1,93 @@
+{
+  "id": "sb-4-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 4,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Follow me\"",
+  "passageLabel": "Jesus calls the first disciples in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 4,
+    "verses": "18-22"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus walks by the Sea of Galilee and sees two pairs of brothers. They are fishermen, busy with their nets. He calls them to follow him, and they leave their nets and go at once.",
+  "exercises": [
+    {
+      "id": "sb-4-04-e21",
+      "type": "true_false",
+      "statement": "The brothers asked for a week to think about it.",
+      "answer": false,
+      "explain": "They went at once. Like Abram, they trusted before they knew the whole way."
+    },
+    {
+      "id": "sb-4-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say he would make them?",
+      "options": [
+        "Builders",
+        "Kings",
+        "Fishers of people",
+        "Soldiers"
+      ],
+      "answer": 2,
+      "explain": "He used their own work to explain the new task: to bring people to God."
+    },
+    {
+      "id": "sb-4-04-e23",
+      "type": "fill_gap",
+      "text": "Peter and Andrew were throwing a ___ into the sea.",
+      "options": [
+        "net",
+        "stone",
+        "rope"
+      ],
+      "answer": 0,
+      "explain": "They were fishermen in the middle of an ordinary working day."
+    },
+    {
+      "id": "sb-4-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter",
+          "right": "The brother of Andrew"
+        },
+        {
+          "left": "James",
+          "right": "The brother of John"
+        },
+        {
+          "left": "Zebedee",
+          "right": "The father of James and John"
+        },
+        {
+          "left": "The nets",
+          "right": "What they left behind"
+        }
+      ],
+      "explain": "Jesus called people from ordinary families and ordinary work."
+    },
+    {
+      "id": "sb-4-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus walks by the sea",
+        "He calls Peter and Andrew",
+        "He calls James and John",
+        "They leave the boat and their father"
+      ],
+      "explain": "Jesus called first one pair of brothers and then the other."
+    }
+  ],
+  "reflection": "What could Jesus use from your everyday work?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-26-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 26,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Though the mountains move",
+  "passageLabel": "God's lasting love in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 54,
+    "verses": "4-10"
+  },
+  "estMinutes": 4,
+  "summary": "God speaks to a people in exile as to a lonely woman: do not be afraid, your maker is your husband. For a short moment I left you, but with great compassion I will gather you. As he swore to Noah, so he swears again: the mountains may move, but my love will not leave you.",
+  "exercises": [
+    {
+      "id": "db-26-03-e21",
+      "type": "true_false",
+      "statement": "God compares this promise with the one he gave to Noah.",
+      "answer": true,
+      "explain": "The bow in the clouds stands behind these words."
+    },
+    {
+      "id": "db-26-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What may move or shake, while God's love remains?",
+      "options": [
+        "The mountains and hills",
+        "The rivers",
+        "The stars only",
+        "The kings"
+      ],
+      "answer": 0,
+      "explain": "What looks firmest to us is less firm than God's love."
+    },
+    {
+      "id": "db-26-03-e23",
+      "type": "fill_gap",
+      "text": "My covenant of ___ shall not be removed.",
+      "options": [
+        "stone",
+        "war",
+        "peace"
+      ],
+      "answer": 2,
+      "explain": "Peace is what God wants to give in the end."
+    },
+    {
+      "id": "db-26-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The brief moment",
+          "right": "God's anger"
+        },
+        {
+          "left": "Great compassion",
+          "right": "Gathers the people"
+        },
+        {
+          "left": "The days of Noah",
+          "right": "An earlier promise"
+        },
+        {
+          "left": "The hills",
+          "right": "May be shaken"
+        }
+      ],
+      "explain": "Anger is measured in moments, and love in eternity."
+    },
+    {
+      "id": "db-26-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Do not be afraid",
+        "For a brief moment I left you",
+        "As in the days of Noah I have sworn",
+        "My love will not leave you"
+      ],
+      "explain": "Hosea told of a love that hurts. Isaiah says how long it lasts."
+    }
+  ],
+  "reflection": "Which mountain in your life has shaken, and what has remained?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

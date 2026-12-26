@@ -1,0 +1,93 @@
+{
+  "id": "db-37-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 37,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Like rain and snow",
+  "passageLabel": "God's word in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 55,
+    "verses": "6-11"
+  },
+  "estMinutes": 4,
+  "summary": "God's thoughts are as high above ours as heaven is above the earth, and still God does not stay far away. His word comes down like rain and snow, makes the earth green and gives seed and bread. It does not return empty but does what God intends.",
+  "exercises": [
+    {
+      "id": "db-37-01-e21",
+      "type": "true_false",
+      "statement": "God's word does what God intends, even if we do not see it at once.",
+      "answer": true,
+      "explain": "Rain too works quietly before anything turns green."
+    },
+    {
+      "id": "db-37-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the rain give, according to the passage?",
+      "options": [
+        "Gold to the king",
+        "Rest to the cattle only",
+        "Ships to the sea",
+        "Seed to the sower and bread to the eater"
+      ],
+      "answer": 3,
+      "explain": "Bread for today and seed for tomorrow."
+    },
+    {
+      "id": "db-37-01-e23",
+      "type": "fill_gap",
+      "text": "My thoughts are not your ___.",
+      "options": [
+        "thoughts",
+        "rivers",
+        "songs"
+      ],
+      "answer": 0,
+      "explain": "This is said in a passage about God's great readiness to forgive."
+    },
+    {
+      "id": "db-37-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Heaven above the earth",
+          "right": "God's higher ways"
+        },
+        {
+          "left": "Rain and snow",
+          "right": "God's word comes down"
+        },
+        {
+          "left": "Seed",
+          "right": "Something for the future"
+        },
+        {
+          "left": "Bread",
+          "right": "Something for today"
+        }
+      ],
+      "explain": "Rain works quietly, and one sees it only later."
+    },
+    {
+      "id": "db-37-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Seek the Lord while he may be found",
+        "Let the wicked leave his way",
+        "My ways are higher than yours",
+        "My word does not return empty"
+      ],
+      "explain": "This passage helps us to understand the parable of the sower."
+    }
+  ],
+  "reflection": "When did a word of God begin to grow in you only much later?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

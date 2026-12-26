@@ -1,0 +1,93 @@
+{
+  "id": "sb-27-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 27,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Come, the feast is ready",
+  "passageLabel": "The parable of the great banquet in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 14,
+    "verses": "15-24"
+  },
+  "estMinutes": 3,
+  "summary": "A man prepares a great feast and invites many guests, but one after another they make excuses. The host tells his servant to bring in the poor, the blind and those who cannot walk. There is still room, and so more people are called from the roads.",
+  "exercises": [
+    {
+      "id": "sb-27-04-e21",
+      "type": "true_false",
+      "statement": "All the invited guests came gladly.",
+      "answer": false,
+      "explain": "One had bought a field, one had bought oxen, and one had just married."
+    },
+    {
+      "id": "sb-27-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Whom did the host invite after the excuses?",
+      "options": [
+        "Only the rich",
+        "Only soldiers",
+        "The poor and the disabled",
+        "Nobody"
+      ],
+      "answer": 2,
+      "explain": "They could not pay him back, and still they were welcome."
+    },
+    {
+      "id": "sb-27-04-e23",
+      "type": "fill_gap",
+      "text": "The servant said: there is still ___.",
+      "options": [
+        "room",
+        "bread",
+        "time"
+      ],
+      "answer": 0,
+      "explain": "The host wanted his house to be full."
+    },
+    {
+      "id": "sb-27-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The first guest",
+          "right": "Had bought a field"
+        },
+        {
+          "left": "The second guest",
+          "right": "Had bought oxen"
+        },
+        {
+          "left": "The third guest",
+          "right": "Had just married"
+        },
+        {
+          "left": "The servant",
+          "right": "Brought in new guests"
+        }
+      ],
+      "explain": "The excuses sounded reasonable, but they missed the feast."
+    },
+    {
+      "id": "sb-27-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The feast is ready",
+        "The guests make excuses",
+        "The poor are brought in",
+        "More people are called from the roads"
+      ],
+      "explain": "Like Mephibosheth, people who expected nothing found a place at the table."
+    }
+  ],
+  "reflection": "What excuse keeps you from accepting God's invitation?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

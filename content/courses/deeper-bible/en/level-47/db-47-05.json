@@ -1,0 +1,93 @@
+{
+  "id": "db-47-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 47,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The secret of being content",
+  "passageLabel": "Paul writes from prison to the Philippians",
+  "passageRef": {
+    "book": "PHP",
+    "chapter": 4,
+    "verses": "4-13"
+  },
+  "estMinutes": 4,
+  "summary": "Paul is in chains and writes: rejoice in the Lord always. He advises them to bring every worry to God with thanksgiving, and he promises a peace that is higher than all understanding. He has learned a secret: how to live with plenty and with little, because Christ gives him strength.",
+  "exercises": [
+    {
+      "id": "db-47-05-e21",
+      "type": "true_false",
+      "statement": "Paul says that he had to learn contentment.",
+      "answer": true,
+      "explain": "It did not come to him by nature, and that is encouraging."
+    },
+    {
+      "id": "db-47-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What should one do with worries, according to Paul?",
+      "options": [
+        "Hide them",
+        "Bring them to God in prayer with thanks",
+        "Count them",
+        "Pass them to others"
+      ],
+      "answer": 1,
+      "explain": "Thanks and requests go into the same prayer."
+    },
+    {
+      "id": "db-47-05-e23",
+      "type": "fill_gap",
+      "text": "The peace of God will ___ your hearts and minds.",
+      "options": [
+        "test",
+        "leave",
+        "guard"
+      ],
+      "answer": 2,
+      "explain": "Paul, guarded by soldiers, uses a soldier's word for peace."
+    },
+    {
+      "id": "db-47-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rejoice",
+          "right": "Even in prison"
+        },
+        {
+          "left": "The worries",
+          "right": "Become prayers"
+        },
+        {
+          "left": "The peace of God",
+          "right": "Keeps watch over the heart"
+        },
+        {
+          "left": "What is true and good",
+          "right": "Think about these things"
+        }
+      ],
+      "explain": "I can do all things does not mean success in everything, but strength for every situation."
+    },
+    {
+      "id": "db-47-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the new life through this level.",
+      "items": [
+        "Leave the forgotten sheaf",
+        "Overcome evil with good",
+        "Above all put on love",
+        "Learn to be content"
+      ],
+      "explain": "The new life is seen in fields, kitchens, clothes and prison cells."
+    }
+  ],
+  "reflection": "In which do you find it harder to trust God: in plenty or in want?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-28-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 28,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "One more year",
+  "passageLabel": "The fig tree in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 13,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "People tell Jesus of a massacre, and he mentions a tower that killed eighteen. He rejects the idea that the victims were worse sinners than others, but he says that all should turn back in time. Then he tells of a fig tree without fruit, for which the gardener asks: leave it one more year.",
+  "exercises": [
+    {
+      "id": "db-28-04-e21",
+      "type": "true_false",
+      "statement": "Jesus says that the victims of the tower were not worse sinners than others.",
+      "answer": true,
+      "explain": "He turns the question to his listeners: they themselves should turn back in time."
+    },
+    {
+      "id": "db-28-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the gardener want to do for the tree?",
+      "options": [
+        "Sell it",
+        "Plant it elsewhere",
+        "Cut it down at once",
+        "Dig around it and put manure on it"
+      ],
+      "answer": 3,
+      "explain": "He asks for time, and he is ready to work for it."
+    },
+    {
+      "id": "db-28-04-e23",
+      "type": "fill_gap",
+      "text": "Leave it alone for one more ___.",
+      "options": [
+        "century",
+        "hour",
+        "year"
+      ],
+      "answer": 2,
+      "explain": "The time of patience is a gift and not a guarantee."
+    },
+    {
+      "id": "db-28-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The owner",
+          "right": "Looks for fruit"
+        },
+        {
+          "left": "The fig tree",
+          "right": "A life or a people"
+        },
+        {
+          "left": "The gardener",
+          "right": "Pleads for time"
+        },
+        {
+          "left": "The extra year",
+          "right": "A chance to turn back"
+        }
+      ],
+      "explain": "Jesus leaves the end open, because the listener is still writing it."
+    },
+    {
+      "id": "db-28-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "People tell of the dead",
+        "Jesus speaks of the tower",
+        "The owner wants to cut down the tree",
+        "The gardener asks for one more year"
+      ],
+      "explain": "The prophets warned Jerusalem in the same spirit."
+    }
+  ],
+  "reflection": "What would you like to do with one more year?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-43-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 43,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Prayer in Gethsemane",
+  "passageLabel": "Jesus prays in the garden",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 26,
+    "verses": "36-46"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus goes with his disciples to a garden called Gethsemane and is deeply sorrowful. He asks three friends to stay awake with him, but they fall asleep. He prays three times that the cup may pass, but that the Father's will be done.",
+  "exercises": [
+    {
+      "id": "sb-43-04-e21",
+      "type": "true_false",
+      "statement": "The three friends stayed awake with Jesus all night.",
+      "answer": false,
+      "explain": "Three times he came and found them sleeping."
+    },
+    {
+      "id": "sb-43-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus pray?",
+      "options": [
+        "Give me an army",
+        "Take me far away",
+        "Not as I will, but as you will",
+        "Punish my enemies"
+      ],
+      "answer": 2,
+      "explain": "He told the Father his pain and trusted him."
+    },
+    {
+      "id": "sb-43-04-e23",
+      "type": "fill_gap",
+      "text": "The spirit is willing, but the body is ___.",
+      "options": [
+        "weak",
+        "strong",
+        "asleep"
+      ],
+      "answer": 0,
+      "explain": "Jesus understood his tired friends."
+    },
+    {
+      "id": "sb-43-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gethsemane",
+          "right": "The garden of prayer"
+        },
+        {
+          "left": "The cup",
+          "right": "A picture of his suffering"
+        },
+        {
+          "left": "Three friends",
+          "right": "Could not stay awake"
+        },
+        {
+          "left": "The Father",
+          "right": "Heard his prayer"
+        }
+      ],
+      "explain": "Jesus did not hide his sorrow from God or from his friends."
+    },
+    {
+      "id": "sb-43-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus comes to the garden",
+        "He asks his friends to stay awake",
+        "He prays",
+        "He says that the hour has come"
+      ],
+      "explain": "He rose from prayer ready to go on."
+    }
+  ],
+  "reflection": "What hard thing could you put into the Father's hands?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

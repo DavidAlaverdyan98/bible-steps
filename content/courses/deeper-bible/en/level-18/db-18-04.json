@@ -1,0 +1,94 @@
+{
+  "id": "db-18-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 18,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "His kingdom will never end",
+  "passageLabel": "Gabriel comes to Mary in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 1,
+    "verses": "26-38"
+  },
+  "estMinutes": 4,
+  "summary": "The angel Gabriel is sent not to a palace but to a young woman in Nazareth. He tells Mary that her son will receive the throne of his father David and that his kingdom will have no end. Mary asks how this can be, and then she trusts: let it be to me according to your word.",
+  "exercises": [
+    {
+      "id": "db-18-04-e21",
+      "type": "true_false",
+      "statement": "Mary was not allowed to ask a question.",
+      "answer": false,
+      "explain": "She asked how it would happen, and the angel explained it to her."
+    },
+    {
+      "id": "db-18-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Which earlier promise do the angel's words take up?",
+      "options": [
+        "The promise to Noah",
+        "The promise to David",
+        "The promise to Solomon about wisdom",
+        "The promise to Jacob in Egypt"
+      ],
+      "answer": 1,
+      "explain": "Throne, house and kingdom for ever: these are words from the time of Nathan."
+    },
+    {
+      "id": "db-18-04-e23",
+      "type": "fill_gap",
+      "text": "Nothing will be ___ with God.",
+      "options": [
+        "hidden",
+        "easy",
+        "impossible"
+      ],
+      "answer": 2,
+      "explain": "Sarah had once heard almost the same words."
+    },
+    {
+      "id": "db-18-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gabriel",
+          "right": "Brings the message"
+        },
+        {
+          "left": "Nazareth",
+          "right": "A small unknown place"
+        },
+        {
+          "left": "Elizabeth",
+          "right": "Expects a child in old age"
+        },
+        {
+          "left": "Mary",
+          "right": "Trusts God's word"
+        }
+      ],
+      "explain": "God's greatest promise is entrusted to someone whom nobody knows."
+    },
+    {
+      "id": "db-18-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The angel greets Mary",
+        "Mary is troubled",
+        "She asks how this can be",
+        "She gives her consent"
+      ],
+      "explain": "Mary says her own here I am."
+    }
+  ],
+  "reflection": "What would you need in order to say: let it be according to your word?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches honour Mary in different ways. The lesson keeps to the words of Luke's Gospel."
+  }
+}

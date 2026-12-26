@@ -1,0 +1,93 @@
+{
+  "id": "sb-19-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 19,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "One came back",
+  "passageLabel": "Jesus heals ten men in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 17,
+    "verses": "11-19"
+  },
+  "estMinutes": 3,
+  "summary": "Ten men with a skin disease call to Jesus from a distance. He sends them to the priests, and on the way they are healed. Only one of them, a Samaritan, comes back to thank him.",
+  "exercises": [
+    {
+      "id": "sb-19-04-e21",
+      "type": "true_false",
+      "statement": "All ten men came back to say thank you.",
+      "answer": false,
+      "explain": "Only one returned, and Jesus asked where the other nine were."
+    },
+    {
+      "id": "sb-19-04-e22",
+      "type": "multiple_choice",
+      "prompt": "When were the ten men healed?",
+      "options": [
+        "After seven days",
+        "Before they met Jesus",
+        "In the temple",
+        "On the way to the priests"
+      ],
+      "answer": 3,
+      "explain": "They had to start walking before they saw any change."
+    },
+    {
+      "id": "sb-19-04-e23",
+      "type": "fill_gap",
+      "text": "The man who came back was a ___.",
+      "options": [
+        "Roman",
+        "king",
+        "Samaritan"
+      ],
+      "answer": 2,
+      "explain": "The one from whom people expected least gave thanks."
+    },
+    {
+      "id": "sb-19-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ten men",
+          "right": "Asked for mercy"
+        },
+        {
+          "left": "Jesus",
+          "right": "Sent them to the priests"
+        },
+        {
+          "left": "One man",
+          "right": "Came back praising God"
+        },
+        {
+          "left": "Nine men",
+          "right": "Did not return"
+        }
+      ],
+      "explain": "Israel set up stones to remember. This man remembered with his whole voice."
+    },
+    {
+      "id": "sb-19-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ten men call to Jesus",
+        "They go to the priests",
+        "They see that they are healed",
+        "One comes back to give thanks"
+      ],
+      "explain": "All were healed, but one also met Jesus again."
+    }
+  ],
+  "reflection": "For what have you not yet said thank you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

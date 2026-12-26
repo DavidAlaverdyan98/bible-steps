@@ -1,0 +1,93 @@
+{
+  "id": "sb-47-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 47,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A promise for sons and daughters",
+  "passageLabel": "God promises his Spirit in Joel",
+  "passageRef": {
+    "book": "JOL",
+    "chapter": 2,
+    "verses": "28-32"
+  },
+  "estMinutes": 3,
+  "summary": "Through the prophet Joel God promises to pour out his Spirit on all people. Sons and daughters, old and young, servants and free people will receive this gift. Everyone who calls on the name of the Lord will be saved.",
+  "exercises": [
+    {
+      "id": "sb-47-01-e21",
+      "type": "true_false",
+      "statement": "God promised his Spirit only to prophets and kings.",
+      "answer": false,
+      "explain": "The promise is for all, young and old, men and women."
+    },
+    {
+      "id": "sb-47-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What will the old people have?",
+      "options": [
+        "Crowns",
+        "Riches",
+        "Swords",
+        "Dreams"
+      ],
+      "answer": 3,
+      "explain": "Joel names every age group."
+    },
+    {
+      "id": "sb-47-01-e23",
+      "type": "fill_gap",
+      "text": "Everyone who ___ on the name of the Lord will be saved.",
+      "options": [
+        "calls",
+        "sits",
+        "writes"
+      ],
+      "answer": 0,
+      "explain": "No one is shut out from this invitation."
+    },
+    {
+      "id": "sb-47-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sons and daughters",
+          "right": "Will prophesy"
+        },
+        {
+          "left": "Old people",
+          "right": "Will dream dreams"
+        },
+        {
+          "left": "Young people",
+          "right": "Will see visions"
+        },
+        {
+          "left": "Servants",
+          "right": "Will receive the Spirit too"
+        }
+      ],
+      "explain": "God's gift does not depend on age or position."
+    },
+    {
+      "id": "sb-47-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "God pours out his Spirit",
+        "Old and young receive",
+        "Signs appear in the sky",
+        "Whoever calls is saved"
+      ],
+      "explain": "Peter would repeat these words on the day of Pentecost."
+    }
+  ],
+  "reflection": "What does it mean to you that God's gift is for everyone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

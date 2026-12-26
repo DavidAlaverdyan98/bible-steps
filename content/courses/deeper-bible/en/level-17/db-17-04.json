@@ -1,0 +1,93 @@
+{
+  "id": "db-17-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 17,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "A family tree with surprises",
+  "passageLabel": "The genealogy at the beginning of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 1,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "Matthew begins the New Testament with a list of names from Abraham to Jesus. Among them are women one would not expect: Tamar, Rahab, Ruth and the wife of Uriah. The list tells of failure and exile too, so God's promise travels through real and broken lives.",
+  "exercises": [
+    {
+      "id": "db-17-04-e21",
+      "type": "true_false",
+      "statement": "Foreign women appear in the family tree of Jesus.",
+      "answer": true,
+      "explain": "From the beginning the nations belong to this story."
+    },
+    {
+      "id": "db-17-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Into how many parts does Matthew divide the list?",
+      "options": [
+        "Three",
+        "Ten",
+        "Twelve",
+        "Two"
+      ],
+      "answer": 0,
+      "explain": "From Abraham to David, to the exile, and to the Messiah."
+    },
+    {
+      "id": "db-17-04-e23",
+      "type": "fill_gap",
+      "text": "Matthew calls Jesus the son of David and the son of ___.",
+      "options": [
+        "Moses",
+        "Samuel",
+        "Abraham"
+      ],
+      "answer": 2,
+      "explain": "Both great promises, to Abraham and to David, meet in him."
+    },
+    {
+      "id": "db-17-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abraham",
+          "right": "Promise for all nations"
+        },
+        {
+          "left": "David",
+          "right": "Promise of a king"
+        },
+        {
+          "left": "The exile",
+          "right": "The lowest point"
+        },
+        {
+          "left": "The Messiah",
+          "right": "The goal of the list"
+        }
+      ],
+      "explain": "A list of names becomes a short history of grace."
+    },
+    {
+      "id": "db-17-04-e25",
+      "type": "order_events",
+      "prompt": "Put the names in order.",
+      "items": [
+        "Abraham",
+        "Ruth",
+        "David",
+        "Jesus"
+      ],
+      "explain": "The child in Naomi's arms had his place in this line."
+    }
+  ],
+  "reflection": "What place does your family's story, with its light and shadow, have before God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

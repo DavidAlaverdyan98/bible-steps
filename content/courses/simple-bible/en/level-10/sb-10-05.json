@@ -1,0 +1,93 @@
+{
+  "id": "sb-10-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 10,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The Lord's Prayer",
+  "passageLabel": "Jesus teaches the Lord's Prayer in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 6,
+    "verses": "9-15"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus gives his disciples a short prayer that begins with the words \"our Father\". It asks for God's kingdom, for bread, for forgiveness and for help against evil. After the prayer Jesus speaks once more about forgiving others.",
+  "exercises": [
+    {
+      "id": "sb-10-05-e21",
+      "type": "true_false",
+      "statement": "The prayer asks only for things we need for ourselves.",
+      "answer": false,
+      "explain": "It begins with God's name, God's kingdom and God's will."
+    },
+    {
+      "id": "sb-10-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What do we ask for each day in this prayer?",
+      "options": [
+        "Bread",
+        "Money",
+        "Victory",
+        "Good weather"
+      ],
+      "answer": 0,
+      "explain": "Bread stands for the simple things we need today."
+    },
+    {
+      "id": "sb-10-05-e23",
+      "type": "fill_gap",
+      "text": "We ask God to forgive us as we also ___ others.",
+      "options": [
+        "praise",
+        "teach",
+        "forgive"
+      ],
+      "answer": 2,
+      "explain": "Joseph's story shows how much this can heal."
+    },
+    {
+      "id": "sb-10-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Our Father",
+          "right": "Whom we speak to"
+        },
+        {
+          "left": "Your kingdom come",
+          "right": "We ask God to rule"
+        },
+        {
+          "left": "Our daily bread",
+          "right": "We ask for what we need"
+        },
+        {
+          "left": "Deliver us from evil",
+          "right": "We ask for protection"
+        }
+      ],
+      "explain": "Each short line opens a large thought."
+    },
+    {
+      "id": "sb-10-05-e25",
+      "type": "order_events",
+      "prompt": "Put the requests in the order of the prayer.",
+      "items": [
+        "God's kingdom",
+        "Daily bread",
+        "Forgiveness",
+        "Protection from evil"
+      ],
+      "explain": "The prayer moves from God to our daily needs."
+    }
+  ],
+  "reflection": "Which line of the prayer do you need most today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

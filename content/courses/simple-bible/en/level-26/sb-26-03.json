@@ -1,0 +1,93 @@
+{
+  "id": "sb-26-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 26,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "David spares Saul",
+  "passageLabel": "David and Saul in the cave",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 24,
+    "verses": "1-17"
+  },
+  "estMinutes": 3,
+  "summary": "Saul hunts David with three thousand men. He enters a cave without knowing that David is hiding deep inside. David's men tell him to strike, but he only cuts off a corner of Saul's robe and later calls out to him in peace.",
+  "exercises": [
+    {
+      "id": "sb-26-03-e21",
+      "type": "true_false",
+      "statement": "David felt troubled even for cutting Saul's robe.",
+      "answer": true,
+      "explain": "He respected Saul as the king whom God had chosen."
+    },
+    {
+      "id": "sb-26-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did David show Saul from a distance?",
+      "options": [
+        "A letter",
+        "A lamb",
+        "The piece of his robe",
+        "His sword"
+      ],
+      "answer": 2,
+      "explain": "It proved that he could have killed him and did not."
+    },
+    {
+      "id": "sb-26-03-e23",
+      "type": "fill_gap",
+      "text": "David let God be the ___ between him and Saul.",
+      "options": [
+        "servant",
+        "judge",
+        "wall"
+      ],
+      "answer": 1,
+      "explain": "He refused to take revenge with his own hand."
+    },
+    {
+      "id": "sb-26-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Saul",
+          "right": "Wept when he heard David"
+        },
+        {
+          "left": "David",
+          "right": "Refused to do harm"
+        },
+        {
+          "left": "David's men",
+          "right": "Wanted him to attack"
+        },
+        {
+          "left": "The cave",
+          "right": "Was in the desert of En-gedi"
+        }
+      ],
+      "explain": "Saul said: you are more righteous than I am."
+    },
+    {
+      "id": "sb-26-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul enters the cave",
+        "David cuts the corner of the robe",
+        "David calls to Saul",
+        "Saul weeps"
+      ],
+      "explain": "Mercy reached a heart that weapons could not reach."
+    }
+  ],
+  "reflection": "When could you have hurt someone but chose not to?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

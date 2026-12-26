@@ -1,0 +1,93 @@
+{
+  "id": "sb-48-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 48,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Stephen prays for his enemies",
+  "passageLabel": "The death of Stephen",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 7,
+    "verses": "54-60"
+  },
+  "estMinutes": 3,
+  "summary": "Stephen has spoken boldly before the council, and the listeners are furious. He looks up and sees Jesus standing at God's right hand. They stone him, and he prays: Lord, do not hold this sin against them.",
+  "exercises": [
+    {
+      "id": "sb-48-02-e21",
+      "type": "true_false",
+      "statement": "Stephen prayed for those who were killing him.",
+      "answer": true,
+      "explain": "His words sound like the words of Jesus on the cross."
+    },
+    {
+      "id": "sb-48-02-e22",
+      "type": "multiple_choice",
+      "prompt": "At whose feet did the witnesses lay their cloaks?",
+      "options": [
+        "Stephen's",
+        "Peter's",
+        "Philip's",
+        "Saul's"
+      ],
+      "answer": 3,
+      "explain": "The young man agreed with what was happening."
+    },
+    {
+      "id": "sb-48-02-e23",
+      "type": "fill_gap",
+      "text": "Stephen saw the ___ opened.",
+      "options": [
+        "heavens",
+        "gates",
+        "books"
+      ],
+      "answer": 0,
+      "explain": "In his darkest hour he saw more than his enemies."
+    },
+    {
+      "id": "sb-48-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Stephen",
+          "right": "Prayed for forgiveness"
+        },
+        {
+          "left": "The crowd",
+          "right": "Covered their ears"
+        },
+        {
+          "left": "Saul",
+          "right": "Watched the cloaks"
+        },
+        {
+          "left": "Jesus",
+          "right": "Stood at God's right hand"
+        }
+      ],
+      "explain": "Stephen first served at tables and now gave his whole life."
+    },
+    {
+      "id": "sb-48-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The listeners are furious",
+        "Stephen looks up to heaven",
+        "They stone him",
+        "He prays for them"
+      ],
+      "explain": "His prayer reached further than anyone there could know."
+    }
+  ],
+  "reflection": "For whom is it hard for you to pray?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

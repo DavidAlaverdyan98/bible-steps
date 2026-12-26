@@ -1,0 +1,93 @@
+{
+  "id": "sb-40-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 40,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Three servants and their talents",
+  "passageLabel": "The parable of the talents in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 25,
+    "verses": "14-30"
+  },
+  "estMinutes": 3,
+  "summary": "A master goes away and trusts his servants with his money: five talents, two talents and one talent. Two of them put it to work and double it. The third is afraid and buries his in the ground, and the master is not pleased with him.",
+  "exercises": [
+    {
+      "id": "sb-40-05-e21",
+      "type": "true_false",
+      "statement": "The servant with two talents received the same praise as the one with five.",
+      "answer": true,
+      "explain": "The master looked at faithfulness and not at the amount."
+    },
+    {
+      "id": "sb-40-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did the third servant bury his talent?",
+      "options": [
+        "He gave it away",
+        "He was afraid",
+        "He was ill",
+        "He lost it"
+      ],
+      "answer": 1,
+      "explain": "Fear kept him from doing anything with what he had."
+    },
+    {
+      "id": "sb-40-05-e23",
+      "type": "fill_gap",
+      "text": "Well done, good and ___ servant!",
+      "options": [
+        "faithful",
+        "rich",
+        "strong"
+      ],
+      "answer": 0,
+      "explain": "These are the words the first two servants heard."
+    },
+    {
+      "id": "sb-40-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Five talents",
+          "right": "Became ten"
+        },
+        {
+          "left": "Two talents",
+          "right": "Became four"
+        },
+        {
+          "left": "One talent",
+          "right": "Was buried"
+        },
+        {
+          "left": "The master",
+          "right": "Came back after a long time"
+        }
+      ],
+      "explain": "What we have been given is meant to be used."
+    },
+    {
+      "id": "sb-40-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The master gives out his money",
+        "Two servants work with it",
+        "The master returns",
+        "He speaks with each servant"
+      ],
+      "explain": "Esther used her place, and these two servants used their talents."
+    }
+  ],
+  "reflection": "Which gift of yours is still buried?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

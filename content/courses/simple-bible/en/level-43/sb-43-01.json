@@ -1,0 +1,93 @@
+{
+  "id": "sb-43-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 43,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The gentle servant",
+  "passageLabel": "The servant of the Lord in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 42,
+    "verses": "1-7"
+  },
+  "estMinutes": 3,
+  "summary": "God speaks of a servant whom he has chosen and in whom he delights. The servant does not shout in the streets or break a bent reed. He brings justice with patience and is a light for the nations.",
+  "exercises": [
+    {
+      "id": "sb-43-01-e21",
+      "type": "true_false",
+      "statement": "The servant shouts loudly so that everyone will obey him.",
+      "answer": false,
+      "explain": "He does not raise his voice, and still he does not give up."
+    },
+    {
+      "id": "sb-43-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What will the servant not break?",
+      "options": [
+        "A sword",
+        "A bent reed",
+        "A strong gate",
+        "A golden cup"
+      ],
+      "answer": 1,
+      "explain": "He treats weak people with care."
+    },
+    {
+      "id": "sb-43-01-e23",
+      "type": "fill_gap",
+      "text": "He will open the eyes of the ___.",
+      "options": [
+        "proud",
+        "blind",
+        "rich"
+      ],
+      "answer": 1,
+      "explain": "People in darkness will see light again."
+    },
+    {
+      "id": "sb-43-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "God",
+          "right": "Holds the servant's hand"
+        },
+        {
+          "left": "The bent reed",
+          "right": "A person close to breaking"
+        },
+        {
+          "left": "The faint wick",
+          "right": "Hope that is almost gone"
+        },
+        {
+          "left": "The nations",
+          "right": "Receive light"
+        }
+      ],
+      "explain": "Christians see the face of Jesus in this servant."
+    },
+    {
+      "id": "sb-43-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "God presents his servant",
+        "He does not shout in the streets",
+        "He does not break the bent reed",
+        "He is a light for the nations"
+      ],
+      "explain": "The next lessons show how this servant loved to the end."
+    }
+  ],
+  "reflection": "When have you felt like a bent reed?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

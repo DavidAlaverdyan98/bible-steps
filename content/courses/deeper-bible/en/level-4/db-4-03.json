@@ -1,0 +1,93 @@
+{
+  "id": "db-4-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 4,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Sin at the door",
+  "passageLabel": "Cain and Abel in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 4,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "Broken trust in God soon becomes violence between brothers. God warns Cain that sin is lying at the door but that he can master it. Cain kills Abel, yet God still protects him with a mark; judgment and mercy stand close together already here.",
+  "exercises": [
+    {
+      "id": "db-4-03-e21",
+      "type": "true_false",
+      "statement": "God warned Cain before he did wrong.",
+      "answer": true,
+      "explain": "Anger is not yet the deed, and there is time to turn back."
+    },
+    {
+      "id": "db-4-03-e22",
+      "type": "multiple_choice",
+      "prompt": "How did God answer when Cain feared for his life?",
+      "options": [
+        "He put a mark on him to protect him",
+        "He was silent",
+        "He sent him to prison",
+        "He gave him a sword"
+      ],
+      "answer": 0,
+      "explain": "Even the guilty man is not left without protection."
+    },
+    {
+      "id": "db-4-03-e23",
+      "type": "fill_gap",
+      "text": "Am I my brother's ___?",
+      "options": [
+        "judge",
+        "keeper",
+        "teacher"
+      ],
+      "answer": 1,
+      "explain": "The whole Bible answers this question with yes."
+    },
+    {
+      "id": "db-4-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The door",
+          "right": "Where sin waits"
+        },
+        {
+          "left": "The ground",
+          "right": "From it Abel's blood cries"
+        },
+        {
+          "left": "Nod",
+          "right": "The land of wandering"
+        },
+        {
+          "left": "The mark",
+          "right": "A sign of protection"
+        }
+      ],
+      "explain": "God hears the voice of the victim, even when no one else speaks."
+    },
+    {
+      "id": "db-4-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Cain becomes angry",
+        "God warns him",
+        "Cain kills Abel",
+        "God puts a mark on him"
+      ],
+      "explain": "First people hid from God, and now they kill a brother. Sin grows if it is not mastered."
+    }
+  ],
+  "reflection": "What do you do with anger while there is still time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

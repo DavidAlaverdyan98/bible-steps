@@ -1,0 +1,93 @@
+{
+  "id": "db-47-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 47,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Without love I am nothing",
+  "passageLabel": "Paul's great song of love",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 13,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "Paul has spoken of gifts, and now he shows the most excellent way. Someone may speak like an angel, know everything and give away everything, and without love gain nothing. He describes love with verbs, that is, by what it does: it is patient, it is kind, it bears, believes, hopes and endures all things.",
+  "exercises": [
+    {
+      "id": "db-47-03-e21",
+      "type": "true_false",
+      "statement": "According to Paul, great knowledge can take the place of love.",
+      "answer": false,
+      "explain": "Without love even the greatest gifts are like a noisy gong."
+    },
+    {
+      "id": "db-47-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Which three remain in the end?",
+      "options": [
+        "Wisdom, power and honour",
+        "Songs, books and temples",
+        "Faith, hope and love",
+        "Gold, silver and stone"
+      ],
+      "answer": 2,
+      "explain": "The greatest of these is love."
+    },
+    {
+      "id": "db-47-03-e23",
+      "type": "fill_gap",
+      "text": "Now we see in a ___ dimly, but then face to face.",
+      "options": [
+        "mirror",
+        "river",
+        "dream"
+      ],
+      "answer": 0,
+      "explain": "Mirrors at that time were made of polished metal and showed only a blurred picture."
+    },
+    {
+      "id": "db-47-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The gong",
+          "right": "Speech without love"
+        },
+        {
+          "left": "The child",
+          "right": "Our present knowledge"
+        },
+        {
+          "left": "The mirror",
+          "right": "We see only in part"
+        },
+        {
+          "left": "Face to face",
+          "right": "We shall know fully"
+        }
+      ],
+      "explain": "Put the name of Jesus in place of the word love, and the passage remains true."
+    },
+    {
+      "id": "db-47-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the chapter.",
+      "items": [
+        "Without love I am nothing",
+        "Love is patient and kind",
+        "Now we see only in part",
+        "The greatest of these is love"
+      ],
+      "explain": "Paul wrote this for a church that was quarrelling, not for a wedding."
+    }
+  ],
+  "reflection": "If you put your own name in place of love, at which word do you stop?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

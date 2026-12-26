@@ -1,0 +1,94 @@
+{
+  "id": "sb-43-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 43,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Bread and cup",
+  "passageLabel": "The Lord's Supper in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 22,
+    "verses": "7-20"
+  },
+  "estMinutes": 3,
+  "summary": "Peter and John prepare the Passover meal in a large upstairs room. At the table Jesus breaks bread and gives it to his friends as his body given for them. He gives them the cup and speaks of the new covenant in his blood.",
+  "exercises": [
+    {
+      "id": "sb-43-03-e21",
+      "type": "true_false",
+      "statement": "Jesus said that he had longed to eat this Passover with his friends.",
+      "answer": true,
+      "explain": "He knew that suffering was near, and he wanted to be with them."
+    },
+    {
+      "id": "sb-43-03-e22",
+      "type": "multiple_choice",
+      "prompt": "How did Peter and John find the room?",
+      "options": [
+        "They asked a soldier",
+        "They followed a man with a water jar",
+        "They read a sign",
+        "They saw a star"
+      ],
+      "answer": 1,
+      "explain": "Everything was just as Jesus had told them."
+    },
+    {
+      "id": "sb-43-03-e23",
+      "type": "fill_gap",
+      "text": "Do this in ___ of me.",
+      "options": [
+        "fear",
+        "memory",
+        "place"
+      ],
+      "answer": 1,
+      "explain": "Christians still do this today."
+    },
+    {
+      "id": "sb-43-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter and John",
+          "right": "Prepared the meal"
+        },
+        {
+          "left": "The upstairs room",
+          "right": "Was ready for them"
+        },
+        {
+          "left": "The bread",
+          "right": "He broke and gave to them"
+        },
+        {
+          "left": "The cup",
+          "right": "The new covenant"
+        }
+      ],
+      "explain": "On the night of the Passover lamb Jesus gave a new meaning to the meal."
+    },
+    {
+      "id": "sb-43-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Two disciples prepare the meal",
+        "Jesus sits down with the apostles",
+        "He gives them the bread",
+        "He gives them the cup after supper"
+      ],
+      "explain": "The meal looks back to the exodus and forward to God's kingdom."
+    }
+  ],
+  "reflection": "For what would you thank Jesus at his table?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches understand the bread and the cup in different ways. The lesson keeps to the words of the passage and does not explain the difference."
+  }
+}

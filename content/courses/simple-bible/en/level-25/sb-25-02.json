@@ -1,0 +1,93 @@
+{
+  "id": "sb-25-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 25,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The giant's challenge",
+  "passageLabel": "Goliath frightens Israel in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 17,
+    "verses": "1-31"
+  },
+  "estMinutes": 3,
+  "summary": "The Philistine giant Goliath comes out every day and calls for someone to fight him. For forty days no one in Israel dares. David brings food to his brothers, hears the giant's words and asks why nobody answers him.",
+  "exercises": [
+    {
+      "id": "sb-25-02-e21",
+      "type": "true_false",
+      "statement": "David's oldest brother was angry with him.",
+      "answer": true,
+      "explain": "Eliab thought that David had come only out of curiosity, but David had seen what mattered."
+    },
+    {
+      "id": "sb-25-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did David come to the camp?",
+      "options": [
+        "To buy a sword",
+        "To bring food to his brothers",
+        "To become king",
+        "To hide from Saul"
+      ],
+      "answer": 1,
+      "explain": "His father had sent him on an ordinary errand."
+    },
+    {
+      "id": "sb-25-02-e23",
+      "type": "fill_gap",
+      "text": "Goliath came out for ___ days and mocked Israel.",
+      "options": [
+        "three",
+        "forty",
+        "seven"
+      ],
+      "answer": 1,
+      "explain": "Each day the fear grew greater."
+    },
+    {
+      "id": "sb-25-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Goliath",
+          "right": "Was very tall and wore heavy armour"
+        },
+        {
+          "left": "Saul",
+          "right": "Was afraid"
+        },
+        {
+          "left": "Eliab",
+          "right": "Was angry with David"
+        },
+        {
+          "left": "David",
+          "right": "Asked questions"
+        }
+      ],
+      "explain": "All the others saw the giant, but David thought of the living God."
+    },
+    {
+      "id": "sb-25-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Goliath calls for a fighter",
+        "Israel is afraid",
+        "Jesse sends David with food",
+        "David hears the giant"
+      ],
+      "explain": "A simple errand brought David to the place where he was needed."
+    }
+  ],
+  "reflection": "What fear do you hear again every day?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

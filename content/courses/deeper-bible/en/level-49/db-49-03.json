@@ -1,0 +1,94 @@
+{
+  "id": "db-49-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 49,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Grieving with hope",
+  "passageLabel": "Paul comforts the Thessalonians",
+  "passageRef": {
+    "book": "1TH",
+    "chapter": 4,
+    "verses": "13-18"
+  },
+  "estMinutes": 4,
+  "summary": "People have died in the church of Thessalonica, and the others are troubled: will the dead miss the coming of Jesus? Paul does not forbid them to grieve, but they are to grieve as people who have hope. Because Jesus died and rose, God will bring with him those who have fallen asleep, and we will be with the Lord for ever.",
+  "exercises": [
+    {
+      "id": "db-49-03-e21",
+      "type": "true_false",
+      "statement": "Paul forbids Christians to be sad about the dead.",
+      "answer": false,
+      "explain": "He wants them to grieve differently, that is, with hope."
+    },
+    {
+      "id": "db-49-03-e22",
+      "type": "multiple_choice",
+      "prompt": "On what does Paul base his hope?",
+      "options": [
+        "On a dream",
+        "That Jesus died and rose again",
+        "On the strength of the soul",
+        "On old legends"
+      ],
+      "answer": 1,
+      "explain": "Hope beyond death has an event as its foundation."
+    },
+    {
+      "id": "db-49-03-e23",
+      "type": "fill_gap",
+      "text": "And so we shall always be ___ the Lord.",
+      "options": [
+        "near",
+        "with",
+        "under"
+      ],
+      "answer": 1,
+      "explain": "These words are more important to Paul than all the details."
+    },
+    {
+      "id": "db-49-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Those who sleep",
+          "right": "The dead in Christ"
+        },
+        {
+          "left": "Grief",
+          "right": "Is allowed, but with hope"
+        },
+        {
+          "left": "The trumpet",
+          "right": "Announces the Lord's coming"
+        },
+        {
+          "left": "These words",
+          "right": "Are for comforting one another"
+        }
+      ],
+      "explain": "Paul writes not in order to satisfy curiosity but in order to comfort."
+    },
+    {
+      "id": "db-49-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "You are not to grieve without hope",
+        "Jesus died and rose again",
+        "The dead in Christ rise first",
+        "Comfort one another with these words"
+      ],
+      "explain": "Daniel spoke of those who sleep in the dust. Paul says who will wake them."
+    }
+  ],
+  "reflection": "Whom could you comfort with these words?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Christians picture the order of the events at the coming of Christ in different ways. The lesson keeps to the comfort that Paul himself stresses."
+  }
+}

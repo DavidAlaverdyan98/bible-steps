@@ -1,0 +1,93 @@
+{
+  "id": "sb-10-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 10,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "From prison to palace",
+  "passageLabel": "Pharaoh's dreams in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 41,
+    "verses": "1-40"
+  },
+  "estMinutes": 3,
+  "summary": "Pharaoh has two dreams that nobody can explain. The cupbearer remembers Joseph, and he is brought from prison. Joseph says that seven good years and seven years of hunger are coming, and Pharaoh puts him in charge of Egypt.",
+  "exercises": [
+    {
+      "id": "sb-10-01-e21",
+      "type": "true_false",
+      "statement": "Joseph said he could explain dreams by his own wisdom.",
+      "answer": false,
+      "explain": "He told Pharaoh that the answer would come from God."
+    },
+    {
+      "id": "sb-10-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Pharaoh see in his first dream?",
+      "options": [
+        "Seven fat cows and seven thin cows",
+        "Seven ladders",
+        "Seven kings",
+        "Seven boats"
+      ],
+      "answer": 0,
+      "explain": "The thin cows ate the fat ones: the hungry years would eat up the good years."
+    },
+    {
+      "id": "sb-10-01-e23",
+      "type": "fill_gap",
+      "text": "Joseph advised Pharaoh to store ___ in the good years.",
+      "options": [
+        "gold",
+        "wine",
+        "grain"
+      ],
+      "answer": 2,
+      "explain": "Then there would be food for everyone when the hunger came."
+    },
+    {
+      "id": "sb-10-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Fat cows",
+          "right": "Years of plenty"
+        },
+        {
+          "left": "Thin cows",
+          "right": "Years of hunger"
+        },
+        {
+          "left": "The cupbearer",
+          "right": "Remembered Joseph at last"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "Made Joseph a ruler"
+        }
+      ],
+      "explain": "God used Joseph's gift to save many lives."
+    },
+    {
+      "id": "sb-10-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Pharaoh dreams",
+        "The cupbearer remembers Joseph",
+        "Joseph explains the dreams",
+        "Joseph is put in charge"
+      ],
+      "explain": "After long waiting everything changed in a single day."
+    }
+  ],
+  "reflection": "What gift of yours could help other people?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

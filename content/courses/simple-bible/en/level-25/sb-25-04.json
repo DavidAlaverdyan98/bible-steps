@@ -1,0 +1,93 @@
+{
+  "id": "sb-25-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 25,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "One lost sheep",
+  "passageLabel": "The parable of the lost sheep in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 15,
+    "verses": "1-7"
+  },
+  "estMinutes": 3,
+  "summary": "Some people complain that Jesus eats with sinners. He tells of a shepherd who has a hundred sheep and loses one. He goes after it until he finds it, carries it home on his shoulders and calls his friends to be glad with him.",
+  "exercises": [
+    {
+      "id": "sb-25-04-e21",
+      "type": "true_false",
+      "statement": "The shepherd was angry and scolded the sheep when he found it.",
+      "answer": false,
+      "explain": "He laid it on his shoulders with joy."
+    },
+    {
+      "id": "sb-25-04-e22",
+      "type": "multiple_choice",
+      "prompt": "How many sheep did not get lost?",
+      "options": [
+        "Ninety-nine",
+        "Forty",
+        "Fifty",
+        "Twelve"
+      ],
+      "answer": 0,
+      "explain": "He cared for all of them, but the lost one needed him now."
+    },
+    {
+      "id": "sb-25-04-e23",
+      "type": "fill_gap",
+      "text": "Jesus said there is great ___ in heaven when one sinner turns back to God.",
+      "options": [
+        "silence",
+        "joy",
+        "fear"
+      ],
+      "answer": 1,
+      "explain": "God is glad about every single person."
+    },
+    {
+      "id": "sb-25-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The shepherd",
+          "right": "Looks for the lost"
+        },
+        {
+          "left": "The sheep",
+          "right": "Cannot find the way back"
+        },
+        {
+          "left": "The friends",
+          "right": "Share the joy"
+        },
+        {
+          "left": "Those who complained",
+          "right": "Did not understand Jesus"
+        }
+      ],
+      "explain": "The story is an answer to people who thought some were not worth the trouble."
+    },
+    {
+      "id": "sb-25-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "One sheep is lost",
+        "The shepherd goes to look for it",
+        "He carries it home",
+        "He calls his friends"
+      ],
+      "explain": "Young David risked his life for a lamb. God cares even more for people."
+    }
+  ],
+  "reflection": "When have you felt that someone came to look for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "db-39-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 39,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Living bread",
+  "passageLabel": "The words of Jesus in the synagogue of Capernaum",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 6,
+    "verses": "47-58"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus says: I am the bread of life. The ancestors ate manna in the desert and died, but whoever eats this bread will live for ever. He speaks of his flesh and blood given for the life of the world, words so hard that many argue about them.",
+  "exercises": [
+    {
+      "id": "db-39-04-e21",
+      "type": "true_false",
+      "statement": "Many who heard these words found them hard to accept.",
+      "answer": true,
+      "explain": "After this speech some even stopped going with Jesus."
+    },
+    {
+      "id": "db-39-04-e22",
+      "type": "multiple_choice",
+      "prompt": "With what does Jesus compare himself, in contrast to the manna?",
+      "options": [
+        "The living bread from heaven",
+        "A strong king",
+        "A new Moses only",
+        "The harvest"
+      ],
+      "answer": 0,
+      "explain": "Manna kept people alive for a day. This bread gives eternal life."
+    },
+    {
+      "id": "db-39-04-e23",
+      "type": "fill_gap",
+      "text": "Whoever eats of this bread will live for ___.",
+      "options": [
+        "years",
+        "ever",
+        "today"
+      ],
+      "answer": 1,
+      "explain": "Jesus speaks of a life that death does not end."
+    },
+    {
+      "id": "db-39-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Manna",
+          "right": "Eaten by the ancestors in the desert"
+        },
+        {
+          "left": "Living bread",
+          "right": "Jesus himself"
+        },
+        {
+          "left": "His flesh",
+          "right": "Given for the life of the world"
+        },
+        {
+          "left": "Remaining",
+          "right": "He in me and I in him"
+        }
+      ],
+      "explain": "Bread does not help by being looked at. One has to take it in."
+    },
+    {
+      "id": "db-39-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Whoever believes has eternal life",
+        "The ancestors ate manna and died",
+        "I am the living bread",
+        "The listeners argue"
+      ],
+      "explain": "John does not report the words over bread and cup at the supper, and only he tells of this speech."
+    }
+  ],
+  "reflection": "What does it mean for you to live from Jesus as from bread?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Some churches read this passage mainly as speaking of the Lord's Supper, others mainly of faith. The lesson leaves both readings open."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-30-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 30,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Jesus clears the temple",
+  "passageLabel": "Jesus in the temple courts in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 2,
+    "verses": "13-22"
+  },
+  "estMinutes": 3,
+  "summary": "Before Passover Jesus finds people selling animals and changing money in the temple. He drives them out and says that his Father's house is not a market. When they ask for a sign, he speaks of a temple that he will raise up in three days, and he means his body.",
+  "exercises": [
+    {
+      "id": "sb-30-04-e21",
+      "type": "true_false",
+      "statement": "Jesus was speaking about his own body when he spoke of the temple.",
+      "answer": true,
+      "explain": "His disciples understood this only after he had risen from the dead."
+    },
+    {
+      "id": "sb-30-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus overturn?",
+      "options": [
+        "The gates",
+        "The altar",
+        "The tables of the money changers",
+        "A boat"
+      ],
+      "answer": 2,
+      "explain": "Trade had taken the place of prayer."
+    },
+    {
+      "id": "sb-30-04-e23",
+      "type": "fill_gap",
+      "text": "Jesus said: do not make my Father's house a ___.",
+      "options": [
+        "palace",
+        "market",
+        "school"
+      ],
+      "answer": 1,
+      "explain": "The house was meant for meeting God."
+    },
+    {
+      "id": "sb-30-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The sellers",
+          "right": "Brought oxen, sheep and doves"
+        },
+        {
+          "left": "The money changers",
+          "right": "Sat at their tables"
+        },
+        {
+          "left": "The disciples",
+          "right": "Remembered the Scripture"
+        },
+        {
+          "left": "The temple",
+          "right": "Points to the body of Jesus"
+        }
+      ],
+      "explain": "In Solomon's temple God met his people. John says that in Jesus God himself has come."
+    },
+    {
+      "id": "sb-30-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus comes to Jerusalem",
+        "He finds the sellers in the temple",
+        "He drives them out",
+        "He speaks about a new temple"
+      ],
+      "explain": "His action led to a question, and the question to a mysterious answer."
+    }
+  ],
+  "reflection": "What takes away the place of prayer in your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

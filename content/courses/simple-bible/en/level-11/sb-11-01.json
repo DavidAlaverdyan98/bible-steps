@@ -1,0 +1,93 @@
+{
+  "id": "sb-11-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 11,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Two brave midwives",
+  "passageLabel": "The midwives in Egypt, in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 1,
+    "verses": "8-22"
+  },
+  "estMinutes": 3,
+  "summary": "A new king in Egypt is afraid of the growing people of Israel and makes them slaves. He orders two midwives to kill the baby boys. They respect God more than the king and let the children live.",
+  "exercises": [
+    {
+      "id": "sb-11-01-e21",
+      "type": "true_false",
+      "statement": "The midwives disobeyed the king because they feared God.",
+      "answer": true,
+      "explain": "They respected God more than the most powerful man in the land."
+    },
+    {
+      "id": "sb-11-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What were the names of the two midwives?",
+      "options": [
+        "Shiphrah and Puah",
+        "Martha and Mary",
+        "Leah and Rachel",
+        "Ruth and Naomi"
+      ],
+      "answer": 0,
+      "explain": "The Bible gives their names but not the name of the king."
+    },
+    {
+      "id": "sb-11-01-e23",
+      "type": "fill_gap",
+      "text": "The more the people of Israel were oppressed, the more they ___.",
+      "options": [
+        "sang",
+        "slept",
+        "grew"
+      ],
+      "answer": 2,
+      "explain": "The king could not stop the promise God had given to Abraham."
+    },
+    {
+      "id": "sb-11-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The new king",
+          "right": "Did not know about Joseph"
+        },
+        {
+          "left": "The people of Israel",
+          "right": "Were made slaves"
+        },
+        {
+          "left": "The midwives",
+          "right": "Let the boys live"
+        },
+        {
+          "left": "God",
+          "right": "Was good to the midwives"
+        }
+      ],
+      "explain": "Two ordinary women stood against a cruel order."
+    },
+    {
+      "id": "sb-11-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A new king comes to power",
+        "Israel is made to work hard",
+        "The king speaks to the midwives",
+        "The midwives let the boys live"
+      ],
+      "explain": "Fear led the king from hard work to murder, but he met brave resistance."
+    }
+  ],
+  "reflection": "When is it right to say no to an order?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

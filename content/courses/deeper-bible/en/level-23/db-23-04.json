@@ -1,0 +1,94 @@
+{
+  "id": "db-23-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 23,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Our Father",
+  "passageLabel": "Jesus teaches the Lord's Prayer in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 6,
+    "verses": "5-15"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus gives his disciples a prayer that begins with God and not with us: your name, your kingdom, your will. Only then come our bread, our guilt and our danger. It says our and not my throughout, so no one prays it alone.",
+  "exercises": [
+    {
+      "id": "db-23-04-e21",
+      "type": "true_false",
+      "statement": "The first three requests are about God, and then come our needs.",
+      "answer": true,
+      "explain": "The order helps us to see our needs in the right light."
+    },
+    {
+      "id": "db-23-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What does Jesus explain further after the prayer?",
+      "options": [
+        "Choosing a leader",
+        "Forgiving others",
+        "Building a temple",
+        "Paying taxes"
+      ],
+      "answer": 1,
+      "explain": "Whoever asks for forgiveness should not refuse it to others."
+    },
+    {
+      "id": "db-23-04-e23",
+      "type": "fill_gap",
+      "text": "Give us today our daily ___.",
+      "options": [
+        "victory",
+        "rest",
+        "bread"
+      ],
+      "answer": 2,
+      "explain": "Like the manna, it is asked for one day at a time."
+    },
+    {
+      "id": "db-23-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Our Father",
+          "right": "Closeness and community"
+        },
+        {
+          "left": "Your kingdom come",
+          "right": "Longing for God's rule"
+        },
+        {
+          "left": "Forgive us",
+          "right": "Our guilt"
+        },
+        {
+          "left": "Deliver us",
+          "right": "Our danger"
+        }
+      ],
+      "explain": "In a few lines a whole life finds its place."
+    },
+    {
+      "id": "db-23-04-e25",
+      "type": "order_events",
+      "prompt": "Put the requests in order.",
+      "items": [
+        "Hallowed be your name",
+        "Your kingdom come",
+        "Give us our daily bread",
+        "Forgive us our debts"
+      ],
+      "explain": "The psalms teach us to speak openly, and Jesus teaches us whom we are speaking to."
+    }
+  ],
+  "reflection": "Which request of this prayer is most important to you now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Some old manuscripts end with words of praise, for yours is the kingdom, and others do not have them. That is why Bible editions and churches differ here."
+  }
+}

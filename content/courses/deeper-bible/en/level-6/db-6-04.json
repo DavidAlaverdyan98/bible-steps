@@ -1,0 +1,94 @@
+{
+  "id": "db-6-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 6,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Counted as righteous",
+  "passageLabel": "Paul reads the story of Abraham in Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 4,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Paul asks how Abraham became righteous before God. He finds the answer in Genesis: Abraham believed God, and this was counted to him before he was circumcised. So Abraham is the father of all who believe, whether they are Jews or not.",
+  "exercises": [
+    {
+      "id": "db-6-04-e21",
+      "type": "true_false",
+      "statement": "For Paul it matters that Abraham believed before he received the sign.",
+      "answer": true,
+      "explain": "The sign confirmed what faith had already received."
+    },
+    {
+      "id": "db-6-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Which other person of the Old Testament does Paul mention here?",
+      "options": [
+        "Samuel",
+        "David",
+        "Noah",
+        "Jonah"
+      ],
+      "answer": 1,
+      "explain": "David sings of the happiness of those whose sins are forgiven."
+    },
+    {
+      "id": "db-6-04-e23",
+      "type": "fill_gap",
+      "text": "To someone who works, wages are not a gift but something ___.",
+      "options": [
+        "hidden",
+        "lost",
+        "owed"
+      ],
+      "answer": 2,
+      "explain": "What God gives Abraham is not pay but grace."
+    },
+    {
+      "id": "db-6-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Wages",
+          "right": "What is owed for work"
+        },
+        {
+          "left": "Grace",
+          "right": "What is given freely"
+        },
+        {
+          "left": "The sign",
+          "right": "A seal on faith"
+        },
+        {
+          "left": "Father of all",
+          "right": "Both Jews and other nations"
+        }
+      ],
+      "explain": "Paul keeps to the order of the story and draws his whole argument from it."
+    },
+    {
+      "id": "db-6-04-e25",
+      "type": "order_events",
+      "prompt": "Put Paul's thoughts in order.",
+      "items": [
+        "Abraham could not boast before God",
+        "He believed, and it was counted to him",
+        "David speaks of forgiveness",
+        "Abraham is the father of all who believe"
+      ],
+      "explain": "One sentence from the night of the stars carries this whole chapter."
+    }
+  ],
+  "reflection": "What changes if God's acceptance is a gift and not a wage?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches describe the relation of faith and works in different ways. The letter of James looks at the same Abraham from another side, and a later lesson speaks of it."
+  }
+}

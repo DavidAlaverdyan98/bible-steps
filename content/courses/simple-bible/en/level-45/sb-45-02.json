@@ -1,0 +1,93 @@
+{
+  "id": "sb-45-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 45,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The empty tomb",
+  "passageLabel": "The first Easter morning in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 28,
+    "verses": "1-10"
+  },
+  "estMinutes": 3,
+  "summary": "At dawn Mary Magdalene and the other Mary go to the tomb. An angel has rolled away the stone and tells them that Jesus is not here, he is risen. They run with fear and great joy, and Jesus himself meets them.",
+  "exercises": [
+    {
+      "id": "sb-45-02-e21",
+      "type": "true_false",
+      "statement": "The women felt fear and great joy at the same time.",
+      "answer": true,
+      "explain": "The news was greater than they could take in."
+    },
+    {
+      "id": "sb-45-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Who was sitting on the stone?",
+      "options": [
+        "An angel",
+        "Peter",
+        "A guard",
+        "A gardener"
+      ],
+      "answer": 0,
+      "explain": "His clothes were as white as snow."
+    },
+    {
+      "id": "sb-45-02-e23",
+      "type": "fill_gap",
+      "text": "He is not here, he is ___.",
+      "options": [
+        "asleep",
+        "lost",
+        "risen"
+      ],
+      "answer": 2,
+      "explain": "This is the heart of the good news."
+    },
+    {
+      "id": "sb-45-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The guards",
+          "right": "Shook with fear"
+        },
+        {
+          "left": "The angel",
+          "right": "Told the news"
+        },
+        {
+          "left": "The women",
+          "right": "Ran to tell the disciples"
+        },
+        {
+          "left": "Jesus",
+          "right": "Met them on the way"
+        }
+      ],
+      "explain": "The first messengers of Easter were women."
+    },
+    {
+      "id": "sb-45-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The women come to the tomb",
+        "The angel speaks to them",
+        "They run from the tomb",
+        "Jesus meets them"
+      ],
+      "explain": "The path of life that David sang of was now open."
+    }
+  ],
+  "reflection": "To whom would you run first with such news?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

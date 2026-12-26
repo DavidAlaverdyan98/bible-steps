@@ -1,0 +1,93 @@
+{
+  "id": "db-24-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 24,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Here am I, send me",
+  "passageLabel": "Isaiah's vision in the temple",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 6,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "In the year when King Uzziah dies, Isaiah sees the true King on a high throne. The seraphs call holy, holy, holy, and Isaiah is terrified, because his lips are unclean. A glowing coal touches his mouth, his guilt is taken away, and only then does he hear the question: whom shall I send?",
+  "exercises": [
+    {
+      "id": "db-24-01-e21",
+      "type": "true_false",
+      "statement": "Isaiah volunteered because he felt worthy of the task.",
+      "answer": false,
+      "explain": "He first said woe is me, and only after forgiveness did he say here am I."
+    },
+    {
+      "id": "db-24-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What touched Isaiah's lips?",
+      "options": [
+        "A glowing coal from the altar",
+        "A drop of oil",
+        "A golden cup",
+        "A feather"
+      ],
+      "answer": 0,
+      "explain": "What was unclean became ready to speak for God."
+    },
+    {
+      "id": "db-24-01-e23",
+      "type": "fill_gap",
+      "text": "Holy, holy, holy is the Lord of ___.",
+      "options": [
+        "hosts",
+        "kings",
+        "rivers"
+      ],
+      "answer": 0,
+      "explain": "In Hebrew something is said three times to express the highest degree."
+    },
+    {
+      "id": "db-24-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "King Uzziah",
+          "right": "Has died"
+        },
+        {
+          "left": "The seraphs",
+          "right": "Call holy"
+        },
+        {
+          "left": "The coal",
+          "right": "Takes away guilt"
+        },
+        {
+          "left": "Isaiah",
+          "right": "Says: here am I"
+        }
+      ],
+      "explain": "An earthly throne is empty, but the heavenly one is not."
+    },
+    {
+      "id": "db-24-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaiah sees the Lord",
+        "He says: woe is me",
+        "The coal touches his lips",
+        "He says: send me"
+      ],
+      "explain": "Before God sends someone, he heals them."
+    }
+  ],
+  "reflection": "What would need to be touched in you before you could say: send me?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

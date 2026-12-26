@@ -1,6 +1,10 @@
+import { fireEvent, screen } from '@testing-library/react-native';
+
 import type { LessonEntry } from '@/content/loader';
 import { fakeLesson } from '@/content/fixtures';
 import { LessonSchema } from '@/content/schema';
+import type { Exercise } from '@/domain/types.ts';
+import { i18n } from '@/i18n';
 import { setClockForTests } from '@/lib/clock';
 import { createMoments } from '@/lib/moments';
 
@@ -151,4 +155,36 @@ export function takeTime(seconds = 60): void {
 export function resetTestClock(): void {
   ahead = 0;
   setClockForTests(null);
+}
+
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const tap = (name: string | RegExp, role: 'button' | 'radio' = 'button') =>
+  fireEvent.press(screen.getByRole(role, { name }));
+/** An option or tile, by the text its label starts with. */
+const tapItem = (text: string, role: 'button' | 'radio' = 'button') =>
+  tap(new RegExp(`^${escapeRegExp(text)},`), role);
+
+/** Gives the right answer to any of the five types, then Check and Continue; `checked` runs in between. */
+export async function answerRight(exercise: Exercise, checked?: () => void): Promise<void> {
+  switch (exercise.type) {
+    case 'multiple_choice':
+    case 'fill_gap':
+      await tapItem(exercise.options[exercise.answer] ?? '', 'radio');
+      break;
+    case 'true_false':
+      await tapItem(i18n.t(exercise.answer ? 'lesson.true' : 'lesson.false'), 'radio');
+      break;
+    case 'match_pairs':
+      for (const pair of exercise.pairs) {
+        await tapItem(pair.left);
+        await tapItem(pair.right);
+      }
+      break;
+    case 'order_events':
+      for (const text of exercise.items) await tapItem(text);
+      break;
+  }
+  await tap(i18n.t('common.check'));
+  checked?.();
+  await tap(i18n.t('common.continue'));
 }

@@ -1,0 +1,93 @@
+{
+  "id": "db-37-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 37,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Weeds among the wheat",
+  "passageLabel": "The parable of the weeds in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 13,
+    "verses": "24-43"
+  },
+  "estMinutes": 4,
+  "summary": "An enemy sows weeds among the wheat at night. The servants want to pull them out at once, but the owner says no, because they could tear out the wheat as well. Both grow together until the harvest, and judging belongs to God and not to impatient servants.",
+  "exercises": [
+    {
+      "id": "db-37-03-e21",
+      "type": "true_false",
+      "statement": "The owner praised the servants for their plan to pull out the weeds.",
+      "answer": false,
+      "explain": "He held them back, because he cared about every stalk of wheat."
+    },
+    {
+      "id": "db-37-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Who sowed the weeds?",
+      "options": [
+        "The servants",
+        "The wind",
+        "An enemy",
+        "The owner"
+      ],
+      "answer": 2,
+      "explain": "Evil is not from God, and still he does not lose control of the field."
+    },
+    {
+      "id": "db-37-03-e23",
+      "type": "fill_gap",
+      "text": "Let both grow together until the ___.",
+      "options": [
+        "harvest",
+        "rain",
+        "evening"
+      ],
+      "answer": 0,
+      "explain": "Now is the time for growing, not for the final judgment."
+    },
+    {
+      "id": "db-37-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The field",
+          "right": "The world"
+        },
+        {
+          "left": "The good seed",
+          "right": "The children of the kingdom"
+        },
+        {
+          "left": "The enemy",
+          "right": "The devil"
+        },
+        {
+          "left": "The harvest",
+          "right": "The end of the age"
+        }
+      ],
+      "explain": "Jesus explains this parable himself, at the request of the disciples."
+    },
+    {
+      "id": "db-37-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The owner sows good seed",
+        "The enemy sows weeds",
+        "The servants want to pull them out",
+        "The owner tells them to wait"
+      ],
+      "explain": "Between this parable and its explanation stand the mustard seed and the yeast."
+    }
+  ],
+  "reflection": "Where are you impatient with people whom God is still giving time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

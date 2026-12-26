@@ -1,0 +1,93 @@
+{
+  "id": "db-5-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 5,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "God is grieved",
+  "passageLabel": "Before the flood in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 6,
+    "verses": "5-13"
+  },
+  "estMinutes": 4,
+  "summary": "Before the flood Genesis lets us look into God's heart. He sees that the earth is full of violence, and it grieves him deeply. His judgment does not come from cold anger but from pain over what people have become; one man, Noah, finds favour in his eyes.",
+  "exercises": [
+    {
+      "id": "db-5-01-e21",
+      "type": "true_false",
+      "statement": "The passage says that God looked at human violence without feeling.",
+      "answer": false,
+      "explain": "It says that he was grieved to his heart."
+    },
+    {
+      "id": "db-5-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Of what was the earth full?",
+      "options": [
+        "Violence",
+        "Water",
+        "Riches",
+        "Music"
+      ],
+      "answer": 0,
+      "explain": "In Hebrew the word for it is hamas, which means violence and wrong."
+    },
+    {
+      "id": "db-5-01-e23",
+      "type": "fill_gap",
+      "text": "But Noah found ___ in the eyes of the Lord.",
+      "options": [
+        "gold",
+        "favour",
+        "fault"
+      ],
+      "answer": 1,
+      "explain": "Here the Bible names God's grace for the first time."
+    },
+    {
+      "id": "db-5-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The human heart",
+          "right": "Thought only of evil"
+        },
+        {
+          "left": "God's heart",
+          "right": "Was full of grief"
+        },
+        {
+          "left": "The earth",
+          "right": "Was filled with violence"
+        },
+        {
+          "left": "Noah",
+          "right": "Walked with God"
+        }
+      ],
+      "explain": "Two hearts stand opposite each other: the human heart and God's heart."
+    },
+    {
+      "id": "db-5-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God sees the evil",
+        "He is grieved",
+        "Noah finds favour",
+        "God speaks to Noah"
+      ],
+      "explain": "God had seen that everything was very good. Now he sees what people have done to it."
+    }
+  ],
+  "reflection": "What do you think grieves God when he looks at our world?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

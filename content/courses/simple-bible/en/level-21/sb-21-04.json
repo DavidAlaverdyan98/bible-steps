@@ -1,0 +1,93 @@
+{
+  "id": "sb-21-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 21,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The man nobody could chain",
+  "passageLabel": "Jesus frees a tormented man in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 5,
+    "verses": "1-20"
+  },
+  "estMinutes": 3,
+  "summary": "A man lives among the tombs, tormented by evil spirits. He is so strong that he breaks every chain, but he is not free. Jesus sends the spirits away, and people find the man sitting calmly, dressed and in his right mind.",
+  "exercises": [
+    {
+      "id": "sb-21-04-e21",
+      "type": "true_false",
+      "statement": "The man used his great strength to help others.",
+      "answer": false,
+      "explain": "He cried out day and night and hurt himself. Strength alone gave him no peace."
+    },
+    {
+      "id": "sb-21-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus tell the man to do afterwards?",
+      "options": [
+        "Go home and tell what the Lord has done",
+        "Keep it secret for ever",
+        "Become a soldier",
+        "Stay among the tombs"
+      ],
+      "answer": 0,
+      "explain": "His own family and town were to hear about God's mercy."
+    },
+    {
+      "id": "sb-21-04-e23",
+      "type": "fill_gap",
+      "text": "The man wanted to ___ with Jesus.",
+      "options": [
+        "bargain",
+        "fight",
+        "go"
+      ],
+      "answer": 2,
+      "explain": "Jesus gave him a task at home instead."
+    },
+    {
+      "id": "sb-21-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The tombs",
+          "right": "Where the man had lived"
+        },
+        {
+          "left": "The chains",
+          "right": "Could not hold him"
+        },
+        {
+          "left": "The people of the town",
+          "right": "Were afraid"
+        },
+        {
+          "left": "The healed man",
+          "right": "Told everyone about Jesus"
+        }
+      ],
+      "explain": "The one people feared became a messenger of good news."
+    },
+    {
+      "id": "sb-21-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The man runs to Jesus",
+        "Jesus sends the spirits away",
+        "The people see him calm",
+        "He tells others what happened"
+      ],
+      "explain": "Samson broke ropes, and this man broke chains, but only God makes free."
+    }
+  ],
+  "reflection": "What good thing that God did could you tell at home?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-26-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 26,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Love your enemies",
+  "passageLabel": "Jesus teaches about love for enemies in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 5,
+    "verses": "43-48"
+  },
+  "estMinutes": 3,
+  "summary": "People say: love your neighbour and hate your enemy. Jesus says: love your enemies and pray for those who hurt you. The Father in heaven gives sun and rain to good and bad people alike.",
+  "exercises": [
+    {
+      "id": "sb-26-05-e21",
+      "type": "true_false",
+      "statement": "Jesus told his listeners to pray for people who treat them badly.",
+      "answer": true,
+      "explain": "Prayer can change the way we look at someone."
+    },
+    {
+      "id": "sb-26-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What does God give to both good and bad people?",
+      "options": [
+        "Sun and rain",
+        "Gold and silver",
+        "Long journeys",
+        "Crowns"
+      ],
+      "answer": 0,
+      "explain": "God's kindness does not wait until people deserve it."
+    },
+    {
+      "id": "sb-26-05-e23",
+      "type": "fill_gap",
+      "text": "If you love only those who love you, what ___ do you have?",
+      "options": [
+        "friend",
+        "reward",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "Everybody does that. Jesus invites us to go further."
+    },
+    {
+      "id": "sb-26-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Loving friends",
+          "right": "Everyone does this"
+        },
+        {
+          "left": "Loving enemies",
+          "right": "Is like the Father"
+        },
+        {
+          "left": "Praying for others",
+          "right": "Even for those who hurt us"
+        },
+        {
+          "left": "Greeting others",
+          "right": "Not only our own people"
+        }
+      ],
+      "explain": "Small steps such as a greeting can begin great change."
+    },
+    {
+      "id": "sb-26-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order Jesus says them.",
+      "items": [
+        "People say: hate your enemy",
+        "I tell you: love your enemies",
+        "God sends rain on everyone",
+        "Be like your Father"
+      ],
+      "explain": "Jesus begins with a common saying and ends with God himself."
+    }
+  ],
+  "reflection": "For which difficult person could you pray today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-27-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 27,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A place at the king's table",
+  "passageLabel": "David and Mephibosheth in the second book of Samuel",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 9,
+    "verses": "1-13"
+  },
+  "estMinutes": 3,
+  "summary": "David remembers his promise to his friend Jonathan and asks if anyone of the family is left. Jonathan's son Mephibosheth cannot walk and lives far away. David gives him back the family land and invites him to eat at the king's table always.",
+  "exercises": [
+    {
+      "id": "sb-27-02-e21",
+      "type": "true_false",
+      "statement": "Mephibosheth was sure that the king would be kind to him.",
+      "answer": false,
+      "explain": "He bowed down in fear, and David told him not to be afraid."
+    },
+    {
+      "id": "sb-27-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did David show kindness to Mephibosheth?",
+      "options": [
+        "Because he paid him",
+        "Because he was a strong soldier",
+        "Because Samuel told him to",
+        "Because of his friendship with Jonathan"
+      ],
+      "answer": 3,
+      "explain": "David kept his promise even after his friend's death."
+    },
+    {
+      "id": "sb-27-02-e23",
+      "type": "fill_gap",
+      "text": "Mephibosheth ate at the king's table like one of the king's ___.",
+      "options": [
+        "guards",
+        "cooks",
+        "sons"
+      ],
+      "answer": 2,
+      "explain": "He came as a frightened man and was treated as family."
+    },
+    {
+      "id": "sb-27-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David",
+          "right": "Kept his promise"
+        },
+        {
+          "left": "Jonathan",
+          "right": "David's friend who had died"
+        },
+        {
+          "left": "Mephibosheth",
+          "right": "Could not walk"
+        },
+        {
+          "left": "Ziba",
+          "right": "Was told to farm the land"
+        }
+      ],
+      "explain": "The new king could have feared Saul's family, but he chose kindness."
+    },
+    {
+      "id": "sb-27-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David asks about Saul's family",
+        "Ziba tells him of Jonathan's son",
+        "Mephibosheth is brought to him",
+        "He eats at the king's table"
+      ],
+      "explain": "David looked for someone to whom he could show God's kindness."
+    }
+  ],
+  "reflection": "Who needs to hear from you: there is a place for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

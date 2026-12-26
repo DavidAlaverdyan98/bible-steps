@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { AccessibilityInfo } from 'react-native';
 
-import type { Exercise } from '@/domain/types.ts';
 import { i18n, setUiLanguage } from '@/i18n';
 import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
@@ -10,7 +9,7 @@ import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 import { motion } from '@/ui/tokens';
 
 import { LessonPlayer } from './LessonPlayer';
-import { fiveTypeEntry, quietMoments } from './testing';
+import { answerRight, fiveTypeEntry, quietMoments } from './testing';
 
 jest.mock('expo-crypto', () => ({
   randomUUID: () => jest.requireActual<typeof import('node:crypto')>('node:crypto').randomUUID(),
@@ -23,31 +22,6 @@ const tap = (name: string | RegExp, role: 'button' | 'radio' = 'button') =>
 const item = (text: string, role: 'button' | 'radio' = 'button') =>
   tap(new RegExp(`^${escape(text)},`), role);
 const check = () => tap(i18n.t('common.check'));
-const next = () => tap(i18n.t('common.continue'));
-
-/** Gives the right answer to any of the five types. */
-async function answerRight(exercise: Exercise) {
-  switch (exercise.type) {
-    case 'multiple_choice':
-    case 'fill_gap':
-      await item(exercise.options[exercise.answer] ?? '', 'radio');
-      break;
-    case 'true_false':
-      await item(i18n.t(exercise.answer ? 'lesson.true' : 'lesson.false'), 'radio');
-      break;
-    case 'match_pairs':
-      for (const pair of exercise.pairs) {
-        await item(pair.left);
-        await item(pair.right);
-      }
-      break;
-    case 'order_events':
-      for (const text of exercise.items) await item(text);
-      break;
-  }
-  await check();
-  await next();
-}
 
 async function play() {
   const entry = fiveTypeEntry();

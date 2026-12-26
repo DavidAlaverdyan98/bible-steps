@@ -1,0 +1,93 @@
+{
+  "id": "sb-4-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 4,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The tower of Babel",
+  "passageLabel": "The tower of Babel in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 11,
+    "verses": "1-9"
+  },
+  "estMinutes": 3,
+  "summary": "After the flood people all speak one language. They decide to build a city and a tower that reaches the sky, to make a name for themselves. God mixes their languages, and they spread out over the earth.",
+  "exercises": [
+    {
+      "id": "sb-4-01-e21",
+      "type": "true_false",
+      "statement": "The people built the tower to thank God.",
+      "answer": false,
+      "explain": "They wanted to become famous and to stay in one place."
+    },
+    {
+      "id": "sb-4-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did God do at Babel?",
+      "options": [
+        "He sent a flood",
+        "He burned the city",
+        "He made the tower higher",
+        "He mixed their languages"
+      ],
+      "answer": 3,
+      "explain": "When they could not understand each other, the building stopped."
+    },
+    {
+      "id": "sb-4-01-e23",
+      "type": "fill_gap",
+      "text": "The people used ___ instead of stone.",
+      "options": [
+        "wood",
+        "bricks",
+        "gold"
+      ],
+      "answer": 1,
+      "explain": "They baked bricks and used tar to hold them together."
+    },
+    {
+      "id": "sb-4-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "One language",
+          "right": "How the story begins"
+        },
+        {
+          "left": "The tower",
+          "right": "Was meant to reach the sky"
+        },
+        {
+          "left": "Making a name",
+          "right": "What the builders wanted"
+        },
+        {
+          "left": "Babel",
+          "right": "Linked with confusion"
+        }
+      ],
+      "explain": "The builders reached up in pride, and God came down to see."
+    },
+    {
+      "id": "sb-4-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "People settle on a plain",
+        "They begin a city and a tower",
+        "God mixes their languages",
+        "People spread over the earth"
+      ],
+      "explain": "What they feared, being scattered, happened in the end."
+    }
+  ],
+  "reflection": "When is it hard for you not to seek praise?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

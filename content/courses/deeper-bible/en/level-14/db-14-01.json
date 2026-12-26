@@ -1,0 +1,93 @@
+{
+  "id": "db-14-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 14,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Names on his shoulders",
+  "passageLabel": "The clothes of the high priest in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 28,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Aaron's clothes are made for glory and beauty, but they are more than decoration. Two onyx stones on his shoulders carry the names of the twelve tribes. Whenever he goes in to God, he does not go alone, for he carries all the people with him.",
+  "exercises": [
+    {
+      "id": "db-14-01-e21",
+      "type": "true_false",
+      "statement": "The names of all twelve tribes were engraved on the stones.",
+      "answer": true,
+      "explain": "No tribe was forgotten, small or large."
+    },
+    {
+      "id": "db-14-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Where were the two onyx stones worn?",
+      "options": [
+        "On the shoulders",
+        "On the feet",
+        "On the belt",
+        "On the hands"
+      ],
+      "answer": 0,
+      "explain": "The shoulder is where a person carries what is heavy."
+    },
+    {
+      "id": "db-14-01-e23",
+      "type": "fill_gap",
+      "text": "The names of the tribes were engraved in ___.",
+      "options": [
+        "sand",
+        "wood",
+        "stone"
+      ],
+      "answer": 2,
+      "explain": "What is engraved is not quickly wiped away."
+    },
+    {
+      "id": "db-14-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The priest",
+          "right": "Goes in before God"
+        },
+        {
+          "left": "The stones",
+          "right": "Carry the names"
+        },
+        {
+          "left": "The shoulders",
+          "right": "Bear the people"
+        },
+        {
+          "left": "The skilled workers",
+          "right": "Their skill is a gift from God"
+        }
+      ],
+      "explain": "A priest has two directions: he brings people to God and God's blessing to people."
+    },
+    {
+      "id": "db-14-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God calls Aaron and his sons",
+        "Skilled people make the clothes",
+        "The names are engraved in stones",
+        "Aaron carries them before God"
+      ],
+      "explain": "To pray for someone is to carry their name before God."
+    }
+  ],
+  "reflection": "Whose names do you carry on your shoulders in prayer?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

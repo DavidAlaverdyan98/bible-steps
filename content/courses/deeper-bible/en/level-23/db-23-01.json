@@ -1,0 +1,93 @@
+{
+  "id": "db-23-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 23,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "How long, O Lord?",
+  "passageLabel": "A short psalm of complaint",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 13,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "Four times David asks: how long? He feels forgotten, his thoughts wear him out, and his enemies triumph. In only a few lines he goes from complaint to request and from request to trust; nothing on the outside has changed yet, but he has told God everything.",
+  "exercises": [
+    {
+      "id": "db-23-01-e21",
+      "type": "true_false",
+      "statement": "David first had to calm down before he was allowed to pray.",
+      "answer": false,
+      "explain": "He brings his impatience and pain straight to God."
+    },
+    {
+      "id": "db-23-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Which question does David repeat?",
+      "options": [
+        "Where is the king?",
+        "What is the price?",
+        "How long?",
+        "Who are you?"
+      ],
+      "answer": 2,
+      "explain": "He even dares to ask if God has forgotten him."
+    },
+    {
+      "id": "db-23-01-e23",
+      "type": "fill_gap",
+      "text": "I have trusted in your steadfast ___.",
+      "options": [
+        "sword",
+        "love",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "This small but at the end turns the psalm around."
+    },
+    {
+      "id": "db-23-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Complaint",
+          "right": "How long will you hide your face?"
+        },
+        {
+          "left": "Request",
+          "right": "Look at me and answer"
+        },
+        {
+          "left": "Trust",
+          "right": "I rely on your love"
+        },
+        {
+          "left": "Praise",
+          "right": "I will sing to the Lord"
+        }
+      ],
+      "explain": "Many psalms of complaint follow this same path."
+    },
+    {
+      "id": "db-23-01-e25",
+      "type": "order_events",
+      "prompt": "Follow the path of the psalm.",
+      "items": [
+        "David asks how long",
+        "He asks God to look at him",
+        "He says that he trusts",
+        "He wants to sing"
+      ],
+      "explain": "To complain to God is also a form of faith."
+    }
+  ],
+  "reflection": "What would your how long be today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

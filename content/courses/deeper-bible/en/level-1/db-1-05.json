@@ -6,86 +6,88 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Joseph forgives his brothers",
-  "passageLabel": "Joseph and his brothers after their father's death, in the book of Genesis",
+  "title": "Breathed by God",
+  "passageLabel": "Paul writes to his young co-worker Timothy",
   "passageRef": {
-    "book": "GEN",
-    "chapter": 50,
-    "verses": "15-21"
+    "book": "2TI",
+    "chapter": 3,
+    "verses": "14-17"
   },
   "estMinutes": 4,
-  "summary": "After their father Jacob dies, Joseph's brothers are afraid he will now pay them back for the wrong they did him long ago. Joseph weeps, tells them not to be afraid, and says that what they meant for harm God turned to good, to save many lives. He promises to care for them and their children.",
+  "summary": "Paul reminds Timothy of the Scriptures he has known since childhood. They can make a person wise for salvation through faith in Christ. Paul says that Scripture is breathed by God and useful for teaching, correcting and training, so that people are ready for good works.",
   "exercises": [
     {
-      "id": "db-1-05-e1",
-      "type": "multiple_choice",
-      "prompt": "Why were Joseph's brothers afraid after their father died?",
-      "options": [
-        "They feared Joseph would pay them back for the wrong they had done",
-        "They had lost all their money",
-        "They were lost in a foreign land",
-        "They thought Joseph had died too"
-      ],
-      "answer": 0,
-      "explain": "With their father gone, the brothers worried that Joseph had been kind to them only for their father's sake."
-    },
-    {
-      "id": "db-1-05-e2",
+      "id": "db-1-05-e21",
       "type": "true_false",
-      "statement": "Joseph wept when his brothers' message reached him.",
+      "statement": "When Paul wrote this, the Scriptures Timothy knew from childhood were what we call the Old Testament.",
       "answer": true,
-      "explain": "The brothers sent word asking for forgiveness, and Joseph wept when he heard it."
+      "explain": "The New Testament was still being written at that time."
     },
     {
-      "id": "db-1-05-e3",
-      "type": "order_events",
-      "prompt": "Put these events in order.",
-      "items": [
-        "Jacob, the brothers' father, dies",
-        "The brothers become afraid",
-        "They send a message asking Joseph to forgive them",
-        "Joseph weeps",
-        "The brothers bow down before Joseph",
-        "Joseph promises to care for them and their children"
-      ],
-      "explain": "The brothers expected punishment, but the scene ends with Joseph speaking kindly to them."
-    },
-    {
-      "id": "db-1-05-e4",
-      "type": "fill_gap",
-      "text": "Joseph told his brothers that they had meant to harm him, but God turned it to ___.",
-      "options": [
-        "good",
-        "punishment",
-        "nothing"
-      ],
-      "answer": 0,
-      "explain": "Joseph did not pretend the wrong was small, but he saw that God had used it to save many lives."
-    },
-    {
-      "id": "db-1-05-e5",
+      "id": "db-1-05-e22",
       "type": "multiple_choice",
-      "prompt": "What purpose did Joseph see in everything that had happened to him?",
+      "prompt": "What is the purpose of Scripture according to this passage?",
       "options": [
-        "God was saving the lives of many people",
-        "God was punishing his brothers",
-        "It had all been a bad dream",
-        "It was only chance"
+        "To make people proud",
+        "To replace prayer",
+        "To prepare people for good works",
+        "To win every argument"
       ],
-      "answer": 0,
-      "explain": "Joseph told his brothers that God had brought good out of their plan, to keep many people alive."
+      "answer": 2,
+      "explain": "The Bible reaches its goal when it changes how we live."
     },
     {
-      "id": "db-1-05-e6",
-      "type": "true_false",
-      "statement": "Joseph told his brothers to leave Egypt and never come back.",
-      "answer": false,
-      "explain": "Joseph told them not to be afraid, promised to provide for them and their children, and spoke kindly to them."
+      "id": "db-1-05-e23",
+      "type": "fill_gap",
+      "text": "All Scripture is ___ by God.",
+      "options": [
+        "sold",
+        "breathed",
+        "hidden"
+      ],
+      "answer": 1,
+      "explain": "The picture is of God's own breath, as when he gave life to the first human."
+    },
+    {
+      "id": "db-1-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Teaching",
+          "right": "Shows the way"
+        },
+        {
+          "left": "Reproof",
+          "right": "Shows where we left the way"
+        },
+        {
+          "left": "Correction",
+          "right": "Helps us back to the way"
+        },
+        {
+          "left": "Training",
+          "right": "Helps us to stay on the way"
+        }
+      ],
+      "explain": "These four words describe a guide who stays beside us."
+    },
+    {
+      "id": "db-1-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Remain in what you have learned",
+        "You have known the Scriptures since childhood",
+        "They make you wise for salvation",
+        "They prepare you for good works"
+      ],
+      "explain": "From Moses to Timothy, faith was passed on in families and among friends."
     }
   ],
-  "reflection": "Joseph forgave the people who had hurt him most. Is there someone you would like to ask God to help you forgive?",
+  "reflection": "Who first told you about the Bible?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
+    "author": "AI draft, to be checked by David",
     "reviewedBy": []
   }
 }

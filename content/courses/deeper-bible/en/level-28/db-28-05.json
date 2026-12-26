@@ -1,0 +1,93 @@
+{
+  "id": "db-28-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 28,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Tears over Jerusalem",
+  "passageLabel": "Jesus weeps over the city in Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 19,
+    "verses": "41-44"
+  },
+  "estMinutes": 4,
+  "summary": "While the crowd still celebrates, Jesus sees Jerusalem and weeps aloud. The city carries peace in its name, yet it does not know what leads to peace. He sees another destruction coming, and like Jeremiah he does not speak of it coldly but with tears.",
+  "exercises": [
+    {
+      "id": "db-28-05-e21",
+      "type": "true_false",
+      "statement": "Jesus was the first prophet to weep over Jerusalem's fate.",
+      "answer": false,
+      "explain": "Jeremiah had wept over the people long before him."
+    },
+    {
+      "id": "db-28-05-e22",
+      "type": "multiple_choice",
+      "prompt": "When did Jesus weep over the city?",
+      "options": [
+        "After his resurrection",
+        "While he was coming near and the crowd was rejoicing",
+        "As a child in the temple",
+        "On the lake at night"
+      ],
+      "answer": 1,
+      "explain": "He sees more than the celebration."
+    },
+    {
+      "id": "db-28-05-e23",
+      "type": "fill_gap",
+      "text": "You did not recognise the ___ of God's coming to you.",
+      "options": [
+        "price",
+        "sound",
+        "time"
+      ],
+      "answer": 2,
+      "explain": "God's visit can be missed."
+    },
+    {
+      "id": "db-28-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jerusalem",
+          "right": "Peace can be heard in its name"
+        },
+        {
+          "left": "The first destruction",
+          "right": "By Babylon"
+        },
+        {
+          "left": "The second destruction",
+          "right": "By Rome"
+        },
+        {
+          "left": "The tears",
+          "right": "God's pain over the lost"
+        }
+      ],
+      "explain": "Some forty years later the temple burned again."
+    },
+    {
+      "id": "db-28-05-e25",
+      "type": "order_events",
+      "prompt": "Follow this level through time.",
+      "items": [
+        "The northern kingdom falls",
+        "Jerusalem burns",
+        "A poet hopes in the ruins",
+        "Jesus weeps over the city"
+      ],
+      "explain": "Behind God's warnings there is a broken heart and not a cold one."
+    }
+  ],
+  "reflection": "What do you think would make Jesus weep over your city?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

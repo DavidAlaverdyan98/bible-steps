@@ -1,0 +1,93 @@
+{
+  "id": "db-44-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 44,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Go to all nations",
+  "passageLabel": "The last words of Jesus in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 28,
+    "verses": "16-20"
+  },
+  "estMinutes": 4,
+  "summary": "On a mountain in Galilee the disciples see the risen Jesus, and they worship him, but some doubt. He sends them out just as they are: make disciples of all nations, baptise them and teach them. The Gospel that began with the name Immanuel ends with the promise: I am with you always.",
+  "exercises": [
+    {
+      "id": "db-44-03-e21",
+      "type": "true_false",
+      "statement": "Matthew openly says that some of the disciples doubted.",
+      "answer": true,
+      "explain": "Jesus does not wait for perfect faith before he entrusts them with something."
+    },
+    {
+      "id": "db-44-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What has been given to Jesus, as he says?",
+      "options": [
+        "A golden temple",
+        "A great army",
+        "The city of Rome",
+        "All authority in heaven and on earth"
+      ],
+      "answer": 3,
+      "explain": "The mission rests on his authority and not on our strength."
+    },
+    {
+      "id": "db-44-03-e23",
+      "type": "fill_gap",
+      "text": "I am with you ___, to the end of the age.",
+      "options": [
+        "always",
+        "sometimes",
+        "soon"
+      ],
+      "answer": 0,
+      "explain": "The first and last pages of Matthew say the same: God with us."
+    },
+    {
+      "id": "db-44-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Go",
+          "right": "Do not stay on the mountain"
+        },
+        {
+          "left": "Make disciples",
+          "right": "From all nations"
+        },
+        {
+          "left": "Baptise",
+          "right": "In the name of the Father, the Son and the Holy Spirit"
+        },
+        {
+          "left": "Teach",
+          "right": "Keep what I have commanded"
+        }
+      ],
+      "explain": "One name and yet Father, Son and Holy Spirit: the church has thought about this ever since."
+    },
+    {
+      "id": "db-44-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The eleven go to the mountain",
+        "Some doubt",
+        "Jesus sends them to all nations",
+        "He promises to be with them"
+      ],
+      "explain": "Isaiah saw the nations coming. Now the disciples go to them."
+    }
+  ],
+  "reflection": "To whom could you go this week and not wait for them to come?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-27-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 27,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A scarecrow in a cucumber field",
+  "passageLabel": "Jeremiah compares idols with the living God",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 10,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Jeremiah tells his people not to be afraid of the signs and gods of the nations. Idols are like a scarecrow in a cucumber field: they cannot speak, they must be carried, they can do neither harm nor good. The Lord is different, for he is the true and living God.",
+  "exercises": [
+    {
+      "id": "db-27-03-e21",
+      "type": "true_false",
+      "statement": "Jeremiah warns the people to be afraid of idols because they can do harm.",
+      "answer": false,
+      "explain": "He says that they can do neither evil nor good."
+    },
+    {
+      "id": "db-27-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Why must idols be carried?",
+      "options": [
+        "They are asleep",
+        "They are too holy",
+        "They cannot walk",
+        "They are tired"
+      ],
+      "answer": 2,
+      "explain": "Isaiah says elsewhere that the living God carries his people."
+    },
+    {
+      "id": "db-27-03-e23",
+      "type": "fill_gap",
+      "text": "The Lord is the true God, he is the ___ God.",
+      "options": [
+        "silent",
+        "distant",
+        "living"
+      ],
+      "answer": 2,
+      "explain": "Being alive is what separates him from everything we make."
+    },
+    {
+      "id": "db-27-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The scarecrow",
+          "right": "Looks like a person but is lifeless"
+        },
+        {
+          "left": "Silver and gold",
+          "right": "Decorate the idol"
+        },
+        {
+          "left": "Hammer and nails",
+          "right": "So that it does not fall over"
+        },
+        {
+          "left": "The living God",
+          "right": "Before him the earth trembles"
+        }
+      ],
+      "explain": "A god who needs nails so as not to fall cannot hold anyone."
+    },
+    {
+      "id": "db-27-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Do not learn the way of the nations",
+        "A craftsman makes the idol",
+        "It cannot speak or walk",
+        "The Lord is the living God"
+      ],
+      "explain": "Whoever knows the living God does not need to fear the stars."
+    }
+  ],
+  "reflection": "What are you afraid of that in truth has no power?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

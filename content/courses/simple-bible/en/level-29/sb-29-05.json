@@ -1,0 +1,93 @@
+{
+  "id": "sb-29-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 29,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The man with big barns",
+  "passageLabel": "The parable of the rich fool in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 12,
+    "verses": "13-21"
+  },
+  "estMinutes": 3,
+  "summary": "A rich man has a very good harvest. He plans to build bigger barns and to rest for many years, thinking only of himself. That same night his life ends, and Jesus says that people should be rich towards God.",
+  "exercises": [
+    {
+      "id": "sb-29-05-e21",
+      "type": "true_false",
+      "statement": "The rich man planned to share his harvest with the poor.",
+      "answer": false,
+      "explain": "In all his words he spoke only about himself and his own things."
+    },
+    {
+      "id": "sb-29-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did Jesus tell this story?",
+      "options": [
+        "Two brothers were quarrelling over money",
+        "A king had asked him",
+        "People had no food",
+        "A barn had burned down"
+      ],
+      "answer": 0,
+      "explain": "Jesus warned them to watch out for greed."
+    },
+    {
+      "id": "sb-29-05-e23",
+      "type": "fill_gap",
+      "text": "A person's life does not depend on how much he ___.",
+      "options": [
+        "owns",
+        "sleeps",
+        "travels"
+      ],
+      "answer": 0,
+      "explain": "Things can help us to live, but they cannot give life."
+    },
+    {
+      "id": "sb-29-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The rich man",
+          "right": "Planned only for himself"
+        },
+        {
+          "left": "The barns",
+          "right": "Were to be made bigger"
+        },
+        {
+          "left": "God",
+          "right": "Called him foolish"
+        },
+        {
+          "left": "True riches",
+          "right": "Being rich towards God"
+        }
+      ],
+      "explain": "Solomon asked for wisdom and not for riches. This man had riches without wisdom."
+    },
+    {
+      "id": "sb-29-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The harvest is large",
+        "The man plans bigger barns",
+        "He tells himself to rest and enjoy",
+        "That night his life ends"
+      ],
+      "explain": "He counted on many years but not on that one night."
+    }
+  ],
+  "reflection": "What can you share instead of storing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

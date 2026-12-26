@@ -1,0 +1,93 @@
+{
+  "id": "db-25-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 25,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Let justice roll down",
+  "passageLabel": "Amos speaks at the gate",
+  "passageRef": {
+    "book": "AMO",
+    "chapter": 5,
+    "verses": "11-24"
+  },
+  "estMinutes": 4,
+  "summary": "Amos lives in a time of wealth, when the poor are cheated in court and pushed aside at the gate. God says that he hates their festivals and will not listen to their songs. He wants something else: let justice roll down like waters, and righteousness like a stream that never runs dry.",
+  "exercises": [
+    {
+      "id": "db-25-01-e21",
+      "type": "true_false",
+      "statement": "God was pleased with the songs because they were beautifully sung.",
+      "answer": false,
+      "explain": "Songs without justice are noise in his ears."
+    },
+    {
+      "id": "db-25-01-e22",
+      "type": "multiple_choice",
+      "prompt": "To what does Amos compare the justice that God wants?",
+      "options": [
+        "A stream that never runs dry",
+        "A quiet garden",
+        "A burning lamp",
+        "A high wall"
+      ],
+      "answer": 0,
+      "explain": "A stream gives life to everyone along its way."
+    },
+    {
+      "id": "db-25-01-e23",
+      "type": "fill_gap",
+      "text": "Seek ___, and not evil, that you may live.",
+      "options": [
+        "good",
+        "gold",
+        "rest"
+      ],
+      "answer": 0,
+      "explain": "For Amos seeking God and seeking good belong together."
+    },
+    {
+      "id": "db-25-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The gate",
+          "right": "Where the court met"
+        },
+        {
+          "left": "The bribe",
+          "right": "Bends the law"
+        },
+        {
+          "left": "The festivals",
+          "right": "Cannot replace justice"
+        },
+        {
+          "left": "The stream",
+          "right": "Justice for all"
+        }
+      ],
+      "explain": "Worship and daily life cannot be separated."
+    },
+    {
+      "id": "db-25-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The poor are cheated at the gate",
+        "Seek good and not evil",
+        "God rejects empty festivals",
+        "Let justice roll down like waters"
+      ],
+      "explain": "Amos was a shepherd and not a professional prophet, and still he could not be silent."
+    }
+  ],
+  "reflection": "Where does justice dry up in your surroundings?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

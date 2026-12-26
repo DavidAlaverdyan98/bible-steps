@@ -1,0 +1,93 @@
+{
+  "id": "db-16-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 16,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The narrow gate",
+  "passageLabel": "The end of the Sermon on the Mount",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 7,
+    "verses": "13-27"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus closes his great sermon with pairs: two gates, two trees, two builders. The wide road is easy and crowded, and the narrow one leads to life. He warns that it is possible to say Lord, Lord and yet not do the Father's will.",
+  "exercises": [
+    {
+      "id": "db-16-04-e21",
+      "type": "true_false",
+      "statement": "Jesus says that not everyone who calls him Lord will enter the kingdom.",
+      "answer": true,
+      "explain": "What counts is doing the will of the Father."
+    },
+    {
+      "id": "db-16-04-e22",
+      "type": "multiple_choice",
+      "prompt": "How can one recognise false prophets?",
+      "options": [
+        "By their fruits",
+        "By their age",
+        "By their voice",
+        "By their clothes"
+      ],
+      "answer": 0,
+      "explain": "Outside they look like sheep, so one has to wait and look at the fruit."
+    },
+    {
+      "id": "db-16-04-e23",
+      "type": "fill_gap",
+      "text": "The house on the ___ did not fall.",
+      "options": [
+        "river",
+        "rock",
+        "sand"
+      ],
+      "answer": 1,
+      "explain": "Both houses met the same storm. The foundation made the difference."
+    },
+    {
+      "id": "db-16-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The narrow gate",
+          "right": "Leads to life"
+        },
+        {
+          "left": "The good tree",
+          "right": "Bears good fruit"
+        },
+        {
+          "left": "The rock",
+          "right": "Hearing and doing"
+        },
+        {
+          "left": "The sand",
+          "right": "Hearing without doing"
+        }
+      ],
+      "explain": "Jesus continues the line of Moses, Joshua and the first psalm."
+    },
+    {
+      "id": "db-16-04-e25",
+      "type": "order_events",
+      "prompt": "Put the pictures in the order of the passage.",
+      "items": [
+        "The two gates",
+        "The wolves in sheep's clothing",
+        "The tree and its fruit",
+        "The two builders"
+      ],
+      "explain": "Every picture asks the same question: what will become of these words?"
+    }
+  ],
+  "reflection": "Which word of Jesus have you heard often but not yet done?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

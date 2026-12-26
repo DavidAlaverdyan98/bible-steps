@@ -1,0 +1,93 @@
+{
+  "id": "db-26-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 26,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Love her again",
+  "passageLabel": "Hosea buys back his wife",
+  "passageRef": {
+    "book": "HOS",
+    "chapter": 3,
+    "verses": "1-5"
+  },
+  "estMinutes": 4,
+  "summary": "God asks the prophet Hosea to do something painful: to love again the wife who has left him for others. Hosea pays a price to bring her home. His marriage becomes a living picture of God, who does not stop loving a people that runs after other gods.",
+  "exercises": [
+    {
+      "id": "db-26-01-e21",
+      "type": "true_false",
+      "statement": "Hosea was told to forget his wife and to choose another.",
+      "answer": false,
+      "explain": "He was told to love her again, as the Lord loves Israel."
+    },
+    {
+      "id": "db-26-01-e22",
+      "type": "multiple_choice",
+      "prompt": "With what did Hosea buy back his wife?",
+      "options": [
+        "Silver and barley",
+        "Gold and perfume",
+        "A field",
+        "Two oxen"
+      ],
+      "answer": 0,
+      "explain": "The price shows how low she had fallen and how much she was worth to him."
+    },
+    {
+      "id": "db-26-01-e23",
+      "type": "fill_gap",
+      "text": "Love her as the ___ loves the people of Israel.",
+      "options": [
+        "prophet",
+        "Lord",
+        "king"
+      ],
+      "answer": 1,
+      "explain": "Hosea's pain lets us guess something of God's pain."
+    },
+    {
+      "id": "db-26-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hosea",
+          "right": "A picture of God"
+        },
+        {
+          "left": "The unfaithful wife",
+          "right": "A picture of the people"
+        },
+        {
+          "left": "The price",
+          "right": "Love costs something"
+        },
+        {
+          "left": "The many days",
+          "right": "Time to come back"
+        }
+      ],
+      "explain": "In the Bible, turning to idols is not only a mistake but a broken bond of love."
+    },
+    {
+      "id": "db-26-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Go and love her again",
+        "Hosea buys her back",
+        "She is to stay with him many days",
+        "Israel will return and seek God"
+      ],
+      "explain": "Love in this book is a decision that goes on being made."
+    }
+  ],
+  "reflection": "When has someone loved you although you did not deserve it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

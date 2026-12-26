@@ -1,0 +1,94 @@
+{
+  "id": "sb-15-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 15,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Ten good words",
+  "passageLabel": "The Ten Commandments in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 20,
+    "verses": "1-17"
+  },
+  "estMinutes": 3,
+  "summary": "At Mount Sinai God speaks to the people he has set free. He gives them ten commandments about loving God and living well with others. They are told to rest, to honour their parents, not to steal and not to lie.",
+  "exercises": [
+    {
+      "id": "sb-15-01-e21",
+      "type": "true_false",
+      "statement": "Before the commandments God reminded them that he had brought them out of slavery.",
+      "answer": true,
+      "explain": "First he saved them, and then he showed them how free people live."
+    },
+    {
+      "id": "sb-15-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Which of these is one of the commandments?",
+      "options": [
+        "Eat no fruit",
+        "Never travel",
+        "Do not steal",
+        "Do not sing"
+      ],
+      "answer": 2,
+      "explain": "The commandments protect life, family, property and truth."
+    },
+    {
+      "id": "sb-15-01-e23",
+      "type": "fill_gap",
+      "text": "Remember the ___ day and keep it holy.",
+      "options": [
+        "harvest",
+        "market",
+        "Sabbath"
+      ],
+      "answer": 2,
+      "explain": "Slaves had no rest, but God's people received a day of rest for all."
+    },
+    {
+      "id": "sb-15-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Honour",
+          "right": "Father and mother"
+        },
+        {
+          "left": "Rest",
+          "right": "On the seventh day"
+        },
+        {
+          "left": "Do not lie",
+          "right": "About your neighbour"
+        },
+        {
+          "left": "Do not envy",
+          "right": "What others have"
+        }
+      ],
+      "explain": "Each commandment protects something precious."
+    },
+    {
+      "id": "sb-15-01-e25",
+      "type": "order_events",
+      "prompt": "Put the commandments in the order of Exodus.",
+      "items": [
+        "No other gods",
+        "Keep the day of rest",
+        "Honour your parents",
+        "Do not steal"
+      ],
+      "explain": "The list moves from God to the people around us."
+    }
+  ],
+  "reflection": "Which commandment would bring more peace to your home?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches number the Ten Commandments in different ways. The lesson gives no numbers. Please check that this works for your church."
+  }
+}

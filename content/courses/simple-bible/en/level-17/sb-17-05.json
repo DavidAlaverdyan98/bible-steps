@@ -1,0 +1,93 @@
+{
+  "id": "sb-17-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 17,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Peter walks on the water",
+  "passageLabel": "Jesus walks on the sea in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 14,
+    "verses": "22-33"
+  },
+  "estMinutes": 3,
+  "summary": "The disciples are in a boat at night, and the wind is against them. Jesus comes to them, walking on the water. Peter steps out to meet him, but when he looks at the wind he begins to sink, and Jesus catches him.",
+  "exercises": [
+    {
+      "id": "sb-17-05-e21",
+      "type": "true_false",
+      "statement": "Peter really walked on the water for a moment.",
+      "answer": true,
+      "explain": "As long as he went towards Jesus he walked. When fear of the wind filled him, he sank."
+    },
+    {
+      "id": "sb-17-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Peter shout when he was sinking?",
+      "options": [
+        "Bring a rope!",
+        "Turn the boat!",
+        "I can swim!",
+        "Lord, save me!"
+      ],
+      "answer": 3,
+      "explain": "It was a very short prayer, and Jesus answered it at once."
+    },
+    {
+      "id": "sb-17-05-e23",
+      "type": "fill_gap",
+      "text": "At first the disciples thought that Jesus was a ___.",
+      "options": [
+        "ghost",
+        "fisherman",
+        "soldier"
+      ],
+      "answer": 0,
+      "explain": "Jesus told them to have courage, because it was he."
+    },
+    {
+      "id": "sb-17-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jesus",
+          "right": "Had been praying alone"
+        },
+        {
+          "left": "The disciples",
+          "right": "Were struggling with the wind"
+        },
+        {
+          "left": "Peter",
+          "right": "Stepped out of the boat"
+        },
+        {
+          "left": "The wind",
+          "right": "Stopped when they got in"
+        }
+      ],
+      "explain": "Those in the boat said: you are truly the Son of God."
+    },
+    {
+      "id": "sb-17-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus prays on the mountain",
+        "He comes to them on the water",
+        "Peter begins to sink",
+        "Jesus takes hold of him"
+      ],
+      "explain": "The bitten people looked and lived, and Peter too was safe when he turned to Jesus."
+    }
+  ],
+  "reflection": "What makes you look at the wind instead of at Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-43-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 43,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Growing up together",
+  "passageLabel": "Unity and gifts in Ephesians",
+  "passageRef": {
+    "book": "EPH",
+    "chapter": 4,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "Paul writes from prison and asks for humility, gentleness and patience, so that the unity of the Spirit is kept. Seven times he says one: one body, one Spirit, one hope, one Lord, one faith, one baptism, one God. Gifts are given so that all are equipped and the whole body grows up in love.",
+  "exercises": [
+    {
+      "id": "db-43-04-e21",
+      "type": "true_false",
+      "statement": "According to this passage, leaders are there so that the others have nothing to do.",
+      "answer": false,
+      "explain": "They are to equip the others for service."
+    },
+    {
+      "id": "db-43-04-e22",
+      "type": "multiple_choice",
+      "prompt": "How should Christians speak with each other, according to Paul?",
+      "options": [
+        "Not at all",
+        "The truth in love",
+        "As loudly as possible",
+        "Only pleasant words"
+      ],
+      "answer": 1,
+      "explain": "Truth without love hurts, and love without truth does not help."
+    },
+    {
+      "id": "db-43-04-e23",
+      "type": "fill_gap",
+      "text": "Make every effort to ___ the unity of the Spirit.",
+      "options": [
+        "invent",
+        "sell",
+        "keep"
+      ],
+      "answer": 2,
+      "explain": "Unity is already given. One can only guard it or lose it."
+    },
+    {
+      "id": "db-43-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Humility",
+          "right": "Does not put itself first"
+        },
+        {
+          "left": "Gifts",
+          "right": "Serve to build up"
+        },
+        {
+          "left": "Children in faith",
+          "right": "Are tossed about by every wind"
+        },
+        {
+          "left": "The head",
+          "right": "Christ, from whom the body grows"
+        }
+      ],
+      "explain": "Growing up means becoming more like Christ, not needing others less."
+    },
+    {
+      "id": "db-43-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Live worthy of your calling",
+        "One Lord, one faith, one baptism",
+        "Christ gives different gifts",
+        "The body grows in love"
+      ],
+      "explain": "A church is not finished. It is growing."
+    }
+  ],
+  "reflection": "What can you do to keep unity where you are?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

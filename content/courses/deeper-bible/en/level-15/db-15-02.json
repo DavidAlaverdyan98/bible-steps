@@ -1,0 +1,93 @@
+{
+  "id": "db-15-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 15,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Not by bread alone",
+  "passageLabel": "Moses remembers the forty years",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 8,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Moses explains the long way through the desert. God humbled the people, let them be hungry and fed them with manna, so that they would learn that a person does not live by bread alone. The desert was not only punishment but also the training of a father.",
+  "exercises": [
+    {
+      "id": "db-15-02-e21",
+      "type": "true_false",
+      "statement": "Moses says that God had forgotten his people in the desert.",
+      "answer": false,
+      "explain": "Even their clothes did not wear out during those years."
+    },
+    {
+      "id": "db-15-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What were the people to learn through the manna?",
+      "options": [
+        "How to save food",
+        "That Egypt was better",
+        "How to bake bread",
+        "That people live by every word of God"
+      ],
+      "answer": 3,
+      "explain": "The gift that came each morning taught them to trust each day."
+    },
+    {
+      "id": "db-15-02-e23",
+      "type": "fill_gap",
+      "text": "As a ___ trains his son, so the Lord trains you.",
+      "options": [
+        "soldier",
+        "king",
+        "father"
+      ],
+      "answer": 2,
+      "explain": "The hard years are seen here in the light of love."
+    },
+    {
+      "id": "db-15-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hunger",
+          "right": "Showed what was in the heart"
+        },
+        {
+          "left": "Manna",
+          "right": "Bread for each day"
+        },
+        {
+          "left": "Their clothes",
+          "right": "Did not wear out"
+        },
+        {
+          "left": "The good land",
+          "right": "Brooks, wheat and olive trees"
+        }
+      ],
+      "explain": "Moses warns them not to forget God in good times either."
+    },
+    {
+      "id": "db-15-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Remember the whole way",
+        "He let you be hungry and fed you",
+        "He trained you like a father",
+        "He brings you into a good land"
+      ],
+      "explain": "In the next lessons Jesus will use these very words."
+    }
+  ],
+  "reflection": "What have you learned in a dry season of your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

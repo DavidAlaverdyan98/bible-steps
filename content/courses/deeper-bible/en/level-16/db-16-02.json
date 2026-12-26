@@ -1,0 +1,93 @@
+{
+  "id": "db-16-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 16,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Whom will you serve?",
+  "passageLabel": "Joshua at Shechem",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 24,
+    "verses": "14-25"
+  },
+  "estMinutes": 4,
+  "summary": "Joshua is old and asks the people to decide. They can serve the gods of their ancestors or of their neighbours, or they can serve the Lord. He says for himself and his house: we will serve the Lord; when the people agree quickly, he warns them that it is not a light matter.",
+  "exercises": [
+    {
+      "id": "db-16-02-e21",
+      "type": "true_false",
+      "statement": "Joshua was pleased with the quick answer and asked nothing more.",
+      "answer": false,
+      "explain": "He warned them that they could not serve a holy God half-heartedly."
+    },
+    {
+      "id": "db-16-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Joshua set up as a witness?",
+      "options": [
+        "A flag",
+        "A bell",
+        "A wooden cross",
+        "A large stone"
+      ],
+      "answer": 3,
+      "explain": "The stone had heard the words, so to speak, and would remind them."
+    },
+    {
+      "id": "db-16-02-e23",
+      "type": "fill_gap",
+      "text": "I and my ___, we will serve the Lord.",
+      "options": [
+        "neighbours",
+        "army",
+        "house"
+      ],
+      "answer": 2,
+      "explain": "Joshua does not wait to see what the majority decides."
+    },
+    {
+      "id": "db-16-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The gods beyond the river",
+          "right": "The past of the ancestors"
+        },
+        {
+          "left": "The gods of the Amorites",
+          "right": "The habits of the neighbours"
+        },
+        {
+          "left": "Joshua's house",
+          "right": "Has decided"
+        },
+        {
+          "left": "The stone",
+          "right": "Witness of the promise"
+        }
+      ],
+      "explain": "Everyone serves someone. The question is only whom."
+    },
+    {
+      "id": "db-16-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joshua puts the choice before them",
+        "The people answer",
+        "Joshua warns them",
+        "He sets up a stone"
+      ],
+      "explain": "Moses said choose life. Joshua asks for the decision in daily life."
+    }
+  ],
+  "reflection": "What competes most with God for your loyalty?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

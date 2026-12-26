@@ -1,0 +1,93 @@
+{
+  "id": "sb-23-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 23,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The widow who kept coming",
+  "passageLabel": "The parable of the persistent widow in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 18,
+    "verses": "1-8"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus tells about a widow who keeps coming to a judge and asking for justice. The judge does not care about God or people, but in the end he helps her because she does not stop. Jesus tells the story to teach us to pray and not to give up.",
+  "exercises": [
+    {
+      "id": "sb-23-04-e21",
+      "type": "true_false",
+      "statement": "The judge in the story was a kind man who feared God.",
+      "answer": false,
+      "explain": "He cared for nobody. If even he listened, how much more will God listen, who is good!"
+    },
+    {
+      "id": "sb-23-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the widow ask for?",
+      "options": [
+        "Bread",
+        "A husband",
+        "Justice",
+        "A new house"
+      ],
+      "answer": 2,
+      "explain": "She had been treated unfairly and had no one to defend her."
+    },
+    {
+      "id": "sb-23-04-e23",
+      "type": "fill_gap",
+      "text": "Jesus told this story so that we should always pray and not lose ___.",
+      "options": [
+        "time",
+        "heart",
+        "money"
+      ],
+      "answer": 1,
+      "explain": "Prayer is not about tiring God but about trusting him."
+    },
+    {
+      "id": "sb-23-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The widow",
+          "right": "Kept coming"
+        },
+        {
+          "left": "The judge",
+          "right": "Cared for nobody"
+        },
+        {
+          "left": "God",
+          "right": "Hears those who cry to him"
+        },
+        {
+          "left": "The question at the end",
+          "right": "Will there be faith on earth?"
+        }
+      ],
+      "explain": "Jesus shows by contrast how different God is from that judge."
+    },
+    {
+      "id": "sb-23-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The widow comes to the judge",
+        "The judge refuses for a while",
+        "She keeps on asking",
+        "The judge gives her justice"
+      ],
+      "explain": "Hannah prayed year after year, and she did not give up either."
+    }
+  ],
+  "reflection": "Which prayer do you want to take up again?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

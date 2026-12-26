@@ -1,0 +1,93 @@
+{
+  "id": "db-9-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 9,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "I will bring you out",
+  "passageLabel": "God repeats his promise to Moses",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 6,
+    "verses": "2-8"
+  },
+  "estMinutes": 4,
+  "summary": "Things have become worse, and the people no longer listen because their spirit is broken. God repeats his name and gives promises: I will bring you out, I will free you, I will redeem you, I will take you as my people. Freedom has a goal, and it is life with God.",
+  "exercises": [
+    {
+      "id": "db-9-01-e21",
+      "type": "true_false",
+      "statement": "God promised only to change the work of the slaves.",
+      "answer": false,
+      "explain": "He promised to set them free and to make them his own people."
+    },
+    {
+      "id": "db-9-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What is the goal of the liberation, according to God's words?",
+      "options": [
+        "You will all be rich",
+        "You will be my people and I will be your God",
+        "You will never have trouble",
+        "You will rule Egypt"
+      ],
+      "answer": 1,
+      "explain": "Israel is freed not only from something but for someone."
+    },
+    {
+      "id": "db-9-01-e23",
+      "type": "fill_gap",
+      "text": "I will redeem you with an outstretched ___.",
+      "options": [
+        "sail",
+        "arm",
+        "rope"
+      ],
+      "answer": 1,
+      "explain": "To redeem means to buy back a relative from slavery."
+    },
+    {
+      "id": "db-9-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bring out",
+          "right": "Away from heavy burdens"
+        },
+        {
+          "left": "Set free",
+          "right": "No longer slaves"
+        },
+        {
+          "left": "Redeem",
+          "right": "Bought back like family"
+        },
+        {
+          "left": "Take",
+          "right": "Accepted as God's people"
+        }
+      ],
+      "explain": "Jewish families remember these promises at Passover with four cups."
+    },
+    {
+      "id": "db-9-01-e25",
+      "type": "order_events",
+      "prompt": "Put God's promises in order.",
+      "items": [
+        "I will bring you out",
+        "I will redeem you",
+        "I will take you as my people",
+        "I will give you the land"
+      ],
+      "explain": "The promises come before anything has changed."
+    }
+  ],
+  "reflection": "From what would you like God to set you free, and for what?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-12-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 12,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The glory fills the tent",
+  "passageLabel": "The end of the book of Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 40,
+    "verses": "34-38"
+  },
+  "estMinutes": 4,
+  "summary": "When the work is finished, the cloud covers the tent, and the glory of the Lord fills it so that not even Moses can go in. The book of Exodus began with slavery and ends with God in the middle of the camp. The cloud also leads: when it rises, the people set out.",
+  "exercises": [
+    {
+      "id": "db-12-02-e21",
+      "type": "true_false",
+      "statement": "Moses himself could not enter while the glory filled the tent.",
+      "answer": true,
+      "explain": "The nearness of God is a gift that remains holy."
+    },
+    {
+      "id": "db-12-02-e22",
+      "type": "multiple_choice",
+      "prompt": "How did the people know when to travel on?",
+      "options": [
+        "They voted",
+        "A trumpet of the king sounded",
+        "The river dried up",
+        "The cloud rose from the tent"
+      ],
+      "answer": 3,
+      "explain": "God lived among them and led them at the same time."
+    },
+    {
+      "id": "db-12-02-e23",
+      "type": "fill_gap",
+      "text": "By night there was ___ in the cloud.",
+      "options": [
+        "fire",
+        "music",
+        "rain"
+      ],
+      "answer": 0,
+      "explain": "No hour of the day was without a sign of God's presence."
+    },
+    {
+      "id": "db-12-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The cloud",
+          "right": "Covers and leads"
+        },
+        {
+          "left": "The glory",
+          "right": "God's presence fills the tent"
+        },
+        {
+          "left": "The rising cloud",
+          "right": "Time to set out"
+        },
+        {
+          "left": "The resting cloud",
+          "right": "Time to wait"
+        }
+      ],
+      "explain": "Walking with God means both moving and waiting."
+    },
+    {
+      "id": "db-12-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The tent is finished",
+        "The cloud covers it",
+        "The glory fills it",
+        "The people follow the cloud"
+      ],
+      "explain": "The way from the burning bush leads to the shining tent."
+    }
+  ],
+  "reflection": "Is this a time of waiting or of setting out for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

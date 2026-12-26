@@ -1,0 +1,93 @@
+{
+  "id": "sb-46-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 46,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Breakfast by the sea",
+  "passageLabel": "Jesus appears by the lake in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 21,
+    "verses": "1-14"
+  },
+  "estMinutes": 3,
+  "summary": "Seven disciples fish all night and catch nothing. In the morning someone on the shore tells them to cast the net on the right side, and it is filled with fish. They recognise Jesus, who has already prepared fish and bread on a fire.",
+  "exercises": [
+    {
+      "id": "sb-46-02-e21",
+      "type": "true_false",
+      "statement": "The disciples had caught many fish before Jesus spoke to them.",
+      "answer": false,
+      "explain": "They had caught nothing all night."
+    },
+    {
+      "id": "sb-46-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Who jumped into the water to reach Jesus?",
+      "options": [
+        "Peter",
+        "Nathanael",
+        "Thomas",
+        "John"
+      ],
+      "answer": 0,
+      "explain": "He could not wait for the boat to reach the shore."
+    },
+    {
+      "id": "sb-46-02-e23",
+      "type": "fill_gap",
+      "text": "Jesus said to them: come and have ___!",
+      "options": [
+        "rest",
+        "money",
+        "breakfast"
+      ],
+      "answer": 2,
+      "explain": "The risen Lord cared about hungry and tired friends."
+    },
+    {
+      "id": "sb-46-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The net",
+          "right": "Did not tear"
+        },
+        {
+          "left": "The beloved disciple",
+          "right": "Said: it is the Lord"
+        },
+        {
+          "left": "Peter",
+          "right": "Jumped into the sea"
+        },
+        {
+          "left": "Jesus",
+          "right": "Had a fire ready"
+        }
+      ],
+      "explain": "They had once been called to follow him beside this same lake."
+    },
+    {
+      "id": "sb-46-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They fish all night in vain",
+        "They cast the net on the right side",
+        "They recognise Jesus",
+        "They eat together"
+      ],
+      "explain": "Jesus met them in the middle of their everyday work."
+    }
+  ],
+  "reflection": "Where in your ordinary day could Jesus meet you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

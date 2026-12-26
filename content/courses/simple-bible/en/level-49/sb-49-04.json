@@ -1,0 +1,93 @@
+{
+  "id": "sb-49-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 49,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The shipwreck",
+  "passageLabel": "Paul's voyage in the storm",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 27,
+    "verses": "13-44"
+  },
+  "estMinutes": 3,
+  "summary": "Paul is a prisoner on a ship to Rome when a violent storm drives them for many days. All hope is gone, but Paul tells of an angel's promise that no one will die. He urges everyone to eat, the ship breaks up near the shore, and all reach land.",
+  "exercises": [
+    {
+      "id": "sb-49-04-e21",
+      "type": "true_false",
+      "statement": "Everyone on the ship was saved.",
+      "answer": true,
+      "explain": "Some swam, and others held on to planks."
+    },
+    {
+      "id": "sb-49-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Paul do before all the people on the ship?",
+      "options": [
+        "He took the captain's place",
+        "He gave thanks to God and ate bread",
+        "He jumped into the sea",
+        "He went to sleep"
+      ],
+      "answer": 1,
+      "explain": "His calm gave courage to all the others."
+    },
+    {
+      "id": "sb-49-04-e23",
+      "type": "fill_gap",
+      "text": "An ___ had told Paul not to be afraid.",
+      "options": [
+        "angel",
+        "sailor",
+        "officer"
+      ],
+      "answer": 0,
+      "explain": "God's promise was for all who were sailing with him."
+    },
+    {
+      "id": "sb-49-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The storm",
+          "right": "Lasted many days"
+        },
+        {
+          "left": "The cargo",
+          "right": "Was thrown into the sea"
+        },
+        {
+          "left": "The officer",
+          "right": "Wanted to save Paul"
+        },
+        {
+          "left": "The ship",
+          "right": "Broke up near the shore"
+        }
+      ],
+      "explain": "One person who trusts God can give hope to a whole ship."
+    },
+    {
+      "id": "sb-49-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The storm seizes the ship",
+        "Paul tells of the angel",
+        "They eat together",
+        "They all reach land"
+      ],
+      "explain": "As in the psalm, God brought them safely to shore."
+    }
+  ],
+  "reflection": "To whom could you give courage in the middle of a storm?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

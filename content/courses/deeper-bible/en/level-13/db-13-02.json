@@ -1,0 +1,93 @@
+{
+  "id": "db-13-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 13,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The Day of Atonement",
+  "passageLabel": "The two goats in Leviticus",
+  "passageRef": {
+    "book": "LEV",
+    "chapter": 16,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "Once a year the high priest enters the most holy place, dressed in simple linen. One goat is offered for the sins of the people. Over the other he confesses their guilt, and it is sent away into the desert, carrying the guilt where no one will find it again.",
+  "exercises": [
+    {
+      "id": "db-13-02-e21",
+      "type": "true_false",
+      "statement": "The high priest could enter the most holy place whenever he wished.",
+      "answer": false,
+      "explain": "He could enter only once a year, on this day."
+    },
+    {
+      "id": "db-13-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What happened to the second goat?",
+      "options": [
+        "It was given to a poor family",
+        "It was sold",
+        "It was kept by the priest",
+        "It was sent into the desert"
+      ],
+      "answer": 3,
+      "explain": "Everyone could see that the guilt was being carried away."
+    },
+    {
+      "id": "db-13-02-e23",
+      "type": "fill_gap",
+      "text": "The goat carries all their ___ into a lonely land.",
+      "options": [
+        "gold",
+        "grain",
+        "guilt"
+      ],
+      "answer": 2,
+      "explain": "Later a psalm says: as far as the east is from the west."
+    },
+    {
+      "id": "db-13-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The linen clothes",
+          "right": "Simple and humble"
+        },
+        {
+          "left": "The first goat",
+          "right": "Offered for the people"
+        },
+        {
+          "left": "The second goat",
+          "right": "Carries the guilt away"
+        },
+        {
+          "left": "The high priest",
+          "right": "Offers first for himself"
+        }
+      ],
+      "explain": "Forgiveness has two sides here: guilt is covered, and it is taken away."
+    },
+    {
+      "id": "db-13-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The high priest puts on linen clothes",
+        "He offers for himself",
+        "He offers the first goat",
+        "He sends the second goat away"
+      ],
+      "explain": "Jewish people keep this day as Yom Kippur to this day."
+    }
+  ],
+  "reflection": "What guilt would you like to see carried away?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-19-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 19,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Bartimaeus of Jericho",
+  "passageLabel": "Blind Bartimaeus in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 10,
+    "verses": "46-52"
+  },
+  "estMinutes": 3,
+  "summary": "Bartimaeus is blind and sits begging by the road at Jericho. When he hears that Jesus is passing, he shouts for mercy, and people tell him to be quiet. Jesus calls him and heals him, and he follows Jesus along the road.",
+  "exercises": [
+    {
+      "id": "sb-19-05-e21",
+      "type": "true_false",
+      "statement": "Bartimaeus shouted even louder when people tried to silence him.",
+      "answer": true,
+      "explain": "He did not want to miss his chance to meet Jesus."
+    },
+    {
+      "id": "sb-19-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus ask him?",
+      "options": [
+        "Who are your parents?",
+        "Can you sing?",
+        "What do you want me to do for you?",
+        "Where is your money?"
+      ],
+      "answer": 2,
+      "explain": "Jesus let him say his need in his own words."
+    },
+    {
+      "id": "sb-19-05-e23",
+      "type": "fill_gap",
+      "text": "Bartimaeus called Jesus the Son of ___.",
+      "options": [
+        "David",
+        "Noah",
+        "Moses"
+      ],
+      "answer": 0,
+      "explain": "He used a name for the promised king."
+    },
+    {
+      "id": "sb-19-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bartimaeus",
+          "right": "Threw off his cloak"
+        },
+        {
+          "left": "The crowd",
+          "right": "Told him to be quiet"
+        },
+        {
+          "left": "Jesus",
+          "right": "Stopped and called him"
+        },
+        {
+          "left": "The road",
+          "right": "Where he followed Jesus"
+        }
+      ],
+      "explain": "At Jericho walls had once fallen at a shout. Now a cry for mercy was heard there."
+    },
+    {
+      "id": "sb-19-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Bartimaeus hears about Jesus",
+        "He shouts for mercy",
+        "Jesus calls him",
+        "He can see again"
+      ],
+      "explain": "His faith was heard before his eyes were opened."
+    }
+  ],
+  "reflection": "What would you answer if Jesus asked what you want him to do for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

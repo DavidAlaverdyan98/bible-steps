@@ -1,0 +1,93 @@
+{
+  "id": "db-24-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 24,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Do not say: I am too young",
+  "passageLabel": "The call of Jeremiah",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 1,
+    "verses": "4-10"
+  },
+  "estMinutes": 4,
+  "summary": "God tells Jeremiah that he knew him before he was born and appointed him a prophet to the nations. Jeremiah answers that he is too young and cannot speak. God does not discuss his abilities but promises his presence and puts his words into Jeremiah's mouth.",
+  "exercises": [
+    {
+      "id": "db-24-02-e21",
+      "type": "true_false",
+      "statement": "God had a purpose for Jeremiah before he was born.",
+      "answer": true,
+      "explain": "The call does not begin with what Jeremiah can do."
+    },
+    {
+      "id": "db-24-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did God touch?",
+      "options": [
+        "Jeremiah's mouth",
+        "Jeremiah's eyes",
+        "Jeremiah's scroll",
+        "Jeremiah's feet"
+      ],
+      "answer": 0,
+      "explain": "With Isaiah it was the lips, and here it is the mouth."
+    },
+    {
+      "id": "db-24-02-e23",
+      "type": "fill_gap",
+      "text": "Do not be afraid, for I am ___ you.",
+      "options": [
+        "behind",
+        "above",
+        "with"
+      ],
+      "answer": 2,
+      "explain": "Moses and Gideon had heard the same answer."
+    },
+    {
+      "id": "db-24-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "I knew you",
+          "right": "God comes first"
+        },
+        {
+          "left": "I am too young",
+          "right": "Jeremiah's objection"
+        },
+        {
+          "left": "I am with you",
+          "right": "God's answer"
+        },
+        {
+          "left": "To pull down and to build",
+          "right": "Jeremiah's task"
+        }
+      ],
+      "explain": "His words will hurt first and then heal."
+    },
+    {
+      "id": "db-24-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God says that he knew him",
+        "Jeremiah objects",
+        "God touches his mouth",
+        "God gives him his task"
+      ],
+      "explain": "Excuses are not new, and neither is God's patience."
+    }
+  ],
+  "reflection": "Behind which excuse do you like to hide?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

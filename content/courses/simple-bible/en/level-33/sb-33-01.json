@@ -1,0 +1,93 @@
+{
+  "id": "sb-33-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 33,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Elisha takes up the cloak",
+  "passageLabel": "Elijah is taken to heaven in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 2,
+    "verses": "1-14"
+  },
+  "estMinutes": 3,
+  "summary": "Elijah knows that he will soon leave, and Elisha will not go away from him. A chariot of fire comes between them, and Elijah goes up to heaven in a whirlwind. Elisha picks up his cloak and continues his work.",
+  "exercises": [
+    {
+      "id": "sb-33-01-e21",
+      "type": "true_false",
+      "statement": "Elisha left Elijah when he was told to stay behind.",
+      "answer": false,
+      "explain": "Three times Elijah told him to stay, and three times Elisha went on with him."
+    },
+    {
+      "id": "sb-33-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Elisha ask from Elijah?",
+      "options": [
+        "His staff",
+        "His house",
+        "A double share of his spirit",
+        "His money"
+      ],
+      "answer": 2,
+      "explain": "He asked for what he needed for the hard task ahead."
+    },
+    {
+      "id": "sb-33-01-e23",
+      "type": "fill_gap",
+      "text": "Elisha struck the ___ with the cloak, and it opened before him.",
+      "options": [
+        "Jordan",
+        "sea",
+        "Nile"
+      ],
+      "answer": 0,
+      "explain": "God, who had been with Elijah, was now with him."
+    },
+    {
+      "id": "sb-33-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Elijah",
+          "right": "Was taken up to heaven"
+        },
+        {
+          "left": "Elisha",
+          "right": "Received the cloak"
+        },
+        {
+          "left": "The chariot",
+          "right": "Was of fire"
+        },
+        {
+          "left": "The Jordan",
+          "right": "Opened twice that day"
+        }
+      ],
+      "explain": "A great teacher leaves, but God's work goes on."
+    },
+    {
+      "id": "sb-33-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They walk to the Jordan",
+        "They cross on dry ground",
+        "Elijah is taken up",
+        "Elisha crosses back"
+      ],
+      "explain": "Joshua followed Moses, and Elisha followed Elijah."
+    }
+  ],
+  "reflection": "Who has passed on faith or courage to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

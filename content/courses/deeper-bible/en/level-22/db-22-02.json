@@ -1,0 +1,93 @@
+{
+  "id": "db-22-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 22,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Eternity in the heart",
+  "passageLabel": "A time for everything in Ecclesiastes",
+  "passageRef": {
+    "book": "ECC",
+    "chapter": 3,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "The Teacher sings of the times of life: to be born and to die, to weep and to laugh, to keep silence and to speak. People cannot choose all the times, but God makes everything beautiful in its time. He has put eternity into the human heart, and so we long for more than we can see.",
+  "exercises": [
+    {
+      "id": "db-22-02-e21",
+      "type": "true_false",
+      "statement": "The Teacher says that people can understand all of God's work from beginning to end.",
+      "answer": false,
+      "explain": "They sense eternity but cannot see the whole."
+    },
+    {
+      "id": "db-22-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the Teacher call a gift of God?",
+      "options": [
+        "To be always young",
+        "To know the future",
+        "To eat, drink and find joy in one's work",
+        "To be rich"
+      ],
+      "answer": 2,
+      "explain": "Small joys are not worthless when they are received from God."
+    },
+    {
+      "id": "db-22-02-e23",
+      "type": "fill_gap",
+      "text": "He has put ___ into the human heart.",
+      "options": [
+        "winter",
+        "silver",
+        "eternity"
+      ],
+      "answer": 2,
+      "explain": "Our longing is a trace of the one who made us."
+    },
+    {
+      "id": "db-22-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "A time to weep",
+          "right": "And a time to laugh"
+        },
+        {
+          "left": "A time to plant",
+          "right": "And a time to uproot"
+        },
+        {
+          "left": "A time to keep silence",
+          "right": "And a time to speak"
+        },
+        {
+          "left": "A time to tear",
+          "right": "And a time to sew"
+        }
+      ],
+      "explain": "Fourteen pairs embrace the whole of life."
+    },
+    {
+      "id": "db-22-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Everything has its time",
+        "God makes everything beautiful in its time",
+        "He puts eternity in the heart",
+        "To enjoy one's work is God's gift"
+      ],
+      "explain": "Under the sun things look empty. From God's hand they become gifts."
+    }
+  ],
+  "reflection": "Which time is it now in your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

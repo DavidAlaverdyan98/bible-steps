@@ -1,0 +1,94 @@
+{
+  "id": "db-48-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 48,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Running with endurance",
+  "passageLabel": "The race in the letter to the Hebrews",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 12,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "The letter compares faith with a race in a stadium. In the stands sits a cloud of witnesses, all those who trusted God before us. The runners lay aside what weighs them down and look to Jesus, who endured the cross and has already reached the goal.",
+  "exercises": [
+    {
+      "id": "db-48-04-e21",
+      "type": "true_false",
+      "statement": "The passage says that hardship can be a way in which God trains his children.",
+      "answer": true,
+      "explain": "It is not a sign that God has rejected them."
+    },
+    {
+      "id": "db-48-04-e22",
+      "type": "multiple_choice",
+      "prompt": "To whom should the runners look?",
+      "options": [
+        "To their feet",
+        "To the other runners",
+        "To Jesus",
+        "To the prize money"
+      ],
+      "answer": 2,
+      "explain": "Whoever looks around while running loses speed and direction."
+    },
+    {
+      "id": "db-48-04-e23",
+      "type": "fill_gap",
+      "text": "Let us run with ___ the race that is set before us.",
+      "options": [
+        "anger",
+        "endurance",
+        "luck"
+      ],
+      "answer": 1,
+      "explain": "It is a long-distance race and not a sprint."
+    },
+    {
+      "id": "db-48-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The cloud of witnesses",
+          "right": "Those who believed before us"
+        },
+        {
+          "left": "The weight",
+          "right": "Everything that hinders"
+        },
+        {
+          "left": "Jesus",
+          "right": "The pioneer and perfecter of faith"
+        },
+        {
+          "left": "Discipline",
+          "right": "Later brings peace and righteousness"
+        }
+      ],
+      "explain": "Abraham, Moses, Rahab: we met many of these witnesses on our way."
+    },
+    {
+      "id": "db-48-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "We have a cloud of witnesses",
+        "Lay aside every weight",
+        "Look to Jesus",
+        "God treats you as his children"
+      ],
+      "explain": "One does not run alone, even when it feels lonely."
+    }
+  ],
+  "reflection": "What weight could you put down in order to run more freely?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The passage on God's discipline has sometimes been misused to justify violence. It speaks of God's fatherly care and not of permission to hurt others."
+  }
+}

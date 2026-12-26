@@ -1,0 +1,93 @@
+{
+  "id": "db-44-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 44,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A house of prayer for all",
+  "passageLabel": "Isaiah opens the doors of the temple",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 56,
+    "verses": "3-8"
+  },
+  "estMinutes": 4,
+  "summary": "Two people are afraid that they do not belong: the foreigner and the man who can have no children. God tells them through Isaiah that whoever holds to him and his covenant is welcome. He will bring them to his holy mountain and give them joy, for his house is to be a house of prayer for all peoples.",
+  "exercises": [
+    {
+      "id": "db-44-01-e21",
+      "type": "true_false",
+      "statement": "God promises the childless man a name better than sons and daughters.",
+      "answer": true,
+      "explain": "Whoever has no descendants is not forgotten by God."
+    },
+    {
+      "id": "db-44-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What is God's house to be called?",
+      "options": [
+        "A house of prayer for all peoples",
+        "The house of the king",
+        "A house of silence",
+        "A house for priests only"
+      ],
+      "answer": 0,
+      "explain": "Jesus quoted these very words in the temple."
+    },
+    {
+      "id": "db-44-01-e23",
+      "type": "fill_gap",
+      "text": "Let the foreigner not say: the Lord will ___ me from his people.",
+      "options": [
+        "ask",
+        "teach",
+        "separate"
+      ],
+      "answer": 2,
+      "explain": "God contradicts this fear before it is spoken aloud."
+    },
+    {
+      "id": "db-44-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The foreigner",
+          "right": "Is brought to the holy mountain"
+        },
+        {
+          "left": "The childless man",
+          "right": "Receives a lasting name"
+        },
+        {
+          "left": "The temple",
+          "right": "House of prayer for all"
+        },
+        {
+          "left": "The Lord",
+          "right": "Gathers still others"
+        }
+      ],
+      "explain": "In Acts an official from Ethiopia, reading Isaiah, learns that this is meant for him."
+    },
+    {
+      "id": "db-44-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The foreigner is not to be afraid",
+        "God gives a lasting name",
+        "God brings them to his mountain",
+        "God gathers still others"
+      ],
+      "explain": "The promise to Abraham knocks from inside on the doors of the temple."
+    }
+  ],
+  "reflection": "Who might feel in your church or group that they do not belong?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

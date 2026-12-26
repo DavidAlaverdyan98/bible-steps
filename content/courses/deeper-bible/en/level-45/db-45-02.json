@@ -1,0 +1,93 @@
+{
+  "id": "db-45-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 45,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Egypt my people",
+  "passageLabel": "An astonishing promise in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 19,
+    "verses": "23-25"
+  },
+  "estMinutes": 4,
+  "summary": "Egypt had enslaved Israel, and Assyria had destroyed the north. Isaiah sees a road running between these two enemies, and Israel in the middle as a blessing. Then God speaks a sentence that must have taken the listeners' breath away: blessed be Egypt my people and Assyria the work of my hands.",
+  "exercises": [
+    {
+      "id": "db-45-02-e21",
+      "type": "true_false",
+      "statement": "God uses names of honour for Israel's enemies here.",
+      "answer": true,
+      "explain": "My people and the work of my hands had been words for Israel."
+    },
+    {
+      "id": "db-45-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What connects Egypt and Assyria in the vision?",
+      "options": [
+        "A sea",
+        "A road",
+        "A wall",
+        "A war"
+      ],
+      "answer": 1,
+      "explain": "Where armies once marched, people now travel to worship together."
+    },
+    {
+      "id": "db-45-02-e23",
+      "type": "fill_gap",
+      "text": "Israel will be a ___ in the midst of the earth.",
+      "options": [
+        "blessing",
+        "fortress",
+        "desert"
+      ],
+      "answer": 0,
+      "explain": "This is what God had promised Abraham."
+    },
+    {
+      "id": "db-45-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Egypt",
+          "right": "My people"
+        },
+        {
+          "left": "Assyria",
+          "right": "The work of my hands"
+        },
+        {
+          "left": "Israel",
+          "right": "My inheritance"
+        },
+        {
+          "left": "The road",
+          "right": "Links former enemies"
+        }
+      ],
+      "explain": "Israel loses nothing when others too are blessed."
+    },
+    {
+      "id": "db-45-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "A road leads from Egypt to Assyria",
+        "They worship together",
+        "Israel is the third with them",
+        "God blesses all three"
+      ],
+      "explain": "If God can say this, no enemy is an enemy for ever."
+    }
+  ],
+  "reflection": "Whom would you have to see with new eyes if God called them my people?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

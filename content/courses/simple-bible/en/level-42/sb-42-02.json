@@ -1,0 +1,93 @@
+{
+  "id": "sb-42-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 42,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Mary pours out the perfume",
+  "passageLabel": "The dinner in Bethany in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 12,
+    "verses": "1-8"
+  },
+  "estMinutes": 3,
+  "summary": "Six days before Passover Jesus is at dinner in Bethany, and Lazarus is at the table. Mary pours very expensive perfume on his feet and wipes them with her hair. Judas complains about the waste, but Jesus defends her.",
+  "exercises": [
+    {
+      "id": "sb-42-02-e21",
+      "type": "true_false",
+      "statement": "Jesus told Mary that she had wasted the perfume.",
+      "answer": false,
+      "explain": "He said that she had done it for the day of his burial."
+    },
+    {
+      "id": "sb-42-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Who complained about the price?",
+      "options": [
+        "John",
+        "Lazarus",
+        "Martha",
+        "Judas"
+      ],
+      "answer": 3,
+      "explain": "He spoke of the poor, but he used to steal from the money box."
+    },
+    {
+      "id": "sb-42-02-e23",
+      "type": "fill_gap",
+      "text": "The house was filled with the ___ of the perfume.",
+      "options": [
+        "price",
+        "colour",
+        "scent"
+      ],
+      "answer": 2,
+      "explain": "Love is something everyone in the house can notice."
+    },
+    {
+      "id": "sb-42-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary",
+          "right": "Poured out the perfume"
+        },
+        {
+          "left": "Martha",
+          "right": "Served at the table"
+        },
+        {
+          "left": "Lazarus",
+          "right": "Sat with Jesus"
+        },
+        {
+          "left": "Judas",
+          "right": "Kept the money box"
+        }
+      ],
+      "explain": "Each showed what was in the heart."
+    },
+    {
+      "id": "sb-42-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus comes to Bethany",
+        "Mary pours out the perfume",
+        "Judas complains",
+        "Jesus defends Mary"
+      ],
+      "explain": "Mary gave her best without counting the cost."
+    }
+  ],
+  "reflection": "What would you like to give Jesus from your heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

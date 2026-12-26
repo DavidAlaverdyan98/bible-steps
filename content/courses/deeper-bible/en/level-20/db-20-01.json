@@ -1,0 +1,93 @@
+{
+  "id": "db-20-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 20,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Where wisdom begins",
+  "passageLabel": "The opening of the book of Proverbs",
+  "passageRef": {
+    "book": "PRO",
+    "chapter": 1,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "The book of Proverbs wants to teach wisdom, and wisdom here means skill for living: to act fairly, to think clearly, to choose well. The simple can learn, and the wise can learn more. The beginning of it all is the fear of the Lord, which means deep respect and trust.",
+  "exercises": [
+    {
+      "id": "db-20-01-e21",
+      "type": "true_false",
+      "statement": "According to Proverbs, those who are already wise have nothing more to learn.",
+      "answer": false,
+      "explain": "The wise listen and increase their learning."
+    },
+    {
+      "id": "db-20-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What is meant by the fear of the Lord?",
+      "options": [
+        "Deep respect and trust",
+        "Fear of thunder",
+        "Panic",
+        "Hiding from God"
+      ],
+      "answer": 0,
+      "explain": "Such respect puts everything else in its right place."
+    },
+    {
+      "id": "db-20-01-e23",
+      "type": "fill_gap",
+      "text": "The fear of the Lord is the ___ of knowledge.",
+      "options": [
+        "enemy",
+        "end",
+        "beginning"
+      ],
+      "answer": 2,
+      "explain": "Without a beginning one can know a great deal and still lose the way."
+    },
+    {
+      "id": "db-20-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Wisdom",
+          "right": "Skill for living"
+        },
+        {
+          "left": "Instruction",
+          "right": "Being ready to be corrected"
+        },
+        {
+          "left": "The simple",
+          "right": "Can learn good sense"
+        },
+        {
+          "left": "Fools",
+          "right": "Despise wisdom"
+        }
+      ],
+      "explain": "In the Bible the opposite of wisdom is not ignorance but refusing to learn."
+    },
+    {
+      "id": "db-20-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "These are the proverbs of Solomon",
+        "They teach wisdom and fairness",
+        "The wise should listen too",
+        "The fear of the Lord is the beginning"
+      ],
+      "explain": "Solomon had once asked for a listening heart. This book invites us to do the same."
+    }
+  ],
+  "reflection": "From whom have you learned wisdom for living?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

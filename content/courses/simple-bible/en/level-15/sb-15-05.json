@@ -1,0 +1,93 @@
+{
+  "id": "sb-15-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 15,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The rich man's question",
+  "passageLabel": "The rich man and Jesus in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 10,
+    "verses": "17-27"
+  },
+  "estMinutes": 3,
+  "summary": "A man runs to Jesus and asks how to receive eternal life. He says he has kept the commandments since he was young. Jesus looks at him with love and invites him to sell what he has, give to the poor and follow, but the man goes away sad.",
+  "exercises": [
+    {
+      "id": "sb-15-05-e21",
+      "type": "true_false",
+      "statement": "Jesus looked at the man and loved him.",
+      "answer": true,
+      "explain": "The hard invitation came from love, not from anger."
+    },
+    {
+      "id": "sb-15-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did the man go away sad?",
+      "options": [
+        "He had many possessions",
+        "He was ill",
+        "He had lost his way",
+        "He did not like the disciples"
+      ],
+      "answer": 0,
+      "explain": "His riches held him more strongly than he had thought."
+    },
+    {
+      "id": "sb-15-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus said it is easier for a ___ to go through the eye of a needle than for a rich man to enter God's kingdom.",
+      "options": [
+        "sheep",
+        "dove",
+        "camel"
+      ],
+      "answer": 2,
+      "explain": "It is a surprising picture that people do not forget."
+    },
+    {
+      "id": "sb-15-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The man",
+          "right": "Knelt before Jesus"
+        },
+        {
+          "left": "The commandments",
+          "right": "He had kept them"
+        },
+        {
+          "left": "The poor",
+          "right": "Were to receive his money"
+        },
+        {
+          "left": "God",
+          "right": "Can do what people cannot"
+        }
+      ],
+      "explain": "Jesus said that with God everything is possible."
+    },
+    {
+      "id": "sb-15-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The man runs to Jesus",
+        "Jesus speaks of the commandments",
+        "Jesus invites him to follow",
+        "The man goes away sad"
+      ],
+      "explain": "He kept the rules, but he found it hard to let go."
+    }
+  ],
+  "reflection": "What would be hardest for you to let go of?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,86 +6,88 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A child is born in Bethlehem",
-  "passageLabel": "The birth of Jesus in the Gospel of Luke",
+  "title": "Light, land and life",
+  "passageLabel": "The first days of creation in Genesis",
   "passageRef": {
-    "book": "LUK",
-    "chapter": 2,
-    "verses": "1-20"
+    "book": "GEN",
+    "chapter": 1,
+    "verses": "1-25"
   },
-  "estMinutes": 4,
-  "summary": "Mary and Joseph travel to Bethlehem, where Jesus is born and laid in a manger. That night an angel brings the news to shepherds in the fields, and they hurry to find the child and then tell others what they have seen.",
+  "estMinutes": 3,
+  "summary": "In the beginning everything is dark and empty, and God speaks. Light, sky, sea, land, plants, sun, moon, stars and animals appear one after another. God looks at each thing and sees that it is good.",
   "exercises": [
     {
-      "id": "sb-1-01-e1",
-      "type": "multiple_choice",
-      "prompt": "Why did Mary and Joseph travel to Bethlehem?",
-      "options": [
-        "To visit relatives for a feast",
-        "Because the emperor ordered everyone to register",
-        "To hide from King Herod",
-        "To look for work as builders"
-      ],
-      "answer": 1,
-      "explain": "Luke says the emperor ordered a registration of the people, and everyone went to their own family's town. Joseph belonged to the family of King David, whose town was Bethlehem."
+      "id": "sb-1-01-e21",
+      "type": "true_false",
+      "statement": "God made the sun before he made light.",
+      "answer": false,
+      "explain": "Light came first, on the first day. The sun and the moon came on the fourth day."
     },
     {
-      "id": "sb-1-01-e2",
+      "id": "sb-1-01-e22",
       "type": "multiple_choice",
-      "prompt": "Where did Mary lay the newborn Jesus?",
+      "prompt": "How did God make the light?",
       "options": [
-        "In a cradle in the temple",
-        "In a bed in a palace",
-        "In a manger, a feeding trough for animals",
-        "In a fishing boat"
+        "He lit a lamp",
+        "He used the stars",
+        "He asked the angels",
+        "He spoke, and it was so"
       ],
-      "answer": 2,
-      "explain": "There was no space for them where travellers stayed, so Mary wrapped the baby in cloths and laid him in a manger."
+      "answer": 3,
+      "explain": "In this story God speaks, and what he says happens."
     },
     {
-      "id": "sb-1-01-e3",
-      "type": "multiple_choice",
-      "prompt": "On the night Jesus was born, whom did the angel visit with the news?",
+      "id": "sb-1-01-e23",
+      "type": "fill_gap",
+      "text": "God called the dry ground \"land\" and the gathered waters \"___\".",
       "options": [
-        "Shepherds watching their flocks in the fields",
-        "Priests in Jerusalem",
-        "Wise men from the east",
-        "Roman soldiers"
+        "seas",
+        "rivers",
+        "clouds"
       ],
       "answer": 0,
-      "explain": "Luke tells how an angel appeared to shepherds out in the fields at night. The wise men appear in a different account, in the Gospel of Matthew."
+      "explain": "On the third day the water was gathered in one place and dry ground appeared."
     },
     {
-      "id": "sb-1-01-e4",
-      "type": "true_false",
-      "statement": "The shepherds were afraid when the angel appeared to them.",
-      "answer": true,
-      "explain": "The shepherds were terrified, and the angel told them not to be afraid, because he brought joyful news meant for everyone."
-    },
-    {
-      "id": "sb-1-01-e5",
-      "type": "true_false",
-      "statement": "After seeing the baby, the shepherds kept the news to themselves.",
-      "answer": false,
-      "explain": "They told others what they had heard about the child, and everyone who heard it was amazed. Then they went back, praising God."
-    },
-    {
-      "id": "sb-1-01-e6",
-      "type": "multiple_choice",
-      "prompt": "What did Mary do with everything that happened?",
-      "options": [
-        "She told the priests in the temple",
-        "She held on to it all and kept thinking about what it meant",
-        "She wrote it in a letter to her family",
-        "She asked the shepherds to keep it secret"
+      "id": "sb-1-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match each day with what God made.",
+      "pairs": [
+        {
+          "left": "First day",
+          "right": "Light"
+        },
+        {
+          "left": "Third day",
+          "right": "Land and plants"
+        },
+        {
+          "left": "Fourth day",
+          "right": "Sun, moon and stars"
+        },
+        {
+          "left": "Fifth day",
+          "right": "Fish and birds"
+        }
       ],
-      "answer": 1,
-      "explain": "Luke tells us that Mary treasured all these things and reflected on them."
+      "explain": "God first made the places and then filled them with life."
+    },
+    {
+      "id": "sb-1-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Light",
+        "Dry land",
+        "Sun and moon",
+        "Fish and birds"
+      ],
+      "explain": "Genesis tells creation in order, day after day."
     }
   ],
-  "reflection": "The news came first to ordinary workers in a field. What does that say about who God's good news is for?",
+  "reflection": "Which part of the created world makes you thankful?",
   "meta": {
-    "author": "Draft by Claude, to be edited by David",
+    "author": "AI draft, to be checked by David",
     "reviewedBy": []
   }
 }

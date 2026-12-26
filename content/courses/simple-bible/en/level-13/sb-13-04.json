@@ -1,0 +1,93 @@
+{
+  "id": "sb-13-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 13,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Be still!\"",
+  "passageLabel": "Jesus calms the storm in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 4,
+    "verses": "35-41"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus and his disciples are crossing the lake when a great storm comes. Jesus is asleep, and the frightened disciples wake him. He speaks to the wind and the water, and everything becomes calm.",
+  "exercises": [
+    {
+      "id": "sb-13-04-e21",
+      "type": "true_false",
+      "statement": "The disciples asked who this man was, whom even the wind obeys.",
+      "answer": true,
+      "explain": "The people of Israel knew that God commands the sea. Now the disciples saw Jesus do it."
+    },
+    {
+      "id": "sb-13-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What was Jesus doing during the storm?",
+      "options": [
+        "Sleeping on a cushion",
+        "Fishing",
+        "Rowing",
+        "Writing"
+      ],
+      "answer": 0,
+      "explain": "He was at peace while the others were in panic."
+    },
+    {
+      "id": "sb-13-04-e23",
+      "type": "fill_gap",
+      "text": "After Jesus spoke, there was a great ___.",
+      "options": [
+        "noise",
+        "wave",
+        "calm"
+      ],
+      "answer": 2,
+      "explain": "One word from him was enough."
+    },
+    {
+      "id": "sb-13-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The storm",
+          "right": "Filled the boat with water"
+        },
+        {
+          "left": "The disciples",
+          "right": "Were afraid"
+        },
+        {
+          "left": "Jesus",
+          "right": "Spoke to the wind"
+        },
+        {
+          "left": "The question",
+          "right": "Who is this?"
+        }
+      ],
+      "explain": "The miracle led them to think about who Jesus is."
+    },
+    {
+      "id": "sb-13-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They set out in the evening",
+        "The storm begins",
+        "They wake Jesus",
+        "The wind stops"
+      ],
+      "explain": "The disciples called for help, and Jesus answered."
+    }
+  ],
+  "reflection": "What storm would you like to tell Jesus about?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

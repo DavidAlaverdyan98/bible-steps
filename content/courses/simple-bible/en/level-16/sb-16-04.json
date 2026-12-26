@@ -1,0 +1,93 @@
+{
+  "id": "sb-16-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 16,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The boy in the temple",
+  "passageLabel": "Jesus at twelve years old in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "41-52"
+  },
+  "estMinutes": 3,
+  "summary": "When Jesus is twelve, his family goes to Jerusalem for Passover. On the way home his parents discover that he is missing. After three days they find him in the temple with the teachers, and he says that he had to be in his Father's house.",
+  "exercises": [
+    {
+      "id": "sb-16-04-e21",
+      "type": "true_false",
+      "statement": "Jesus went home with his parents and obeyed them.",
+      "answer": true,
+      "explain": "He belonged in his Father's house, and he also honoured Mary and Joseph."
+    },
+    {
+      "id": "sb-16-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What was Jesus doing with the teachers?",
+      "options": [
+        "Building a wall",
+        "Selling birds",
+        "Listening and asking questions",
+        "Sleeping"
+      ],
+      "answer": 2,
+      "explain": "Everyone was amazed at his understanding."
+    },
+    {
+      "id": "sb-16-04-e23",
+      "type": "fill_gap",
+      "text": "Mary and Joseph looked for Jesus for ___ days.",
+      "options": [
+        "forty",
+        "ten",
+        "three"
+      ],
+      "answer": 2,
+      "explain": "At first they thought he was travelling with relatives."
+    },
+    {
+      "id": "sb-16-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary",
+          "right": "Asked why he had done this"
+        },
+        {
+          "left": "The teachers",
+          "right": "Were amazed"
+        },
+        {
+          "left": "Jesus",
+          "right": "Spoke of his Father's house"
+        },
+        {
+          "left": "Nazareth",
+          "right": "The home they returned to"
+        }
+      ],
+      "explain": "Mary kept all these things in her heart."
+    },
+    {
+      "id": "sb-16-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The family goes to Jerusalem",
+        "The parents start home without him",
+        "They find him in the temple",
+        "They go back to Nazareth together"
+      ],
+      "explain": "Jesus grew in wisdom, and people loved him."
+    }
+  ],
+  "reflection": "Which question about God would you like to ask?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

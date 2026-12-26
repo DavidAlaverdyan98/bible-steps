@@ -1,0 +1,93 @@
+{
+  "id": "db-5-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 5,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A name of their own",
+  "passageLabel": "The tower of Babel in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 11,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "People want to build a city and a tower to make a name for themselves and not be scattered. They are united, but their unity is built on pride and fear. God comes down, confuses their language and scatters them; the tower that was to reach heaven is so small that God must come down to see it.",
+  "exercises": [
+    {
+      "id": "db-5-03-e21",
+      "type": "true_false",
+      "statement": "The story smiles at the tower: God has to come down to see it.",
+      "answer": true,
+      "explain": "What looks enormous to people is small before God."
+    },
+    {
+      "id": "db-5-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did the people want to build?",
+      "options": [
+        "To make a name for themselves",
+        "To pray to God",
+        "To study the stars",
+        "To help the poor"
+      ],
+      "answer": 0,
+      "explain": "In the next chapter God himself promises to make Abraham's name great."
+    },
+    {
+      "id": "db-5-03-e23",
+      "type": "fill_gap",
+      "text": "They used ___ instead of stone.",
+      "options": [
+        "gold",
+        "brick",
+        "wood"
+      ],
+      "answer": 1,
+      "explain": "Such towers of brick were known in ancient Babylon."
+    },
+    {
+      "id": "db-5-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "One language",
+          "right": "Everyone understood each other"
+        },
+        {
+          "left": "The tower",
+          "right": "A sign of pride"
+        },
+        {
+          "left": "Babel",
+          "right": "Sounds like the word for confuse"
+        },
+        {
+          "left": "Scattering",
+          "right": "What they were afraid of"
+        }
+      ],
+      "explain": "Sometimes God stops a plan in order to protect people from their own pride."
+    },
+    {
+      "id": "db-5-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They settle on a plain",
+        "They begin to build",
+        "God comes down",
+        "He confuses the language"
+      ],
+      "explain": "On the day of Pentecost God would answer this scattering in a new way."
+    }
+  ],
+  "reflection": "For what name do you work: your own or another's?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

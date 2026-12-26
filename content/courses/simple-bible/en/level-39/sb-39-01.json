@@ -1,0 +1,93 @@
+{
+  "id": "sb-39-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 39,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The writing on the wall",
+  "passageLabel": "King Belshazzar's feast in Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 5,
+    "verses": "1-30"
+  },
+  "estMinutes": 3,
+  "summary": "King Belshazzar gives a great feast and drinks from the holy cups taken from the temple. Suddenly a hand writes strange words on the wall. Daniel explains them: the king has been weighed and found too light, and his kingdom will be given to others.",
+  "exercises": [
+    {
+      "id": "sb-39-01-e21",
+      "type": "true_false",
+      "statement": "Daniel explained the writing because he wanted the king's gifts.",
+      "answer": false,
+      "explain": "He told the king to keep his gifts, and still he told him the truth."
+    },
+    {
+      "id": "sb-39-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the king see on the wall?",
+      "options": [
+        "A bright star",
+        "A shadow of a lion",
+        "A hand that wrote",
+        "A picture of a ship"
+      ],
+      "answer": 2,
+      "explain": "His knees knocked together with fear."
+    },
+    {
+      "id": "sb-39-01-e23",
+      "type": "fill_gap",
+      "text": "The king had been weighed on the ___ and found too light.",
+      "options": [
+        "river",
+        "scales",
+        "road"
+      ],
+      "answer": 1,
+      "explain": "All his gold had no weight before God."
+    },
+    {
+      "id": "sb-39-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Belshazzar",
+          "right": "Drank from the holy cups"
+        },
+        {
+          "left": "The queen",
+          "right": "Remembered Daniel"
+        },
+        {
+          "left": "The wise men",
+          "right": "Could not read the writing"
+        },
+        {
+          "left": "Daniel",
+          "right": "Explained the words"
+        }
+      ],
+      "explain": "Pride had made the king forget what had happened to Nebuchadnezzar."
+    },
+    {
+      "id": "sb-39-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The feast begins",
+        "A hand writes on the wall",
+        "Daniel is called",
+        "The king dies that night"
+      ],
+      "explain": "The warning came late, on the last evening."
+    }
+  ],
+  "reflection": "If your life were weighed, what would have weight?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

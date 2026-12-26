@@ -1,0 +1,93 @@
+{
+  "id": "db-3-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 3,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "In the image of God",
+  "passageLabel": "The creation of human beings in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 1,
+    "verses": "26-31"
+  },
+  "estMinutes": 4,
+  "summary": "Human beings are made in the image of God, male and female together. In the ancient world only kings were called the image of a god, but Genesis says it of every person. God blesses them and entrusts the earth to their care.",
+  "exercises": [
+    {
+      "id": "db-3-01-e21",
+      "type": "true_false",
+      "statement": "In Genesis only the king bears the image of God.",
+      "answer": false,
+      "explain": "Every human being, man and woman, bears it."
+    },
+    {
+      "id": "db-3-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What does God give people together with his image?",
+      "options": [
+        "A crown and an army",
+        "A blessing and responsibility for the earth",
+        "Knowledge of the future",
+        "Freedom from all work"
+      ],
+      "answer": 1,
+      "explain": "The image is both a gift and a task."
+    },
+    {
+      "id": "db-3-01-e23",
+      "type": "fill_gap",
+      "text": "God saw everything he had made, and it was very ___.",
+      "options": [
+        "good",
+        "large",
+        "old"
+      ],
+      "answer": 0,
+      "explain": "With human beings the word good becomes very good."
+    },
+    {
+      "id": "db-3-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Image",
+          "right": "Represents God in the world"
+        },
+        {
+          "left": "Blessing",
+          "right": "God's power for life"
+        },
+        {
+          "left": "To rule",
+          "right": "To care on God's behalf"
+        },
+        {
+          "left": "Very good",
+          "right": "God's joy in the whole"
+        }
+      ],
+      "explain": "To rule in God's way means to care as he cares."
+    },
+    {
+      "id": "db-3-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God decides to make human beings",
+        "He creates them male and female",
+        "He blesses them",
+        "He gives them plants for food"
+      ],
+      "explain": "The value of a person comes from God and not from achievement."
+    }
+  ],
+  "reflection": "How do you look at a difficult person if they too bear God's image?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

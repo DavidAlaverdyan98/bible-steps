@@ -1,0 +1,93 @@
+{
+  "id": "db-10-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 10,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "On eagles' wings",
+  "passageLabel": "Israel at Mount Sinai",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 19,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "Before God gives a single command at Sinai, he reminds the people of what he has done: he carried them on eagles' wings and brought them to himself. If they keep his covenant, they will be a kingdom of priests. A priest stands between God and people, so all Israel is to do this for the nations.",
+  "exercises": [
+    {
+      "id": "db-10-01-e21",
+      "type": "true_false",
+      "statement": "God gave Israel the commandments first and rescued them afterwards.",
+      "answer": false,
+      "explain": "First came the rescue, and then the invitation to live in covenant."
+    },
+    {
+      "id": "db-10-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What does it mean to be a kingdom of priests?",
+      "options": [
+        "To rule over other peoples",
+        "To build many temples",
+        "To bring God close to other peoples",
+        "To live without a king"
+      ],
+      "answer": 2,
+      "explain": "Being chosen is a service and not a privilege to keep."
+    },
+    {
+      "id": "db-10-01-e23",
+      "type": "fill_gap",
+      "text": "I carried you on ___ wings.",
+      "options": [
+        "doves'",
+        "eagles'",
+        "angels'"
+      ],
+      "answer": 1,
+      "explain": "It is a picture of strength that also protects."
+    },
+    {
+      "id": "db-10-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Eagles' wings",
+          "right": "God's care on the way"
+        },
+        {
+          "left": "Treasured possession",
+          "right": "Precious to God"
+        },
+        {
+          "left": "Kingdom of priests",
+          "right": "Service for the nations"
+        },
+        {
+          "left": "Holy nation",
+          "right": "Set apart for God"
+        }
+      ],
+      "explain": "The whole earth belongs to God, and Israel has a special task in it."
+    },
+    {
+      "id": "db-10-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Israel comes to Sinai",
+        "Moses goes up to God",
+        "God reminds them of the rescue",
+        "The people promise to obey"
+      ],
+      "explain": "The promise to Abraham about all nations stands behind these words."
+    }
+  ],
+  "reflection": "For whom could you bring God a little closer?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

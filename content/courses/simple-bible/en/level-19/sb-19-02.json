@@ -1,0 +1,93 @@
+{
+  "id": "sb-19-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 19,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The walls of Jericho",
+  "passageLabel": "The fall of Jericho in Joshua",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 6,
+    "verses": "1-20"
+  },
+  "estMinutes": 3,
+  "summary": "Jericho has strong walls, and its gates are shut. For six days the people walk around the city once, and on the seventh day seven times. Then the trumpets sound, the people shout and the walls fall.",
+  "exercises": [
+    {
+      "id": "sb-19-02-e21",
+      "type": "true_false",
+      "statement": "On the first six days Joshua told the people to keep silent.",
+      "answer": true,
+      "explain": "They were to shout only when he told them. Until then they walked and trusted."
+    },
+    {
+      "id": "sb-19-02-e22",
+      "type": "multiple_choice",
+      "prompt": "How many times did they walk around the city on the seventh day?",
+      "options": [
+        "Twelve",
+        "One",
+        "Seven",
+        "Three"
+      ],
+      "answer": 2,
+      "explain": "They had to keep going even when nothing seemed to change."
+    },
+    {
+      "id": "sb-19-02-e23",
+      "type": "fill_gap",
+      "text": "The priests blew ___ made of rams' horns.",
+      "options": [
+        "flutes",
+        "whistles",
+        "trumpets"
+      ],
+      "answer": 2,
+      "explain": "The sound of the horns and the shout came together at the end."
+    },
+    {
+      "id": "sb-19-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jericho",
+          "right": "Was shut up tight"
+        },
+        {
+          "left": "The priests",
+          "right": "Carried the horns"
+        },
+        {
+          "left": "Joshua",
+          "right": "Gave the signal to shout"
+        },
+        {
+          "left": "The walls",
+          "right": "Fell down"
+        }
+      ],
+      "explain": "The people had no machine for breaking walls. They had God's word."
+    },
+    {
+      "id": "sb-19-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They walk around once a day",
+        "The seventh day comes",
+        "The people shout",
+        "The walls fall"
+      ],
+      "explain": "The victory was God's gift and not their strength."
+    }
+  ],
+  "reflection": "Where do you need to keep walking although nothing seems to change?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

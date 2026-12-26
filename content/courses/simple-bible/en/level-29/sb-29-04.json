@@ -1,0 +1,93 @@
+{
+  "id": "sb-29-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 29,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Treasure in a field",
+  "passageLabel": "The hidden treasure and the pearl in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 13,
+    "verses": "44-46"
+  },
+  "estMinutes": 3,
+  "summary": "A man finds a treasure hidden in a field and gladly sells everything to buy that field. A merchant finds one very precious pearl and does the same. Jesus says that God's kingdom is worth more than all we have.",
+  "exercises": [
+    {
+      "id": "sb-29-04-e21",
+      "type": "true_false",
+      "statement": "The man sold everything with a sad heart.",
+      "answer": false,
+      "explain": "Jesus says that he did it in his joy. He knew what he was gaining."
+    },
+    {
+      "id": "sb-29-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What was the merchant looking for?",
+      "options": [
+        "Fishing boats",
+        "Fine pearls",
+        "Old coins",
+        "A field"
+      ],
+      "answer": 1,
+      "explain": "He was searching, while the first man found his treasure by surprise."
+    },
+    {
+      "id": "sb-29-04-e23",
+      "type": "fill_gap",
+      "text": "The kingdom of heaven is like a ___ hidden in a field.",
+      "options": [
+        "tool",
+        "stone",
+        "treasure"
+      ],
+      "answer": 2,
+      "explain": "Not everyone sees it, but whoever finds it is changed."
+    },
+    {
+      "id": "sb-29-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The man in the field",
+          "right": "Found it by surprise"
+        },
+        {
+          "left": "The merchant",
+          "right": "Searched for a long time"
+        },
+        {
+          "left": "Selling everything",
+          "right": "Gladly giving up less for more"
+        },
+        {
+          "left": "The pearl",
+          "right": "Had great value"
+        }
+      ],
+      "explain": "Some people find God unexpectedly, and others after a long search."
+    },
+    {
+      "id": "sb-29-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The man finds the treasure",
+        "He hides it again",
+        "He sells what he has",
+        "He buys the field"
+      ],
+      "explain": "His joy came first, and then the price was not too high."
+    }
+  ],
+  "reflection": "What is most precious in your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

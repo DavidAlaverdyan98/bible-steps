@@ -1,0 +1,93 @@
+{
+  "id": "sb-19-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 19,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Twelve stones to remember",
+  "passageLabel": "The memory stones in Joshua",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 4,
+    "verses": "1-9"
+  },
+  "estMinutes": 3,
+  "summary": "After crossing the Jordan, twelve men each take a stone from the middle of the river. Joshua sets the stones up as a memorial. When children ask what they mean, their parents will tell them how God stopped the water.",
+  "exercises": [
+    {
+      "id": "sb-19-01-e21",
+      "type": "true_false",
+      "statement": "The stones were for building Joshua's house.",
+      "answer": false,
+      "explain": "They were a memorial, so that the people would not forget."
+    },
+    {
+      "id": "sb-19-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Why were there twelve stones?",
+      "options": [
+        "One for each month",
+        "One for each priest",
+        "One for each city",
+        "One for each tribe of Israel"
+      ],
+      "answer": 3,
+      "explain": "Every family group had its part in the memory."
+    },
+    {
+      "id": "sb-19-01-e23",
+      "type": "fill_gap",
+      "text": "The stones were taken from the middle of the ___.",
+      "options": [
+        "river",
+        "mountain",
+        "desert"
+      ],
+      "answer": 0,
+      "explain": "They came from the place where the priests had stood."
+    },
+    {
+      "id": "sb-19-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Twelve men",
+          "right": "Carried stones"
+        },
+        {
+          "left": "The children",
+          "right": "Would ask questions"
+        },
+        {
+          "left": "The parents",
+          "right": "Would tell the story"
+        },
+        {
+          "left": "The stones",
+          "right": "A sign to remember"
+        }
+      ],
+      "explain": "Remembering helps people to trust again."
+    },
+    {
+      "id": "sb-19-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people cross the river",
+        "God speaks to Joshua",
+        "Twelve men take up stones",
+        "They set them down at the camp"
+      ],
+      "explain": "Thanks and memory come soon after help."
+    }
+  ],
+  "reflection": "What could help you remember a time when God helped you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

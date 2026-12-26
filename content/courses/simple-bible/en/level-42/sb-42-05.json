@@ -1,0 +1,93 @@
+{
+  "id": "sb-42-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 42,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The stone the builders rejected",
+  "passageLabel": "A festival psalm of thanks",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 118,
+    "verses": "19-29"
+  },
+  "estMinutes": 3,
+  "summary": "A psalm sings of someone who enters through the gates of the temple to thank God. The stone that the builders rejected has become the cornerstone. The people welcome the one who comes in the name of the Lord.",
+  "exercises": [
+    {
+      "id": "sb-42-05-e21",
+      "type": "true_false",
+      "statement": "The crowd in Jerusalem used words from this psalm when Jesus came.",
+      "answer": true,
+      "explain": "They knew the song from their feasts."
+    },
+    {
+      "id": "sb-42-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What became of the rejected stone?",
+      "options": [
+        "It was thrown into the sea",
+        "It was broken",
+        "It was sold",
+        "It became the cornerstone"
+      ],
+      "answer": 3,
+      "explain": "God chose what people had pushed aside."
+    },
+    {
+      "id": "sb-42-05-e23",
+      "type": "fill_gap",
+      "text": "This is the ___ that the Lord has made.",
+      "options": [
+        "road",
+        "house",
+        "day"
+      ],
+      "answer": 2,
+      "explain": "The psalm calls everyone to rejoice in it."
+    },
+    {
+      "id": "sb-42-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The gates",
+          "right": "Open for thanks"
+        },
+        {
+          "left": "The builders",
+          "right": "Rejected the stone"
+        },
+        {
+          "left": "The cornerstone",
+          "right": "Holds the building"
+        },
+        {
+          "left": "The one who comes",
+          "right": "Is blessed"
+        }
+      ],
+      "explain": "In the New Testament Jesus uses this picture of the stone about himself."
+    },
+    {
+      "id": "sb-42-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Open the gates to me",
+        "The rejected stone becomes the cornerstone",
+        "This is the day of the Lord",
+        "Blessed is he who comes"
+      ],
+      "explain": "The song that welcomed Jesus also hints that he would be rejected."
+    }
+  ],
+  "reflection": "For what in this day can you thank God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

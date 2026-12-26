@@ -1,0 +1,93 @@
+{
+  "id": "db-37-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 37,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The same wage for all",
+  "passageLabel": "The workers in the vineyard in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 20,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "A landowner goes out five times in one day to hire workers for his vineyard. In the evening those who worked one hour receive as much as those who worked all day. The first grumble, but the owner has done them no wrong; he has only been generous to the others.",
+  "exercises": [
+    {
+      "id": "db-37-05-e21",
+      "type": "true_false",
+      "statement": "The first workers received exactly the wage that had been agreed.",
+      "answer": true,
+      "explain": "What hurt them was the comparison with the others."
+    },
+    {
+      "id": "db-37-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the owner ask the one who complains?",
+      "options": [
+        "Where were you this morning?",
+        "Are you envious because I am generous?",
+        "Do you want my vineyard?",
+        "Who hired you?"
+      ],
+      "answer": 1,
+      "explain": "The question remains open, and the listener has to answer it."
+    },
+    {
+      "id": "db-37-05-e23",
+      "type": "fill_gap",
+      "text": "The ___ will be first, and the first will be last.",
+      "options": [
+        "last",
+        "loud",
+        "rich"
+      ],
+      "answer": 0,
+      "explain": "In God's kingdom places are not given out according to performance."
+    },
+    {
+      "id": "db-37-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Early morning",
+          "right": "Agreed on one denarius"
+        },
+        {
+          "left": "The eleventh hour",
+          "right": "No one had hired us"
+        },
+        {
+          "left": "Evening",
+          "right": "All receive the same"
+        },
+        {
+          "left": "The grumbling",
+          "right": "Comes from comparing"
+        }
+      ],
+      "explain": "A denarius was about a day's wage. The last also needed bread for the whole day."
+    },
+    {
+      "id": "db-37-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The owner hires workers early",
+        "He goes out again near evening",
+        "The last are paid first",
+        "The first grumble"
+      ],
+      "explain": "The kingdom of God is fair to all and generous to many."
+    }
+  ],
+  "reflection": "Do you see yourself as one hired early or at the eleventh hour?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

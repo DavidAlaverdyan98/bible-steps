@@ -1,0 +1,93 @@
+{
+  "id": "db-16-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 16,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The mirror",
+  "passageLabel": "James writes about hearing and doing",
+  "passageRef": {
+    "book": "JAS",
+    "chapter": 1,
+    "verses": "22-25"
+  },
+  "estMinutes": 4,
+  "summary": "James compares someone who only hears the word to a person who looks in a mirror, goes away and forgets their own face. The word shows us who we are so that something may change. He calls God's teaching the perfect law of freedom.",
+  "exercises": [
+    {
+      "id": "db-16-05-e21",
+      "type": "true_false",
+      "statement": "James says that a person who only listens deceives themselves.",
+      "answer": true,
+      "explain": "One can feel good about hearing and yet remain the same."
+    },
+    {
+      "id": "db-16-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What does James call God's teaching?",
+      "options": [
+        "The perfect law of freedom",
+        "An old story",
+        "A secret code",
+        "A heavy burden"
+      ],
+      "answer": 0,
+      "explain": "For James, doing the word is not slavery but freedom."
+    },
+    {
+      "id": "db-16-05-e23",
+      "type": "fill_gap",
+      "text": "Be ___ of the word and not only hearers.",
+      "options": [
+        "owners",
+        "critics",
+        "doers"
+      ],
+      "answer": 2,
+      "explain": "Jesus spoke of building on rock, and James says the same in short."
+    },
+    {
+      "id": "db-16-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The mirror",
+          "right": "Shows who we are"
+        },
+        {
+          "left": "Going away",
+          "right": "Forgetting quickly"
+        },
+        {
+          "left": "Looking closely",
+          "right": "Staying with the word"
+        },
+        {
+          "left": "Doing",
+          "right": "There the blessing lies"
+        }
+      ],
+      "explain": "The blessing comes in the doing itself, says James."
+    },
+    {
+      "id": "db-16-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Be doers of the word",
+        "The hearer looks in the mirror",
+        "He goes away and forgets",
+        "The one who does it is blessed"
+      ],
+      "explain": "From Moses to James the two ways divide at the same point: what we do with what we hear."
+    }
+  ],
+  "reflection": "What did you see in the mirror of the Bible lately, and what did you do?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

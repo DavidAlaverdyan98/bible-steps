@@ -1,0 +1,93 @@
+{
+  "id": "sb-43-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 43,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Jesus washes feet",
+  "passageLabel": "The last evening in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 13,
+    "verses": "1-17"
+  },
+  "estMinutes": 3,
+  "summary": "At supper Jesus gets up, ties a towel around himself and washes his disciples' feet. Peter does not want to allow it, because this is a servant's work. Jesus tells them to do for one another what he has done for them.",
+  "exercises": [
+    {
+      "id": "sb-43-02-e21",
+      "type": "true_false",
+      "statement": "Jesus washed the feet even of the one who would betray him.",
+      "answer": true,
+      "explain": "Judas was still sitting at the table."
+    },
+    {
+      "id": "sb-43-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus tie around himself?",
+      "options": [
+        "A towel",
+        "A golden sash",
+        "A sword belt",
+        "A rope"
+      ],
+      "answer": 0,
+      "explain": "He took the clothes and the place of a servant."
+    },
+    {
+      "id": "sb-43-02-e23",
+      "type": "fill_gap",
+      "text": "Peter said: you shall never wash my ___!",
+      "options": [
+        "cloak",
+        "feet",
+        "cup"
+      ],
+      "answer": 1,
+      "explain": "When he heard Jesus' answer, he wanted to be washed completely."
+    },
+    {
+      "id": "sb-43-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jesus",
+          "right": "Took the servant's place"
+        },
+        {
+          "left": "Peter",
+          "right": "Refused at first"
+        },
+        {
+          "left": "The basin",
+          "right": "Was filled with water"
+        },
+        {
+          "left": "The example",
+          "right": "Do so for one another"
+        }
+      ],
+      "explain": "The teacher and Lord knelt before his friends."
+    },
+    {
+      "id": "sb-43-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus gets up from supper",
+        "He ties on a towel",
+        "Peter does not want it",
+        "Jesus explains his example"
+      ],
+      "explain": "The gentle servant of Isaiah is seen here with a towel in his hands."
+    }
+  ],
+  "reflection": "For whom can you do a humble service this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

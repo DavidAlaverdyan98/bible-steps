@@ -1,0 +1,93 @@
+{
+  "id": "db-3-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 3,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "One mouth, two streams",
+  "passageLabel": "James writes about the tongue",
+  "passageRef": {
+    "book": "JAS",
+    "chapter": 3,
+    "verses": "5-12"
+  },
+  "estMinutes": 4,
+  "summary": "James calls the tongue a small part with great power, like a spark that sets a forest on fire. With it we praise God, and with it we curse people who are made in his likeness. A spring does not give sweet and bitter water at once, and so our words should fit together.",
+  "exercises": [
+    {
+      "id": "db-3-04-e21",
+      "type": "true_false",
+      "statement": "James uses the image of God as a reason for how we should speak about people.",
+      "answer": true,
+      "explain": "What we say to a person touches the one whose image that person bears."
+    },
+    {
+      "id": "db-3-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Which picture does James use for the power of the tongue?",
+      "options": [
+        "A heavy stone",
+        "A small fire in a great forest",
+        "A strong wall",
+        "A deep well"
+      ],
+      "answer": 1,
+      "explain": "A few words can start something we cannot stop."
+    },
+    {
+      "id": "db-3-04-e23",
+      "type": "fill_gap",
+      "text": "No one can ___ the tongue.",
+      "options": [
+        "hear",
+        "tame",
+        "see"
+      ],
+      "answer": 1,
+      "explain": "James is honest. We need more than good intentions, we need God's help."
+    },
+    {
+      "id": "db-3-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The spark",
+          "right": "A small word with great effect"
+        },
+        {
+          "left": "The spring",
+          "right": "Gives only one kind of water"
+        },
+        {
+          "left": "The fig tree",
+          "right": "Bears no olives"
+        },
+        {
+          "left": "The likeness of God",
+          "right": "Is in every person"
+        }
+      ],
+      "explain": "Each picture says that what is inside comes out."
+    },
+    {
+      "id": "db-3-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The tongue is a small fire",
+        "People tame all kinds of animals",
+        "No one tames the tongue",
+        "A spring does not give two kinds of water"
+      ],
+      "explain": "Genesis says who the human being is. James asks how we talk to one."
+    }
+  ],
+  "reflection": "Which word of yours would you like to take back or make good?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

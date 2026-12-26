@@ -1,0 +1,93 @@
+{
+  "id": "sb-20-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 20,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The mustard seed and the yeast",
+  "passageLabel": "Two short parables in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 13,
+    "verses": "31-33"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus says that God's kingdom is like a tiny mustard seed that grows into a tree where birds can nest. It is also like a little yeast that a woman mixes into a lot of flour. Small beginnings can become great.",
+  "exercises": [
+    {
+      "id": "sb-20-04-e21",
+      "type": "true_false",
+      "statement": "In the parable the birds come to nest in the branches.",
+      "answer": true,
+      "explain": "What began as a tiny seed gives shelter to others."
+    },
+    {
+      "id": "sb-20-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the woman mix into the flour?",
+      "options": [
+        "Yeast",
+        "Salt",
+        "Sand",
+        "Honey"
+      ],
+      "answer": 0,
+      "explain": "The yeast is hidden, but it works through all the dough."
+    },
+    {
+      "id": "sb-20-04-e23",
+      "type": "fill_gap",
+      "text": "Jesus called the mustard seed the ___ of the seeds.",
+      "options": [
+        "smallest",
+        "sweetest",
+        "heaviest"
+      ],
+      "answer": 0,
+      "explain": "The surprise is in how much comes from so little."
+    },
+    {
+      "id": "sb-20-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The seed",
+          "right": "Is planted in a field"
+        },
+        {
+          "left": "The tree",
+          "right": "Gives birds a home"
+        },
+        {
+          "left": "The yeast",
+          "right": "Works in secret"
+        },
+        {
+          "left": "The flour",
+          "right": "Rises completely"
+        }
+      ],
+      "explain": "One picture shows growth we can see, and the other shows growth that is hidden."
+    },
+    {
+      "id": "sb-20-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A man plants the seed",
+        "The seed grows",
+        "It becomes a tree",
+        "Birds nest in its branches"
+      ],
+      "explain": "Growth takes time, but God is at work."
+    }
+  ],
+  "reflection": "What small good beginning do you see around you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

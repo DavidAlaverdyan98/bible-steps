@@ -1,0 +1,93 @@
+{
+  "id": "sb-33-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 33,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Water into wine",
+  "passageLabel": "The wedding at Cana in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 2,
+    "verses": "1-11"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus, his mother and his disciples are guests at a wedding in Cana. The wine runs out, and Mary tells Jesus. He asks the servants to fill six stone jars with water, and it becomes the best wine of the feast.",
+  "exercises": [
+    {
+      "id": "sb-33-05-e21",
+      "type": "true_false",
+      "statement": "Mary told the servants to do whatever Jesus said.",
+      "answer": true,
+      "explain": "Her words are short, and they show her trust."
+    },
+    {
+      "id": "sb-33-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Who tasted the wine and was surprised?",
+      "options": [
+        "The bride's mother",
+        "The master of the feast",
+        "A Roman officer",
+        "A priest"
+      ],
+      "answer": 1,
+      "explain": "He said that the best wine had been kept until now."
+    },
+    {
+      "id": "sb-33-05-e23",
+      "type": "fill_gap",
+      "text": "The servants filled the jars with ___.",
+      "options": [
+        "oil",
+        "water",
+        "milk"
+      ],
+      "answer": 1,
+      "explain": "They did a simple thing, and Jesus did the rest."
+    },
+    {
+      "id": "sb-33-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary",
+          "right": "Noticed the need"
+        },
+        {
+          "left": "The servants",
+          "right": "Knew where the wine came from"
+        },
+        {
+          "left": "The stone jars",
+          "right": "Were six in number"
+        },
+        {
+          "left": "The disciples",
+          "right": "Believed in Jesus"
+        }
+      ],
+      "explain": "John calls this the first of the signs of Jesus."
+    },
+    {
+      "id": "sb-33-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The wine runs out",
+        "Mary tells Jesus",
+        "The jars are filled with water",
+        "The master of the feast tastes the wine"
+      ],
+      "explain": "Elisha filled empty jars with oil, and Jesus filled a feast with joy."
+    }
+  ],
+  "reflection": "Where do you need joy that has run out?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

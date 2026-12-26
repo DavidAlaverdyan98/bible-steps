@@ -1,0 +1,93 @@
+{
+  "id": "sb-9-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 9,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Two dreams in prison",
+  "passageLabel": "Joseph and the prisoners' dreams in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 40,
+    "verses": "1-23"
+  },
+  "estMinutes": 3,
+  "summary": "Two of the king's servants are in prison with Joseph, and each has a strange dream. Joseph says that the meaning of dreams belongs to God, and he explains them. The cupbearer is set free, but he forgets Joseph.",
+  "exercises": [
+    {
+      "id": "sb-9-04-e21",
+      "type": "true_false",
+      "statement": "Joseph noticed that the two men were sad and asked them why.",
+      "answer": true,
+      "explain": "Even in his own trouble he saw the trouble of others."
+    },
+    {
+      "id": "sb-9-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the cupbearer see in his dream?",
+      "options": [
+        "A flying bird of gold",
+        "A vine with three branches",
+        "A river with fish",
+        "A field of stones"
+      ],
+      "answer": 1,
+      "explain": "The three branches meant three days, and then he returned to his work."
+    },
+    {
+      "id": "sb-9-04-e23",
+      "type": "fill_gap",
+      "text": "Joseph asked the cupbearer to ___ him when he was free.",
+      "options": [
+        "remember",
+        "follow",
+        "pay"
+      ],
+      "answer": 0,
+      "explain": "The cupbearer forgot, and Joseph had to wait longer."
+    },
+    {
+      "id": "sb-9-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The cupbearer",
+          "right": "Returned to his work"
+        },
+        {
+          "left": "The baker",
+          "right": "Was put to death"
+        },
+        {
+          "left": "Joseph",
+          "right": "Explained the dreams"
+        },
+        {
+          "left": "Three days",
+          "right": "The time until the dreams came true"
+        }
+      ],
+      "explain": "Everything happened just as Joseph had said."
+    },
+    {
+      "id": "sb-9-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Two servants are put in prison",
+        "They both dream",
+        "Joseph explains the dreams",
+        "The cupbearer forgets Joseph"
+      ],
+      "explain": "People forgot Joseph, but God did not."
+    }
+  ],
+  "reflection": "Who near you looks sad and could use a question like Joseph's?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

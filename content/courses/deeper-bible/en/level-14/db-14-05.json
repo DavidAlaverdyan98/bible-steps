@@ -1,0 +1,93 @@
+{
+  "id": "db-14-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 14,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "He always lives to pray for us",
+  "passageLabel": "The priest who remains in Hebrews",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 7,
+    "verses": "23-28"
+  },
+  "estMinutes": 4,
+  "summary": "There were many priests, because death kept each one from staying in office. Jesus lives for ever, and so his priesthood does not pass to another. He can save completely those who come to God through him, because he always lives to pray for them.",
+  "exercises": [
+    {
+      "id": "db-14-05-e21",
+      "type": "true_false",
+      "statement": "Jesus had to offer for his own sins first, as the other priests did.",
+      "answer": false,
+      "explain": "He had no sin of his own and offered himself once for all."
+    },
+    {
+      "id": "db-14-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why were there so many priests before?",
+      "options": [
+        "Because they died",
+        "Because they were lazy",
+        "Because the temple was so large",
+        "Because the king changed them"
+      ],
+      "answer": 0,
+      "explain": "No human helper can stay with us for ever."
+    },
+    {
+      "id": "db-14-05-e23",
+      "type": "fill_gap",
+      "text": "He always ___ to pray for them.",
+      "options": [
+        "lives",
+        "sleeps",
+        "travels"
+      ],
+      "answer": 0,
+      "explain": "At this moment someone is praying for you."
+    },
+    {
+      "id": "db-14-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Many priests",
+          "right": "Hindered by death"
+        },
+        {
+          "left": "One priest",
+          "right": "Remains for ever"
+        },
+        {
+          "left": "Daily offerings",
+          "right": "Repeated again and again"
+        },
+        {
+          "left": "His offering",
+          "right": "Once for all"
+        }
+      ],
+      "explain": "Psalm and letter meet here in the words priest for ever."
+    },
+    {
+      "id": "db-14-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the line through this level.",
+      "items": [
+        "Aaron carries the names",
+        "The priests bless the people",
+        "David sings of a priest for ever",
+        "Jesus lives to pray for us"
+      ],
+      "explain": "What began with names in stone ends with a living voice."
+    }
+  ],
+  "reflection": "What changes when you know that Jesus is praying for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

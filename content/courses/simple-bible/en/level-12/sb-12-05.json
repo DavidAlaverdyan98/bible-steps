@@ -1,0 +1,93 @@
+{
+  "id": "sb-12-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 12,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Levi the tax collector",
+  "passageLabel": "Jesus calls Levi in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 2,
+    "verses": "13-17"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus sees Levi sitting at his tax desk and says: follow me. Levi gets up and goes with him, and later Jesus eats at his house with many tax collectors. Some teachers complain, and Jesus says that sick people need a doctor.",
+  "exercises": [
+    {
+      "id": "sb-12-05-e21",
+      "type": "true_false",
+      "statement": "Jesus ate with people whom others looked down on.",
+      "answer": true,
+      "explain": "Tax collectors were disliked, but Jesus sat at the table with them."
+    },
+    {
+      "id": "sb-12-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Where was Levi when Jesus called him?",
+      "options": [
+        "At his tax desk",
+        "On a mountain",
+        "In the temple",
+        "In a boat"
+      ],
+      "answer": 0,
+      "explain": "Jesus called him from the very place that others despised."
+    },
+    {
+      "id": "sb-12-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus said that it is the ___ who need a doctor, not the healthy.",
+      "options": [
+        "young",
+        "rich",
+        "sick"
+      ],
+      "answer": 2,
+      "explain": "He came for people who know that they need help."
+    },
+    {
+      "id": "sb-12-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Levi",
+          "right": "Got up and followed"
+        },
+        {
+          "left": "The guests",
+          "right": "Were tax collectors and sinners"
+        },
+        {
+          "left": "The teachers",
+          "right": "Complained"
+        },
+        {
+          "left": "Jesus",
+          "right": "Compared himself to a doctor"
+        }
+      ],
+      "explain": "God calls shepherds, fishermen and tax collectors."
+    },
+    {
+      "id": "sb-12-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus sees Levi",
+        "Levi follows him",
+        "They eat at Levi's house",
+        "Jesus answers the complaint"
+      ],
+      "explain": "Levi opened his home, and others met Jesus there too."
+    }
+  ],
+  "reflection": "Whom do people around you avoid, and how could you be kind to them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

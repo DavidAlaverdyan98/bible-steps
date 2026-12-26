@@ -1,0 +1,93 @@
+{
+  "id": "db-13-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 13,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A gift that goes up to God",
+  "passageLabel": "The burnt offering in Leviticus",
+  "passageRef": {
+    "book": "LEV",
+    "chapter": 1,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "Now that God lives among the people, the question is how one can come near to him. The Hebrew word for offering means something brought near. The person lays a hand on the animal's head, and the whole gift goes up in smoke as a pleasing scent.",
+  "exercises": [
+    {
+      "id": "db-13-01-e21",
+      "type": "true_false",
+      "statement": "The offering was a way for people to come near to God.",
+      "answer": true,
+      "explain": "It was given by God as a help, because the way to him was not simple."
+    },
+    {
+      "id": "db-13-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the person do before the animal was offered?",
+      "options": [
+        "Washed its feet",
+        "Gave it a name",
+        "Laid a hand on its head",
+        "Sold it"
+      ],
+      "answer": 2,
+      "explain": "With this gesture the person said: this stands for me."
+    },
+    {
+      "id": "db-13-01-e23",
+      "type": "fill_gap",
+      "text": "The animal had to be without ___.",
+      "options": [
+        "a name",
+        "blemish",
+        "food"
+      ],
+      "answer": 1,
+      "explain": "What is given to God should not be the leftovers."
+    },
+    {
+      "id": "db-13-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The offering",
+          "right": "Something brought near"
+        },
+        {
+          "left": "The hand on the head",
+          "right": "It stands for me"
+        },
+        {
+          "left": "The fire",
+          "right": "The gift goes up to God"
+        },
+        {
+          "left": "Without blemish",
+          "right": "The best and not the rest"
+        }
+      ],
+      "explain": "In a burnt offering everything was given to God and nothing was kept."
+    },
+    {
+      "id": "db-13-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The person brings an animal",
+        "Lays a hand on its head",
+        "The priests sprinkle the blood",
+        "All is burned on the altar"
+      ],
+      "explain": "What is strange to us shows how seriously nearness to God was taken."
+    }
+  ],
+  "reflection": "What does it mean to give God not just the leftovers of your day?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

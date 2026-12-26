@@ -1,0 +1,93 @@
+{
+  "id": "db-49-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 49,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "He will swallow up death",
+  "passageLabel": "God's feast on the mountain in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 25,
+    "verses": "6-9"
+  },
+  "estMinutes": 4,
+  "summary": "Isaiah sees God as a host. On his mountain he prepares a feast of rich food and old wine, not for a few guests but for all peoples. There he tears away the veil of mourning, swallows up death for ever and wipes the tears from every face.",
+  "exercises": [
+    {
+      "id": "db-49-01-e21",
+      "type": "true_false",
+      "statement": "The feast is prepared for all peoples.",
+      "answer": true,
+      "explain": "Again and again Isaiah opens the doors wide."
+    },
+    {
+      "id": "db-49-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What does God wipe away at this feast?",
+      "options": [
+        "The dust from the table",
+        "The tears",
+        "The names of the guests",
+        "The footprints"
+      ],
+      "answer": 1,
+      "explain": "The host himself bends down to each guest."
+    },
+    {
+      "id": "db-49-01-e23",
+      "type": "fill_gap",
+      "text": "He will swallow up ___ for ever.",
+      "options": [
+        "water",
+        "bread",
+        "death"
+      ],
+      "answer": 2,
+      "explain": "Otherwise death swallows everything. Here it is swallowed itself."
+    },
+    {
+      "id": "db-49-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The mountain",
+          "right": "The place of the feast"
+        },
+        {
+          "left": "The veil",
+          "right": "Mourning that covers the peoples"
+        },
+        {
+          "left": "The tears",
+          "right": "God wipes them away"
+        },
+        {
+          "left": "This is our God",
+          "right": "The song of those who waited"
+        }
+      ],
+      "explain": "Paul and Revelation both take up these lines."
+    },
+    {
+      "id": "db-49-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "God prepares a feast",
+        "He takes away the veil",
+        "He swallows up death",
+        "The people rejoice in their God"
+      ],
+      "explain": "Hope is painted here as a table and not as a cloud."
+    }
+  ],
+  "reflection": "Whom would you like to see beside you at this table?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

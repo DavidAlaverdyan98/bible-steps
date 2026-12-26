@@ -1,0 +1,93 @@
+{
+  "id": "db-30-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 30,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "He will not shout",
+  "passageLabel": "The first song of the servant in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 42,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "God presents his servant: my chosen one, in whom my soul delights. He will bring justice to the nations, but not with noise and force. He does not break the bent reed or put out the faint wick, and still he himself does not grow faint until justice stands on the earth.",
+  "exercises": [
+    {
+      "id": "db-30-01-e21",
+      "type": "true_false",
+      "statement": "The servant brings justice only to his own people.",
+      "answer": false,
+      "explain": "Even the far islands wait for his teaching."
+    },
+    {
+      "id": "db-30-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What does God put upon his servant?",
+      "options": [
+        "A crown of gold",
+        "His Spirit",
+        "Heavy armour",
+        "A royal robe"
+      ],
+      "answer": 1,
+      "explain": "At the baptism of Jesus words from this very song are heard."
+    },
+    {
+      "id": "db-30-01-e23",
+      "type": "fill_gap",
+      "text": "A light for the ___.",
+      "options": [
+        "palace",
+        "priests",
+        "nations"
+      ],
+      "answer": 2,
+      "explain": "Here the promise to Abraham is seen again."
+    },
+    {
+      "id": "db-30-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The bent reed",
+          "right": "Broken people"
+        },
+        {
+          "left": "The faint wick",
+          "right": "Weak faith or hope"
+        },
+        {
+          "left": "The islands",
+          "right": "The far peoples"
+        },
+        {
+          "left": "The new things",
+          "right": "God announces them beforehand"
+        }
+      ],
+      "explain": "God's strength in this servant is his gentleness."
+    },
+    {
+      "id": "db-30-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Here is my servant",
+        "He does not shout",
+        "He brings justice to the nations",
+        "He opens blind eyes"
+      ],
+      "explain": "Isaiah has four songs about this servant, and each goes deeper."
+    }
+  ],
+  "reflection": "Where do you need someone who does not break you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,86 +6,88 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A world God calls good",
-  "passageLabel": "The creation of the world in the book of Genesis",
+  "title": "Hear, O Israel",
+  "passageLabel": "Moses speaks to Israel before the Promised Land",
   "passageRef": {
-    "book": "GEN",
-    "chapter": 1,
-    "verses": "1-31"
+    "book": "DEU",
+    "chapter": 6,
+    "verses": "4-9"
   },
   "estMinutes": 4,
-  "summary": "Genesis opens with God bringing order to a dark and empty deep, day by day: light, sky, land and plants, the lights in the sky, creatures of sea and air, then animals and people. Again and again God sees that what he has made is good, and he creates human beings, male and female, in his own image.",
+  "summary": "These words became the daily confession of Israel: the Lord is one, and he is to be loved with heart, soul and strength. God wants his words in the heart first and only then on the doorposts. The Bible begins its work in ordinary conversation at home and on the road.",
   "exercises": [
     {
-      "id": "db-1-01-e1",
-      "type": "multiple_choice",
-      "prompt": "What does God create on the first day?",
-      "options": [
-        "Light",
-        "The sun",
-        "The animals",
-        "A garden"
-      ],
-      "answer": 0,
-      "explain": "The first thing God speaks into being is light; he separates it from the darkness and calls them day and night."
-    },
-    {
-      "id": "db-1-01-e2",
-      "type": "order_events",
-      "prompt": "Put the days of creation in order.",
-      "items": [
-        "Light",
-        "The sky between the waters",
-        "Dry land and plants",
-        "Sun, moon and stars",
-        "Sea creatures and birds",
-        "Land animals and people"
-      ],
-      "explain": "Genesis first makes light and space, then fills them, and people come last, on the sixth day."
-    },
-    {
-      "id": "db-1-01-e3",
+      "id": "db-1-01-e21",
       "type": "true_false",
-      "statement": "In this account, plants appear before the sun.",
-      "answer": true,
-      "explain": "Plants and trees come on the third day, and the sun, moon and stars on the fourth."
+      "statement": "In this passage God's words are meant for the temple and the priests only.",
+      "answer": false,
+      "explain": "Parents are to speak of them at home, on the road, in the evening and in the morning."
     },
     {
-      "id": "db-1-01-e4",
+      "id": "db-1-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What is commanded together with the confession that God is one?",
+      "options": [
+        "To learn every law by heart in one year",
+        "To fear other nations",
+        "To build a temple",
+        "To love him with the whole person"
+      ],
+      "answer": 3,
+      "explain": "Faith in one God is a relationship before it is a theory."
+    },
+    {
+      "id": "db-1-01-e23",
       "type": "fill_gap",
-      "text": "God created human beings in his own ___.",
+      "text": "These words shall be in your ___.",
       "options": [
-        "image",
-        "house",
-        "dream"
+        "tent",
+        "heart",
+        "field"
       ],
-      "answer": 0,
-      "explain": "Of all the creatures, only people are said to be made in God's image, and God blesses them and entrusts the earth to them."
+      "answer": 1,
+      "explain": "What is only written on a wall does not yet live in a person."
     },
     {
-      "id": "db-1-01-e5",
-      "type": "multiple_choice",
-      "prompt": "At the end of the sixth day, God looks at everything he has made. What does he see?",
-      "options": [
-        "That it is very good",
-        "That it is not finished yet",
-        "That it must be made again",
-        "That it is too large to care for"
+      "id": "db-1-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Heart",
+          "right": "The centre of thinking and choosing"
+        },
+        {
+          "left": "Soul",
+          "right": "The whole life"
+        },
+        {
+          "left": "Strength",
+          "right": "Everything a person has"
+        },
+        {
+          "left": "Doorposts",
+          "right": "The home as a place of faith"
+        }
       ],
-      "answer": 0,
-      "explain": "Each day God sees that his work is good; after making people, he looks at everything and sees that it is very good."
+      "explain": "In the Bible the heart is not only for feelings. It is where a person decides."
     },
     {
-      "id": "db-1-01-e6",
-      "type": "true_false",
-      "statement": "In this account, God makes people both male and female.",
-      "answer": true,
-      "explain": "Genesis says God created people in his image, male and female, and blessed them."
+      "id": "db-1-01-e25",
+      "type": "order_events",
+      "prompt": "Follow the movement of the passage from inside to outside.",
+      "items": [
+        "Hear that the Lord is one",
+        "Keep his words in your heart",
+        "Teach them to your children",
+        "Write them on the doorposts"
+      ],
+      "explain": "Faith grows from hearing to the heart and from the heart into the house."
     }
   ],
-  "reflection": "Genesis keeps repeating that what God made is good. How might that change the way you look at the world around you today?",
+  "reflection": "At what moment of your day could God's word become part of a conversation?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
+    "author": "AI draft, to be checked by David",
     "reviewedBy": []
   }
 }

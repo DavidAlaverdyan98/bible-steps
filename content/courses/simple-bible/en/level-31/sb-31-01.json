@@ -1,0 +1,93 @@
+{
+  "id": "sb-31-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 31,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The kingdom splits",
+  "passageLabel": "Rehoboam and Jeroboam in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 12,
+    "verses": "1-20"
+  },
+  "estMinutes": 3,
+  "summary": "After Solomon's death the people ask his son Rehoboam to make their burden lighter. The old advisers tell him to be kind, but he listens to his young friends and answers harshly. Ten tribes leave him, and the kingdom breaks in two.",
+  "exercises": [
+    {
+      "id": "sb-31-01-e21",
+      "type": "true_false",
+      "statement": "The old advisers told the king to serve the people.",
+      "answer": true,
+      "explain": "They knew that kind words can win hearts for a lifetime."
+    },
+    {
+      "id": "sb-31-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Whose advice did Rehoboam follow?",
+      "options": [
+        "That of the old men",
+        "That of the young men he grew up with",
+        "That of his mother",
+        "That of a prophet"
+      ],
+      "answer": 1,
+      "explain": "They told him to show how strong he was."
+    },
+    {
+      "id": "sb-31-01-e23",
+      "type": "fill_gap",
+      "text": "Rehoboam asked for ___ days to think about his answer.",
+      "options": [
+        "forty",
+        "three",
+        "seven"
+      ],
+      "answer": 1,
+      "explain": "He had time to choose well, but he chose pride."
+    },
+    {
+      "id": "sb-31-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rehoboam",
+          "right": "Solomon's son"
+        },
+        {
+          "left": "Jeroboam",
+          "right": "Became king of the ten tribes"
+        },
+        {
+          "left": "The people",
+          "right": "Asked for a lighter burden"
+        },
+        {
+          "left": "Judah",
+          "right": "Stayed with David's family"
+        }
+      ],
+      "explain": "One harsh answer divided a nation."
+    },
+    {
+      "id": "sb-31-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people ask for help",
+        "The king asks for advice",
+        "He answers harshly",
+        "The kingdom splits"
+      ],
+      "explain": "Solomon asked for a listening heart. His son did not listen."
+    }
+  ],
+  "reflection": "Whose advice do you listen to when you are proud?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

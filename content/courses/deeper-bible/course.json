@@ -14,19 +14,551 @@
     {
       "level": 1,
       "title": {
-        "hy": "Սկիզբները Ծննդոց գրքում",
-        "en": "Beginnings in Genesis"
+        "hy": "Մեկ գիրք, մեկ պատմություն",
+        "en": "One book, one story"
+      },
+      "about": {
+        "hy": "Ինչպես են Աստվածաշնչի գրքերը միանում իրար։",
+        "en": "How the books of the Bible belong together."
       }
     },
     {
       "level": 2,
       "title": {
-        "hy": "Ելից գիրքը՝ Աստված, որ փրկում է",
-        "en": "Exodus: the God who rescues"
+        "hy": "Արարիչը",
+        "en": "The Creator"
       },
       "about": {
-        "hy": "Ինչպես Աստված փրկեց Իսրայելին Եգիպտոսից և եկավ բնակվելու Իր ժողովրդի մեջ։",
-        "en": "How God rescued Israel from Egypt and came to live among his people."
+        "hy": "Ինչ է ասում արարչությունն Աստծո և Քրիստոսի մասին։",
+        "en": "What creation says about God and about Christ."
+      }
+    },
+    {
+      "level": 3,
+      "title": {
+        "hy": "Աստծո պատկերով ստեղծված",
+        "en": "Made in God's image"
+      },
+      "about": {
+        "hy": "Ինչ է նշանակում, որ ամեն մարդ կրում է Աստծո պատկերը։",
+        "en": "What it means that every person carries God's image."
+      }
+    },
+    {
+      "level": 4,
+      "title": {
+        "hy": "Ի՞նչը սխալ գնաց",
+        "en": "What went wrong"
+      },
+      "about": {
+        "hy": "Որտեղից է գալիս մեղքը, և ինչպես է նրան պատասխանում շնորհը։",
+        "en": "Where sin comes from and how grace answers it."
+      }
+    },
+    {
+      "level": 5,
+      "title": {
+        "hy": "Դատաստան և ողորմություն",
+        "en": "Judgment and mercy"
+      },
+      "about": {
+        "hy": "Ջրհեղեղը, Բաբելոնի աշտարակը և համբերատար Աստված։",
+        "en": "The flood and Babel, and a God who is patient."
+      }
+    },
+    {
+      "level": 6,
+      "title": {
+        "hy": "Աբրահամին տրված խոստումը",
+        "en": "The promise to Abraham"
+      },
+      "about": {
+        "hy": "Մեկ մարդու տրված խոստում, որը հասնում է բոլոր ժողովուրդներին։",
+        "en": "One promise to one man that reaches all peoples."
+      }
+    },
+    {
+      "level": 7,
+      "title": {
+        "hy": "Փորձված հավատքը",
+        "en": "Faith under test"
+      },
+      "about": {
+        "hy": "Աբրահամը, Հակոբն ու Հովսեփը չեն հանձնվում մթության մեջ։",
+        "en": "Abraham, Jacob and Joseph hold on in the dark."
+      }
+    },
+    {
+      "level": 8,
+      "title": {
+        "hy": "Աստծո անունը",
+        "en": "The name of God"
+      },
+      "about": {
+        "hy": "Աստված Մովսեսին ասում է, թե ով է ինքը, և Հիսուսը վերցնում է այդ անունը։",
+        "en": "God tells Moses who he is, and Jesus takes up the name."
+      }
+    },
+    {
+      "level": 9,
+      "title": {
+        "hy": "Ազատագրված",
+        "en": "Set free"
+      },
+      "about": {
+        "hy": "Զատիկը և այն ազատությունը, որ բերում է Քրիստոսը։",
+        "en": "The Passover and the freedom that Christ brings."
+      }
+    },
+    {
+      "level": 10,
+      "title": {
+        "hy": "Ուխտի ժողովուրդը",
+        "en": "A covenant people"
+      },
+      "about": {
+        "hy": "Սինան և Աստծուն պատկանող ժողովուրդը։",
+        "en": "Sinai and a people who belong to God."
+      }
+    },
+    {
+      "level": 11,
+      "title": {
+        "hy": "Օրենքն ու սերը",
+        "en": "The law and love"
+      },
+      "about": {
+        "hy": "Ինչու է սերը պատվիրանների սիրտը։",
+        "en": "Why love is the heart of the commandments."
+      }
+    },
+    {
+      "level": 12,
+      "title": {
+        "hy": "Աստված բնակվում է իր ժողովրդի մեջ",
+        "en": "God lives among his people"
+      },
+      "about": {
+        "hy": "Վրանից և տաճարից մինչև Քրիստոսն ու նրա եկեղեցին։",
+        "en": "From the tent and the temple to Christ and his church."
+      }
+    },
+    {
+      "level": 13,
+      "title": {
+        "hy": "Զոհաբերություն",
+        "en": "Sacrifice"
+      },
+      "about": {
+        "hy": "Ինչ էին նշանակում զոհերը, և ինչպես է Քրիստոսը լրացնում դրանք։",
+        "en": "What the sacrifices meant and how Christ fulfils them."
+      }
+    },
+    {
+      "level": 14,
+      "title": {
+        "hy": "Քահանան",
+        "en": "The priest"
+      },
+      "about": {
+        "hy": "Ահարոնը, Մելքիսեդեկը և մեզ հասկացող քահանան։",
+        "en": "Aaron, Melchizedek and the priest who understands us."
+      }
+    },
+    {
+      "level": 15,
+      "title": {
+        "hy": "Փորձություն անապատում",
+        "en": "Tested in the wilderness"
+      },
+      "about": {
+        "hy": "Իսրայելի անհաջողությունն անապատում և Հիսուսի հավատարմությունը։",
+        "en": "Israel's failure in the desert and the faithfulness of Jesus."
+      }
+    },
+    {
+      "level": 16,
+      "title": {
+        "hy": "Երկու ճանապարհ",
+        "en": "Two ways"
+      },
+      "about": {
+        "hy": "Ամեն օր ընտրում ենք, թե որ ճանապարհով գնանք։",
+        "en": "Every day we choose which way to go."
+      }
+    },
+    {
+      "level": 17,
+      "title": {
+        "hy": "Շնորհ՝ մութ օրերին",
+        "en": "Grace in dark days"
+      },
+      "about": {
+        "hy": "Վատ ժամանակներում Աստված գործում է Հռութի և ուրիշների միջոցով։",
+        "en": "God works through Ruth and others when times are bad."
+      }
+    },
+    {
+      "level": 18,
+      "title": {
+        "hy": "Խոստացված Թագավորը",
+        "en": "The promised King"
+      },
+      "about": {
+        "hy": "Դավթի գահից մինչև Մարիամի Որդին։",
+        "en": "From the throne of David to the Son of Mary."
+      }
+    },
+    {
+      "level": 19,
+      "title": {
+        "hy": "Դարձ",
+        "en": "Turning back"
+      },
+      "about": {
+        "hy": "Դավիթը, կորած որդին և խոստովանելու քաջությունը։",
+        "en": "David, the lost son and the courage to confess."
+      }
+    },
+    {
+      "level": 20,
+      "title": {
+        "hy": "Իմաստություն վերևից",
+        "en": "Wisdom from above"
+      },
+      "about": {
+        "hy": "Առակները, խաչը և խաղաղություն բերող իմաստությունը։",
+        "en": "Proverbs, the cross and a wisdom that brings peace."
+      }
+    },
+    {
+      "level": 21,
+      "title": {
+        "hy": "Ինչո՞ւ ենք տառապում",
+        "en": "Why do we suffer?"
+      },
+      "about": {
+        "hy": "Հոբի հարցերը և մխիթարող Աստված։",
+        "en": "Job's questions and the God who comforts."
+      }
+    },
+    {
+      "level": 22,
+      "title": {
+        "hy": "Ժամանակն ու իմաստը",
+        "en": "Time and meaning"
+      },
+      "about": {
+        "hy": "Ինչն է մնում, երբ այդքան բան անցնում է։",
+        "en": "What lasts when so much passes away."
+      }
+    },
+    {
+      "level": 23,
+      "title": {
+        "hy": "Անկեղծ աղոթք",
+        "en": "Honest prayer"
+      },
+      "about": {
+        "hy": "Ողբ, գոհություն և Հիսուսի սովորեցրած աղոթքը։",
+        "en": "Lament, thanks and the prayer Jesus taught."
+      }
+    },
+    {
+      "level": 24,
+      "title": {
+        "hy": "Խոսելու կանչվածները",
+        "en": "Called to speak"
+      },
+      "about": {
+        "hy": "Աստված կանչում է անպատրաստ մարդկանց և ուղարկում։",
+        "en": "God calls unready people and sends them."
+      }
+    },
+    {
+      "level": 25,
+      "title": {
+        "hy": "Արդարություն և ողորմություն",
+        "en": "Justice and mercy"
+      },
+      "about": {
+        "hy": "Մարգարեները հարցնում են, թե ինչպես ենք վարվում աղքատի հետ։",
+        "en": "The prophets ask how we treat the poor."
+      }
+    },
+    {
+      "level": 26,
+      "title": {
+        "hy": "Հավատարիմ սեր",
+        "en": "Faithful love"
+      },
+      "about": {
+        "hy": "Օսեի ցավը և սերը, որը բաց չի թողնում։",
+        "en": "Hosea's pain and a love that does not let go."
+      }
+    },
+    {
+      "level": 27,
+      "title": {
+        "hy": "Մեկ Աստված, ոչ մի կուռք",
+        "en": "One God, no idols"
+      },
+      "about": {
+        "hy": "Ինչու կուռքերը չեն կարող օգնել, իսկ կենդանի Աստված կարող է։",
+        "en": "Why idols cannot help and the living God can."
+      }
+    },
+    {
+      "level": 28,
+      "title": {
+        "hy": "Զգուշացում, կորուստ և հույս",
+        "en": "Warning, loss and hope"
+      },
+      "about": {
+        "hy": "Երուսաղեմն ընկնում է, բայց ամեն առավոտ հույս կա։",
+        "en": "Jerusalem falls, and still there is hope each morning."
+      }
+    },
+    {
+      "level": 29,
+      "title": {
+        "hy": "Նոր սիրտ",
+        "en": "A new heart"
+      },
+      "about": {
+        "hy": "Աստված խոստանում է մարդուն փոխել ներսից։",
+        "en": "God promises to change people from the inside."
+      }
+    },
+    {
+      "level": 30,
+      "title": {
+        "hy": "Ծառան",
+        "en": "The Servant"
+      },
+      "about": {
+        "hy": "Ծառայի երգերը Եսայու գրքում և Հիսուսի ճանապարհը։",
+        "en": "Isaiah's servant songs and the way of Jesus."
+      }
+    },
+    {
+      "level": 31,
+      "title": {
+        "hy": "Աստծո արքայությունը",
+        "en": "The kingdom of God"
+      },
+      "about": {
+        "hy": "Թագավորություն, որը փոքրից է սկսվում և չի վերջանում։",
+        "en": "A kingdom that begins small and never ends."
+      }
+    },
+    {
+      "level": 32,
+      "title": {
+        "hy": "Վերադարձ և պատրաստություն",
+        "en": "Return and preparation"
+      },
+      "about": {
+        "hy": "Գերիները տուն են գալիս և սպասում Տիրոջը։",
+        "en": "The exiles come home and wait for the Lord."
+      }
+    },
+    {
+      "level": 33,
+      "title": {
+        "hy": "Մեսիան գալիս է",
+        "en": "The Messiah comes"
+      },
+      "about": {
+        "hy": "Հին խոստումներ և մանուկ՝ մսուրում։",
+        "en": "Old promises and a child in a manger."
+      }
+    },
+    {
+      "level": 34,
+      "title": {
+        "hy": "Ո՞վ է Հիսուսը",
+        "en": "Who is Jesus?"
+      },
+      "about": {
+        "hy": "Հարց, որին պիտի պատասխանի Հիսուսին հանդիպող ամեն մարդ։",
+        "en": "The question that everyone who meets Jesus must answer."
+      }
+    },
+    {
+      "level": 35,
+      "title": {
+        "hy": "«Ես եմ»",
+        "en": "\"I am\""
+      },
+      "about": {
+        "hy": "Հովիվ, որթ և կյանք՝ ինչպես է Հիսուսը խոսում իր մասին։",
+        "en": "Shepherd, vine and life: how Jesus speaks of himself."
+      }
+    },
+    {
+      "level": 36,
+      "title": {
+        "hy": "Լեռան քարոզը",
+        "en": "The Sermon on the Mount"
+      },
+      "about": {
+        "hy": "Ապրելու ուրիշ ճանապարհ, որ սովորեցվեց լեռան վրա։",
+        "en": "A different way to live, taught on a mountain."
+      }
+    },
+    {
+      "level": 37,
+      "title": {
+        "hy": "Արքայության առակները",
+        "en": "Parables of the kingdom"
+      },
+      "about": {
+        "hy": "Սերմը, պարտքը և վարձը ցույց են տալիս, թե ինչպիսին է Աստված։",
+        "en": "Seeds, debts and wages show what God is like."
+      }
+    },
+    {
+      "level": 38,
+      "title": {
+        "hy": "Արքայության նշանները",
+        "en": "Signs of the kingdom"
+      },
+      "about": {
+        "hy": "Հիսուսի բժշկությունները և այն, ինչ ցույց են տալիս դրանք։",
+        "en": "The healings of Jesus and what they point to."
+      }
+    },
+    {
+      "level": 39,
+      "title": {
+        "hy": "Տիրոջ սեղանը",
+        "en": "The Lord's table"
+      },
+      "about": {
+        "hy": "Հացը, բաժակը և սերն իրար հանդեպ։",
+        "en": "Bread, cup and love for one another."
+      }
+    },
+    {
+      "level": 40,
+      "title": {
+        "hy": "Ինչո՞ւ խաչը",
+        "en": "Why the cross?"
+      },
+      "about": {
+        "hy": "Մի քանի պատկեր այն մասին, թե ինչ արեց Հիսուսը մեզ համար։",
+        "en": "Several pictures of what Jesus did for us."
+      }
+    },
+    {
+      "level": 41,
+      "title": {
+        "hy": "Հարությունը",
+        "en": "The resurrection"
+      },
+      "about": {
+        "hy": "Հոբի հույսից մինչև դատարկ գերեզմանը։",
+        "en": "From Job's hope to the empty tomb."
+      }
+    },
+    {
+      "level": 42,
+      "title": {
+        "hy": "Սուրբ Հոգին",
+        "en": "The Holy Spirit"
+      },
+      "about": {
+        "hy": "Հոգին, որը տալիս է կյանք, քաջություն և բարի պտուղ։",
+        "en": "The Spirit who gives life, courage and good fruit."
+      }
+    },
+    {
+      "level": 43,
+      "title": {
+        "hy": "Եկեղեցին՝ մեկ մարմին",
+        "en": "The church, one body"
+      },
+      "about": {
+        "hy": "Շատ մարդիկ, շատ պարգևներ և մեկ մարմին։",
+        "en": "Many people, many gifts and one body."
+      }
+    },
+    {
+      "level": 44,
+      "title": {
+        "hy": "Բոլոր ազգերին",
+        "en": "To all nations"
+      },
+      "about": {
+        "hy": "Աստծո տունը բաց է ամեն ժողովրդի համար։",
+        "en": "God's house is open to every people."
+      }
+    },
+    {
+      "level": 45,
+      "title": {
+        "hy": "Պատերը փլվում են",
+        "en": "Walls come down"
+      },
+      "about": {
+        "hy": "Աստված խաղաղություն է հաստատում թշնամիների միջև։",
+        "en": "God makes peace between enemies."
+      }
+    },
+    {
+      "level": 46,
+      "title": {
+        "hy": "Շնորհով փրկված",
+        "en": "Saved by grace"
+      },
+      "about": {
+        "hy": "Հավատքը, շնորհը և դրանցից բխող բարի գործերը։",
+        "en": "Faith, grace and the good works that follow."
+      }
+    },
+    {
+      "level": 47,
+      "title": {
+        "hy": "Ապրել նոր կյանքով",
+        "en": "Living the new life"
+      },
+      "about": {
+        "hy": "Հավատքը խոհանոցում, արտում և փողոցում։",
+        "en": "Faith in the kitchen, the field and the street."
+      }
+    },
+    {
+      "level": 48,
+      "title": {
+        "hy": "Մինչև վերջ ամուր",
+        "en": "Holding on"
+      },
+      "about": {
+        "hy": "Ինչն է մեզ պահում, երբ ամեն ինչ ցնցվում է։",
+        "en": "What carries us when everything shakes."
+      }
+    },
+    {
+      "level": 49,
+      "title": {
+        "hy": "Հույս՝ մահից այն կողմ",
+        "en": "Hope beyond death"
+      },
+      "about": {
+        "hy": "Մահը վերջին խոսքը չունի։",
+        "en": "Death does not have the last word."
+      }
+    },
+    {
+      "level": 50,
+      "title": {
+        "hy": "Ամեն ինչ նոր",
+        "en": "All things new"
+      },
+      "about": {
+        "hy": "Աստվածաշունչն ավարտվում է այնտեղ, ուր կյանքը նորից է սկսվում։",
+        "en": "The Bible ends where life begins anew."
       }
     }
   ]

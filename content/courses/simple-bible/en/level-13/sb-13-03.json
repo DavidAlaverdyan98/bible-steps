@@ -1,0 +1,93 @@
+{
+  "id": "sb-13-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 13,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A path through the sea",
+  "passageLabel": "Israel crosses the sea, in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 14,
+    "verses": "10-31"
+  },
+  "estMinutes": 3,
+  "summary": "Pharaoh changes his mind and chases Israel with his army. The sea is in front of them and the soldiers behind. Moses lifts his staff, God opens a path through the water, and the people walk across on dry ground.",
+  "exercises": [
+    {
+      "id": "sb-13-03-e21",
+      "type": "true_false",
+      "statement": "Moses told the people not to be afraid.",
+      "answer": true,
+      "explain": "He said that the Lord himself would fight for them."
+    },
+    {
+      "id": "sb-13-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What moved the water back during the night?",
+      "options": [
+        "An earthquake",
+        "A great ship",
+        "A strong east wind",
+        "The sun"
+      ],
+      "answer": 2,
+      "explain": "Genesis tells of water and dry land, and here again God makes dry ground appear."
+    },
+    {
+      "id": "sb-13-03-e23",
+      "type": "fill_gap",
+      "text": "The people walked through the sea on ___ ground.",
+      "options": [
+        "dry",
+        "rocky",
+        "soft"
+      ],
+      "answer": 0,
+      "explain": "The water stood like a wall on their right and on their left."
+    },
+    {
+      "id": "sb-13-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pharaoh",
+          "right": "Chased the people"
+        },
+        {
+          "left": "The pillar of cloud",
+          "right": "Stood between the two camps"
+        },
+        {
+          "left": "Moses",
+          "right": "Stretched out his hand"
+        },
+        {
+          "left": "The people",
+          "right": "Trusted the Lord"
+        }
+      ],
+      "explain": "When there was no way, God opened one."
+    },
+    {
+      "id": "sb-13-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The army comes near",
+        "Moses stretches out his hand",
+        "The people cross",
+        "The water returns"
+      ],
+      "explain": "The people saw what God had done and trusted him."
+    }
+  ],
+  "reflection": "Where do you need a way that you cannot see yet?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

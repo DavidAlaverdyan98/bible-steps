@@ -1,0 +1,93 @@
+{
+  "id": "sb-47-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 47,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Wind and fire",
+  "passageLabel": "Pentecost in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 2,
+    "verses": "1-13"
+  },
+  "estMinutes": 3,
+  "summary": "On the day of Pentecost the disciples are all together. There is a sound like a strong wind, and tongues like fire rest on each of them. They are filled with the Holy Spirit, and visitors from many lands hear God's great deeds in their own languages.",
+  "exercises": [
+    {
+      "id": "sb-47-02-e21",
+      "type": "true_false",
+      "statement": "People from many lands understood what was said.",
+      "answer": true,
+      "explain": "Each one heard it in their own language."
+    },
+    {
+      "id": "sb-47-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the sound resemble?",
+      "options": [
+        "A bell",
+        "A strong wind",
+        "A river",
+        "A trumpet"
+      ],
+      "answer": 1,
+      "explain": "It came suddenly from heaven and filled the whole house."
+    },
+    {
+      "id": "sb-47-02-e23",
+      "type": "fill_gap",
+      "text": "All of them were filled with the Holy ___.",
+      "options": [
+        "City",
+        "Book",
+        "Spirit"
+      ],
+      "answer": 2,
+      "explain": "What Joel had promised was beginning."
+    },
+    {
+      "id": "sb-47-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The wind",
+          "right": "Filled the house"
+        },
+        {
+          "left": "Tongues like fire",
+          "right": "Rested on each one"
+        },
+        {
+          "left": "The visitors",
+          "right": "Were amazed"
+        },
+        {
+          "left": "Some people",
+          "right": "Mocked and spoke of wine"
+        }
+      ],
+      "explain": "At Babel languages separated people. Here God spoke to all through many languages."
+    },
+    {
+      "id": "sb-47-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The disciples are together",
+        "They hear a sound like wind",
+        "They are filled with the Spirit",
+        "The crowd is amazed"
+      ],
+      "explain": "God himself opened the way to the nations."
+    }
+  ],
+  "reflection": "In what words would you tell of God's great deeds?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

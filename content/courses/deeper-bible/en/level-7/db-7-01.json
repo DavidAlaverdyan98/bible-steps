@@ -1,0 +1,94 @@
+{
+  "id": "db-7-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 7,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The Lord will provide",
+  "passageLabel": "Abraham and Isaac on the mountain",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 22,
+    "verses": "1-19"
+  },
+  "estMinutes": 4,
+  "summary": "This is one of the hardest stories in the Bible. God tests Abraham through Isaac, the very child of the promise. At the last moment God stops him and gives a ram instead, and Abraham names the place: the Lord will provide.",
+  "exercises": [
+    {
+      "id": "db-7-01-e21",
+      "type": "true_false",
+      "statement": "In this story God wants Isaac to die.",
+      "answer": false,
+      "explain": "God stops Abraham and provides the ram himself."
+    },
+    {
+      "id": "db-7-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Abraham answer when Isaac asked about the lamb?",
+      "options": [
+        "We have forgotten it",
+        "We will buy one",
+        "You must not ask",
+        "God himself will provide it"
+      ],
+      "answer": 3,
+      "explain": "His answer turned out to be truer than he knew."
+    },
+    {
+      "id": "db-7-01-e23",
+      "type": "fill_gap",
+      "text": "Abraham said: here I ___.",
+      "options": [
+        "go",
+        "stand",
+        "am"
+      ],
+      "answer": 2,
+      "explain": "He says these words three times: to God, to his son and to the angel."
+    },
+    {
+      "id": "db-7-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Isaac",
+          "right": "The child of the promise"
+        },
+        {
+          "left": "The ram",
+          "right": "Given in place of Isaac"
+        },
+        {
+          "left": "The angel",
+          "right": "Stopped Abraham"
+        },
+        {
+          "left": "The name of the place",
+          "right": "The Lord will provide"
+        }
+      ],
+      "explain": "Abraham's neighbours knew child sacrifice. The God of Israel does not want it."
+    },
+    {
+      "id": "db-7-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God calls Abraham",
+        "Isaac asks about the lamb",
+        "The angel stops Abraham",
+        "Abraham sees the ram"
+      ],
+      "explain": "The blessing for all nations is confirmed once more at the end."
+    }
+  ],
+  "reflection": "What do you find hard to place in God's hands?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The passage raises difficult questions, and Jewish and Christian readers have wrestled with it for centuries. The lesson does not explain them away."
+  }
+}

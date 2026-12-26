@@ -1,0 +1,93 @@
+{
+  "id": "db-10-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 10,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Chosen because he loves",
+  "passageLabel": "Moses explains Israel's election",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 7,
+    "verses": "6-11"
+  },
+  "estMinutes": 4,
+  "summary": "Moses asks why God chose Israel, and it was not because of size or strength. They were the smallest of peoples. God chose them because he loved them and kept the oath he had sworn to their ancestors.",
+  "exercises": [
+    {
+      "id": "db-10-03-e21",
+      "type": "true_false",
+      "statement": "Israel was chosen because it was greater than other peoples.",
+      "answer": false,
+      "explain": "Moses says that it was the smallest of all."
+    },
+    {
+      "id": "db-10-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What is the reason for God's choice?",
+      "options": [
+        "Their riches",
+        "Their wisdom",
+        "Their courage",
+        "His love and his oath"
+      ],
+      "answer": 3,
+      "explain": "Love is the last reason, and nothing stands behind it."
+    },
+    {
+      "id": "db-10-03-e23",
+      "type": "fill_gap",
+      "text": "He keeps covenant and love for a ___ generations.",
+      "options": [
+        "few",
+        "hundred",
+        "thousand"
+      ],
+      "answer": 2,
+      "explain": "Mercy reaches far beyond what we can count."
+    },
+    {
+      "id": "db-10-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Election",
+          "right": "Begins with God's love"
+        },
+        {
+          "left": "The oath",
+          "right": "Given to the ancestors"
+        },
+        {
+          "left": "A thousand generations",
+          "right": "God's faithfulness"
+        },
+        {
+          "left": "The commandments",
+          "right": "The people's answer of love"
+        }
+      ],
+      "explain": "Whoever is loved without a reason has no reason to be proud."
+    },
+    {
+      "id": "db-10-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "You are holy to the Lord",
+        "You were the smallest people",
+        "The Lord loved you",
+        "So keep his commandments"
+      ],
+      "explain": "Obedience is the answer to love and not its price."
+    }
+  ],
+  "reflection": "How does it feel to be loved without having to earn it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

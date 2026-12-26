@@ -1,0 +1,93 @@
+{
+  "id": "sb-5-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 5,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Isaac is born",
+  "passageLabel": "The birth of Isaac in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 21,
+    "verses": "1-7"
+  },
+  "estMinutes": 3,
+  "summary": "God keeps his promise at the time he had set. Sarah gives birth to a son, though she and Abraham are old. They call him Isaac, a name linked with laughter, and now Sarah laughs with joy.",
+  "exercises": [
+    {
+      "id": "sb-5-03-e21",
+      "type": "true_false",
+      "statement": "Abraham was a hundred years old when Isaac was born.",
+      "answer": true,
+      "explain": "No one expected a child at that age, and so everyone could see it was God's gift."
+    },
+    {
+      "id": "sb-5-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What is the name Isaac linked with?",
+      "options": [
+        "Laughter",
+        "Fire",
+        "Water",
+        "War"
+      ],
+      "answer": 0,
+      "explain": "First Sarah laughed because she could not believe. Now she laughs for joy."
+    },
+    {
+      "id": "sb-5-03-e23",
+      "type": "fill_gap",
+      "text": "Isaac was born at the time God had ___.",
+      "options": [
+        "promised",
+        "changed",
+        "forgotten"
+      ],
+      "answer": 0,
+      "explain": "The wait was long, but God did what he had said."
+    },
+    {
+      "id": "sb-5-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Isaac",
+          "right": "The promised son"
+        },
+        {
+          "left": "Sarah",
+          "right": "Said God had made her laugh"
+        },
+        {
+          "left": "Abraham",
+          "right": "Gave his son his name"
+        },
+        {
+          "left": "God",
+          "right": "Did what he had said"
+        }
+      ],
+      "explain": "The story of the promise becomes the story of a real child."
+    },
+    {
+      "id": "sb-5-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God promises a son",
+        "Sarah becomes pregnant",
+        "Isaac is born",
+        "Abraham names him Isaac"
+      ],
+      "explain": "Promise, waiting and then joy: this pattern returns often in the Bible."
+    }
+  ],
+  "reflection": "When did waiting end in joy for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

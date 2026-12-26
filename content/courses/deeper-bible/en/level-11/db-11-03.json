@@ -1,0 +1,93 @@
+{
+  "id": "db-11-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 11,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "What does the Lord ask of you?",
+  "passageLabel": "Moses sums up the law in Deuteronomy",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 10,
+    "verses": "12-22"
+  },
+  "estMinutes": 4,
+  "summary": "Moses gathers the whole law into one question: what does the Lord ask of you? To revere him, walk in his ways and love him with all your heart. This great God takes no bribes, defends the orphan and the widow, and loves the stranger, and so should Israel.",
+  "exercises": [
+    {
+      "id": "db-11-03-e21",
+      "type": "true_false",
+      "statement": "Israel should love strangers because they were strangers themselves in Egypt.",
+      "answer": true,
+      "explain": "Remembered pain can become compassion."
+    },
+    {
+      "id": "db-11-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Whom does God especially defend, according to this passage?",
+      "options": [
+        "Kings and generals",
+        "Merchants",
+        "Orphans, widows and strangers",
+        "Learned people"
+      ],
+      "answer": 2,
+      "explain": "These people had no one else to stand up for them."
+    },
+    {
+      "id": "db-11-03-e23",
+      "type": "fill_gap",
+      "text": "Circumcise your ___, and be stubborn no longer.",
+      "options": [
+        "hearts",
+        "fields",
+        "words"
+      ],
+      "answer": 0,
+      "explain": "The outward sign should reach the inside."
+    },
+    {
+      "id": "db-11-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Heaven and earth",
+          "right": "Belong to God"
+        },
+        {
+          "left": "No bribes",
+          "right": "God is a just judge"
+        },
+        {
+          "left": "The stranger",
+          "right": "God gives him food and clothes"
+        },
+        {
+          "left": "Egypt",
+          "right": "Remember where you came from"
+        }
+      ],
+      "explain": "God's greatness is seen in his care for small people."
+    },
+    {
+      "id": "db-11-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "What does the Lord ask of you",
+        "Heaven belongs to God",
+        "Circumcise your hearts",
+        "Love the stranger"
+      ],
+      "explain": "From the highest heaven the look goes to one hungry stranger."
+    }
+  ],
+  "reflection": "Which experience of your own helps you to understand others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

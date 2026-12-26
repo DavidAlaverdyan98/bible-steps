@@ -1,0 +1,93 @@
+{
+  "id": "sb-10-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 10,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "\"I am Joseph\"",
+  "passageLabel": "Joseph forgives his brothers, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 45,
+    "verses": "1-15"
+  },
+  "estMinutes": 3,
+  "summary": "Joseph can no longer hide his feelings and tells his brothers who he is. They are terrified, but he asks them to come closer. He says that God sent him ahead to save lives, and he weeps as he hugs them.",
+  "exercises": [
+    {
+      "id": "sb-10-03-e21",
+      "type": "true_false",
+      "statement": "Joseph told his brothers that he would never forgive them.",
+      "answer": false,
+      "explain": "He told them not to be angry with themselves and hugged them all."
+    },
+    {
+      "id": "sb-10-03-e22",
+      "type": "multiple_choice",
+      "prompt": "How did Joseph understand his long, hard road?",
+      "options": [
+        "It was the traders' fault",
+        "God sent him ahead to save lives",
+        "It had no meaning",
+        "It was only bad luck"
+      ],
+      "answer": 1,
+      "explain": "He did not call the evil good. He saw that God had worked even through it."
+    },
+    {
+      "id": "sb-10-03-e23",
+      "type": "fill_gap",
+      "text": "Joseph's first question was whether his ___ was still alive.",
+      "options": [
+        "father",
+        "teacher",
+        "horse"
+      ],
+      "answer": 0,
+      "explain": "After so many years his heart was still at home."
+    },
+    {
+      "id": "sb-10-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joseph",
+          "right": "Told them who he was"
+        },
+        {
+          "left": "The brothers",
+          "right": "Could not answer from fear"
+        },
+        {
+          "left": "Benjamin",
+          "right": "Joseph hugged him and wept"
+        },
+        {
+          "left": "Jacob",
+          "right": "Was invited to Egypt"
+        }
+      ],
+      "explain": "The family that had been broken could now live together again."
+    },
+    {
+      "id": "sb-10-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph sends the Egyptians out",
+        "He says: I am Joseph",
+        "He tells them not to be afraid",
+        "He hugs his brothers"
+      ],
+      "explain": "Joseph chose a private moment and did not shame them before others."
+    }
+  ],
+  "reflection": "What might change if you forgave someone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

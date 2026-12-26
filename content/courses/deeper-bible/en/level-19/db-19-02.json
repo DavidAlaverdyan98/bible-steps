@@ -1,0 +1,93 @@
+{
+  "id": "db-19-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 19,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The burden of silence",
+  "passageLabel": "A psalm of David about forgiveness",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 32,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "David remembers how silence made him ill: his strength dried up like water in the heat of summer. Then he stopped hiding and told God everything, and God forgave him. Now he calls happy the one whose guilt is forgiven, and God becomes his hiding place.",
+  "exercises": [
+    {
+      "id": "db-19-02-e21",
+      "type": "true_false",
+      "statement": "David felt better as long as he kept silent about his guilt.",
+      "answer": false,
+      "explain": "His silence wore him out day and night."
+    },
+    {
+      "id": "db-19-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did David do in order to find peace?",
+      "options": [
+        "He built an altar of gold",
+        "He confessed his sin to God",
+        "He went on a journey",
+        "He blamed another person"
+      ],
+      "answer": 1,
+      "explain": "Three words describe it: I acknowledged, I did not hide, I said."
+    },
+    {
+      "id": "db-19-02-e23",
+      "type": "fill_gap",
+      "text": "You are my ___ place; you protect me.",
+      "options": [
+        "market",
+        "hiding",
+        "working"
+      ],
+      "answer": 1,
+      "explain": "Before, David hid from God. Now he hides in God."
+    },
+    {
+      "id": "db-19-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Silence",
+          "right": "Dries up the strength"
+        },
+        {
+          "left": "Confession",
+          "right": "Opens the way"
+        },
+        {
+          "left": "Forgiveness",
+          "right": "Brings happiness"
+        },
+        {
+          "left": "Horse and mule",
+          "right": "A picture of stubbornness"
+        }
+      ],
+      "explain": "Adam hid too. The psalm shows how one can come out."
+    },
+    {
+      "id": "db-19-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Happy is the one who is forgiven",
+        "My silence made me weak",
+        "I confessed my guilt",
+        "You are my hiding place"
+      ],
+      "explain": "Paul later quotes this psalm to describe the gift of grace."
+    }
+  ],
+  "reflection": "What have you been silent about for a long time before God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

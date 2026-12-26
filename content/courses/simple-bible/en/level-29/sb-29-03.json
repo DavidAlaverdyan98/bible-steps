@@ -1,0 +1,93 @@
+{
+  "id": "sb-29-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 29,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The queen's hard questions",
+  "passageLabel": "The queen of Sheba visits Solomon",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 10,
+    "verses": "1-13"
+  },
+  "estMinutes": 3,
+  "summary": "The queen of Sheba hears about Solomon and travels far with camels, spices and gold. She asks him hard questions, and he answers them all. She is amazed and praises God, who has made Solomon king to do what is right.",
+  "exercises": [
+    {
+      "id": "sb-29-03-e21",
+      "type": "true_false",
+      "statement": "The queen said that not even half had been told to her.",
+      "answer": true,
+      "explain": "What she saw was greater than all the stories."
+    },
+    {
+      "id": "sb-29-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did the queen come?",
+      "options": [
+        "To test Solomon with questions",
+        "To start a war",
+        "To become queen of Israel",
+        "To sell camels"
+      ],
+      "answer": 0,
+      "explain": "She was looking for wisdom and took a long road to find it."
+    },
+    {
+      "id": "sb-29-03-e23",
+      "type": "fill_gap",
+      "text": "The queen brought gold, precious stones and very many ___.",
+      "options": [
+        "fish",
+        "spices",
+        "books"
+      ],
+      "answer": 1,
+      "explain": "Never again did so many spices come to the king."
+    },
+    {
+      "id": "sb-29-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The queen",
+          "right": "Came from far away"
+        },
+        {
+          "left": "Solomon",
+          "right": "Answered every question"
+        },
+        {
+          "left": "The servants",
+          "right": "Were called happy to hear such wisdom"
+        },
+        {
+          "left": "God",
+          "right": "Was praised by the queen"
+        }
+      ],
+      "explain": "Solomon's wisdom led a stranger to praise God."
+    },
+    {
+      "id": "sb-29-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The queen hears about Solomon",
+        "She travels to Jerusalem",
+        "She asks her questions",
+        "She praises God"
+      ],
+      "explain": "Later Jesus spoke of her as an example of someone who searched for wisdom."
+    }
+  ],
+  "reflection": "How far would you go to find a good answer?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

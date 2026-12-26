@@ -6,94 +6,88 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "The empty tomb",
-  "passageLabel": "The empty tomb in the Gospel of Luke",
+  "title": "Birds and flowers",
+  "passageLabel": "Jesus speaks about worry in the Gospel of Matthew",
   "passageRef": {
-    "book": "LUK",
-    "chapter": 24,
-    "verses": "1-12"
+    "book": "MAT",
+    "chapter": 6,
+    "verses": "25-34"
   },
-  "estMinutes": 5,
-  "summary": "Early on the first day of the week, women bring spices to Jesus' tomb and find the stone rolled away and the body gone. Two men in shining clothes tell them that Jesus has risen, but the apostles do not believe the women, and Peter runs to see the empty tomb for himself.",
+  "estMinutes": 3,
+  "summary": "Jesus tells people not to worry about food and clothes. He points to the birds, which God feeds, and to the wild flowers, which God dresses. The Father who made them knows what people need too.",
   "exercises": [
     {
-      "id": "sb-1-05-e1",
+      "id": "sb-1-05-e21",
+      "type": "true_false",
+      "statement": "Jesus said that birds are worth more than people.",
+      "answer": false,
+      "explain": "He said the opposite: if God feeds the birds, he will surely care for people."
+    },
+    {
+      "id": "sb-1-05-e22",
       "type": "multiple_choice",
-      "prompt": "When did the women go to Jesus' tomb?",
+      "prompt": "What did Jesus say to look for first?",
       "options": [
-        "On Friday evening",
-        "Early in the morning on the first day of the week",
-        "At midnight on the Sabbath",
-        "A week after his burial"
+        "A bigger house",
+        "God's kingdom",
+        "New clothes",
+        "A safe job"
       ],
       "answer": 1,
-      "explain": "They went at early dawn on the first day of the week, after resting on the Sabbath."
+      "explain": "Jesus promised that the other things we need are in the Father's care."
     },
     {
-      "id": "sb-1-05-e2",
-      "type": "multiple_choice",
-      "prompt": "What did the women bring with them?",
+      "id": "sb-1-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus said that even King ___ was not dressed as beautifully as the flowers.",
       "options": [
-        "Spices they had prepared",
-        "Bread and wine",
-        "Tools to move the stone",
-        "Flowers for the grave"
+        "Saul",
+        "Solomon",
+        "David"
       ],
-      "answer": 0,
-      "explain": "They brought the spices they had prepared to care for Jesus' body."
+      "answer": 1,
+      "explain": "Solomon was famous for his riches, but God gave more beauty to a field flower."
     },
     {
-      "id": "sb-1-05-e3",
-      "type": "true_false",
-      "statement": "When the women arrived, the stone was still in front of the tomb.",
-      "answer": false,
-      "explain": "The stone had already been rolled away, and when they went inside, they did not find Jesus' body."
-    },
-    {
-      "id": "sb-1-05-e4",
-      "type": "multiple_choice",
-      "prompt": "What did the two men in shining clothes tell the women?",
-      "options": [
-        "To wait outside until evening",
-        "That gardeners had moved the body",
-        "That Jesus was not there, because he had risen",
-        "To go and pray in the temple"
+      "id": "sb-1-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Birds",
+          "right": "Do not sow, but God feeds them"
+        },
+        {
+          "left": "Flowers",
+          "right": "Do not spin, but God dresses them"
+        },
+        {
+          "left": "Worry",
+          "right": "Cannot make life longer"
+        },
+        {
+          "left": "The Father",
+          "right": "Knows what we need"
+        }
       ],
-      "answer": 2,
-      "explain": "They told the women that Jesus was not among the dead but had risen, as he himself had told them earlier."
+      "explain": "Jesus teaches trust by pointing to ordinary things outside."
     },
     {
-      "id": "sb-1-05-e5",
-      "type": "true_false",
-      "statement": "The women remembered that Jesus had spoken about this before.",
-      "answer": true,
-      "explain": "Hearing the message, they remembered Jesus' own words about suffering and rising again on the third day."
-    },
-    {
-      "id": "sb-1-05-e6",
-      "type": "true_false",
-      "statement": "The apostles believed the women's news right away.",
-      "answer": false,
-      "explain": "The women told the apostles and the others what they had seen, but the apostles thought the story could not be true and did not believe them."
-    },
-    {
-      "id": "sb-1-05-e7",
-      "type": "multiple_choice",
-      "prompt": "What did Peter find when he ran to the tomb?",
-      "options": [
-        "Jesus sitting inside",
-        "Soldiers asleep at the entrance",
-        "Only the linen cloths lying there",
-        "The stone sealed again"
+      "id": "sb-1-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order Jesus says them.",
+      "items": [
+        "Look at the birds",
+        "Look at the flowers",
+        "Look for God's kingdom first",
+        "Do not worry about tomorrow"
       ],
-      "answer": 2,
-      "explain": "Peter ran to the tomb, bent down and saw only the linen cloths. He went home amazed at what had happened."
+      "explain": "Jesus starts with what we can see and ends with trust for tomorrow."
     }
   ],
-  "reflection": "The first people to hear that Jesus was alive were not believed at first. Why do you think the news was so hard to accept?",
+  "reflection": "What worry can you give to God today?",
   "meta": {
-    "author": "Draft by Claude, to be edited by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: a few ancient manuscripts lack the verse about Peter running to the tomb; most translations include it."
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
   }
 }

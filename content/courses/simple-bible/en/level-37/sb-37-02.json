@@ -1,0 +1,93 @@
+{
+  "id": "sb-37-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 37,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "By the rivers of Babylon",
+  "passageLabel": "A psalm of people in exile",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 137,
+    "verses": "1-6"
+  },
+  "estMinutes": 3,
+  "summary": "The captives sit by the rivers of Babylon and weep when they remember Zion. They hang their harps on the trees. Their captors ask for a happy song, but how can they sing the Lord's song in a foreign land?",
+  "exercises": [
+    {
+      "id": "sb-37-02-e21",
+      "type": "true_false",
+      "statement": "The captives promised never to forget Jerusalem.",
+      "answer": true,
+      "explain": "Remembering kept hope alive in them."
+    },
+    {
+      "id": "sb-37-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Where did they hang their harps?",
+      "options": [
+        "On the camels",
+        "On the trees",
+        "On the walls",
+        "On the boats"
+      ],
+      "answer": 1,
+      "explain": "They were too sad to play."
+    },
+    {
+      "id": "sb-37-02-e23",
+      "type": "fill_gap",
+      "text": "How can we sing the Lord's song in a ___ land?",
+      "options": [
+        "small",
+        "green",
+        "foreign"
+      ],
+      "answer": 2,
+      "explain": "It is the question of everyone who has lost a home."
+    },
+    {
+      "id": "sb-37-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The rivers",
+          "right": "Were in Babylon"
+        },
+        {
+          "left": "The harps",
+          "right": "Were silent"
+        },
+        {
+          "left": "The captors",
+          "right": "Asked for songs"
+        },
+        {
+          "left": "Zion",
+          "right": "The home they missed"
+        }
+      ],
+      "explain": "The Bible gives room for tears and not only for joy."
+    },
+    {
+      "id": "sb-37-02-e25",
+      "type": "order_events",
+      "prompt": "Put the lines in the order of the psalm.",
+      "items": [
+        "They sit and weep",
+        "They hang up their harps",
+        "The captors ask for a song",
+        "They promise to remember"
+      ],
+      "explain": "Even a sad song can be a prayer."
+    }
+  ],
+  "reflection": "What place or time do you miss?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

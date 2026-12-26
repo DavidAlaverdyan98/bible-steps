@@ -1,0 +1,93 @@
+{
+  "id": "sb-20-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 20,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "God calls Gideon",
+  "passageLabel": "The angel comes to Gideon in Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 6,
+    "verses": "11-24"
+  },
+  "estMinutes": 3,
+  "summary": "Gideon is secretly threshing wheat, hiding it from enemies. An angel calls him a mighty warrior, though Gideon says that his family is weak and he is the least in it. God promises to be with him.",
+  "exercises": [
+    {
+      "id": "sb-20-02-e21",
+      "type": "true_false",
+      "statement": "Gideon said that he came from the strongest family.",
+      "answer": false,
+      "explain": "He said his family was the weakest and he was the least important in it."
+    },
+    {
+      "id": "sb-20-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Where was Gideon working?",
+      "options": [
+        "By the sea",
+        "In the temple",
+        "In a winepress",
+        "On a roof"
+      ],
+      "answer": 2,
+      "explain": "It was a strange place for wheat, but there the enemy would not see it."
+    },
+    {
+      "id": "sb-20-02-e23",
+      "type": "fill_gap",
+      "text": "The angel greeted Gideon as a mighty ___.",
+      "options": [
+        "singer",
+        "king",
+        "warrior"
+      ],
+      "answer": 2,
+      "explain": "God saw what Gideon could become with his help."
+    },
+    {
+      "id": "sb-20-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gideon",
+          "right": "Was afraid"
+        },
+        {
+          "left": "The enemies",
+          "right": "The people of Midian"
+        },
+        {
+          "left": "The angel",
+          "right": "Sat under an oak"
+        },
+        {
+          "left": "The altar",
+          "right": "Was named \"The Lord is peace\""
+        }
+      ],
+      "explain": "Moses had said \"who am I?\", and Gideon felt the same."
+    },
+    {
+      "id": "sb-20-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gideon threshes wheat in secret",
+        "The angel greets him",
+        "Gideon says he is weak",
+        "Gideon builds an altar"
+      ],
+      "explain": "God's answer was the same as to Moses: I will be with you."
+    }
+  ],
+  "reflection": "What might God see in you that you do not see yet?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

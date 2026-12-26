@@ -1,0 +1,93 @@
+{
+  "id": "sb-47-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 47,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Barnabas shares his field",
+  "passageLabel": "One heart and one soul in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 4,
+    "verses": "32-37"
+  },
+  "estMinutes": 3,
+  "summary": "The believers are of one heart and one soul. No one says that their things belong only to them, and no one is in need. A man from Cyprus called Joseph, whom the apostles name Barnabas, sells a field and brings the money.",
+  "exercises": [
+    {
+      "id": "sb-47-04-e21",
+      "type": "true_false",
+      "statement": "There was no needy person among them.",
+      "answer": true,
+      "explain": "Those who had more gave gladly to those who had less."
+    },
+    {
+      "id": "sb-47-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the name Barnabas mean?",
+      "options": [
+        "Son of thunder",
+        "Man of the sea",
+        "Son of encouragement",
+        "Friend of kings"
+      ],
+      "answer": 2,
+      "explain": "His name fitted the way he lived."
+    },
+    {
+      "id": "sb-47-04-e23",
+      "type": "fill_gap",
+      "text": "The believers were of one ___ and one soul.",
+      "options": [
+        "colour",
+        "trade",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "Their unity could be seen in their generosity."
+    },
+    {
+      "id": "sb-47-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Barnabas",
+          "right": "Sold a field"
+        },
+        {
+          "left": "The apostles",
+          "right": "Shared out the gifts"
+        },
+        {
+          "left": "Those in need",
+          "right": "Received help"
+        },
+        {
+          "left": "Cyprus",
+          "right": "The home of Barnabas"
+        }
+      ],
+      "explain": "Someone who encourages others gives both words and help."
+    },
+    {
+      "id": "sb-47-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The believers share everything",
+        "Barnabas sells his field",
+        "He brings the money to the apostles",
+        "The needy receive help"
+      ],
+      "explain": "Barnabas would later stand by a man whom everyone feared."
+    }
+  ],
+  "reflection": "Whom can you encourage today, and how?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

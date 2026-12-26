@@ -1,0 +1,93 @@
+{
+  "id": "db-36-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 36,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Blessed are the poor in spirit",
+  "passageLabel": "The Beatitudes in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 5,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus sits on a mountain and begins not with commands but with blessings. He calls people blessed whom nobody envies: the poor in spirit, those who mourn, the meek, the persecuted. God's kingdom turns the values of the world around, and it belongs to these people already now.",
+  "exercises": [
+    {
+      "id": "db-36-02-e21",
+      "type": "true_false",
+      "statement": "Jesus begins his sermon with blessings and not with commands.",
+      "answer": true,
+      "explain": "First comes the gift and then the way to live."
+    },
+    {
+      "id": "db-36-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What is promised to those who mourn?",
+      "options": [
+        "They will be comforted",
+        "They will be famous",
+        "They will be rich",
+        "They will forget everything"
+      ],
+      "answer": 0,
+      "explain": "The blessing lies not in grief but in God, who comes to those who grieve."
+    },
+    {
+      "id": "db-36-02-e23",
+      "type": "fill_gap",
+      "text": "Blessed are the ___, for they shall be called children of God.",
+      "options": [
+        "peacemakers",
+        "winners",
+        "wealthy"
+      ],
+      "answer": 0,
+      "explain": "Making peace is more than avoiding conflict."
+    },
+    {
+      "id": "db-36-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The merciful",
+          "right": "Will receive mercy"
+        },
+        {
+          "left": "The pure in heart",
+          "right": "Will see God"
+        },
+        {
+          "left": "The meek",
+          "right": "Will inherit the earth"
+        },
+        {
+          "left": "The hungry for righteousness",
+          "right": "Will be filled"
+        }
+      ],
+      "explain": "The words about the meek come from the psalm of David."
+    },
+    {
+      "id": "db-36-02-e25",
+      "type": "order_events",
+      "prompt": "Put the blessings in the order Jesus gives them.",
+      "items": [
+        "The poor in spirit",
+        "Those who mourn",
+        "The meek",
+        "The peacemakers"
+      ],
+      "explain": "The poor in spirit and the persecuted receive the same promise: theirs is the kingdom of heaven."
+    }
+  ],
+  "reflection": "Which of these blessings comforts you, and which disturbs you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

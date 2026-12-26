@@ -1,0 +1,93 @@
+{
+  "id": "db-11-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 11,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The debt of love",
+  "passageLabel": "Paul sums up the commandments in Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 13,
+    "verses": "8-10"
+  },
+  "estMinutes": 4,
+  "summary": "Paul says that Christians should owe nobody anything except love. This one debt is never fully paid. All the commandments about the neighbour are gathered in one word, love, because love does no harm to a neighbour and so fulfils the law.",
+  "exercises": [
+    {
+      "id": "db-11-05-e21",
+      "type": "true_false",
+      "statement": "Paul thinks that love makes the commandments unimportant.",
+      "answer": false,
+      "explain": "He says that love does what the commandments mean."
+    },
+    {
+      "id": "db-11-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Which debt is never fully paid?",
+      "options": [
+        "The debt to the king",
+        "The debt to the temple",
+        "The debt to our ancestors",
+        "The debt to love one another"
+      ],
+      "answer": 3,
+      "explain": "Whoever loves can never say: now I have done enough."
+    },
+    {
+      "id": "db-11-05-e23",
+      "type": "fill_gap",
+      "text": "Love is the ___ of the law.",
+      "options": [
+        "enemy",
+        "beginning",
+        "fulfilment"
+      ],
+      "answer": 2,
+      "explain": "Moses, Jesus and Paul agree at this point."
+    },
+    {
+      "id": "db-11-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Do not kill",
+          "right": "Love protects life"
+        },
+        {
+          "left": "Do not steal",
+          "right": "Love respects what belongs to others"
+        },
+        {
+          "left": "Do not covet",
+          "right": "Love is glad for others"
+        },
+        {
+          "left": "Love your neighbour",
+          "right": "All commandments in one"
+        }
+      ],
+      "explain": "Love gives the commandments their face."
+    },
+    {
+      "id": "db-11-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Owe no one anything but love",
+        "The commandments are named",
+        "They are summed up in one word",
+        "Love fulfils the law"
+      ],
+      "explain": "The commandments began with rescue and end in love."
+    }
+  ],
+  "reflection": "To whom do you still owe love?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

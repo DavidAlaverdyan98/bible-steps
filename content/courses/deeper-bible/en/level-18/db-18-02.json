@@ -1,0 +1,93 @@
+{
+  "id": "db-18-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 18,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "God builds a house for David",
+  "passageLabel": "God's promise to David",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 7,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "David wants to build a house for God, but God turns the idea around: he will build a house for David. In Hebrew the word house can also mean a family. God promises him a son whose throne will last for ever, and says: I will be his father, and he will be my son.",
+  "exercises": [
+    {
+      "id": "db-18-02-e21",
+      "type": "true_false",
+      "statement": "God had lived in a tent all this time and never asked for a house of cedar.",
+      "answer": true,
+      "explain": "He travels with his people and does not depend on a building."
+    },
+    {
+      "id": "db-18-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What does God mean by the house he will build for David?",
+      "options": [
+        "A royal family that lasts",
+        "A new city",
+        "A palace of gold",
+        "A strong ship"
+      ],
+      "answer": 0,
+      "explain": "The word plays on two meanings, building and family."
+    },
+    {
+      "id": "db-18-02-e23",
+      "type": "fill_gap",
+      "text": "I will be his ___, and he will be my son.",
+      "options": [
+        "teacher",
+        "guard",
+        "father"
+      ],
+      "answer": 2,
+      "explain": "The New Testament hears these words fulfilled in Jesus."
+    },
+    {
+      "id": "db-18-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David's plan",
+          "right": "A temple for God"
+        },
+        {
+          "left": "God's plan",
+          "right": "A lasting royal line"
+        },
+        {
+          "left": "Nathan",
+          "right": "Brought the message"
+        },
+        {
+          "left": "The throne",
+          "right": "Will stand for ever"
+        }
+      ],
+      "explain": "We want to do something for God, and he has already planned more for us."
+    },
+    {
+      "id": "db-18-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David speaks with Nathan",
+        "God speaks to Nathan at night",
+        "Nathan tells David",
+        "David hears of a throne for ever"
+      ],
+      "explain": "This promise is the backbone of all hope for the Messiah."
+    }
+  ],
+  "reflection": "When did God answer your plan with a greater one?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

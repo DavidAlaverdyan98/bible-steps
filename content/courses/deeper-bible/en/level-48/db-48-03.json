@@ -1,0 +1,93 @@
+{
+  "id": "db-48-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 48,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Nothing can separate us",
+  "passageLabel": "The great confidence of Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 8,
+    "verses": "31-39"
+  },
+  "estMinutes": 4,
+  "summary": "Paul asks questions like a lawyer who has already won: who can be against us, who will accuse, who will condemn? He knows trouble, hunger and danger from his own life. Yet he is certain that neither death nor life nor anything else in all creation can separate us from the love of God in Christ.",
+  "exercises": [
+    {
+      "id": "db-48-03-e21",
+      "type": "true_false",
+      "statement": "Paul writes this because he had never known hardship.",
+      "answer": false,
+      "explain": "He had been beaten, imprisoned and shipwrecked. His certainty has been tested."
+    },
+    {
+      "id": "db-48-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What does God's giving of his own Son prove for Paul?",
+      "options": [
+        "He is angry",
+        "He needs help",
+        "He is far away",
+        "He will also give us everything else"
+      ],
+      "answer": 3,
+      "explain": "Whoever gives the greatest does not hold back the small."
+    },
+    {
+      "id": "db-48-03-e23",
+      "type": "fill_gap",
+      "text": "If God is ___ us, who can be against us?",
+      "options": [
+        "before",
+        "above",
+        "for"
+      ],
+      "answer": 2,
+      "explain": "Two small words carry the whole passage: for us."
+    },
+    {
+      "id": "db-48-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Who will accuse?",
+          "right": "God is the one who justifies"
+        },
+        {
+          "left": "Who will condemn?",
+          "right": "Christ intercedes for us"
+        },
+        {
+          "left": "Trouble and hunger",
+          "right": "Cannot separate"
+        },
+        {
+          "left": "More than conquerors",
+          "right": "Through him who loved us"
+        }
+      ],
+      "explain": "Paul does not say that we will not fall into these things, but that they do not separate us."
+    },
+    {
+      "id": "db-48-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "If God is for us, who can be against us?",
+        "He did not spare his own Son",
+        "Who will separate us from Christ's love?",
+        "Nothing in all creation can separate us"
+      ],
+      "explain": "In the furnace there was a fourth. Paul says that it is always so."
+    }
+  ],
+  "reflection": "What do you sometimes fear could separate you from God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

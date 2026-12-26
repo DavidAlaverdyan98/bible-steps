@@ -1,0 +1,93 @@
+{
+  "id": "sb-25-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 25,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "God looks at the heart",
+  "passageLabel": "Samuel anoints David in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 16,
+    "verses": "1-13"
+  },
+  "estMinutes": 3,
+  "summary": "God sends Samuel to the house of Jesse in Bethlehem to find a new king. Seven sons pass before him, but God chooses none of them. The youngest, David, is called in from the sheep, and Samuel anoints him.",
+  "exercises": [
+    {
+      "id": "sb-25-01-e21",
+      "type": "true_false",
+      "statement": "Samuel first thought that the oldest son was the right one.",
+      "answer": true,
+      "explain": "Eliab was tall and handsome, but God told Samuel not to judge by looks."
+    },
+    {
+      "id": "sb-25-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What was David doing when they called him?",
+      "options": [
+        "Playing in the street",
+        "Fighting in a war",
+        "Looking after the sheep",
+        "Writing songs in the palace"
+      ],
+      "answer": 2,
+      "explain": "His own father had not thought of calling him to the feast."
+    },
+    {
+      "id": "sb-25-01-e23",
+      "type": "fill_gap",
+      "text": "People look at the outside, but the Lord looks at the ___.",
+      "options": [
+        "clothes",
+        "hands",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "This sentence explains the whole choice."
+    },
+    {
+      "id": "sb-25-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Samuel",
+          "right": "Brought the oil"
+        },
+        {
+          "left": "Jesse",
+          "right": "The father of David"
+        },
+        {
+          "left": "Eliab",
+          "right": "The oldest son"
+        },
+        {
+          "left": "David",
+          "right": "The youngest son"
+        }
+      ],
+      "explain": "God again chose the one whom others had overlooked."
+    },
+    {
+      "id": "sb-25-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel comes to Bethlehem",
+        "Seven sons pass by",
+        "David is called",
+        "Samuel anoints him"
+      ],
+      "explain": "From that day the Spirit of the Lord was with David."
+    }
+  ],
+  "reflection": "How would you see people if you looked at the heart first?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

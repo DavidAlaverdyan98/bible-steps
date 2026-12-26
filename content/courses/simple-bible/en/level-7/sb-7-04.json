@@ -1,0 +1,93 @@
+{
+  "id": "sb-7-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 7,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Philip brings Nathanael",
+  "passageLabel": "Jesus meets Nathanael in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 1,
+    "verses": "43-51"
+  },
+  "estMinutes": 3,
+  "summary": "Philip tells Nathanael that he has found the one Moses and the prophets wrote about. Nathanael doubts that anything good can come from Nazareth, but he comes to see. Jesus already knows him and speaks of heaven open and angels going up and down.",
+  "exercises": [
+    {
+      "id": "sb-7-04-e21",
+      "type": "true_false",
+      "statement": "Jesus said something that reminds us of Jacob's dream.",
+      "answer": true,
+      "explain": "Jacob saw angels between earth and heaven. Jesus says that he himself is the place where they meet."
+    },
+    {
+      "id": "sb-7-04-e22",
+      "type": "multiple_choice",
+      "prompt": "How did Philip answer Nathanael's doubt?",
+      "options": [
+        "Never mind",
+        "You are wrong",
+        "Ask Moses",
+        "Come and see"
+      ],
+      "answer": 3,
+      "explain": "Philip did not argue. He invited him to meet Jesus himself."
+    },
+    {
+      "id": "sb-7-04-e23",
+      "type": "fill_gap",
+      "text": "Jesus had seen Nathanael under the ___ tree.",
+      "options": [
+        "apple",
+        "fig",
+        "olive"
+      ],
+      "answer": 1,
+      "explain": "Nathanael was amazed that Jesus knew him before they met."
+    },
+    {
+      "id": "sb-7-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Philip",
+          "right": "Invited his friend"
+        },
+        {
+          "left": "Nathanael",
+          "right": "Doubted and then believed"
+        },
+        {
+          "left": "Nazareth",
+          "right": "The town where Jesus grew up"
+        },
+        {
+          "left": "Bethsaida",
+          "right": "Philip's town"
+        }
+      ],
+      "explain": "One friend brought another, and so the group around Jesus grew."
+    },
+    {
+      "id": "sb-7-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus calls Philip",
+        "Philip finds Nathanael",
+        "Nathanael doubts",
+        "Nathanael says that Jesus is God's Son"
+      ],
+      "explain": "Nathanael's honest doubt did not stop Jesus from welcoming him."
+    }
+  ],
+  "reflection": "Whom could you invite simply to come and see?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

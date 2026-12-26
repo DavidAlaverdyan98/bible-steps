@@ -1,0 +1,93 @@
+{
+  "id": "db-48-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 48,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Though the earth gives way",
+  "passageLabel": "A psalm for days of shaking",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 46,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "The psalm imagines the worst: the earth gives way and mountains fall into the sea. In the midst of the noise it says that God is our refuge and strength. Quietly there flows a river that makes the city of God glad, and then God's voice is heard: be still and know that I am God.",
+  "exercises": [
+    {
+      "id": "db-48-01-e21",
+      "type": "true_false",
+      "statement": "The psalm promises that nothing will ever be shaken around us.",
+      "answer": false,
+      "explain": "The earth may shake. The refuge is God himself."
+    },
+    {
+      "id": "db-48-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What flows quietly in the middle of the psalm?",
+      "options": [
+        "A river",
+        "Sand",
+        "Honey",
+        "Wine"
+      ],
+      "answer": 0,
+      "explain": "There is roaring water outside and a quiet stream inside."
+    },
+    {
+      "id": "db-48-01-e23",
+      "type": "fill_gap",
+      "text": "Be ___, and know that I am God.",
+      "options": [
+        "still",
+        "rich",
+        "quick"
+      ],
+      "answer": 0,
+      "explain": "It means also: let go, stop fighting."
+    },
+    {
+      "id": "db-48-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Refuge",
+          "right": "A place to hide"
+        },
+        {
+          "left": "The roaring sea",
+          "right": "Threatens the world"
+        },
+        {
+          "left": "The river",
+          "right": "Makes the city glad"
+        },
+        {
+          "left": "Bow and spear",
+          "right": "God breaks them"
+        }
+      ],
+      "explain": "Martin Luther turned this psalm into a famous hymn."
+    },
+    {
+      "id": "db-48-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "God is our refuge",
+        "The mountains shake",
+        "A river makes the city glad",
+        "Be still and know that I am God"
+      ],
+      "explain": "The psalm goes from noise to stillness."
+    }
+  ],
+  "reflection": "Where could you be still for five minutes today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

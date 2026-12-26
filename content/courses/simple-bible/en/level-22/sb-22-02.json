@@ -1,0 +1,93 @@
+{
+  "id": "sb-22-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 22,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Kindness in the field",
+  "passageLabel": "Ruth meets Boaz in the book of Ruth",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 2,
+    "verses": "1-23"
+  },
+  "estMinutes": 3,
+  "summary": "To feed herself and Naomi, Ruth gathers grain that the workers leave behind. The owner of the field is Boaz, a relative of Naomi's husband. He has heard how Ruth cares for Naomi, and he protects her and gives her food.",
+  "exercises": [
+    {
+      "id": "sb-22-02-e21",
+      "type": "true_false",
+      "statement": "Boaz told his workers to leave extra grain for Ruth on purpose.",
+      "answer": true,
+      "explain": "He helped her in a way that let her keep her dignity."
+    },
+    {
+      "id": "sb-22-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Why was Boaz kind to Ruth?",
+      "options": [
+        "He feared the king",
+        "She paid him",
+        "She was a princess",
+        "He had heard how good she was to Naomi"
+      ],
+      "answer": 3,
+      "explain": "One kindness led to another."
+    },
+    {
+      "id": "sb-22-02-e23",
+      "type": "fill_gap",
+      "text": "Boaz said that Ruth had come to find shelter under God's ___.",
+      "options": [
+        "wings",
+        "roof",
+        "tent"
+      ],
+      "answer": 0,
+      "explain": "It is a picture of a bird that protects its young."
+    },
+    {
+      "id": "sb-22-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ruth",
+          "right": "Gathered grain"
+        },
+        {
+          "left": "Boaz",
+          "right": "Owned the field"
+        },
+        {
+          "left": "The workers",
+          "right": "Left grain for her"
+        },
+        {
+          "left": "Naomi",
+          "right": "Thanked God for Boaz"
+        }
+      ],
+      "explain": "Naomi, who had been bitter, began to see God's kindness again."
+    },
+    {
+      "id": "sb-22-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ruth goes to the field",
+        "Boaz asks who she is",
+        "He shares his meal with her",
+        "She brings grain to Naomi"
+      ],
+      "explain": "Ruth came home that evening with far more than she had hoped for."
+    }
+  ],
+  "reflection": "How can you help someone and also protect their dignity?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

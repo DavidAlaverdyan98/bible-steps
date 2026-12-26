@@ -1,0 +1,93 @@
+{
+  "id": "db-22-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 22,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Everything is breath",
+  "passageLabel": "The opening of Ecclesiastes",
+  "passageRef": {
+    "book": "ECC",
+    "chapter": 1,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "The Teacher looks at the world and says: vanity of vanities. The Hebrew word means a breath or mist, something that cannot be held. Generations come and go, the sun rises and sets, and nothing seems new; the Bible gives room even for this tired and honest voice.",
+  "exercises": [
+    {
+      "id": "db-22-01-e21",
+      "type": "true_false",
+      "statement": "The Bible contains a book that openly asks whether life has any meaning.",
+      "answer": true,
+      "explain": "Faith does not have to be afraid of this question."
+    },
+    {
+      "id": "db-22-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What is the basic meaning of the word often translated as vanity?",
+      "options": [
+        "Stone",
+        "Gold",
+        "Breath or mist",
+        "Pride"
+      ],
+      "answer": 2,
+      "explain": "A breath is real, but one cannot hold it in the hand."
+    },
+    {
+      "id": "db-22-01-e23",
+      "type": "fill_gap",
+      "text": "There is nothing new under the ___.",
+      "options": [
+        "sun",
+        "tree",
+        "table"
+      ],
+      "answer": 0,
+      "explain": "The phrase describes life as it looks from the earth alone."
+    },
+    {
+      "id": "db-22-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The sun",
+          "right": "Rises and sets"
+        },
+        {
+          "left": "The wind",
+          "right": "Turns round and round"
+        },
+        {
+          "left": "The rivers",
+          "right": "Flow, but the sea is not full"
+        },
+        {
+          "left": "The eye",
+          "right": "Is never satisfied with seeing"
+        }
+      ],
+      "explain": "Nature goes in circles, and a person asks: what remains?"
+    },
+    {
+      "id": "db-22-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Everything is breath",
+        "Generations come and go",
+        "The rivers run to the sea",
+        "There is nothing new under the sun"
+      ],
+      "explain": "Job asked about pain. The Teacher asks about emptiness."
+    }
+  ],
+  "reflection": "When have you asked yourself what all your effort is for?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

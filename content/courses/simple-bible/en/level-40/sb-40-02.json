@@ -1,0 +1,93 @@
+{
+  "id": "sb-40-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 40,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "For such a time as this",
+  "passageLabel": "Esther decides to help her people",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 4,
+    "verses": "1-17"
+  },
+  "estMinutes": 3,
+  "summary": "A powerful man named Haman has a law passed to kill all the Jews. Mordecai sends word to Esther to speak to the king, but anyone who comes to him without being called can die. Esther asks everyone to fast for three days and says: then I will go.",
+  "exercises": [
+    {
+      "id": "sb-40-02-e21",
+      "type": "true_false",
+      "statement": "Esther could go to the king whenever she liked.",
+      "answer": false,
+      "explain": "Even the queen could lose her life if she came without being called."
+    },
+    {
+      "id": "sb-40-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Mordecai suggest to Esther?",
+      "options": [
+        "That she should run away",
+        "That she should pay Haman",
+        "That she should keep silent",
+        "Perhaps she had become queen for just such a time"
+      ],
+      "answer": 3,
+      "explain": "Her position was a gift that could save others."
+    },
+    {
+      "id": "sb-40-02-e23",
+      "type": "fill_gap",
+      "text": "Esther asked the people to ___ for three days.",
+      "options": [
+        "travel",
+        "sing",
+        "fast"
+      ],
+      "answer": 2,
+      "explain": "She did not want to face the danger alone."
+    },
+    {
+      "id": "sb-40-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Haman",
+          "right": "Planned to destroy the Jews"
+        },
+        {
+          "left": "Mordecai",
+          "right": "Put on sackcloth"
+        },
+        {
+          "left": "Esther",
+          "right": "Risked her life"
+        },
+        {
+          "left": "The people",
+          "right": "Fasted with her"
+        }
+      ],
+      "explain": "The book does not name God, but we can see trust in every step."
+    },
+    {
+      "id": "sb-40-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The law is announced",
+        "Mordecai mourns at the gate",
+        "He sends word to Esther",
+        "Esther decides to go"
+      ],
+      "explain": "First she was afraid, and then she chose courage."
+    }
+  ],
+  "reflection": "For whom could you speak up in the place where you are?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

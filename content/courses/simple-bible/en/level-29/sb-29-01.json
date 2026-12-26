@@ -1,0 +1,93 @@
+{
+  "id": "sb-29-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 29,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Ask for what you want",
+  "passageLabel": "Solomon's dream at Gibeon in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 3,
+    "verses": "5-15"
+  },
+  "estMinutes": 3,
+  "summary": "Young Solomon has become king after his father David. In a dream God says: ask for whatever you want. Solomon does not ask for riches or long life but for a wise heart to lead the people well, and God is pleased.",
+  "exercises": [
+    {
+      "id": "sb-29-01-e21",
+      "type": "true_false",
+      "statement": "God refused to give Solomon anything he had not asked for.",
+      "answer": false,
+      "explain": "God also gave him riches and honour, although he had not asked for them."
+    },
+    {
+      "id": "sb-29-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Solomon ask for?",
+      "options": [
+        "A listening and wise heart",
+        "A long life",
+        "The death of his enemies",
+        "A bigger palace"
+      ],
+      "answer": 0,
+      "explain": "He knew that leading a people was too hard for him alone."
+    },
+    {
+      "id": "sb-29-01-e23",
+      "type": "fill_gap",
+      "text": "Solomon said that he felt like a little ___.",
+      "options": [
+        "child",
+        "sheep",
+        "bird"
+      ],
+      "answer": 0,
+      "explain": "He was honest about his weakness."
+    },
+    {
+      "id": "sb-29-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David",
+          "right": "Solomon's father"
+        },
+        {
+          "left": "Solomon",
+          "right": "Asked for wisdom"
+        },
+        {
+          "left": "God",
+          "right": "Was pleased with the request"
+        },
+        {
+          "left": "The people",
+          "right": "Needed a just king"
+        }
+      ],
+      "explain": "The first king hid in fear. Solomon took his fear to God."
+    },
+    {
+      "id": "sb-29-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Solomon becomes king",
+        "God speaks in a dream",
+        "Solomon asks for wisdom",
+        "Solomon wakes up and gives thanks"
+      ],
+      "explain": "His answer shows what he thought was most important."
+    }
+  ],
+  "reflection": "What would you ask for if God asked you this question?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

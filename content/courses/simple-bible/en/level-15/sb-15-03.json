@@ -1,0 +1,93 @@
+{
+  "id": "sb-15-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 15,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "New tablets",
+  "passageLabel": "God renews his covenant, in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 34,
+    "verses": "1-10"
+  },
+  "estMinutes": 3,
+  "summary": "God tells Moses to cut two new stone tablets like the first ones. On the mountain God passes by and says who he is: merciful, patient and full of faithful love. Moses asks God to forgive the people and to go with them.",
+  "exercises": [
+    {
+      "id": "sb-15-03-e21",
+      "type": "true_false",
+      "statement": "God refused to make a new covenant with the people.",
+      "answer": false,
+      "explain": "He gave them another beginning and promised to do great things among them."
+    },
+    {
+      "id": "sb-15-03-e22",
+      "type": "multiple_choice",
+      "prompt": "How did God describe himself?",
+      "options": [
+        "Tired of people",
+        "Far away and silent",
+        "Merciful and slow to anger",
+        "Hard to please"
+      ],
+      "answer": 2,
+      "explain": "God also said that he does not simply ignore evil. He is both kind and just."
+    },
+    {
+      "id": "sb-15-03-e23",
+      "type": "fill_gap",
+      "text": "Moses went up Mount ___ early in the morning with the two tablets.",
+      "options": [
+        "Sinai",
+        "Carmel",
+        "Ararat"
+      ],
+      "answer": 0,
+      "explain": "It was the same mountain where the first tablets had been given."
+    },
+    {
+      "id": "sb-15-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The first tablets",
+          "right": "Were broken"
+        },
+        {
+          "left": "The new tablets",
+          "right": "Were cut by Moses"
+        },
+        {
+          "left": "God",
+          "right": "Came down in the cloud"
+        },
+        {
+          "left": "Moses",
+          "right": "Bowed to the ground"
+        }
+      ],
+      "explain": "After failure God opened the way for a new start."
+    },
+    {
+      "id": "sb-15-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses cuts two tablets",
+        "He climbs the mountain",
+        "God says who he is",
+        "Moses asks for forgiveness"
+      ],
+      "explain": "Moses' prayer rests on what God has just said about himself."
+    }
+  ],
+  "reflection": "Which word about God do you need today: merciful, patient or faithful?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

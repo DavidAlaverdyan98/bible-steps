@@ -1,0 +1,93 @@
+{
+  "id": "db-9-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 9,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The song by the sea",
+  "passageLabel": "The song of Moses and Israel in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 15,
+    "verses": "1-18"
+  },
+  "estMinutes": 4,
+  "summary": "On the other shore the people sing one of the oldest songs in the Bible. They do not praise their own courage, because they had only walked and trusted. God himself is their strength and their song, and he will lead them on to his dwelling.",
+  "exercises": [
+    {
+      "id": "db-9-03-e21",
+      "type": "true_false",
+      "statement": "In the song the people praise Moses as their hero.",
+      "answer": false,
+      "explain": "The song speaks only of what the Lord has done."
+    },
+    {
+      "id": "db-9-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What do the people call God in this song?",
+      "options": [
+        "My strength and my song",
+        "My secret",
+        "My neighbour",
+        "My servant"
+      ],
+      "answer": 0,
+      "explain": "First they lived through it, and then they sang about it."
+    },
+    {
+      "id": "db-9-03-e23",
+      "type": "fill_gap",
+      "text": "Who is like you, O Lord, among the ___?",
+      "options": [
+        "children",
+        "rivers",
+        "gods"
+      ],
+      "answer": 2,
+      "explain": "The gods of Egypt could do nothing on that night."
+    },
+    {
+      "id": "db-9-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pharaoh's chariots",
+          "right": "Sank in the sea"
+        },
+        {
+          "left": "The right hand of God",
+          "right": "Stands for his power"
+        },
+        {
+          "left": "Steadfast love",
+          "right": "Leads the freed people"
+        },
+        {
+          "left": "The holy dwelling",
+          "right": "The goal of the way"
+        }
+      ],
+      "explain": "The song looks back at the sea and forward to life with God."
+    },
+    {
+      "id": "db-9-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the song.",
+      "items": [
+        "I will sing to the Lord",
+        "The chariots sink in the sea",
+        "In your love you lead your people",
+        "The Lord will reign for ever"
+      ],
+      "explain": "Freedom finds its voice in a song."
+    }
+  ],
+  "reflection": "What would the first line of your song of freedom be?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

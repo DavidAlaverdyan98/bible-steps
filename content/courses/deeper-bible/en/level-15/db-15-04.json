@@ -1,0 +1,93 @@
+{
+  "id": "db-15-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 15,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Forty days in the wilderness",
+  "passageLabel": "The temptation of Jesus in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 4,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Israel was tested in the desert for forty years, and Jesus for forty days. The tempter wants him to use his power for himself, to test God, and to gain the world without the cross. Three times Jesus answers with words that Moses spoke in the desert, and he stands where Israel fell.",
+  "exercises": [
+    {
+      "id": "db-15-04-e21",
+      "type": "true_false",
+      "statement": "The tempter never used words from the Bible.",
+      "answer": false,
+      "explain": "He quoted a psalm, but he tore it from its meaning."
+    },
+    {
+      "id": "db-15-04-e22",
+      "type": "multiple_choice",
+      "prompt": "From which book do all three answers of Jesus come?",
+      "options": [
+        "Proverbs",
+        "Genesis",
+        "Deuteronomy",
+        "Isaiah"
+      ],
+      "answer": 2,
+      "explain": "He lives from the words that Israel learned in the desert."
+    },
+    {
+      "id": "db-15-04-e23",
+      "type": "fill_gap",
+      "text": "Man shall not live by ___ alone.",
+      "options": [
+        "gold",
+        "bread",
+        "water"
+      ],
+      "answer": 1,
+      "explain": "Jesus is hungry, and still he trusts his Father."
+    },
+    {
+      "id": "db-15-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Stones into bread",
+          "right": "Power for himself"
+        },
+        {
+          "left": "The jump from the temple",
+          "right": "Putting God to the test"
+        },
+        {
+          "left": "All the kingdoms",
+          "right": "Glory without the cross"
+        },
+        {
+          "left": "The angels",
+          "right": "Serve him in the end"
+        }
+      ],
+      "explain": "Each temptation begins with doubt: if you are the Son of God."
+    },
+    {
+      "id": "db-15-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus fasts in the wilderness",
+        "He is asked to turn stones into bread",
+        "He is taken to the top of the temple",
+        "He is offered the kingdoms"
+      ],
+      "explain": "Jesus walks Israel's way again and remains faithful."
+    }
+  ],
+  "reflection": "Which word from the Bible helps you when you are tempted?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-32-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 32,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The dawn from on high",
+  "passageLabel": "The song of Zechariah in Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 1,
+    "verses": "67-79"
+  },
+  "estMinutes": 4,
+  "summary": "Zechariah could not believe the angel and was silent for many months. When his son John is born, his first words are a song. He praises God, who remembers his oath to Abraham and his promise to David, and he tells his child: you will go before the Lord to prepare his ways.",
+  "exercises": [
+    {
+      "id": "db-32-05-e21",
+      "type": "true_false",
+      "statement": "Zechariah used his first words to complain about his long silence.",
+      "answer": false,
+      "explain": "His first words were praise."
+    },
+    {
+      "id": "db-32-05-e22",
+      "type": "multiple_choice",
+      "prompt": "To whom is the coming Saviour compared at the end of the song?",
+      "options": [
+        "A full moon",
+        "A strong wall",
+        "The dawn from on high",
+        "A deep sea"
+      ],
+      "answer": 2,
+      "explain": "It shines on those who sit in darkness."
+    },
+    {
+      "id": "db-32-05-e23",
+      "type": "fill_gap",
+      "text": "To guide our feet into the way of ___.",
+      "options": [
+        "peace",
+        "war",
+        "gold"
+      ],
+      "answer": 0,
+      "explain": "With this word the song ends."
+    },
+    {
+      "id": "db-32-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abraham",
+          "right": "God remembers his oath"
+        },
+        {
+          "left": "David",
+          "right": "The house of the Saviour"
+        },
+        {
+          "left": "John",
+          "right": "Prepares the way"
+        },
+        {
+          "left": "The dawn",
+          "right": "Light for people in darkness"
+        }
+      ],
+      "explain": "All the great promises of the Old Testament meet in this one song."
+    },
+    {
+      "id": "db-32-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the waiting through this level.",
+      "items": [
+        "Cyrus lets the people go",
+        "The temple is rebuilt",
+        "Malachi promises a messenger",
+        "Zechariah sings of the dawn"
+      ],
+      "explain": "The messenger of Malachi has been born, and the night is nearly over."
+    }
+  ],
+  "reflection": "Where are you waiting for the dawn?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

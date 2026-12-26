@@ -1,0 +1,93 @@
+{
+  "id": "sb-18-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 18,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Rahab hides the spies",
+  "passageLabel": "Rahab helps two spies in Joshua",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 2,
+    "verses": "1-21"
+  },
+  "estMinutes": 3,
+  "summary": "Joshua sends two men to look at the city of Jericho. Rahab hides them on her roof under stalks of flax and lets them down by a rope. She believes that the Lord is God, and they promise that her family will be safe.",
+  "exercises": [
+    {
+      "id": "sb-18-02-e21",
+      "type": "true_false",
+      "statement": "Rahab told the king's men where the spies were hiding.",
+      "answer": false,
+      "explain": "She sent the king's men the wrong way and saved the two spies."
+    },
+    {
+      "id": "sb-18-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What sign was Rahab to put in her window?",
+      "options": [
+        "A red cord",
+        "A white flag",
+        "A lamp",
+        "A green branch"
+      ],
+      "answer": 0,
+      "explain": "Like the mark on the doors at Passover, the cord meant: this house is safe."
+    },
+    {
+      "id": "sb-18-02-e23",
+      "type": "fill_gap",
+      "text": "Rahab's house was built into the city ___.",
+      "options": [
+        "wall",
+        "market",
+        "gate"
+      ],
+      "answer": 0,
+      "explain": "So she could let the men down through the window to the outside."
+    },
+    {
+      "id": "sb-18-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rahab",
+          "right": "Trusted Israel's God"
+        },
+        {
+          "left": "The spies",
+          "right": "Gave their word"
+        },
+        {
+          "left": "The king of Jericho",
+          "right": "Was looking for them"
+        },
+        {
+          "left": "The rope",
+          "right": "Their way of escape"
+        }
+      ],
+      "explain": "A woman from a foreign city became part of God's story."
+    },
+    {
+      "id": "sb-18-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The spies come to Rahab",
+        "She hides them on the roof",
+        "They promise to save her family",
+        "She lets them down by a rope"
+      ],
+      "explain": "Rahab had heard of the crossing of the sea and believed."
+    }
+  ],
+  "reflection": "Who has shown you faith where you did not expect it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

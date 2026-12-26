@@ -1,0 +1,93 @@
+{
+  "id": "db-32-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 32,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The heart of a foreign king",
+  "passageLabel": "The decree of Cyrus in Ezra",
+  "passageRef": {
+    "book": "EZR",
+    "chapter": 1,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Babylon has fallen, and a new ruler, Cyrus of Persia, lets the exiles go home. The book says that the Lord stirred his spirit, so that the words of Jeremiah would be fulfilled. Even the temple vessels that Nebuchadnezzar had carried off are given back and counted one by one.",
+  "exercises": [
+    {
+      "id": "db-32-01-e21",
+      "type": "true_false",
+      "statement": "God used a foreign king to bring his people home.",
+      "answer": true,
+      "explain": "God's plans are not limited to those who know him well."
+    },
+    {
+      "id": "db-32-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Whose words were being fulfilled?",
+      "options": [
+        "Samuel's",
+        "Jeremiah's",
+        "Solomon's",
+        "Jonah's"
+      ],
+      "answer": 1,
+      "explain": "His letter to the exiles had spoken of seventy years."
+    },
+    {
+      "id": "db-32-01-e23",
+      "type": "fill_gap",
+      "text": "Everyone whose ___ God had stirred got ready to go up.",
+      "options": [
+        "house",
+        "army",
+        "spirit"
+      ],
+      "answer": 2,
+      "explain": "The same word is used for Cyrus and for the people."
+    },
+    {
+      "id": "db-32-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cyrus",
+          "right": "Let the exiles go"
+        },
+        {
+          "left": "The vessels",
+          "right": "Came back from Babylon"
+        },
+        {
+          "left": "The neighbours",
+          "right": "Helped with silver and gifts"
+        },
+        {
+          "left": "Sheshbazzar",
+          "right": "Led the way to Jerusalem"
+        }
+      ],
+      "explain": "It is like a second exodus, only this time the king opens the door himself."
+    },
+    {
+      "id": "db-32-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God stirs the spirit of Cyrus",
+        "The king makes a proclamation",
+        "The people get ready",
+        "The vessels are given back"
+      ],
+      "explain": "Return begins before the first step, when God moves a heart."
+    }
+  ],
+  "reflection": "What has God stirred in you lately?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

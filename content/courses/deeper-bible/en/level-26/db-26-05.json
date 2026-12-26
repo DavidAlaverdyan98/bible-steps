@@ -1,0 +1,93 @@
+{
+  "id": "db-26-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 26,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "God is love",
+  "passageLabel": "The first letter of John speaks of love",
+  "passageRef": {
+    "book": "1JN",
+    "chapter": 4,
+    "verses": "7-12"
+  },
+  "estMinutes": 4,
+  "summary": "John writes one of the shortest and greatest sentences of the Bible: God is love. He explains love not from our side but from God's: not that we loved God, but that he loved us and sent his Son. No one has ever seen God, but where people love one another, he lives among them.",
+  "exercises": [
+    {
+      "id": "db-26-05-e21",
+      "type": "true_false",
+      "statement": "John defines love by how strongly we love God.",
+      "answer": false,
+      "explain": "Love begins with God, who loved us first."
+    },
+    {
+      "id": "db-26-05-e22",
+      "type": "multiple_choice",
+      "prompt": "How does the unseen God become visible, according to this passage?",
+      "options": [
+        "When we build a temple",
+        "When we climb a mountain",
+        "When we love one another",
+        "When we speak in secret"
+      ],
+      "answer": 2,
+      "explain": "In his Gospel John wrote that the Son made God known. Here our love points to him."
+    },
+    {
+      "id": "db-26-05-e23",
+      "type": "fill_gap",
+      "text": "Whoever does not love does not ___ God.",
+      "options": [
+        "fear",
+        "see",
+        "know"
+      ],
+      "answer": 2,
+      "explain": "To know in the Bible means a living relationship."
+    },
+    {
+      "id": "db-26-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "God",
+          "right": "Is love"
+        },
+        {
+          "left": "The Son",
+          "right": "Was sent so that we might live"
+        },
+        {
+          "left": "Our love",
+          "right": "An answer"
+        },
+        {
+          "left": "One another",
+          "right": "There God's love is completed"
+        }
+      ],
+      "explain": "John does not say that love is God, but that God is love."
+    },
+    {
+      "id": "db-26-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Let us love one another",
+        "God is love",
+        "He sent his Son",
+        "So we too should love"
+      ],
+      "explain": "From Hosea to John the Bible tells one love story."
+    }
+  ],
+  "reflection": "Through whom have you felt God's love?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

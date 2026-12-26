@@ -1,0 +1,93 @@
+{
+  "id": "db-38-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 38,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The stronger one",
+  "passageLabel": "Jesus and the spirits in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 12,
+    "verses": "22-28"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus heals a man who is blind and mute, and the people ask whether he could be the Son of David. The Pharisees do not deny the healing but explain it with the power of evil. Jesus shows that this makes no sense: a divided kingdom falls, and if he acts by God's Spirit, then the kingdom has come.",
+  "exercises": [
+    {
+      "id": "db-38-04-e21",
+      "type": "true_false",
+      "statement": "The Pharisees did not deny that the man had been healed.",
+      "answer": true,
+      "explain": "They only gave the healing a dark explanation."
+    },
+    {
+      "id": "db-38-04-e22",
+      "type": "multiple_choice",
+      "prompt": "By what power does Jesus drive out demons, as he says himself?",
+      "options": [
+        "By a secret word",
+        "By the law of Rome",
+        "By the Spirit of God",
+        "By Beelzebul"
+      ],
+      "answer": 2,
+      "explain": "The question is not whether something happened but from where it comes."
+    },
+    {
+      "id": "db-38-04-e23",
+      "type": "fill_gap",
+      "text": "Every kingdom divided against ___ will be ruined.",
+      "options": [
+        "Rome",
+        "itself",
+        "nature"
+      ],
+      "answer": 1,
+      "explain": "This is true of families and churches as well."
+    },
+    {
+      "id": "db-38-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The people",
+          "right": "Could this be the Son of David?"
+        },
+        {
+          "left": "The Pharisees",
+          "right": "It is by the prince of demons"
+        },
+        {
+          "left": "The divided house",
+          "right": "Will not stand"
+        },
+        {
+          "left": "The healing",
+          "right": "A sign of God's kingdom"
+        }
+      ],
+      "explain": "The same deed opens the heart of some and closes that of others."
+    },
+    {
+      "id": "db-38-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A blind and mute man is healed",
+        "The people are amazed",
+        "The Pharisees object",
+        "Jesus speaks of a divided kingdom"
+      ],
+      "explain": "Isaiah promised that the blind would see and the mute rejoice. Here both happen to one man."
+    }
+  ],
+  "reflection": "How do you react when something good comes from someone you do not like?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

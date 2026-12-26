@@ -1,0 +1,94 @@
+{
+  "id": "db-7-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 7,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "All things work together",
+  "passageLabel": "Paul writes about God's purpose in Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 8,
+    "verses": "28-30"
+  },
+  "estMinutes": 4,
+  "summary": "Paul writes to people who suffer. He does not say that everything is good, but that God works for good in everything for those who love him. The goal of this good is that we become like his Son, and God does not stop halfway.",
+  "exercises": [
+    {
+      "id": "db-7-05-e21",
+      "type": "true_false",
+      "statement": "Paul says that everything that happens is good.",
+      "answer": false,
+      "explain": "He says that God works for good even in what is not good."
+    },
+    {
+      "id": "db-7-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What is the goal, according to Paul?",
+      "options": [
+        "To understand everything",
+        "To become rich",
+        "To become like God's Son",
+        "To avoid all pain"
+      ],
+      "answer": 2,
+      "explain": "The good that God has in mind is greater than comfort."
+    },
+    {
+      "id": "db-7-05-e23",
+      "type": "fill_gap",
+      "text": "And those he ___, he also glorified.",
+      "options": [
+        "tested",
+        "forgot",
+        "justified"
+      ],
+      "answer": 2,
+      "explain": "Paul speaks of glory as already certain because God has promised it."
+    },
+    {
+      "id": "db-7-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Foreknew",
+          "right": "God knows his people beforehand"
+        },
+        {
+          "left": "Called",
+          "right": "God addresses them"
+        },
+        {
+          "left": "Justified",
+          "right": "God accepts them"
+        },
+        {
+          "left": "Glorified",
+          "right": "God completes his work"
+        }
+      ],
+      "explain": "Paul builds a chain in which each link is an act of God."
+    },
+    {
+      "id": "db-7-05-e25",
+      "type": "order_events",
+      "prompt": "Follow Paul's chain.",
+      "items": [
+        "God foreknew",
+        "God called",
+        "God justified",
+        "God glorified"
+      ],
+      "explain": "Joseph saw this in his own life. Paul speaks of it for all who love God."
+    }
+  ],
+  "reflection": "Where do you find it hard to believe that God is at work?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches understand Paul's words about foreknowing and predestining in different ways. The lesson keeps to the comfort that Paul gives."
+  }
+}

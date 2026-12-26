@@ -1,0 +1,93 @@
+{
+  "id": "sb-34-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 34,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A prayer from the deep",
+  "passageLabel": "Jonah prays inside the fish",
+  "passageRef": {
+    "book": "JON",
+    "chapter": 2,
+    "verses": "1-10"
+  },
+  "estMinutes": 3,
+  "summary": "Jonah is in the belly of the fish for three days and nights. He remembers God and thanks him for saving him from the deep water. God speaks to the fish, and it brings Jonah to dry land.",
+  "exercises": [
+    {
+      "id": "sb-34-02-e21",
+      "type": "true_false",
+      "statement": "Jonah refused to pray inside the fish.",
+      "answer": false,
+      "explain": "He prayed a long prayer full of words from the psalms."
+    },
+    {
+      "id": "sb-34-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What does Jonah say at the end of his prayer?",
+      "options": [
+        "Nineveh is far away",
+        "The fish is my friend",
+        "Salvation comes from the Lord",
+        "I will never sail again"
+      ],
+      "answer": 2,
+      "explain": "He had learned that he could not save himself."
+    },
+    {
+      "id": "sb-34-02-e23",
+      "type": "fill_gap",
+      "text": "In his prayer Jonah tells how sea ___ wrapped around his head.",
+      "options": [
+        "nets",
+        "birds",
+        "plants"
+      ],
+      "answer": 2,
+      "explain": "He describes how deep he had sunk."
+    },
+    {
+      "id": "sb-34-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The deep sea",
+          "right": "Danger of death"
+        },
+        {
+          "left": "The fish",
+          "right": "Kept Jonah alive"
+        },
+        {
+          "left": "The prayer",
+          "right": "Turned from fear to thanks"
+        },
+        {
+          "left": "Dry land",
+          "right": "A new beginning"
+        }
+      ],
+      "explain": "What looked like the end was a rescue."
+    },
+    {
+      "id": "sb-34-02-e25",
+      "type": "order_events",
+      "prompt": "Put the steps in order.",
+      "items": [
+        "Jonah sinks into the deep",
+        "He remembers the Lord",
+        "He promises to give thanks",
+        "The fish brings him to land"
+      ],
+      "explain": "His prayer went up from the lowest place."
+    }
+  ],
+  "reflection": "From what deep place have you prayed?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

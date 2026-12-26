@@ -1,0 +1,93 @@
+{
+  "id": "db-47-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 47,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Put on love",
+  "passageLabel": "New clothes in Colossians",
+  "passageRef": {
+    "book": "COL",
+    "chapter": 3,
+    "verses": "12-17"
+  },
+  "estMinutes": 4,
+  "summary": "Paul compares the new life with getting dressed. As God's chosen and beloved people we are to put on compassion, kindness, humility, gentleness and patience, and over everything love, which holds it all together. Whatever we do, in word or deed, is to be done in the name of the Lord Jesus.",
+  "exercises": [
+    {
+      "id": "db-47-04-e21",
+      "type": "true_false",
+      "statement": "Paul calls the readers God's beloved before he asks anything of them.",
+      "answer": true,
+      "explain": "First comes who we are and only then what we put on."
+    },
+    {
+      "id": "db-47-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What does Paul compare with a belt or band that holds everything together?",
+      "options": [
+        "Love",
+        "Knowledge",
+        "Courage",
+        "Order"
+      ],
+      "answer": 0,
+      "explain": "Without it the other garments would slip."
+    },
+    {
+      "id": "db-47-04-e23",
+      "type": "fill_gap",
+      "text": "As the Lord has ___ you, so you also must forgive.",
+      "options": [
+        "called",
+        "taught",
+        "forgiven"
+      ],
+      "answer": 2,
+      "explain": "The measure is once more what we ourselves have received."
+    },
+    {
+      "id": "db-47-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peace",
+          "right": "Is to rule in the heart"
+        },
+        {
+          "left": "The word of Christ",
+          "right": "Is to live among you"
+        },
+        {
+          "left": "Songs",
+          "right": "Come from thankful hearts"
+        },
+        {
+          "left": "Love",
+          "right": "Holds everything together"
+        }
+      ],
+      "explain": "In the early church people put on new clothes after their baptism."
+    },
+    {
+      "id": "db-47-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Put on compassion",
+        "Forgive one another",
+        "Above all put on love",
+        "Do everything in the name of Jesus"
+      ],
+      "explain": "Clothes must be put on afresh each morning. It is the same with kindness."
+    }
+  ],
+  "reflection": "Which of these garments do you most often leave in the wardrobe?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-13-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 13,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The Lamb of God",
+  "passageLabel": "John the Baptist points to Jesus in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 1,
+    "verses": "29-34"
+  },
+  "estMinutes": 3,
+  "summary": "John the Baptist sees Jesus coming and calls him the Lamb of God who takes away the sin of the world. He says he saw the Spirit come down on Jesus like a dove. John tells everyone that this is the Son of God.",
+  "exercises": [
+    {
+      "id": "sb-13-05-e21",
+      "type": "true_false",
+      "statement": "John said that he himself was the Lamb of God.",
+      "answer": false,
+      "explain": "John always pointed away from himself and towards Jesus."
+    },
+    {
+      "id": "sb-13-05-e22",
+      "type": "multiple_choice",
+      "prompt": "How did John see the Spirit come down?",
+      "options": [
+        "Like a star",
+        "Like rain",
+        "Like fire on a bush",
+        "Like a dove"
+      ],
+      "answer": 3,
+      "explain": "The Spirit stayed on Jesus, and by this John knew who he was."
+    },
+    {
+      "id": "sb-13-05-e23",
+      "type": "fill_gap",
+      "text": "John said that Jesus takes away the ___ of the world.",
+      "options": [
+        "water",
+        "bread",
+        "sin"
+      ],
+      "answer": 2,
+      "explain": "The word \"lamb\" reminds us of the night when Israel was saved in Egypt."
+    },
+    {
+      "id": "sb-13-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "John",
+          "right": "Baptised with water"
+        },
+        {
+          "left": "Jesus",
+          "right": "Baptises with the Holy Spirit"
+        },
+        {
+          "left": "The dove",
+          "right": "A picture of the Spirit's coming"
+        },
+        {
+          "left": "The lamb",
+          "right": "A reminder of the Passover"
+        }
+      ],
+      "explain": "Old words from Exodus help John to explain Jesus."
+    },
+    {
+      "id": "sb-13-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John baptises with water",
+        "He sees the Spirit come down on Jesus",
+        "He knows who Jesus is",
+        "He tells others about him"
+      ],
+      "explain": "John first saw and then told others."
+    }
+  ],
+  "reflection": "What would you say if someone asked you who Jesus is?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

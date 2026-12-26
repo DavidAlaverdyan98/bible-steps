@@ -1,0 +1,93 @@
+{
+  "id": "sb-34-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 34,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The plant and the city",
+  "passageLabel": "Jonah is angry at God's mercy",
+  "passageRef": {
+    "book": "JON",
+    "chapter": 4,
+    "verses": "1-11"
+  },
+  "estMinutes": 3,
+  "summary": "Jonah is angry that God has spared Nineveh. God lets a plant grow to give him shade, and the next day a worm makes it wither. Jonah pities the plant, and God asks: should I not care about a great city with so many people and animals?",
+  "exercises": [
+    {
+      "id": "sb-34-04-e21",
+      "type": "true_false",
+      "statement": "Jonah had known all along that God is merciful.",
+      "answer": true,
+      "explain": "That is why he had run away: he did not want his enemies to be forgiven."
+    },
+    {
+      "id": "sb-34-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What gave Jonah shade?",
+      "options": [
+        "A wall",
+        "A tent of gold",
+        "A plant",
+        "A cloud"
+      ],
+      "answer": 2,
+      "explain": "He was very glad about it, but only for one day."
+    },
+    {
+      "id": "sb-34-04-e23",
+      "type": "fill_gap",
+      "text": "God sent a ___ that made the plant wither.",
+      "options": [
+        "worm",
+        "goat",
+        "bird"
+      ],
+      "answer": 0,
+      "explain": "With this small thing God opened a big question."
+    },
+    {
+      "id": "sb-34-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jonah",
+          "right": "Was angry"
+        },
+        {
+          "left": "The plant",
+          "right": "Grew in one night"
+        },
+        {
+          "left": "The hot wind",
+          "right": "Made Jonah weak"
+        },
+        {
+          "left": "God",
+          "right": "Cared about people and animals"
+        }
+      ],
+      "explain": "Jonah cared about his comfort, and God cared about a city."
+    },
+    {
+      "id": "sb-34-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jonah sits outside the city",
+        "The plant gives him shade",
+        "The plant withers",
+        "God asks Jonah a question"
+      ],
+      "explain": "The book ends with a question that each reader must answer."
+    }
+  ],
+  "reflection": "For whom is it hard to wish God's mercy?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

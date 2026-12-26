@@ -1,0 +1,93 @@
+{
+  "id": "sb-40-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 40,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Esther speaks",
+  "passageLabel": "Esther's second banquet",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 7,
+    "verses": "1-10"
+  },
+  "estMinutes": 3,
+  "summary": "Esther invites the king and Haman to a banquet. When the king asks what she wants, she begs for her life and for the life of her people. The king asks who has planned such a thing, and she points to Haman.",
+  "exercises": [
+    {
+      "id": "sb-40-03-e21",
+      "type": "true_false",
+      "statement": "Until that moment the king did not know that the law threatened Esther herself.",
+      "answer": true,
+      "explain": "Now she told him openly to which people she belonged."
+    },
+    {
+      "id": "sb-40-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Esther ask the king for?",
+      "options": [
+        "A new palace",
+        "Gold for Mordecai",
+        "Her life and the life of her people",
+        "Half of the kingdom"
+      ],
+      "answer": 2,
+      "explain": "The king had offered her a great deal, but she asked only for this."
+    },
+    {
+      "id": "sb-40-03-e23",
+      "type": "fill_gap",
+      "text": "The king went out into the palace ___ in his anger.",
+      "options": [
+        "boat",
+        "garden",
+        "temple"
+      ],
+      "answer": 1,
+      "explain": "He had trusted Haman and now saw the truth."
+    },
+    {
+      "id": "sb-40-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Esther",
+          "right": "Told the truth"
+        },
+        {
+          "left": "The king",
+          "right": "Was furious"
+        },
+        {
+          "left": "Haman",
+          "right": "Was terrified"
+        },
+        {
+          "left": "The gallows",
+          "right": "Haman had made it for Mordecai"
+        }
+      ],
+      "explain": "The evil that Haman had planned for another fell on himself."
+    },
+    {
+      "id": "sb-40-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king comes to the banquet",
+        "He asks what Esther wants",
+        "Esther pleads for her people",
+        "Haman is accused"
+      ],
+      "explain": "She chose the right moment and the right words."
+    }
+  ],
+  "reflection": "When did you find the courage to say an important truth?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

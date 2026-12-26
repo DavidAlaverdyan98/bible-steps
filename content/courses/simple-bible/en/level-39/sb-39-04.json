@@ -1,0 +1,93 @@
+{
+  "id": "sb-39-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 39,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Peter knocks at the door",
+  "passageLabel": "Peter is freed from prison in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 12,
+    "verses": "1-17"
+  },
+  "estMinutes": 3,
+  "summary": "King Herod puts Peter in prison, and the church prays for him earnestly. An angel wakes Peter, the chains fall off and the iron gate opens by itself. He knocks at the door where people are praying, and they can hardly believe that it is he.",
+  "exercises": [
+    {
+      "id": "sb-39-04-e21",
+      "type": "true_false",
+      "statement": "Peter was awake all night from fear.",
+      "answer": false,
+      "explain": "He was sleeping between two soldiers, and the angel had to wake him."
+    },
+    {
+      "id": "sb-39-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Who came to the door when Peter knocked?",
+      "options": [
+        "Lydia",
+        "Rhoda",
+        "Mary Magdalene",
+        "Martha"
+      ],
+      "answer": 1,
+      "explain": "She was so glad that she ran back and forgot to open the door."
+    },
+    {
+      "id": "sb-39-04-e23",
+      "type": "fill_gap",
+      "text": "The church was ___ for Peter all that time.",
+      "options": [
+        "paying",
+        "fighting",
+        "praying"
+      ],
+      "answer": 2,
+      "explain": "They could not open the prison, but they could ask God."
+    },
+    {
+      "id": "sb-39-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Herod",
+          "right": "Put Peter in prison"
+        },
+        {
+          "left": "The angel",
+          "right": "Led him out"
+        },
+        {
+          "left": "The iron gate",
+          "right": "Opened by itself"
+        },
+        {
+          "left": "Rhoda",
+          "right": "Recognised Peter's voice"
+        }
+      ],
+      "explain": "God gave more than the praying friends had dared to expect."
+    },
+    {
+      "id": "sb-39-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter sleeps in chains",
+        "The angel wakes him",
+        "They pass through the iron gate",
+        "Peter knocks at the door"
+      ],
+      "explain": "At first Peter himself thought that he was dreaming."
+    }
+  ],
+  "reflection": "Are you ready for God to answer your prayer?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

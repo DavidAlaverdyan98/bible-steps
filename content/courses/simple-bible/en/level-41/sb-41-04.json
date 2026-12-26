@@ -1,0 +1,93 @@
+{
+  "id": "sb-41-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 41,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The joy of the Lord",
+  "passageLabel": "Ezra reads the law to the people",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 8,
+    "verses": "1-12"
+  },
+  "estMinutes": 3,
+  "summary": "All the people gather in the square, and Ezra reads God's law aloud from early morning until noon. Helpers explain it so that everyone understands. The people weep, but Nehemiah tells them to celebrate, for the joy of the Lord is their strength.",
+  "exercises": [
+    {
+      "id": "sb-41-04-e21",
+      "type": "true_false",
+      "statement": "Those who had food were told to share with those who had nothing.",
+      "answer": true,
+      "explain": "Joy in God makes room for others at the table."
+    },
+    {
+      "id": "sb-41-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did the people weep?",
+      "options": [
+        "God's words touched them",
+        "They were attacked",
+        "They had lost the book",
+        "They were hungry"
+      ],
+      "answer": 0,
+      "explain": "They saw how far they had moved away from God."
+    },
+    {
+      "id": "sb-41-04-e23",
+      "type": "fill_gap",
+      "text": "The joy of the Lord is your ___.",
+      "options": [
+        "strength",
+        "wall",
+        "bread"
+      ],
+      "answer": 0,
+      "explain": "The wall protected the city, but joy in God strengthened the people."
+    },
+    {
+      "id": "sb-41-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ezra",
+          "right": "Read the law"
+        },
+        {
+          "left": "The Levites",
+          "right": "Explained the words"
+        },
+        {
+          "left": "The people",
+          "right": "Listened standing"
+        },
+        {
+          "left": "Nehemiah",
+          "right": "Told them to celebrate"
+        }
+      ],
+      "explain": "Like Josiah, the people heard the book, and their hearts were moved."
+    },
+    {
+      "id": "sb-41-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people gather",
+        "Ezra opens the book",
+        "The people weep",
+        "They go to celebrate and share"
+      ],
+      "explain": "Understanding led from tears to joy."
+    }
+  ],
+  "reflection": "When has God's word given you joy?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

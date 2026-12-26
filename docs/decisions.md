@@ -258,6 +258,28 @@ reviewer confirms each term once in `content/glossary-hy.md` ("Bible terms to co
 lessons use the confirmed form. Where that translation's word would confuse readers (for example
 Passover and Easter), the reviewer chooses and the glossary notes it.
 
+**D94 — The 500-lesson import replaces the first 50 lessons; their results are retired, not deleted (R4, R29, D16, D64)** · `CONFIRMED` (Dec 26, 2026, David)
+The first 50 draft lessons (25 IDs in hy and en: Simple Bible levels 1–3, Deeper Bible levels 1–2)
+were replaced by 500 new draft lessons (levels 1–50 of both courses, each in hy and en) that reuse
+their IDs. Old progress is cleared without touching streaks, minutes, challenge points, accounts,
+lamps or purchases:
+- **Retired ID.** A lesson result with one of those 25 IDs and 6 or more exercises (every old lesson
+  had 6 or 7, every new one has 5) keeps everything but its lesson ID, which becomes `<id>.old`
+  (`sb-1-01.old`), on the phone and on the server alike, so sync never brings the old ID back or
+  makes a double (results are matched by `clientResultId`, D13). The rule is
+  `src/domain/retiredLessons.ts`.
+- **Effect.** Retired results still count for minutes, streak days, challenge points and the
+  "lessons finished" total on Me, but never mark a new lesson done or unlock one: the new
+  `sb-1-01` starts as not done. Their Practice items go (the exercises no longer exist).
+- **Once only.** The phone does it when it loads data saved by an older build (progress store
+  version 2, server snapshot version 2). The server does it with
+  `supabase/scripts/retire-old-lessons.sql`, which backs up the rows it changes in `admin.d94_*`
+  tables and does nothing on a second run. It is a script, not a migration, so it never reaches
+  production, which never showed the old draft lessons.
+- **Order on a cloud project:** the script, then the new catalog and packs, then the new build.
+  A result of an old lesson that was still unsent when the new build arrived is refused by the
+  server as an unknown lesson (D11): open the old build online and let it sync first.
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`

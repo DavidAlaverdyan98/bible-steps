@@ -1,0 +1,93 @@
+{
+  "id": "db-4-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 4,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "From within",
+  "passageLabel": "Jesus speaks about what makes a person unclean",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 7,
+    "verses": "14-23"
+  },
+  "estMinutes": 4,
+  "summary": "Some teachers were strict about washing hands and about foods. Jesus says that nothing that enters a person from outside makes them unclean. Evil comes from within, from the heart: greed, envy, pride and more; so the cure must also reach the heart.",
+  "exercises": [
+    {
+      "id": "db-4-04-e21",
+      "type": "true_false",
+      "statement": "Jesus taught that unwashed hands separate a person from God.",
+      "answer": false,
+      "explain": "He said that what comes out of the heart is what matters."
+    },
+    {
+      "id": "db-4-04-e22",
+      "type": "multiple_choice",
+      "prompt": "From where do evil thoughts come, according to Jesus?",
+      "options": [
+        "From the human heart",
+        "From foreigners",
+        "From certain foods",
+        "From dirty dishes"
+      ],
+      "answer": 0,
+      "explain": "Jesus does not let us put the blame on something outside."
+    },
+    {
+      "id": "db-4-04-e23",
+      "type": "fill_gap",
+      "text": "Whatever goes into a person from ___ cannot make them unclean.",
+      "options": [
+        "outside",
+        "heaven",
+        "childhood"
+      ],
+      "answer": 0,
+      "explain": "Mark explains that in this way Jesus declared all foods clean."
+    },
+    {
+      "id": "db-4-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Food",
+          "right": "Goes into the stomach and not the heart"
+        },
+        {
+          "left": "The heart",
+          "right": "The source of what we do"
+        },
+        {
+          "left": "Envy and pride",
+          "right": "Come from within"
+        },
+        {
+          "left": "The disciples",
+          "right": "Asked him in private"
+        }
+      ],
+      "explain": "Adam and Cain also looked for the guilt outside themselves."
+    },
+    {
+      "id": "db-4-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus calls the crowd",
+        "He speaks about what goes in and comes out",
+        "The disciples ask him at home",
+        "He explains about the heart"
+      ],
+      "explain": "Whoever sees where the illness is can look for the right doctor."
+    }
+  ],
+  "reflection": "What has come out of your heart this week that surprised you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

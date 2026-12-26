@@ -1,0 +1,93 @@
+{
+  "id": "db-45-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 45,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "He is our peace",
+  "passageLabel": "The broken wall in Ephesians",
+  "passageRef": {
+    "book": "EPH",
+    "chapter": 2,
+    "verses": "11-22"
+  },
+  "estMinutes": 4,
+  "summary": "In the temple of Jerusalem a low wall marked the place beyond which people of other nations could not go, under pain of death. Paul writes that Christ has torn down the dividing wall. Out of two he has made one new humanity, and those who were far away have come near.",
+  "exercises": [
+    {
+      "id": "db-45-04-e21",
+      "type": "true_false",
+      "statement": "Paul says that Christ himself is our peace.",
+      "answer": true,
+      "explain": "Peace is here not only a condition but a person."
+    },
+    {
+      "id": "db-45-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What are the former strangers now?",
+      "options": [
+        "Visitors with permission",
+        "Guests for one night",
+        "Members of God's household",
+        "Servants at the gate"
+      ],
+      "answer": 2,
+      "explain": "Whoever belongs to the household does not need to ask for permission to enter."
+    },
+    {
+      "id": "db-45-04-e23",
+      "type": "fill_gap",
+      "text": "Christ has broken down the ___ of hostility.",
+      "options": [
+        "wall",
+        "table",
+        "bridge"
+      ],
+      "answer": 0,
+      "explain": "He did it, says Paul, through the cross."
+    },
+    {
+      "id": "db-45-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Those far away",
+          "right": "The other nations"
+        },
+        {
+          "left": "Those near",
+          "right": "Israel"
+        },
+        {
+          "left": "The foundation",
+          "right": "Apostles and prophets"
+        },
+        {
+          "left": "The cornerstone",
+          "right": "Christ"
+        }
+      ],
+      "explain": "A new temple grows here, built of people."
+    },
+    {
+      "id": "db-45-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "You were once far away",
+        "Christ is our peace",
+        "He broke down the wall",
+        "You are members of God's household"
+      ],
+      "explain": "Micah had said it of the ruler from Bethlehem: he will be their peace."
+    }
+  ],
+  "reflection": "Which wall runs through your family, church or town?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

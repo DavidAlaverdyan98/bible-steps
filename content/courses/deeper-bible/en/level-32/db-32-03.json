@@ -1,0 +1,93 @@
+{
+  "id": "db-32-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 32,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "They understood the words",
+  "passageLabel": "The reading of the law in Nehemiah",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 8,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "The walls stand, and now the people themselves ask for the book. Ezra reads from a wooden platform, and men, women and children who can understand listen. The Levites explain the meaning, because hearing without understanding does not change anyone, and grief over the past turns into a feast.",
+  "exercises": [
+    {
+      "id": "db-32-03-e21",
+      "type": "true_false",
+      "statement": "The people themselves asked Ezra to bring the book of the law.",
+      "answer": true,
+      "explain": "They gathered of their own accord, and nobody had to force them."
+    },
+    {
+      "id": "db-32-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did they celebrate at the end?",
+      "options": [
+        "They had understood the words",
+        "A king was crowned",
+        "The war was over",
+        "The harvest was rich"
+      ],
+      "answer": 0,
+      "explain": "Understanding God's word is a reason for a feast."
+    },
+    {
+      "id": "db-32-03-e23",
+      "type": "fill_gap",
+      "text": "Do not be ___, for the joy of the Lord is your strength.",
+      "options": [
+        "grieved",
+        "proud",
+        "silent"
+      ],
+      "answer": 0,
+      "explain": "They may be sorry, but sorrow is not the goal."
+    },
+    {
+      "id": "db-32-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The wooden platform",
+          "right": "So that all could see and hear"
+        },
+        {
+          "left": "The Levites",
+          "right": "Gave the meaning"
+        },
+        {
+          "left": "The weeping",
+          "right": "The words went to the heart"
+        },
+        {
+          "left": "The portions",
+          "right": "Were sent to those who had nothing"
+        }
+      ],
+      "explain": "Stone walls came first, and then the inner building of the people."
+    },
+    {
+      "id": "db-32-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people ask for the book",
+        "Ezra reads aloud",
+        "The Levites explain",
+        "The people celebrate"
+      ],
+      "explain": "God's promise to write on the heart begins to be seen here."
+    }
+  ],
+  "reflection": "What helps you to understand the Bible and not only to hear it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-9-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 9,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The night of the lamb",
+  "passageLabel": "The first Passover in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 12,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "Every family is to take a lamb without blemish, mark the doorposts with its blood and eat in haste, ready to leave. The blood is a sign, and where it is seen, death passes over. The day becomes a feast that every generation is to remember.",
+  "exercises": [
+    {
+      "id": "db-9-02-e21",
+      "type": "true_false",
+      "statement": "The people were to eat dressed for a journey.",
+      "answer": true,
+      "explain": "Sandals on their feet and staff in hand: trust was already on the move."
+    },
+    {
+      "id": "db-9-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the blood on the doorposts mean?",
+      "options": [
+        "A sign that protected the house",
+        "A decoration",
+        "A border of the field",
+        "A mark for the soldiers"
+      ],
+      "answer": 0,
+      "explain": "They were kept safe by what God gave and not by their own merit."
+    },
+    {
+      "id": "db-9-02-e23",
+      "type": "fill_gap",
+      "text": "It is the Lord's ___.",
+      "options": [
+        "Passover",
+        "army",
+        "palace"
+      ],
+      "answer": 0,
+      "explain": "The name recalls that the Lord passed over the houses."
+    },
+    {
+      "id": "db-9-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The lamb",
+          "right": "Without blemish"
+        },
+        {
+          "left": "The bitter herbs",
+          "right": "The bitterness of slavery"
+        },
+        {
+          "left": "The bread without yeast",
+          "right": "Haste"
+        },
+        {
+          "left": "The feast",
+          "right": "Remembering in every generation"
+        }
+      ],
+      "explain": "At the table children learn the story by tasting it."
+    },
+    {
+      "id": "db-9-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A lamb is chosen",
+        "The doorposts are marked",
+        "They eat in haste",
+        "The day becomes a feast"
+      ],
+      "explain": "This night helps us to understand why the New Testament calls Jesus a lamb."
+    }
+  ],
+  "reflection": "What do you do in your family so that God's deeds are not forgotten?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

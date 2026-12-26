@@ -10,9 +10,8 @@ import { fakeResult } from '@/state/testing';
 
 import { SheetHost } from '@/ui/SheetHost';
 
-import { choiceOf, isChoice } from '../exercises/choice';
 import { LessonPlayer, LessonUnavailable } from './LessonPlayer';
-import { allText, fakeEntry, quietMoments, resetTestClock, takeTime } from './testing';
+import { allText, answerRight, fakeEntry, quietMoments, resetTestClock, takeTime } from './testing';
 
 jest.mock('expo-crypto', () => ({
   randomUUID: () => jest.requireActual<typeof import('node:crypto')>('node:crypto').randomUUID(),
@@ -270,14 +269,11 @@ describe('LessonPlayer', () => {
         useProgress.setState({ results: [] });
         await play(entry);
         await press('Start');
-        const labels = { true: 'True', false: 'False' };
-        // The bundled Step 1 lessons use the pick-one types only.
+        // Every exercise type, each answered right; the text on screen is remembered as it goes.
         const exercises: readonly Exercise[] = entry.lesson.exercises;
-        for (const exercise of exercises.filter(isChoice)) {
-          const choice = choiceOf(exercise, labels);
-          await answerWith(
-            (choice.options[choice.correct] ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
-          );
+        for (const exercise of exercises) {
+          remember();
+          await answerRight(exercise, remember);
         }
         remember();
         expect(entry.lesson.lang).toBe(lang);

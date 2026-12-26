@@ -1,0 +1,93 @@
+{
+  "id": "sb-45-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 45,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Mary!\"",
+  "passageLabel": "Mary Magdalene in the garden in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "11-18"
+  },
+  "estMinutes": 3,
+  "summary": "Mary Magdalene stands weeping outside the tomb. Someone asks her why she is weeping, and she thinks that it is the gardener. Then Jesus says her name, and she recognises him.",
+  "exercises": [
+    {
+      "id": "sb-45-03-e21",
+      "type": "true_false",
+      "statement": "Mary recognised Jesus when he said her name.",
+      "answer": true,
+      "explain": "The good shepherd calls his own by name."
+    },
+    {
+      "id": "sb-45-03-e22",
+      "type": "multiple_choice",
+      "prompt": "For whom did Mary take Jesus at first?",
+      "options": [
+        "An angel",
+        "Peter",
+        "The gardener",
+        "A soldier"
+      ],
+      "answer": 2,
+      "explain": "Her eyes were full of tears, and she was not expecting him."
+    },
+    {
+      "id": "sb-45-03-e23",
+      "type": "fill_gap",
+      "text": "Mary turned and said: ___!",
+      "options": [
+        "Gardener",
+        "Teacher",
+        "Stranger"
+      ],
+      "answer": 1,
+      "explain": "In her language she said Rabboni."
+    },
+    {
+      "id": "sb-45-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary",
+          "right": "Wept outside the tomb"
+        },
+        {
+          "left": "Two angels",
+          "right": "Sat where the body had been"
+        },
+        {
+          "left": "Jesus",
+          "right": "Called her by name"
+        },
+        {
+          "left": "The disciples",
+          "right": "Heard: I have seen the Lord"
+        }
+      ],
+      "explain": "Jesus sent her to his brothers with the news."
+    },
+    {
+      "id": "sb-45-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Mary weeps at the tomb",
+        "She sees someone standing there",
+        "He says her name",
+        "She tells the disciples"
+      ],
+      "explain": "The one who had cried was the first to carry joy."
+    }
+  ],
+  "reflection": "How do you feel, knowing that Jesus knows your name?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

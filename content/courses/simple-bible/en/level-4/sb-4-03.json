@@ -1,0 +1,93 @@
+{
+  "id": "sb-4-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 4,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Abram lets Lot choose",
+  "passageLabel": "Abram and Lot part in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 13,
+    "verses": "1-18"
+  },
+  "estMinutes": 3,
+  "summary": "Abram and Lot have so many animals that their shepherds begin to quarrel. Abram wants peace and lets Lot choose his land first. Lot takes the green valley, and God promises Abram the whole land.",
+  "exercises": [
+    {
+      "id": "sb-4-03-e21",
+      "type": "true_false",
+      "statement": "Abram let Lot choose first, although Abram was older.",
+      "answer": true,
+      "explain": "Abram gave up his right to choose first in order to keep peace in the family."
+    },
+    {
+      "id": "sb-4-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did Abram and Lot part?",
+      "options": [
+        "Abram was ill",
+        "Their shepherds were quarrelling",
+        "They were at war",
+        "Lot wanted to go back to Haran"
+      ],
+      "answer": 1,
+      "explain": "There was not enough grass and water in one place for all their animals."
+    },
+    {
+      "id": "sb-4-03-e23",
+      "type": "fill_gap",
+      "text": "Lot chose the plain of the ___, because it had plenty of water.",
+      "options": [
+        "Euphrates",
+        "Jordan",
+        "Nile"
+      ],
+      "answer": 1,
+      "explain": "It looked like a beautiful garden, but Lot moved close to the city of Sodom, where people did great evil."
+    },
+    {
+      "id": "sb-4-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abram",
+          "right": "Wanted peace"
+        },
+        {
+          "left": "Lot",
+          "right": "Chose the green valley"
+        },
+        {
+          "left": "The shepherds",
+          "right": "Quarrelled"
+        },
+        {
+          "left": "God",
+          "right": "Promised land and a large family"
+        }
+      ],
+      "explain": "Abram lost nothing by being generous, because he trusted God's promise."
+    },
+    {
+      "id": "sb-4-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The shepherds quarrel",
+        "Abram offers Lot the choice",
+        "Lot goes east",
+        "God shows Abram the land"
+      ],
+      "explain": "God spoke to Abram after he had given up the first place."
+    }
+  ],
+  "reflection": "Where could you let someone else choose first?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

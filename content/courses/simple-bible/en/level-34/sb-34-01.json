@@ -1,0 +1,93 @@
+{
+  "id": "sb-34-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 34,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Jonah runs away",
+  "passageLabel": "Jonah on the ship",
+  "passageRef": {
+    "book": "JON",
+    "chapter": 1,
+    "verses": "1-17"
+  },
+  "estMinutes": 3,
+  "summary": "God sends Jonah to the great city of Nineveh, but Jonah gets on a ship going the other way. A terrible storm comes. Jonah tells the sailors to throw him into the sea, the storm stops, and a great fish swallows him.",
+  "exercises": [
+    {
+      "id": "sb-34-01-e21",
+      "type": "true_false",
+      "statement": "During the storm Jonah was rowing hard with the sailors.",
+      "answer": false,
+      "explain": "He was asleep below, and the captain woke him to pray."
+    },
+    {
+      "id": "sb-34-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Why was Jonah on the ship?",
+      "options": [
+        "He was a sailor",
+        "He was visiting family",
+        "He was running from God's task",
+        "He wanted to buy fish"
+      ],
+      "answer": 2,
+      "explain": "Nineveh was the city of Israel's enemies, and he did not want to go there."
+    },
+    {
+      "id": "sb-34-01-e23",
+      "type": "fill_gap",
+      "text": "The sailors first tried to ___ back to land in order to save Jonah.",
+      "options": [
+        "fly",
+        "row",
+        "swim"
+      ],
+      "answer": 1,
+      "explain": "These strangers did not want him to die."
+    },
+    {
+      "id": "sb-34-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jonah",
+          "right": "Fled from his task"
+        },
+        {
+          "left": "The sailors",
+          "right": "Prayed and were afraid"
+        },
+        {
+          "left": "Nineveh",
+          "right": "The city God cared about"
+        },
+        {
+          "left": "The great fish",
+          "right": "Was sent by God"
+        }
+      ],
+      "explain": "The strangers on the ship began to worship the Lord."
+    },
+    {
+      "id": "sb-34-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks to Jonah",
+        "Jonah boards a ship",
+        "The storm comes",
+        "Jonah is thrown into the sea"
+      ],
+      "explain": "Every step took him further down, but not out of God's reach."
+    }
+  ],
+  "reflection": "From which task are you running?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

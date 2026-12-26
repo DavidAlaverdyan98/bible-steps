@@ -1,0 +1,93 @@
+{
+  "id": "sb-16-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 16,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Gifts for God's tent",
+  "passageLabel": "The people bring gifts for the holy tent, in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 35,
+    "verses": "20-29"
+  },
+  "estMinutes": 3,
+  "summary": "God wants to live among his people, and they will build a beautiful tent for him. Men and women bring gifts with willing hearts: gold, cloth, wood, oil and spices. Women spin fine thread with their own hands.",
+  "exercises": [
+    {
+      "id": "sb-16-01-e21",
+      "type": "true_false",
+      "statement": "People gave because their hearts moved them.",
+      "answer": true,
+      "explain": "Nobody was forced. The tent was built from free gifts."
+    },
+    {
+      "id": "sb-16-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did skilled women bring?",
+      "options": [
+        "Fishing nets",
+        "Weapons",
+        "Bricks",
+        "Thread they had spun"
+      ],
+      "answer": 3,
+      "explain": "Their skill was as precious as gold."
+    },
+    {
+      "id": "sb-16-01-e23",
+      "type": "fill_gap",
+      "text": "The leaders brought precious ___ for the priest's clothes.",
+      "options": [
+        "birds",
+        "stones",
+        "seeds"
+      ],
+      "answer": 1,
+      "explain": "Each group gave what it had."
+    },
+    {
+      "id": "sb-16-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gold",
+          "right": "Rings and earrings"
+        },
+        {
+          "left": "Spun thread",
+          "right": "The women's work"
+        },
+        {
+          "left": "Oil",
+          "right": "For the lamps"
+        },
+        {
+          "left": "Precious stones",
+          "right": "The leaders' gift"
+        }
+      ],
+      "explain": "Once their gold had made a calf. Now it was given for God's house."
+    },
+    {
+      "id": "sb-16-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses tells what is needed",
+        "The people go to their tents",
+        "They return with gifts",
+        "Skilled hands begin to work"
+      ],
+      "explain": "Many small gifts became one great work."
+    }
+  ],
+  "reflection": "What skill or thing could you give with joy?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

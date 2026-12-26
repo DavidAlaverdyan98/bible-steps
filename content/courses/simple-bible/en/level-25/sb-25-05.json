@@ -1,0 +1,93 @@
+{
+  "id": "sb-25-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 25,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The Good Shepherd",
+  "passageLabel": "Jesus the Good Shepherd in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 10,
+    "verses": "1-16"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus says that he is the good shepherd. He knows his sheep by name, and they know his voice. A hired man runs away when the wolf comes, but the good shepherd gives his life for the sheep.",
+  "exercises": [
+    {
+      "id": "sb-25-05-e21",
+      "type": "true_false",
+      "statement": "Jesus said that he has other sheep too, who are not of this fold.",
+      "answer": true,
+      "explain": "His care reaches further than his listeners expected."
+    },
+    {
+      "id": "sb-25-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the hired man do when the wolf comes?",
+      "options": [
+        "He counts the sheep",
+        "He runs away",
+        "He fights",
+        "He sings"
+      ],
+      "answer": 1,
+      "explain": "The sheep are not his own, and he does not care about them."
+    },
+    {
+      "id": "sb-25-05-e23",
+      "type": "fill_gap",
+      "text": "The sheep follow the shepherd because they know his ___.",
+      "options": [
+        "voice",
+        "staff",
+        "coat"
+      ],
+      "answer": 0,
+      "explain": "They have learned to trust him day by day."
+    },
+    {
+      "id": "sb-25-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The shepherd",
+          "right": "Calls each sheep by name"
+        },
+        {
+          "left": "The thief",
+          "right": "Comes to steal"
+        },
+        {
+          "left": "The wolf",
+          "right": "Scatters the sheep"
+        },
+        {
+          "left": "The door",
+          "right": "Is also a picture of Jesus"
+        }
+      ],
+      "explain": "Each picture shows another side of his care."
+    },
+    {
+      "id": "sb-25-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the chapter.",
+      "items": [
+        "The shepherd enters by the door",
+        "He calls his sheep by name",
+        "Jesus says: I am the good shepherd",
+        "He speaks of other sheep"
+      ],
+      "explain": "The picture grows until it includes people from everywhere."
+    }
+  ],
+  "reflection": "What helps you to recognise the voice of Jesus among other voices?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

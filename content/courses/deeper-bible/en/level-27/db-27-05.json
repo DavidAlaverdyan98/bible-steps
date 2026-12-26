@@ -1,0 +1,93 @@
+{
+  "id": "db-27-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 27,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "You turned to the living God",
+  "passageLabel": "Paul thanks God for the Thessalonians",
+  "passageRef": {
+    "book": "1TH",
+    "chapter": 1,
+    "verses": "2-10"
+  },
+  "estMinutes": 4,
+  "summary": "Paul remembers what happened in Thessalonica: people turned from idols to serve the living and true God. Their faith was not only words, and news of it travelled far. Paul names three marks of their life: work of faith, labour of love and patience of hope.",
+  "exercises": [
+    {
+      "id": "db-27-05-e21",
+      "type": "true_false",
+      "statement": "Paul's preaching came with power and the Holy Spirit and not in word only.",
+      "answer": true,
+      "explain": "The people received it with joy in spite of great trouble."
+    },
+    {
+      "id": "db-27-05-e22",
+      "type": "multiple_choice",
+      "prompt": "From what did the Thessalonians turn?",
+      "options": [
+        "Their city",
+        "Their families",
+        "Their work",
+        "Idols"
+      ],
+      "answer": 3,
+      "explain": "To turn from something always means to turn to someone."
+    },
+    {
+      "id": "db-27-05-e23",
+      "type": "fill_gap",
+      "text": "They wait for God's ___ from heaven.",
+      "options": [
+        "Son",
+        "fire",
+        "bread"
+      ],
+      "answer": 0,
+      "explain": "Waiting for Jesus belonged to their faith from the beginning."
+    },
+    {
+      "id": "db-27-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Faith",
+          "right": "Is seen in work"
+        },
+        {
+          "left": "Love",
+          "right": "Is seen in labour"
+        },
+        {
+          "left": "Hope",
+          "right": "Is seen in patience"
+        },
+        {
+          "left": "News",
+          "right": "Went out to all the places around"
+        }
+      ],
+      "explain": "Faith, hope and love: Paul names the three together already here."
+    },
+    {
+      "id": "db-27-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Paul gives thanks",
+        "The gospel came with power",
+        "They became an example",
+        "They turned to the living God"
+      ],
+      "explain": "What Elijah asked on Carmel, the Thessalonians did."
+    }
+  ],
+  "reflection": "What does your life look like to others: turned towards what?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

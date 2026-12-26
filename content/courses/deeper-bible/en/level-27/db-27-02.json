@@ -1,0 +1,93 @@
+{
+  "id": "db-27-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 27,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Half for the fire, half for a god",
+  "passageLabel": "Isaiah on the making of idols",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 44,
+    "verses": "9-20"
+  },
+  "estMinutes": 4,
+  "summary": "Isaiah describes a craftsman with quiet irony. He cuts down a tree, burns half of it to warm himself and bake bread, and from the other half he makes a god and asks it to save him. The question Isaiah leaves us with is serious: is there not a lie in my right hand?",
+  "exercises": [
+    {
+      "id": "db-27-02-e21",
+      "type": "true_false",
+      "statement": "The same tree serves as firewood and as a god.",
+      "answer": true,
+      "explain": "Isaiah wants the listener to smile and then to think."
+    },
+    {
+      "id": "db-27-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the craftsman say to the figure he has made?",
+      "options": [
+        "Who are you?",
+        "You are only wood",
+        "Save me, for you are my god",
+        "Go away"
+      ],
+      "answer": 2,
+      "explain": "He asks for help from something that needed his help to exist."
+    },
+    {
+      "id": "db-27-02-e23",
+      "type": "fill_gap",
+      "text": "He bakes ___ over the coals and warms himself.",
+      "options": [
+        "clay",
+        "fish",
+        "bread"
+      ],
+      "answer": 2,
+      "explain": "The useful half does more for him than the holy half."
+    },
+    {
+      "id": "db-27-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The carpenter",
+          "right": "Measures and carves"
+        },
+        {
+          "left": "The tree",
+          "right": "Grew by God's rain"
+        },
+        {
+          "left": "The fire",
+          "right": "Warms and bakes"
+        },
+        {
+          "left": "The idol",
+          "right": "Cannot hear or save"
+        }
+      ],
+      "explain": "An idol is anything we have made that we expect to save us."
+    },
+    {
+      "id": "db-27-02-e25",
+      "type": "order_events",
+      "prompt": "Put the steps in order.",
+      "items": [
+        "He cuts down a tree",
+        "He burns half of it",
+        "He carves a god from the rest",
+        "He prays to it"
+      ],
+      "explain": "On Carmel no one answered. Isaiah explains why."
+    }
+  ],
+  "reflection": "From what made by human hands do you expect too much?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

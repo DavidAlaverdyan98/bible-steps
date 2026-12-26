@@ -1,0 +1,93 @@
+{
+  "id": "sb-35-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 35,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A light in the darkness",
+  "passageLabel": "Isaiah's promise of a child",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 9,
+    "verses": "2-7"
+  },
+  "estMinutes": 3,
+  "summary": "Isaiah speaks to people who live in fear and darkness. He says that a great light has begun to shine, because a child is born to them. The child will be called Prince of Peace, and his kingdom will never end.",
+  "exercises": [
+    {
+      "id": "sb-35-02-e21",
+      "type": "true_false",
+      "statement": "Isaiah said that the child would bring endless war.",
+      "answer": false,
+      "explain": "He said there would be no end to peace."
+    },
+    {
+      "id": "sb-35-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What will happen to the boots of the soldiers?",
+      "options": [
+        "They will be painted",
+        "They will be sold",
+        "They will be burned",
+        "They will be given to kings"
+      ],
+      "answer": 2,
+      "explain": "War will no longer be needed when this child rules."
+    },
+    {
+      "id": "sb-35-02-e23",
+      "type": "fill_gap",
+      "text": "The people walking in ___ have seen a great light.",
+      "options": [
+        "darkness",
+        "the city",
+        "the rain"
+      ],
+      "answer": 0,
+      "explain": "Matthew later used these words about Jesus in Galilee."
+    },
+    {
+      "id": "sb-35-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match each name or picture with its meaning.",
+      "pairs": [
+        {
+          "left": "Prince of Peace",
+          "right": "Brings an end to war"
+        },
+        {
+          "left": "Wonderful Counsellor",
+          "right": "Gives wise advice"
+        },
+        {
+          "left": "The throne of David",
+          "right": "The king comes from David's family"
+        },
+        {
+          "left": "The great light",
+          "right": "Hope for people in fear"
+        }
+      ],
+      "explain": "Each name says something about the promised king."
+    },
+    {
+      "id": "sb-35-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "People walk in darkness",
+        "Joy grows",
+        "A child is born",
+        "His peace has no end"
+      ],
+      "explain": "The great change comes through a child and not through an army."
+    }
+  ],
+  "reflection": "Where do you need light and peace today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

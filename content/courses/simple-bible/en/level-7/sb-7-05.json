@@ -1,0 +1,93 @@
+{
+  "id": "sb-7-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 7,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Martha and Mary",
+  "passageLabel": "Jesus visits two sisters in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 10,
+    "verses": "38-42"
+  },
+  "estMinutes": 3,
+  "summary": "Martha welcomes Jesus into her home and is busy with all the work. Her sister Mary sits at his feet and listens. Martha complains, and Jesus gently tells her that Mary has chosen what is truly needed.",
+  "exercises": [
+    {
+      "id": "sb-7-05-e21",
+      "type": "true_false",
+      "statement": "Jesus spoke to Martha gently and called her by name twice.",
+      "answer": true,
+      "explain": "He saw how worried she was. He cared about her as much as about Mary."
+    },
+    {
+      "id": "sb-7-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What was Mary doing?",
+      "options": [
+        "Listening to Jesus",
+        "Quarrelling with Martha",
+        "Sleeping",
+        "Cooking"
+      ],
+      "answer": 0,
+      "explain": "She used the time of his visit to hear him."
+    },
+    {
+      "id": "sb-7-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus said that Martha was worried about ___ things.",
+      "options": [
+        "two",
+        "many",
+        "new"
+      ],
+      "answer": 1,
+      "explain": "Her work was good, but worry kept her from her guest."
+    },
+    {
+      "id": "sb-7-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Martha",
+          "right": "Was busy serving"
+        },
+        {
+          "left": "Mary",
+          "right": "Sat at the feet of Jesus"
+        },
+        {
+          "left": "Jesus",
+          "right": "Was the guest"
+        },
+        {
+          "left": "The better part",
+          "right": "Will not be taken away"
+        }
+      ],
+      "explain": "The two sisters loved the same guest in different ways."
+    },
+    {
+      "id": "sb-7-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Martha welcomes Jesus",
+        "Mary sits and listens",
+        "Martha asks for help",
+        "Jesus answers Martha"
+      ],
+      "explain": "Unlike Jacob and Esau, these sisters could say openly what hurt, and Jesus helped them."
+    }
+  ],
+  "reflection": "When could you stop and listen for a few minutes today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

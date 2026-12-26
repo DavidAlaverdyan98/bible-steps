@@ -1,0 +1,93 @@
+{
+  "id": "db-25-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 25,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The fast that God chooses",
+  "passageLabel": "Isaiah speaks about true fasting",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 58,
+    "verses": "3-12"
+  },
+  "estMinutes": 4,
+  "summary": "The people wonder why God does not notice their fasting. God answers that on the same day they quarrel and press their workers. The fast he chooses is to loose the chains of injustice, to share bread with the hungry and to clothe the naked, and then light breaks out like the dawn.",
+  "exercises": [
+    {
+      "id": "db-25-03-e21",
+      "type": "true_false",
+      "statement": "God did not notice the fast because it was too short.",
+      "answer": false,
+      "explain": "The trouble was how they treated people while they fasted."
+    },
+    {
+      "id": "db-25-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What does God promise to those who share their bread?",
+      "options": [
+        "They will be famous",
+        "They will never work again",
+        "Their light will break out like the dawn",
+        "They will win every war"
+      ],
+      "answer": 2,
+      "explain": "Whoever gives light to others stands in the light."
+    },
+    {
+      "id": "db-25-03-e23",
+      "type": "fill_gap",
+      "text": "You will be like a watered ___.",
+      "options": [
+        "field of stones",
+        "garden",
+        "tower"
+      ],
+      "answer": 1,
+      "explain": "Isaiah promises freshness to those who give."
+    },
+    {
+      "id": "db-25-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Loose the chains",
+          "right": "Set the oppressed free"
+        },
+        {
+          "left": "Share bread",
+          "right": "Feed the hungry"
+        },
+        {
+          "left": "Bring the homeless home",
+          "right": "Give shelter"
+        },
+        {
+          "left": "Repairer of broken walls",
+          "right": "The new name of the people"
+        }
+      ],
+      "explain": "True fasting makes room for someone else."
+    },
+    {
+      "id": "db-25-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Why do you not notice our fasting",
+        "You quarrel while you fast",
+        "Share your bread with the hungry",
+        "Your light will break out"
+      ],
+      "explain": "Isaiah, Amos and Micah speak with one voice about worship and justice."
+    }
+  ],
+  "reflection": "What could you give up so that another person has more?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

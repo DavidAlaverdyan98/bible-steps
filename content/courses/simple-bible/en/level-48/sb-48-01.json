@@ -1,0 +1,93 @@
+{
+  "id": "sb-48-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 48,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A light for the nations",
+  "passageLabel": "The servant's call in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 49,
+    "verses": "1-6"
+  },
+  "estMinutes": 3,
+  "summary": "The servant of the Lord tells how God called him before he was born. He feels that he has worked in vain, but he leaves his reward with God. God tells him that it is too small a thing to help Israel only: he will be a light for the nations.",
+  "exercises": [
+    {
+      "id": "sb-48-01-e21",
+      "type": "true_false",
+      "statement": "The servant felt that his work had been useless.",
+      "answer": true,
+      "explain": "God answered him with an even greater task."
+    },
+    {
+      "id": "sb-48-01-e22",
+      "type": "multiple_choice",
+      "prompt": "How far should God's salvation reach?",
+      "options": [
+        "To the walls of the city",
+        "To the sea",
+        "To the ends of the earth",
+        "To the river Jordan"
+      ],
+      "answer": 2,
+      "explain": "God's heart is wider than one people."
+    },
+    {
+      "id": "sb-48-01-e23",
+      "type": "fill_gap",
+      "text": "I will make you a ___ for the nations.",
+      "options": [
+        "light",
+        "wall",
+        "king"
+      ],
+      "answer": 0,
+      "explain": "Light helps people everywhere to see the way."
+    },
+    {
+      "id": "sb-48-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Before birth",
+          "right": "God called the servant"
+        },
+        {
+          "left": "A sharp sword",
+          "right": "A picture of his words"
+        },
+        {
+          "left": "A polished arrow",
+          "right": "Kept ready by God"
+        },
+        {
+          "left": "The ends of the earth",
+          "right": "Will see salvation"
+        }
+      ],
+      "explain": "Paul later used these words for his own work among the nations."
+    },
+    {
+      "id": "sb-48-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "God calls the servant",
+        "The servant feels tired",
+        "He trusts God with his reward",
+        "God gives him a greater task"
+      ],
+      "explain": "This level shows how the light reached new people."
+    }
+  ],
+  "reflection": "When did you think that your effort was in vain?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

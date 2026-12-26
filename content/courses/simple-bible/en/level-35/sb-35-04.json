@@ -1,0 +1,93 @@
+{
+  "id": "sb-35-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 35,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Comfort my people",
+  "passageLabel": "Isaiah's words of comfort",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 40,
+    "verses": "1-11"
+  },
+  "estMinutes": 3,
+  "summary": "God tells his messengers to comfort his tired people. A voice calls out to prepare a road for the Lord in the desert. People are like grass that withers, but God's word stands for ever, and he carries his lambs in his arms.",
+  "exercises": [
+    {
+      "id": "sb-35-04-e21",
+      "type": "true_false",
+      "statement": "God is pictured as a shepherd who carries lambs in his arms.",
+      "answer": true,
+      "explain": "The mighty God is also gentle with the weak."
+    },
+    {
+      "id": "sb-35-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Where is the road for the Lord to be prepared?",
+      "options": [
+        "In the palace",
+        "In the desert",
+        "In the sky",
+        "On the sea"
+      ],
+      "answer": 1,
+      "explain": "Hills will go down and valleys will rise so that nothing blocks the way."
+    },
+    {
+      "id": "sb-35-04-e23",
+      "type": "fill_gap",
+      "text": "Grass withers and flowers fall, but the ___ of our God stands for ever.",
+      "options": [
+        "city",
+        "word",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "People who had lost everything needed something that lasts."
+    },
+    {
+      "id": "sb-35-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Comfort",
+          "right": "God's first word here"
+        },
+        {
+          "left": "Grass",
+          "right": "A picture of human life"
+        },
+        {
+          "left": "The valleys",
+          "right": "Will be lifted up"
+        },
+        {
+          "left": "The lambs",
+          "right": "Are carried by the shepherd"
+        }
+      ],
+      "explain": "God speaks kindly to hurting people."
+    },
+    {
+      "id": "sb-35-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Comfort my people",
+        "Prepare the way in the desert",
+        "God's word stands for ever",
+        "God carries his lambs"
+      ],
+      "explain": "Comfort begins with a word and ends in God's arms."
+    }
+  ],
+  "reflection": "Who needs a word of comfort from you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

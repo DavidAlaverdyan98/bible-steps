@@ -6,92 +6,88 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Five loaves and two fish",
-  "passageLabel": "Jesus feeds a great crowd, in the Gospel of John",
+  "title": "Cain and Abel",
+  "passageLabel": "The story of the first two brothers in Genesis",
   "passageRef": {
-    "book": "JHN",
-    "chapter": 6,
-    "verses": "1-14"
+    "book": "GEN",
+    "chapter": 4,
+    "verses": "1-16"
   },
-  "estMinutes": 4,
-  "summary": "A huge crowd comes to Jesus on a hillside by the Sea of Galilee, and there is no food for them. Andrew points out a boy who has five small barley loaves and two fish, and Jesus gives thanks and shares them out until everyone has eaten as much as they want. The pieces left over fill twelve baskets.",
+  "estMinutes": 3,
+  "summary": "Cain grows crops, and Abel keeps sheep. God accepts Abel's gift but not Cain's, and Cain grows angry. God warns him, but Cain kills his brother, and he must live far from home.",
   "exercises": [
     {
-      "id": "sb-2-03-e1",
-      "type": "multiple_choice",
-      "prompt": "Which disciple did Jesus ask where they could buy bread for the crowd?",
-      "options": [
-        "Philip",
-        "Peter",
-        "John",
-        "Thomas"
-      ],
-      "answer": 0,
-      "explain": "Jesus asked Philip, to test him, though Jesus already knew what he was going to do."
+      "id": "sb-2-03-e21",
+      "type": "true_false",
+      "statement": "God warned Cain before he hurt Abel.",
+      "answer": true,
+      "explain": "God told Cain that sin was waiting at the door and that he had to master it."
     },
     {
-      "id": "sb-2-03-e2",
+      "id": "sb-2-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Cain say when God asked where Abel was?",
+      "options": [
+        "That he was not his brother's keeper",
+        "That he was sorry",
+        "That Abel was with the sheep",
+        "That Abel was asleep"
+      ],
+      "answer": 0,
+      "explain": "Cain hid the truth, but God already knew what had happened."
+    },
+    {
+      "id": "sb-2-03-e23",
+      "type": "fill_gap",
+      "text": "Abel brought a gift from his ___.",
+      "options": [
+        "house",
+        "flock",
+        "field"
+      ],
+      "answer": 1,
+      "explain": "Abel was a shepherd and brought the best of what he had."
+    },
+    {
+      "id": "sb-2-03-e24",
       "type": "match_pairs",
-      "prompt": "Match each person with what they did.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Philip",
-          "right": "Said even a large sum would not buy enough bread"
+          "left": "Abel",
+          "right": "Kept sheep"
         },
         {
-          "left": "Andrew",
-          "right": "Pointed out a boy with loaves and fish"
+          "left": "Cain",
+          "right": "Worked the soil"
         },
         {
-          "left": "Jesus",
-          "right": "Gave thanks and shared out the food"
+          "left": "The warning",
+          "right": "Came before the crime"
+        },
+        {
+          "left": "The mark",
+          "right": "Protected Cain's life"
         }
       ],
-      "explain": "Philip counted the cost, Andrew noticed the little there was, and Jesus made it enough for everyone."
+      "explain": "God judged Cain's crime, yet he did not let others kill him."
     },
     {
-      "id": "sb-2-03-e3",
-      "type": "true_false",
-      "statement": "Jesus had the people sit down on the grass before the food was shared.",
-      "answer": true,
-      "explain": "There was plenty of grass there, and the people sat down, about five thousand men."
-    },
-    {
-      "id": "sb-2-03-e4",
-      "type": "multiple_choice",
-      "prompt": "What did Jesus do before sharing out the loaves?",
-      "options": [
-        "He gave thanks",
-        "He asked the crowd to pay",
-        "He sent the disciples to buy more",
-        "He waited until evening"
+      "id": "sb-2-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The brothers bring gifts",
+        "God warns Cain",
+        "Cain kills Abel",
+        "Cain goes away"
       ],
-      "answer": 0,
-      "explain": "Jesus took the loaves, gave thanks and handed them out to the people, and he did the same with the fish."
-    },
-    {
-      "id": "sb-2-03-e5",
-      "type": "fill_gap",
-      "text": "After everyone had eaten, the disciples gathered the leftovers and filled ___ baskets.",
-      "options": [
-        "twelve",
-        "two",
-        "five"
-      ],
-      "answer": 0,
-      "explain": "Jesus told them to gather the pieces so that nothing would be wasted, and they filled twelve baskets."
-    },
-    {
-      "id": "sb-2-03-e6",
-      "type": "true_false",
-      "statement": "When the people saw this sign, they said nothing and went home.",
-      "answer": false,
-      "explain": "The people said that Jesus must truly be the Prophet who was to come into the world."
+      "explain": "Cain had time to stop, but he did not listen."
     }
   ],
-  "reflection": "One boy's five loaves and two fish became enough for thousands. What small thing could you offer God today?",
+  "reflection": "What do you do when anger is waiting at your door?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
+    "author": "AI draft, to be checked by David",
     "reviewedBy": []
   }
 }

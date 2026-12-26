@@ -1,0 +1,93 @@
+{
+  "id": "sb-21-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 21,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Samson's last prayer",
+  "passageLabel": "The end of Samson in Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 16,
+    "verses": "23-30"
+  },
+  "estMinutes": 3,
+  "summary": "The Philistines hold a feast for their god and bring blind Samson out to laugh at him. He asks a boy to let him feel the pillars of the building. He prays to God for strength one last time, and the building falls.",
+  "exercises": [
+    {
+      "id": "sb-21-03-e21",
+      "type": "true_false",
+      "statement": "Samson prayed to God before he pushed the pillars.",
+      "answer": true,
+      "explain": "At his weakest moment he remembered where his strength came from."
+    },
+    {
+      "id": "sb-21-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Who led Samson by the hand?",
+      "options": [
+        "His father",
+        "Delilah",
+        "A soldier",
+        "A boy"
+      ],
+      "answer": 3,
+      "explain": "The strongest man now needed a child to guide him."
+    },
+    {
+      "id": "sb-21-03-e23",
+      "type": "fill_gap",
+      "text": "The Philistines were praising their god ___.",
+      "options": [
+        "Dagon",
+        "Baal",
+        "Zeus"
+      ],
+      "answer": 0,
+      "explain": "They believed that their god had given Samson into their hands."
+    },
+    {
+      "id": "sb-21-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The feast",
+          "right": "Was held for Dagon"
+        },
+        {
+          "left": "The pillars",
+          "right": "Held up the building"
+        },
+        {
+          "left": "Samson",
+          "right": "Asked God to remember him"
+        },
+        {
+          "left": "His family",
+          "right": "Came and buried him"
+        }
+      ],
+      "explain": "It is a sad ending, but Samson turned to God again."
+    },
+    {
+      "id": "sb-21-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Philistines hold a feast",
+        "Samson is brought out",
+        "He prays",
+        "The building falls"
+      ],
+      "explain": "Only his last prayer shows true strength: asking for God's help."
+    }
+  ],
+  "reflection": "When has weakness taught you to pray?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-32-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 32,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Shining on the mountain",
+  "passageLabel": "The transfiguration of Jesus in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 9,
+    "verses": "2-10"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus takes Peter, James and John up a high mountain. His clothes become dazzling white, and Moses and Elijah appear and talk with him. A voice from a cloud says: this is my beloved Son, listen to him.",
+  "exercises": [
+    {
+      "id": "sb-32-04-e21",
+      "type": "true_false",
+      "statement": "All twelve disciples went up the mountain with Jesus.",
+      "answer": false,
+      "explain": "He took only three of them."
+    },
+    {
+      "id": "sb-32-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Peter want to build?",
+      "options": [
+        "A boat",
+        "A tower",
+        "An altar",
+        "Three shelters"
+      ],
+      "answer": 3,
+      "explain": "He was frightened and did not know what to say."
+    },
+    {
+      "id": "sb-32-04-e23",
+      "type": "fill_gap",
+      "text": "The voice from the cloud said: ___ to him.",
+      "options": [
+        "run",
+        "sing",
+        "listen"
+      ],
+      "answer": 2,
+      "explain": "This is the message the disciples were to take with them."
+    },
+    {
+      "id": "sb-32-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Had received the law on a mountain"
+        },
+        {
+          "left": "Elijah",
+          "right": "Had heard a whisper on a mountain"
+        },
+        {
+          "left": "Peter",
+          "right": "Wanted to stay there"
+        },
+        {
+          "left": "The cloud",
+          "right": "Covered them"
+        }
+      ],
+      "explain": "Two great men of the old story stand beside Jesus."
+    },
+    {
+      "id": "sb-32-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus goes up with three disciples",
+        "His clothes shine",
+        "Moses and Elijah appear",
+        "A voice speaks from the cloud"
+      ],
+      "explain": "In the end the disciples saw only Jesus with them."
+    }
+  ],
+  "reflection": "What would help you to listen to Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-15-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 15,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Today, if you hear his voice",
+  "passageLabel": "A psalm of praise with a warning",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 95,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "The psalm begins with joy: come, let us sing to the Lord, for we are the sheep of his pasture. Then the tone suddenly changes. Today, do not harden your hearts as your ancestors did in the desert, who had seen God's works and still did not trust him.",
+  "exercises": [
+    {
+      "id": "db-15-03-e21",
+      "type": "true_false",
+      "statement": "The psalm joins an invitation to sing with a serious warning.",
+      "answer": true,
+      "explain": "Whoever worships God should also listen to him."
+    },
+    {
+      "id": "db-15-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What had the ancestors done at Meribah and Massah?",
+      "options": [
+        "They tested God",
+        "They planted trees",
+        "They built a temple",
+        "They won a battle"
+      ],
+      "answer": 0,
+      "explain": "They asked whether God was really with them, although he had freed them."
+    },
+    {
+      "id": "db-15-03-e23",
+      "type": "fill_gap",
+      "text": "Do not harden your ___.",
+      "options": [
+        "hands",
+        "voices",
+        "hearts"
+      ],
+      "answer": 2,
+      "explain": "Hearts become hard slowly, each time we do not listen."
+    },
+    {
+      "id": "db-15-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The rock",
+          "right": "God who saves"
+        },
+        {
+          "left": "The sheep",
+          "right": "The people under God's care"
+        },
+        {
+          "left": "The hard heart",
+          "right": "No longer listens"
+        },
+        {
+          "left": "Rest",
+          "right": "The goal they missed"
+        }
+      ],
+      "explain": "Rest means arriving at home with God."
+    },
+    {
+      "id": "db-15-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Let us sing to the Lord",
+        "He is a great king",
+        "We are his sheep",
+        "Do not harden your hearts"
+      ],
+      "explain": "The word today gives everyone a new chance."
+    }
+  ],
+  "reflection": "What is God saying to you today that you would rather not hear?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

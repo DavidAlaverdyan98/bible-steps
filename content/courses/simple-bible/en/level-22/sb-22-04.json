@@ -1,0 +1,93 @@
+{
+  "id": "sb-22-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 22,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The Good Samaritan",
+  "passageLabel": "The parable of the Good Samaritan in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 10,
+    "verses": "25-37"
+  },
+  "estMinutes": 3,
+  "summary": "A man is attacked by robbers and left half dead on the road. A priest and a Levite pass by on the other side. A Samaritan, whom people see as a stranger, stops, cares for his wounds and pays for his stay at an inn.",
+  "exercises": [
+    {
+      "id": "sb-22-04-e21",
+      "type": "true_false",
+      "statement": "A teacher of the law asked: who is my neighbour?",
+      "answer": true,
+      "explain": "Jesus answered with a story and turned the question around: who acted as a neighbour?"
+    },
+    {
+      "id": "sb-22-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Where did the Samaritan take the injured man?",
+      "options": [
+        "To the temple",
+        "To an inn",
+        "To the river",
+        "To his own country"
+      ],
+      "answer": 1,
+      "explain": "He looked after him there and paid the innkeeper."
+    },
+    {
+      "id": "sb-22-04-e23",
+      "type": "fill_gap",
+      "text": "The Samaritan poured oil and ___ on the wounds.",
+      "options": [
+        "milk",
+        "wine",
+        "water"
+      ],
+      "answer": 1,
+      "explain": "He used what he had with him."
+    },
+    {
+      "id": "sb-22-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The priest",
+          "right": "Passed by"
+        },
+        {
+          "left": "The Levite",
+          "right": "Also passed by"
+        },
+        {
+          "left": "The Samaritan",
+          "right": "Stopped to help"
+        },
+        {
+          "left": "The innkeeper",
+          "right": "Received two silver coins"
+        }
+      ],
+      "explain": "The one nobody expected was the one who showed mercy."
+    },
+    {
+      "id": "sb-22-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Robbers attack the man",
+        "Two men pass by",
+        "The Samaritan binds his wounds",
+        "He pays the innkeeper"
+      ],
+      "explain": "Boaz helped a stranger, and here a stranger is the one who helps."
+    }
+  ],
+  "reflection": "Whom do you tend to pass by?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-17-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 17,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "\"The Lord is with us\"",
+  "passageLabel": "The people refuse to enter the land, in Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 14,
+    "verses": "1-25"
+  },
+  "estMinutes": 3,
+  "summary": "The people weep all night and want to go back to Egypt. Joshua and Caleb beg them not to be afraid, because the Lord is with them. The people will not listen, and Moses asks God to forgive them.",
+  "exercises": [
+    {
+      "id": "sb-17-02-e21",
+      "type": "true_false",
+      "statement": "Moses prayed that God would forgive the people.",
+      "answer": true,
+      "explain": "He reminded God that he is slow to anger and full of love."
+    },
+    {
+      "id": "sb-17-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Who stood with Caleb?",
+      "options": [
+        "Joshua",
+        "Samson",
+        "Aaron's sons",
+        "Pharaoh"
+      ],
+      "answer": 0,
+      "explain": "Two men trusted when everyone else was afraid."
+    },
+    {
+      "id": "sb-17-02-e23",
+      "type": "fill_gap",
+      "text": "God forgave the people, but they had to stay longer in the ___.",
+      "options": [
+        "desert",
+        "city",
+        "sea"
+      ],
+      "answer": 0,
+      "explain": "God did not leave them, but their choice had a result."
+    },
+    {
+      "id": "sb-17-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The people",
+          "right": "Wanted to return to Egypt"
+        },
+        {
+          "left": "Joshua and Caleb",
+          "right": "Said: do not be afraid"
+        },
+        {
+          "left": "Moses",
+          "right": "Prayed for the people"
+        },
+        {
+          "left": "God",
+          "right": "Forgave them"
+        }
+      ],
+      "explain": "Moses held on to the words God had spoken on Mount Sinai."
+    },
+    {
+      "id": "sb-17-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people weep",
+        "They want a new leader",
+        "Joshua and Caleb speak",
+        "Moses prays for them"
+      ],
+      "explain": "Fear shouted louder than trust that day."
+    }
+  ],
+  "reflection": "Who helps you to trust when others are afraid?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

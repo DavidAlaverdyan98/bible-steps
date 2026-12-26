@@ -1,0 +1,94 @@
+{
+  "id": "db-40-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 40,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Nailed to the cross",
+  "passageLabel": "Paul on the victory of the cross in Colossians",
+  "passageRef": {
+    "book": "COL",
+    "chapter": 2,
+    "verses": "13-15"
+  },
+  "estMinutes": 4,
+  "summary": "Paul uses two pictures for the cross in one breath. It is like a bill with our debts that God has cancelled and nailed to the wood. And it is a victory procession in which the powers that seemed so strong are shown to be disarmed.",
+  "exercises": [
+    {
+      "id": "db-40-05-e21",
+      "type": "true_false",
+      "statement": "According to Paul, the bill of debt still has to be paid by us.",
+      "answer": false,
+      "explain": "God has taken it away and nailed it to the cross."
+    },
+    {
+      "id": "db-40-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What does Paul say of the powers and authorities?",
+      "options": [
+        "They rule for ever",
+        "They have been disarmed",
+        "They have become our friends",
+        "They never existed"
+      ],
+      "answer": 1,
+      "explain": "Rome used the cross to show its power. God turned the meaning around."
+    },
+    {
+      "id": "db-40-05-e23",
+      "type": "fill_gap",
+      "text": "God made you ___ together with Christ and forgave us all our sins.",
+      "options": [
+        "rich",
+        "alive",
+        "famous"
+      ],
+      "answer": 1,
+      "explain": "Forgiveness and new life belong together."
+    },
+    {
+      "id": "db-40-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The bill of debt",
+          "right": "Cancelled"
+        },
+        {
+          "left": "The nails",
+          "right": "Fixed our guilt to the cross"
+        },
+        {
+          "left": "The powers",
+          "right": "Lost their weapons"
+        },
+        {
+          "left": "The victory",
+          "right": "Won by one who was defeated"
+        }
+      ],
+      "explain": "Reconciliation, ransom, victory: no single picture says everything about the cross."
+    },
+    {
+      "id": "db-40-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the cross through this level.",
+      "items": [
+        "A serpent on a pole in the desert",
+        "God so loved the world",
+        "The curtain tears",
+        "The bill of debt is cancelled"
+      ],
+      "explain": "Each passage answers the question why the cross in its own way, and all speak of love."
+    }
+  ],
+  "reflection": "Which picture of the cross speaks to you most?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Christians explain the meaning of the cross with several biblical pictures. The lesson sets them side by side and does not play one off against another."
+  }
+}

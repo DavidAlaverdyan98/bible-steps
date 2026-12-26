@@ -1,0 +1,93 @@
+{
+  "id": "sb-41-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 41,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Building in spite of mockery",
+  "passageLabel": "Nehemiah and the enemies of the wall",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 4,
+    "verses": "1-23"
+  },
+  "estMinutes": 3,
+  "summary": "Enemies laugh at the builders and say that even a fox could break their wall. Then they threaten to attack. The people pray and set guards, and they go on building with one hand on the work and a weapon close by.",
+  "exercises": [
+    {
+      "id": "sb-41-03-e21",
+      "type": "true_false",
+      "statement": "The people stopped because their enemies laughed at them.",
+      "answer": false,
+      "explain": "They prayed and kept working from early morning until the stars came out."
+    },
+    {
+      "id": "sb-41-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Tobiah say could break the wall?",
+      "options": [
+        "A lion",
+        "The wind",
+        "A fox",
+        "A child"
+      ],
+      "answer": 2,
+      "explain": "Mockery can hurt, but it does not have to stop us."
+    },
+    {
+      "id": "sb-41-03-e23",
+      "type": "fill_gap",
+      "text": "Nehemiah told the people: remember the ___, who is great.",
+      "options": [
+        "king",
+        "Lord",
+        "wall"
+      ],
+      "answer": 1,
+      "explain": "Looking at God gave them new courage."
+    },
+    {
+      "id": "sb-41-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sanballat",
+          "right": "Was angry and mocked"
+        },
+        {
+          "left": "Nehemiah",
+          "right": "Prayed and set guards"
+        },
+        {
+          "left": "The builders",
+          "right": "Kept a weapon near"
+        },
+        {
+          "left": "The trumpet",
+          "right": "Called everyone together"
+        }
+      ],
+      "explain": "Prayer and careful work belonged together."
+    },
+    {
+      "id": "sb-41-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The enemies laugh",
+        "They plan to attack",
+        "The people pray and set guards",
+        "The building goes on"
+      ],
+      "explain": "Each family built its own part, and it became one wall."
+    }
+  ],
+  "reflection": "What helps you to go on when others laugh at you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

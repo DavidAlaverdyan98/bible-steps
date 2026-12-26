@@ -1,0 +1,93 @@
+{
+  "id": "sb-43-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 43,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Betrayed with a kiss",
+  "passageLabel": "The arrest of Jesus in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 26,
+    "verses": "47-56"
+  },
+  "estMinutes": 3,
+  "summary": "Judas comes with a crowd carrying swords and clubs, and shows them Jesus with a kiss. One of the disciples draws a sword, but Jesus tells him to put it away. Then all the disciples leave him and run.",
+  "exercises": [
+    {
+      "id": "sb-43-05-e21",
+      "type": "true_false",
+      "statement": "Jesus called on his friends to fight for him.",
+      "answer": false,
+      "explain": "He told them to put the sword away and went with the crowd."
+    },
+    {
+      "id": "sb-43-05-e22",
+      "type": "multiple_choice",
+      "prompt": "How did Judas show who Jesus was?",
+      "options": [
+        "With a letter",
+        "With a shout",
+        "With a kiss",
+        "With a lamp"
+      ],
+      "answer": 2,
+      "explain": "A sign of friendship became a sign of betrayal."
+    },
+    {
+      "id": "sb-43-05-e23",
+      "type": "fill_gap",
+      "text": "All who take the sword will die by the ___.",
+      "options": [
+        "river",
+        "road",
+        "sword"
+      ],
+      "answer": 2,
+      "explain": "Jesus did not answer violence with violence."
+    },
+    {
+      "id": "sb-43-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Judas",
+          "right": "Gave the sign"
+        },
+        {
+          "left": "The crowd",
+          "right": "Came with swords and clubs"
+        },
+        {
+          "left": "One disciple",
+          "right": "Drew a sword"
+        },
+        {
+          "left": "All the disciples",
+          "right": "Ran away"
+        }
+      ],
+      "explain": "Jesus even called Judas a friend."
+    },
+    {
+      "id": "sb-43-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Judas comes with a crowd",
+        "He kisses Jesus",
+        "A disciple draws a sword",
+        "The disciples run away"
+      ],
+      "explain": "He was left alone, but he did not stop loving them."
+    }
+  ],
+  "reflection": "How do you respond when someone breaks your trust?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

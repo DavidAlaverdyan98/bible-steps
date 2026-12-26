@@ -1,0 +1,93 @@
+{
+  "id": "db-25-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 25,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The best seat",
+  "passageLabel": "James warns against favouritism",
+  "passageRef": {
+    "book": "JAS",
+    "chapter": 2,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "James pictures two visitors in the assembly: one with a gold ring and fine clothes, the other poor and dirty. The rich man gets the best seat, and the poor man may stand. James says that this contradicts faith in Christ, because God has chosen the poor of this world to be rich in faith.",
+  "exercises": [
+    {
+      "id": "db-25-05-e21",
+      "type": "true_false",
+      "statement": "For James favouritism is a sin and not merely bad manners.",
+      "answer": true,
+      "explain": "It breaks the royal law of love."
+    },
+    {
+      "id": "db-25-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What does James call the royal law?",
+      "options": [
+        "Love your neighbour as yourself",
+        "Keep silent",
+        "Honour the rich",
+        "Pay your taxes"
+      ],
+      "answer": 0,
+      "explain": "It is the word from Leviticus that Jesus also quoted."
+    },
+    {
+      "id": "db-25-05-e23",
+      "type": "fill_gap",
+      "text": "God has chosen the poor to be rich in ___.",
+      "options": [
+        "gold",
+        "faith",
+        "power"
+      ],
+      "answer": 1,
+      "explain": "God's eyes measure in a different way."
+    },
+    {
+      "id": "db-25-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The gold ring",
+          "right": "Impresses people"
+        },
+        {
+          "left": "The dirty clothes",
+          "right": "Lead to contempt"
+        },
+        {
+          "left": "The best seat",
+          "right": "Shows our hidden values"
+        },
+        {
+          "left": "The royal law",
+          "right": "Love for the neighbour"
+        }
+      ],
+      "explain": "A seating plan can reveal the state of a heart."
+    },
+    {
+      "id": "db-25-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Do not show favouritism",
+        "Two people enter the assembly",
+        "God has chosen the poor",
+        "Keep the royal law"
+      ],
+      "explain": "Justice begins with who may sit next to me."
+    }
+  ],
+  "reflection": "To whom do you find it hard to offer the best seat?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

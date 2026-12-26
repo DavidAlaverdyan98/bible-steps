@@ -1,0 +1,93 @@
+{
+  "id": "db-7-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 7,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "A better country",
+  "passageLabel": "The letter to the Hebrews remembers Abraham and Sarah",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 11,
+    "verses": "8-19"
+  },
+  "estMinutes": 4,
+  "summary": "The letter to the Hebrews looks back at Abraham, Sarah and Isaac. They lived in tents and died without holding all that was promised, but they greeted it from afar. Abraham trusted that God could even raise the dead.",
+  "exercises": [
+    {
+      "id": "db-7-04-e21",
+      "type": "true_false",
+      "statement": "Abraham and Sarah saw every promise fulfilled in their lifetime.",
+      "answer": false,
+      "explain": "They died in faith and saw the promises only from a distance."
+    },
+    {
+      "id": "db-7-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What were they looking for, according to Hebrews?",
+      "options": [
+        "The way back home",
+        "A larger tent",
+        "A better, heavenly country",
+        "A new king"
+      ],
+      "answer": 2,
+      "explain": "They could have gone back, but they looked forward."
+    },
+    {
+      "id": "db-7-04-e23",
+      "type": "fill_gap",
+      "text": "God is not ashamed to be called their ___.",
+      "options": [
+        "guest",
+        "servant",
+        "God"
+      ],
+      "answer": 2,
+      "explain": "Those who trust him are his joy."
+    },
+    {
+      "id": "db-7-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sarah",
+          "right": "Received strength in old age"
+        },
+        {
+          "left": "The tent",
+          "right": "Life on the way"
+        },
+        {
+          "left": "The city",
+          "right": "Prepared by God"
+        },
+        {
+          "left": "Isaac",
+          "right": "Received back like one from the dead"
+        }
+      ],
+      "explain": "Hebrews reads the test on the mountain as a hint of the resurrection."
+    },
+    {
+      "id": "db-7-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Sarah receives a child",
+        "They die in faith",
+        "They seek a heavenly country",
+        "Abraham offers up Isaac"
+      ],
+      "explain": "Faith here means going on although the end cannot yet be seen."
+    }
+  ],
+  "reflection": "Which promise do you greet only from afar today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-14-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 14,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Five loaves and two fish",
+  "passageLabel": "Jesus feeds the crowd in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 6,
+    "verses": "1-15"
+  },
+  "estMinutes": 3,
+  "summary": "A huge crowd follows Jesus, and there is nothing to eat. A boy has five small loaves and two fish. Jesus gives thanks and shares them, and everyone eats until they are full.",
+  "exercises": [
+    {
+      "id": "sb-14-03-e21",
+      "type": "true_false",
+      "statement": "There was just enough food, and nothing was left.",
+      "answer": false,
+      "explain": "Twelve baskets were filled with the pieces that were left over."
+    },
+    {
+      "id": "sb-14-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Who told Jesus about the boy with the bread?",
+      "options": [
+        "Judas",
+        "Nicodemus",
+        "Nathanael",
+        "Andrew"
+      ],
+      "answer": 3,
+      "explain": "Andrew also wondered what so little could do for so many."
+    },
+    {
+      "id": "sb-14-03-e23",
+      "type": "fill_gap",
+      "text": "About ___ thousand men were there.",
+      "options": [
+        "ten",
+        "five",
+        "two"
+      ],
+      "answer": 1,
+      "explain": "Women and children were there too, so the crowd was even larger."
+    },
+    {
+      "id": "sb-14-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The boy",
+          "right": "Gave his small meal"
+        },
+        {
+          "left": "Philip",
+          "right": "Counted what it would cost"
+        },
+        {
+          "left": "Jesus",
+          "right": "Gave thanks and shared"
+        },
+        {
+          "left": "The disciples",
+          "right": "Gathered what was left"
+        }
+      ],
+      "explain": "A small gift in the hands of Jesus became enough for all."
+    },
+    {
+      "id": "sb-14-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The crowd comes to Jesus",
+        "Andrew brings the boy's food",
+        "Jesus gives thanks",
+        "Twelve baskets are filled"
+      ],
+      "explain": "As in the desert, hungry people were fed far from any market."
+    }
+  ],
+  "reflection": "What small thing do you have that you could share?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

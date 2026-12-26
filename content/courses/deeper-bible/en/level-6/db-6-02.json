@@ -1,0 +1,93 @@
+{
+  "id": "db-6-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 6,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Counting the stars",
+  "passageLabel": "God's covenant with Abram in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 15,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "Abram asks honest questions because he still has no child. God shows him the stars, and Abram believes, and this is counted to him as righteousness. Then God makes a covenant in which only he passes between the pieces, so he takes the promise upon himself.",
+  "exercises": [
+    {
+      "id": "db-6-02-e21",
+      "type": "true_false",
+      "statement": "Abram asked God questions before and after he believed.",
+      "answer": true,
+      "explain": "Faith and questions can live in the same heart."
+    },
+    {
+      "id": "db-6-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What passed between the pieces of the sacrifice?",
+      "options": [
+        "Abram and his servant",
+        "An angel with a sword",
+        "A smoking oven and a burning torch",
+        "A flock of birds"
+      ],
+      "answer": 2,
+      "explain": "In ancient treaties the partners walked through together. Here only the sign of God passes through."
+    },
+    {
+      "id": "db-6-02-e23",
+      "type": "fill_gap",
+      "text": "Abram believed the Lord, and it was counted to him as ___.",
+      "options": [
+        "wages",
+        "luck",
+        "righteousness"
+      ],
+      "answer": 2,
+      "explain": "This sentence will be quoted several times in the New Testament."
+    },
+    {
+      "id": "db-6-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The stars",
+          "right": "The number of descendants"
+        },
+        {
+          "left": "The covenant",
+          "right": "God's solemn promise"
+        },
+        {
+          "left": "The deep sleep",
+          "right": "Abram can only receive"
+        },
+        {
+          "left": "The foreign land",
+          "right": "God foretells slavery and freedom"
+        }
+      ],
+      "explain": "Abram does nothing while God makes the covenant."
+    },
+    {
+      "id": "db-6-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks to Abram in a vision",
+        "Abram looks at the stars",
+        "He believes",
+        "God makes a covenant with him"
+      ],
+      "explain": "The covenant rests on God's faithfulness and not on Abram's strength."
+    }
+  ],
+  "reflection": "Which honest question would you like to put to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

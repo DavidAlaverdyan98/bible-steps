@@ -1,0 +1,94 @@
+{
+  "id": "db-38-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 38,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Do you want to be made well?",
+  "passageLabel": "Jesus at the pool of Bethesda",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 5,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "By a pool in Jerusalem lies a man who has been ill for thirty-eight years. Jesus asks a surprising question: do you want to be made well? The man answers with his loneliness, for no one helps him, and Jesus says only: get up, take your mat and walk.",
+  "exercises": [
+    {
+      "id": "db-38-05-e21",
+      "type": "true_false",
+      "statement": "The man had no one to help him into the water.",
+      "answer": true,
+      "explain": "Jesus saw the man whom the others had overlooked."
+    },
+    {
+      "id": "db-38-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did the healing cause a dispute?",
+      "options": [
+        "The man was a foreigner",
+        "The pool was private",
+        "It was the Sabbath",
+        "Jesus had asked for money"
+      ],
+      "answer": 2,
+      "explain": "Some saw the mat being carried but not the man who could walk."
+    },
+    {
+      "id": "db-38-05-e23",
+      "type": "fill_gap",
+      "text": "Get up, take your ___ and walk.",
+      "options": [
+        "bread",
+        "stick",
+        "mat"
+      ],
+      "answer": 2,
+      "explain": "What had carried him he now carries himself."
+    },
+    {
+      "id": "db-38-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The pool",
+          "right": "The hope of many sick people"
+        },
+        {
+          "left": "The man",
+          "right": "Had no one to help him"
+        },
+        {
+          "left": "Jesus",
+          "right": "Asks and heals"
+        },
+        {
+          "left": "The Sabbath",
+          "right": "Is kept in a new way"
+        }
+      ],
+      "explain": "The man did not even know who had healed him."
+    },
+    {
+      "id": "db-38-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus sees the man lying there",
+        "He asks him a question",
+        "The man gets up and walks",
+        "Some object because of the Sabbath"
+      ],
+      "explain": "The signs of the kingdom often begin with a question from Jesus."
+    }
+  ],
+  "reflection": "What would you answer if Jesus asked you: do you want to be made well?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The line about an angel stirring the water is missing in the oldest manuscripts, and so the lesson does not mention it. Physical healing is not presented as a promise for every sick person."
+  }
+}

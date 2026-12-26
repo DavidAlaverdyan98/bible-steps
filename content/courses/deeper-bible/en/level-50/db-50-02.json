@@ -1,0 +1,93 @@
+{
+  "id": "db-50-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 50,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The river from the temple",
+  "passageLabel": "Ezekiel sees living water",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 47,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "In a vision Ezekiel sees water trickling from under the temple door. After every thousand cubits it is deeper: up to the ankles, the knees, the waist, until it is a river that no one can cross on foot. Where it flows, the Dead Sea becomes fresh and trees bear fruit every month.",
+  "exercises": [
+    {
+      "id": "db-50-02-e21",
+      "type": "true_false",
+      "statement": "The river becomes deeper although no other stream is mentioned.",
+      "answer": true,
+      "explain": "What comes from God grows as it flows."
+    },
+    {
+      "id": "db-50-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What are the leaves of the trees for?",
+      "options": [
+        "Writing",
+        "Clothing",
+        "Fire",
+        "Healing"
+      ],
+      "answer": 3,
+      "explain": "The last chapter of the Bible will take up this picture again."
+    },
+    {
+      "id": "db-50-02-e23",
+      "type": "fill_gap",
+      "text": "Everything will ___ where the river goes.",
+      "options": [
+        "live",
+        "sleep",
+        "stop"
+      ],
+      "answer": 0,
+      "explain": "Even in the Dead Sea there will be fishermen."
+    },
+    {
+      "id": "db-50-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The ankles",
+          "right": "The first measurement"
+        },
+        {
+          "left": "The river",
+          "right": "Cannot be crossed any more"
+        },
+        {
+          "left": "The salt sea",
+          "right": "Becomes fresh"
+        },
+        {
+          "left": "The trees",
+          "right": "Bear fruit every month"
+        }
+      ],
+      "explain": "The temple gives life to the desert and does not keep it for itself."
+    },
+    {
+      "id": "db-50-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Water comes from under the door",
+        "It reaches the ankles",
+        "It reaches the waist",
+        "It becomes a river"
+      ],
+      "explain": "Ezekiel wrote this in exile, when the real temple lay in ruins."
+    }
+  ],
+  "reflection": "How deep do you stand in this river: ankles, knees or waist?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

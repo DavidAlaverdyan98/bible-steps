@@ -1,0 +1,93 @@
+{
+  "id": "db-17-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 17,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Mighty hero in hiding",
+  "passageLabel": "God calls Gideon in Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 6,
+    "verses": "11-24"
+  },
+  "estMinutes": 4,
+  "summary": "Gideon threshes wheat in a winepress, hidden from his enemies. The angel greets him as a mighty hero, and Gideon answers with a bitter question: if the Lord is with us, why has all this happened? God does not scold him but sends him with the words: I will be with you.",
+  "exercises": [
+    {
+      "id": "db-17-02-e21",
+      "type": "true_false",
+      "statement": "God was angry because Gideon asked a hard question.",
+      "answer": false,
+      "explain": "He looked at him and gave him a task."
+    },
+    {
+      "id": "db-17-02-e22",
+      "type": "multiple_choice",
+      "prompt": "How did Gideon describe himself?",
+      "options": [
+        "The strongest in his tribe",
+        "The least in the weakest family",
+        "A son of a king",
+        "A trained soldier"
+      ],
+      "answer": 1,
+      "explain": "Moses too said, who am I, and received the same answer."
+    },
+    {
+      "id": "db-17-02-e23",
+      "type": "fill_gap",
+      "text": "Gideon called the altar: the Lord is ___.",
+      "options": [
+        "anger",
+        "far",
+        "peace"
+      ],
+      "answer": 2,
+      "explain": "The man who had been afraid gave God a new name."
+    },
+    {
+      "id": "db-17-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The winepress",
+          "right": "A hiding place"
+        },
+        {
+          "left": "Mighty hero",
+          "right": "What God sees in him"
+        },
+        {
+          "left": "Why?",
+          "right": "Gideon's honest question"
+        },
+        {
+          "left": "I will be with you",
+          "right": "God's answer"
+        }
+      ],
+      "explain": "God speaks to the person Gideon will become."
+    },
+    {
+      "id": "db-17-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gideon threshes in secret",
+        "The angel greets him",
+        "Gideon asks why",
+        "Gideon builds an altar"
+      ],
+      "explain": "Grace often begins in a hiding place."
+    }
+  ],
+  "reflection": "What name would God call you by, though you hide?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

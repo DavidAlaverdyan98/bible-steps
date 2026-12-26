@@ -1,0 +1,93 @@
+{
+  "id": "db-21-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 21,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Now my eye sees you",
+  "passageLabel": "The end of the book of Job",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 42,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Job says that before he had only heard of God, but now he has seen him. God rebukes the friends, because they spoke wrongly of him, while Job's honest struggle was closer to the truth. Job prays for his friends, and his life is given back to him in abundance.",
+  "exercises": [
+    {
+      "id": "db-21-03-e21",
+      "type": "true_false",
+      "statement": "God praised the friends because they had defended him.",
+      "answer": false,
+      "explain": "He was angry with them, because their neat explanations were not true."
+    },
+    {
+      "id": "db-21-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Job do for the friends who had hurt him?",
+      "options": [
+        "He prayed for them",
+        "He drove them away",
+        "He argued further",
+        "He forgot them"
+      ],
+      "answer": 0,
+      "explain": "His restoration comes while he is praying for others."
+    },
+    {
+      "id": "db-21-03-e23",
+      "type": "fill_gap",
+      "text": "I had heard of you by the hearing of the ear, but now my ___ sees you.",
+      "options": [
+        "hand",
+        "eye",
+        "friend"
+      ],
+      "answer": 1,
+      "explain": "Job received not an answer but an encounter."
+    },
+    {
+      "id": "db-21-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The three friends",
+          "right": "Explained too much"
+        },
+        {
+          "left": "Job",
+          "right": "Spoke honestly to God"
+        },
+        {
+          "left": "The offering",
+          "right": "For the friends"
+        },
+        {
+          "left": "The new daughters",
+          "right": "Received an inheritance too"
+        }
+      ],
+      "explain": "Honest complaint is more precious to God than pious phrases."
+    },
+    {
+      "id": "db-21-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job answers God",
+        "God rebukes the friends",
+        "Job prays for them",
+        "God restores him"
+      ],
+      "explain": "The book still leaves questions open, but Job does not stand alone any more."
+    }
+  ],
+  "reflection": "To whom would you rather listen in sorrow: someone who explains or someone who stays?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

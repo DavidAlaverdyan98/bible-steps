@@ -1,0 +1,93 @@
+{
+  "id": "sb-20-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 20,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A child in the middle",
+  "passageLabel": "The disciples argue about greatness in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 9,
+    "verses": "33-37"
+  },
+  "estMinutes": 3,
+  "summary": "On the road the disciples argue about which of them is the greatest. Jesus says that whoever wants to be first must be the servant of all. He takes a child in his arms and says that whoever welcomes such a child welcomes him.",
+  "exercises": [
+    {
+      "id": "sb-20-05-e21",
+      "type": "true_false",
+      "statement": "The disciples were silent when Jesus asked what they had argued about.",
+      "answer": true,
+      "explain": "They were ashamed, because the question of who was greatest did not fit his way."
+    },
+    {
+      "id": "sb-20-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Whom did Jesus place in the middle?",
+      "options": [
+        "A rich man",
+        "A soldier",
+        "A priest",
+        "A child"
+      ],
+      "answer": 3,
+      "explain": "A child had no power, and Jesus gave the child his full attention."
+    },
+    {
+      "id": "sb-20-05-e23",
+      "type": "fill_gap",
+      "text": "Whoever wants to be first must be the ___ of all.",
+      "options": [
+        "servant",
+        "judge",
+        "ruler"
+      ],
+      "answer": 0,
+      "explain": "Jesus turns our idea of greatness upside down."
+    },
+    {
+      "id": "sb-20-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The disciples",
+          "right": "Argued on the way"
+        },
+        {
+          "left": "Jesus",
+          "right": "Hugged a child"
+        },
+        {
+          "left": "The first",
+          "right": "Must serve"
+        },
+        {
+          "left": "Welcoming a child",
+          "right": "Means welcoming Jesus"
+        }
+      ],
+      "explain": "Gideon was the least in his family, and Jesus puts the small in the centre."
+    },
+    {
+      "id": "sb-20-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The disciples argue",
+        "Jesus asks them about it",
+        "He speaks of serving",
+        "He takes a child in his arms"
+      ],
+      "explain": "He taught first with words and then with a picture they could not forget."
+    }
+  ],
+  "reflection": "Whom could you serve today without being noticed?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

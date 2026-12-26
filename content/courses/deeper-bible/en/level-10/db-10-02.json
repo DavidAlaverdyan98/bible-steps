@@ -1,0 +1,93 @@
+{
+  "id": "db-10-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 10,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The blood of the covenant",
+  "passageLabel": "The covenant is sealed at Sinai",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 24,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Moses reads the words of the covenant, and the people answer with one voice. Half of the blood is thrown on the altar and half on the people, so both sides are bound together. Then the elders see God and, astonishingly, they eat and drink in his presence.",
+  "exercises": [
+    {
+      "id": "db-10-02-e21",
+      "type": "true_false",
+      "statement": "The covenant ends with a meal in God's presence.",
+      "answer": true,
+      "explain": "The goal of the covenant is fellowship and not fear."
+    },
+    {
+      "id": "db-10-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Moses do with the blood?",
+      "options": [
+        "He poured it into the river",
+        "He put half on the altar and half on the people",
+        "He kept it in the ark",
+        "He gave it to Aaron"
+      ],
+      "answer": 1,
+      "explain": "One blood joined God and people in one bond."
+    },
+    {
+      "id": "db-10-02-e23",
+      "type": "fill_gap",
+      "text": "All that the Lord has spoken we will ___.",
+      "options": [
+        "sell",
+        "forget",
+        "do"
+      ],
+      "answer": 2,
+      "explain": "The people promise it sincerely, but they will soon fail."
+    },
+    {
+      "id": "db-10-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The book of the covenant",
+          "right": "Read aloud to all"
+        },
+        {
+          "left": "Twelve pillars",
+          "right": "The twelve tribes"
+        },
+        {
+          "left": "The blood",
+          "right": "Binds both sides"
+        },
+        {
+          "left": "The meal",
+          "right": "Peace with God"
+        }
+      ],
+      "explain": "At his last supper Jesus speaks of the blood of the covenant and gives a meal."
+    },
+    {
+      "id": "db-10-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses writes down God's words",
+        "He builds an altar",
+        "He reads the book to the people",
+        "The elders eat and drink before God"
+      ],
+      "explain": "Word, blood and meal belong together here."
+    }
+  ],
+  "reflection": "What does it mean to you to be bound to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

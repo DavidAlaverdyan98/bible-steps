@@ -1,0 +1,93 @@
+{
+  "id": "sb-32-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 32,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A gentle whisper",
+  "passageLabel": "God speaks to Elijah on Mount Horeb",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 19,
+    "verses": "9-18"
+  },
+  "estMinutes": 3,
+  "summary": "Elijah spends the night in a cave on God's mountain. A great wind comes, then an earthquake, then a fire, but the Lord is not in them. After the fire there is a quiet whisper, and Elijah covers his face and listens.",
+  "exercises": [
+    {
+      "id": "sb-32-03-e21",
+      "type": "true_false",
+      "statement": "God spoke to Elijah from the great wind.",
+      "answer": false,
+      "explain": "The Lord was not in the wind, the earthquake or the fire. He came in a whisper."
+    },
+    {
+      "id": "sb-32-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did God ask Elijah?",
+      "options": [
+        "Why are you late?",
+        "Where is your staff?",
+        "Who sent you?",
+        "What are you doing here?"
+      ],
+      "answer": 3,
+      "explain": "God asked him twice and let him speak about his pain."
+    },
+    {
+      "id": "sb-32-03-e23",
+      "type": "fill_gap",
+      "text": "God told Elijah that ___ thousand in Israel had not bowed to Baal.",
+      "options": [
+        "forty",
+        "two",
+        "seven"
+      ],
+      "answer": 2,
+      "explain": "Elijah thought he was the only one left, but he was not alone."
+    },
+    {
+      "id": "sb-32-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The wind",
+          "right": "Broke the rocks"
+        },
+        {
+          "left": "The earthquake",
+          "right": "Came after the wind"
+        },
+        {
+          "left": "The fire",
+          "right": "Came after the earthquake"
+        },
+        {
+          "left": "The whisper",
+          "right": "Made Elijah cover his face"
+        }
+      ],
+      "explain": "God can be great in power and also very near and quiet."
+    },
+    {
+      "id": "sb-32-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The wind",
+        "The earthquake",
+        "The fire",
+        "The quiet whisper"
+      ],
+      "explain": "On Carmel God answered with fire, and here he came in silence."
+    }
+  ],
+  "reflection": "Where can you find quiet to listen this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

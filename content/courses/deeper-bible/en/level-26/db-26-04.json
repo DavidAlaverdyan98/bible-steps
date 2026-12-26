@@ -1,0 +1,93 @@
+{
+  "id": "db-26-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 26,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "While we were still sinners",
+  "passageLabel": "Paul speaks of God's love in Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 5,
+    "verses": "6-11"
+  },
+  "estMinutes": 4,
+  "summary": "Hardly anyone would die for a good person, says Paul, and God's love goes much further. Christ died for us while we were still weak, still sinners, even enemies. So God's love does not wait until we have become better.",
+  "exercises": [
+    {
+      "id": "db-26-04-e21",
+      "type": "true_false",
+      "statement": "Paul says that Christ died for us after we had improved ourselves.",
+      "answer": false,
+      "explain": "He died for us while we were still sinners."
+    },
+    {
+      "id": "db-26-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What are we now, since we have been reconciled?",
+      "options": [
+        "We are guests for a while",
+        "We are servants without pay",
+        "We are judges of others",
+        "We have peace and will be saved by his life"
+      ],
+      "answer": 3,
+      "explain": "If God did this for enemies, how much more will he keep his friends."
+    },
+    {
+      "id": "db-26-04-e23",
+      "type": "fill_gap",
+      "text": "God shows his ___ for us in that Christ died for us.",
+      "options": [
+        "love",
+        "need",
+        "anger"
+      ],
+      "answer": 0,
+      "explain": "The cross is the proof, and not our feelings."
+    },
+    {
+      "id": "db-26-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Weak",
+          "right": "We could not help ourselves"
+        },
+        {
+          "left": "Sinners",
+          "right": "We had missed the way"
+        },
+        {
+          "left": "Enemies",
+          "right": "We stood against God"
+        },
+        {
+          "left": "Reconciled",
+          "right": "We now have peace"
+        }
+      ],
+      "explain": "Three dark words, and God's love answers all of them."
+    },
+    {
+      "id": "db-26-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "We were still weak",
+        "Christ died for sinners",
+        "We are justified by his blood",
+        "We rejoice in God"
+      ],
+      "explain": "Hosea paid with silver. God paid with himself."
+    }
+  ],
+  "reflection": "What part of you do you think must first improve before God can love you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

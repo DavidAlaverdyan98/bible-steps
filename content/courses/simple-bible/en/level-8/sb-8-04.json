@@ -1,0 +1,93 @@
+{
+  "id": "sb-8-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 8,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The father who ran",
+  "passageLabel": "The lost son comes home, in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 15,
+    "verses": "11-24"
+  },
+  "estMinutes": 3,
+  "summary": "A younger son takes his share of the money, leaves home and wastes it all. When he is hungry and alone, he decides to go back and ask to be a servant. His father sees him from far away, runs to him and celebrates.",
+  "exercises": [
+    {
+      "id": "sb-8-04-e21",
+      "type": "true_false",
+      "statement": "The father ran to his son while he was still far away.",
+      "answer": true,
+      "explain": "Esau ran to Jacob, and this father ran to his son. Love did not wait for a perfect speech."
+    },
+    {
+      "id": "sb-8-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What work did the son do when his money was gone?",
+      "options": [
+        "He fed pigs",
+        "He caught fish",
+        "He taught children",
+        "He built houses"
+      ],
+      "answer": 0,
+      "explain": "He was so hungry that he wanted to eat the pigs' food."
+    },
+    {
+      "id": "sb-8-04-e23",
+      "type": "fill_gap",
+      "text": "The father said that his son had been lost and was ___.",
+      "options": [
+        "poor",
+        "tired",
+        "found"
+      ],
+      "answer": 2,
+      "explain": "The joy was as great as if someone had come back to life."
+    },
+    {
+      "id": "sb-8-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The robe",
+          "right": "The best one in the house"
+        },
+        {
+          "left": "The ring",
+          "right": "Put on his hand"
+        },
+        {
+          "left": "The sandals",
+          "right": "Put on his feet"
+        },
+        {
+          "left": "The feast",
+          "right": "Joy at his return"
+        }
+      ],
+      "explain": "The son asked to be a servant, but the father received him as a son."
+    },
+    {
+      "id": "sb-8-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The son leaves home",
+        "He spends all his money",
+        "He decides to go back",
+        "The father runs to meet him"
+      ],
+      "explain": "Jesus told this story to show how God welcomes those who return."
+    }
+  ],
+  "reflection": "What does it mean for you to come home to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

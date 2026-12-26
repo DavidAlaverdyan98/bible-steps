@@ -1,0 +1,93 @@
+{
+  "id": "sb-30-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 30,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Jesus reads in Nazareth",
+  "passageLabel": "Jesus in the synagogue of Nazareth in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 4,
+    "verses": "16-30"
+  },
+  "estMinutes": 3,
+  "summary": "In his home town Jesus reads from the prophet Isaiah about good news for the poor and freedom for prisoners. He says that these words have come true today. At first people are amazed, but then they grow angry and drive him out of the town.",
+  "exercises": [
+    {
+      "id": "sb-30-05-e21",
+      "type": "true_false",
+      "statement": "The people of Nazareth stayed proud of Jesus until the end.",
+      "answer": false,
+      "explain": "They became furious when he said that God had also helped foreigners."
+    },
+    {
+      "id": "sb-30-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Which prophet did Jesus read from?",
+      "options": [
+        "Moses",
+        "Jonah",
+        "Samuel",
+        "Isaiah"
+      ],
+      "answer": 3,
+      "explain": "He found the place that speaks of someone sent by God's Spirit."
+    },
+    {
+      "id": "sb-30-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus said: ___ this Scripture has come true.",
+      "options": [
+        "tomorrow",
+        "today",
+        "long ago"
+      ],
+      "answer": 1,
+      "explain": "Old words became present as people were listening."
+    },
+    {
+      "id": "sb-30-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The poor",
+          "right": "Hear good news"
+        },
+        {
+          "left": "The blind",
+          "right": "Receive their sight"
+        },
+        {
+          "left": "Nazareth",
+          "right": "The home town of Jesus"
+        },
+        {
+          "left": "Elijah and Elisha",
+          "right": "Helped foreigners"
+        }
+      ],
+      "explain": "Solomon had prayed for foreigners, and Jesus reminded Nazareth of God's care for them."
+    },
+    {
+      "id": "sb-30-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus stands up to read",
+        "He sits down and speaks",
+        "The people grow angry",
+        "He walks through the crowd and leaves"
+      ],
+      "explain": "The best-known guest was not welcome at home."
+    }
+  ],
+  "reflection": "Which words from Isaiah do you need to hear today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

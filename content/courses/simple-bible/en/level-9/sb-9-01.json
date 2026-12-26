@@ -1,0 +1,93 @@
+{
+  "id": "sb-9-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 9,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Joseph the dreamer",
+  "passageLabel": "Joseph's coat and dreams in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 37,
+    "verses": "1-11"
+  },
+  "estMinutes": 3,
+  "summary": "Jacob loves Joseph more than his other sons and gives him a beautiful coat. Joseph dreams that his family bows down to him, and he tells them about it. His brothers begin to hate him.",
+  "exercises": [
+    {
+      "id": "sb-9-01-e21",
+      "type": "true_false",
+      "statement": "Joseph told his dreams to his brothers.",
+      "answer": true,
+      "explain": "They already envied him, and the dreams made them even angrier."
+    },
+    {
+      "id": "sb-9-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What bowed down in Joseph's second dream?",
+      "options": [
+        "The sun, the moon and eleven stars",
+        "Trees and flowers",
+        "Sheep and goats",
+        "Mountains and rivers"
+      ],
+      "answer": 0,
+      "explain": "His father understood that the dream was about the whole family."
+    },
+    {
+      "id": "sb-9-01-e23",
+      "type": "fill_gap",
+      "text": "In the first dream, the brothers' ___ of grain bowed down to Joseph's.",
+      "options": [
+        "baskets",
+        "bundles",
+        "bags"
+      ],
+      "answer": 1,
+      "explain": "They were tying up grain in the field in this dream."
+    },
+    {
+      "id": "sb-9-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jacob",
+          "right": "Gave Joseph a special coat"
+        },
+        {
+          "left": "Joseph",
+          "right": "Told his dreams"
+        },
+        {
+          "left": "The brothers",
+          "right": "Were full of envy"
+        },
+        {
+          "left": "The eleven stars",
+          "right": "Reminded them of eleven brothers"
+        }
+      ],
+      "explain": "Favourites in a family caused pain, as in Jacob's own youth."
+    },
+    {
+      "id": "sb-9-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph receives the coat",
+        "The brothers grow jealous",
+        "Joseph tells his first dream",
+        "Joseph tells his second dream"
+      ],
+      "explain": "Step by step the distance between the brothers grew."
+    }
+  ],
+  "reflection": "How do you feel when someone else gets more than you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

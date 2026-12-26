@@ -1,0 +1,94 @@
+{
+  "id": "db-30-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 30,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "By his wounds",
+  "passageLabel": "The song of the suffering servant in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 53,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "A group speaks in this song and confesses that it was mistaken. We thought he was punished by God, but he was wounded for our wrongs, and by his wounds we are healed. He dies like a lamb in silence, and yet in the end he sees light and makes many righteous.",
+  "exercises": [
+    {
+      "id": "db-30-02-e21",
+      "type": "true_false",
+      "statement": "Those who speak in the song change their minds about the servant.",
+      "answer": true,
+      "explain": "First they looked away, and then they understood that it concerned them."
+    },
+    {
+      "id": "db-30-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What is said about the servant's grave?",
+      "options": [
+        "It was in the desert",
+        "It was with a rich man",
+        "It had no stone",
+        "It was in the sea"
+      ],
+      "answer": 1,
+      "explain": "The Gospels tell that a rich man, Joseph, gave Jesus his tomb."
+    },
+    {
+      "id": "db-30-02-e23",
+      "type": "fill_gap",
+      "text": "The Lord laid on him the ___ of us all.",
+      "options": [
+        "crown",
+        "guilt",
+        "praise"
+      ],
+      "answer": 1,
+      "explain": "The Day of Atonement stands behind this sentence, now with a person."
+    },
+    {
+      "id": "db-30-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "A man of sorrows",
+          "right": "Knows pain"
+        },
+        {
+          "left": "By his wounds",
+          "right": "We are healed"
+        },
+        {
+          "left": "Like a lamb",
+          "right": "Silent before the shearers"
+        },
+        {
+          "left": "He sees light",
+          "right": "Death is not the end"
+        }
+      ],
+      "explain": "Four short songs lead from the gentle servant to the one who gives his life."
+    },
+    {
+      "id": "db-30-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the song.",
+      "items": [
+        "He is despised",
+        "He is wounded for our wrongs",
+        "He is led like a lamb",
+        "He makes many righteous"
+      ],
+      "explain": "Centuries later Philip begins with this passage and speaks of Jesus."
+    }
+  ],
+  "reflection": "What does it do to you when you read our as my in this song?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The New Testament applies this song to Jesus. Many Jewish readers understand the servant as the people of Israel. The lesson respects both facts."
+  }
+}

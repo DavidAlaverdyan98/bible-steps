@@ -1,0 +1,93 @@
+{
+  "id": "sb-35-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 35,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A voice in the desert",
+  "passageLabel": "The beginning of the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 1,
+    "verses": "1-8"
+  },
+  "estMinutes": 3,
+  "summary": "Mark begins the good news of Jesus with words from the prophets. John the Baptist appears in the desert, wearing camel hair and eating locusts and wild honey. He tells people to turn back to God, and says that someone stronger is coming after him.",
+  "exercises": [
+    {
+      "id": "sb-35-05-e21",
+      "type": "true_false",
+      "statement": "John said that he was not worthy to untie the sandals of the one who was coming.",
+      "answer": true,
+      "explain": "John was famous, but he pointed to someone greater."
+    },
+    {
+      "id": "sb-35-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did John eat?",
+      "options": [
+        "Bread and fish",
+        "Locusts and wild honey",
+        "Grapes and figs",
+        "Meat and milk"
+      ],
+      "answer": 1,
+      "explain": "He lived simply, like the prophets of old."
+    },
+    {
+      "id": "sb-35-05-e23",
+      "type": "fill_gap",
+      "text": "John baptised with water, but the one who comes will baptise with the Holy ___.",
+      "options": [
+        "Book",
+        "Oil",
+        "Spirit"
+      ],
+      "answer": 2,
+      "explain": "John's work was only the beginning."
+    },
+    {
+      "id": "sb-35-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Isaiah",
+          "right": "Had spoken of a voice in the desert"
+        },
+        {
+          "left": "John",
+          "right": "Was that voice"
+        },
+        {
+          "left": "The people",
+          "right": "Admitted their sins"
+        },
+        {
+          "left": "Jesus",
+          "right": "Was the stronger one"
+        }
+      ],
+      "explain": "What the prophets had promised was now beginning."
+    },
+    {
+      "id": "sb-35-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The prophets speak of a messenger",
+        "John appears in the desert",
+        "People come to be baptised",
+        "John speaks of the one who will come"
+      ],
+      "explain": "The long wait was almost over."
+    }
+  ],
+  "reflection": "How can you prepare a place for Jesus in your day?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

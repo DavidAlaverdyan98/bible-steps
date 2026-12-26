@@ -1,0 +1,93 @@
+{
+  "id": "db-33-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 33,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Joseph the righteous",
+  "passageLabel": "The birth of Jesus in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 1,
+    "verses": "18-25"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph learns that Mary is expecting a child that is not his. He is righteous, and for him this means protecting her from shame. In a dream an angel tells him not to be afraid, because the child is from the Holy Spirit, and Joseph gives him the name Jesus: the Lord saves.",
+  "exercises": [
+    {
+      "id": "db-33-03-e21",
+      "type": "true_false",
+      "statement": "Before the angel spoke, Joseph had already decided to spare Mary public shame.",
+      "answer": true,
+      "explain": "His righteousness was kind and not hard."
+    },
+    {
+      "id": "db-33-03-e22",
+      "type": "multiple_choice",
+      "prompt": "From what will Jesus save his people, according to the angel?",
+      "options": [
+        "From taxes",
+        "From their sins",
+        "From the desert",
+        "From hard work"
+      ],
+      "answer": 1,
+      "explain": "The name says what he has come for."
+    },
+    {
+      "id": "db-33-03-e23",
+      "type": "fill_gap",
+      "text": "Joseph is called son of ___ by the angel.",
+      "options": [
+        "David",
+        "Noah",
+        "Moses"
+      ],
+      "answer": 0,
+      "explain": "Through Joseph the child belongs to David's royal line."
+    },
+    {
+      "id": "db-33-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jesus",
+          "right": "The Lord saves"
+        },
+        {
+          "left": "Immanuel",
+          "right": "God with us"
+        },
+        {
+          "left": "Joseph",
+          "right": "Acts and says nothing"
+        },
+        {
+          "left": "The dream",
+          "right": "Shows him the way"
+        }
+      ],
+      "explain": "Matthew does not record a single word from Joseph, only what he does."
+    },
+    {
+      "id": "db-33-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph hears of the child",
+        "He wants to part from Mary quietly",
+        "The angel speaks in a dream",
+        "He takes Mary as his wife"
+      ],
+      "explain": "What was a sign for Ahaz is now a child in Joseph's care."
+    }
+  ],
+  "reflection": "When did doing right mean being kind for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

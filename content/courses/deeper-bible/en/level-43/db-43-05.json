@@ -1,0 +1,93 @@
+{
+  "id": "db-43-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 43,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Each one a gift",
+  "passageLabel": "Paul on gifts and modesty in Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 12,
+    "verses": "3-8"
+  },
+  "estMinutes": 4,
+  "summary": "Paul asks his readers not to think more highly of themselves than they should, but soberly. We are one body in Christ and belong to one another. Then he names gifts that are easy to overlook: serving, encouraging, giving, helping with a cheerful heart.",
+  "exercises": [
+    {
+      "id": "db-43-05-e21",
+      "type": "true_false",
+      "statement": "Paul counts encouraging and giving among the gifts.",
+      "answer": true,
+      "explain": "Not only speaking in public is a gift from God."
+    },
+    {
+      "id": "db-43-05-e22",
+      "type": "multiple_choice",
+      "prompt": "How should someone show mercy, according to Paul?",
+      "options": [
+        "Cheerfully",
+        "Secretly angry",
+        "Only on feast days",
+        "For payment"
+      ],
+      "answer": 0,
+      "explain": "One can help in such a way that the other feels small. Cheerfulness prevents that."
+    },
+    {
+      "id": "db-43-05-e23",
+      "type": "fill_gap",
+      "text": "We are one body in Christ and individually ___ of one another.",
+      "options": [
+        "members",
+        "rivals",
+        "judges"
+      ],
+      "answer": 0,
+      "explain": "I do not only belong to God. I also belong to the others."
+    },
+    {
+      "id": "db-43-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Teaching",
+          "right": "Let them teach"
+        },
+        {
+          "left": "Encouraging",
+          "right": "Let them comfort and strengthen"
+        },
+        {
+          "left": "Giving",
+          "right": "With generosity"
+        },
+        {
+          "left": "Leading",
+          "right": "With diligence"
+        }
+      ],
+      "explain": "Paul does not ask who has the greatest gift but who uses the one they have."
+    },
+    {
+      "id": "db-43-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the community through this level.",
+      "items": [
+        "A psalm praises unity",
+        "The first church shares its bread",
+        "Paul speaks of the foot and the eye",
+        "Everyone serves with their gift"
+      ],
+      "explain": "From the song of the pilgrims has grown a body that lives."
+    }
+  ],
+  "reflection": "What gift do others see in you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "sb-28-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 28,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "David does great wrong",
+  "passageLabel": "David, Bathsheba and Uriah in the second book of Samuel",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 11,
+    "verses": "1-27"
+  },
+  "estMinutes": 3,
+  "summary": "David stays at home while his army is at war. He takes Bathsheba, the wife of his soldier Uriah, and tries to hide what he has done. Then he sends Uriah to the front line to die, and what David did displeases the Lord.",
+  "exercises": [
+    {
+      "id": "sb-28-01-e21",
+      "type": "true_false",
+      "statement": "Uriah acted with more honour than the king.",
+      "answer": true,
+      "explain": "He would not enjoy the comfort of home while his comrades slept in the open field."
+    },
+    {
+      "id": "sb-28-01-e22",
+      "type": "multiple_choice",
+      "prompt": "How did Uriah receive the order that led to his death?",
+      "options": [
+        "He read it on a wall",
+        "He carried the letter himself",
+        "He heard it in a dream",
+        "Bathsheba told him"
+      ],
+      "answer": 1,
+      "explain": "He was faithful and did not know what the letter said."
+    },
+    {
+      "id": "sb-28-01-e23",
+      "type": "fill_gap",
+      "text": "One wrong led to another, because David wanted to ___ what he had done.",
+      "options": [
+        "tell",
+        "sing",
+        "hide"
+      ],
+      "answer": 2,
+      "explain": "A hidden wrong grew into something much worse."
+    },
+    {
+      "id": "sb-28-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David",
+          "right": "Used his power wrongly"
+        },
+        {
+          "left": "Bathsheba",
+          "right": "Was Uriah's wife"
+        },
+        {
+          "left": "Uriah",
+          "right": "Was a loyal soldier"
+        },
+        {
+          "left": "Joab",
+          "right": "Led the army"
+        }
+      ],
+      "explain": "The Bible does not hide the wrongs even of its great people."
+    },
+    {
+      "id": "sb-28-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David stays in Jerusalem",
+        "He takes Bathsheba",
+        "Uriah refuses to go home",
+        "Uriah dies in battle"
+      ],
+      "explain": "Each step made the way back harder."
+    }
+  ],
+  "reflection": "What small wrong should be stopped before it grows?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: This story is about abuse of power and a death. Please check that the wording is suitable for young readers."
+  }
+}

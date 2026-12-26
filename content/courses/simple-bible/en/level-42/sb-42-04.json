@@ -1,0 +1,93 @@
+{
+  "id": "sb-42-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 42,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Hosanna!",
+  "passageLabel": "Jesus enters Jerusalem in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 21,
+    "verses": "1-11"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus sends two disciples to fetch a donkey and its colt, and he rides into Jerusalem. People spread their cloaks and branches on the road and shout Hosanna. The whole city asks: who is this?",
+  "exercises": [
+    {
+      "id": "sb-42-04-e21",
+      "type": "true_false",
+      "statement": "What Zechariah had promised was seen on the road that day.",
+      "answer": true,
+      "explain": "Matthew reminds us of the prophet's words about the gentle king."
+    },
+    {
+      "id": "sb-42-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the people put on the road?",
+      "options": [
+        "Stones and sand",
+        "Cloaks and branches",
+        "Bread and fish",
+        "Gold and silver"
+      ],
+      "answer": 1,
+      "explain": "It was their way of honouring a king."
+    },
+    {
+      "id": "sb-42-04-e23",
+      "type": "fill_gap",
+      "text": "The crowd shouted: ___ to the Son of David!",
+      "options": [
+        "Hosanna",
+        "Silence",
+        "Farewell"
+      ],
+      "answer": 0,
+      "explain": "The word is a cry for help that became a shout of praise."
+    },
+    {
+      "id": "sb-42-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Two disciples",
+          "right": "Fetched the donkey"
+        },
+        {
+          "left": "The crowd",
+          "right": "Spread cloaks on the road"
+        },
+        {
+          "left": "The city",
+          "right": "Asked who he was"
+        },
+        {
+          "left": "The prophet",
+          "right": "Had spoken of this king"
+        }
+      ],
+      "explain": "Jesus chose the way of peace and not of force."
+    },
+    {
+      "id": "sb-42-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The disciples find the donkey",
+        "Jesus sits on it",
+        "The crowd shouts Hosanna",
+        "The city asks who he is"
+      ],
+      "explain": "The question of the city is still a good question."
+    }
+  ],
+  "reflection": "How would you answer the question: who is this?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

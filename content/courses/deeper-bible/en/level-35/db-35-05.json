@@ -1,0 +1,93 @@
+{
+  "id": "db-35-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 35,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "I am the resurrection",
+  "passageLabel": "Jesus speaks with Martha",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 11,
+    "verses": "17-27"
+  },
+  "estMinutes": 4,
+  "summary": "Martha goes to meet Jesus with a reproach that is also trust: if you had been here, my brother would not have died. She believes in a resurrection on the last day. Jesus brings this hope into the present: I am the resurrection and the life, do you believe this?",
+  "exercises": [
+    {
+      "id": "db-35-05-e21",
+      "type": "true_false",
+      "statement": "Martha did not believe in any life after death before Jesus came.",
+      "answer": false,
+      "explain": "She knew of the resurrection on the last day. Jesus shows her who it is."
+    },
+    {
+      "id": "db-35-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What does Martha answer to the question of Jesus?",
+      "options": [
+        "Ask my sister",
+        "You are the Messiah, the Son of God",
+        "I need more time",
+        "Prove it first"
+      ],
+      "answer": 1,
+      "explain": "In John this great confession is spoken by a grieving woman."
+    },
+    {
+      "id": "db-35-05-e23",
+      "type": "fill_gap",
+      "text": "Whoever believes in me, though they die, yet shall they ___.",
+      "options": [
+        "live",
+        "wait",
+        "sleep"
+      ],
+      "answer": 0,
+      "explain": "Jesus does not say that nobody will die, but that death does not win."
+    },
+    {
+      "id": "db-35-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Martha",
+          "right": "Speaks openly to Jesus"
+        },
+        {
+          "left": "The last day",
+          "right": "The hope she already had"
+        },
+        {
+          "left": "I am",
+          "right": "Hope becomes a person"
+        },
+        {
+          "left": "Lazarus",
+          "right": "Had been dead for four days"
+        }
+      ],
+      "explain": "At the bush the name was I am. Here we hear what it means at a grave."
+    },
+    {
+      "id": "db-35-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the words of Jesus through John.",
+      "items": [
+        "I am the good shepherd",
+        "I am the resurrection and the life",
+        "I am the true vine",
+        "It is finished"
+      ],
+      "explain": "Shepherd, resurrection and vine are three ways of saying: life is found with him."
+    }
+  ],
+  "reflection": "Do you believe this, and what makes it hard or easy for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

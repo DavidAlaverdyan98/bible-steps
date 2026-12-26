@@ -1,0 +1,93 @@
+{
+  "id": "db-22-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 22,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Remember your Creator",
+  "passageLabel": "The last chapter of Ecclesiastes",
+  "passageRef": {
+    "book": "ECC",
+    "chapter": 12,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "The Teacher describes old age in tender pictures: the light grows dim, the doors are shut, the almond tree blossoms white. Before the silver cord breaks, a person should remember the Creator, already in youth. At the end one sentence remains: fear God and keep his commandments.",
+  "exercises": [
+    {
+      "id": "db-22-03-e21",
+      "type": "true_false",
+      "statement": "The Teacher advises people to think of God only when they are old.",
+      "answer": false,
+      "explain": "He says to remember him in the days of youth."
+    },
+    {
+      "id": "db-22-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Where does the dust return at the end?",
+      "options": [
+        "To the mountains",
+        "To the sea",
+        "To the earth",
+        "To the wind"
+      ],
+      "answer": 2,
+      "explain": "And the spirit returns to God, who gave it. Here Genesis is heard again."
+    },
+    {
+      "id": "db-22-03-e23",
+      "type": "fill_gap",
+      "text": "Fear God and keep his ___.",
+      "options": [
+        "treasures",
+        "secrets",
+        "commandments"
+      ],
+      "answer": 2,
+      "explain": "After all the questions the book ends very simply."
+    },
+    {
+      "id": "db-22-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The blossoming almond tree",
+          "right": "White hair"
+        },
+        {
+          "left": "The silver cord",
+          "right": "Life that can break"
+        },
+        {
+          "left": "The dust",
+          "right": "Returns to the earth"
+        },
+        {
+          "left": "The spirit",
+          "right": "Returns to God"
+        }
+      ],
+      "explain": "The Teacher does not hide death, and because of it he treasures the day."
+    },
+    {
+      "id": "db-22-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Remember your Creator in youth",
+        "Old age comes",
+        "The spirit returns to God",
+        "Fear God and keep his commandments"
+      ],
+      "explain": "The book that began with breath ends with the one who gives breath."
+    }
+  ],
+  "reflection": "What would you like to do before it is too late?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-16-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 16,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "God comes to live with them",
+  "passageLabel": "God's glory fills the tent, in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 40,
+    "verses": "33-38"
+  },
+  "estMinutes": 3,
+  "summary": "The work on the holy tent is finished. A cloud covers it, and God's glory fills it so that even Moses cannot go in. From then on the cloud by day and fire by night lead the people on their way.",
+  "exercises": [
+    {
+      "id": "sb-16-02-e21",
+      "type": "true_false",
+      "statement": "The people travelled whenever they felt like it.",
+      "answer": false,
+      "explain": "When the cloud lifted they set out, and when it stayed they stayed."
+    },
+    {
+      "id": "sb-16-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What could be seen over the tent at night?",
+      "options": [
+        "A rainbow",
+        "Birds",
+        "Fire",
+        "A star"
+      ],
+      "answer": 2,
+      "explain": "Day and night they could see that God was with them."
+    },
+    {
+      "id": "sb-16-02-e23",
+      "type": "fill_gap",
+      "text": "A ___ covered the tent when the work was finished.",
+      "options": [
+        "cloud",
+        "flag",
+        "net"
+      ],
+      "answer": 0,
+      "explain": "It was the sign that God had come near."
+    },
+    {
+      "id": "sb-16-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The cloud",
+          "right": "Showed when to travel"
+        },
+        {
+          "left": "The fire",
+          "right": "Shone at night"
+        },
+        {
+          "left": "The glory of God",
+          "right": "Filled the tent"
+        },
+        {
+          "left": "Moses",
+          "right": "Could not go in"
+        }
+      ],
+      "explain": "God, who made the world, chose to live among travellers."
+    },
+    {
+      "id": "sb-16-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses finishes the work",
+        "The cloud covers the tent",
+        "God's glory fills it",
+        "The people follow the cloud"
+      ],
+      "explain": "Exodus begins in slavery and ends with God in the middle of his people."
+    }
+  ],
+  "reflection": "How would you live differently if you remembered that God travels with you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

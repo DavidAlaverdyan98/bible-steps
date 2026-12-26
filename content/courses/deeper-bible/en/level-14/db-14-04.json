@@ -1,0 +1,93 @@
+{
+  "id": "db-14-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 14,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "He knows how it feels",
+  "passageLabel": "Jesus the great high priest in Hebrews",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 4,
+    "verses": "14-16"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus is a high priest who has passed through the heavens and yet understands our weakness. He was tempted in every way as we are, but without sin. Therefore we may come boldly to the throne, and there we find not a hard judge but mercy and help.",
+  "exercises": [
+    {
+      "id": "db-14-04-e21",
+      "type": "true_false",
+      "statement": "Jesus cannot understand us because he never faced temptation.",
+      "answer": false,
+      "explain": "He was tempted as we are, and he did not give in."
+    },
+    {
+      "id": "db-14-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What do we find at the throne, according to this passage?",
+      "options": [
+        "A reward for the strong",
+        "A closed door",
+        "Mercy and grace in time of need",
+        "A long list of mistakes"
+      ],
+      "answer": 2,
+      "explain": "The throne is called a throne of grace."
+    },
+    {
+      "id": "db-14-04-e23",
+      "type": "fill_gap",
+      "text": "Let us come with ___ to the throne of grace.",
+      "options": [
+        "gold",
+        "fear",
+        "confidence"
+      ],
+      "answer": 2,
+      "explain": "Once only one man could come near, and only once a year."
+    },
+    {
+      "id": "db-14-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Passed through the heavens",
+          "right": "His greatness"
+        },
+        {
+          "left": "Feels with our weakness",
+          "right": "His nearness"
+        },
+        {
+          "left": "Without sin",
+          "right": "His purity"
+        },
+        {
+          "left": "The throne of grace",
+          "right": "Help at the right time"
+        }
+      ],
+      "explain": "Greatness and nearness come together in one person."
+    },
+    {
+      "id": "db-14-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "We have a great high priest",
+        "He knows our weakness",
+        "Let us come boldly",
+        "We receive mercy and help"
+      ],
+      "explain": "Aaron carried names on his shoulders. Jesus carries our experience too."
+    }
+  ],
+  "reflection": "In what weakness is it good for you to be understood?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

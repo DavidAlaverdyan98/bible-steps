@@ -1,0 +1,93 @@
+{
+  "id": "sb-49-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 49,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A song for sailors",
+  "passageLabel": "The psalm about the storm at sea",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 107,
+    "verses": "23-32"
+  },
+  "estMinutes": 3,
+  "summary": "People who work on ships see the Lord's works in the deep. A storm lifts the waves, and their courage melts away. They cry to the Lord, he makes the storm still and brings them to the harbour they longed for.",
+  "exercises": [
+    {
+      "id": "sb-49-03-e21",
+      "type": "true_false",
+      "statement": "The sailors in the psalm got out of danger by their own skill.",
+      "answer": false,
+      "explain": "All their skill was at an end, and so they cried to the Lord."
+    },
+    {
+      "id": "sb-49-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did God do with the storm?",
+      "options": [
+        "He sent it to the city",
+        "He made it stronger",
+        "He left it alone",
+        "He made it still"
+      ],
+      "answer": 3,
+      "explain": "The waves grew quiet, and the sailors were glad."
+    },
+    {
+      "id": "sb-49-03-e23",
+      "type": "fill_gap",
+      "text": "He brings them to the ___ they longed for.",
+      "options": [
+        "desert",
+        "palace",
+        "harbour"
+      ],
+      "answer": 2,
+      "explain": "After the storm it is good to be safe on land."
+    },
+    {
+      "id": "sb-49-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The waves",
+          "right": "Rose up to the sky"
+        },
+        {
+          "left": "The sailors",
+          "right": "Staggered and lost courage"
+        },
+        {
+          "left": "Their cry",
+          "right": "Reached the Lord"
+        },
+        {
+          "left": "The harbour",
+          "right": "Was where they were safe"
+        }
+      ],
+      "explain": "Jesus calmed a storm like this on the lake."
+    },
+    {
+      "id": "sb-49-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They go out on ships",
+        "The storm rises",
+        "They cry to the Lord",
+        "They reach the harbour"
+      ],
+      "explain": "Remember this psalm when we go to sea with Paul in the next lesson."
+    }
+  ],
+  "reflection": "From which storm has God brought you into a harbour?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

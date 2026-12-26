@@ -1,0 +1,93 @@
+{
+  "id": "db-38-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 38,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Then the lame will leap",
+  "passageLabel": "Isaiah sees the desert bloom",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 35,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Isaiah sees a dry land that begins to rejoice and to flower. God comes, and with him healing: the blind see, the deaf hear, the lame leap like deer. Streams break out in the desert, and a road appears on which the ransomed come home singing.",
+  "exercises": [
+    {
+      "id": "db-38-01-e21",
+      "type": "true_false",
+      "statement": "To those with a fearful heart the passage says: be strong, your God comes.",
+      "answer": true,
+      "explain": "Courage comes here from the one who is on his way."
+    },
+    {
+      "id": "db-38-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Where do streams break out?",
+      "options": [
+        "In the palace",
+        "In the desert",
+        "In the mountains only",
+        "In the city square"
+      ],
+      "answer": 1,
+      "explain": "God begins where nothing grows."
+    },
+    {
+      "id": "db-38-01-e23",
+      "type": "fill_gap",
+      "text": "Say to those with a fearful heart: be strong, do not ___.",
+      "options": [
+        "fear",
+        "speak",
+        "sing"
+      ],
+      "answer": 0,
+      "explain": "Courage is given here through the message that God is coming."
+    },
+    {
+      "id": "db-38-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The blind",
+          "right": "Their eyes are opened"
+        },
+        {
+          "left": "The deaf",
+          "right": "Their ears are opened"
+        },
+        {
+          "left": "The lame",
+          "right": "Leap like deer"
+        },
+        {
+          "left": "The mute",
+          "right": "Shout for joy"
+        }
+      ],
+      "explain": "When John the Baptist doubted, Jesus answered him with just such signs."
+    },
+    {
+      "id": "db-38-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The desert will bloom",
+        "Be strong, do not fear",
+        "The blind will see",
+        "The ransomed return with singing"
+      ],
+      "explain": "The healings of Jesus are signs that this day has begun."
+    }
+  ],
+  "reflection": "Where in your life do you wait for water in the desert?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

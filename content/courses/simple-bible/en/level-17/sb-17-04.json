@@ -1,0 +1,94 @@
+{
+  "id": "sb-17-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 17,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Nicodemus comes at night",
+  "passageLabel": "Jesus and Nicodemus in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 3,
+    "verses": "1-17"
+  },
+  "estMinutes": 3,
+  "summary": "Nicodemus, a teacher of Israel, comes to Jesus at night with his questions. Jesus tells him that a person must be born from above. He reminds him of the snake Moses lifted up and says that God loved the world so much that he gave his only Son.",
+  "exercises": [
+    {
+      "id": "sb-17-04-e21",
+      "type": "true_false",
+      "statement": "Jesus spoke about the snake that Moses had lifted up.",
+      "answer": true,
+      "explain": "As people looked at it and lived, so those who trust the Son of Man, who is lifted up, receive life."
+    },
+    {
+      "id": "sb-17-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did God send his Son into the world?",
+      "options": [
+        "To rule Rome",
+        "To build a temple",
+        "To judge it",
+        "To save it"
+      ],
+      "answer": 3,
+      "explain": "Jesus says clearly that he was not sent to condemn the world."
+    },
+    {
+      "id": "sb-17-04-e23",
+      "type": "fill_gap",
+      "text": "Jesus compared the work of the Spirit to the ___.",
+      "options": [
+        "sea",
+        "fire",
+        "wind"
+      ],
+      "answer": 2,
+      "explain": "We hear the wind but do not see where it comes from."
+    },
+    {
+      "id": "sb-17-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nicodemus",
+          "right": "Came at night"
+        },
+        {
+          "left": "Birth from above",
+          "right": "Is the work of the Spirit"
+        },
+        {
+          "left": "The lifted-up snake",
+          "right": "Points to Jesus"
+        },
+        {
+          "left": "God's love",
+          "right": "Is for the whole world"
+        }
+      ],
+      "explain": "An old story from the desert helps to explain what Jesus came to do."
+    },
+    {
+      "id": "sb-17-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nicodemus comes to Jesus",
+        "Jesus speaks of a new birth",
+        "Jesus speaks of Moses' snake",
+        "Jesus speaks of God's love for the world"
+      ],
+      "explain": "A night of questions ends with the best-known words about God's love."
+    }
+  ],
+  "reflection": "Which question would you bring to Jesus quietly at night?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches explain \"born of water and Spirit\" in different ways. The lesson does not take a side. Please check the wording."
+  }
+}

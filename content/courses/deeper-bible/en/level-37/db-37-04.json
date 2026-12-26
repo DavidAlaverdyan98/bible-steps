@@ -1,0 +1,93 @@
+{
+  "id": "db-37-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 37,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The unforgiving servant",
+  "passageLabel": "Jesus answers Peter in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 18,
+    "verses": "21-35"
+  },
+  "estMinutes": 4,
+  "summary": "Peter wants to be generous and asks if he should forgive seven times. Jesus answers with a number that means: stop counting. Then he tells of a servant whose unpayable debt is cancelled, and who at once seizes a fellow servant by the throat over a small sum.",
+  "exercises": [
+    {
+      "id": "db-37-04-e21",
+      "type": "true_false",
+      "statement": "The servant could have paid back his great debt with a little patience.",
+      "answer": false,
+      "explain": "The sum was so huge that nobody could ever have repaid it."
+    },
+    {
+      "id": "db-37-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did the king cancel the debt?",
+      "options": [
+        "He was afraid",
+        "The servant paid half",
+        "He had compassion",
+        "He had forgotten it"
+      ],
+      "answer": 2,
+      "explain": "The servant asked for time, and he received freedom."
+    },
+    {
+      "id": "db-37-04-e23",
+      "type": "fill_gap",
+      "text": "Should you not have had ___ on your fellow servant?",
+      "options": [
+        "silver",
+        "mercy",
+        "power"
+      ],
+      "answer": 1,
+      "explain": "Received mercy wants to be passed on."
+    },
+    {
+      "id": "db-37-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter",
+          "right": "Asks how often"
+        },
+        {
+          "left": "The king",
+          "right": "Cancels everything"
+        },
+        {
+          "left": "The great debt",
+          "right": "Impossible to pay"
+        },
+        {
+          "left": "The small debt",
+          "right": "Could have been paid"
+        }
+      ],
+      "explain": "Whoever forgets the first scene does not understand the second."
+    },
+    {
+      "id": "db-37-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter asks a question",
+        "The king cancels the great debt",
+        "The servant seizes his fellow servant",
+        "The king calls him again"
+      ],
+      "explain": "Forgiving does not begin with willpower but with remembering."
+    }
+  ],
+  "reflection": "To whom do you still keep an old bill?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-24-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 24,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Great means serving",
+  "passageLabel": "The mother of James and John asks for honour in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 20,
+    "verses": "20-28"
+  },
+  "estMinutes": 3,
+  "summary": "The mother of James and John asks Jesus to give her sons the best places in his kingdom. The other disciples are angry. Jesus says that rulers like to show their power, but among his friends the great one is the one who serves.",
+  "exercises": [
+    {
+      "id": "sb-24-05-e21",
+      "type": "true_false",
+      "statement": "Jesus said that he himself had come to serve.",
+      "answer": true,
+      "explain": "He did not ask of others what he would not do himself."
+    },
+    {
+      "id": "sb-24-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the mother want for her sons?",
+      "options": [
+        "A house in Jerusalem",
+        "A new boat",
+        "Seats at the right and left of Jesus",
+        "A long journey"
+      ],
+      "answer": 2,
+      "explain": "Those were the places of greatest honour next to a king."
+    },
+    {
+      "id": "sb-24-05-e23",
+      "type": "fill_gap",
+      "text": "The Son of Man came to give his ___ for many.",
+      "options": [
+        "money",
+        "life",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "This is how far his service goes."
+    },
+    {
+      "id": "sb-24-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The mother",
+          "right": "Asked for places of honour"
+        },
+        {
+          "left": "James and John",
+          "right": "Said: we can"
+        },
+        {
+          "left": "The ten others",
+          "right": "Were angry"
+        },
+        {
+          "left": "Jesus",
+          "right": "Called them all together"
+        }
+      ],
+      "explain": "All twelve still had to learn what greatness is."
+    },
+    {
+      "id": "sb-24-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The mother comes with her sons",
+        "Jesus asks what she wants",
+        "The others become angry",
+        "Jesus speaks about serving"
+      ],
+      "explain": "Israel wanted a king like the other nations. Jesus is a king who serves."
+    }
+  ],
+  "reflection": "Whom do you know who is great because they serve?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

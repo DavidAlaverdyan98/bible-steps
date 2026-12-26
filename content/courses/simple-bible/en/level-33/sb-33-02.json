@@ -1,0 +1,93 @@
+{
+  "id": "sb-33-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 33,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Oil that did not stop",
+  "passageLabel": "Elisha helps a widow in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 4,
+    "verses": "1-7"
+  },
+  "estMinutes": 3,
+  "summary": "A widow owes money, and her two sons are about to be taken as slaves. She has only a little jar of oil. Elisha tells her to borrow empty jars, and she pours out oil until every jar is full.",
+  "exercises": [
+    {
+      "id": "sb-33-02-e21",
+      "type": "true_false",
+      "statement": "Elisha told her to borrow many jars from her neighbours.",
+      "answer": true,
+      "explain": "The more room she prepared, the more she received."
+    },
+    {
+      "id": "sb-33-02-e22",
+      "type": "multiple_choice",
+      "prompt": "When did the oil stop flowing?",
+      "options": [
+        "When she grew tired",
+        "At sunset",
+        "When there were no more empty jars",
+        "When the king came"
+      ],
+      "answer": 2,
+      "explain": "There was enough for all the jars she had brought."
+    },
+    {
+      "id": "sb-33-02-e23",
+      "type": "fill_gap",
+      "text": "Elisha told the widow to sell the oil and pay her ___.",
+      "options": [
+        "debt",
+        "servant",
+        "teacher"
+      ],
+      "answer": 0,
+      "explain": "What was left was enough for her family to live on."
+    },
+    {
+      "id": "sb-33-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The widow",
+          "right": "Cried to Elisha for help"
+        },
+        {
+          "left": "The two sons",
+          "right": "Brought her the jars"
+        },
+        {
+          "left": "The neighbours",
+          "right": "Lent empty jars"
+        },
+        {
+          "left": "The oil",
+          "right": "Filled every jar"
+        }
+      ],
+      "explain": "God began with the little that was in her house."
+    },
+    {
+      "id": "sb-33-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The widow tells her trouble",
+        "She borrows jars",
+        "She pours out the oil",
+        "She pays her debt"
+      ],
+      "explain": "Elisha asked first: what do you have in your house?"
+    }
+  ],
+  "reflection": "What little thing in your house could be the beginning of help?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

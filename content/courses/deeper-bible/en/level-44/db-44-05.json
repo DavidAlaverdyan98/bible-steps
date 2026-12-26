@@ -1,0 +1,94 @@
+{
+  "id": "db-44-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 44,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Buried and raised with him",
+  "passageLabel": "Paul on baptism in Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 6,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Someone might say: if grace is so great, we can go on sinning. Paul is horrified and reminds his readers of their baptism. Whoever is baptised into Christ has a share in his death and his resurrection, and so an old life ends and a new one begins.",
+  "exercises": [
+    {
+      "id": "db-44-05-e21",
+      "type": "true_false",
+      "statement": "Paul speaks against using grace as an excuse for sin.",
+      "answer": true,
+      "explain": "Whoever has died to something does not go on living in it."
+    },
+    {
+      "id": "db-44-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Of what does Paul remind his readers in answer to the question?",
+      "options": [
+        "Their baptism",
+        "Their work",
+        "Their taxes",
+        "Their ancestors"
+      ],
+      "answer": 0,
+      "explain": "Baptism tells them who they now are."
+    },
+    {
+      "id": "db-44-05-e23",
+      "type": "fill_gap",
+      "text": "So we too should walk in ___ of life.",
+      "options": [
+        "newness",
+        "memory",
+        "fear"
+      ],
+      "answer": 0,
+      "explain": "Raised people walk differently."
+    },
+    {
+      "id": "db-44-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Buried with Christ",
+          "right": "The old life ends"
+        },
+        {
+          "left": "Raised with Christ",
+          "right": "The new life begins"
+        },
+        {
+          "left": "Grace",
+          "right": "Is no excuse"
+        },
+        {
+          "left": "Count yourselves",
+          "right": "Alive to God in Christ"
+        }
+      ],
+      "explain": "Paul says become what you are already."
+    },
+    {
+      "id": "db-44-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the open door through this level.",
+      "items": [
+        "Isaiah speaks of a house for all peoples",
+        "Naaman washes in the Jordan",
+        "Jesus sends the disciples to all nations",
+        "The house of Cornelius is baptised"
+      ],
+      "explain": "All who come through this door, from every nation, begin the same new life."
+    }
+  ],
+  "reflection": "Which old habit no longer fits the new life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches practise baptism in different ways and at different ages. The lesson speaks of the meaning that Paul gives it and does not judge the practice."
+  }
+}

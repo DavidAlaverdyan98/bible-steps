@@ -1,0 +1,93 @@
+{
+  "id": "db-21-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 21,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Does Job serve God for nothing?",
+  "passageLabel": "The beginning of the book of Job",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 1,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "Job is upright and rich, and then in a single day he loses his possessions and his children. The reader hears a conversation in heaven of which Job knows nothing: does anyone love God without getting something in return? Job tears his robe, falls to the ground and worships with an aching heart.",
+  "exercises": [
+    {
+      "id": "db-21-01-e21",
+      "type": "true_false",
+      "statement": "Job suffered because he had committed a secret crime.",
+      "answer": false,
+      "explain": "God himself calls him blameless and upright, so the book rejects this easy explanation."
+    },
+    {
+      "id": "db-21-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What question does the accuser ask?",
+      "options": [
+        "Where was Job born?",
+        "Who are Job's friends?",
+        "How rich is Job?",
+        "Does Job fear God for nothing?"
+      ],
+      "answer": 3,
+      "explain": "The book asks whether love for God can be free of self-interest."
+    },
+    {
+      "id": "db-21-01-e23",
+      "type": "fill_gap",
+      "text": "The Lord gave, and the Lord has taken away; blessed be the ___ of the Lord.",
+      "options": [
+        "name",
+        "house",
+        "hand"
+      ],
+      "answer": 0,
+      "explain": "Job says this in tears and not without feeling."
+    },
+    {
+      "id": "db-21-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Job",
+          "right": "Upright and yet struck"
+        },
+        {
+          "left": "The accuser",
+          "right": "Doubts honest faith"
+        },
+        {
+          "left": "The messengers",
+          "right": "Bring news after news"
+        },
+        {
+          "left": "The torn robe",
+          "right": "A sign of deep grief"
+        }
+      ],
+      "explain": "Job never learns of the conversation in heaven. Many sufferers do not learn the reason."
+    },
+    {
+      "id": "db-21-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job lives in blessing",
+        "The accuser asks his question",
+        "The messengers come",
+        "Job mourns and worships"
+      ],
+      "explain": "The book does not begin with an answer but with an honest question."
+    }
+  ],
+  "reflection": "Would you hold on to God if you received nothing for it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-6-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 6,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Born in Bethlehem",
+  "passageLabel": "The birth of Jesus in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "1-20"
+  },
+  "estMinutes": 3,
+  "summary": "Mary and Joseph travel to Bethlehem to be counted, and there Jesus is born. He is laid in a manger, because there is no room for them. Angels bring the news to shepherds, who hurry to see him.",
+  "exercises": [
+    {
+      "id": "sb-6-05-e21",
+      "type": "true_false",
+      "statement": "The first people to hear the news were kings.",
+      "answer": false,
+      "explain": "Shepherds heard it first, while they watched their sheep at night."
+    },
+    {
+      "id": "sb-6-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Where did Mary lay the baby?",
+      "options": [
+        "In a boat",
+        "On a throne",
+        "In a manger",
+        "In the temple"
+      ],
+      "answer": 2,
+      "explain": "A manger is a feeding place for animals. The promised child came in a very humble way."
+    },
+    {
+      "id": "sb-6-05-e23",
+      "type": "fill_gap",
+      "text": "The angel told the shepherds not to be ___.",
+      "options": [
+        "afraid",
+        "late",
+        "hungry"
+      ],
+      "answer": 0,
+      "explain": "The news was of great joy for all people."
+    },
+    {
+      "id": "sb-6-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary",
+          "right": "Kept these things in her heart"
+        },
+        {
+          "left": "Joseph",
+          "right": "Came from David's family"
+        },
+        {
+          "left": "The shepherds",
+          "right": "Went quickly to see the child"
+        },
+        {
+          "left": "The angels",
+          "right": "Praised God"
+        }
+      ],
+      "explain": "Each one received the birth of Jesus in their own way."
+    },
+    {
+      "id": "sb-6-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Mary and Joseph travel to Bethlehem",
+        "Jesus is born",
+        "Angels appear to shepherds",
+        "The shepherds find the baby"
+      ],
+      "explain": "The promise that Mary trusted was now a child in her arms."
+    }
+  ],
+  "reflection": "With whom would you share good news first?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

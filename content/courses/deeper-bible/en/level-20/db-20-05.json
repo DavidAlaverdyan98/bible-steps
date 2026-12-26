@@ -1,0 +1,93 @@
+{
+  "id": "db-20-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 20,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Wisdom from above",
+  "passageLabel": "James compares two kinds of wisdom",
+  "passageRef": {
+    "book": "JAS",
+    "chapter": 3,
+    "verses": "13-18"
+  },
+  "estMinutes": 4,
+  "summary": "James asks how one can see that someone is wise, and he answers: by a good life and by gentleness. There is a cleverness that is full of envy and selfish ambition, and it leaves disorder behind. The wisdom from above is pure, peaceable, gentle and full of mercy.",
+  "exercises": [
+    {
+      "id": "db-20-05-e21",
+      "type": "true_false",
+      "statement": "For James, a wise person is recognised above all by clever speeches.",
+      "answer": false,
+      "explain": "One recognises them by good deeds done in humility."
+    },
+    {
+      "id": "db-20-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What grows where envy and selfish ambition rule?",
+      "options": [
+        "Friendship",
+        "Peace",
+        "Disorder and all kinds of evil",
+        "Patience"
+      ],
+      "answer": 2,
+      "explain": "The fruit shows from which root the wisdom comes."
+    },
+    {
+      "id": "db-20-05-e23",
+      "type": "fill_gap",
+      "text": "The fruit of righteousness is sown in ___ by those who make peace.",
+      "options": [
+        "anger",
+        "secret",
+        "peace"
+      ],
+      "answer": 2,
+      "explain": "Wise people are peacemakers."
+    },
+    {
+      "id": "db-20-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pure",
+          "right": "Without hidden motives"
+        },
+        {
+          "left": "Peaceable",
+          "right": "Does not look for quarrels"
+        },
+        {
+          "left": "Full of mercy",
+          "right": "Notices those in need"
+        },
+        {
+          "left": "Sincere",
+          "right": "Wears no mask"
+        }
+      ],
+      "explain": "One could also read this list as a portrait of Jesus."
+    },
+    {
+      "id": "db-20-05-e25",
+      "type": "order_events",
+      "prompt": "Follow wisdom through this level.",
+      "items": [
+        "It begins with the fear of the Lord",
+        "It invites to the table",
+        "It shines from the cross",
+        "It bears the fruit of peace"
+      ],
+      "explain": "Wisdom is not what we have in our head but how we treat one another."
+    }
+  ],
+  "reflection": "In which relationship could you sow peace this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

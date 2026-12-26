@@ -1,0 +1,93 @@
+{
+  "id": "sb-16-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 16,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Simeon and Anna",
+  "passageLabel": "The baby Jesus in the temple in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "22-38"
+  },
+  "estMinutes": 3,
+  "summary": "Mary and Joseph bring the baby Jesus to the temple in Jerusalem. Old Simeon takes him in his arms and thanks God for letting him see the promised salvation. Anna, a very old prophet, also praises God and tells others about the child.",
+  "exercises": [
+    {
+      "id": "sb-16-03-e21",
+      "type": "true_false",
+      "statement": "Simeon had been promised that he would see the Messiah before he died.",
+      "answer": true,
+      "explain": "He waited for years, and that day he held the promise in his arms."
+    },
+    {
+      "id": "sb-16-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Mary and Joseph offer in the temple?",
+      "options": [
+        "Gold",
+        "A bull",
+        "Two birds",
+        "A camel"
+      ],
+      "answer": 2,
+      "explain": "It was the offering of people who did not have much money."
+    },
+    {
+      "id": "sb-16-03-e23",
+      "type": "fill_gap",
+      "text": "Simeon called Jesus a ___ for all nations.",
+      "options": [
+        "light",
+        "sword",
+        "wall"
+      ],
+      "answer": 0,
+      "explain": "The child was a gift not only for Israel but for everyone."
+    },
+    {
+      "id": "sb-16-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Simeon",
+          "right": "Held the baby in his arms"
+        },
+        {
+          "left": "Anna",
+          "right": "Stayed in the temple day and night"
+        },
+        {
+          "left": "Mary and Joseph",
+          "right": "Were amazed at the words"
+        },
+        {
+          "left": "Jesus",
+          "right": "Was brought to the Lord"
+        }
+      ],
+      "explain": "Two old people recognised what others passed by."
+    },
+    {
+      "id": "sb-16-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The family comes to the temple",
+        "Simeon takes the child",
+        "Simeon speaks to Mary",
+        "Anna tells others about him"
+      ],
+      "explain": "Once a cloud filled God's tent. Now a small child came into God's house."
+    }
+  ],
+  "reflection": "What good thing are you still patiently waiting for?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-23-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 23,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Come with singing",
+  "passageLabel": "A psalm of thanksgiving",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 100,
+    "verses": "1-5"
+  },
+  "estMinutes": 4,
+  "summary": "This short psalm invites the whole earth to come before God with joy. It gives the reason: he made us, we are his people and the sheep of his pasture. Thanks is more than a feeling here; it is a way of entering God's presence.",
+  "exercises": [
+    {
+      "id": "db-23-03-e21",
+      "type": "true_false",
+      "statement": "The psalm is an invitation only for the priests of Israel.",
+      "answer": false,
+      "explain": "It calls all the earth."
+    },
+    {
+      "id": "db-23-03-e22",
+      "type": "multiple_choice",
+      "prompt": "How are people to enter the gates?",
+      "options": [
+        "With gold",
+        "With fear and silence",
+        "With thanksgiving",
+        "With a list of wishes"
+      ],
+      "answer": 2,
+      "explain": "Thanks opens the door of prayer."
+    },
+    {
+      "id": "db-23-03-e23",
+      "type": "fill_gap",
+      "text": "The Lord is good, and his steadfast love endures for ___.",
+      "options": [
+        "ever",
+        "a day",
+        "a year"
+      ],
+      "answer": 0,
+      "explain": "These words were a well-known refrain in the temple."
+    },
+    {
+      "id": "db-23-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "All the earth",
+          "right": "Is invited"
+        },
+        {
+          "left": "Sheep of his pasture",
+          "right": "Belong to God"
+        },
+        {
+          "left": "The gates",
+          "right": "Enter with thanks"
+        },
+        {
+          "left": "Every generation",
+          "right": "Knows his faithfulness"
+        }
+      ],
+      "explain": "Complaint and thanks stand in the same book of prayer."
+    },
+    {
+      "id": "db-23-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Shout for joy, all the earth",
+        "Know that the Lord is God",
+        "Enter his gates with thanks",
+        "His faithfulness lasts for ever"
+      ],
+      "explain": "After two psalms of pain this one lets us breathe again."
+    }
+  ],
+  "reflection": "For which three things would you thank God if you entered his gates now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

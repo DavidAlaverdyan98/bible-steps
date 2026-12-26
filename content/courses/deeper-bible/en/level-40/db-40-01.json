@@ -1,0 +1,93 @@
+{
+  "id": "db-40-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 40,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Look and live",
+  "passageLabel": "The bronze serpent in Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 21,
+    "verses": "4-9"
+  },
+  "estMinutes": 4,
+  "summary": "In the desert the people grumble about God and about the manna, and poisonous snakes come into the camp. They confess their guilt and ask Moses to pray. God has him put a bronze serpent on a pole, and whoever is bitten and looks at it lives.",
+  "exercises": [
+    {
+      "id": "db-40-01-e21",
+      "type": "true_false",
+      "statement": "The snakes were still there, but whoever looked at the bronze serpent lived.",
+      "answer": true,
+      "explain": "God did not take the danger away at once, but he opened a way to live."
+    },
+    {
+      "id": "db-40-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did those who were bitten have to do?",
+      "options": [
+        "Leave the camp",
+        "Kill a snake",
+        "Drink bitter water",
+        "Look at the bronze serpent"
+      ],
+      "answer": 3,
+      "explain": "Nobody could heal themselves, but anyone could look."
+    },
+    {
+      "id": "db-40-01-e23",
+      "type": "fill_gap",
+      "text": "Moses set the serpent on a ___.",
+      "options": [
+        "pole",
+        "tree",
+        "tent"
+      ],
+      "answer": 0,
+      "explain": "Lifted up high, it could be seen from the whole camp."
+    },
+    {
+      "id": "db-40-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The grumbling",
+          "right": "Led to the danger"
+        },
+        {
+          "left": "The confession",
+          "right": "We have sinned"
+        },
+        {
+          "left": "Moses",
+          "right": "Prays for the people"
+        },
+        {
+          "left": "The look",
+          "right": "Trusts God's word"
+        }
+      ],
+      "explain": "The figure had no magic. Later King Hezekiah even destroyed it, because people worshipped it."
+    },
+    {
+      "id": "db-40-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people grumble",
+        "Snakes come into the camp",
+        "Moses prays",
+        "Whoever looks up lives"
+      ],
+      "explain": "The picture of the danger itself became the sign of rescue. Jesus will speak of this."
+    }
+  ],
+  "reflection": "To what do you look when something has poisoned your heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

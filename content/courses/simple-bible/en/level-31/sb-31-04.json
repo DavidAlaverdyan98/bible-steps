@@ -1,0 +1,93 @@
+{
+  "id": "sb-31-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 31,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Do not weep\"",
+  "passageLabel": "Jesus and the widow of Nain in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 7,
+    "verses": "11-17"
+  },
+  "estMinutes": 3,
+  "summary": "At the gate of the town of Nain Jesus meets a funeral. A widow has lost her only son. Jesus is moved with pity, touches the bier and tells the young man to get up, and he gives him back to his mother.",
+  "exercises": [
+    {
+      "id": "sb-31-04-e21",
+      "type": "true_false",
+      "statement": "The widow asked Jesus to raise her son.",
+      "answer": false,
+      "explain": "She asked for nothing. Jesus saw her sorrow and came to her."
+    },
+    {
+      "id": "sb-31-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the young man do first?",
+      "options": [
+        "He went to the temple",
+        "He asked for food",
+        "He ran away",
+        "He sat up and began to speak"
+      ],
+      "answer": 3,
+      "explain": "Everyone could see and hear that he was alive."
+    },
+    {
+      "id": "sb-31-04-e23",
+      "type": "fill_gap",
+      "text": "Jesus said to the mother: do not ___.",
+      "options": [
+        "run",
+        "weep",
+        "speak"
+      ],
+      "answer": 1,
+      "explain": "He did not say it lightly, for he was about to change her sorrow."
+    },
+    {
+      "id": "sb-31-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The widow",
+          "right": "Had lost her only son"
+        },
+        {
+          "left": "Jesus",
+          "right": "Had pity on her"
+        },
+        {
+          "left": "The bearers",
+          "right": "Stood still"
+        },
+        {
+          "left": "The crowd",
+          "right": "Praised God"
+        }
+      ],
+      "explain": "People said that a great prophet had come among them."
+    },
+    {
+      "id": "sb-31-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus comes to the town gate",
+        "He sees the funeral",
+        "He speaks to the young man",
+        "He gives him to his mother"
+      ],
+      "explain": "Elijah once gave a son back to a widow. People remembered this when they saw Jesus."
+    }
+  ],
+  "reflection": "Whose sorrow do you notice, even if they ask for nothing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

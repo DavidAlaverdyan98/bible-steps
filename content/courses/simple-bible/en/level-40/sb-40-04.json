@@ -1,0 +1,93 @@
+{
+  "id": "sb-40-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 40,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Salt and light",
+  "passageLabel": "Jesus speaks of salt and light in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 5,
+    "verses": "13-16"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus tells his listeners that they are the salt of the earth and the light of the world. A lamp is not put under a basket but on a stand, so that it gives light to everyone. People should see their good deeds and praise the Father.",
+  "exercises": [
+    {
+      "id": "sb-40-04-e21",
+      "type": "true_false",
+      "statement": "Jesus said that a lamp should be hidden under a basket.",
+      "answer": false,
+      "explain": "He said that nobody does this, because a lamp is meant to give light."
+    },
+    {
+      "id": "sb-40-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Why should others see our good deeds?",
+      "options": [
+        "So that they fear us",
+        "So that they pay us",
+        "So that they praise the Father",
+        "So that we become famous"
+      ],
+      "answer": 2,
+      "explain": "The light does not point to itself but to God."
+    },
+    {
+      "id": "sb-40-04-e23",
+      "type": "fill_gap",
+      "text": "A city on a ___ cannot be hidden.",
+      "options": [
+        "river",
+        "hill",
+        "boat"
+      ],
+      "answer": 1,
+      "explain": "From far away people can see its lights at night."
+    },
+    {
+      "id": "sb-40-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Salt",
+          "right": "Gives taste"
+        },
+        {
+          "left": "Light",
+          "right": "Helps others to see"
+        },
+        {
+          "left": "The lamp stand",
+          "right": "The right place for a lamp"
+        },
+        {
+          "left": "The basket",
+          "right": "Hides the light"
+        }
+      ],
+      "explain": "Esther stopped hiding, and her light saved many."
+    },
+    {
+      "id": "sb-40-04-e25",
+      "type": "order_events",
+      "prompt": "Put the pictures in the order Jesus uses them.",
+      "items": [
+        "Salt",
+        "The city on a hill",
+        "The lamp on a stand",
+        "Your light before people"
+      ],
+      "explain": "Each picture says: what you have received is for others."
+    }
+  ],
+  "reflection": "Where can your light help someone today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

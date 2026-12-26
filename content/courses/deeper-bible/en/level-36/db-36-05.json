@@ -1,0 +1,93 @@
+{
+  "id": "db-36-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 36,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The splinter and the beam",
+  "passageLabel": "Jesus on judging and asking in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 7,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "With a smile Jesus describes someone who wants to take a splinter from another's eye while a beam is sticking in their own. He does not forbid helping, but first comes looking at oneself. Then he encourages us to ask, to seek and to knock, because the Father gives good gifts.",
+  "exercises": [
+    {
+      "id": "db-36-05-e21",
+      "type": "true_false",
+      "statement": "Whoever takes out their own beam can see clearly enough to help another.",
+      "answer": true,
+      "explain": "Jesus does not forbid helping, but he sets the right order."
+    },
+    {
+      "id": "db-36-05-e22",
+      "type": "multiple_choice",
+      "prompt": "To what does Jesus compare God's readiness to give?",
+      "options": [
+        "A judge who gives a sentence",
+        "A merchant who counts",
+        "A father who gives his child bread",
+        "A king who demands"
+      ],
+      "answer": 2,
+      "explain": "Even we do not give a stone to a child who asks for bread."
+    },
+    {
+      "id": "db-36-05-e23",
+      "type": "fill_gap",
+      "text": "Do to others what you would have them ___ to you.",
+      "options": [
+        "do",
+        "say",
+        "pay"
+      ],
+      "answer": 0,
+      "explain": "Jesus adds: this is the law and the prophets."
+    },
+    {
+      "id": "db-36-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ask",
+          "right": "It will be given to you"
+        },
+        {
+          "left": "Seek",
+          "right": "You will find"
+        },
+        {
+          "left": "Knock",
+          "right": "It will be opened"
+        },
+        {
+          "left": "Judge",
+          "right": "You will be judged by the same measure"
+        }
+      ],
+      "explain": "Three invitations and one warning, and all of them take us seriously."
+    },
+    {
+      "id": "db-36-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Do not judge",
+        "First take the beam out of your eye",
+        "Ask, seek, knock",
+        "Do to others as you wish for yourself"
+      ],
+      "explain": "The sermon began with a gift and leads to a life that gives to others."
+    }
+  ],
+  "reflection": "Whose splinter do you see more clearly than your own beam?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "db-39-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 39,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Until he comes",
+  "passageLabel": "Paul on the Lord's Supper in Corinth",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 11,
+    "verses": "23-29"
+  },
+  "estMinutes": 4,
+  "summary": "In Corinth the rich ate their fill at the common meal, and the poor went home hungry. Paul reminds them of the night in which Jesus was betrayed and of the words that he himself had received. Whoever eats and drinks proclaims the Lord's death and should examine themselves, for one cannot honour Christ and despise his body.",
+  "exercises": [
+    {
+      "id": "db-39-05-e21",
+      "type": "true_false",
+      "statement": "Paul thought the way the Corinthians held the meal was exemplary.",
+      "answer": false,
+      "explain": "He could not praise them, because the poor were being shamed."
+    },
+    {
+      "id": "db-39-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What do we proclaim when we eat the bread and drink the cup?",
+      "options": [
+        "Our own faith",
+        "The start of a feast",
+        "The Lord's death until he comes",
+        "The history of Corinth"
+      ],
+      "answer": 2,
+      "explain": "Remembering and hoping come together at this table."
+    },
+    {
+      "id": "db-39-05-e23",
+      "type": "fill_gap",
+      "text": "Let each one ___ themselves and so eat of the bread.",
+      "options": [
+        "praise",
+        "hide",
+        "examine"
+      ],
+      "answer": 2,
+      "explain": "Examining does not mean staying away but coming honestly."
+    },
+    {
+      "id": "db-39-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "I received and passed on",
+          "right": "The tradition goes back to the Lord"
+        },
+        {
+          "left": "The night of betrayal",
+          "right": "When it began"
+        },
+        {
+          "left": "Until he comes",
+          "right": "Looks to the future"
+        },
+        {
+          "left": "The body",
+          "right": "Christ and also his church"
+        }
+      ],
+      "explain": "Paul’s letter is usually thought to be older than the written Gospels."
+    },
+    {
+      "id": "db-39-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the table through this level.",
+      "items": [
+        "The singer lifts the cup of salvation",
+        "Jesus breaks the bread",
+        "Jesus gives a new commandment",
+        "Paul passes on what he received"
+      ],
+      "explain": "Bread, cup and love belong together from the beginning."
+    }
+  ],
+  "reflection": "With whom should you make peace before you come to the Lord's table?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Words about unworthy eating have made some people afraid. In the passage Paul speaks above all of the unloving way in which the church held its meal."
+  }
+}
