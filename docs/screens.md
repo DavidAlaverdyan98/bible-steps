@@ -201,7 +201,8 @@ plays once (S05).
 
 **S10 Me and settings (D86, D87).** Me ([night](sketches/S10-me-night.png),
 [day](sketches/S10-me-day.png)): profile row, streak card with this week's lamps (Monday first),
-lessons / minutes / best streak tiles, My courses, and quick rows for Daily goal, Reminders and
+the Support card when support is on and the person is not a supporter (D92), lessons / minutes /
+best streak tiles, My courses, and quick rows for Daily goal, Reminders and
 Language plus "All settings". The gear opens Settings, which holds every item below. Grows by step:
 - Step 1: app language (instant switch), daily goal, Send feedback (opens the feedback form URL if
   set), About (version, content channel), Reset progress (development and preview builds only; two

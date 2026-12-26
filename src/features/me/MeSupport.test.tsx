@@ -10,6 +10,8 @@ import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 
 import { useFakeSupport, type FakeSupportState } from '../support/fakeSupportSource';
 import { useSupportFlagOverride } from '../support/useSupport';
+import MeTab from '@/app/(tabs)/me';
+
 import { MeScreen } from './MeScreen';
 
 jest.mock('@/config/env', () => ({
@@ -38,7 +40,7 @@ async function me(state: FakeSupportState, flag: boolean | null) {
 
 const badge = () => screen.queryByLabelText('Supporter');
 const lampsRow = () => screen.queryByRole('button', { name: /^My lamps/ });
-const supportRow = () => screen.queryByRole('button', { name: 'Support Bible Steps' });
+const supportCard = () => screen.queryByTestId('support-card');
 
 describe('Me with optional support (D92)', () => {
   beforeEach(async () => {
@@ -56,7 +58,7 @@ describe('Me with optional support (D92)', () => {
   });
   afterEach(() => {
     setClockForTests(null);
-    useSupportFlagOverride.setState({ override: null });
+    useSupportFlagOverride.setState({ override: null, storeOverride: null });
     useFakeSupport.setState({ state: 'none', badgeVisible: false });
   });
 
@@ -66,15 +68,15 @@ describe('Me with optional support (D92)', () => {
       await me(state, null);
       expect(badge()).toBeNull();
       expect(lampsRow()).toBeNull();
-      expect(supportRow()).toBeNull();
+      expect(supportCard()).toBeNull();
     },
   );
 
-  it('D92: a supporter sees the badge and My lamps with the lamp in use; no support row', async () => {
+  it('D92: a supporter sees the badge and My lamps with the lamp in use; no support card', async () => {
     useLampChoice.getState().choose('user-1', 'apricot');
     const { onOpenLamps } = await me('active', true);
     expect(badge()).toBeOnTheScreen();
-    expect(supportRow()).toBeNull();
+    expect(supportCard()).toBeNull();
     const row = screen.getByRole('button', { name: 'My lamps, Apricot' });
     await fireEvent.press(row);
     expect(onOpenLamps).toHaveBeenCalledTimes(1);
@@ -84,23 +86,54 @@ describe('Me with optional support (D92)', () => {
     await me('cancelled', true);
     expect(badge()).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'My lamps, Original' })).toBeOnTheScreen();
-    expect(supportRow()).toBeNull();
+    expect(supportCard()).toBeNull();
   });
 
-  it('D92: when support ended: no badge, lamps stay, the support row comes back', async () => {
+  it('D92: when support ended: no badge, lamps stay, the support card comes back', async () => {
     const { onOpenSupport } = await me('ended', true);
     expect(badge()).toBeNull();
     expect(lampsRow()).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Support Bible Steps' }));
+    await fireEvent.press(screen.getByRole('button', { name: /^Support\. Keep the lamp burning/ }));
     expect(onOpenSupport).toHaveBeenCalledTimes(1);
   });
 
-  it('D92: not a supporter: no badge, no My lamps, the support row', async () => {
+  it('D92: not a supporter: no badge, no My lamps, the support card', async () => {
     await me('none', true);
     expect(badge()).toBeNull();
     expect(lampsRow()).toBeNull();
-    expect(supportRow()).toBeOnTheScreen();
+    expect(supportCard()).toBeOnTheScreen();
   });
+
+  it('D92: the card sits right under the profile and streak, before the stats', async () => {
+    await me('none', true);
+    const tree = JSON.stringify(screen.toJSON());
+    const streak = tree.indexOf('Streak: 0 days');
+    const card = tree.indexOf('support-card');
+    const stats = tree.indexOf('best streak');
+    expect(streak).toBeGreaterThan(-1);
+    expect([streak < card, card < stats]).toEqual([true, true]);
+  });
+
+  it('D92: the card shows in Armenian with the hy words', async () => {
+    await i18n.changeLanguage('hy');
+    await me('none', true);
+    expect(screen.getByText('Օգնեք, որ ճրագը վառ մնա')).toBeOnTheScreen();
+    expect(screen.getByText('Աջակցել')).toBeOnTheScreen();
+  });
+
+  it.each([
+    [true, true, true],
+    [true, false, false],
+    [false, true, false],
+  ])(
+    'D92: on the Me tab with the flag %s and this store %s, the card shows: %s',
+    async (flag, store, shows) => {
+      useFakeSupport.setState({ state: 'none', badgeVisible: false });
+      useSupportFlagOverride.setState({ override: flag, storeOverride: store });
+      await render(<MeTab />);
+      expect(supportCard() !== null).toBe(shows);
+    },
+  );
 
   it('D92: signed out, the support test data never shows', async () => {
     useAccount.setState({ ...SIGNED_OUT });
