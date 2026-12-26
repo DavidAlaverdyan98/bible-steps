@@ -706,6 +706,11 @@
     "saveFailed": "Couldn't save this setting. Please try again."
   },
   "support": {
+    "card": {
+      "title": "Keep the lamp burning",
+      "body": "Every lesson is free. Help keep it that way.",
+      "action": "Support"
+    },
     "badge": "Supporter",
     "myLamps": "My lamps",
     "alwaysYours": "Always yours",
@@ -722,7 +727,6 @@
     "showBadgeNote": "Off means only you can see it.",
     "plan": "Supporter · {{price}} a month",
     "manage": "Manage or cancel",
-    "supportRow": "Support Bible Steps",
     "screenTitle": "Support Bible Steps",
     "monthlyHeading": "Help keep the lamp burning",
     "onceHeading": "Give a one-time gift",

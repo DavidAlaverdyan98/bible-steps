@@ -813,8 +813,17 @@ shop, coins and paid lessons stay ruled out.
   (`src/features/support/supportSource.ts`), a fake for now with four states: not a supporter,
   supporter, cancelled but still in the paid period (counts as active: badge, plan, "Manage or
   cancel", and the end date in place of the next lamp), and ended (no badge, plan, badge switch or
-  next lamp; collected lamps stay and can be chosen; "Support Bible Steps" comes back). Step 4f
+  next lamp; collected lamps stay and can be chosen; the Support card comes back). Step 4f
   swaps in the real source.
+- The way into Support on Me (Dec 26, 2026, David; `src/features/me/SupportCard.tsx`): a card
+  right under the profile and streak card, in place of the old "Support Bible Steps" row. It has
+  the original lamp (happy, still), "Keep the lamp burning", "Every lesson is free. Help keep it
+  that way." and a full-width "Support" button with a heart, in the collar gold
+  (`supportAction`, its 3D edge `supportActionEdge`, dark text `onSupportAction`). The whole
+  card opens Support. Only someone who isn't, or no longer is, a supporter sees it; an active or
+  cancelled-but-paid supporter keeps the badge and My lamps instead. With the support flag or this
+  phone's store switch off, or signed out, nothing shows. No pop-ups, red dots or repeating motion,
+  and never in a lesson.
 - The chosen lamp is saved on the phone per account (Dec 22, 2026, David): another account on the
   same phone doesn't get it, it is forgotten when the account is deleted, and a saved lamp the
   person hasn't collected shows the original. Every hero wears it for the signed-in user;

@@ -24,6 +24,7 @@ import { ProfileRow } from './ProfileRow';
 import { GoalSheet, LanguageSheet, ReminderSheet } from './SettingSheets';
 import { StatTiles } from './StatTiles';
 import { StreakWeekCard } from './StreakWeekCard';
+import { SupportCard } from './SupportCard';
 
 type Open = 'goal' | 'reminders' | 'language' | null;
 
@@ -37,7 +38,10 @@ export type MeScreenProps = {
   onOpenSettings: () => void;
   /** D92, support on: My lamps. */
   onOpenLamps?: (() => void) | undefined;
-  /** D92, support on: "Support Bible Steps". Undefined hides the row. */
+  /**
+   * D92: the Support card, for someone who isn't (or no longer is) a supporter. Undefined (support
+   * off, this store off, or signed out) hides it.
+   */
   onOpenSupport?: (() => void) | undefined;
 };
 
@@ -88,6 +92,9 @@ export function MeScreen({
           onEdit={onOpenProfile}
         />
         <StreakWeekCard streak={streak.current} week={week} />
+        {supportOn && onOpenSupport && showsSupportRow(support.status) ? (
+          <SupportCard onPress={onOpenSupport} />
+        ) : null}
         <StatTiles totals={totals} />
         <MyCoursesCard courses={courses} />
         <SceneCard style={styles.list}>
@@ -97,9 +104,6 @@ export function MeScreen({
               value={lampStyle(lamp).name[lang]}
               onPress={onOpenLamps}
             />
-          ) : null}
-          {supportOn && onOpenSupport && showsSupportRow(support.status) ? (
-            <ListItem title={t('support.supportRow')} onPress={onOpenSupport} />
           ) : null}
           <ListItem
             title={t('me.goal')}

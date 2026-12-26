@@ -46,6 +46,7 @@ icon and words too.
 | `streak` | `#FF922B` | `#FFA94D` | the flame icon (icon only, never under text) |
 | `streakText` | `#B25400` | `#FFA94D` | the streak number |
 | `gold` | `#FAB005` | `#FFD43B` | celebrations, goal met, certificates (dark text on it) |
+| `supportAction` / `supportActionEdge` / `onSupportAction` | `#FAB005` / `#B77D00` / `#1D2433` | `#FAB005` / `#A06C00` / `#1D2433` | the Support button on Me: the original lamp's collar gold, its 3D edge and dark text (D92) |
 
 ### Course colours
 

@@ -36,6 +36,10 @@ const light = {
   gold: '#FAB005',
   /** Text and icons on `gold` ("dark text on it", docs/design.md). */
   onGold: '#1D2433',
+  /** D92: the Support button on Me: the original lamp's collar gold, with a 3D edge and dark text. */
+  supportAction: '#FAB005',
+  supportActionEdge: '#B77D00',
+  onSupportAction: '#1D2433',
   // Neutrals
   background: '#FFFFFF',
   surface: '#FFFFFF',
@@ -84,6 +88,9 @@ const dark: Colors = {
   streakText: '#FFA94D',
   gold: '#FFD43B',
   onGold: '#1D2433',
+  supportAction: '#FAB005',
+  supportActionEdge: '#A06C00',
+  onSupportAction: '#1D2433',
   background: '#0F1420',
   surface: '#182031',
   surfaceAlt: '#1F2940',

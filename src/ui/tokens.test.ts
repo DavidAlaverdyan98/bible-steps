@@ -68,6 +68,10 @@ describe.each(schemes)('D29: contrast in the %s theme', (scheme) => {
     }
   });
 
+  it("D92: the Support button's dark text on the collar gold meets 4.5:1", () => {
+    expect(contrastRatio(c.onSupportAction, c.supportAction)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it.each(fillPairs)('label %s on fill %s is at least 3:1', (label, fill) => {
     expect(contrastRatio(c[label], c[fill])).toBeGreaterThanOrEqual(3);
   });
