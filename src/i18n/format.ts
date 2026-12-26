@@ -18,15 +18,32 @@ export function formatLongDate(date: LocalDate, lang: Lang): string {
   );
 }
 
-/** A month and year, e.g. "December 2026" (Me, "Learning since", D86). */
-export function formatMonthYear(date: LocalDate, lang: Lang): string {
-  const [y, m] = date.split('-').map(Number);
-  const utc = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, 1));
-  return new Intl.DateTimeFormat(localeFor(lang), {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(utc);
+/** The month keys of `me.sinceMonth`, January first. */
+export const SINCE_MONTHS = [
+  'jan',
+  'feb',
+  'mar',
+  'apr',
+  'may',
+  'jun',
+  'jul',
+  'aug',
+  'sep',
+  'oct',
+  'nov',
+  'dec',
+] as const;
+
+/**
+ * Me, "Learning since" (D86): the month's key and the year. The month's words come from the strings,
+ * because Armenian joins "from" to the month itself ("դեկտեմբերից"), which a date formatter can't do.
+ */
+export function sinceMonth(date: LocalDate): {
+  month: (typeof SINCE_MONTHS)[number];
+  year: string;
+} {
+  const [y, m] = date.split('-');
+  return { month: SINCE_MONTHS[Number(m) - 1] ?? 'jan', year: y ?? '' };
 }
 
 /** A time of day given as HH:MM, e.g. "7:00 PM" or "19:00" (reminders). */

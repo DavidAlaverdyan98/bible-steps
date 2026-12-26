@@ -454,6 +454,11 @@ Practice offline, so `sync` sends them, incrementally:
 - **Dates and times** go through `src/i18n/format.ts`, with the locale `hy-AM` or `en`. English
   shows a 12-hour clock ("7:00 PM"), Armenian a 24-hour clock ("19:00"). Reminder times are still
   stored as `HH:MM`.
+- **Armenian endings** (Dec 26, 2026, David). An ending is joined with a hyphen only after a
+  number, a time, a price or a Latin word ("5-ից", "19:00-ին", "Google Play-ում", "@ani-ին"). After
+  an Armenian word it is part of the word, so the string holds the whole word: "Learning since"
+  takes the month from `me.sinceMonth` ("2026 թ․ դեկտեմբերից", never "դեկտեմբեր-ից"). A test
+  (`src/i18n/armenianEndings.test.ts`) checks every Armenian string.
 - **`npm run check:strings`** (part of `verify`) fails on a key missing in either language, an
   empty string, `TODO-HY`, placeholders that differ, an Armenian string with no Armenian letters
   (except a short list of names and layouts), a `{{count}}` without plural forms, or a number
@@ -511,7 +516,9 @@ and Russian words) and a reserved list (admin, support, official, church names, 
 **D83 — Christian profile symbols (R26, D74, my-list 2)** · `CONFIRMED` (Dec 18, 2026, David)
 The 16 presets are simple symbols drawn in code. Crosses are allowed. No depictions of Jesus,
 saints or people. The original IDs remain stable for stored profiles, including `sunrise` for
-the default dove. The translated labels name the new symbols.
+the default dove. The translated labels name the new symbols. The picture is round and is shown
+without a frame on every screen (Dec 26, 2026, David); with no picture yet, Me shows a round
+frame of the same size.
 
 **D20 — Invites (R34)** · `DEFAULT`
 Invite link `https://<domain>/i/<code>` (universal link and Android app link), with the fallback
@@ -817,7 +824,8 @@ shop, coins and paid lessons stay ruled out.
   swaps in the real source.
 - The way into Support on Me (Dec 26, 2026, David; `src/features/me/SupportCard.tsx`): a card
   right under the profile and streak card, in place of the old "Support Bible Steps" row. It has
-  the original lamp (happy, still), "Keep the lamp burning", "Every lesson is free. Help keep it
+  the supporter badge (40 dp, still; Dec 26, 2026, David: the streak card above already shows the
+  lamp), "Keep the lamp burning", "Every lesson is free. Help keep it
   that way." and a full-width "Support" button with a heart, in the collar gold
   (`supportAction`, its 3D edge `supportActionEdge`, dark text `onSupportAction`). The whole
   card opens Support. Only someone who isn't, or no longer is, a supporter sees it; an active or
