@@ -20,6 +20,7 @@
     "streak_other": "Անընդմեջ օրեր՝ {{count, number}}",
     "ring": "Այսօր՝ {{goal, number}} րոպեից {{minutes, number}}-ը",
     "ringOf": "{{goal, number}} րոպեից",
+    "ringUnit": "րոպե",
     "goalMet": "Նպատակը կատարված է",
     "level": "Մակարդակ {{number, number}}",
     "stone": {

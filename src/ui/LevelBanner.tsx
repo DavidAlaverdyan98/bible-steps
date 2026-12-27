@@ -13,8 +13,9 @@ export function LevelBanner({ level, title, lit, total }: LevelBannerProps) {
   const { t } = useTranslation();
   const c = useRoadColors();
   const label = t('ui.level', { number: level });
+  // No background of its own: the road row behind it shows the sky and the road.
   return (
-    <View style={[styles.scene, { backgroundColor: c.sky }]}>
+    <View style={styles.scene}>
       <View style={[styles.card, { borderColor: c.border, backgroundColor: c.glass }]}>
         <View style={styles.top}>
           <View

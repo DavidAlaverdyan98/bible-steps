@@ -509,7 +509,8 @@ const dayRoad: RoadColors = {
   clay: '#C47A3F',
   base: '#8A4A26',
   lip: '#FFE0A6',
-  cold: '#D9CCB6',
+  /** Unlit lamps: a shade darker than the road, so they stand out, but pale beside lit clay. */
+  cold: '#C9B897',
   coldBase: '#8A7656',
   coldLip: '#F6EEE0',
   shadow: '#6A5641',

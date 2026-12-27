@@ -20,6 +20,7 @@
     "streak_other": "Streak: {{count, number}} days",
     "ring": "{{minutes, number}} of {{goal, number}} min today",
     "ringOf": "of {{goal, number}} min",
+    "ringUnit": "min",
     "goalMet": "Goal met",
     "level": "Level {{number, number}}",
     "stone": {

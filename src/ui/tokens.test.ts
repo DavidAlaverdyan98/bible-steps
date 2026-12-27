@@ -150,3 +150,11 @@ it.each(schemes)(
 it('S05: the night footer keeps lamp gold for the selected tab', () => {
   expect(roadColors.dark.tabActive).toBe(colors.dark.gold);
 });
+
+it('S05 by day: unlit lamps stand out from the road, yet look unlit beside lit clay', () => {
+  const road = roadColors.light;
+  expect(contrastRatio(road.cold, road.trail)).toBeGreaterThanOrEqual(1.5);
+  expect(contrastRatio(road.cold, road.trailEdge)).toBeGreaterThanOrEqual(1.2);
+  // Lighter than lit clay: still clearly cold.
+  expect(contrastRatio(road.cold, '#000000')).toBeGreaterThan(contrastRatio(road.clay, '#000000'));
+});

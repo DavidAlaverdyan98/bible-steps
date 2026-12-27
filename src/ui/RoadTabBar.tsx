@@ -5,7 +5,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { Text } from './Text';
 import { useRoadColors } from './theme';
-import { fontFamily, radius, roadSizes, sizes, spacing } from './tokens';
+import { fontFamily, roadSizes, sizes, spacing } from './tokens';
 
 function TabIcon({ name, color }: { name: string; color: string }) {
   if (name === 'index')
@@ -73,8 +73,9 @@ export function RoadTabBar({
             }}
             onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
           >
+            {/* Every tab holds the same pill; only the selected one is coloured. */}
             <View
-              testID={selected ? 'tab-pill' : undefined}
+              testID={selected ? 'tab-pill' : 'tab-pill-slot'}
               style={[styles.pill, selected && { backgroundColor: c.tabPill }]}
             >
               <TabIcon name={route.name} color={color} />
@@ -99,21 +100,28 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
     flexDirection: 'row',
   },
+  // Four equal shares of the bar (basis 0), never sized by their labels. With the label's width as
+  // the basis, a long label ("Դասընթացներ") squeezed the other tabs below the pill's width, and
+  // Android clipped the pill's round ends: a square behind "Սովորել", a pill behind "Ես".
   tab: {
     flexGrow: 1,
     flexShrink: 1,
+    flexBasis: 0,
     minWidth: sizes.touchTarget,
     minHeight: sizes.touchTarget,
     paddingVertical: spacing.m,
+    paddingHorizontal: spacing.xs,
     alignItems: 'center',
     gap: spacing.xs,
   },
   selected: { fontFamily: fontFamily[800] },
-  // The selected icon sits on a rounded pill (gold glow at night, light amber by day).
+  // The selected icon sits on a rounded pill (gold glow at night, light amber by day). Fixed size,
+  // never shrunk, radius half its height: the same pill on every tab.
   pill: {
     width: roadSizes.tabPillWidth,
     height: roadSizes.tabPillHeight,
-    borderRadius: radius.round,
+    flexShrink: 0,
+    borderRadius: roadSizes.tabPillHeight / 2,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -18,6 +18,8 @@ export type LampState = 'done' | 'current' | 'unlocked' | 'locked';
 export type RoadLampProps = {
   state: LampState;
   title: string;
+  /** The lesson's level (1 when left out), so its tree keeps its place. */
+  level?: number;
   number: number;
   last: boolean;
   width: number;
@@ -33,6 +35,7 @@ export type RoadLampProps = {
 export function RoadLamp({
   state,
   title,
+  level = 1,
   number,
   last,
   width,
@@ -61,6 +64,7 @@ export function RoadLamp({
         width={width}
         height={height}
         stop={stop}
+        level={level}
         number={number}
         last={last}
         behind={behind}

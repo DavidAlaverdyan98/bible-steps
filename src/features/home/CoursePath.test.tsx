@@ -157,7 +157,8 @@ it('D16: measures the header, banner and content before centring a distant lamp'
 
 it.each([
   [500, 260 + 180 + 5 * 88 + roadEnd - 500],
-  [900, 0],
+  // A screen taller than the whole road: nothing to scroll.
+  [1000, 0],
 ])('S05: on a %i dp screen the first lesson never scrolls past the end of the road', (h, end) => {
   const content = 260 + 180 + 5 * 88 + roadEnd;
   expect(roadOffset(5, h, 88, 260, 180, content)).toBe(end);

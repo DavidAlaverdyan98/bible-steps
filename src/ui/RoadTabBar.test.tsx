@@ -2,7 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { i18n, setUiLanguage } from '@/i18n';
 import { RoadTabBar } from './RoadTabBar';
 import { ThemeOverride } from './theme';
-import { roadColors, sizes } from './tokens';
+import { StyleSheet } from 'react-native';
+import { roadColors, roadSizes, sizes, spacing } from './tokens';
 
 const routes = ['index', 'courses', 'friends', 'me'].map((name) => ({ name, key: name + '-key' }));
 const insets = { bottom: 30, top: 0, left: 0, right: 0 };
@@ -72,3 +73,42 @@ it.each([
     expect(screen.getByText(i18n.t('tabs.friends'))).toHaveStyle({ color: c.tabActive });
   },
 );
+
+it('S05: every tab gets the same round pill, an equal share of the bar and never a clipped pill', async () => {
+  // A long label next to a short one: the old bar sized tabs by their labels.
+  const descriptors = Object.fromEntries(
+    routes.map(({ key }, i) => [
+      key,
+      { options: { title: ['Սովորել', 'Դասընթացներ և ավելին', 'Ընկերներ', 'Ես'][i] } },
+    ]),
+  );
+  const styles = [];
+  for (const index of [0, 1, 2, 3]) {
+    const view = await render(
+      <RoadTabBar
+        state={{ index, routes }}
+        insets={insets}
+        emitter={{ emit: jest.fn() }}
+        navigateToTab={jest.fn()}
+        descriptors={descriptors}
+      />,
+    );
+    // Four slots of one size; the selected one is coloured.
+    expect(screen.getAllByTestId('tab-pill-slot')).toHaveLength(3);
+    const pill = StyleSheet.flatten(screen.getByTestId('tab-pill').props.style);
+    const slot = StyleSheet.flatten(screen.getAllByTestId('tab-pill-slot')[0]!.props.style);
+    expect(pill.width).toBe(slot.width);
+    expect(pill.height).toBe(slot.height);
+    expect(pill.flexShrink).toBe(0);
+    expect(pill.borderRadius).toBe(roadSizes.tabPillHeight / 2);
+    const { backgroundColor: _, ...shape } = pill;
+    styles.push(shape);
+    for (const tab of screen.getAllByRole('tab')) {
+      expect(tab).toHaveStyle({ flexGrow: 1, flexBasis: 0 });
+    }
+    await view.unmount();
+  }
+  expect(new Set(styles.map((s) => JSON.stringify(s))).size).toBe(1);
+  // Four equal tabs on the narrowest phone leave room for the pill.
+  expect((320 - 4 * 2 * spacing.xs) / 4).toBeGreaterThan(roadSizes.tabPillWidth);
+});
