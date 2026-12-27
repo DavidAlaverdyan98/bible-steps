@@ -236,7 +236,16 @@ export const sizes = {
   screenPaddingTablet: 24,
   tabletMinWidth: 600,
   /** Hero sizes (docs/design.md, "The hero"). */
-  hero: { s: 48, road: 64, m: 96, l: 160 },
+  hero: {
+    s: 48,
+    road: 64,
+    /** The current lesson's lamp on the road (S05). Its height must fit in `roadSizes.row`. */
+    roadCurrent: 84,
+    /** The lamp on Me's streak card (S10). In the layout it still takes only a `road` box. */
+    streak: 90,
+    m: 96,
+    l: 160,
+  },
   /** Below this, the hero leaves out its extras (dots, zzz, sparkles, wave lines). */
   heroExtrasMin: 64,
   feedbackTextMin: 160,
@@ -530,7 +539,8 @@ export const roadSizes = {
   row: 88,
   lamp: 64,
   glow: 120,
-  heroGlow: 184,
+  /** The halo around the current lamp: 184 around a 64 lamp, so it grows with the lamp. */
+  heroGlow: Math.round((sizes.hero.roadCurrent * 184) / 64),
   sunrise: 92,
   track: 40,
   rim: 4,

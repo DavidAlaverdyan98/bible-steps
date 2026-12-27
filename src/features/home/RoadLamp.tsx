@@ -32,6 +32,20 @@ export type RoadLampProps = {
   onPress: () => void;
 };
 
+/**
+ * Where a lamp sits in its row, centred on its stop: the current lamp is the bigger hero, and its
+ * tap area grows with it. Its start button takes the free side of the row, a little away from it.
+ */
+export function lampPlace(stopX: number, width: number, current: boolean) {
+  const lampWidth = current ? sizes.hero.roadCurrent : roadSizes.lamp;
+  const left = stopX - lampWidth / 2;
+  const actionSpace =
+    stopX >= width / 2
+      ? { right: width - left + spacing.xs, left: spacing.xs }
+      : { left: left + lampWidth + spacing.xs, right: spacing.xs };
+  return { left, lampWidth, actionSpace };
+}
+
 export function RoadLamp({
   state,
   title,
@@ -53,11 +67,7 @@ export function RoadLamp({
   const done = state === 'done';
   const disabled = state === 'locked';
   const label = t(`path.${state}`, { number, title });
-  const left = stop.x - roadSizes.lamp / 2;
-  const actionSpace =
-    stop.x >= width / 2
-      ? { right: width - left + spacing.xs, left: spacing.xs }
-      : { left: left + roadSizes.lamp + spacing.xs, right: spacing.xs };
+  const { left, lampWidth, actionSpace } = lampPlace(stop.x, width, current);
   return (
     <View style={[styles.row, { height, width, backgroundColor: c.sky }]}>
       <RoadSegment
@@ -77,10 +87,14 @@ export function RoadLamp({
         disabled={disabled}
         accessibilityState={{ disabled }}
         onPress={onPress}
-        style={({ pressed }) => [styles.target, { left }, pressed && styles.pressed]}
+        style={({ pressed }) => [
+          styles.target,
+          { left, width: lampWidth },
+          pressed && styles.pressed,
+        ]}
       >
         {current ? (
-          <Hero mood={mood} size="road" roadMotion={visible ? 'flame' : 'still'} />
+          <Hero mood={mood} size="roadCurrent" roadMotion={visible ? 'flame' : 'still'} />
         ) : (
           <ClayLamp lit={done} />
         )}
@@ -97,7 +111,7 @@ export function RoadLamp({
         )}
       </Pressable>
       {current && (
-        <View style={[styles.action, actionSpace]}>
+        <View style={[styles.action, actionSpace]} testID="road-start">
           <Pressable3D
             accessibilityRole="button"
             accessibilityLabel={t('path.start', { number })}
@@ -121,7 +135,6 @@ const styles = StyleSheet.create({
   row: { justifyContent: 'center', overflow: 'hidden' },
   target: {
     position: 'absolute',
-    width: roadSizes.lamp,
     minHeight: roadSizes.lamp,
     alignItems: 'center',
     justifyContent: 'center',

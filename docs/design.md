@@ -210,7 +210,8 @@ lengths, and `hero-overview.png`).
 - **The flame is the streak:** an ember at 0 days, full from 100 (formula in D36), always at full
   brightness (no grace days, D71). One finished lesson or Practice a day grows it. Moods change it for a moment (cheer flares, oops dips and leans; sleepy
   stays small). Every change springs.
-- **Sizes:** `s` 48, `m` 96, `l` 160. Below 64 px the extras (thought dots, zzz, sparkles, wave
+- **Sizes:** `s` 48, `road` 64, `roadCurrent` 84 (the current lesson's lamp on the road, S05),
+  `streak` 90 (Me's streak card, S10; it takes only a 64 box in the layout), `m` 96, `l` 160. Below 64 px the extras (thought dots, zzz, sparkles, wave
   lines) are left out.
 - **Colours:** its own (`heroColors` in `tokens.ts`), the same in dark mode; only the shadow gets
   lighter.

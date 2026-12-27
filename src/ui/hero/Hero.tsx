@@ -22,6 +22,7 @@ import { useHeroActive } from './useHeroActive';
 
 export type { HeroMood, HeroSize } from './moods';
 export type { LampStyleId } from './lampStyles';
+export { HERO_ASPECT } from './HeroFigure';
 
 export type HeroProps = {
   mood: HeroMood;
