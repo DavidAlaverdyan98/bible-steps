@@ -74,7 +74,8 @@ The flame's base size comes from the streak. The mood then changes it for a mome
 ## Rules
 
 - Reduce motion on: no loops and no jumps. Show the mood's still pose, and cross-fade between moods.
-- Sizes used by `<Hero size>`: 48 (streak counter), 96 (cards), 160 (big moments). Below 64 px, hide
+- Sizes used by `<Hero size>`: 48 (streak counter), 84 (current lesson on the road), 90 (Me's streak
+  card), 96 (cards), 160 (big moments). Below 64 px, hide
   extras (thought dots, zzz, sparkles, wave lines).
 - Accessibility: the hero is decorative (`accessible={false}`). The words in `say` carry the meaning.
 - Sounds and haptics still fire only from `src/lib/moments.ts`.
