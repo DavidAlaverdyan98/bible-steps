@@ -6,6 +6,11 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **In Expo Go, sign-up (S11) has no button to press** (`src/features/account/SignUpScreen.tsx`).
+  D95 hides Google and Apple there, so after the first lesson (D34) Expo Go shows a sign-up screen
+  with only the boxes, unless the local test accounts (D81) show. *Fix:* when neither button is
+  shown, a short line such as "Sign-in needs the Bible Steps app, not Expo Go", once David gives
+  the en and hy text. *(Expo Go start fix, Dec 27, 2026)*
 - [ ] **A lesson synced more than 48 hours late loses its streak day without a word** (Dec 25,
   2026, fair minimum lesson time). `src/domain/serverChecks.ts` (`late`, D12) marks it
   `progress_only`; the phone counted it while offline (it can't know when the next sync comes), so
