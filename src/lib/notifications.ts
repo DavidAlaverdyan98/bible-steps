@@ -12,6 +12,7 @@ import { Platform } from 'react-native';
 
 import type { ReminderPort } from '@/data/reminderSync';
 import { CHALLENGE_CHANNEL } from '@/domain/push.ts';
+import { inExpoGo } from '@/lib/expoGo';
 import { log } from '@/lib/log';
 import { moments } from '@/lib/moments';
 
@@ -103,10 +104,12 @@ export type PushToken = { token: string; platform: 'ios' | 'android' };
 
 /**
  * R40: this phone's Expo push token, or null (no permission, no Firebase/APNs setup in this build,
- * or offline). The token itself is never logged (D79).
+ * offline, or Expo Go, whose push token would belong to Expo Go, D94). The token itself is never
+ * logged (D79).
  */
 export async function expoPushToken(): Promise<PushToken | null> {
   if (Platform.OS !== 'android' && Platform.OS !== 'ios') return null;
+  if (inExpoGo()) return null;
   const extra: unknown = Constants.expoConfig?.extra;
   const projectId =
     typeof extra === 'object' &&

@@ -25,6 +25,8 @@ export type SignUpScreenProps = {
   mode: SignUpMode;
   /** Apple sign-in exists only on iPhone. */
   appleShown: boolean;
+  /** Google sign-in needs its native module, which Expo Go doesn't have (D94). */
+  googleShown: boolean;
   privacyUrl: string | undefined;
   termsUrl: string | undefined;
   onProvider: (provider: Provider) => Promise<Result<SignInOutcome, FlowError>>;
@@ -161,15 +163,17 @@ export function SignUpScreen(props: SignUpScreenProps) {
             fullWidth
           />
         ) : null}
-        <Button
-          label={t('account.google')}
-          icon="logo-google"
-          variant={props.appleShown ? 'secondary' : 'primary'}
-          onPress={() => void run(() => props.onProvider('google'))}
-          disabled={providerDisabled}
-          loading={busy}
-          fullWidth
-        />
+        {props.googleShown ? (
+          <Button
+            label={t('account.google')}
+            icon="logo-google"
+            variant={props.appleShown ? 'secondary' : 'primary'}
+            onPress={() => void run(() => props.onProvider('google'))}
+            disabled={providerDisabled}
+            loading={busy}
+            fullWidth
+          />
+        ) : null}
         {props.localAccounts && props.localAccounts.length > 0 && props.onLocalAccount ? (
           <View style={styles.localSection}>
             <Text variant="caption" color="textMuted">

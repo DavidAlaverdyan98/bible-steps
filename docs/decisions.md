@@ -913,6 +913,22 @@ phone showed a new streak day, then the sync set it back to 0. So:
   "Lesson finished! It was very quick, so it doesn't count for today's streak. Take a little more
   time with the next one." It still counts as finished and unlocks the next lesson (D11).
 
+**D94 — The app also opens in Expo Go (D35)** · `CONFIRMED` (Dec 27, 2026, David)
+The development build stays the way to run and test the app (D35), but the app must also open in
+Expo Go on iPhone and Android, for a quick look without a build. In Expo Go:
+- The Google sign-in package (`@react-native-google-signin/google-signin`, the only native package
+  Expo Go lacks) is never loaded: `src/api/nativeSignIn.ts` loads it on first use, not at app
+  start, and only outside Expo Go. Only type imports of it at the top of a file.
+- The Google and Apple buttons are hidden: Expo Go has no Google module, and Apple signs Expo Go's
+  app ID there, which our server doesn't accept. So Expo Go can't sign in to a cloud project; the
+  dev-only local test accounts (D81) still work against the local Supabase.
+- No push token is asked for (`expoPushToken` returns null): Android Expo Go has no push, and on
+  iPhone the token would belong to Expo Go. Local reminders still work.
+- Sign-out and account deletion work without the Google package.
+In development and store builds nothing changes. If the Google module is missing there, the button
+is hidden and the app logs a clear error naming the missing module. Expo Go is detected with
+`inExpoGo()` in `src/lib/expoGo.ts`; Jest runs as a development build unless a test says otherwise.
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then

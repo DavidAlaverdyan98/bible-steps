@@ -15,6 +15,9 @@ jest.mock('expo-sqlite/kv-store', () => {
   return { __esModule: true, default: memoryKeyValue() };
 });
 
+// jest-expo reports Expo Go; tests run as the app's own build unless they say otherwise (D94).
+jest.mock('@/lib/expoGo', () => ({ inExpoGo: jest.fn(() => false) }));
+
 // The native sign-in sheets don't exist in Jest. Screens get sign-in through props; tests pass fakes.
 jest.mock('@react-native-google-signin/google-signin', () => ({
   GoogleSignin: {

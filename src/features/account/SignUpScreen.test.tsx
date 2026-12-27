@@ -8,6 +8,7 @@ function setup(overrides: Partial<SignUpScreenProps> = {}) {
   const props: SignUpScreenProps = {
     mode: 'sign_up',
     appleShown: true,
+    googleShown: true,
     privacyUrl: 'https://example.com/privacy',
     termsUrl: 'https://example.com/terms',
     onProvider: jest.fn(() => Promise.resolve(ok('done' as const))),

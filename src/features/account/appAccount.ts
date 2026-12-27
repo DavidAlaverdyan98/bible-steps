@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 
 import type { ChallengesApi } from '@/api/challengesApi';
 import type { FriendsApi } from '@/api/friendsApi';
-import { appleAvailable, nativeIdToken, nativeSignOut } from '@/api/nativeSignIn';
+import { appleAvailable, googleAvailable, nativeIdToken, nativeSignOut } from '@/api/nativeSignIn';
 import { supabaseBackend } from '@/api/supabaseBackend';
 import { env } from '@/config/env';
 import { createSyncEngine } from '@/data/sync';
@@ -93,4 +93,4 @@ export function startSyncTriggers(account: AccountDeps): () => void {
   return followSyncTriggers(engine, account.stores.progress, appSyncSources);
 }
 
-export { appleAvailable, syncAccount };
+export { appleAvailable, googleAvailable, syncAccount };
