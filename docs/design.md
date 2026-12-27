@@ -110,8 +110,11 @@ safe area with a thin divider against the scene. Use steps, book, people and per
 selected tab has a rounded pill behind its icon (`tabPill`: a gold glow at night, light amber by
 day), and its icon and bold label use `tabActive` (lamp gold at night, warm brown by day). Muted
 labels and icons, and the selected icon on its pill, meet 4.5:1 in both themes.
-Give each tab at least 48 dp in both directions. Allow the bar to grow for wrapped labels
-at 200% text size. Announce the tab name and selected state.
+Give each tab at least 48 dp in both directions. Every label stays on one line (D94): each tab
+is as wide as its pill or measured label needs, the free space is shared equally, and when the
+labels don't fit, all four shrink by the same factor. Tab labels grow with the text setting only
+to 130%, and the bar keeps its height when the tab or language changes. Announce the full tab
+name and selected state.
 
 ## The lesson path (S05 and Home)
 

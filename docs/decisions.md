@@ -913,6 +913,19 @@ phone showed a new streak day, then the sync set it back to 0. So:
   "Lesson finished! It was very quick, so it doesn't count for today's streak. Take a little more
   time with the next one." It still counts as finished and unlocks the next lesson (D11).
 
+**D94 — Tab labels on one line (S05, D85)** · `CONFIRMED` (Dec 27, 2026, David)
+Equal tabs wrapped "Դասընթացներ" onto two lines. So:
+- Each tab is as wide as its pill (at least 48 dp) or its label needs; the free space is shared
+  equally. Labels are measured on the phone, in the bold face, never sized for one word or phone
+  (`fitTabs` in `src/ui/tabFit.ts`).
+- A label never wraps, is never cut and never shows "…". If the labels don't all fit, all four
+  shrink by the same factor; never only one.
+- Tab labels grow with the phone's text setting only up to 130% (`roadSizes.tabLabelMaxFontScale`),
+  an exception to the 200% rule, because the bar has little room. Screen readers still get the
+  full name.
+- The label row has a fixed height, so the bar doesn't change height or jump when the tab or the
+  language changes.
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then

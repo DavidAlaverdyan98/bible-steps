@@ -541,6 +541,10 @@ export const roadSizes = {
   /** The pill behind the selected tab's icon. */
   tabPillWidth: 56,
   tabPillHeight: 32,
+  /** Tab labels grow with the phone's text setting up to 130%, not 200%: the bar is narrow (D94). */
+  tabLabelMaxFontScale: 1.3,
+  /** Room added to each measured label, for rounding and kerning, so it never wraps (D94). */
+  tabLabelSlack: 2,
   /** Me's week row: one small lamp a day. */
   weekLamp: 40,
 } as const;
