@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "A prayer from the bottom",
+  "passageLabel": "David's psalm after his great sin",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 51,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "The old heading of this psalm connects it with the day when Nathan came to David. The singer does not defend himself, but asks God to wash him clean and to renew him from within. He also promises that he will teach others the way back to God.",
+  "exercises": [
+    {
+      "id": "pp-15-18-e1",
+      "type": "multiple_choice",
+      "prompt": "What does he promise to do when he is forgiven?",
+      "options": [
+        "To build a palace",
+        "To leave the kingdom",
+        "To punish his enemies",
+        "To teach others God's ways"
+      ],
+      "answer": 3,
+      "explain": "A forgiven person can help others who have fallen."
+    },
+    {
+      "id": "pp-15-18-e2",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Have mercy on me",
+        "Wash me clean",
+        "Give me back my joy",
+        "A broken heart is my offering"
+      ],
+      "explain": "God wanted David's honest heart more than his animals."
+    },
+    {
+      "id": "pp-15-18-e3",
+      "type": "true_false",
+      "statement": "The singer asks God not to take his holy Spirit from him.",
+      "answer": true,
+      "explain": "He had seen how Saul lost his way, and he did not want to live far from God."
+    },
+    {
+      "id": "pp-15-18-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Wash me",
+          "right": "Take away my guilt"
+        },
+        {
+          "left": "Create in me",
+          "right": "Give me something new"
+        },
+        {
+          "left": "Do not cast me away",
+          "right": "Stay near me"
+        },
+        {
+          "left": "Open my lips",
+          "right": "Let me praise you"
+        }
+      ],
+      "explain": "The prayer begins with shame and moves toward praise."
+    },
+    {
+      "id": "pp-15-18-e5",
+      "type": "fill_gap",
+      "text": "Wash me, and I shall be whiter than ___.",
+      "options": [
+        "wool",
+        "milk",
+        "snow"
+      ],
+      "answer": 2,
+      "explain": "He believes that God can clean what he himself cannot."
+    }
+  ],
+  "reflection": "What would you say to God if you did not have to defend yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

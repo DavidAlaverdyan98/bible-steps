@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "An errand to the camp",
+  "passageLabel": "David visits his brothers in the valley of Elah",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 17,
+    "verses": "12-30"
+  },
+  "estMinutes": 4,
+  "summary": "Jesse sends David to the army with grain, bread and cheese, to see how his brothers are doing. There he hears the giant Goliath mocking Israel, and he sees grown soldiers running away. David asks how anyone can dare to insult the armies of the living God.",
+  "exercises": [
+    {
+      "id": "pp-15-03-e1",
+      "type": "fill_gap",
+      "text": "David called God the ___ God.",
+      "options": [
+        "distant",
+        "living",
+        "silent"
+      ],
+      "answer": 1,
+      "explain": "The soldiers saw a giant, and David remembered who God is."
+    },
+    {
+      "id": "pp-15-03-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jesse",
+          "right": "Wants news of his sons"
+        },
+        {
+          "left": "Eliab",
+          "right": "Is angry with David"
+        },
+        {
+          "left": "The soldiers",
+          "right": "Run from Goliath"
+        },
+        {
+          "left": "David",
+          "right": "Asks questions"
+        }
+      ],
+      "explain": "Everyone hears the same shouting, but not everyone answers it in the same way."
+    },
+    {
+      "id": "pp-15-03-e3",
+      "type": "true_false",
+      "statement": "David left his sheep with someone before he went to the camp.",
+      "answer": true,
+      "explain": "Even on an important errand he did not leave the sheep alone."
+    },
+    {
+      "id": "pp-15-03-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David rises early and takes the food",
+        "He greets his brothers",
+        "Goliath comes out and shouts",
+        "Eliab scolds David"
+      ],
+      "explain": "A simple errand for his father became the start of something great."
+    },
+    {
+      "id": "pp-15-03-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Eliab say about David's coming?",
+      "options": [
+        "That he came out of pride, to watch the battle",
+        "That he came at the right moment",
+        "That he had brought too little bread",
+        "That their father was ill"
+      ],
+      "answer": 0,
+      "explain": "His own brother judged his heart wrongly."
+    }
+  ],
+  "reflection": "When has a small, ordinary task led you to something important?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

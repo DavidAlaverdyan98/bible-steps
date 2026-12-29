@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "Do not forget his gifts",
+  "passageLabel": "A psalm of David about God's mercy",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 103,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "David speaks to his own soul and tells it to praise the Lord and not to forget what he has done. God forgives, heals and crowns a person with love. He knows how fragile we are, and he pities us as a father pities his children.",
+  "exercises": [
+    {
+      "id": "pp-15-22-e1",
+      "type": "true_false",
+      "statement": "The psalm says that God repays us exactly as our sins deserve.",
+      "answer": false,
+      "explain": "It says the opposite: he does not treat us as our sins deserve."
+    },
+    {
+      "id": "pp-15-22-e2",
+      "type": "fill_gap",
+      "text": "God remembers that we are ___.",
+      "options": [
+        "angels",
+        "dust",
+        "kings"
+      ],
+      "answer": 1,
+      "explain": "He does not ask of us what only an angel could do."
+    },
+    {
+      "id": "pp-15-22-e3",
+      "type": "multiple_choice",
+      "prompt": "How far has God taken our wrongs from us?",
+      "options": [
+        "As far as the next town",
+        "As far as the east is from the west",
+        "As far as the river",
+        "As far as one day's walk"
+      ],
+      "answer": 1,
+      "explain": "East and west never meet, and so what God has taken away does not come back."
+    },
+    {
+      "id": "pp-15-22-e4",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Praise the Lord, my soul",
+        "He forgives and heals",
+        "He is slow to anger",
+        "He knows what we are made of"
+      ],
+      "explain": "The man who fell so deeply knew what he was singing about."
+    },
+    {
+      "id": "pp-15-22-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The height of heaven",
+          "right": "The size of his mercy"
+        },
+        {
+          "left": "A father",
+          "right": "How God pities us"
+        },
+        {
+          "left": "The eagle",
+          "right": "Youth made new"
+        },
+        {
+          "left": "Dust",
+          "right": "How fragile we are"
+        }
+      ],
+      "explain": "David looks for pictures, because simple words are not enough."
+    }
+  ],
+  "reflection": "Which gift of God have you almost forgotten?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

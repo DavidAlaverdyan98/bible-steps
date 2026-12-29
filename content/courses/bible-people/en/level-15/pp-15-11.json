@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "King at last",
+  "passageLabel": "David becomes king of all Israel in the second book of Samuel",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 5,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Many years after the day of the oil, all the tribes come to David in Hebron and anoint him king. He is thirty years old when he begins to reign. He takes the strong city of Jerusalem, and he understands that God has made him king for the sake of the people.",
+  "exercises": [
+    {
+      "id": "pp-15-11-e1",
+      "type": "multiple_choice",
+      "prompt": "How did the tribes describe their bond with David?",
+      "options": [
+        "We are your bone and your flesh",
+        "We are strangers to you",
+        "We are your servants without pay",
+        "We are stronger than you"
+      ],
+      "answer": 0,
+      "explain": "They came to him as family."
+    },
+    {
+      "id": "pp-15-11-e2",
+      "type": "true_false",
+      "statement": "David became king over all the tribes in one day, straight after Goliath.",
+      "answer": false,
+      "explain": "First came years of flight, and then he ruled only Judah for more than seven years."
+    },
+    {
+      "id": "pp-15-11-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David reigns in Hebron",
+        "All the tribes come to him",
+        "He takes Jerusalem",
+        "The king of Tyre sends him cedar"
+      ],
+      "explain": "What God promised in Bethlehem came true slowly."
+    },
+    {
+      "id": "pp-15-11-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hebron",
+          "right": "Where the tribes anoint him"
+        },
+        {
+          "left": "Jerusalem",
+          "right": "Becomes his city"
+        },
+        {
+          "left": "Hiram of Tyre",
+          "right": "Sends cedar and builders"
+        },
+        {
+          "left": "The people",
+          "right": "The reason he was made king"
+        }
+      ],
+      "explain": "Power in the Bible is given for others."
+    },
+    {
+      "id": "pp-15-11-e5",
+      "type": "fill_gap",
+      "text": "The Lord told David to be a ___ to his people.",
+      "options": [
+        "judge only",
+        "shepherd",
+        "stranger"
+      ],
+      "answer": 1,
+      "explain": "The boy who kept sheep now had to care for people."
+    }
+  ],
+  "reflection": "What promise or hope are you still waiting for, and what is the waiting teaching you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

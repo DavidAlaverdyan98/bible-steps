@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "The enemy in the cave",
+  "passageLabel": "David spares Saul at En Gedi",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 24,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "Saul hunts David with three thousand men and walks alone into the very cave where David is hiding. David's men say that this is his chance. David will not touch the king, and outside he calls to Saul and shows him that he means no harm.",
+  "exercises": [
+    {
+      "id": "pp-15-08-e1",
+      "type": "fill_gap",
+      "text": "David called himself a dead dog and a ___.",
+      "options": [
+        "king",
+        "flea",
+        "lion"
+      ],
+      "answer": 1,
+      "explain": "He asked why the king of Israel should chase someone so small."
+    },
+    {
+      "id": "pp-15-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul enters the cave",
+        "David holds his men back",
+        "David calls after Saul",
+        "Saul asks for an oath about his family"
+      ],
+      "explain": "David wanted the kingdom from God's hand and not by murder."
+    },
+    {
+      "id": "pp-15-08-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David's men",
+          "right": "Want to use the moment"
+        },
+        {
+          "left": "David",
+          "right": "Refuses to harm the king"
+        },
+        {
+          "left": "Saul",
+          "right": "Admits that he has done evil"
+        },
+        {
+          "left": "The cave",
+          "right": "The place of the choice"
+        }
+      ],
+      "explain": "Having power over someone shows what is in our heart."
+    },
+    {
+      "id": "pp-15-08-e4",
+      "type": "multiple_choice",
+      "prompt": "How did Saul answer David's words outside the cave?",
+      "options": [
+        "He attacked at once",
+        "He wept and said that David was more righteous",
+        "He said nothing and left",
+        "He laughed at him"
+      ],
+      "answer": 1,
+      "explain": "Good given in place of evil reached even Saul's heart for a moment."
+    },
+    {
+      "id": "pp-15-08-e5",
+      "type": "true_false",
+      "statement": "David's men advised him to let Saul go.",
+      "answer": false,
+      "explain": "They told him that God had given his enemy into his hand."
+    }
+  ],
+  "reflection": "When could you have paid someone back, and what did you choose?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

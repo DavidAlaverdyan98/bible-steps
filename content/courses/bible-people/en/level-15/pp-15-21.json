@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "A great-grandmother from Moab",
+  "passageLabel": "The family of David at the end of the book of Ruth",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 4,
+    "verses": "13-22"
+  },
+  "estMinutes": 4,
+  "summary": "Long before David, a poor widow named Ruth came to Bethlehem from the foreign land of Moab. Boaz married her, and their son Obed became the father of Jesse and the grandfather of David. So Israel's best-loved king had a foreign woman of great faithfulness in his family.",
+  "exercises": [
+    {
+      "id": "pp-15-21-e1",
+      "type": "true_false",
+      "statement": "Obed was David's father.",
+      "answer": false,
+      "explain": "Obed was his grandfather, and Jesse was his father."
+    },
+    {
+      "id": "pp-15-21-e2",
+      "type": "fill_gap",
+      "text": "The women said that Ruth was better to Naomi than seven ___.",
+      "options": [
+        "servants",
+        "sons",
+        "houses"
+      ],
+      "answer": 1,
+      "explain": "In those days this was the highest praise for a daughter-in-law."
+    },
+    {
+      "id": "pp-15-21-e3",
+      "type": "order_events",
+      "prompt": "Put the family in order, from oldest to youngest.",
+      "items": [
+        "Boaz",
+        "Obed",
+        "Jesse",
+        "David"
+      ],
+      "explain": "God was preparing a king while people were only trying to be faithful."
+    },
+    {
+      "id": "pp-15-21-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ruth",
+          "right": "Came from Moab"
+        },
+        {
+          "left": "Boaz",
+          "right": "Married the widow"
+        },
+        {
+          "left": "Naomi",
+          "right": "Held the child in her arms"
+        },
+        {
+          "left": "Jesse",
+          "right": "David's father"
+        }
+      ],
+      "explain": "David's story grew out of the kindness of simple people."
+    },
+    {
+      "id": "pp-15-21-e5",
+      "type": "multiple_choice",
+      "prompt": "Who gave the baby Obed his name?",
+      "options": [
+        "The neighbour women",
+        "The king of Moab",
+        "Samuel the prophet",
+        "The priest of the town"
+      ],
+      "answer": 0,
+      "explain": "The whole neighbourhood rejoiced with Naomi, who had once come home empty."
+    }
+  ],
+  "reflection": "What good thing in your life began with the faithfulness of people before you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

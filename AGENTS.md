@@ -132,6 +132,7 @@ guessing from memory.
 | `npm run check:release-bundle` | Export the preview and production bundles and check the test course isn't in them (D69) |
 | `npm run strings:report` | Rewrite docs/progress/hy-review.md: Armenian strings to check, by screen |
 | `npm run bundle:content` | Regenerate the bundled-lesson index after adding or moving lessons |
+| `npm run people:import -- <zip>` | Bring in a People of the Bible zip (replaces `content/courses/bible-people` and `content/people.json`, D98) |
 
 | `npm run db:reset` / `db:test` / `db:types` | Rebuild the local database, run the pgTAP tests, regenerate `src/api/database.types.ts` |
 | `npm run sync:domain` | Copy `src/domain` into `supabase/functions/_shared/domain` (`check:domain` checks the copy) |

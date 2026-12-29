@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-25",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 25,
+  "version": 1,
+  "status": "draft",
+  "title": "A man after God's heart",
+  "passageLabel": "Paul sums up David's life in the book of Acts",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 13,
+    "verses": "16-23"
+  },
+  "estMinutes": 4,
+  "summary": "In a synagogue far from Israel Paul tells the history of his people in a few sentences. When he comes to David, he repeats what God said about him: a man after my own heart. Then he names what matters most: from David's family God brought a Saviour, Jesus.",
+  "exercises": [
+    {
+      "id": "pp-15-25-e1",
+      "type": "true_false",
+      "statement": "Paul says that Saul became king after David.",
+      "answer": false,
+      "explain": "Saul was first, and when God removed him, he raised up David."
+    },
+    {
+      "id": "pp-15-25-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Egypt",
+          "right": "Where God led the people out"
+        },
+        {
+          "left": "The judges",
+          "right": "Led them until Samuel"
+        },
+        {
+          "left": "Saul",
+          "right": "The king they asked for"
+        },
+        {
+          "left": "David",
+          "right": "The king God found"
+        }
+      ],
+      "explain": "Paul sees one hand at work through the whole story."
+    },
+    {
+      "id": "pp-15-25-e3",
+      "type": "order_events",
+      "prompt": "Put Paul's history in order.",
+      "items": [
+        "God leads the people out of Egypt",
+        "He gives them judges",
+        "He raises up David",
+        "He brings Jesus the Saviour"
+      ],
+      "explain": "David is a bridge between the old promise and the Saviour."
+    },
+    {
+      "id": "pp-15-25-e4",
+      "type": "multiple_choice",
+      "prompt": "Why did God call David a man after his heart?",
+      "options": [
+        "Because he was the strongest",
+        "Because he never made a mistake",
+        "Because he was rich",
+        "Because he would do what God wanted"
+      ],
+      "answer": 3,
+      "explain": "David fell badly, but he always turned back to God."
+    },
+    {
+      "id": "pp-15-25-e5",
+      "type": "fill_gap",
+      "text": "From David's family God brought to Israel a ___.",
+      "options": [
+        "builder",
+        "singer",
+        "Saviour"
+      ],
+      "answer": 2,
+      "explain": "The long story of David leads to one person."
+    }
+  ],
+  "reflection": "If someone summed up your life in one sentence, what would you want it to say?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

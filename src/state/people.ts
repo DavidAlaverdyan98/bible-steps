@@ -29,6 +29,8 @@ export type PersonView = {
 /**
  * D98: every person this build shows, in `order`: those with lessons on the phone (production:
  * approved ones only, R23) and those whose pack the manifest lists but the phone hasn't downloaded.
+ * A person whose `lessons` in people.json is still empty is hidden everywhere: the list, related
+ * people and suggestions all come from this list.
  */
 export function usePeople(): PersonView[] {
   const lessons = useLessonStates(PEOPLE_COURSE_ID);
@@ -36,6 +38,7 @@ export function usePeople(): PersonView[] {
   return useMemo(
     () =>
       PEOPLE.flatMap((person): PersonView[] => {
+        if (person.lessons.length === 0) return [];
         const own = lessons
           .filter((l) => l.entry.lesson.level === person.order)
           .map(({ entry, state }) => ({

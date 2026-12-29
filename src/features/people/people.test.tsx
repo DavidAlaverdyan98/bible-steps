@@ -294,6 +294,19 @@ describe('People of the Bible screens (D98)', () => {
     expect(onOpenPerson).toHaveBeenCalledWith('adam-and-eve');
   });
 
+  it('D98: a person with no lessons yet is hidden from the list, related links and the folder count', async () => {
+    usePacks.setState({ known: [{ ...abrahamPack, level: 4, path: 'packs/bible-people-4.json' }] });
+    await render(<PeoplePage />);
+    expect(screen.queryByText('Moses')).toBeNull();
+    await render(<PersonPage id="adam-and-eve" />);
+    expect(screen.queryByText('Moses')).toBeNull();
+    expect(
+      screen.getByRole('link', { name: i18n.t('people.relatedLabel', { name: 'Noah' }) }),
+    ).toBeOnTheScreen();
+    await render(<CoursesScreen onOpenCourse={jest.fn()} onOpenPeople={jest.fn()} />);
+    expect(screen.getByText(i18n.t('people.count', { count: 2 }))).toBeOnTheScreen();
+  });
+
   it('D98: a person this build does not show has a clear message', async () => {
     await render(<PersonPage id="abraham" />);
     expect(screen.getByText(i18n.t('people.notFound'))).toBeOnTheScreen();
@@ -309,7 +322,7 @@ describe('People of the Bible screens (D98)', () => {
   });
 
   it.each(['en', 'hy'] as const)(
-    'D98: "You finished … story" shows the logo, the lessons and related people to read next (%s)',
+    'D98: the finished screen shows the name, "You finished this story.", the logo, the lessons and people to read next (%s)',
     async (l) => {
       await i18n.changeLanguage(l);
       done('pp-1-01', 'pp-1-02');
@@ -324,10 +337,16 @@ describe('People of the Bible screens (D98)', () => {
         />,
       );
       const name = l === 'hy' ? 'Ադամ և Եվա' : 'Adam and Eve';
-      expect(screen.getByText(i18n.t('people.completeTitle', { name }))).toBeOnTheScreen();
+      expect(screen.getByRole('header', { name })).toBeOnTheScreen();
+      expect(screen.getByText(i18n.t('people.completeStory'))).toBeOnTheScreen();
+      expect(i18n.t('people.completeStory')).toBe(
+        l === 'hy' ? 'Դուք ավարտեցիք այս պատմությունը։' : 'You finished this story.',
+      );
       expect(screen.getByText(i18n.t('people.completeCount', { count: 2 }))).toBeOnTheScreen();
       expect(screen.queryByText(i18n.t('milestone.levelTitle', { number: 1 }))).toBeNull();
       const noah = l === 'hy' ? 'Նոյ' : 'Noah';
+      // Moses is related too, but has no lessons yet: never suggested.
+      expect(screen.getAllByRole('button', { name: /^(Open|Բացել)/ })).toHaveLength(1);
       fireEvent.press(
         screen.getByRole('button', { name: i18n.t('people.completeNextLabel', { name: noah }) }),
       );

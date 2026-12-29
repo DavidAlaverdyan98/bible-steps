@@ -375,14 +375,23 @@ Every person has their own lessons; nothing is taken from Simple Bible or Deeper
 - **Downloads.** Level 1 (Adam and Eve) ships inside the app like every course's level 1; each other
   person is one pack (one level). A person whose pack isn't on the phone yet is listed and says it
   downloads when online. Production shows approved lessons only and hides people without any.
-- **Finishing a person.** After their last lesson: "You finished <name>'s story" with their logo, the
-  lessons done, and up to three unfinished related people to read next, else the next unfinished
+- **Finishing a person.** After their last lesson: their name as the title, "You finished this
+  story." (hy «Դուք ավարտեցիք այս պատմությունը։», which needs no case ending or quotation marks
+  for any name), their logo, the lessons done, and up to three unfinished related people to read next, else the next unfinished
   person in the list. No level text and nothing "opened"; no extra points or lamps. In the list and
-  on the page a "Finished" mark with a full bar; every lesson can be repeated. The Armenian title
-  puts the name in «quotes» so it needs no case ending.
+  on the page a "Finished" mark with a full bar; every lesson can be repeated.
+- **People without lessons.** A person whose `lessons` in `people.json` is empty is hidden
+  everywhere: the list, the folder count, related people and suggestions. So the app works while
+  Adam and Eve (level 1, the bundled one) has none, and a person appears with no code change once
+  an import gives them lessons.
 - **Checks.** `validate:content`: every `pp-` lesson belongs to exactly one person, no person uses an
-  `sb-` or `db-` lesson, each person's lessons are their level's in order, in hy and en. Until the
-  real files arrive, `people.json` is empty (the folder stays hidden) and tests use sample people.
+  `sb-` or `db-` lesson, each person's lessons are their level's in order, in hy and en. Screen
+  tests use sample people; one test file also checks the real content, whatever it holds.
+- **Import.** Each zip from the writer holds everything so far (`content/courses/bible-people/**`
+  and `people.json`). `npm run people:import -- <zip>` checks it (nothing else may be in it; every
+  lesson sits where it says; `people.json` matches), replaces that folder and `content/people.json`
+  as a whole, copies lesson text unchanged, then runs `bundle:content` and `validate:content`.
+  On any problem nothing changes. (Dec 29, 2026, David.)
 - **Server.** No migration and no new table: `lessons_catalog` already has each lesson's level and
   position. `sync` and `enrollment` are as on main apart from the points above.
 

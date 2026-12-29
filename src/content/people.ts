@@ -19,7 +19,8 @@ export const PersonSchema = z.strictObject({
   subtitle: Words,
   /** The symbol drawn as the person's logo (no faces). */
   icon: z.string().regex(COURSE_ID),
-  lessons: z.array(z.string().regex(LESSON_ID)).min(1),
+  /** D98: empty until the person has lessons; the app hides them meanwhile. */
+  lessons: z.array(z.string().regex(LESSON_ID)),
   related: z.array(z.string().regex(COURSE_ID)),
 });
 

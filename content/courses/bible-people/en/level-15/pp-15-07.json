@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Goodbye in the field",
+  "passageLabel": "David must leave Jonathan in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 20,
+    "verses": "24-42"
+  },
+  "estMinutes": 4,
+  "summary": "David hides in the field while his friend Jonathan finds out what King Saul has decided. The answer is terrible: Saul wants David to die. An arrow tells David to flee, and the two friends weep as they say goodbye.",
+  "exercises": [
+    {
+      "id": "pp-15-07-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Saul notice at the feast of the new moon?",
+      "options": [
+        "A broken harp",
+        "David's empty place",
+        "A missing crown",
+        "A letter from Samuel"
+      ],
+      "answer": 1,
+      "explain": "On the second day he asked where the son of Jesse was."
+    },
+    {
+      "id": "pp-15-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David hides in the field",
+        "Saul asks about him at the table",
+        "Jonathan shoots the arrows",
+        "The friends say goodbye"
+      ],
+      "explain": "From this day David is a man without a home."
+    },
+    {
+      "id": "pp-15-07-e3",
+      "type": "fill_gap",
+      "text": "When they parted, David wept ___ of all.",
+      "options": [
+        "most",
+        "least",
+        "first"
+      ],
+      "answer": 0,
+      "explain": "A brave warrior was not ashamed of his tears."
+    },
+    {
+      "id": "pp-15-07-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The empty seat",
+          "right": "Shows that David is gone"
+        },
+        {
+          "left": "The far arrow",
+          "right": "Means that he must flee"
+        },
+        {
+          "left": "The three bows",
+          "right": "Show David's respect"
+        },
+        {
+          "left": "The oath",
+          "right": "Binds their children too"
+        }
+      ],
+      "explain": "Their friendship was stronger than the king's anger."
+    },
+    {
+      "id": "pp-15-07-e5",
+      "type": "true_false",
+      "statement": "The boy who picked up the arrows knew their secret meaning.",
+      "answer": false,
+      "explain": "Only Jonathan and David knew what the arrows meant."
+    }
+  ],
+  "reflection": "Which friend stood by you when it cost them something?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

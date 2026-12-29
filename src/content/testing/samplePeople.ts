@@ -4,9 +4,9 @@ import course from '../../../content/courses/simple-bible/course.json';
 import en from '../../../content/courses/simple-bible/en/level-1/sb-1-01.json';
 import hy from '../../../content/courses/simple-bible/hy/level-1/sb-1-01.json';
 
-/* Tests only (D98): a small People of the Bible until its real files arrive. Three people:
+/* Tests only (D98): a small People of the Bible for screen tests. Four people:
    Adam and Eve (level 1) and Noah (level 2) are on the phone with two lessons each; Abraham
-   (level 3) is only in the pack manifest. The lessons copy a real lesson's exercises under new
+   (level 3) is only in the pack manifest; Moses (level 4) has no lessons yet. The lessons copy a real lesson's exercises under new
    ids and made-up titles; nothing here is Bible text. */
 
 export const SAMPLE_PEOPLE: Person[] = [
@@ -17,7 +17,7 @@ export const SAMPLE_PEOPLE: Person[] = [
     subtitle: { en: 'The first people', hy: 'Առաջին մարդիկ' },
     icon: 'leaf',
     lessons: ['pp-1-01', 'pp-1-02'],
-    related: ['noah'],
+    related: ['moses', 'noah'],
   },
   {
     id: 'noah',
@@ -36,6 +36,16 @@ export const SAMPLE_PEOPLE: Person[] = [
     icon: 'stars',
     lessons: ['pp-3-01'],
     related: [],
+  },
+  {
+    // No lessons yet: hidden everywhere (D98).
+    id: 'moses',
+    order: 4,
+    name: { en: 'Moses', hy: 'Մովսես' },
+    subtitle: { en: 'He led his people out', hy: 'Նա դուրս բերեց իր ժողովրդին' },
+    icon: 'tablets',
+    lessons: [],
+    related: ['noah'],
   },
 ];
 

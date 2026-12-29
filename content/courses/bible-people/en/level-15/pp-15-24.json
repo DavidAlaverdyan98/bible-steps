@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "David looked further",
+  "passageLabel": "Peter speaks about David on the day of Pentecost",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 2,
+    "verses": "25-36"
+  },
+  "estMinutes": 4,
+  "summary": "On the day of Pentecost Peter stands before the crowd and quotes a psalm of David. The psalm says that God will not leave his Holy One in the grave. Peter explains that David died and his tomb is known to all, so he was speaking about someone else: the risen Christ.",
+  "exercises": [
+    {
+      "id": "pp-15-24-e1",
+      "type": "multiple_choice",
+      "prompt": "Which fact did Peter use to show that the psalm was not about David himself?",
+      "options": [
+        "David lived in another land",
+        "David had many sons",
+        "David never wrote songs",
+        "David's tomb was still among them"
+      ],
+      "answer": 3,
+      "explain": "Everyone in Jerusalem could go and see it."
+    },
+    {
+      "id": "pp-15-24-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David",
+          "right": "Died and was buried"
+        },
+        {
+          "left": "The Christ",
+          "right": "Was raised"
+        },
+        {
+          "left": "Peter",
+          "right": "A witness who explains"
+        },
+        {
+          "left": "The psalm",
+          "right": "Spoke of it long before"
+        }
+      ],
+      "explain": "For Peter the songs of David were also a window to the future."
+    },
+    {
+      "id": "pp-15-24-e3",
+      "type": "order_events",
+      "prompt": "Put the steps of Peter's speech in order.",
+      "items": [
+        "He quotes David's psalm",
+        "He says that David died",
+        "He explains that David spoke of the Christ",
+        "He says that Jesus was raised"
+      ],
+      "explain": "The greatest son of David is the one death could not hold."
+    },
+    {
+      "id": "pp-15-24-e4",
+      "type": "fill_gap",
+      "text": "God had sworn to David that one of his ___ would sit on his throne.",
+      "options": [
+        "brothers",
+        "soldiers",
+        "descendants"
+      ],
+      "answer": 2,
+      "explain": "Peter joins the old promise with what he himself had witnessed."
+    },
+    {
+      "id": "pp-15-24-e5",
+      "type": "true_false",
+      "statement": "Peter called David a prophet.",
+      "answer": true,
+      "explain": "He says that David saw ahead and spoke about the resurrection of the Christ."
+    }
+  ],
+  "reflection": "What does it change for you that God's promise is stronger than a grave?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

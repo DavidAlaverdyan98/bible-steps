@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Looking for someone to be kind to",
+  "passageLabel": "David and the grandson of Saul in the second book of Samuel",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 9,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "New kings often removed the family of the old king, but David asks whether anyone of Saul's house is left so that he can be kind to him. He finds Mephibosheth, the son of Jonathan, who comes in fear and bows to the ground. David tells him not to be afraid and gives him a place in his own home.",
+  "exercises": [
+    {
+      "id": "pp-15-14-e1",
+      "type": "multiple_choice",
+      "prompt": "How did Mephibosheth speak about himself before David?",
+      "options": [
+        "As a prince",
+        "As a judge",
+        "As a soldier",
+        "As a dead dog"
+      ],
+      "answer": 3,
+      "explain": "David had once used the same words about himself before Saul."
+    },
+    {
+      "id": "pp-15-14-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David",
+          "right": "Looks for someone to help"
+        },
+        {
+          "left": "Ziba",
+          "right": "Knows where he lives"
+        },
+        {
+          "left": "Mephibosheth",
+          "right": "Comes in fear"
+        },
+        {
+          "left": "Jonathan",
+          "right": "The friend remembered"
+        }
+      ],
+      "explain": "A promise to a friend was kept long after his death."
+    },
+    {
+      "id": "pp-15-14-e3",
+      "type": "fill_gap",
+      "text": "David told Ziba and his sons to ___ the land for Mephibosheth.",
+      "options": [
+        "guard",
+        "sell",
+        "farm"
+      ],
+      "answer": 2,
+      "explain": "A man who could not walk well would now always have bread."
+    },
+    {
+      "id": "pp-15-14-e4",
+      "type": "true_false",
+      "statement": "David called his kindness the kindness of God.",
+      "answer": true,
+      "explain": "He wanted to pass on to another what he himself had received."
+    },
+    {
+      "id": "pp-15-14-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David asks about Saul's family",
+        "Ziba tells about Jonathan's son",
+        "David says: do not be afraid",
+        "Mephibosheth lives in Jerusalem"
+      ],
+      "explain": "Kindness here does not wait to be asked, but goes and looks."
+    }
+  ],
+  "reflection": "Whom could you look for and help, although nobody expects it of you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

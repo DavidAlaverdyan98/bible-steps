@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Barefoot up the hill",
+  "passageLabel": "David flees from Absalom in the second book of Samuel",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 15,
+    "verses": "13-31"
+  },
+  "estMinutes": 4,
+  "summary": "David's own son Absalom has won the hearts of the people, and the king must leave his city. He climbs the Mount of Olives barefoot and weeping, with his head covered. Friends go with him, and he puts his future into God's hands.",
+  "exercises": [
+    {
+      "id": "pp-15-19-e1",
+      "type": "true_false",
+      "statement": "David took the ark of God with him as protection.",
+      "answer": false,
+      "explain": "He sent it back to the city and trusted that God could bring him back too."
+    },
+    {
+      "id": "pp-15-19-e2",
+      "type": "fill_gap",
+      "text": "David prayed that God would turn the ___ of Ahithophel into foolishness.",
+      "options": [
+        "sword",
+        "advice",
+        "song"
+      ],
+      "answer": 1,
+      "explain": "His wise counsellor had joined the enemy, and David answered with a prayer."
+    },
+    {
+      "id": "pp-15-19-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Absalom",
+          "right": "Wins the people's hearts"
+        },
+        {
+          "left": "Ittai",
+          "right": "Stays faithful"
+        },
+        {
+          "left": "Zadok",
+          "right": "Takes the ark back"
+        },
+        {
+          "left": "Ahithophel",
+          "right": "Joins the enemy"
+        }
+      ],
+      "explain": "Trouble shows who stands with us."
+    },
+    {
+      "id": "pp-15-19-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A messenger brings the bad news",
+        "Ittai refuses to leave the king",
+        "The ark goes back to Jerusalem",
+        "David climbs the hill in tears"
+      ],
+      "explain": "David did not claim the throne as his right, but left it to God to decide."
+    },
+    {
+      "id": "pp-15-19-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Ittai, the foreigner, answer when David told him to go home?",
+      "options": [
+        "That he was afraid of the road",
+        "That he would join Absalom",
+        "That he wanted more silver",
+        "That he would stay with the king in life and death"
+      ],
+      "answer": 3,
+      "explain": "A stranger was more loyal than David's own son."
+    }
+  ],
+  "reflection": "What would it mean for you to say to God: do what seems good to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

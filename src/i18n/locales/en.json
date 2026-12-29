@@ -840,7 +840,7 @@
     "notDownloaded": "This person's lessons download when you're online.",
     "notFound": "This person isn't available.",
     "finished": "Finished",
-    "completeTitle": "You finished {{name}}'s story",
+    "completeStory": "You finished this story.",
     "completeCount_one": "{{count, number}} lesson done",
     "completeCount_other": "{{count, number}} lessons done",
     "completeNext": "Read next",

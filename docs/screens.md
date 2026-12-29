@@ -240,7 +240,7 @@ Courses are unlimited and share one daily goal (R6, R7).
 
 **S26 People of the Bible (D98).** A folder card at the end of S14 (hidden when the build shows
 nobody, as production does until lessons are approved) opens the list: each person's logo, name,
-subtitle and "3 of 16" with a progress bar, or "Finished" with a check once all their lessons are
+subtitle and "3 of 16" with a progress bar (people without lessons yet are not listed), or "Finished" with a check once all their lessons are
 done. A person whose pack isn't on the phone yet says it downloads when online. The course itself
 is never in the course list, onboarding, the road or "My courses".
 
@@ -251,8 +251,8 @@ it opens after the one before it. Done lessons can be repeated. Related people a
 end. Logos: one object per person, drawn in code (`src/features/people/personArt*.ts`), day and
 night, never a face.
 
-**Person finished (D98).** After a person's last lesson, instead of S16: "You finished <name>'s
-story" with their logo, the number of lessons done and "Read next": up to three unfinished related
+**Person finished (D98).** After a person's last lesson, instead of S16: their name as the title,
+"You finished this story." under it, their logo, the number of lessons done and "Read next": up to three unfinished related
 people, else the next unfinished person in the list, each opening S27. No level text, nothing
 "opened", no extra points.
 

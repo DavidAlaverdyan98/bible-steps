@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The son nobody mentioned",
+  "passageLabel": "Samuel comes to the family of Jesse in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 16,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "Samuel the prophet comes to Bethlehem with a horn of oil, because God has chosen a new king there. Seven brothers pass before him, and God chooses none of them. Then the youngest is called in from the field, and Samuel pours the oil on David's head.",
+  "exercises": [
+    {
+      "id": "pp-15-01-e1",
+      "type": "fill_gap",
+      "text": "Samuel said: we will not sit down until ___ comes.",
+      "options": [
+        "the army",
+        "he",
+        "Saul"
+      ],
+      "answer": 1,
+      "explain": "The whole family had to wait for the boy they had forgotten."
+    },
+    {
+      "id": "pp-15-01-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel is sent to Bethlehem",
+        "Seven brothers pass by",
+        "David is called in",
+        "Samuel pours the oil on David"
+      ],
+      "explain": "David's story begins with God's choice, and only later comes the crown."
+    },
+    {
+      "id": "pp-15-01-e3",
+      "type": "match_pairs",
+      "prompt": "Match each one with what he does in the story.",
+      "pairs": [
+        {
+          "left": "Samuel",
+          "right": "Brings a horn of oil"
+        },
+        {
+          "left": "Jesse",
+          "right": "Shows his sons one by one"
+        },
+        {
+          "left": "Eliab",
+          "right": "Looks like a king"
+        },
+        {
+          "left": "David",
+          "right": "Is called from the field"
+        }
+      ],
+      "explain": "The one who looks right and the one who is chosen are not the same person."
+    },
+    {
+      "id": "pp-15-01-e4",
+      "type": "multiple_choice",
+      "prompt": "What came upon David from the day he was anointed?",
+      "options": [
+        "The Spirit of the Lord",
+        "A deep sleep",
+        "A crown of gold",
+        "The anger of his father"
+      ],
+      "answer": 0,
+      "explain": "He had no throne yet, but God was already with him."
+    },
+    {
+      "id": "pp-15-01-e5",
+      "type": "true_false",
+      "statement": "Jesse told Samuel about David before showing him the other sons.",
+      "answer": false,
+      "explain": "Only when Samuel asked if there were more sons did Jesse mention the youngest one."
+    }
+  ],
+  "reflection": "Where in your life do you feel forgotten by others, and how does this story speak to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

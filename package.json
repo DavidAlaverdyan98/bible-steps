@@ -84,6 +84,7 @@
     "check:release-bundle": "tsx scripts/check-release-bundle.ts",
     "strings:report": "tsx scripts/strings-report.ts",
     "bundle:content": "tsx scripts/bundle-content.ts",
+    "people:import": "tsx scripts/import-people.ts",
     "catalog:publish": "tsx scripts/publish-catalog.ts",
     "packs:build": "tsx scripts/build-packs.ts",
     "packs:upload": "tsx scripts/upload-packs.ts",

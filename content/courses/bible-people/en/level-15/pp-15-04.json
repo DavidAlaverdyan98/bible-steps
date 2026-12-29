@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Lion, bear and giant",
+  "passageLabel": "David stands before Goliath in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 17,
+    "verses": "31-54"
+  },
+  "estMinutes": 4,
+  "summary": "Saul thinks that David is too young to fight. David answers that God already saved him from a lion and a bear, and that God will save him now too. With a sling and one stone he brings down the giant, so that all may know that there is a God in Israel.",
+  "exercises": [
+    {
+      "id": "pp-15-04-e1",
+      "type": "true_false",
+      "statement": "David ran away from Goliath at first and then came back.",
+      "answer": false,
+      "explain": "He ran quickly toward him to meet him."
+    },
+    {
+      "id": "pp-15-04-e2",
+      "type": "multiple_choice",
+      "prompt": "Why did David take off Saul's armour?",
+      "options": [
+        "Goliath asked him to",
+        "It was broken",
+        "It belonged to Jonathan",
+        "He was not used to it"
+      ],
+      "answer": 3,
+      "explain": "He went with what he knew: a staff, a sling and his trust in God."
+    },
+    {
+      "id": "pp-15-04-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David tells Saul about the lion and the bear",
+        "He tries on the armour",
+        "He chooses the stones",
+        "The stone hits the giant's forehead"
+      ],
+      "explain": "David learned courage alone with the sheep, before anyone was watching."
+    },
+    {
+      "id": "pp-15-04-e4",
+      "type": "fill_gap",
+      "text": "David said that the ___ belongs to the Lord.",
+      "options": [
+        "valley",
+        "battle",
+        "sword"
+      ],
+      "answer": 1,
+      "explain": "Victory did not depend on who had the bigger weapon."
+    },
+    {
+      "id": "pp-15-04-e5",
+      "type": "match_pairs",
+      "prompt": "Match each thing with its place in the story.",
+      "pairs": [
+        {
+          "left": "The lion and the bear",
+          "right": "Earlier help from God"
+        },
+        {
+          "left": "The armour",
+          "right": "Not right for David"
+        },
+        {
+          "left": "Five smooth stones",
+          "right": "Chosen for the sling"
+        },
+        {
+          "left": "The sword of Goliath",
+          "right": "Did not save him"
+        }
+      ],
+      "explain": "Remembering God's past help gave David courage for a new danger."
+    }
+  ],
+  "reflection": "What help from the past can give you courage for today's difficulty?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Music for a troubled king",
+  "passageLabel": "David plays for Saul in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 16,
+    "verses": "14-23"
+  },
+  "estMinutes": 4,
+  "summary": "King Saul has no peace, and his servants look for someone who plays the harp well. One of them knows a son of Jesse who can play, is brave and has the Lord with him. So the shepherd boy enters the palace, and when he plays, Saul feels better.",
+  "exercises": [
+    {
+      "id": "pp-15-02-e1",
+      "type": "true_false",
+      "statement": "A servant told Saul about David before Saul knew him.",
+      "answer": true,
+      "explain": "The servant praised his music, his courage and his wise words, and said that the Lord was with him."
+    },
+    {
+      "id": "pp-15-02-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Saul",
+          "right": "Has no peace"
+        },
+        {
+          "left": "The servant",
+          "right": "Knows a good player"
+        },
+        {
+          "left": "Jesse",
+          "right": "Sends his son with gifts"
+        },
+        {
+          "left": "David",
+          "right": "Plays the harp"
+        }
+      ],
+      "explain": "God opens a door to the palace through one servant's word."
+    },
+    {
+      "id": "pp-15-02-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul is troubled",
+        "A servant speaks about David",
+        "Messengers come to Jesse",
+        "David plays and Saul feels better"
+      ],
+      "explain": "The next king first enters the palace as someone who serves."
+    },
+    {
+      "id": "pp-15-02-e4",
+      "type": "multiple_choice",
+      "prompt": "What happened when David played for Saul?",
+      "options": [
+        "The guards left the palace",
+        "Saul fell asleep for a week",
+        "The servants began to laugh",
+        "Saul was refreshed and felt better"
+      ],
+      "answer": 3,
+      "explain": "A gift learned quietly in the fields became help for another person."
+    },
+    {
+      "id": "pp-15-02-e5",
+      "type": "fill_gap",
+      "text": "Jesse sent bread, ___ and a young goat with David.",
+      "options": [
+        "wine",
+        "gold",
+        "honey"
+      ],
+      "answer": 0,
+      "explain": "A father from Bethlehem sends what his home can give."
+    }
+  ],
+  "reflection": "What gift of yours could bring peace to someone this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

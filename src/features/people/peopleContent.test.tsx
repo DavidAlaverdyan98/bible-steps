@@ -1,0 +1,118 @@
+import { fireEvent, render, renderHook, screen } from '@testing-library/react-native';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { jsonPaths } from '../../../scripts/content-files';
+import { env } from '@/config/env';
+import { setDownloadedLessons } from '@/content/loader';
+import type { ManifestEntry } from '@/content/packFormat';
+import { PEOPLE } from '@/content/peopleData';
+import { LessonSchema } from '@/content/schema';
+import { i18n } from '@/i18n';
+import { usePacks } from '@/state/packs';
+import { usePeople } from '@/state/people';
+import { useProgress } from '@/state/progress';
+import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
+
+import { CoursesScreen } from '../courses/CoursesScreen';
+import { PeopleScreen } from './PeopleScreen';
+
+/* D98 with the real content/people.json and the real People of the Bible lessons, whatever the
+   latest import holds: people without lessons (Adam and Eve, for now) are hidden everywhere,
+   and nothing here changes when a person gets lessons. */
+
+jest.mock('@/config/env', () => ({
+  ...jest.requireActual<typeof import('@/config/env')>('@/config/env'),
+  env: { contentChannel: 'development', feedbackUrl: undefined },
+}));
+
+const withLessons = PEOPLE.filter((p) => p.lessons.length > 0);
+const without = PEOPLE.filter((p) => p.lessons.length === 0);
+
+/** Every downloaded-level lesson (2 and up) of bible-people, as packs bring them. */
+const packLessons = jsonPaths('content/courses/bible-people')
+  .filter((p) => !p.endsWith('/course.json'))
+  .map((p) =>
+    LessonSchema.parse(JSON.parse(readFileSync(join(__dirname, '..', '..', '..', p), 'utf8'))),
+  )
+  .filter((l) => l.level >= 2);
+
+const manifestFor = (level: number): ManifestEntry => ({
+  course: 'bible-people',
+  lang: 'en',
+  level,
+  version: 1,
+  sha256: 'a'.repeat(64),
+  path: `packs/bible-people-${level}.json`,
+  lessons: 1,
+  bytes: 1000,
+  title: { en: 'x', hy: 'x' },
+});
+
+function PeoplePage() {
+  return <PeopleScreen people={usePeople()} onOpenPerson={jest.fn()} onBack={jest.fn()} />;
+}
+
+describe('People of the Bible with the real content (D98)', () => {
+  beforeEach(() => {
+    Object.assign(env, { contentChannel: 'development' });
+    useProgress.setState({ results: [] });
+    useSettings.setState({ ...DEFAULT_SETTINGS, onboardingDone: true, activeCourses: [] });
+    usePacks.setState({ known: [] });
+    setDownloadedLessons([]);
+  });
+  afterAll(() => setDownloadedLessons([]));
+
+  it('D98: people.json passes and some people have no lessons yet', () => {
+    expect(PEOPLE).toHaveLength(36);
+    expect(without.length).toBeGreaterThan(0);
+  });
+
+  it('D98: with no pack on the phone and none listed, nobody shows and the folder is hidden', async () => {
+    expect((await renderHook(() => usePeople())).result.current.map((p) => p.person.id)).toEqual(
+      withLessons.filter((p) => p.order === 1).map((p) => p.id),
+    );
+  });
+
+  it('D98: a person with no lessons stays hidden, even if a pack for their level is listed', async () => {
+    usePacks.setState({ known: PEOPLE.map((p) => manifestFor(p.order)) });
+    const shown = (await renderHook(() => usePeople())).result.current;
+    expect(shown.map((p) => p.person.id)).toEqual(withLessons.map((p) => p.id));
+    for (const view of shown) {
+      // Related people and suggestions come from this list, so the hidden never appear there.
+      expect(without.map((p) => p.id)).not.toContain(view.person.id);
+    }
+  });
+
+  it("D98: once downloaded, each person's lessons are on their page, the first one open", async () => {
+    setDownloadedLessons(packLessons);
+    const shown = (await renderHook(() => usePeople())).result.current;
+    for (const p of withLessons) {
+      const view = shown.find((v) => v.person.id === p.id);
+      expect(view?.lessons.map((l) => l.lessonId)).toEqual(p.lessons);
+      expect(view?.lessons.map((l) => l.state)).toEqual(
+        p.lessons.map((_, i) => (i === 0 ? 'open' : 'locked')),
+      );
+    }
+  });
+
+  it('D98: the folder counts only people with lessons', async () => {
+    setDownloadedLessons(packLessons);
+    const onOpenPeople = jest.fn();
+    await render(<CoursesScreen onOpenCourse={jest.fn()} onOpenPeople={onOpenPeople} />);
+    expect(
+      screen.getByText(i18n.t('people.count', { count: withLessons.length })),
+    ).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: i18n.t('people.openLabel') }));
+    expect(onOpenPeople).toHaveBeenCalled();
+  });
+
+  it('D98: the list shows only people with lessons', async () => {
+    setDownloadedLessons(packLessons);
+    await render(<PeoplePage />);
+    const shown = (p: (typeof PEOPLE)[number]) =>
+      screen.queryByText(p.name.en) ?? screen.queryByText(p.name.hy);
+    for (const p of withLessons) expect(shown(p)).toBeOnTheScreen();
+    for (const p of without) expect(shown(p)).toBeNull();
+  });
+});

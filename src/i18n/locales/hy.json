@@ -840,7 +840,7 @@
     "notDownloaded": "Այս մարդու դասերը կներբեռնվեն, երբ առցանց լինեք։",
     "notFound": "Այս անձը հասանելի չէ։",
     "finished": "Ավարտված է",
-    "completeTitle": "Դուք ավարտեցիք պատմությունը՝ «{{name}}»",
+    "completeStory": "Դուք ավարտեցիք այս պատմությունը։",
     "completeCount_one": "Անցած դասեր՝ {{count, number}}",
     "completeCount_other": "Անցած դասեր՝ {{count, number}}",
     "completeNext": "Կարդացեք հաջորդը",

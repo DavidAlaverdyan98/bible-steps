@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "A song that woke jealousy",
+  "passageLabel": "The people praise David in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 18,
+    "verses": "5-16"
+  },
+  "estMinutes": 4,
+  "summary": "After the victory the women come out singing that Saul struck thousands and David tens of thousands. Saul cannot bear the song, and from that day he watches David with suspicion. David goes on doing his work wisely, and the people love him.",
+  "exercises": [
+    {
+      "id": "pp-15-06-e1",
+      "type": "true_false",
+      "statement": "Saul began to be afraid of David.",
+      "answer": true,
+      "explain": "He saw that the Lord was with David and had left him."
+    },
+    {
+      "id": "pp-15-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The women",
+          "right": "Sing and dance"
+        },
+        {
+          "left": "Saul",
+          "right": "Counts who gets more praise"
+        },
+        {
+          "left": "The people",
+          "right": "Love David"
+        },
+        {
+          "left": "David",
+          "right": "Acts wisely"
+        }
+      ],
+      "explain": "The same success was joy for some and poison for one."
+    },
+    {
+      "id": "pp-15-06-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Saul do with David after the spear missed him?",
+      "options": [
+        "He sent him back to the sheep",
+        "He sent him away and made him a commander",
+        "He put him in prison",
+        "He gave him his crown"
+      ],
+      "answer": 1,
+      "explain": "Saul wanted him far away, but this made the people know David even better."
+    },
+    {
+      "id": "pp-15-06-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The women meet the army with songs",
+        "Saul grows angry at their words",
+        "He throws a spear at David",
+        "David leads a thousand soldiers"
+      ],
+      "explain": "Being praised did not make David proud, and being hated did not make him bitter."
+    },
+    {
+      "id": "pp-15-06-e5",
+      "type": "fill_gap",
+      "text": "All Israel and Judah ___ David.",
+      "options": [
+        "loved",
+        "feared",
+        "forgot"
+      ],
+      "answer": 0,
+      "explain": "Jealousy could not stop what God was doing."
+    }
+  ],
+  "reflection": "How do you feel when someone near you is praised more than you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

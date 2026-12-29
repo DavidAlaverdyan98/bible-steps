@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Who builds for whom",
+  "passageLabel": "God's promise to David through Nathan",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 7,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "David lives in a house of cedar and wants to build a house for God. That night God answers through Nathan the prophet: it is not you who will build for me, but I will build for you. God promises a son of David whose kingdom will last for ever.",
+  "exercises": [
+    {
+      "id": "pp-15-13-e1",
+      "type": "true_false",
+      "statement": "God said that David himself would build the temple.",
+      "answer": false,
+      "explain": "God said that David's son would build a house for his name."
+    },
+    {
+      "id": "pp-15-13-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David",
+          "right": "Wants to give God a house"
+        },
+        {
+          "left": "Nathan",
+          "right": "Carries God's answer"
+        },
+        {
+          "left": "The son",
+          "right": "Will build the temple"
+        },
+        {
+          "left": "The throne",
+          "right": "Will stand for ever"
+        }
+      ],
+      "explain": "Christians see this promise fulfilled in Jesus, the son of David."
+    },
+    {
+      "id": "pp-15-13-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David thinks about God's house",
+        "Nathan first says: do it",
+        "God speaks to Nathan at night",
+        "David hears the promise"
+      ],
+      "explain": "David wanted to give, and he found out that he was receiving."
+    },
+    {
+      "id": "pp-15-13-e4",
+      "type": "fill_gap",
+      "text": "Even if the son does wrong, God's ___ will not leave him.",
+      "options": [
+        "sword",
+        "love",
+        "voice"
+      ],
+      "answer": 1,
+      "explain": "God promises to correct him, but not to give him up."
+    },
+    {
+      "id": "pp-15-13-e5",
+      "type": "multiple_choice",
+      "prompt": "What did God remind David of?",
+      "options": [
+        "That he had once lived in Egypt",
+        "That he had won without help",
+        "That he was the oldest son",
+        "That he took him from following the sheep"
+      ],
+      "answer": 3,
+      "explain": "Everything David had, from the field to the throne, was a gift."
+    }
+  ],
+  "reflection": "When have you wanted to do something for God and found that he had already done more for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

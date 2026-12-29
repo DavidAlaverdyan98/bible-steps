@@ -1,0 +1,94 @@
+{
+  "id": "pp-15-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "The king who stayed at home",
+  "passageLabel": "David, Bathsheba and Uriah in the second book of Samuel",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 11,
+    "verses": "1-27"
+  },
+  "estMinutes": 4,
+  "summary": "While his army is at war, David stays in Jerusalem, sees Bathsheba and takes her, although she is the wife of his soldier Uriah. When she expects a child, he tries to cover it up, and in the end he has Uriah killed. The chapter ends with a short sentence: what David had done displeased the Lord.",
+  "exercises": [
+    {
+      "id": "pp-15-16-e1",
+      "type": "true_false",
+      "statement": "Uriah would not go home to rest while his comrades slept in tents.",
+      "answer": true,
+      "explain": "His loyalty made the king's plan fail and showed the king's guilt more clearly."
+    },
+    {
+      "id": "pp-15-16-e2",
+      "type": "multiple_choice",
+      "prompt": "What did David order Joab to do with Uriah?",
+      "options": [
+        "To let him rest",
+        "To place him where the fighting was hardest",
+        "To send him to another country",
+        "To give him a higher rank"
+      ],
+      "answer": 1,
+      "explain": "David did not lift the sword himself, but the death was his doing."
+    },
+    {
+      "id": "pp-15-16-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David",
+          "right": "Uses his power for evil"
+        },
+        {
+          "left": "Bathsheba",
+          "right": "Is taken from her home"
+        },
+        {
+          "left": "Uriah",
+          "right": "Stays faithful to his comrades"
+        },
+        {
+          "left": "Joab",
+          "right": "Carries out the cruel order"
+        }
+      ],
+      "explain": "The Bible does not hide the sins of its heroes."
+    },
+    {
+      "id": "pp-15-16-e4",
+      "type": "fill_gap",
+      "text": "What David had done ___ the Lord.",
+      "options": [
+        "displeased",
+        "surprised",
+        "pleased"
+      ],
+      "answer": 0,
+      "explain": "Nobody accused the king, but God had seen everything."
+    },
+    {
+      "id": "pp-15-16-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David sees Bathsheba from the roof",
+        "He calls Uriah back from the war",
+        "He writes a letter to Joab",
+        "Uriah dies in the battle"
+      ],
+      "explain": "One wrong step was covered by a second and a third."
+    }
+  ],
+  "reflection": "Where might you be hiding a wrong thing instead of bringing it into the light?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: This lesson tells about adultery and murder in careful words. Please check that it suits your readers, and that nothing puts the blame on Bathsheba."
+  }
+}

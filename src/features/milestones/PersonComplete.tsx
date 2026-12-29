@@ -20,7 +20,8 @@ export type PersonCompleteProps = {
 };
 
 /**
- * D98: a person's story finished. Their logo, the lessons done and up to three people to read
+ * D98: a person's story finished. Their name as the title, "You finished this story." (no case
+ * ending to get wrong in Armenian), their logo, the lessons done and up to three people to read
  * next; no level text and nothing opened, since people don't lock each other. Nothing is earned
  * beyond the lesson itself.
  */
@@ -42,13 +43,14 @@ export function PersonComplete({
       screen
       visible
       variant="celebration"
-      title={t('people.completeTitle', { name })}
+      title={name}
       line={moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
       onRequestClose={onContinue}
       primary={{ label: t('common.continue'), onPress: onContinue }}
     >
       {me ? (
         <View style={styles.center}>
+          <Text align="center">{t('people.completeStory')}</Text>
           <PersonIcon icon={me.person.icon} size={sizes.personTile.header} />
           <Text color="textMuted" align="center">
             {t('people.completeCount', { count: me.lessons.length })}

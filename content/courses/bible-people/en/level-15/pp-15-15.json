@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Water from Bethlehem",
+  "passageLabel": "David's brave men in the second book of Samuel",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 23,
+    "verses": "13-17"
+  },
+  "estMinutes": 4,
+  "summary": "David is in the cave of Adullam, and enemies hold his home town of Bethlehem. He says how much he would like water from the well by the gate. Three of his men break through the enemy lines and bring it, but David pours it out before the Lord.",
+  "exercises": [
+    {
+      "id": "pp-15-15-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did David think that the water was too costly to drink?",
+      "options": [
+        "It was needed for the horses",
+        "It came from a stranger",
+        "He had paid much silver for it",
+        "It was like the blood of the men who fetched it"
+      ],
+      "answer": 3,
+      "explain": "He saw the price that others had paid for his wish."
+    },
+    {
+      "id": "pp-15-15-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The cave",
+          "right": "David's hiding place"
+        },
+        {
+          "left": "Bethlehem",
+          "right": "In the enemy's hands"
+        },
+        {
+          "left": "The three men",
+          "right": "Risk their lives"
+        },
+        {
+          "left": "The poured water",
+          "right": "A gift to God"
+        }
+      ],
+      "explain": "A good leader does not take the love of others for granted."
+    },
+    {
+      "id": "pp-15-15-e3",
+      "type": "fill_gap",
+      "text": "The three men drew water from the well by the ___ of Bethlehem.",
+      "options": [
+        "palace",
+        "altar",
+        "gate"
+      ],
+      "answer": 2,
+      "explain": "It was the water of his childhood."
+    },
+    {
+      "id": "pp-15-15-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David speaks of his longing",
+        "The three break through the camp",
+        "They bring the water",
+        "David pours it out before the Lord"
+      ],
+      "explain": "David gave to God what was too precious for himself."
+    },
+    {
+      "id": "pp-15-15-e5",
+      "type": "true_false",
+      "statement": "David drank the water and praised its taste.",
+      "answer": false,
+      "explain": "He would not drink it, because men had risked their lives for it."
+    }
+  ],
+  "reflection": "Who has given something costly for you, and have you thanked them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

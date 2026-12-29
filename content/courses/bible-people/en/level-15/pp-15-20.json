@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "Everything comes from you",
+  "passageLabel": "David's last great prayer in the first book of Chronicles",
+  "passageRef": {
+    "book": "1CH",
+    "chapter": 29,
+    "verses": "10-20"
+  },
+  "estMinutes": 4,
+  "summary": "David is old, and he has gathered much for the temple that his son Solomon will build. Before all the people he thanks God and says that every gift they give first came from God's own hand. He knows that life is like a passing shadow, but his joy is great.",
+  "exercises": [
+    {
+      "id": "pp-15-20-e1",
+      "type": "fill_gap",
+      "text": "Everything comes from you, and we have given you only what is from your ___.",
+      "options": [
+        "house",
+        "hand",
+        "book"
+      ],
+      "answer": 1,
+      "explain": "When we give to God, we return what is already his."
+    },
+    {
+      "id": "pp-15-20-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Riches and honour",
+          "right": "Come from God"
+        },
+        {
+          "left": "The gathered treasure",
+          "right": "For the temple"
+        },
+        {
+          "left": "Solomon",
+          "right": "Will build it"
+        },
+        {
+          "left": "The people",
+          "right": "Give with joy"
+        }
+      ],
+      "explain": "David did not build the temple, but he was glad to prepare it for another."
+    },
+    {
+      "id": "pp-15-20-e3",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the prayer.",
+      "items": [
+        "The greatness and power are yours",
+        "Who am I, that we can give",
+        "You look at the heart",
+        "Give my son a whole heart"
+      ],
+      "explain": "David's life began among sheep and ends with thanks."
+    },
+    {
+      "id": "pp-15-20-e4",
+      "type": "true_false",
+      "statement": "David asked God to give Solomon a whole heart.",
+      "answer": true,
+      "explain": "More than wealth, he wanted his son to have a heart that keeps God's ways."
+    },
+    {
+      "id": "pp-15-20-e5",
+      "type": "multiple_choice",
+      "prompt": "How does David describe human life in this prayer?",
+      "options": [
+        "Our days are like a mountain",
+        "Our days never end",
+        "Our days on earth are like a shadow",
+        "Our days are like a strong wall"
+      ],
+      "answer": 2,
+      "explain": "Even a famous king knew that he was only a guest here."
+    }
+  ],
+  "reflection": "What do you own that you could see as a gift passed through your hands?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

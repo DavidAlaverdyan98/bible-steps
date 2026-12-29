@@ -619,7 +619,7 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `people.completeCount_other` | Անցած դասեր՝ {{count, number}} | {{count, number}} lessons done | new | to check |
 | `people.completeNext` | Կարդացեք հաջորդը | Read next | new | to check |
 | `people.completeNextLabel` | Բացել՝ «{{name}}» | Open {{name}} | new | to check |
-| `people.completeTitle` | Դուք ավարտեցիք պատմությունը՝ «{{name}}» | You finished {{name}}'s story | new | to check |
+| `people.completeStory` | Դուք ավարտեցիք այս պատմությունը։ | You finished this story. | new | to check |
 | `people.count_one` | {{count, number}} մարդ | {{count, number}} person | new | to check |
 | `people.count_other` | {{count, number}} մարդ | {{count, number}} people | new | to check |
 | `people.finished` | Ավարտված է | Finished | new | to check |

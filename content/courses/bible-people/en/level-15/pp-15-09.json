@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Abigail stops a disaster",
+  "passageLabel": "Abigail meets David in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 25,
+    "verses": "14-35"
+  },
+  "estMinutes": 4,
+  "summary": "David and his men protected the shepherds of rich Nabal, but Nabal insulted them. David sets out in anger to destroy Nabal's whole house. Abigail, Nabal's wife, hurries to meet him with food and wise words, and David listens to her.",
+  "exercises": [
+    {
+      "id": "pp-15-09-e1",
+      "type": "true_false",
+      "statement": "David thanked Abigail for keeping him from shedding blood.",
+      "answer": true,
+      "explain": "He blessed God for sending her and blessed her for her good sense."
+    },
+    {
+      "id": "pp-15-09-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nabal insults David's messengers",
+        "A servant tells Abigail",
+        "Abigail bows before David",
+        "David accepts her gift and sends her in peace"
+      ],
+      "explain": "David spared Saul in the cave, yet here he needed someone to stop him."
+    },
+    {
+      "id": "pp-15-09-e3",
+      "type": "fill_gap",
+      "text": "Abigail asked David not to ___ himself with his own hand.",
+      "options": [
+        "avenge",
+        "praise",
+        "feed"
+      ],
+      "answer": 0,
+      "explain": "She saw that David would regret this blood when he became king."
+    },
+    {
+      "id": "pp-15-09-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nabal",
+          "right": "Answers good with insults"
+        },
+        {
+          "left": "The servant",
+          "right": "Warns Abigail"
+        },
+        {
+          "left": "Abigail",
+          "right": "Brings food and peace"
+        },
+        {
+          "left": "David",
+          "right": "Turns back from his plan"
+        }
+      ],
+      "explain": "One person who acts quickly and wisely can stop much evil."
+    },
+    {
+      "id": "pp-15-09-e5",
+      "type": "multiple_choice",
+      "prompt": "How did Nabal's servant describe David's men?",
+      "options": [
+        "They stole our sheep",
+        "They asked for gold every day",
+        "They never spoke to us",
+        "They were like a wall around us"
+      ],
+      "answer": 3,
+      "explain": "The men had guarded the flocks by night and by day."
+    }
+  ],
+  "reflection": "Who can tell you the truth when you are angry, and do you listen?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}
