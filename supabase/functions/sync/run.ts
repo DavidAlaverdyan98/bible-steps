@@ -11,6 +11,7 @@ import {
 import {
   applyResult,
   dueItems,
+  practiceItems,
   removedExercises,
   type ReviewItem,
 } from '../_shared/domain/review.ts';
@@ -98,6 +99,7 @@ export async function runSync(
   // 3. Judge the new ones, oldest first (D48), against the server's own facts.
   const catalog = await store.readCatalog(tx);
   const completed = await store.readCompleted(tx, userId);
+  const people = await store.readPeople(tx);
   // D96: each course's "kept open up to" mark, as stored before this sync.
   const marks = new Map(
     (await store.readEnrollments(tx, userId)).map((e) => [e.courseId, e.currentLessonId]),
@@ -120,7 +122,7 @@ export async function runSync(
     catalog,
     completedLessonIds: new Set(completed.map((c) => c.lessonId)),
     marks,
-    people: await store.readPeople(tx),
+    people,
     recentAccepted: await store.readRecentAccepted(tx, userId, since),
   });
   if (!judged.ok) {
@@ -322,7 +324,12 @@ export async function runSync(
         totals,
         // D96: every lesson done, in any course, also courses the user doesn't take.
         completedLessonIds: [...new Set(completedNow.map((c) => c.lessonId))].sort(),
-        reviewDueToday: dueItems(queue, today).filter((i) => activeCourses.has(i.courseId)).length,
+        // R20, D96: also mistakes from person lessons in courses the user hasn't added.
+        reviewDueToday: practiceItems(
+          dueItems(queue, today),
+          activeCourses,
+          new Set(people.flatMap((p) => p.lessonIds)),
+        ).length,
         ...(challenges === undefined ? {} : { challenges }),
       },
     },

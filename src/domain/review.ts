@@ -112,6 +112,19 @@ export function dueItems(items: readonly ReviewItem[], today: LocalDate): Review
     );
 }
 
+/**
+ * R19, R20, D96: the items Practice uses: those of the user's active courses, and every mistake
+ * from a People of the Bible lesson, also in a course the user hasn't added (or removed). They are
+ * due and repeated like any other item; the course is never added for the user.
+ */
+export function practiceItems<T extends Pick<ReviewItem, 'courseId' | 'lessonId'>>(
+  items: readonly T[],
+  activeCourseIds: ReadonlySet<string>,
+  personLessonIds: ReadonlySet<string>,
+): T[] {
+  return items.filter((i) => activeCourseIds.has(i.courseId) || personLessonIds.has(i.lessonId));
+}
+
 /** D8: minutes left in today's goal × 3 items, between 6 and 30; 6 once the goal is met. */
 export function practiceSize(minutesLeft: number): number {
   if (minutesLeft <= 0) return PRACTICE_MIN_ITEMS;

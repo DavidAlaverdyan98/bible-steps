@@ -6,9 +6,12 @@ import {
   cleanUp,
   COURSE,
   deps,
+  exerciseId,
   lessonId,
   newUser,
+  NOW,
   ok,
+  practice,
   request,
   result,
   seedCatalog,
@@ -163,6 +166,35 @@ Deno.test({ name: 'sync: People of the Bible', ...opts }, async (t) => {
           ['accepted', 'accepted'],
         );
         assertEquals(await mark(u.id), lessonId(6));
+      },
+    );
+
+    await t.step(
+      "D96: Practice counts a person lesson's mistakes in a course the user hasn't added",
+      async () => {
+        const u = await newUser();
+        await ok(await sync(u.token, body([result(9, { wrong: [exerciseId(9, 1)] })])));
+        const later = new Date(Date.parse(NOW) + 24 * 3_600_000).toISOString();
+        const next = await ok(await handleSync(request(u.token, body([])), deps(later)));
+        assertEquals(next.state.courses, []);
+        assertEquals(next.state.reviewDueToday, 1);
+        // Practised like any other item: right, so it moves up and is no longer due today.
+        const done = await ok(
+          await handleSync(
+            request(
+              u.token,
+              body([practice([{ exerciseId: exerciseId(9, 1), correct: true }], { now: later })]),
+            ),
+            deps(later),
+          ),
+        );
+        // It counts like any Practice session: accepted, with its minute.
+        assertEquals(
+          done.verdicts.map((v) => [v.status, v.minutes]),
+          [['accepted', 1]],
+        );
+        assertEquals(done.state.reviewDueToday, 0);
+        assertEquals(done.state.courses, []);
       },
     );
 

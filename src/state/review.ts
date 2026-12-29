@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 
-import { dueItems, previewReview, type ReviewItem } from '@/domain/review.ts';
+import { PERSON_LESSON_IDS } from '@/content/peopleData';
+import { dueItems, practiceItems, previewReview, type ReviewItem } from '@/domain/review.ts';
 import { useToday } from '@/lib/clock';
 
 import { useMyResults } from './selectors';
@@ -16,13 +17,13 @@ export function useReviewQueue(): ReviewItem[] {
   return useMemo(() => previewReview(official?.items ?? [], results), [official, results]);
 }
 
-/** R19, R20: the items due today in active courses, weakest first. */
+/** R19, R20, D96: the items due today in active courses and from person lessons, weakest first. */
 export function useDueItems(): ReviewItem[] {
   const queue = useReviewQueue();
   const today = useToday();
   const courses = useSettings((s) => s.activeCourses);
   return useMemo(() => {
     const active = new Set(courses.filter((c) => c.active).map((c) => c.courseId));
-    return dueItems(queue, today).filter((i) => active.has(i.courseId));
+    return practiceItems(dueItems(queue, today), active, PERSON_LESSON_IDS);
   }, [queue, today, courses]);
 }

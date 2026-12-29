@@ -151,6 +151,44 @@ describe('Practice (S15)', () => {
     expect(screen.queryByRole('button', { name: /^Practice/ })).toBeNull();
   });
 
+  it("D96: a mistake from a person's lesson is due in a course not added, which stays not added", async () => {
+    // sb-1-02 is one of Adam and Eve's lessons; sb-1-01 belongs to no person.
+    const personLesson = (() => {
+      const r = getLessons('simple-bible', 'en', 'development');
+      const l = r.ok ? r.value.find((e) => e.lesson.id === 'sb-1-02')?.lesson : undefined;
+      if (!l) throw new Error('sb-1-02 is not bundled');
+      return l;
+    })();
+    const notAdded = [
+      { courseId: 'deeper-bible', addedAt: '2027-01-11T08:00:00.000Z', active: true },
+    ];
+    useSettings.setState({ activeCourses: notAdded });
+    useProgress.setState({
+      results: [
+        fakeResult({
+          clientResultId: 'person',
+          lessonId: personLesson.id,
+          localDate: localDate('2027-01-11'),
+          finishedAt: '2027-01-11T08:04:00.000Z',
+          wrongExerciseIds: [personLesson.exercises[0]?.id ?? ''],
+        }),
+        fakeResult({
+          clientResultId: 'road',
+          lessonId: lesson.id,
+          localDate: localDate('2027-01-11'),
+          finishedAt: '2027-01-11T07:04:00.000Z',
+          wrongExerciseIds: [exercise.id],
+        }),
+      ],
+    });
+    await home();
+    // Only the person lesson's mistake: Simple Bible's own lesson stays out.
+    expect(screen.getByRole('button', { name: 'Practice · 1 due' })).toBeTruthy();
+    await render(<PracticeScreen onExit={() => {}} random={() => 0} moments={quietMoments} />);
+    expect(screen.getByText(i18n.t('practice.header', { count: 1 }))).toBeTruthy();
+    expect(useSettings.getState().activeCourses).toEqual(notAdded);
+  });
+
   it.each(['en', 'hy'] as const)(
     'R17, R19: the due item is asked, then saved as one Practice result (%s)',
     async (lang) => {

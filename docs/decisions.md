@@ -316,6 +316,14 @@ wherever it is played.
   and the phone sends unsent results oldest first, so an offline chain is never refused.
 - **Done everywhere, counted once.** Minutes, streak days and challenge points count exactly as
   before; a lesson done again is a repeat (D9) wherever it is played.
+- **Practice.** A mistake in a person's lesson joins its course's review queue (R16) and is in
+  Practice even if the user hasn't added that course (or removed it). It is due, counted and
+  repeated like any other item; the course is never added for the user. One rule,
+  `practiceItems` in `src/domain/review.ts`, serves the phone and `sync`'s `reviewDueToday`.
+  (Added Dec 29, 2026, David.)
+- **A person starting with a course's first lesson.** A brand-new user whose very first lesson is
+  that one, played from the person's page, gets that course added (D47): the server can't tell
+  where a lesson was played. Accepted for now; `validate:content` warns about such a person.
 - **The mark ("kept open up to").** `course_enrollment.current_lesson_id` (D16). `sync` stores the
   later of the stored mark and the first lesson not done, so it only moves forward past done
   lessons and never back. Every lesson up to it stays open. **This keeps D41's case:** if an update
@@ -334,8 +342,14 @@ wherever it is played.
   can read or write it. `validate:content` checks people.json: every lesson exists in hy and en,
   every related person exists, nothing appears twice, names and subtitles in hy and en with no
   digits (R14).
-- **Order on a cloud project:** the migration, then `catalog:publish`, then deploy `sync` and
-  `enrollment`, then the app update.
+- **Order on a cloud project** (David runs each; this repo's Supabase settings are
+  `supabase/config.jsonc`, where every function has `verify_jwt: false` because each checks the
+  sign-in itself with `getClaims` in `_shared/auth.ts`):
+  1. `npx supabase db push --remote` (the migration; `--remote`, or it goes to the local database);
+  2. `npm run catalog:publish -- --target dev` (or `prod`);
+  3. `npx supabase functions deploy sync --no-verify-jwt` and
+     `npx supabase functions deploy enrollment --no-verify-jwt`;
+  4. the app update.
 
 ## Accounts
 
