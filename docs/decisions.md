@@ -130,6 +130,7 @@ the most recently *added* course.
 Lessons are ordered by (level, position). Finishing lesson N with status `accepted` or
 `progress_only` unlocks N+1; finishing the last lesson of a level unlocks the first lesson of the
 next level. `course_enrollment.current_lesson_id` points at the highest unlocked lesson.
+Since Dec 29, 2026 that column is D96's "kept open up to" mark, and lessons open as D96 says.
 
 **D17 — Content IDs never change** · `DEFAULT`
 Lesson IDs and exercise IDs are permanent. An exercise whose meaning changes gets a new ID. When an
@@ -161,7 +162,10 @@ a validator error. So Armenian and English users always see the same path.
 For a day before the earliest entry in the goal history, the earliest goal applies; with no history at
 all, the default (10 minutes). A goal change applies from the day it was made (D1).
 
-**D41 — Lessons added later (D16)** · `CONFIRMED` (Dec 8, 2026)
+**D41 — Lessons added later (D16)** · `REPLACED by D96` (Dec 29, 2026; was `CONFIRMED` Dec 8, 2026)
+*Replaced:* with People of the Bible a lesson can be finished far ahead of the road, and this rule
+would then open every lesson before it. D96 keeps the case it solved (an inserted lesson is never
+skipped) without that. The old text, for the record:
 Every lesson up to the one after the highest finished lesson is unlocked. Unlocked lessons that aren't
 finished show as current, and "Continue" opens the first of them, so a lesson inserted by a content
 update is not skipped.
@@ -198,8 +202,9 @@ pack ships its lessons (Task 6.4 and the release steps).
 
 **D47 — A course with no enrollment yet (D16, D41)** · `CONFIRMED` (Dec 9, 2026)
 The server finds the unlocked lessons from the course's catalog order and the user's completed
-lessons, as the phone does (D41). With nothing completed, only the first lesson (level 1, position 1)
-is unlocked.
+lessons, as the phone does (D41; since Dec 29, 2026, D96). With nothing completed, only the first
+lesson (level 1, position 1) is unlocked. Since D96, `sync` creates the course's row only for a
+user's very first lesson played on its road, never for a lesson from a person's page.
 
 **D48 — A batch is judged oldest first** · `CONFIRMED` (Dec 9, 2026)
 `sync` judges a batch in `finished_at` order. Each lesson judged `accepted` or `progress_only` counts
@@ -293,6 +298,44 @@ them. Development builds get a switch for that; everyone else keeps the road as 
   screen, and finishing saves no result, so no progress, minutes, streak, Practice items,
   challenge points, level reveal or sync. Unlocked lessons play and save as normal.
 - **Off.** The road is exactly the designed one.
+
+**D96 — People of the Bible, and when a lesson is open (R4, R14, R23, R29; replaces D41)** · `CONFIRMED` (Dec 29, 2026, David)
+People of the Bible (`content/people.json`, 36 people) lists existing lessons of Simple Bible and
+Deeper Bible per person, in story order. Lessons are never copied: a lesson is the same lesson
+wherever it is played.
+- **A person's list.** The first lesson is always open; each next one opens once the one before it
+  is done. Only lessons known in that place count (on the phone, the lessons this build shows,
+  approved ones in production, R23; on the server, the catalog), and a person with none is hidden.
+- **A course road.** A lesson is open if it is done, if every lesson before it in the course is
+  done, or if it is at or before the course's mark (below). A lesson done from a person's page
+  shows as done on the road but opens nothing after it; the road goes on from the first lesson
+  that isn't done. Done lessons can always be repeated (D9).
+- **Accepted.** A result is accepted if its lesson is open in its course or in at least one
+  person's list. One rule in `src/domain` (`unlock.ts`, `people.ts`, used by `serverChecks.ts`)
+  serves the phone and `sync`. A batch is judged in the order the lessons were finished (D48),
+  and the phone sends unsent results oldest first, so an offline chain is never refused.
+- **Done everywhere, counted once.** Minutes, streak days and challenge points count exactly as
+  before; a lesson done again is a repeat (D9) wherever it is played.
+- **The mark ("kept open up to").** `course_enrollment.current_lesson_id` (D16). `sync` stores the
+  later of the stored mark and the first lesson not done, so it only moves forward past done
+  lessons and never back. Every lesson up to it stays open. **This keeps D41's case:** if an update
+  adds a lesson in the middle, the new lesson is open and offered next (it is the first lesson not
+  done), and nobody loses a lesson they had open. The phone uses the mark from the last server state
+  it saved, so it works offline; a reinstall or a new phone gets it at the first sync.
+- **Old marks (D94).** A mark on one of the 50 replaced lessons counts only once the lesson right
+  before it is done again, so a mark set by retired progress never opens the new lessons. Check a
+  project with `supabase/scripts/d96-old-marks.sql` (read-only).
+- **Courses.** A lesson from a person's page never adds its course to the user's courses (R5, R7):
+  `sync` creates a course's row only for a user's very first lesson played on its road (D47). The
+  sync reply's new `state.completedLessonIds` lists every lesson done in any course, so the phone
+  keeps them after pruning (D60); older apps ignore it.
+- **Server data.** `people_lessons` (`person_id`, `position`, `lesson_id`), written only by
+  `catalog:publish` after the lessons, with only the lessons published to that target. No client
+  can read or write it. `validate:content` checks people.json: every lesson exists in hy and en,
+  every related person exists, nothing appears twice, names and subtitles in hy and en with no
+  digits (R14).
+- **Order on a cloud project:** the migration, then `catalog:publish`, then deploy `sync` and
+  `enrollment`, then the app update.
 
 ## Accounts
 
