@@ -26,6 +26,11 @@ export type OfficialState = {
   streak: { current: number; longest: number };
   days: readonly OfficialDay[];
   courses: readonly { courseId: string; completedLessonIds: readonly string[] }[];
+  /**
+   * D96: every lesson done, in any course, also courses the user doesn't take (a lesson done from
+   * a person's page). Missing from a server before D96.
+   */
+  completedLessonIds?: readonly string[];
 };
 
 type Unsent = Pick<SessionResult, 'localDate' | 'estMinutes' | 'sync'> & Forecastable;
@@ -137,9 +142,13 @@ export function studiedOn(
 
 type Done = Pick<SessionResult, 'courseId' | 'lessonId'> & Partial<Pick<SessionResult, 'kind'>>;
 
-/** R4, D16: a course's finished lessons: the server's list plus those saved on the phone. */
+/**
+ * R4, D16, D96: a course's finished lessons: the server's lists plus those saved on the phone. A
+ * lesson is done everywhere at once, so the server's list of every lesson done counts too; IDs of
+ * other courses in it are harmless (callers match lesson IDs).
+ */
 export function doneLessonIds(
-  official: Pick<OfficialState, 'courses'> | null,
+  official: Pick<OfficialState, 'courses' | 'completedLessonIds'> | null,
   results: readonly Done[],
   courseId: string,
 ): string[] {
@@ -147,7 +156,8 @@ export function doneLessonIds(
   const fromPhone = results.flatMap((r) =>
     r.kind !== 'practice' && r.courseId === courseId && r.lessonId ? [r.lessonId] : [],
   );
-  return [...new Set([...(fromServer ?? []), ...fromPhone])];
+  const everywhere = official?.completedLessonIds ?? [];
+  return [...new Set([...(fromServer ?? []), ...everywhere, ...fromPhone])];
 }
 
 const DAY_MS = 86_400_000;

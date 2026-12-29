@@ -93,6 +93,8 @@ export const ServerStateSchema = z.object({
       completedLessonIds: z.array(z.string()),
     }),
   ),
+  /** D96: every lesson done, in any course; missing from a server before D96. */
+  completedLessonIds: z.array(z.string()).optional(),
   /** R20: items due today on the server; missing before Step 3. */
   reviewDueToday: z.int().nonnegative().optional(),
   /** D86: all-time totals for Me; missing from a server before D86. */

@@ -183,6 +183,12 @@ describe('preview: the official snapshot plus what is not sent yet (R29, D60)', 
     expect(doneLessonIds(null, results, 'other')).toEqual(['o-1']);
   });
 
+  it("D96: a lesson done from a person's page counts as done, also in a course not taken", () => {
+    const official = { courses: [], completedLessonIds: ['db-18-02'] };
+    expect(doneLessonIds(official, [], 'deeper-bible')).toEqual(['db-18-02']);
+    expect(doneLessonIds({ courses: [] }, [], 'deeper-bible')).toEqual([]);
+  });
+
   it('D60: synced results older than 60 days are pruned; unsent ones never', () => {
     const now = new Date('2027-03-22T10:00:00.000Z');
     expect(keepResult(r('2027-01-21', 4, 'accepted'), now)).toBe(true);

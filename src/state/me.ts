@@ -22,7 +22,10 @@ export function useLifetimeTotals(): MeTotals {
   const snapshot = useServer((s) => s.snapshot);
   const longest = useStreak().longest;
   return useMemo(() => {
-    const known = new Set(snapshot?.courses.flatMap((c) => c.completedLessonIds) ?? []);
+    const known = new Set([
+      ...(snapshot?.courses.flatMap((c) => c.completedLessonIds) ?? []),
+      ...(snapshot?.completedLessonIds ?? []),
+    ]);
     if (snapshot && !snapshot.totals) {
       // An older server (D86): lessons and best streak from what is known; minutes and the first
       // day need every official day, which only the server has, so they wait for it.
