@@ -4,6 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import { env } from '@/config/env';
 import { getCourses, getLessons } from '@/content/loader';
 import type { Course } from '@/content/schema';
+import { PEOPLE } from '@/content/peopleData';
+import { folderPeople } from '@/features/people/folderPeople';
 import { PeopleFolderCard } from '@/features/people/PeopleFolderCard';
 import { useCurrentCourseId } from '@/state/course';
 import { usePeople } from '@/state/people';
@@ -17,7 +19,10 @@ import { spacing } from '@/ui/tokens';
 import { CourseCard } from './CourseCard';
 import { useCourseActions } from './useCourseActions';
 
-/** R2–R7: all courses stay open, with one shared goal. D98: People of the Bible below them. */
+/**
+ * R2–R7: all courses stay open, with one shared goal. D98: the Bible Heroes folder has its own
+ * place between "My courses" and "Add a course", since it isn't a course to add.
+ */
 export function CoursesScreen({
   onOpenCourse,
   onOpenPeople,
@@ -35,6 +40,37 @@ export function CoursesScreen({
     course,
     enrollment: enrolled.find((c) => c.courseId === course.id),
   }));
+  const shown = people.map((p) => p.person);
+  const icons = folderPeople(
+    PEOPLE.map((p) => p.id),
+    shown.map((p) => p.id),
+  ).flatMap((id) => shown.find((p) => p.id === id)?.icon ?? []);
+  /** "My courses" (active) or "Add a course" (the rest); nothing when empty. */
+  const section = (active: boolean) => {
+    const group = rows.filter((row) => Boolean(row.enrollment?.active) === active);
+    return group.length ? (
+      <View style={styles.group}>
+        <Text
+          variant="label"
+          accessibilityRole="header"
+          style={styles.caps}
+          color={{ value: road.muted }}
+        >
+          {active ? t('me.myCourses') : t('courses.addSection')}
+        </Text>
+        {group.map(({ course, enrollment }) => (
+          <CatalogCourse
+            key={course.id}
+            course={course}
+            active={active}
+            added={!!enrollment}
+            learning={active && current === course.id}
+            onContinue={() => onOpenCourse(course.id)}
+          />
+        ))}
+      </View>
+    ) : null;
+  };
   return (
     <Screen scroll aboveTabs background={road.sky}>
       <View>
@@ -43,39 +79,12 @@ export function CoursesScreen({
           {t('courses.subtitle')}
         </Text>
       </View>
-      {[true, false].map((active) => {
-        const group = rows.filter((row) => Boolean(row.enrollment?.active) === active);
-        return group.length ? (
-          <View key={String(active)} style={styles.group}>
-            <Text
-              variant="label"
-              accessibilityRole="header"
-              style={styles.caps}
-              color={{ value: road.muted }}
-            >
-              {active ? t('me.myCourses') : t('courses.addSection')}
-            </Text>
-            {group.map(({ course, enrollment }) => (
-              <CatalogCourse
-                key={course.id}
-                course={course}
-                active={active}
-                added={!!enrollment}
-                learning={active && current === course.id}
-                onContinue={() => onOpenCourse(course.id)}
-              />
-            ))}
-          </View>
-        ) : null;
-      })}
+      {section(true)}
       {/* D98: hidden when this build shows nobody (production: no approved lessons yet, R23). */}
       {people.length > 0 ? (
-        <PeopleFolderCard
-          count={people.length}
-          icons={people.map((p) => p.person.icon)}
-          onOpen={onOpenPeople}
-        />
+        <PeopleFolderCard count={people.length} icons={icons} onOpen={onOpenPeople} />
       ) : null}
+      {section(false)}
     </Screen>
   );
 }

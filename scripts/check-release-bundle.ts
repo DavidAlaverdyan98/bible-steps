@@ -12,7 +12,8 @@ import { ROOT } from './content-files';
 // preview or production bundle has any of them, or if the development bundle lacks them (then the
 // check itself is broken).
 
-const TEST_COURSE_MARKERS = ['tst-1-01', 'tst-1-02'];
+// The test course's lesson IDs and its title, "TEST – do not ship" (content/courses/test-course).
+const TEST_COURSE_MARKERS = ['tst-1-01', 'tst-1-02', 'do not ship'];
 const LOCAL_AUTH_MARKERS = ['local.test', 'bible-steps-local-dev-pass-1'];
 // D95: ALL_LEVELS_MARKER in src/features/dev/allLevels.tsx.
 const ALL_LEVELS_MARKERS = ['dev-show-all-levels'];

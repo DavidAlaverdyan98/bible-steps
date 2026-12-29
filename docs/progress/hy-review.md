@@ -620,28 +620,28 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `people.completeNext` | Կարդացեք հաջորդը | Read next | new | to check |
 | `people.completeNextLabel` | Բացել՝ «{{name}}» | Open {{name}} | new | to check |
 | `people.completeStory` | Դուք ավարտեցիք այս պատմությունը։ | You finished this story. | new | to check |
-| `people.count_one` | {{count, number}} մարդ | {{count, number}} person | new | to check |
-| `people.count_other` | {{count, number}} մարդ | {{count, number}} people | new | to check |
+| `people.count_one` | {{count, number}} հերոս | {{count, number}} hero | new | to check |
+| `people.count_other` | {{count, number}} հերոս | {{count, number}} heroes | new | to check |
 | `people.finished` | Ավարտված է | Finished | new | to check |
-| `people.folderSubtitle` | Հետևեք մեկ մարդու պատմությանը՝ դաս առ դաս։ | Follow one person's story, lesson by lesson. | new | to check |
+| `people.folderSubtitle` | Հետևեք մեկ հերոսի պատմությանը՝ դաս առ դաս։ | Follow one hero's story, lesson by lesson. | new | to check |
 | `people.lessonDone` | {{title}}, անցած է | {{title}}, done | new | to check |
 | `people.lessonLocked` | {{title}}, դեռ բաց չէ | {{title}}, not yet open | new | to check |
 | `people.lessonOpen` | {{title}}, բաց է | {{title}}, open | new | to check |
 | `people.lessons` | Դասեր | Lessons | new | to check |
 | `people.lockedHint` | Կբացվի, երբ ավարտեք նախորդ դասը։ | Opens when you finish the lesson before it. | new | to check |
-| `people.notDownloaded` | Այս մարդու դասերը կներբեռնվեն, երբ առցանց լինեք։ | This person's lessons download when you're online. | new | to check |
-| `people.notFound` | Այս անձը հասանելի չէ։ | This person isn't available. | new | to check |
+| `people.notDownloaded` | Այս հերոսի դասերը կներբեռնվեն, երբ առցանց լինեք։ | This hero's lessons download when you're online. | new | to check |
+| `people.notFound` | Այս հերոսը հասանելի չէ։ | This hero isn't available. | new | to check |
 | `people.open` | Բացել | Open | new | to check |
-| `people.openLabel` | Բացել Աստվածաշնչի մարդկանց ցանկը | Open People of the Bible | new | to check |
+| `people.openLabel` | Բացել Աստվածաշնչի հերոսների ցանկը | Open Bible Heroes | new | to check |
 | `people.progressLabel_one` | Անցած է {{total, number}} դասից {{count, number}}-ը | {{count, number}} of {{total, number}} lessons done | new | to check |
 | `people.progressLabel_other` | Անցած է {{total, number}} դասից {{count, number}}-ը | {{count, number}} of {{total, number}} lessons done | new | to check |
 | `people.progress_one` | {{total, number}}-ից {{count, number}}-ը | {{count, number}} of {{total, number}} | new | to check |
 | `people.progress_other` | {{total, number}}-ից {{count, number}}-ը | {{count, number}} of {{total, number}} | new | to check |
 | `people.read` | Կարդալ Աստվածաշնչում | Read in the Bible | new | to check |
 | `people.readLabel` | Կարդալ Աստվածաշնչում՝ {{passage}} | Read in the Bible: {{passage}} | new | to check |
-| `people.related` | Կապված մարդիկ | Related people | new | to check |
+| `people.related` | Կապված հերոսներ | Related heroes | new | to check |
 | `people.relatedLabel` | Բացել՝ {{name}} | Open {{name}} | new | to check |
-| `people.title` | Աստվածաշնչի մարդիկ | People of the Bible | new | to check |
+| `people.title` | Աստվածաշնչի հերոսներ | Bible Heroes | new | to check |
 | `people.upNext` | Հաջորդը | Up next | new | to check |
 
 ## support

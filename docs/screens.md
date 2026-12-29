@@ -31,7 +31,7 @@ flowchart TD
   S04 --> S15["S15 Practice (Step 3)"]
   S15 --> S07
   S14 --> S05["S05 Course path"]
-  S14 --> S26["S26 People of the Bible (D98)"]
+  S14 --> S26["S26 Bible Heroes (D98)"]
   S26 --> S27["S27 Person"]
   S27 --> S06
   S05 --> S06
@@ -106,7 +106,7 @@ one of these screens, open its picture.
 | S23 | Challenge | `challenge/[id]` | 4 |
 | S24 | New challenge | `challenge/new` | 4 |
 | S25 | Component gallery (development only) | `dev/components` | 1 |
-| S26 | People of the Bible | `people/index` (from S14) | after 5 (D98) |
+| S26 | Bible Heroes | `people/index` (from S14) | after 5 (D98) |
 | S27 | Person | `people/[personId]` | after 5 (D98) |
 
 ## Onboarding
@@ -238,8 +238,10 @@ progress if added. Buttons: Add / Continue / Remove from my courses (keeps progr
 Courses are unlimited and share one daily goal (R6, R7).
 “Learning now” marks the course shown on Home (R9).
 
-**S26 People of the Bible (D98).** A folder card at the end of S14 (hidden when the build shows
-nobody, as production does until lessons are approved) opens the list: each person's logo, name,
+**S26 Bible Heroes (D98, D99; "People of the Bible" inside the code).** A folder card in S14,
+between "My courses" and "Add a course" (hidden when the build shows nobody, as production does
+until lessons are approved), laid out like a course card with four heroes' logos two by two in its
+tile; a tap anywhere on it opens the list: each person's logo, name,
 subtitle and "3 of 16" with a progress bar (people without lessons yet are not listed), or "Finished" with a check once all their lessons are
 done. A person whose pack isn't on the phone yet says it downloads when online. The course itself
 is never in the course list, onboarding, the road or "My courses".

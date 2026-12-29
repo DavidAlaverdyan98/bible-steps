@@ -180,6 +180,58 @@ describe('People of the Bible screens (D98)', () => {
     },
   );
 
+  it.each([
+    ['en', 'Bible Heroes', '2 heroes', 'Open Bible Heroes'],
+    ['hy', 'Աստվածաշնչի հերոսներ', '2 հերոս', 'Բացել Աստվածաշնչի հերոսների ցանկը'],
+  ] as const)(
+    "D98: the folder is called Bible Heroes from the app's strings, not course.json (%s)",
+    async (l, title, count, open) => {
+      await i18n.changeLanguage(l);
+      expect(getCourse('bible-people')?.title[l]).not.toBe(title);
+      await render(<CoursesScreen onOpenCourse={jest.fn()} onOpenPeople={jest.fn()} />);
+      expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
+      expect(screen.getByText(count)).toBeOnTheScreen();
+      expect(screen.getByRole('button', { name: open })).toBeOnTheScreen();
+      await render(<PeoplePage />);
+      expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
+    },
+  );
+
+  it('D98: one hero is "1 hero" in English', () => {
+    expect(i18n.t('people.count', { count: 1, lng: 'en' })).toBe('1 hero');
+    expect(i18n.t('people.count', { count: 36, lng: 'en' })).toBe('36 heroes');
+    expect(i18n.t('people.count', { count: 36, lng: 'hy' })).toBe('36 հերոս');
+  });
+
+  it('D98: the folder sits between "My courses" and "Add a course"', async () => {
+    useSettings.getState().addCourse('simple-bible', '2027-01-10T08:00:00Z');
+    await render(<CoursesScreen onOpenCourse={jest.fn()} onOpenPeople={jest.fn()} />);
+    const headers = screen
+      .getAllByRole('header')
+      .map((h) => (h.props.accessibilityLabel ?? h.props.children) as unknown);
+    const at = (text: string) => headers.indexOf(text);
+    expect(at(i18n.t('me.myCourses'))).toBeGreaterThanOrEqual(0);
+    expect(at(i18n.t('people.title'))).toBeGreaterThan(at(i18n.t('me.myCourses')));
+    expect(at(i18n.t('courses.addSection'))).toBeGreaterThan(at(i18n.t('people.title')));
+  });
+
+  it('D98: a tap anywhere on the folder opens it, and screen readers hear one button', async () => {
+    const onOpenPeople = jest.fn();
+    await render(<CoursesScreen onOpenCourse={jest.fn()} onOpenPeople={onOpenPeople} />);
+    fireEvent.press(screen.getByTestId('people-folder-card'));
+    expect(onOpenPeople).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByRole('button', { name: i18n.t('people.openLabel') })).toHaveLength(1);
+  });
+
+  it('D98: the folder tile shows people with lessons, a missing favourite replaced by the next', async () => {
+    // The sample people on the phone are Adam and Eve and Noah (no David, Moses or Mary).
+    await render(<CoursesScreen onOpenCourse={jest.fn()} onOpenPeople={jest.fn()} />);
+    const hidden = { includeHiddenElements: true };
+    expect(screen.getByTestId('person-icon-ark', hidden)).toBeTruthy();
+    expect(screen.getByTestId('person-icon-leaf', hidden)).toBeTruthy();
+    expect(screen.queryByTestId('person-icon-tablets', hidden)).toBeNull();
+  });
+
   it('R23, D98: production shows approved lessons only; with none, the folder is hidden', async () => {
     setChannel('production');
     await render(<CoursesScreen onOpenCourse={jest.fn()} onOpenPeople={jest.fn()} />);

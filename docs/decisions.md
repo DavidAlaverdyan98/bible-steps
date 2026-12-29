@@ -395,6 +395,20 @@ Every person has their own lessons; nothing is taken from Simple Bible or Deeper
 - **Server.** No migration and no new table: `lessons_catalog` already has each lesson's level and
   position. `sync` and `enrollment` are as on main apart from the points above.
 
+**D99 — Users see "Bible Heroes"; its folder card (D98, S14, S26)** · `CONFIRMED` (Dec 30, 2026, David)
+- **Name.** Everywhere users see or hear it (the card, S26's title, screen readers, any S16 title):
+  "Bible Heroes" / «Աստվածաշնչի հերոսներ»; card text "Follow one hero's story, lesson by lesson." /
+  «Հետևեք մեկ հերոսի պատմությանը՝ դաս առ դաս։»; count "36 heroes" (en "1 hero") / «36 հերոս».
+  The section's other texts say "hero" for "person" too. The name comes only from the `people.*`
+  strings, never from `course.json`, so an import (D98) can't change it back. Internal names stay:
+  `bible-people`, `pp-` IDs, `people.json`, the `people` routes and string keys.
+- **Card.** Laid out like a course card: the stripe, a course-sized tile holding four logos two by
+  two (David, Noah, Moses, Mary; one without lessons in this build is replaced by the next person
+  after them who has lessons: `src/features/people/folderPeople.ts`), title and text at the course
+  cards' left edge, the count, and an "Open" button as wide as its text, like "Add course". A tap
+  anywhere on the card opens S26; screen readers hear its heading and one button.
+- **Place.** Between "My courses" and "Add a course", since it isn't a course to add.
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`

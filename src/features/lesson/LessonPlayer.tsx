@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { BackHandler } from 'react-native';
 
 import { getCourse, type LessonEntry } from '@/content/loader';
+import { PEOPLE_COURSE_ID } from '@/domain/config.ts';
 import { speed } from '@/lib/speed';
 import { EmptyState } from '@/ui/EmptyState';
 import { Screen } from '@/ui/Screen';
@@ -27,8 +29,12 @@ export type LessonPlayerProps = PlayerOptions & {
   onOpenPerson?: (personId: string) => void;
 };
 
-/** The course's title in the lesson's language, for S16. */
-function courseTitle(courseId: string, lang: LessonEntry['lesson']['lang']): string {
+/**
+ * The course's title in the lesson's language, for S16. D98: Bible Heroes takes its name from the
+ * app's strings, so a new people import (course.json) can't change it.
+ */
+function courseTitle(courseId: string, lang: LessonEntry['lesson']['lang'], t: TFunction): string {
+  if (courseId === PEOPLE_COURSE_ID) return t('people.title', { lng: lang });
   return getCourse(courseId)?.title[lang] ?? '';
 }
 
@@ -46,6 +52,7 @@ export function LessonPlayer({
   moments,
   testMode = false,
 }: LessonPlayerProps) {
+  const { t } = useTranslation();
   const player = useLessonPlayer(entry, { random, moments, testMode });
   const [leaving, setLeaving] = useState(false);
   const { stage } = player;
@@ -118,7 +125,7 @@ export function LessonPlayer({
       return stage.completion.kind === 'course' ? (
         <CourseComplete
           courseId={lesson.course}
-          courseTitle={courseTitle(lesson.course, lesson.lang)}
+          courseTitle={courseTitle(lesson.course, lesson.lang, t)}
           date={stage.result.localDate}
           lang={lesson.lang}
           moment={stage.moment}
@@ -127,7 +134,7 @@ export function LessonPlayer({
       ) : (
         <LevelComplete
           courseId={lesson.course}
-          courseTitle={courseTitle(lesson.course, lesson.lang)}
+          courseTitle={courseTitle(lesson.course, lesson.lang, t)}
           level={stage.completion.level}
           nextLevel={stage.completion.nextLevel}
           lang={lesson.lang}

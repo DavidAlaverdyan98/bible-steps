@@ -238,7 +238,8 @@ export const maxFontSizeMultiplier = 2;
 
 export const spacing = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
 
-export const radius = { m: 16, sheet: 24, round: 999 } as const;
+/** `s`: small tiles inside a tile (the Bible Heroes folder, D98). */
+export const radius = { s: 8, m: 16, sheet: 24, round: 999 } as const;
 
 /** The 3D bottom edge of buttons, cards and options. */
 export const edgeDepth = 4;

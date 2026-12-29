@@ -7,14 +7,26 @@ import { personIconColors, radius, sizes } from '@/ui/tokens';
 import { PERSON_ART } from './personArt';
 
 /** D98: a person's logo on its tile. Decorative: the person's name sits next to it. */
-export function PersonIcon({ icon, size = sizes.courseTile }: { icon: string; size?: number }) {
+export function PersonIcon({
+  icon,
+  size = sizes.courseTile,
+  corner = radius.m,
+}: {
+  icon: string;
+  size?: number;
+  /** The tile's corner radius; smaller for the mini tiles on the Bible Heroes folder. */
+  corner?: number;
+}) {
   const { scheme } = useTheme();
   const tones = personIconColors[scheme];
   const art = PERSON_ART[icon] ?? [];
   return (
     <View
       testID={`person-icon-${icon}`}
-      style={[styles.tile, { width: size, height: size, backgroundColor: tones.tile }]}
+      style={[
+        styles.tile,
+        { width: size, height: size, borderRadius: corner, backgroundColor: tones.tile },
+      ]}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
@@ -40,5 +52,5 @@ export function PersonIcon({ icon, size = sizes.courseTile }: { icon: string; si
 }
 
 const styles = StyleSheet.create({
-  tile: { borderRadius: radius.m, alignItems: 'center', justifyContent: 'center' },
+  tile: { alignItems: 'center', justifyContent: 'center' },
 });
