@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "A man who asks for a city",
+  "passageLabel": "Abraham prays for Sodom in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 18,
+    "verses": "16-33"
+  },
+  "estMinutes": 4,
+  "summary": "The Lord tells Abraham that the cry against Sodom is very great. Abraham stays before God and asks him to spare the city for the sake of fifty good people. Again and again he lowers the number, down to ten, and each time God agrees.",
+  "exercises": [
+    {
+      "id": "pp-3-07-e1",
+      "type": "fill_gap",
+      "text": "For the sake of ___ righteous people God would have spared the city.",
+      "options": [
+        "a thousand",
+        "a hundred",
+        "ten"
+      ],
+      "answer": 2,
+      "explain": "That was the last number that Abraham dared to name."
+    },
+    {
+      "id": "pp-3-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The visitors look toward Sodom",
+        "God tells Abraham what he will do",
+        "Abraham begins to ask",
+        "He returns to his place"
+      ],
+      "explain": "God had called him to be a blessing to others, and here he acts like one."
+    },
+    {
+      "id": "pp-3-07-e3",
+      "type": "true_false",
+      "statement": "Abraham called himself dust and ashes while he was praying.",
+      "answer": true,
+      "explain": "He was bold and humble at the same time."
+    },
+    {
+      "id": "pp-3-07-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Abraham call God in his prayer?",
+      "options": [
+        "King of Sodom",
+        "Lord of the sea",
+        "Father of the stars",
+        "Judge of all the earth"
+      ],
+      "answer": 3,
+      "explain": "He trusted that such a judge would do what is right."
+    },
+    {
+      "id": "pp-3-07-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The outcry",
+          "right": "Reaches God from Sodom"
+        },
+        {
+          "left": "Abraham",
+          "right": "Stands between God and the city"
+        },
+        {
+          "left": "The visitors",
+          "right": "Go on toward Sodom"
+        },
+        {
+          "left": "God",
+          "right": "Listens patiently each time"
+        }
+      ],
+      "explain": "Abraham prayed for people who were not his own."
+    }
+  ],
+  "reflection": "For which city, family or person could you keep asking God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

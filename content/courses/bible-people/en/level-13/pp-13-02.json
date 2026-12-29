@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Chosen, praised and despised",
+  "passageLabel": "Saul is presented as king in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 10,
+    "verses": "17-27"
+  },
+  "estMinutes": 4,
+  "summary": "Samuel calls the tribes together, and the choice falls on Benjamin, on one family and at last on Saul. The people shout for joy: long live the king! But some men despise him and bring him no gift.",
+  "exercises": [
+    {
+      "id": "pp-13-02-e1",
+      "type": "true_false",
+      "statement": "Saul heard the men who despised him and kept silent.",
+      "answer": true,
+      "explain": "At the beginning he did not need to defend his honour."
+    },
+    {
+      "id": "pp-13-02-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Samuel",
+          "right": "Presents the king"
+        },
+        {
+          "left": "The crowd",
+          "right": "Shouts for joy"
+        },
+        {
+          "left": "The scoffers",
+          "right": "Bring no gift"
+        },
+        {
+          "left": "Saul",
+          "right": "Goes back to his own house"
+        }
+      ],
+      "explain": "Praise and rejection came to Saul on the same day."
+    },
+    {
+      "id": "pp-13-02-e3",
+      "type": "multiple_choice",
+      "prompt": "Who went home with Saul to Gibeah?",
+      "options": [
+        "Nobody at all",
+        "All the elders of Judah",
+        "The priests with the ark",
+        "Brave men whose hearts God had touched"
+      ],
+      "answer": 3,
+      "explain": "A new leader needs people who stand by him."
+    },
+    {
+      "id": "pp-13-02-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The tribes gather at Mizpah",
+        "The choice falls on Saul's family",
+        "The people shout for the king",
+        "Everyone goes home"
+      ],
+      "explain": "Becoming king did not change everyday life at once."
+    },
+    {
+      "id": "pp-13-02-e5",
+      "type": "fill_gap",
+      "text": "How can this man ___ us? asked the scoffers.",
+      "options": [
+        "teach",
+        "save",
+        "feed"
+      ],
+      "answer": 1,
+      "explain": "They saw only a shy young farmer."
+    }
+  ],
+  "reflection": "What do you do when someone doubts that you are able?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

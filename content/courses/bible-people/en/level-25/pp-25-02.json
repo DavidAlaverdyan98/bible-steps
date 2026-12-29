@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A plot at the gate",
+  "passageLabel": "Mordecai saves the king's life in the book of Esther",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 2,
+    "verses": "19-23"
+  },
+  "estMinutes": 4,
+  "summary": "Mordecai is sitting at the king's gate when he learns that two of the king's guards want to murder him. He tells Esther, and she tells the king and gives Mordecai's name. The matter is looked into and written down in the royal records, and then everybody forgets it.",
+  "exercises": [
+    {
+      "id": "pp-25-02-e1",
+      "type": "fill_gap",
+      "text": "Mordecai sat at the king's ___ and heard the news.",
+      "options": [
+        "table",
+        "gate",
+        "grave"
+      ],
+      "answer": 1,
+      "explain": "He kept his eyes open where he was."
+    },
+    {
+      "id": "pp-25-02-e2",
+      "type": "multiple_choice",
+      "prompt": "What reward did Mordecai receive at that time?",
+      "options": [
+        "A gold chain",
+        "A house in the city",
+        "A royal horse",
+        "None at all"
+      ],
+      "answer": 3,
+      "explain": "His good deed was only a line in a thick book."
+    },
+    {
+      "id": "pp-25-02-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bigthan and Teresh",
+          "right": "Plan to kill the king"
+        },
+        {
+          "left": "Mordecai",
+          "right": "Discovers the plot"
+        },
+        {
+          "left": "Esther",
+          "right": "Passes on the warning"
+        },
+        {
+          "left": "The royal records",
+          "right": "Keep the story for later"
+        }
+      ],
+      "explain": "What people forget is not lost to God."
+    },
+    {
+      "id": "pp-25-02-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Two guards are angry with the king",
+        "Mordecai hears of their plan",
+        "The plot is found to be true",
+        "The event is written down"
+      ],
+      "explain": "Months later this forgotten line would change everything."
+    },
+    {
+      "id": "pp-25-02-e5",
+      "type": "true_false",
+      "statement": "Esther told the king about the plot as if it were her own discovery.",
+      "answer": false,
+      "explain": "She told him in Mordecai's name."
+    }
+  ],
+  "reflection": "Which good deed of yours has nobody noticed, and can you leave it in God's hands?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A day of terrible news",
+  "passageLabel": "Job loses everything in the book of Job",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 1,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "Job is honest, honours God and is the richest man in the East. In heaven the accuser claims that Job is good only because life is good to him. In one single day messenger after messenger comes, and Job loses his animals, his servants and all his children.",
+  "exercises": [
+    {
+      "id": "pp-27-01-e1",
+      "type": "true_false",
+      "statement": "Job blamed God and cursed him on that day.",
+      "answer": false,
+      "explain": "In all this Job did not sin, says the Bible."
+    },
+    {
+      "id": "pp-27-01-e2",
+      "type": "fill_gap",
+      "text": "Naked I came from my mother's womb, and naked I will ___.",
+      "options": [
+        "work",
+        "sleep",
+        "return"
+      ],
+      "answer": 2,
+      "explain": "Job knew that all he owned had only been lent to him."
+    },
+    {
+      "id": "pp-27-01-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job lives in happiness",
+        "The accuser speaks in heaven",
+        "The messengers arrive",
+        "Job falls down and worships"
+      ],
+      "explain": "Job never heard the conversation in heaven, and we often do not know the reasons either."
+    },
+    {
+      "id": "pp-27-01-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Uz",
+          "right": "The land where Job lives"
+        },
+        {
+          "left": "The messengers",
+          "right": "Arrive one after another"
+        },
+        {
+          "left": "The strong wind",
+          "right": "Destroys the house"
+        },
+        {
+          "left": "The torn robe",
+          "right": "Shows Job's grief"
+        }
+      ],
+      "explain": "Faith does not mean having no tears, for Job wept and worshipped."
+    },
+    {
+      "id": "pp-27-01-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Job regularly do for his children?",
+      "options": [
+        "He sent them abroad",
+        "He punished them",
+        "He counted their money",
+        "He prayed and offered sacrifices for them"
+      ],
+      "answer": 3,
+      "explain": "He thought about their hearts and not only about their success."
+    }
+  ],
+  "reflection": "What would remain of your faith if you lost what you love?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

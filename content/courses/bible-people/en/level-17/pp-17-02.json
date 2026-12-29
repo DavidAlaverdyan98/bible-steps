@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Bake for me first",
+  "passageLabel": "Elijah in Zarephath in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 17,
+    "verses": "8-24"
+  },
+  "estMinutes": 4,
+  "summary": "God sends Elijah to a foreign town, to a widow who is gathering sticks for a last meal. He asks her for bread and gives her a promise from the Lord. She trusts it, and from then on there is enough for her, for her son and for the prophet.",
+  "exercises": [
+    {
+      "id": "pp-17-02-e1",
+      "type": "fill_gap",
+      "text": "The jar of flour was not used ___, and the jug of oil did not run dry.",
+      "options": [
+        "up",
+        "twice",
+        "well"
+      ],
+      "answer": 0,
+      "explain": "It was a daily gift, just enough for each day."
+    },
+    {
+      "id": "pp-17-02-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The sticks",
+          "right": "For a small fire"
+        },
+        {
+          "left": "The upper room",
+          "right": "Where Elijah lived and prayed"
+        },
+        {
+          "left": "The boy",
+          "right": "Falls ill later"
+        },
+        {
+          "left": "The mother",
+          "right": "Says that God's word is true"
+        }
+      ],
+      "explain": "God also cared for Elijah through one of the poorest."
+    },
+    {
+      "id": "pp-17-02-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elijah meets the widow at the gate",
+        "She bakes a small loaf",
+        "The boy becomes ill",
+        "Elijah brings him down alive to his mother"
+      ],
+      "explain": "Sharing the last bread became the beginning of life."
+    },
+    {
+      "id": "pp-17-02-e4",
+      "type": "true_false",
+      "statement": "Zarephath was outside Israel, in the land of Sidon.",
+      "answer": true,
+      "explain": "God cared for a woman whom nobody in Israel would have thought of."
+    },
+    {
+      "id": "pp-17-02-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the widow plan to do after her last meal?",
+      "options": [
+        "To sell her house",
+        "To visit the king",
+        "To move to Israel",
+        "To die with her son"
+      ],
+      "answer": 3,
+      "explain": "She had no hope left when Elijah met her."
+    }
+  ],
+  "reflection": "What could you share, even when you have only a little?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-10",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 10,
+  "version": 1,
+  "status": "draft",
+  "title": "Get up, fill your horn",
+  "passageLabel": "Samuel is sent to Bethlehem in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 16,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "Samuel has been grieving for Saul for a long time, because the king has lost his way. God asks him how long he will mourn and sends him to Bethlehem with new oil. The old prophet, who is afraid of Saul, goes and learns once more to see as God sees.",
+  "exercises": [
+    {
+      "id": "pp-12-10-e1",
+      "type": "multiple_choice",
+      "prompt": "How did the elders of Bethlehem receive Samuel?",
+      "options": [
+        "They trembled and asked if he came in peace",
+        "They closed the gate",
+        "They did not know him",
+        "They sang and danced"
+      ],
+      "answer": 0,
+      "explain": "They respected the old prophet and were a little afraid of him."
+    },
+    {
+      "id": "pp-12-10-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks to grieving Samuel",
+        "Samuel arrives in Bethlehem",
+        "God corrects his first impression",
+        "Samuel goes home to Ramah"
+      ],
+      "explain": "Samuel's last great task was to anoint a king whose reign he would not see."
+    },
+    {
+      "id": "pp-12-10-e3",
+      "type": "true_false",
+      "statement": "Samuel went to Bethlehem without any fear.",
+      "answer": false,
+      "explain": "He was afraid that Saul would kill him if he heard about it."
+    },
+    {
+      "id": "pp-12-10-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The horn of oil",
+          "right": "A new beginning"
+        },
+        {
+          "left": "The tall Eliab",
+          "right": "Samuel's own guess"
+        },
+        {
+          "left": "The seven sons",
+          "right": "Not the ones"
+        },
+        {
+          "left": "Ramah",
+          "right": "Where Samuel returns afterwards"
+        }
+      ],
+      "explain": "Even an experienced prophet had to be corrected by God."
+    },
+    {
+      "id": "pp-12-10-e5",
+      "type": "fill_gap",
+      "text": "How long will you ___ over Saul? asked the Lord.",
+      "options": [
+        "mourn",
+        "laugh",
+        "rule"
+      ],
+      "answer": 0,
+      "explain": "God respected his grief, but he did not want him to stay in it."
+    }
+  ],
+  "reflection": "What sadness might God be asking you to leave behind in order to go on?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

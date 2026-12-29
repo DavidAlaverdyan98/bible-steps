@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "A rattling in the valley",
+  "passageLabel": "The valley of dry bones in the book of Ezekiel",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 37,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "God's Spirit brings Ezekiel to a valley full of bones, and they are very dry. God tells him to speak to them as if they could hear. There is a rattling sound, the bones come together, and at last a great army stands on its feet.",
+  "exercises": [
+    {
+      "id": "pp-22-04-e1",
+      "type": "true_false",
+      "statement": "The people of Israel had said that their hope was lost.",
+      "answer": true,
+      "explain": "The vision was God's answer to exactly these words."
+    },
+    {
+      "id": "pp-22-04-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The very dry bones",
+          "right": "Hope lost long ago"
+        },
+        {
+          "left": "The rattling",
+          "right": "God's word begins to work"
+        },
+        {
+          "left": "The four winds",
+          "right": "Bring breath"
+        },
+        {
+          "left": "The great army",
+          "right": "A people alive again"
+        }
+      ],
+      "explain": "Ezekiel spoke, but life came from God alone."
+    },
+    {
+      "id": "pp-22-04-e3",
+      "type": "multiple_choice",
+      "prompt": "Who are the bones in the vision?",
+      "options": [
+        "The old kings of Babylon",
+        "A foreign army",
+        "The whole house of Israel",
+        "The first people on earth"
+      ],
+      "answer": 2,
+      "explain": "A whole nation felt as if it were dead."
+    },
+    {
+      "id": "pp-22-04-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ezekiel walks around the valley",
+        "The bones move together",
+        "Skin covers the bodies",
+        "Breath comes into them"
+      ],
+      "explain": "Ezekiel obeyed step by step, although it looked senseless."
+    },
+    {
+      "id": "pp-22-04-e5",
+      "type": "fill_gap",
+      "text": "I will open your ___ and bring you up out of them, says God.",
+      "options": [
+        "gates",
+        "graves",
+        "eyes"
+      ],
+      "answer": 1,
+      "explain": "Where people see an end, God sees a beginning."
+    }
+  ],
+  "reflection": "What in your life looks like dry bones, and would you let God speak to it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

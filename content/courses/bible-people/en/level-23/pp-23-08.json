@@ -1,0 +1,94 @@
+{
+  "id": "pp-23-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Beasts from a stormy sea",
+  "passageLabel": "Daniel's vision of the four beasts in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 7,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "In a dream Daniel sees four strange animals rise from a wild sea, and each is more terrible than the last. Then the scene changes: a judge with white hair sits on a throne of fire, and books are opened. Someone like a son of man comes with the clouds and receives a kingdom for ever.",
+  "exercises": [
+    {
+      "id": "pp-23-08-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the lion in Daniel's vision have?",
+      "options": [
+        "Three horns",
+        "Four heads",
+        "Iron teeth",
+        "The wings of an eagle"
+      ],
+      "answer": 3,
+      "explain": "Even its wings were torn off at last."
+    },
+    {
+      "id": "pp-23-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Winds stir up the great sea",
+        "The four beasts come out",
+        "The judge opens the books",
+        "One like a son of man is given the kingdom"
+      ],
+      "explain": "The last word belongs not to the beasts but to God."
+    },
+    {
+      "id": "pp-23-08-e3",
+      "type": "true_false",
+      "statement": "In the vision the fourth beast rules without end.",
+      "answer": false,
+      "explain": "The beast is judged, and its power is taken away."
+    },
+    {
+      "id": "pp-23-08-e4",
+      "type": "fill_gap",
+      "text": "The Ancient of Days took his seat, and his clothing was white as ___.",
+      "options": [
+        "wool",
+        "milk",
+        "snow"
+      ],
+      "answer": 2,
+      "explain": "Above all the noise of the beasts sits a calm and fair judge."
+    },
+    {
+      "id": "pp-23-08-e5",
+      "type": "match_pairs",
+      "prompt": "Match the beast with its description.",
+      "pairs": [
+        {
+          "left": "The first",
+          "right": "A lion with wings"
+        },
+        {
+          "left": "The second",
+          "right": "Like a bear"
+        },
+        {
+          "left": "The third",
+          "right": "A leopard with four heads"
+        },
+        {
+          "left": "The fourth",
+          "right": "Great iron teeth"
+        }
+      ],
+      "explain": "The beasts are pictures of kingdoms that rule by fear."
+    }
+  ],
+  "reflection": "Which news frightens you, and what changes when you remember who sits on the throne?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: There are different views about which kingdoms the beasts stand for. The lesson does not decide this question."
+  }
+}

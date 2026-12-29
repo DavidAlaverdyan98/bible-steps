@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "My brother's face",
+  "passageLabel": "Jacob and Esau make peace in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 33,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob walks ahead of his family toward the brother he once deceived. Esau runs to him, throws his arms around him, and both of them weep. Jacob says that seeing Esau's friendly face is like seeing the face of God.",
+  "exercises": [
+    {
+      "id": "pp-5-08-e1",
+      "type": "true_false",
+      "statement": "At first Esau did not want to accept Jacob's gifts.",
+      "answer": true,
+      "explain": "He said that he had enough, but Jacob urged him, and he took them."
+    },
+    {
+      "id": "pp-5-08-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jacob",
+          "right": "Comes with bowed head"
+        },
+        {
+          "left": "Esau",
+          "right": "Runs with open arms"
+        },
+        {
+          "left": "The children",
+          "right": "Are God's gift, says Jacob"
+        },
+        {
+          "left": "The herds",
+          "right": "Offered as a present"
+        }
+      ],
+      "explain": "Twenty years of fear ended in a few moments."
+    },
+    {
+      "id": "pp-5-08-e3",
+      "type": "fill_gap",
+      "text": "To see your face is like seeing the face of ___.",
+      "options": [
+        "a king",
+        "an angel",
+        "God"
+      ],
+      "answer": 2,
+      "explain": "Forgiveness showed Jacob something of God himself."
+    },
+    {
+      "id": "pp-5-08-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob sees Esau coming",
+        "The brothers embrace and weep",
+        "The family comes near and bows",
+        "Esau accepts the gift"
+      ],
+      "explain": "What Jacob had feared most became one of his best days."
+    },
+    {
+      "id": "pp-5-08-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Esau do first when he saw his brother?",
+      "options": [
+        "He counted the animals",
+        "He ran to meet him and embraced him",
+        "He asked for his birthright",
+        "He turned away"
+      ],
+      "answer": 1,
+      "explain": "The anger of many years was gone."
+    }
+  ],
+  "reflection": "Is there someone whose face you have avoided for a long time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

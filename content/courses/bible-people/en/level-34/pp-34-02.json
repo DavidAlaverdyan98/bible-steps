@@ -1,0 +1,93 @@
+{
+  "id": "pp-34-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 34,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "An old story Nicodemus knew",
+  "passageLabel": "The bronze snake in the book of Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 21,
+    "verses": "4-9"
+  },
+  "estMinutes": 4,
+  "summary": "In the desert the people complain against God and Moses, and poisonous snakes come into the camp. The people admit their guilt, and Moses prays for them. God tells him to put a snake of bronze on a pole, so that everyone who looks at it may live.",
+  "exercises": [
+    {
+      "id": "pp-34-02-e1",
+      "type": "multiple_choice",
+      "prompt": "About what had the people complained?",
+      "options": [
+        "About the singing",
+        "About the bread and the long way",
+        "About too much water",
+        "About the height of the mountains"
+      ],
+      "answer": 1,
+      "explain": "They had forgotten how God had carried them until then."
+    },
+    {
+      "id": "pp-34-02-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people lose patience on the road",
+        "Snakes come into the camp",
+        "The people ask Moses to pray",
+        "Those who look up are healed"
+      ],
+      "explain": "Jesus told Nicodemus that he himself would be lifted up, so that all who trust him may live."
+    },
+    {
+      "id": "pp-34-02-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The impatient people",
+          "right": "Speak against God"
+        },
+        {
+          "left": "The bites",
+          "right": "Bring death"
+        },
+        {
+          "left": "Moses",
+          "right": "Prays for the guilty"
+        },
+        {
+          "left": "Looking up",
+          "right": "A sign of trust"
+        }
+      ],
+      "explain": "Nicodemus had surely taught this story, but Jesus gave it a new depth."
+    },
+    {
+      "id": "pp-34-02-e4",
+      "type": "true_false",
+      "statement": "God took all the snakes away at once.",
+      "answer": false,
+      "explain": "The snakes were still there, but whoever looked at the sign lived."
+    },
+    {
+      "id": "pp-34-02-e5",
+      "type": "fill_gap",
+      "text": "Moses made a snake of ___ and set it on a pole.",
+      "options": [
+        "bronze",
+        "clay",
+        "wood"
+      ],
+      "answer": 0,
+      "explain": "Nobody could heal himself, but everyone could look up."
+    }
+  ],
+  "reflection": "Where do you need to look up instead of only at the problem?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

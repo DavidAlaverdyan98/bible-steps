@@ -1,0 +1,93 @@
+{
+  "id": "pp-10-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 10,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "A secret given away",
+  "passageLabel": "Samson and Delilah in the book of Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 16,
+    "verses": "4-22"
+  },
+  "estMinutes": 4,
+  "summary": "Samson loves Delilah, but the rulers of the Philistines have offered her money to find out the source of his strength. Three times he plays with her and gives a false answer, and every time the trap is real. Worn down by her daily asking, he finally tells her everything and falls asleep on her lap.",
+  "exercises": [
+    {
+      "id": "pp-10-04-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the Philistines do to Samson after they had caught him?",
+      "options": [
+        "They made him a soldier",
+        "They blinded him and made him grind grain in prison",
+        "They sent him home",
+        "They sold him to Egypt"
+      ],
+      "answer": 1,
+      "explain": "The man who followed his eyes lost his sight."
+    },
+    {
+      "id": "pp-10-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The rulers offer Delilah silver",
+        "Samson lies to her three times",
+        "His hair is cut off",
+        "He grinds grain in prison"
+      ],
+      "explain": "He did not lose his strength in one hour, but little by little."
+    },
+    {
+      "id": "pp-10-04-e3",
+      "type": "fill_gap",
+      "text": "But the hair on his head began to ___ again.",
+      "options": [
+        "grow",
+        "hurt",
+        "shine"
+      ],
+      "answer": 0,
+      "explain": "This small sentence gives a first sign of hope."
+    },
+    {
+      "id": "pp-10-04-e4",
+      "type": "true_false",
+      "statement": "Delilah gave up after Samson's first false answer.",
+      "answer": false,
+      "explain": "She pressed him day after day, until he was tired to death of it."
+    },
+    {
+      "id": "pp-10-04-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The bowstrings",
+          "right": "The first false answer"
+        },
+        {
+          "left": "The new ropes",
+          "right": "The second false answer"
+        },
+        {
+          "left": "The web of the loom",
+          "right": "The third false answer"
+        },
+        {
+          "left": "The cut hair",
+          "right": "The end of his vow"
+        }
+      ],
+      "explain": "Samson played with danger until it was no longer a game."
+    }
+  ],
+  "reflection": "With what danger are you playing, because it has gone well so far?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

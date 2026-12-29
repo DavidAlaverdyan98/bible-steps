@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Why do you look so sad?",
+  "passageLabel": "Nehemiah asks the king in the book of Nehemiah",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 2,
+    "verses": "1-20"
+  },
+  "estMinutes": 4,
+  "summary": "One day the king notices that Nehemiah is sad, and Nehemiah is very frightened. Still he tells the truth and asks for permission to rebuild the city of his fathers. He has thought about everything: time, letters and wood for the gates.",
+  "exercises": [
+    {
+      "id": "pp-26-02-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Nehemiah request from the king besides time?",
+      "options": [
+        "Letters for the governors and wood",
+        "A thousand singers",
+        "Gold for himself",
+        "A new name"
+      ],
+      "answer": 0,
+      "explain": "He had prayed, and he had also planned well."
+    },
+    {
+      "id": "pp-26-02-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king asks a question",
+        "Nehemiah receives letters",
+        "He rides around the walls",
+        "The people decide to build"
+      ],
+      "explain": "Prayer and planning went hand in hand."
+    },
+    {
+      "id": "pp-26-02-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The king",
+          "right": "Asks why he is sad"
+        },
+        {
+          "left": "The queen",
+          "right": "Sits beside the king"
+        },
+        {
+          "left": "Sanballat",
+          "right": "Is annoyed that someone is coming to help"
+        },
+        {
+          "left": "The people",
+          "right": "Take courage for the good work"
+        }
+      ],
+      "explain": "The good hand of God was upon me, Nehemiah says about his success."
+    },
+    {
+      "id": "pp-26-02-e4",
+      "type": "true_false",
+      "statement": "Nehemiah told everybody about his plan on the first day in Jerusalem.",
+      "answer": false,
+      "explain": "First he was silent and looked at the damage for himself."
+    },
+    {
+      "id": "pp-26-02-e5",
+      "type": "fill_gap",
+      "text": "Come, let us rebuild the ___ of Jerusalem!",
+      "options": [
+        "wall",
+        "harbour",
+        "bridge"
+      ],
+      "answer": 0,
+      "explain": "And the people answered: let us begin!"
+    }
+  ],
+  "reflection": "Which honest question or request have you been putting off?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

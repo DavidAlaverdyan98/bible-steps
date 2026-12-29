@@ -1,0 +1,93 @@
+{
+  "id": "pp-33-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 33,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A gift that filled the house",
+  "passageLabel": "The supper in Bethany in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 12,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Six days before the Passover Jesus is again with his friends in Bethany. Martha serves, Lazarus sits at the table, and Mary takes a pound of very costly perfume. She pours it on the feet of Jesus and wipes them with her hair.",
+  "exercises": [
+    {
+      "id": "pp-33-05-e1",
+      "type": "fill_gap",
+      "text": "Leave her alone, she has kept it for the day of my ___.",
+      "options": [
+        "birth",
+        "wedding",
+        "burial"
+      ],
+      "answer": 2,
+      "explain": "Perhaps Mary felt what the others did not want to see."
+    },
+    {
+      "id": "pp-33-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Martha",
+          "right": "Serves, as she loves to do"
+        },
+        {
+          "left": "Lazarus",
+          "right": "Is living proof of the power of Jesus"
+        },
+        {
+          "left": "Mary",
+          "right": "Gives the most precious thing she has"
+        },
+        {
+          "left": "Judas",
+          "right": "Counts the money"
+        }
+      ],
+      "explain": "Each of the three thanked Jesus in a different way."
+    },
+    {
+      "id": "pp-33-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A supper is given for Jesus",
+        "Mary brings the perfume",
+        "Judas complains",
+        "Jesus defends her"
+      ],
+      "explain": "Love does not ask first how much it costs."
+    },
+    {
+      "id": "pp-33-05-e4",
+      "type": "multiple_choice",
+      "prompt": "How much was the perfume worth, according to Judas?",
+      "options": [
+        "Three hundred silver coins",
+        "Thirty sheep",
+        "Three coins",
+        "Nothing at all"
+      ],
+      "answer": 0,
+      "explain": "That was about what a worker earned in a year."
+    },
+    {
+      "id": "pp-33-05-e5",
+      "type": "true_false",
+      "statement": "Everyone was only interested in the food that evening.",
+      "answer": false,
+      "explain": "Many came to see Lazarus, whom Jesus had raised from the dead."
+    }
+  ],
+  "reflection": "How would you like to show Jesus your thanks: by serving, by being there or by giving?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

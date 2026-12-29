@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Looking for donkeys, finding a prophet",
+  "passageLabel": "Saul meets Samuel in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 9,
+    "verses": "1-27"
+  },
+  "estMinutes": 4,
+  "summary": "Saul's father sends him to look for lost donkeys. After a long search Saul wants to turn back, but his servant knows of a man of God in the next town. So an ordinary errand leads the young man to Samuel, who has already been told that he is coming.",
+  "exercises": [
+    {
+      "id": "pp-13-01-e1",
+      "type": "true_false",
+      "statement": "The Lord had told Samuel the day before that a man from Benjamin would come.",
+      "answer": true,
+      "explain": "What looked like chance was already known to God."
+    },
+    {
+      "id": "pp-13-01-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The donkeys are lost",
+        "Saul wants to go home",
+        "The girls point to the town",
+        "Saul eats as Samuel's guest"
+      ],
+      "explain": "Saul was given the best place at the table."
+    },
+    {
+      "id": "pp-13-01-e3",
+      "type": "multiple_choice",
+      "prompt": "What was the servant ready to give the man of God?",
+      "options": [
+        "His cloak",
+        "Fresh bread",
+        "A small piece of silver",
+        "A donkey"
+      ],
+      "answer": 2,
+      "explain": "The bread in their bags was finished."
+    },
+    {
+      "id": "pp-13-01-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Kish",
+          "right": "Saul's father"
+        },
+        {
+          "left": "The servant",
+          "right": "Has good advice"
+        },
+        {
+          "left": "The girls at the well",
+          "right": "Show the way"
+        },
+        {
+          "left": "The cook",
+          "right": "Brings the piece that was set aside"
+        }
+      ],
+      "explain": "God used many small helpers on Saul's road."
+    },
+    {
+      "id": "pp-13-01-e5",
+      "type": "fill_gap",
+      "text": "Saul said that he came from the ___ tribe of Israel.",
+      "options": [
+        "richest",
+        "oldest",
+        "smallest"
+      ],
+      "answer": 2,
+      "explain": "He could not understand why Samuel honoured him."
+    }
+  ],
+  "reflection": "When did an ordinary day lead you to something important?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "When things get worse",
+  "passageLabel": "Moses speaks to Pharaoh for the first time in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 5,
+    "verses": "1-23"
+  },
+  "estMinutes": 4,
+  "summary": "Moses and Aaron ask Pharaoh to let the people go and worship God. Pharaoh answers with even heavier work, and the foremen are beaten. The people blame Moses, and Moses turns to God and asks why.",
+  "exercises": [
+    {
+      "id": "pp-7-05-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Pharaoh say was the real reason for the people's request?",
+      "options": [
+        "They were lazy",
+        "They were homesick",
+        "They were hungry",
+        "They were ill"
+      ],
+      "answer": 0,
+      "explain": "He made cruelty sound like common sense."
+    },
+    {
+      "id": "pp-7-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pharaoh",
+          "right": "Gives harder orders"
+        },
+        {
+          "left": "The foremen",
+          "right": "Are beaten"
+        },
+        {
+          "left": "The people",
+          "right": "Must make the same number of bricks"
+        },
+        {
+          "left": "Moses",
+          "right": "Takes the pain to God"
+        }
+      ],
+      "explain": "Obeying God did not bring quick success."
+    },
+    {
+      "id": "pp-7-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses and Aaron go to Pharaoh",
+        "The work is made heavier",
+        "The foremen complain",
+        "Moses asks God why"
+      ],
+      "explain": "This chapter ends with a question, and God's answer comes in the next one."
+    },
+    {
+      "id": "pp-7-05-e4",
+      "type": "fill_gap",
+      "text": "You have not ___ your people at all, said Moses to God.",
+      "options": [
+        "rescued",
+        "counted",
+        "seen"
+      ],
+      "answer": 0,
+      "explain": "Moses dared to bring his disappointment into his prayer."
+    },
+    {
+      "id": "pp-7-05-e5",
+      "type": "true_false",
+      "statement": "The Hebrew foremen blamed Moses and Aaron for their trouble.",
+      "answer": true,
+      "explain": "They said that the two had made Pharaoh hate them."
+    }
+  ],
+  "reflection": "Have you ever obeyed God and seen things become harder at first?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

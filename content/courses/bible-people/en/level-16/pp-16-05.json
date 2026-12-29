@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A king with open hands",
+  "passageLabel": "Solomon prays at the altar in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 8,
+    "verses": "22-40"
+  },
+  "estMinutes": 4,
+  "summary": "Before the whole nation Solomon spreads out his hands towards heaven. He praises God, who keeps his promises, and thinks of every trouble that may come: war, drought, hunger and sickness. For each of them he asks the same thing: hear, Lord, and help.",
+  "exercises": [
+    {
+      "id": "pp-16-05-e1",
+      "type": "true_false",
+      "statement": "Solomon prayed only for his own family and his throne.",
+      "answer": false,
+      "explain": "Most of his prayer was about the needs of the people."
+    },
+    {
+      "id": "pp-16-05-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Solomon say that only God knows?",
+      "options": [
+        "The names of the kings",
+        "The heart of every human being",
+        "The number of the stones",
+        "The age of the earth"
+      ],
+      "answer": 1,
+      "explain": "That is why he asked God to act justly with each person."
+    },
+    {
+      "id": "pp-16-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Solomon lifts his hands",
+        "He remembers the promise to his father David",
+        "He asks for justice between neighbours",
+        "He asks for rain in time of drought"
+      ],
+      "explain": "Solomon taught Israel where to turn when life becomes hard."
+    },
+    {
+      "id": "pp-16-05-e4",
+      "type": "fill_gap",
+      "text": "Lord, there is no God ___ you in heaven or on earth.",
+      "options": [
+        "under",
+        "like",
+        "near"
+      ],
+      "answer": 1,
+      "explain": "Before he asked for anything, Solomon praised."
+    },
+    {
+      "id": "pp-16-05-e5",
+      "type": "match_pairs",
+      "prompt": "Match the trouble with what Solomon asked.",
+      "pairs": [
+        {
+          "left": "Drought",
+          "right": "Send rain on the land"
+        },
+        {
+          "left": "Defeat in war",
+          "right": "Bring the people home"
+        },
+        {
+          "left": "A quarrel between neighbours",
+          "right": "Judge what is right"
+        },
+        {
+          "left": "Hunger or sickness",
+          "right": "Hear each one's prayer"
+        }
+      ],
+      "explain": "No trouble was too great or too small for this prayer."
+    }
+  ],
+  "reflection": "For whose trouble do you want to spread out your hands today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

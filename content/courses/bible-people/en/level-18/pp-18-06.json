@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "The general at the door",
+  "passageLabel": "Naaman comes to Elisha in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 5,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "Naaman is a mighty commander of Syria, but he has a skin disease that nobody can heal. With horses, silver and a royal letter he stops in front of Elisha's house. The prophet does not even come out but sends a messenger with one short instruction.",
+  "exercises": [
+    {
+      "id": "pp-18-06-e1",
+      "type": "multiple_choice",
+      "prompt": "How often was Naaman to wash himself in the Jordan?",
+      "options": [
+        "Seven times",
+        "Three times",
+        "Forty times",
+        "Once"
+      ],
+      "answer": 0,
+      "explain": "The number asked him to trust and not to give up halfway."
+    },
+    {
+      "id": "pp-18-06-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The girl speaks to her mistress",
+        "Naaman arrives with chariots",
+        "He turns away in anger",
+        "He goes down into the river"
+      ],
+      "explain": "The great man was healed when he became small."
+    },
+    {
+      "id": "pp-18-06-e3",
+      "type": "true_false",
+      "statement": "The king of Israel thought that the letter was a trick to start a war.",
+      "answer": true,
+      "explain": "He tore his clothes, because he could not heal anyone."
+    },
+    {
+      "id": "pp-18-06-e4",
+      "type": "fill_gap",
+      "text": "Are not the ___ of Damascus better than all the waters of Israel? asked Naaman.",
+      "options": [
+        "gardens",
+        "rivers",
+        "walls"
+      ],
+      "answer": 1,
+      "explain": "His pride nearly cost him his healing."
+    },
+    {
+      "id": "pp-18-06-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Naaman's wife",
+          "right": "Hears the girl's idea"
+        },
+        {
+          "left": "The king of Syria",
+          "right": "Writes a letter"
+        },
+        {
+          "left": "Elisha",
+          "right": "Sends word from inside the house"
+        },
+        {
+          "left": "Naaman's skin",
+          "right": "Becomes like that of a child"
+        }
+      ],
+      "explain": "Elisha stayed inside, so that Naaman would look to God and not to him."
+    }
+  ],
+  "reflection": "Is there something simple that you do not do because it seems too small?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

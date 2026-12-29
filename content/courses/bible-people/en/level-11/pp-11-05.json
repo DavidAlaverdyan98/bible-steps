@@ -1,0 +1,93 @@
+{
+  "id": "pp-11-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 11,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Full arms again",
+  "passageLabel": "The end of the book of Ruth",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 4,
+    "verses": "13-22"
+  },
+  "estMinutes": 4,
+  "summary": "The Lord gives Ruth and Boaz a son. The women of Bethlehem come to Naomi and praise God, who has not left her without family. Naomi takes the child in her arms, and the last word of the book is a name that all Israel will know: David.",
+  "exercises": [
+    {
+      "id": "pp-11-05-e1",
+      "type": "fill_gap",
+      "text": "Naomi laid the child on her ___ and cared for him.",
+      "options": [
+        "bed",
+        "lap",
+        "field"
+      ],
+      "answer": 1,
+      "explain": "The hands that had been empty were full again."
+    },
+    {
+      "id": "pp-11-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The first chapter",
+          "right": "Three funerals"
+        },
+        {
+          "left": "The last chapter",
+          "right": "A birth"
+        },
+        {
+          "left": "Ruth",
+          "right": "A foreigner who became family"
+        },
+        {
+          "left": "The names at the end",
+          "right": "Lead to King David"
+        }
+      ],
+      "explain": "There is no great miracle in the book, only faithful people and a faithful God."
+    },
+    {
+      "id": "pp-11-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ruth becomes the wife of Boaz",
+        "A son is born",
+        "The women bless the Lord",
+        "The book names the family line"
+      ],
+      "explain": "Ruth never knew how far her faithfulness would reach."
+    },
+    {
+      "id": "pp-11-05-e4",
+      "type": "true_false",
+      "statement": "The women told Naomi that Ruth loved her.",
+      "answer": true,
+      "explain": "They saw that Ruth's love had changed Naomi's life."
+    },
+    {
+      "id": "pp-11-05-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the women say the child would be for Naomi?",
+      "options": [
+        "A strong soldier",
+        "A priest in the temple",
+        "A rich trader",
+        "One who gives her new life and cares for her old age"
+      ],
+      "answer": 3,
+      "explain": "Naomi had thought that her life was over."
+    }
+  ],
+  "reflection": "Where has God filled something in your life that was empty?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

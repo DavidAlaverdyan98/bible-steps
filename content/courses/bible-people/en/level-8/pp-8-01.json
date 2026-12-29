@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The young man in the valley",
+  "passageLabel": "Joshua's first battle in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 17,
+    "verses": "8-16"
+  },
+  "estMinutes": 4,
+  "summary": "We meet Joshua for the first time when Moses tells him to choose men and fight against Amalek. While Moses stands on the hill, Joshua does the hard work below. He wins, but he can see the raised hands on the hill and knows where the help comes from.",
+  "exercises": [
+    {
+      "id": "pp-8-01-e1",
+      "type": "true_false",
+      "statement": "God told Moses to make sure that Joshua heard the written record.",
+      "answer": true,
+      "explain": "The memory of God's help was meant for the one who would lead later."
+    },
+    {
+      "id": "pp-8-01-e2",
+      "type": "multiple_choice",
+      "prompt": "When did Moses tell Joshua to go out and fight?",
+      "options": [
+        "A year later",
+        "The day before Moses climbed the hill",
+        "After the altar was built",
+        "In the middle of the night"
+      ],
+      "answer": 1,
+      "explain": "Joshua was ready at once when he was asked."
+    },
+    {
+      "id": "pp-8-01-e3",
+      "type": "fill_gap",
+      "text": "Joshua did as Moses had ___ him.",
+      "options": [
+        "paid",
+        "told",
+        "feared"
+      ],
+      "answer": 1,
+      "explain": "His first recorded act is faithful service."
+    },
+    {
+      "id": "pp-8-01-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joshua",
+          "right": "Chooses the men and fights"
+        },
+        {
+          "left": "Moses",
+          "right": "Holds up God's staff"
+        },
+        {
+          "left": "Amalek",
+          "right": "Attacks the tired people"
+        },
+        {
+          "left": "Aaron and Hur",
+          "right": "Stand beside Moses"
+        }
+      ],
+      "explain": "Those who fight and those who pray belong together."
+    },
+    {
+      "id": "pp-8-01-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Amalek attacks",
+        "Joshua chooses men",
+        "Israel wins as the sun goes down",
+        "The victory is written down"
+      ],
+      "explain": "Great leaders often begin by carrying out someone else's plan."
+    }
+  ],
+  "reflection": "Whom do you serve faithfully now, although others stand on the hill?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

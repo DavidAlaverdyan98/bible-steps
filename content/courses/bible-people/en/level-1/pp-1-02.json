@@ -1,0 +1,93 @@
+{
+  "id": "pp-1-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 1,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A question that brought doubt",
+  "passageLabel": "Adam and Eve listen to the serpent in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 3,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "The serpent asks Eve whether God has really forbidden every tree. He plants the thought that God is keeping something good from them. Eve eats, gives to Adam, and both of them learn to be ashamed and afraid.",
+  "exercises": [
+    {
+      "id": "pp-1-02-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Eve see in the fruit?",
+      "options": [
+        "It was already picked",
+        "It was good to eat, beautiful and promised wisdom",
+        "It was small and bitter",
+        "It shone like gold"
+      ],
+      "answer": 1,
+      "explain": "The wrong thing often looks good at first."
+    },
+    {
+      "id": "pp-1-02-e2",
+      "type": "true_false",
+      "statement": "Adam was far away and never tasted the fruit.",
+      "answer": false,
+      "explain": "Eve gave some to her husband, who was with her, and he ate."
+    },
+    {
+      "id": "pp-1-02-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The serpent speaks to Eve",
+        "They eat the fruit",
+        "They hide among the trees",
+        "God asks what they have done"
+      ],
+      "explain": "God's first response to their fall was to come near and ask."
+    },
+    {
+      "id": "pp-1-02-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The serpent",
+          "right": "Asks a twisted question"
+        },
+        {
+          "left": "Eve",
+          "right": "Says that she was deceived"
+        },
+        {
+          "left": "Adam",
+          "right": "Points at his wife"
+        },
+        {
+          "left": "God",
+          "right": "Comes looking for them"
+        }
+      ],
+      "explain": "Trust is broken first with God and then between people."
+    },
+    {
+      "id": "pp-1-02-e5",
+      "type": "fill_gap",
+      "text": "They heard the sound of God walking in the garden in the ___ of the day.",
+      "options": [
+        "heat",
+        "darkness",
+        "cool"
+      ],
+      "answer": 2,
+      "explain": "God came as someone who was used to meeting them there."
+    }
+  ],
+  "reflection": "Which small doubt about God's goodness sometimes grows in your heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The one who was forgotten",
+  "passageLabel": "Joseph helps two prisoners in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 40,
+    "verses": "1-23"
+  },
+  "estMinutes": 4,
+  "summary": "Two servants of Pharaoh are in prison with Joseph, and each has had a dream that troubles him. Joseph says that the meaning of dreams belongs to God, and he explains them truthfully: one man will be free, and the other will die. The cupbearer goes back to the palace and forgets all about Joseph.",
+  "exercises": [
+    {
+      "id": "pp-6-04-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the baker carry on his head in his dream?",
+      "options": [
+        "A bundle of wood",
+        "Three baskets of baked food",
+        "A crown",
+        "A jar of wine"
+      ],
+      "answer": 1,
+      "explain": "Birds were eating from the top basket."
+    },
+    {
+      "id": "pp-6-04-e2",
+      "type": "fill_gap",
+      "text": "Do not interpretations belong to ___? asked Joseph.",
+      "options": [
+        "God",
+        "Pharaoh",
+        "wise men"
+      ],
+      "answer": 0,
+      "explain": "Joseph did not take the honour for himself."
+    },
+    {
+      "id": "pp-6-04-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The two men dream",
+        "Joseph asks why they look sad",
+        "He explains the dreams",
+        "The cupbearer forgets him"
+      ],
+      "explain": "Being forgotten by people did not mean being forgotten by God."
+    },
+    {
+      "id": "pp-6-04-e4",
+      "type": "true_false",
+      "statement": "Everything happened to the two men just as Joseph had said.",
+      "answer": true,
+      "explain": "It took place on the third day, at Pharaoh's birthday feast."
+    },
+    {
+      "id": "pp-6-04-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The cupbearer",
+          "right": "Returns to his work"
+        },
+        {
+          "left": "The baker",
+          "right": "Loses his life"
+        },
+        {
+          "left": "Joseph",
+          "right": "Asks for one favour"
+        },
+        {
+          "left": "The feast",
+          "right": "The day everything comes true"
+        }
+      ],
+      "explain": "Joseph cared for others although no one cared for him."
+    }
+  ],
+  "reflection": "Whom could you comfort, even while you are waiting for help yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

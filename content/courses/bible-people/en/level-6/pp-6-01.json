@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A coat that caused trouble",
+  "passageLabel": "Joseph and his brothers in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 37,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph is seventeen and looks after the flocks with his brothers. His father loves him more than the others and gives him a special coat, and the brothers cannot speak a kind word to him. When Joseph also tells them dreams in which they bow to him, their hatred grows.",
+  "exercises": [
+    {
+      "id": "pp-6-01-e1",
+      "type": "fill_gap",
+      "text": "His brothers were ___ of him.",
+      "options": [
+        "proud",
+        "jealous",
+        "tired"
+      ],
+      "answer": 1,
+      "explain": "Jealousy will soon turn into something much worse."
+    },
+    {
+      "id": "pp-6-01-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph works with the flocks",
+        "He receives a special coat",
+        "He tells his first dream",
+        "His father scolds him"
+      ],
+      "explain": "God had a plan for Joseph, but this family was not yet ready for it."
+    },
+    {
+      "id": "pp-6-01-e3",
+      "type": "multiple_choice",
+      "prompt": "Why did the brothers hate Joseph even before the dreams?",
+      "options": [
+        "He was stronger than they were",
+        "Their father loved him most",
+        "He refused to eat with them",
+        "He had stolen from them"
+      ],
+      "answer": 1,
+      "explain": "A father's favouritism had already split the family."
+    },
+    {
+      "id": "pp-6-01-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jacob",
+          "right": "Shows whom he loves most"
+        },
+        {
+          "left": "Joseph",
+          "right": "Tells everything he dreams"
+        },
+        {
+          "left": "The brothers",
+          "right": "Cannot speak peacefully"
+        },
+        {
+          "left": "The coat",
+          "right": "Reminds them every day"
+        }
+      ],
+      "explain": "Joseph's gift was real, but he had not yet learned when to be silent."
+    },
+    {
+      "id": "pp-6-01-e5",
+      "type": "true_false",
+      "statement": "Jacob was happy when he heard the second dream and praised it.",
+      "answer": false,
+      "explain": "He scolded Joseph, but he kept the matter in mind."
+    }
+  ],
+  "reflection": "How do you use words about your own success around people who are hurting?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

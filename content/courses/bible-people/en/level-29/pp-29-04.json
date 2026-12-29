@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Joy and a sword",
+  "passageLabel": "Mary in the temple in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "21-40"
+  },
+  "estMinutes": 4,
+  "summary": "Forty days after the birth Mary and Joseph carry the child to the temple in Jerusalem. Old Simeon takes him in his arms and blesses God. Then he turns to Mary and says something that she will not understand until many years later.",
+  "exercises": [
+    {
+      "id": "pp-29-04-e1",
+      "type": "true_false",
+      "statement": "Simeon promised Mary a life without pain.",
+      "answer": false,
+      "explain": "He told her that a sword would pierce her own soul."
+    },
+    {
+      "id": "pp-29-04-e2",
+      "type": "fill_gap",
+      "text": "Lord, now let your servant go in ___, said Simeon.",
+      "options": [
+        "haste",
+        "peace",
+        "anger"
+      ],
+      "answer": 1,
+      "explain": "He had seen what he had been waiting for all his life."
+    },
+    {
+      "id": "pp-29-04-e3",
+      "type": "multiple_choice",
+      "prompt": "What did the prophetess Anna do when she saw the child?",
+      "options": [
+        "She said nothing",
+        "She asked for money",
+        "She thanked God and spoke about him to others",
+        "She left the temple at once"
+      ],
+      "answer": 2,
+      "explain": "Anna was very old and served God day and night."
+    },
+    {
+      "id": "pp-29-04-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The parents come to Jerusalem",
+        "Simeon holds the child",
+        "Anna gives thanks",
+        "The family returns to Nazareth"
+      ],
+      "explain": "From the beginning Mary's way was a way of love that can be hurt."
+    },
+    {
+      "id": "pp-29-04-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Simeon",
+          "right": "Was led to the temple by the Spirit"
+        },
+        {
+          "left": "Anna",
+          "right": "Fasts and prays day and night"
+        },
+        {
+          "left": "Mary",
+          "right": "Hears about a sword"
+        },
+        {
+          "left": "The child",
+          "right": "Grows and becomes strong"
+        }
+      ],
+      "explain": "Mary's joy and Mary's pain both belong to the story of Jesus."
+    }
+  ],
+  "reflection": "When have joy and pain come to you at the same time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

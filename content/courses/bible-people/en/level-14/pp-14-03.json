@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A good word at the right time",
+  "passageLabel": "Jonathan speaks up for David in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 19,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "Saul tells Jonathan and all his servants to kill David. Jonathan warns his friend and then goes to speak with his father in the field. He reminds the king of the good that David has done, and Saul listens and promises that David will live.",
+  "exercises": [
+    {
+      "id": "pp-14-03-e1",
+      "type": "true_false",
+      "statement": "Jonathan kept quiet because Saul was the king.",
+      "answer": false,
+      "explain": "He respected his father and still told him that he would be doing wrong."
+    },
+    {
+      "id": "pp-14-03-e2",
+      "type": "fill_gap",
+      "text": "Why sin against innocent ___ by killing David without a cause? asked Jonathan.",
+      "options": [
+        "bread",
+        "blood",
+        "land"
+      ],
+      "answer": 1,
+      "explain": "Jonathan spoke clearly, but without insulting his father."
+    },
+    {
+      "id": "pp-14-03-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Saul",
+          "right": "Gives a cruel order"
+        },
+        {
+          "left": "Jonathan",
+          "right": "Speaks good of David"
+        },
+        {
+          "left": "David",
+          "right": "Hides until morning"
+        },
+        {
+          "left": "The oath",
+          "right": "Saul's promise that David will live"
+        }
+      ],
+      "explain": "A calm word can sometimes stop great harm."
+    },
+    {
+      "id": "pp-14-03-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul orders David's death",
+        "Jonathan warns David",
+        "Jonathan speaks to his father",
+        "David serves Saul again"
+      ],
+      "explain": "Jonathan loved both men, and so he worked for peace between them."
+    },
+    {
+      "id": "pp-14-03-e5",
+      "type": "multiple_choice",
+      "prompt": "Of what did Jonathan remind his father?",
+      "options": [
+        "David owned nothing",
+        "David was a good singer",
+        "David had risked his life for Israel",
+        "David was very young"
+      ],
+      "answer": 2,
+      "explain": "Saul himself had been glad on that day."
+    }
+  ],
+  "reflection": "For whom could you put in a good word this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

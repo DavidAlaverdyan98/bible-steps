@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Come closer to me",
+  "passageLabel": "Joseph tells his brothers who he is in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 45,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph can hold back no longer. He sends everyone out, weeps aloud and says to his brothers: I am Joseph. They are too shocked to answer, but he calls them closer, comforts them and asks them to bring their father.",
+  "exercises": [
+    {
+      "id": "pp-6-08-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Joseph tell his brothers not to do?",
+      "options": [
+        "Bring their children",
+        "Be angry with themselves for selling him",
+        "Speak to Pharaoh",
+        "Eat Egyptian food"
+      ],
+      "answer": 1,
+      "explain": "He wanted their guilt to turn into peace."
+    },
+    {
+      "id": "pp-6-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph sends the servants out",
+        "He says who he is",
+        "He explains God's plan",
+        "He kisses his brothers"
+      ],
+      "explain": "Truth and mercy met in one room."
+    },
+    {
+      "id": "pp-6-08-e3",
+      "type": "fill_gap",
+      "text": "God sent me before you to ___ your lives.",
+      "options": [
+        "change",
+        "save",
+        "judge"
+      ],
+      "answer": 1,
+      "explain": "Joseph saw God's hand above the hands that had hurt him."
+    },
+    {
+      "id": "pp-6-08-e4",
+      "type": "true_false",
+      "statement": "Joseph told them who he was in front of the whole court.",
+      "answer": false,
+      "explain": "He sent all the Egyptians out before he spoke."
+    },
+    {
+      "id": "pp-6-08-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The loud weeping",
+          "right": "Is heard in Pharaoh's house"
+        },
+        {
+          "left": "The silent brothers",
+          "right": "Are afraid of him"
+        },
+        {
+          "left": "Benjamin",
+          "right": "Is embraced first"
+        },
+        {
+          "left": "Goshen",
+          "right": "A place near Joseph"
+        }
+      ],
+      "explain": "The brothers could finally talk with him only after he had kissed them."
+    }
+  ],
+  "reflection": "What would it take for you to say to someone: come closer to me?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

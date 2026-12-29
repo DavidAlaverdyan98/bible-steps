@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "When people want something else",
+  "passageLabel": "Israel asks Samuel for a king in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 8,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "Samuel is old, and his sons do not live as he did, because they take bribes. The elders ask for a king, and Samuel is hurt. He prays, and God tells him to listen to them but also to warn them honestly.",
+  "exercises": [
+    {
+      "id": "pp-12-07-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Samuel do first when the request hurt him?",
+      "options": [
+        "He prayed to the Lord",
+        "He chose his son as king",
+        "He left the country",
+        "He shouted at the elders"
+      ],
+      "answer": 0,
+      "explain": "He took the hurt to God before he answered."
+    },
+    {
+      "id": "pp-12-07-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The elders",
+          "right": "Say that Samuel is old"
+        },
+        {
+          "left": "Samuel's sons",
+          "right": "Do not walk in his ways"
+        },
+        {
+          "left": "The Lord",
+          "right": "Comforts Samuel"
+        },
+        {
+          "left": "The people",
+          "right": "Refuse to listen"
+        }
+      ],
+      "explain": "God said that they had been turning away since the days of Egypt."
+    },
+    {
+      "id": "pp-12-07-e3",
+      "type": "true_false",
+      "statement": "Samuel's own sons took bribes and judged unfairly.",
+      "answer": true,
+      "explain": "Even a faithful father cannot make his children's choices for them."
+    },
+    {
+      "id": "pp-12-07-e4",
+      "type": "fill_gap",
+      "text": "Samuel repeated all the words of the people in the ___ of the Lord.",
+      "options": [
+        "hearing",
+        "garden",
+        "book"
+      ],
+      "answer": 0,
+      "explain": "He stood between God and the people, faithful to both."
+    },
+    {
+      "id": "pp-12-07-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The elders come to Ramah",
+        "Samuel prays",
+        "Samuel warns the people",
+        "He sends everyone home"
+      ],
+      "explain": "Samuel served even when people no longer wanted him."
+    }
+  ],
+  "reflection": "How do you react when people reject what you have given with love?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

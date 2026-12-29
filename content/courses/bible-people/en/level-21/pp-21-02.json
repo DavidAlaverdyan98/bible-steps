@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A lesson at the wheel",
+  "passageLabel": "Jeremiah watches the potter in the book of Jeremiah",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 18,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "God does not explain his message in words but sends Jeremiah to a workshop. There a man is shaping a pot on the wheel, and it goes wrong under his hands. He begins again with the same clay, and Jeremiah understands that God is free to begin again with his people.",
+  "exercises": [
+    {
+      "id": "pp-21-02-e1",
+      "type": "fill_gap",
+      "text": "The potter formed it into another ___, as seemed good to him.",
+      "options": [
+        "vessel",
+        "coin",
+        "brick"
+      ],
+      "answer": 0,
+      "explain": "A failed pot was not the end of the clay."
+    },
+    {
+      "id": "pp-21-02-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God sends Jeremiah to the workshop",
+        "The clay goes wrong on the wheel",
+        "God speaks about the nations",
+        "The people refuse to change"
+      ],
+      "explain": "Everyday work became a sermon."
+    },
+    {
+      "id": "pp-21-02-e3",
+      "type": "true_false",
+      "statement": "The message says that nothing can change God's plan for a nation.",
+      "answer": false,
+      "explain": "If a nation turns from evil, God is ready to turn away the disaster."
+    },
+    {
+      "id": "pp-21-02-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The potter",
+          "right": "Works patiently"
+        },
+        {
+          "left": "The clay",
+          "right": "Can be shaped again"
+        },
+        {
+          "left": "The wheel",
+          "right": "Keeps turning"
+        },
+        {
+          "left": "The stubborn heart",
+          "right": "Goes its own way"
+        }
+      ],
+      "explain": "Clay that stays soft can still become something beautiful."
+    },
+    {
+      "id": "pp-21-02-e5",
+      "type": "multiple_choice",
+      "prompt": "How did the people answer God's call to turn back?",
+      "options": [
+        "Send us a king",
+        "Teach us more",
+        "We will follow our own plans",
+        "We are sorry"
+      ],
+      "answer": 2,
+      "explain": "They did not want the potter to touch them."
+    }
+  ],
+  "reflection": "Where do you feel God's hands shaping you, even if it is not comfortable?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

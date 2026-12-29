@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "God speaks from the storm",
+  "passageLabel": "God answers Job in the book of Job",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 38,
+    "verses": "1-18"
+  },
+  "estMinutes": 4,
+  "summary": "For a long time Job has asked why, and now God speaks to him out of a storm. He does not explain Job's suffering but asks him questions about the sea, the dawn and the gates of death. Job begins to see that he stands before someone infinitely greater.",
+  "exercises": [
+    {
+      "id": "pp-27-04-e1",
+      "type": "multiple_choice",
+      "prompt": "What did God say to the proud waves of the sea?",
+      "options": [
+        "Be silent for ever",
+        "Cover the whole land",
+        "Rise to the clouds",
+        "Up to here and no further"
+      ],
+      "answer": 3,
+      "explain": "He set doors and bars for the sea."
+    },
+    {
+      "id": "pp-27-04-e2",
+      "type": "match_pairs",
+      "prompt": "Match God's picture with what it describes.",
+      "pairs": [
+        {
+          "left": "The clouds",
+          "right": "The clothing of the sea"
+        },
+        {
+          "left": "The doors and bars",
+          "right": "The limits of the sea"
+        },
+        {
+          "left": "The dawn",
+          "right": "Takes hold of the edges of the earth"
+        },
+        {
+          "left": "The measuring line",
+          "right": "The plan of the earth"
+        }
+      ],
+      "explain": "God speaks like a builder who knows and loves his work."
+    },
+    {
+      "id": "pp-27-04-e3",
+      "type": "true_false",
+      "statement": "God's first words to Job came from a burning bush.",
+      "answer": false,
+      "explain": "They came out of the storm."
+    },
+    {
+      "id": "pp-27-04-e4",
+      "type": "fill_gap",
+      "text": "Have you ever in your life given orders to the ___? asked the Lord.",
+      "options": [
+        "lions",
+        "morning",
+        "king"
+      ],
+      "answer": 1,
+      "explain": "Each new day begins without our help."
+    },
+    {
+      "id": "pp-27-04-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks out of the storm",
+        "He asks about the beginning of the earth",
+        "He asks about the sea",
+        "He asks about the light of morning"
+      ],
+      "explain": "Job received no explanation, but he received God himself as his answer."
+    }
+  ],
+  "reflection": "How does it help you to look at the stars, the sea or a sunrise when you have questions?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

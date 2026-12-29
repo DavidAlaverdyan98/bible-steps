@@ -1,0 +1,94 @@
+{
+  "id": "pp-16-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Everything, and still empty",
+  "passageLabel": "The search for happiness in the book of Ecclesiastes",
+  "passageRef": {
+    "book": "ECC",
+    "chapter": 2,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "The teacher in Ecclesiastes speaks as a king in Jerusalem, and tradition has often heard Solomon in him. He tries laughter, wine, great buildings, gardens, music and gold. Nothing is denied to him, and at the end he says that it was like chasing the wind.",
+  "exercises": [
+    {
+      "id": "pp-16-08-e1",
+      "type": "multiple_choice",
+      "prompt": "What did he plant in his gardens?",
+      "options": [
+        "Nothing but wheat",
+        "Only roses",
+        "Cedars for the temple",
+        "All kinds of fruit trees"
+      ],
+      "answer": 3,
+      "explain": "He also made pools of water for the young trees."
+    },
+    {
+      "id": "pp-16-08-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Laughter",
+          "right": "Madness, he says"
+        },
+        {
+          "left": "Houses and vineyards",
+          "right": "His great works"
+        },
+        {
+          "left": "Silver and gold",
+          "right": "The treasure of kings"
+        },
+        {
+          "left": "Singers",
+          "right": "The pleasures of his court"
+        }
+      ],
+      "explain": "He had everything that people usually dream of."
+    },
+    {
+      "id": "pp-16-08-e3",
+      "type": "fill_gap",
+      "text": "Everything was vanity and a chasing after the ___.",
+      "options": [
+        "sun",
+        "enemy",
+        "wind"
+      ],
+      "answer": 2,
+      "explain": "You can run after the wind, but you cannot hold it."
+    },
+    {
+      "id": "pp-16-08-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "He tests his heart with pleasure",
+        "He builds and plants",
+        "He gathers treasure and singers",
+        "He looks at it all and finds it empty"
+      ],
+      "explain": "The book ends by calling us to honour God, because our hearts are made for more than things."
+    },
+    {
+      "id": "pp-16-08-e5",
+      "type": "true_false",
+      "statement": "The teacher found some joy in his work itself.",
+      "answer": true,
+      "explain": "He was glad while working, but the result could not fill him."
+    }
+  ],
+  "reflection": "What do you hope will make you happy, and can it really carry that hope?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Ecclesiastes does not name Solomon directly. The lesson says that tradition has often heard him in the teacher. Please check whether this wording is right for your church."
+  }
+}

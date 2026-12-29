@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "From prison to the palace in one day",
+  "passageLabel": "Joseph stands before Pharaoh in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 41,
+    "verses": "1-40"
+  },
+  "estMinutes": 4,
+  "summary": "After two long years Pharaoh has a dream that no one can explain, and the cupbearer finally remembers Joseph. Joseph is shaved, dressed and brought before the king. He explains that years of plenty and years of hunger are coming, and Pharaoh puts him over the whole land.",
+  "exercises": [
+    {
+      "id": "pp-6-05-e1",
+      "type": "multiple_choice",
+      "prompt": "Why was the dream given to Pharaoh twice?",
+      "options": [
+        "The wise men had asked for it",
+        "He had not listened the first time",
+        "The matter was decided by God and would come soon",
+        "He had two sons"
+      ],
+      "answer": 2,
+      "explain": "Joseph saw that there was no time to lose."
+    },
+    {
+      "id": "pp-6-05-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Pharaoh wakes up troubled",
+        "Joseph is brought from prison",
+        "He explains the dreams",
+        "Pharaoh puts him in charge"
+      ],
+      "explain": "Thirteen years lay between the dreams of the boy and this day."
+    },
+    {
+      "id": "pp-6-05-e3",
+      "type": "fill_gap",
+      "text": "Can we find anyone like this, in whom is the ___ of God?",
+      "options": [
+        "book",
+        "Spirit",
+        "anger"
+      ],
+      "answer": 1,
+      "explain": "A foreign king noticed that God was at work in Joseph."
+    },
+    {
+      "id": "pp-6-05-e4",
+      "type": "true_false",
+      "statement": "Joseph gave Pharaoh practical advice as well as the meaning of the dream.",
+      "answer": true,
+      "explain": "He told him to choose a wise man and to store part of every harvest."
+    },
+    {
+      "id": "pp-6-05-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The cupbearer",
+          "right": "Remembers his mistake"
+        },
+        {
+          "left": "The magicians",
+          "right": "Have no answer"
+        },
+        {
+          "left": "Joseph",
+          "right": "Gives the honour to God"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "Hands over the rule of the land"
+        }
+      ],
+      "explain": "Joseph rose because he served, not because he pushed himself forward."
+    }
+  ],
+  "reflection": "What are these hard or quiet years preparing you for?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

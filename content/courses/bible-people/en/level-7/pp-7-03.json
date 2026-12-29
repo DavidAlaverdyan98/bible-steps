@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "An ordinary day at work",
+  "passageLabel": "God calls Moses in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 3,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Moses is leading his father-in-law's sheep, as he has done for years, when he sees something strange in the desert. A voice calls him by name out of a flame. The God of Abraham, Isaac and Jacob wants to send this shepherd to Pharaoh.",
+  "exercises": [
+    {
+      "id": "pp-7-03-e1",
+      "type": "fill_gap",
+      "text": "When God called him, Moses answered: here ___.",
+      "options": [
+        "is water",
+        "they come",
+        "I am"
+      ],
+      "answer": 2,
+      "explain": "A short answer opened a whole new life."
+    },
+    {
+      "id": "pp-7-03-e2",
+      "type": "multiple_choice",
+      "prompt": "What did God say about his own name?",
+      "options": [
+        "I have no name",
+        "I am the old one",
+        "I am who I am",
+        "I am the king of Egypt"
+      ],
+      "answer": 2,
+      "explain": "God cannot be put into a small box of words."
+    },
+    {
+      "id": "pp-7-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses leads the flock through the desert",
+        "He turns aside to look",
+        "God calls him by name",
+        "God sends him to Pharaoh"
+      ],
+      "explain": "A turning point in history began with one man who stopped to look."
+    },
+    {
+      "id": "pp-7-03-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Horeb",
+          "right": "The mountain where it happened"
+        },
+        {
+          "left": "The sheep",
+          "right": "Moses' daily work"
+        },
+        {
+          "left": "The cry of Israel",
+          "right": "Has reached God"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "The one to whom Moses is sent"
+        }
+      ],
+      "explain": "God did not wait for Moses to become important."
+    },
+    {
+      "id": "pp-7-03-e5",
+      "type": "true_false",
+      "statement": "Moses hid his face, because he was afraid to look at God.",
+      "answer": true,
+      "explain": "Curiosity had brought him near, and awe made him bow his head."
+    }
+  ],
+  "reflection": "What on your ordinary road might deserve a second look?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

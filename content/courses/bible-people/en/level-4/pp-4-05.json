@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A family divided by a blessing",
+  "passageLabel": "Isaac blesses his sons in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 27,
+    "verses": "1-40"
+  },
+  "estMinutes": 4,
+  "summary": "Isaac is old and almost blind, and he wants to bless Esau, his favourite. Rebekah hears of it and helps Jacob, her favourite, to deceive his father. The blessing is given, but Esau's bitter cry shows what it has cost the family.",
+  "exercises": [
+    {
+      "id": "pp-4-05-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Isaac do when he understood what had happened?",
+      "options": [
+        "He fell asleep",
+        "He took back the blessing",
+        "He laughed",
+        "He trembled violently"
+      ],
+      "answer": 3,
+      "explain": "He knew that the word he had spoken would stand."
+    },
+    {
+      "id": "pp-4-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Isaac",
+          "right": "Trusts his hands more than his ears"
+        },
+        {
+          "left": "Rebekah",
+          "right": "Plans in secret"
+        },
+        {
+          "left": "Jacob",
+          "right": "Says that he is Esau"
+        },
+        {
+          "left": "Esau",
+          "right": "Comes home too late"
+        }
+      ],
+      "explain": "Each of them wanted something good, and each of them did harm."
+    },
+    {
+      "id": "pp-4-05-e3",
+      "type": "fill_gap",
+      "text": "Esau begged: have you only one ___, my father?",
+      "options": [
+        "house",
+        "blessing",
+        "son"
+      ],
+      "answer": 1,
+      "explain": "Few cries in the Bible are as sad as this one."
+    },
+    {
+      "id": "pp-4-05-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaac sends Esau to hunt",
+        "Rebekah prepares the food",
+        "Jacob receives the blessing",
+        "Esau returns and weeps"
+      ],
+      "explain": "Isaac and Rebekah loved each other, but favourites divided their home."
+    },
+    {
+      "id": "pp-4-05-e5",
+      "type": "true_false",
+      "statement": "Jacob had no doubts about his mother's plan.",
+      "answer": false,
+      "explain": "He was afraid that his father would touch him and discover the trick."
+    }
+  ],
+  "reflection": "Where have secrets or favourites hurt your family, and what could begin to heal it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

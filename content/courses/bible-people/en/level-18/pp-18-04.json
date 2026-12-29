@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "A room on the roof",
+  "passageLabel": "Elisha and the woman of Shunem in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 4,
+    "verses": "8-37"
+  },
+  "estMinutes": 4,
+  "summary": "A wealthy woman in Shunem invites Elisha to eat and builds a small room for him with a bed, a table, a chair and a lamp. God gives her a son, but years later the boy dies in her arms. She hurries to the prophet, and he comes and prays until the child opens his eyes.",
+  "exercises": [
+    {
+      "id": "pp-18-04-e1",
+      "type": "true_false",
+      "statement": "Elisha did not know why the woman was sad when she came to him.",
+      "answer": true,
+      "explain": "Even a prophet knows only what God shows him."
+    },
+    {
+      "id": "pp-18-04-e2",
+      "type": "fill_gap",
+      "text": "It is ___, said the woman to those who asked her.",
+      "options": [
+        "well",
+        "over",
+        "late"
+      ],
+      "answer": 0,
+      "explain": "She kept her pain for the man of God, who could help."
+    },
+    {
+      "id": "pp-18-04-e3",
+      "type": "multiple_choice",
+      "prompt": "What did the boy do just before he opened his eyes?",
+      "options": [
+        "He laughed",
+        "He sang a song",
+        "He sneezed seven times",
+        "He called for water"
+      ],
+      "answer": 2,
+      "explain": "It was a small and very human sign of life."
+    },
+    {
+      "id": "pp-18-04-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The little room",
+          "right": "Shows her kindness"
+        },
+        {
+          "left": "Gehazi",
+          "right": "Runs ahead with the staff"
+        },
+        {
+          "left": "The mother",
+          "right": "Will not leave Elisha"
+        },
+        {
+          "left": "The boy",
+          "right": "Is given back alive"
+        }
+      ],
+      "explain": "Her open house became a place of life."
+    },
+    {
+      "id": "pp-18-04-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The woman prepares a room",
+        "A son is born to her",
+        "The boy dies",
+        "Elisha says: take your son"
+      ],
+      "explain": "God's gift can be lost to our eyes and still not be lost to him."
+    }
+  ],
+  "reflection": "Whom could you welcome, so that they feel at home?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

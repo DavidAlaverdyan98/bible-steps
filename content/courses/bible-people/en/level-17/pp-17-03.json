@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The man who hid a hundred",
+  "passageLabel": "Elijah meets Obadiah in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 18,
+    "verses": "1-19"
+  },
+  "estMinutes": 4,
+  "summary": "After three years God sends Elijah back to Ahab. On the way he meets Obadiah, who works in the palace but honours God, and who has hidden a hundred prophets from Queen Jezebel. Obadiah is afraid to announce Elijah, but in the end he goes.",
+  "exercises": [
+    {
+      "id": "pp-17-03-e1",
+      "type": "fill_gap",
+      "text": "Is it you, the ___ of Israel? asked Ahab when he saw Elijah.",
+      "options": [
+        "singer",
+        "troubler",
+        "father"
+      ],
+      "answer": 1,
+      "explain": "Elijah answered that the trouble came from the king himself, who had left God."
+    },
+    {
+      "id": "pp-17-03-e2",
+      "type": "true_false",
+      "statement": "Obadiah was brave because he did not know the danger.",
+      "answer": false,
+      "explain": "He knew it well and feared for his life."
+    },
+    {
+      "id": "pp-17-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Elijah to go to Ahab",
+        "Elijah meets Obadiah on the road",
+        "Obadiah brings the news to the king",
+        "Ahab and Elijah stand face to face"
+      ],
+      "explain": "Elijah felt alone, but God had more faithful people than he could see."
+    },
+    {
+      "id": "pp-17-03-e4",
+      "type": "multiple_choice",
+      "prompt": "Why were the king and Obadiah travelling through the land?",
+      "options": [
+        "To hunt lions",
+        "To find grass for the horses and mules",
+        "To collect taxes",
+        "To look for a new palace"
+      ],
+      "answer": 1,
+      "explain": "The drought had become very hard in Samaria."
+    },
+    {
+      "id": "pp-17-03-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jezebel",
+          "right": "Persecutes the prophets"
+        },
+        {
+          "left": "Obadiah",
+          "right": "Serves God in the palace"
+        },
+        {
+          "left": "The caves",
+          "right": "Hide a hundred men"
+        },
+        {
+          "left": "Bread and water",
+          "right": "What he brought them"
+        }
+      ],
+      "explain": "Some serve God in public like Elijah, and some in secret like Obadiah."
+    }
+  ],
+  "reflection": "Where can you quietly protect someone or do good, even if nobody notices?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "A stone called Help",
+  "passageLabel": "Samuel leads the people back to God in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 7,
+    "verses": "3-17"
+  },
+  "estMinutes": 4,
+  "summary": "Samuel is now a grown man and tells Israel to put away its idols and return to God with a whole heart. The people gather at Mizpah, fast and admit their sin. When enemies attack, Samuel prays, God thunders from heaven, and Samuel sets up a stone of thanks.",
+  "exercises": [
+    {
+      "id": "pp-12-06-e1",
+      "type": "fill_gap",
+      "text": "Samuel travelled in a circle from town to town to ___ Israel.",
+      "options": [
+        "judge",
+        "count",
+        "tax"
+      ],
+      "answer": 0,
+      "explain": "Then he always came home to Ramah."
+    },
+    {
+      "id": "pp-12-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mizpah",
+          "right": "Where the people gather"
+        },
+        {
+          "left": "The water poured out",
+          "right": "A sign of their sorrow"
+        },
+        {
+          "left": "The thunder",
+          "right": "Confuses the enemy"
+        },
+        {
+          "left": "Ramah",
+          "right": "Samuel's home"
+        }
+      ],
+      "explain": "Turning back to God came first, and help came afterwards."
+    },
+    {
+      "id": "pp-12-06-e3",
+      "type": "multiple_choice",
+      "prompt": "What does the name of the stone, Ebenezer, tell?",
+      "options": [
+        "The Lord has helped us so far",
+        "Do not pass this place",
+        "Here we lost",
+        "Samuel was here"
+      ],
+      "answer": 0,
+      "explain": "The stone looks back and gives courage for the road ahead."
+    },
+    {
+      "id": "pp-12-06-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel calls the people to return",
+        "They fast and confess",
+        "God thunders against the enemy",
+        "Samuel sets up the stone"
+      ],
+      "explain": "The boy who learned to listen now taught a whole nation to pray."
+    },
+    {
+      "id": "pp-12-06-e5",
+      "type": "true_false",
+      "statement": "The people asked Samuel not to stop praying for them.",
+      "answer": true,
+      "explain": "They trusted his prayer more than their weapons."
+    }
+  ],
+  "reflection": "Where could you set up a stone and say: the Lord has helped me so far?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

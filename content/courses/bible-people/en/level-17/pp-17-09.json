@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "The last walk",
+  "passageLabel": "Elijah is taken up in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 2,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Elijah knows that his work on earth is ending, and he visits the groups of prophets one last time. Three times he tells Elisha that he may stay behind. On the other side of the Jordan they are still talking when a chariot of fire comes between them.",
+  "exercises": [
+    {
+      "id": "pp-17-09-e1",
+      "type": "true_false",
+      "statement": "Elijah and Elisha crossed the Jordan in a boat.",
+      "answer": false,
+      "explain": "Elijah struck the water with his cloak, and they crossed on dry ground."
+    },
+    {
+      "id": "pp-17-09-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bethel and Jericho",
+          "right": "Places on the way"
+        },
+        {
+          "left": "Fifty prophets",
+          "right": "Watch from far away"
+        },
+        {
+          "left": "The rolled cloak",
+          "right": "Divides the water"
+        },
+        {
+          "left": "The horses of fire",
+          "right": "Separate the two friends"
+        }
+      ],
+      "explain": "A good teacher prepares others to continue without him."
+    },
+    {
+      "id": "pp-17-09-e3",
+      "type": "multiple_choice",
+      "prompt": "How did Elijah go up to heaven?",
+      "options": [
+        "On a ladder",
+        "On a cloud from the sea",
+        "On the back of an eagle",
+        "In a whirlwind"
+      ],
+      "answer": 3,
+      "explain": "The prophet of fire left in a storm with fire around him."
+    },
+    {
+      "id": "pp-17-09-e4",
+      "type": "fill_gap",
+      "text": "What shall I do for you before I am ___ from you? asked Elijah.",
+      "options": [
+        "taken",
+        "sold",
+        "hidden"
+      ],
+      "answer": 0,
+      "explain": "Until the last moment he thought about the one who would go on."
+    },
+    {
+      "id": "pp-17-09-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They leave Gilgal",
+        "They come to Jericho",
+        "They cross the river",
+        "Elijah goes up in the storm"
+      ],
+      "explain": "Elijah once wished to die alone in the desert, but God had a very different ending for him."
+    }
+  ],
+  "reflection": "What would you like to leave behind for those who come after you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

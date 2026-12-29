@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A new beginning for Job",
+  "passageLabel": "The end of Job's story in the book of Job",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 42,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "Job admits that he has spoken about things that he did not understand. God defends him before his friends, for they did not speak rightly about God as Job did. Then Job's life is restored, and his brothers and sisters come to eat with him again.",
+  "exercises": [
+    {
+      "id": "pp-27-05-e1",
+      "type": "multiple_choice",
+      "prompt": "What was unusual about Job's three daughters?",
+      "options": [
+        "They became queens",
+        "They never left the house",
+        "They received an inheritance like their brothers",
+        "They lived in the temple"
+      ],
+      "answer": 2,
+      "explain": "Job gave them what was rare in those days."
+    },
+    {
+      "id": "pp-27-05-e2",
+      "type": "fill_gap",
+      "text": "The Lord blessed the end of Job's life more than its ___.",
+      "options": [
+        "winter",
+        "middle",
+        "beginning"
+      ],
+      "answer": 2,
+      "explain": "Suffering was not the last chapter."
+    },
+    {
+      "id": "pp-27-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job answers the Lord",
+        "God speaks to Eliphaz",
+        "Job prays for his friends",
+        "Job lives to see his great-grandchildren"
+      ],
+      "explain": "Job died old and full of days, at peace with God and with people."
+    },
+    {
+      "id": "pp-27-05-e4",
+      "type": "true_false",
+      "statement": "Job's family comforted him when they came to his house.",
+      "answer": true,
+      "explain": "Each of them also brought a piece of silver and a ring of gold."
+    },
+    {
+      "id": "pp-27-05-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Eliphaz and his friends",
+          "right": "Must ask Job to pray for them"
+        },
+        {
+          "left": "Job's relatives",
+          "right": "Eat bread with him again"
+        },
+        {
+          "left": "The daughters",
+          "right": "Are praised for their beauty"
+        },
+        {
+          "left": "The double herds",
+          "right": "Show God's generous gift"
+        }
+      ],
+      "explain": "Job never learned the reason, and still he found peace with God."
+    }
+  ],
+  "reflection": "Which hard chapter of your life would you like to place in God's hands?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

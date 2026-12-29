@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Give it back today",
+  "passageLabel": "Nehemiah and the poor in the book of Nehemiah",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 5,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "The wall is growing, but inside the city families are hungry. They have pledged their fields and houses to buy grain, and some have even had to give away their children as servants. The lenders are their own rich neighbours, and Nehemiah becomes very angry.",
+  "exercises": [
+    {
+      "id": "pp-26-04-e1",
+      "type": "multiple_choice",
+      "prompt": "How did the rich answer Nehemiah?",
+      "options": [
+        "We must ask the king",
+        "We will give it back and ask for nothing",
+        "The poor are to blame",
+        "Leave our city"
+      ],
+      "answer": 1,
+      "explain": "First they had been silent, because they found no answer."
+    },
+    {
+      "id": "pp-26-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The poor complain",
+        "Nehemiah calls the people together",
+        "The rich promise to return everything",
+        "The whole assembly says amen"
+      ],
+      "explain": "Nehemiah repaired not only stones but also relationships."
+    },
+    {
+      "id": "pp-26-04-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The hungry families",
+          "right": "Cry for help"
+        },
+        {
+          "left": "The nobles",
+          "right": "Take interest from their brothers"
+        },
+        {
+          "left": "Nehemiah",
+          "right": "Calls a great assembly"
+        },
+        {
+          "left": "The shaken robe",
+          "right": "A warning to those who break their word"
+        }
+      ],
+      "explain": "A strong wall is worth little if there is injustice behind it."
+    },
+    {
+      "id": "pp-26-04-e4",
+      "type": "fill_gap",
+      "text": "Should you not walk in the ___ of our God? asked Nehemiah.",
+      "options": [
+        "garden",
+        "house",
+        "fear"
+      ],
+      "answer": 2,
+      "explain": "Respect for God shows in the way we treat the poor."
+    },
+    {
+      "id": "pp-26-04-e5",
+      "type": "true_false",
+      "statement": "Nehemiah thought it over before he accused the nobles.",
+      "answer": true,
+      "explain": "He was angry, but he did not speak without thinking."
+    }
+  ],
+  "reflection": "Is there something you should give back or forgive someone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

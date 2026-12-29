@@ -1,0 +1,93 @@
+{
+  "id": "pp-10-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 10,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Honey from a lion",
+  "passageLabel": "Samson's wedding in the book of Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 14,
+    "verses": "1-20"
+  },
+  "estMinutes": 4,
+  "summary": "Samson sees a Philistine woman and wants to marry her at once, although his parents have doubts. On the way he kills a lion with his bare hands, and later he finds honey in its body. At the wedding feast he makes a riddle of it, and it ends in tears, betrayal and anger.",
+  "exercises": [
+    {
+      "id": "pp-10-02-e1",
+      "type": "true_false",
+      "statement": "Samson did not tell his parents where the honey came from.",
+      "answer": true,
+      "explain": "He had his secrets, even from those who loved him."
+    },
+    {
+      "id": "pp-10-02-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samson sees the woman in Timnah",
+        "He fights the lion",
+        "He tells the riddle",
+        "He goes home in anger"
+      ],
+      "explain": "Samson could defeat a lion, but not his own temper."
+    },
+    {
+      "id": "pp-10-02-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The lion",
+          "right": "Killed on the road"
+        },
+        {
+          "left": "The bees",
+          "right": "Made honey in its body"
+        },
+        {
+          "left": "The thirty garments",
+          "right": "The prize for the riddle"
+        },
+        {
+          "left": "The wife",
+          "right": "Caught between two sides"
+        }
+      ],
+      "explain": "A feast that began with a joke ended in blood."
+    },
+    {
+      "id": "pp-10-02-e4",
+      "type": "multiple_choice",
+      "prompt": "How did the guests find the answer to the riddle?",
+      "options": [
+        "They guessed at once",
+        "They asked his father",
+        "They found the lion",
+        "They threatened his wife, and she got it from him"
+      ],
+      "answer": 3,
+      "explain": "She wept for days until he told her."
+    },
+    {
+      "id": "pp-10-02-e5",
+      "type": "fill_gap",
+      "text": "Out of the ___ came something sweet.",
+      "options": [
+        "strong",
+        "river",
+        "desert"
+      ],
+      "answer": 0,
+      "explain": "Samson turned his secret into a game with a high price."
+    }
+  ],
+  "reflection": "Which strong feeling most often decides in your place?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

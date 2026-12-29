@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The letter on the temple floor",
+  "passageLabel": "Isaiah and King Hezekiah in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 19,
+    "verses": "14-37"
+  },
+  "estMinutes": 4,
+  "summary": "The king of Assyria sends Hezekiah a letter full of threats and mocks the living God. Hezekiah takes the letter to the temple, spreads it out before the Lord and prays. Isaiah sends him God's answer: the enemy will not enter the city.",
+  "exercises": [
+    {
+      "id": "pp-20-04-e1",
+      "type": "true_false",
+      "statement": "Hezekiah won the war with a clever attack.",
+      "answer": false,
+      "explain": "He prayed, and that night the Assyrian army was struck without his army fighting."
+    },
+    {
+      "id": "pp-20-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The threatening letter arrives",
+        "Hezekiah prays",
+        "Isaiah sends his message",
+        "The Assyrian king goes home"
+      ],
+      "explain": "A piece of paper laid before God was stronger than an army."
+    },
+    {
+      "id": "pp-20-04-e3",
+      "type": "fill_gap",
+      "text": "Not one ___ will be shot into this city, said the Lord through Isaiah.",
+      "options": [
+        "song",
+        "arrow",
+        "coin"
+      ],
+      "answer": 1,
+      "explain": "The strongest army of that time had to turn back."
+    },
+    {
+      "id": "pp-20-04-e4",
+      "type": "multiple_choice",
+      "prompt": "Why did Hezekiah want God to save the city?",
+      "options": [
+        "So that all kingdoms would know that he alone is God",
+        "So that he could be famous",
+        "So that he could sleep",
+        "So that he could take their gold"
+      ],
+      "answer": 0,
+      "explain": "His prayer looked beyond his own safety."
+    },
+    {
+      "id": "pp-20-04-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The letter",
+          "right": "Is spread out before God"
+        },
+        {
+          "left": "Sennacherib",
+          "right": "Mocks the living God"
+        },
+        {
+          "left": "Isaiah",
+          "right": "Sends the answer"
+        },
+        {
+          "left": "The angel of the Lord",
+          "right": "Acts in the night"
+        }
+      ],
+      "explain": "Isaiah stood by a frightened king with a word from God."
+    }
+  ],
+  "reflection": "Which letter, bill or message could you lay before God today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

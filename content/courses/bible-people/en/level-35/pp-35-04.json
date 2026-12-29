@@ -1,0 +1,93 @@
+{
+  "id": "pp-35-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 35,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Running with bad news",
+  "passageLabel": "Mary Magdalene finds the open tomb in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "It is still dark when Mary Magdalene comes to the tomb. She sees that the stone has been taken away, and she draws the only conclusion that seems possible. She runs to Peter and the other disciple, and they in turn run back to the tomb.",
+  "exercises": [
+    {
+      "id": "pp-35-04-e1",
+      "type": "multiple_choice",
+      "prompt": "To whom did Mary run first with the news?",
+      "options": [
+        "To Simon Peter and the disciple whom Jesus loved",
+        "To her family in Magdala",
+        "To the temple guards",
+        "To Pilate"
+      ],
+      "answer": 0,
+      "explain": "She did not want to carry her fear alone."
+    },
+    {
+      "id": "pp-35-04-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The darkness",
+          "right": "The hour of her coming"
+        },
+        {
+          "left": "The missing stone",
+          "right": "Gives her a fright"
+        },
+        {
+          "left": "Her running",
+          "right": "Sets the others in motion"
+        },
+        {
+          "left": "The empty tomb",
+          "right": "A riddle for all of them"
+        }
+      ],
+      "explain": "Mary understood it wrongly, and yet she did the right thing: she went and told."
+    },
+    {
+      "id": "pp-35-04-e3",
+      "type": "true_false",
+      "statement": "Mary waited until sunrise because she was afraid of the dark.",
+      "answer": false,
+      "explain": "Love had brought her there before daylight."
+    },
+    {
+      "id": "pp-35-04-e4",
+      "type": "fill_gap",
+      "text": "We do not ___ where they have laid him, said Mary.",
+      "options": [
+        "ask",
+        "know",
+        "care"
+      ],
+      "answer": 1,
+      "explain": "At this moment she was looking for a dead body and not for a living Lord."
+    },
+    {
+      "id": "pp-35-04-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Mary comes in the dark",
+        "She sees the open tomb",
+        "She tells the two disciples",
+        "The two run to look for themselves"
+      ],
+      "explain": "Before the great joy came a moment of confusion."
+    }
+  ],
+  "reflection": "What do you do when you do not understand what God is doing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "From gods to outcasts",
+  "passageLabel": "Paul in Lystra in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 14,
+    "verses": "8-20"
+  },
+  "estMinutes": 4,
+  "summary": "In Lystra Paul heals a man who has never walked, and the people think that the gods have come down. They want to sacrifice oxen to Paul and Barnabas. A little later the same crowd lets itself be turned against them, and stones begin to fly.",
+  "exercises": [
+    {
+      "id": "pp-36-06-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the crowd call Paul, because he was the chief speaker?",
+      "options": [
+        "Zeus",
+        "Moses",
+        "Caesar",
+        "Hermes"
+      ],
+      "answer": 3,
+      "explain": "Barnabas was taken for Zeus."
+    },
+    {
+      "id": "pp-36-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The healed man",
+          "right": "Jumps up and walks"
+        },
+        {
+          "left": "The rain and the harvest",
+          "right": "Signs of God's kindness to all"
+        },
+        {
+          "left": "The visitors from other towns",
+          "right": "Stir up the crowd"
+        },
+        {
+          "left": "The disciples",
+          "right": "Stand around Paul when he is hurt"
+        }
+      ],
+      "explain": "The praise of people can change in a single day."
+    },
+    {
+      "id": "pp-36-06-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul heals a man",
+        "The crowd wants to worship him",
+        "Paul is stoned",
+        "He gets up and goes back into the city"
+      ],
+      "explain": "Paul depended neither on applause nor on the fear of stones."
+    },
+    {
+      "id": "pp-36-06-e4",
+      "type": "fill_gap",
+      "text": "We are only ___, just like you! shouted the apostles.",
+      "options": [
+        "kings",
+        "human beings",
+        "ghosts"
+      ],
+      "answer": 1,
+      "explain": "They tore their clothes, because the honour belongs to God alone."
+    },
+    {
+      "id": "pp-36-06-e5",
+      "type": "true_false",
+      "statement": "The people wanted to bring garlands and oxen for a sacrifice.",
+      "answer": true,
+      "explain": "Paul and Barnabas could hardly hold them back."
+    }
+  ],
+  "reflection": "How much do praise and criticism from others decide how you feel?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

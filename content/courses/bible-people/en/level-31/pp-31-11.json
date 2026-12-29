@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "The man who found his voice",
+  "passageLabel": "Peter's speech at Pentecost in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 2,
+    "verses": "14-41"
+  },
+  "estMinutes": 4,
+  "summary": "A few weeks earlier Peter was afraid of a servant girl. Now the Holy Spirit has come, and he stands up before thousands in Jerusalem. He tells them that Jesus, whom they crucified, is alive.",
+  "exercises": [
+    {
+      "id": "pp-31-11-e1",
+      "type": "multiple_choice",
+      "prompt": "Which prophet did Peter quote first?",
+      "options": [
+        "Daniel",
+        "Samuel",
+        "Jonah",
+        "Joel"
+      ],
+      "answer": 3,
+      "explain": "Joel had promised that God would pour out his Spirit on all people."
+    },
+    {
+      "id": "pp-31-11-e2",
+      "type": "true_false",
+      "statement": "Peter began by accusing the crowd of being drunk.",
+      "answer": false,
+      "explain": "Others had said that about the disciples, and Peter answered that it was only morning."
+    },
+    {
+      "id": "pp-31-11-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter stands up and raises his voice",
+        "He explains the words of Joel",
+        "He speaks of the resurrection",
+        "Many are baptised"
+      ],
+      "explain": "It was not Peter's own courage but a gift of the Spirit."
+    },
+    {
+      "id": "pp-31-11-e4",
+      "type": "fill_gap",
+      "text": "When they heard this, they were cut to the ___.",
+      "options": [
+        "hair",
+        "road",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "Peter's words reached deeper than their ears."
+    },
+    {
+      "id": "pp-31-11-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The eleven",
+          "right": "Stand beside Peter"
+        },
+        {
+          "left": "Joel",
+          "right": "Promised the Spirit"
+        },
+        {
+          "left": "David",
+          "right": "Spoke of the one who would not stay in the grave"
+        },
+        {
+          "left": "About three thousand",
+          "right": "Accepted the message that day"
+        }
+      ],
+      "explain": "The rock was beginning to become firm."
+    }
+  ],
+  "reflection": "Where do you need new courage to speak about what you believe?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "A speech among the philosophers",
+  "passageLabel": "Paul in Athens in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 17,
+    "verses": "16-34"
+  },
+  "estMinutes": 4,
+  "summary": "Athens is full of temples and statues, and Paul's heart is heavy when he sees them. He talks with people in the market every day, until some philosophers want to hear more. He begins his speech with an altar that he has discovered in their own city.",
+  "exercises": [
+    {
+      "id": "pp-36-09-e1",
+      "type": "fill_gap",
+      "text": "In him we live and ___ and have our being.",
+      "options": [
+        "sleep",
+        "trade",
+        "move"
+      ],
+      "answer": 2,
+      "explain": "Paul showed them that God is nearer than they think."
+    },
+    {
+      "id": "pp-36-09-e2",
+      "type": "true_false",
+      "statement": "Paul began by insulting the religion of the people of Athens.",
+      "answer": false,
+      "explain": "He started with something that they knew and said that they were very religious."
+    },
+    {
+      "id": "pp-36-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The altar",
+          "right": "To an unknown god"
+        },
+        {
+          "left": "The philosophers",
+          "right": "Love to hear something new"
+        },
+        {
+          "left": "The resurrection",
+          "right": "Makes some of them laugh"
+        },
+        {
+          "left": "Dionysius and Damaris",
+          "right": "Come to believe"
+        }
+      ],
+      "explain": "Some mocked, some wanted to hear more, and a few believed."
+    },
+    {
+      "id": "pp-36-09-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul walks through the city",
+        "He talks with people in the market",
+        "He speaks before the council",
+        "A few join him"
+      ],
+      "explain": "Paul looked for a bridge before he spoke of what was new."
+    },
+    {
+      "id": "pp-36-09-e5",
+      "type": "multiple_choice",
+      "prompt": "Whose words did Paul quote to the people of Athens?",
+      "options": [
+        "The emperor",
+        "The apostle Peter",
+        "Their own poets",
+        "King David"
+      ],
+      "answer": 2,
+      "explain": "We are God's children, one of their poets had written."
+    }
+  ],
+  "reflection": "What bridge could you find in order to speak about God with someone who thinks differently?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

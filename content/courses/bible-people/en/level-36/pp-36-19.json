@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Without love, only noise",
+  "passageLabel": "Paul's song of love in the First Letter to the Corinthians",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 13,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "The Christians in Corinth argue about who has the most impressive gifts. Paul interrupts the argument and shows them a better way. He describes love so simply and so deeply that people still read his words at weddings.",
+  "exercises": [
+    {
+      "id": "pp-36-19-e1",
+      "type": "multiple_choice",
+      "prompt": "Which of the three that remain is the greatest?",
+      "options": [
+        "Faith",
+        "None of them",
+        "Hope",
+        "Love"
+      ],
+      "answer": 3,
+      "explain": "Faith and hope lead us to the goal, and love is the goal itself."
+    },
+    {
+      "id": "pp-36-19-e2",
+      "type": "match_pairs",
+      "prompt": "Match what Paul says about love.",
+      "pairs": [
+        {
+          "left": "Love is",
+          "right": "Patient and kind"
+        },
+        {
+          "left": "Love does not",
+          "right": "Boast or insist on its own way"
+        },
+        {
+          "left": "Love rejoices",
+          "right": "In the truth"
+        },
+        {
+          "left": "Love never",
+          "right": "Ends"
+        }
+      ],
+      "explain": "We can put our own name in place of the word love and see where we still have to grow."
+    },
+    {
+      "id": "pp-36-19-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gifts without love are nothing",
+        "Love is described",
+        "Love never ends",
+        "Faith, hope and love remain"
+      ],
+      "explain": "Paul the persecutor had himself been changed by love."
+    },
+    {
+      "id": "pp-36-19-e4",
+      "type": "true_false",
+      "statement": "Paul says that knowledge is greater than love.",
+      "answer": false,
+      "explain": "Without love, he says, all knowledge is worth nothing."
+    },
+    {
+      "id": "pp-36-19-e5",
+      "type": "fill_gap",
+      "text": "Now we see only a dim image, as in a ___.",
+      "options": [
+        "mirror",
+        "river",
+        "window"
+      ],
+      "answer": 0,
+      "explain": "One day we shall see face to face and understand fully."
+    }
+  ],
+  "reflection": "Which of Paul's sentences about love would you like to practise this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

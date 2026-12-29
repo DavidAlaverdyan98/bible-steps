@@ -1,0 +1,93 @@
+{
+  "id": "pp-19-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 19,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Angry at mercy",
+  "passageLabel": "Jonah outside the city in the book of Jonah",
+  "passageRef": {
+    "book": "JON",
+    "chapter": 4,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Nineveh is saved, and Jonah is furious. He sits down outside the city to see what will happen, and God lets a plant grow over him. When it dies, Jonah is more upset about the plant than about all the people of the city.",
+  "exercises": [
+    {
+      "id": "pp-19-04-e1",
+      "type": "multiple_choice",
+      "prompt": "What did God ask Jonah about his anger?",
+      "options": [
+        "Is it right for you to be angry",
+        "Where is your plant",
+        "Why did you sleep on the ship",
+        "Who built this city"
+      ],
+      "answer": 0,
+      "explain": "God asked patiently, like a father talking with an upset child."
+    },
+    {
+      "id": "pp-19-04-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The east wind",
+          "right": "Makes the heat unbearable"
+        },
+        {
+          "left": "The shelter",
+          "right": "Jonah builds it himself"
+        },
+        {
+          "left": "The plant",
+          "right": "Lives only one day and night"
+        },
+        {
+          "left": "The city",
+          "right": "Loved by God"
+        }
+      ],
+      "explain": "Jonah was given a picture, so that he could feel a little of God's compassion."
+    },
+    {
+      "id": "pp-19-04-e3",
+      "type": "true_false",
+      "statement": "The book ends with Jonah saying sorry.",
+      "answer": false,
+      "explain": "It ends with a question from God, and we do not hear Jonah's answer."
+    },
+    {
+      "id": "pp-19-04-e4",
+      "type": "fill_gap",
+      "text": "In Nineveh there were more than a hundred and twenty thousand people and many ___ too.",
+      "options": [
+        "ships",
+        "gardens",
+        "animals"
+      ],
+      "answer": 2,
+      "explain": "God cares even about the cattle of a foreign city."
+    },
+    {
+      "id": "pp-19-04-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jonah complains to God",
+        "A plant gives him joy",
+        "The plant dies",
+        "God asks the last question"
+      ],
+      "explain": "The open ending passes God's question on to us."
+    }
+  ],
+  "reflection": "Is there anyone to whom you find it hard to wish God's mercy?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

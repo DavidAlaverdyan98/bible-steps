@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The broken yoke",
+  "passageLabel": "Jeremiah and Hananiah in the book of Jeremiah",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 28,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "Jeremiah wears a wooden yoke on his neck to show that Babylon will rule for a long time. The prophet Hananiah says the opposite: in two years everything will be fine. In front of the people he takes the yoke from Jeremiah and breaks it.",
+  "exercises": [
+    {
+      "id": "pp-21-04-e1",
+      "type": "true_false",
+      "statement": "Jeremiah wished that Hananiah's good news were true.",
+      "answer": true,
+      "explain": "He said amen, but he knew that God had spoken differently."
+    },
+    {
+      "id": "pp-21-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hananiah promises quick peace",
+        "He breaks the yoke",
+        "God speaks to Jeremiah",
+        "Hananiah dies in the same year"
+      ],
+      "explain": "Time showed which prophet had told the truth."
+    },
+    {
+      "id": "pp-21-04-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hananiah",
+          "right": "Says what people like to hear"
+        },
+        {
+          "left": "Jeremiah",
+          "right": "Says what is true"
+        },
+        {
+          "left": "The wooden yoke",
+          "right": "A sign that all could see"
+        },
+        {
+          "left": "The two years",
+          "right": "A false promise"
+        }
+      ],
+      "explain": "Popular words are not always God's words."
+    },
+    {
+      "id": "pp-21-04-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Jeremiah do when his yoke was broken?",
+      "options": [
+        "He went his way",
+        "He struck Hananiah",
+        "He laughed loudly",
+        "He made a golden one"
+      ],
+      "answer": 0,
+      "explain": "He waited until God gave him an answer."
+    },
+    {
+      "id": "pp-21-04-e5",
+      "type": "fill_gap",
+      "text": "You have broken a yoke of wood, but you will get a yoke of ___.",
+      "options": [
+        "straw",
+        "iron",
+        "silver"
+      ],
+      "answer": 1,
+      "explain": "Pleasant lies make the burden heavier in the end."
+    }
+  ],
+  "reflection": "How do you tell the difference between a pleasant word and a true one?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "pp-7-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "One angry moment",
+  "passageLabel": "Moses strikes the rock in Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 20,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "The people quarrel with Moses again, because there is no water. God tells him to speak to the rock, but Moses calls the people rebels and strikes the rock twice in anger. The water flows, yet God says that Moses will not lead the people into the land.",
+  "exercises": [
+    {
+      "id": "pp-7-18-e1",
+      "type": "multiple_choice",
+      "prompt": "What had just happened to Moses' family before this day?",
+      "options": [
+        "Aaron had left the camp",
+        "His house had burned down",
+        "His son had been married",
+        "His sister Miriam had died"
+      ],
+      "answer": 3,
+      "explain": "Moses was angry, but he was also grieving."
+    },
+    {
+      "id": "pp-7-18-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Miriam is buried",
+        "The people complain about water",
+        "Moses strikes the rock",
+        "God tells him the consequence"
+      ],
+      "explain": "Even the greatest leaders of the Bible were people who made mistakes."
+    },
+    {
+      "id": "pp-7-18-e3",
+      "type": "fill_gap",
+      "text": "God told Moses to ___ to the rock.",
+      "options": [
+        "climb",
+        "speak",
+        "sing"
+      ],
+      "answer": 1,
+      "explain": "The task was gentle, but Moses' heart was full of bitterness."
+    },
+    {
+      "id": "pp-7-18-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The thirsty people",
+          "right": "Quarrel once more"
+        },
+        {
+          "left": "Moses",
+          "right": "Loses his patience"
+        },
+        {
+          "left": "The rock",
+          "right": "Still gives water"
+        },
+        {
+          "left": "Meribah",
+          "right": "Reminds of the quarrel"
+        }
+      ],
+      "explain": "God cared for the people even when their leader failed."
+    },
+    {
+      "id": "pp-7-18-e5",
+      "type": "true_false",
+      "statement": "The rock gave no water, because Moses had done wrong.",
+      "answer": false,
+      "explain": "Water came out richly, and both people and animals drank."
+    }
+  ],
+  "reflection": "What happens to your words when you are tired and sad?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The Bible does not explain in detail what Moses' sin was. The lesson follows the text: he did not trust God and did not show his holiness."
+  }
+}

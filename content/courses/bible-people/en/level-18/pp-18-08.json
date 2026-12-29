@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "A borrowed axe",
+  "passageLabel": "Elisha at the Jordan in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 6,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "The place where the young prophets live has become too small, and they go to the Jordan to cut wood for a new house. One of them loses the iron head of his axe in the river. He is in despair, because the tool is not even his.",
+  "exercises": [
+    {
+      "id": "pp-18-08-e1",
+      "type": "true_false",
+      "statement": "Elisha went with them because one of them asked him to come.",
+      "answer": true,
+      "explain": "It was good that they had not gone without him."
+    },
+    {
+      "id": "pp-18-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They ask Elisha for permission",
+        "They cut trees at the river",
+        "The iron falls into the water",
+        "The man gets his tool back"
+      ],
+      "explain": "Nothing that troubles us is too small to tell God."
+    },
+    {
+      "id": "pp-18-08-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The crowded house",
+          "right": "Why they go to build"
+        },
+        {
+          "left": "The trees by the river",
+          "right": "Beams for the building"
+        },
+        {
+          "left": "The axe head",
+          "right": "Sinks and then floats"
+        },
+        {
+          "left": "The young man",
+          "right": "Stretches out his hand and takes it"
+        }
+      ],
+      "explain": "God helped with a worry that others might have laughed at."
+    },
+    {
+      "id": "pp-18-08-e4",
+      "type": "fill_gap",
+      "text": "Oh, my master, it was ___! cried the man.",
+      "options": [
+        "broken",
+        "golden",
+        "borrowed"
+      ],
+      "answer": 2,
+      "explain": "An honest person feels responsible for what belongs to others."
+    },
+    {
+      "id": "pp-18-08-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Elisha throw into the water?",
+      "options": [
+        "A net",
+        "A rope with a hook",
+        "A piece of wood",
+        "A stone"
+      ],
+      "answer": 2,
+      "explain": "And then the heavy iron came up to the surface."
+    }
+  ],
+  "reflection": "What small worry could you bring to God today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

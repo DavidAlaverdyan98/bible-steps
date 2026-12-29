@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Swords into ploughs",
+  "passageLabel": "Isaiah's vision of peace in the book of Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 2,
+    "verses": "1-5"
+  },
+  "estMinutes": 4,
+  "summary": "Isaiah looks far ahead and sees a mountain higher than all the others: the mountain of the Lord's house. People from many nations stream towards it, because they want to learn God's ways. Weapons become tools, and nobody trains for war any more.",
+  "exercises": [
+    {
+      "id": "pp-20-06-e1",
+      "type": "fill_gap",
+      "text": "Nation will not lift up ___ against nation.",
+      "options": [
+        "song",
+        "sword",
+        "bread"
+      ],
+      "answer": 1,
+      "explain": "These words are still a hope and a prayer today."
+    },
+    {
+      "id": "pp-20-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the picture with its meaning.",
+      "pairs": [
+        {
+          "left": "The high mountain",
+          "right": "God is honoured above all"
+        },
+        {
+          "left": "The stream of people",
+          "right": "All nations are invited"
+        },
+        {
+          "left": "Swords turned into ploughs",
+          "right": "Tools for bread and not for death"
+        },
+        {
+          "left": "The fair judge",
+          "right": "God settles quarrels"
+        }
+      ],
+      "explain": "Peace comes where people let God teach them."
+    },
+    {
+      "id": "pp-20-06-e3",
+      "type": "multiple_choice",
+      "prompt": "Why do the peoples want to climb the mountain?",
+      "options": [
+        "To be taught God's ways",
+        "To find gold",
+        "To build a fortress",
+        "To see the view"
+      ],
+      "answer": 0,
+      "explain": "They want to learn and to walk in his paths."
+    },
+    {
+      "id": "pp-20-06-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The mountain is raised up",
+        "The nations come to it",
+        "God settles their quarrels",
+        "They turn weapons into tools"
+      ],
+      "explain": "Isaiah lived in a time of war and still dared to hope."
+    },
+    {
+      "id": "pp-20-06-e5",
+      "type": "true_false",
+      "statement": "Isaiah saw only one nation going up to the mountain.",
+      "answer": false,
+      "explain": "He saw all nations streaming to it."
+    }
+  ],
+  "reflection": "What weapon in your words or thoughts could become a useful tool?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

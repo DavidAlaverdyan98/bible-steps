@@ -1,0 +1,94 @@
+{
+  "id": "pp-10-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 10,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "One last prayer",
+  "passageLabel": "The death of Samson in the book of Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 16,
+    "verses": "23-31"
+  },
+  "estMinutes": 4,
+  "summary": "The Philistines hold a great feast and bring blind Samson out so that they can laugh at him. He asks to lean on the pillars that hold up the roof. Then he prays to God to remember him and give him strength one more time.",
+  "exercises": [
+    {
+      "id": "pp-10-05-e1",
+      "type": "multiple_choice",
+      "prompt": "How did Samson begin his last prayer?",
+      "options": [
+        "Lord, let me sleep",
+        "Lord, take me to another land",
+        "Lord, make me rich",
+        "Lord God, remember me"
+      ],
+      "answer": 3,
+      "explain": "In the dark he turned to the one he had so often forgotten."
+    },
+    {
+      "id": "pp-10-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The great feast",
+          "right": "Thanks to a false god"
+        },
+        {
+          "left": "The boy",
+          "right": "Holds Samson's hand"
+        },
+        {
+          "left": "The two pillars",
+          "right": "Carry the roof"
+        },
+        {
+          "left": "The prayer",
+          "right": "Is heard by God"
+        }
+      ],
+      "explain": "Hebrews names Samson among the people of faith, in spite of his mistakes."
+    },
+    {
+      "id": "pp-10-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The rulers gather for a feast",
+        "Samson is brought out",
+        "He prays for strength",
+        "The building falls"
+      ],
+      "explain": "God had not forgotten him, even when he was at the bottom."
+    },
+    {
+      "id": "pp-10-05-e4",
+      "type": "true_false",
+      "statement": "Samson's family left his body among the Philistines.",
+      "answer": false,
+      "explain": "His brothers and all his father's family came, took him and buried him in his father's tomb."
+    },
+    {
+      "id": "pp-10-05-e5",
+      "type": "fill_gap",
+      "text": "Samson had judged Israel for twenty ___.",
+      "options": [
+        "towns",
+        "years",
+        "days"
+      ],
+      "answer": 1,
+      "explain": "His life was both a gift and a warning."
+    }
+  ],
+  "reflection": "What would you like God to remember about you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The last act of Samson brings death to him and to many others. The lesson does not present it as an example to follow."
+  }
+}

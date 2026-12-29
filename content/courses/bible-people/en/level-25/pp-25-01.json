@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "An orphan in the palace",
+  "passageLabel": "Esther is chosen in the book of Esther",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 2,
+    "verses": "1-18"
+  },
+  "estMinutes": 4,
+  "summary": "Esther has lost her father and mother, and her older cousin Mordecai has raised her like a daughter. She is brought to the palace with many other young women, because the Persian king is looking for a queen. Everybody who meets her likes her, but on Mordecai's advice she hides which people she belongs to.",
+  "exercises": [
+    {
+      "id": "pp-25-01-e1",
+      "type": "true_false",
+      "statement": "Esther demanded many jewels before she went to the king.",
+      "answer": false,
+      "explain": "She took only what the official advised her to take."
+    },
+    {
+      "id": "pp-25-01-e2",
+      "type": "fill_gap",
+      "text": "Mordecai took her as his own ___ when her parents died.",
+      "options": [
+        "servant",
+        "student",
+        "daughter"
+      ],
+      "answer": 2,
+      "explain": "One man's kindness prepared the rescue of a whole people."
+    },
+    {
+      "id": "pp-25-01-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king looks for a queen",
+        "Hegai takes care of Esther",
+        "Esther keeps her people secret",
+        "The king gives a banquet for Esther"
+      ],
+      "explain": "Nobody could yet see why Esther had come to this place."
+    },
+    {
+      "id": "pp-25-01-e4",
+      "type": "multiple_choice",
+      "prompt": "What was Esther's Hebrew name?",
+      "options": [
+        "Deborah",
+        "Hadassah",
+        "Hannah",
+        "Miriam"
+      ],
+      "answer": 1,
+      "explain": "Even her two names tell of a life between two worlds."
+    },
+    {
+      "id": "pp-25-01-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mordecai",
+          "right": "Walks near the court each day for news"
+        },
+        {
+          "left": "Hegai",
+          "right": "Looks after the young women"
+        },
+        {
+          "left": "The king",
+          "right": "Loves Esther more than the others"
+        },
+        {
+          "left": "The great banquet",
+          "right": "Given in Esther's honour"
+        }
+      ],
+      "explain": "The book never mentions God's name, but his care is felt on every page."
+    }
+  ],
+  "reflection": "Who cared for you when you needed someone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

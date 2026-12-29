@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A word to the king, then a hidden place",
+  "passageLabel": "Elijah and the brook in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 17,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "Out of nowhere Elijah stands before King Ahab and announces a drought. Then God sends him away to a lonely brook east of the Jordan. The great prophet must hide, wait and receive his food each day from God's hand.",
+  "exercises": [
+    {
+      "id": "pp-17-01-e1",
+      "type": "multiple_choice",
+      "prompt": "How often did food come to Elijah?",
+      "options": [
+        "Every morning and every evening",
+        "Once a week",
+        "Only on feast days",
+        "Whenever he called for it"
+      ],
+      "answer": 0,
+      "explain": "God cared for him day by day."
+    },
+    {
+      "id": "pp-17-01-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ahab",
+          "right": "Hears an unwelcome message"
+        },
+        {
+          "left": "Gilead",
+          "right": "Elijah's home region"
+        },
+        {
+          "left": "The brook",
+          "right": "Gives him water for a while"
+        },
+        {
+          "left": "The Jordan",
+          "right": "Lies near the hiding place"
+        }
+      ],
+      "explain": "Before Elijah's great day came a long and quiet time."
+    },
+    {
+      "id": "pp-17-01-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elijah speaks to the king",
+        "God sends him to the east",
+        "He lives by the brook",
+        "The brook dries up"
+      ],
+      "explain": "Even when the brook dried up, God already had the next step ready."
+    },
+    {
+      "id": "pp-17-01-e4",
+      "type": "true_false",
+      "statement": "Elijah chose his hiding place himself.",
+      "answer": false,
+      "explain": "God told him exactly where to go, and he obeyed."
+    },
+    {
+      "id": "pp-17-01-e5",
+      "type": "fill_gap",
+      "text": "I stand before the Lord, the God of ___, said Elijah.",
+      "options": [
+        "rain",
+        "Ahab",
+        "Israel"
+      ],
+      "answer": 2,
+      "explain": "He was not afraid of a king, because he served a greater one."
+    }
+  ],
+  "reflection": "Could your quiet time of waiting be a place where God is caring for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

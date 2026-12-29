@@ -1,0 +1,93 @@
+{
+  "id": "pp-24-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 24,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Four voices in the night",
+  "passageLabel": "The friends pray with Daniel in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 2,
+    "verses": "14-23"
+  },
+  "estMinutes": 4,
+  "summary": "The order has gone out that all the wise men of Babylon must die, and the three friends are among them. Daniel comes home and tells them everything. Together they ask the God of heaven for mercy, and the same night the secret is made known.",
+  "exercises": [
+    {
+      "id": "pp-24-02-e1",
+      "type": "fill_gap",
+      "text": "God changes times and seasons, he removes kings and sets up ___.",
+      "options": [
+        "kings",
+        "walls",
+        "stars"
+      ],
+      "answer": 0,
+      "explain": "After this night they no longer feared any king on earth."
+    },
+    {
+      "id": "pp-24-02-e2",
+      "type": "multiple_choice",
+      "prompt": "For what did the friends ask God?",
+      "options": [
+        "A quick escape from the city",
+        "A new home",
+        "The death of the king",
+        "Mercy concerning the secret"
+      ],
+      "answer": 3,
+      "explain": "Four young men in danger did the best thing they could do."
+    },
+    {
+      "id": "pp-24-02-e3",
+      "type": "true_false",
+      "statement": "Daniel kept the danger secret from his friends.",
+      "answer": false,
+      "explain": "He told them everything and asked them to pray."
+    },
+    {
+      "id": "pp-24-02-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The order to kill is given",
+        "Daniel goes home",
+        "The four pray",
+        "Daniel says: you have shown us the king's secret"
+      ],
+      "explain": "Daniel said we, because the answer had come to all four."
+    },
+    {
+      "id": "pp-24-02-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The friends",
+          "right": "Pray in the background"
+        },
+        {
+          "left": "Arioch",
+          "right": "Explains the hurried order"
+        },
+        {
+          "left": "The morning",
+          "right": "Begins with praise"
+        },
+        {
+          "left": "The song of thanks",
+          "right": "Honours God for wisdom"
+        }
+      ],
+      "explain": "We often hear Daniel's name, but he did not pray alone."
+    }
+  ],
+  "reflection": "Who prays for you in the background, and have you thanked them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

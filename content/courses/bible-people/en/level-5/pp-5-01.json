@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A birthright for a bowl of soup",
+  "passageLabel": "Jacob and Esau grow up in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 25,
+    "verses": "19-34"
+  },
+  "estMinutes": 4,
+  "summary": "Even before they are born, the twins struggle inside their mother, and Jacob is born holding his brother's heel. Esau becomes a hunter, and Jacob stays near the tents. One day hungry Esau sells Jacob his rights as the firstborn for a meal, as if they were worth nothing.",
+  "exercises": [
+    {
+      "id": "pp-5-01-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Jacob demand before he gave Esau the food?",
+      "options": [
+        "A sheep",
+        "An oath",
+        "A cloak",
+        "A bow"
+      ],
+      "answer": 1,
+      "explain": "He used his brother's hunger for his own gain."
+    },
+    {
+      "id": "pp-5-01-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Rebekah feels the children struggle",
+        "The twins are born",
+        "Esau becomes a hunter",
+        "Esau sells his birthright"
+      ],
+      "explain": "Jacob wanted something good, but he took it in a wrong way."
+    },
+    {
+      "id": "pp-5-01-e3",
+      "type": "true_false",
+      "statement": "Rebekah asked the Lord why the children struggled inside her.",
+      "answer": true,
+      "explain": "The answer spoke of two nations and said that the older would serve the younger."
+    },
+    {
+      "id": "pp-5-01-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Isaac",
+          "right": "Prays for his wife"
+        },
+        {
+          "left": "Rebekah",
+          "right": "Asks God a question"
+        },
+        {
+          "left": "Esau",
+          "right": "Comes in tired from the field"
+        },
+        {
+          "left": "Jacob",
+          "right": "Is cooking by the tents"
+        }
+      ],
+      "explain": "Two brothers in one house wanted very different things."
+    },
+    {
+      "id": "pp-5-01-e5",
+      "type": "fill_gap",
+      "text": "Esau thought: I am about to die, so what good is my ___ to me?",
+      "options": [
+        "tent",
+        "brother",
+        "birthright"
+      ],
+      "answer": 2,
+      "explain": "He gave away the future for one moment of comfort."
+    }
+  ],
+  "reflection": "What precious thing might you be giving away for a quick comfort?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-33-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 33,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "If you had been here",
+  "passageLabel": "Jesus meets the grieving sisters in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 11,
+    "verses": "17-37"
+  },
+  "estMinutes": 4,
+  "summary": "When Jesus reaches the village, Lazarus is already buried and the house is full of mourners. Martha runs to meet him, and later Mary comes too. Both say the same sentence, and Jesus answers each of them in her own way.",
+  "exercises": [
+    {
+      "id": "pp-33-03-e1",
+      "type": "fill_gap",
+      "text": "Your brother will ___ again, said Jesus to Martha.",
+      "options": [
+        "speak",
+        "travel",
+        "rise"
+      ],
+      "answer": 2,
+      "explain": "She thought of the last day, but Jesus thought of today."
+    },
+    {
+      "id": "pp-33-03-e2",
+      "type": "true_false",
+      "statement": "Mary and Martha both told Jesus that their brother would not have died if he had been there.",
+      "answer": true,
+      "explain": "They were hurt, but they brought their hurt to him."
+    },
+    {
+      "id": "pp-33-03-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Martha",
+          "right": "Goes out to meet Jesus"
+        },
+        {
+          "left": "Mary",
+          "right": "Falls at his feet"
+        },
+        {
+          "left": "The neighbours",
+          "right": "Weep with the sisters"
+        },
+        {
+          "left": "Jesus",
+          "right": "Is deeply moved"
+        }
+      ],
+      "explain": "With Martha Jesus spoke, and with Mary he wept."
+    },
+    {
+      "id": "pp-33-03-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Martha meets Jesus on the road",
+        "She calls her sister",
+        "Mary comes quickly",
+        "Jesus asks where he has been laid"
+      ],
+      "explain": "God does not mind our honest: if only you had been here."
+    },
+    {
+      "id": "pp-33-03-e5",
+      "type": "multiple_choice",
+      "prompt": "What did some of the mourners ask when Jesus wept?",
+      "options": [
+        "Could he not have kept this man from dying",
+        "Who is this man",
+        "Where is his mother",
+        "Why is he late for dinner"
+      ],
+      "answer": 0,
+      "explain": "Even in the presence of Jesus the question why was heard."
+    }
+  ],
+  "reflection": "What honest sentence would you like to say to Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

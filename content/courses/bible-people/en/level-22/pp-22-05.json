@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "From ankles to deep water",
+  "passageLabel": "The river from the temple in the book of Ezekiel",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 47,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "A guide shows Ezekiel a small stream that flows out from under the door of the temple. He measures it four times: first it reaches the ankles, then the knees, then the waist, and at last one can only swim in it. Wherever the river flows, even in the salty sea, there is life.",
+  "exercises": [
+    {
+      "id": "pp-22-05-e1",
+      "type": "fill_gap",
+      "text": "The fruit of the trees will be for food, and their ___ for healing.",
+      "options": [
+        "shadows",
+        "roots",
+        "leaves"
+      ],
+      "answer": 2,
+      "explain": "Everything that this river waters serves life."
+    },
+    {
+      "id": "pp-22-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the measure with the water.",
+      "pairs": [
+        {
+          "left": "First",
+          "right": "Up to the ankles"
+        },
+        {
+          "left": "Second",
+          "right": "Up to the knees"
+        },
+        {
+          "left": "Third",
+          "right": "Up to the waist"
+        },
+        {
+          "left": "Fourth",
+          "right": "Deep enough to swim"
+        }
+      ],
+      "explain": "Those who go further with God find more and more."
+    },
+    {
+      "id": "pp-22-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Water comes out under the door",
+        "Ezekiel wades through the stream",
+        "The river becomes too deep to cross",
+        "The trees bear fruit every month"
+      ],
+      "explain": "The last page of the Bible also shows a river of life that comes from God."
+    },
+    {
+      "id": "pp-22-05-e4",
+      "type": "true_false",
+      "statement": "The river made the good land dry and salty.",
+      "answer": false,
+      "explain": "It healed even the water of the sea."
+    },
+    {
+      "id": "pp-22-05-e5",
+      "type": "multiple_choice",
+      "prompt": "Who will stand along the shore of the healed sea?",
+      "options": [
+        "Nobody",
+        "Soldiers with spears",
+        "Merchants with camels",
+        "Fishermen with their nets"
+      ],
+      "answer": 3,
+      "explain": "Where nothing could live, there will be plenty of fish."
+    }
+  ],
+  "reflection": "How deep in God's river are you: ankles, knees, waist, or already swimming?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

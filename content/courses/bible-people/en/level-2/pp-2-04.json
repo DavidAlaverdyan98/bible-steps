@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "A bow without an arrow",
+  "passageLabel": "God's covenant with Noah in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 9,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "God blesses Noah and his sons and tells them to fill the earth again. He says that every human life is precious, because people are made in God's image. Then he makes a promise that does not depend on people at all, and he gives it a sign in the sky.",
+  "exercises": [
+    {
+      "id": "pp-2-04-e1",
+      "type": "fill_gap",
+      "text": "When the bow is in the clouds, I will see it and ___ the everlasting covenant.",
+      "options": [
+        "change",
+        "forget",
+        "remember"
+      ],
+      "answer": 2,
+      "explain": "The sign is there for God's promise, not for our merit."
+    },
+    {
+      "id": "pp-2-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God blesses the family",
+        "He speaks about the worth of life",
+        "He makes a covenant",
+        "He shows its sign"
+      ],
+      "explain": "Noah's trust was answered by God's faithfulness."
+    },
+    {
+      "id": "pp-2-04-e3",
+      "type": "true_false",
+      "statement": "The covenant would end when Noah died.",
+      "answer": false,
+      "explain": "God called it an everlasting covenant for all generations."
+    },
+    {
+      "id": "pp-2-04-e4",
+      "type": "multiple_choice",
+      "prompt": "Why must no one take another person's life?",
+      "options": [
+        "Because the animals were watching",
+        "Because Noah asked for it",
+        "Because people are made in God's image",
+        "Because there were few people left"
+      ],
+      "answer": 2,
+      "explain": "After so much violence, God speaks first about the worth of life."
+    },
+    {
+      "id": "pp-2-04-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The blessing",
+          "right": "Fill the earth again"
+        },
+        {
+          "left": "Human life",
+          "right": "Precious to God"
+        },
+        {
+          "left": "The bow",
+          "right": "Sign of the covenant"
+        },
+        {
+          "left": "Every living creature",
+          "right": "Included in the promise"
+        }
+      ],
+      "explain": "God binds himself, although he knows how weak people are."
+    }
+  ],
+  "reflection": "What helps you remember that God keeps his word?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

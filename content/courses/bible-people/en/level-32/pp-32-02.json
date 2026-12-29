@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Wrong seats",
+  "passageLabel": "The request of James and John in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 10,
+    "verses": "35-45"
+  },
+  "estMinutes": 4,
+  "summary": "James and John come to Jesus with a wish: they want the best places when he rules as king. Jesus asks them whether they can drink the cup that he must drink. The other ten hear about it and are angry.",
+  "exercises": [
+    {
+      "id": "pp-32-02-e1",
+      "type": "true_false",
+      "statement": "Jesus said that it was not his to give away these places.",
+      "answer": true,
+      "explain": "He pointed to what God has prepared."
+    },
+    {
+      "id": "pp-32-02-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "James and John",
+          "right": "Dream of honour"
+        },
+        {
+          "left": "The ten",
+          "right": "Are annoyed"
+        },
+        {
+          "left": "The rulers of the nations",
+          "right": "Press their people down"
+        },
+        {
+          "left": "The cup",
+          "right": "A picture of suffering"
+        }
+      ],
+      "explain": "Jesus did not call the brothers bad, but he showed them another way."
+    },
+    {
+      "id": "pp-32-02-e3",
+      "type": "fill_gap",
+      "text": "Among you it shall not be so, said Jesus about the ___ of the nations.",
+      "options": [
+        "poets",
+        "rulers",
+        "farmers"
+      ],
+      "answer": 1,
+      "explain": "Jesus turned the idea of greatness upside down."
+    },
+    {
+      "id": "pp-32-02-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The brothers ask for places of honour",
+        "Jesus speaks of the cup",
+        "The ten become angry",
+        "Jesus calls them all together"
+      ],
+      "explain": "Years later the same John wrote more about love than any other apostle."
+    },
+    {
+      "id": "pp-32-02-e5",
+      "type": "multiple_choice",
+      "prompt": "How did the brothers answer the question about the cup?",
+      "options": [
+        "Ask the others",
+        "We are not thirsty",
+        "We are able",
+        "We are afraid"
+      ],
+      "answer": 2,
+      "explain": "They did not yet know what they were saying."
+    }
+  ],
+  "reflection": "Where do you look for the first place, and how could you serve there?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

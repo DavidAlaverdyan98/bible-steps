@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Cedars from Lebanon",
+  "passageLabel": "Solomon and Hiram in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 5,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Hiram, the king of Tyre, was always a friend of David, and he sends his men to greet the new king. Solomon tells him that there is peace on every side, so the time has come to build a house for the Lord. The two kings work together, and there is peace between them.",
+  "exercises": [
+    {
+      "id": "pp-16-03-e1",
+      "type": "true_false",
+      "statement": "David could not build the temple because of the wars around him.",
+      "answer": true,
+      "explain": "The son was able to finish what the father had longed for."
+    },
+    {
+      "id": "pp-16-03-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hiram",
+          "right": "Gives cedar and fir"
+        },
+        {
+          "left": "Solomon",
+          "right": "Sends wheat and oil"
+        },
+        {
+          "left": "The workers",
+          "right": "Cut the trees together"
+        },
+        {
+          "left": "The peace",
+          "right": "Makes building possible"
+        }
+      ],
+      "explain": "God's house was built with the help of a neighbour from another nation."
+    },
+    {
+      "id": "pp-16-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hiram sends his servants",
+        "Solomon explains his plan",
+        "Hiram rejoices and agrees",
+        "The two kings make a treaty"
+      ],
+      "explain": "Hiram praised the Lord for giving David a wise son."
+    },
+    {
+      "id": "pp-16-03-e4",
+      "type": "fill_gap",
+      "text": "No one among us knows how to cut ___ like the Sidonians, said Solomon.",
+      "options": [
+        "bread",
+        "timber",
+        "cloth"
+      ],
+      "answer": 1,
+      "explain": "A wise man knows what others can do better."
+    },
+    {
+      "id": "pp-16-03-e5",
+      "type": "multiple_choice",
+      "prompt": "How did the logs reach Solomon from Lebanon?",
+      "options": [
+        "As rafts on the sea",
+        "On camels through the desert",
+        "On ships down the Nile",
+        "Carried by soldiers"
+      ],
+      "answer": 0,
+      "explain": "The people of Tyre knew the sea and the forest well."
+    }
+  ],
+  "reflection": "Whose skill could you ask for instead of doing everything alone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

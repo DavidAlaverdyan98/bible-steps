@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-10",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 10,
+  "version": 1,
+  "status": "draft",
+  "title": "Bones for the journey home",
+  "passageLabel": "Joseph's last years in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 50,
+    "verses": "15-26"
+  },
+  "estMinutes": 4,
+  "summary": "After Jacob's death the brothers fear that Joseph will now pay them back. He weeps when he hears this, speaks to their hearts and promises to care for them and their children. Before he dies, he makes them promise to carry his bones out of Egypt, because God will surely come to help them.",
+  "exercises": [
+    {
+      "id": "pp-6-10-e1",
+      "type": "fill_gap",
+      "text": "Do not be afraid; am I in the ___ of God?",
+      "options": [
+        "place",
+        "book",
+        "army"
+      ],
+      "answer": 0,
+      "explain": "Joseph left the judging to God."
+    },
+    {
+      "id": "pp-6-10-e2",
+      "type": "true_false",
+      "statement": "Joseph asked to be buried for ever among the kings of Egypt.",
+      "answer": false,
+      "explain": "He believed that God would bring his people back to the promised land."
+    },
+    {
+      "id": "pp-6-10-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Joseph promise his frightened brothers?",
+      "options": [
+        "To provide for them and their children",
+        "To send them back",
+        "To make them kings",
+        "To forget their names"
+      ],
+      "answer": 0,
+      "explain": "Forgiveness for Joseph was not only a word but daily care."
+    },
+    {
+      "id": "pp-6-10-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The message from the brothers",
+          "right": "Shows their fear"
+        },
+        {
+          "left": "Joseph's tears",
+          "right": "Show his love"
+        },
+        {
+          "left": "The promise about the bones",
+          "right": "Shows his faith"
+        },
+        {
+          "left": "The great-grandchildren",
+          "right": "Show his long life"
+        }
+      ],
+      "explain": "Joseph was powerful in Egypt, but his hope was somewhere else."
+    },
+    {
+      "id": "pp-6-10-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob dies",
+        "The brothers ask for mercy",
+        "Joseph comforts them",
+        "Joseph speaks of the promised land"
+      ],
+      "explain": "Hundreds of years later Moses did carry Joseph's bones out of Egypt."
+    }
+  ],
+  "reflection": "What hope do you want to pass on to those who come after you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

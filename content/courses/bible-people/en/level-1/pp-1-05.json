@@ -1,0 +1,93 @@
+{
+  "id": "pp-1-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 1,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The one who came after Adam",
+  "passageLabel": "Paul compares Adam and Christ in the letter to the Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 5,
+    "verses": "12-21"
+  },
+  "estMinutes": 4,
+  "summary": "Paul looks back at Adam and sees that one man's disobedience opened the door to sin and death for all. Then he looks at Jesus and sees that one man's obedience opened the door to life. The gift, Paul says, is far greater than the fall.",
+  "exercises": [
+    {
+      "id": "pp-1-05-e1",
+      "type": "true_false",
+      "statement": "Paul says that death ruled only after the time of Moses.",
+      "answer": false,
+      "explain": "He says that death ruled already from Adam to Moses."
+    },
+    {
+      "id": "pp-1-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Adam",
+          "right": "Disobeyed"
+        },
+        {
+          "left": "Christ",
+          "right": "Obeyed"
+        },
+        {
+          "left": "The fall",
+          "right": "Brought death"
+        },
+        {
+          "left": "The gift",
+          "right": "Brings life"
+        }
+      ],
+      "explain": "Paul sets two men side by side in order to show how large God's grace is."
+    },
+    {
+      "id": "pp-1-05-e3",
+      "type": "order_events",
+      "prompt": "Put Paul's thoughts in order.",
+      "items": [
+        "Sin came through one man",
+        "Death spread to all",
+        "The gift is not like the fall",
+        "Grace rules and leads to eternal life"
+      ],
+      "explain": "The Bible's first pages find their answer in Jesus."
+    },
+    {
+      "id": "pp-1-05-e4",
+      "type": "fill_gap",
+      "text": "Through the obedience of one man many will be made ___.",
+      "options": [
+        "strong",
+        "righteous",
+        "famous"
+      ],
+      "answer": 1,
+      "explain": "What one man broke, another man restored."
+    },
+    {
+      "id": "pp-1-05-e5",
+      "type": "multiple_choice",
+      "prompt": "What does Paul call Adam?",
+      "options": [
+        "A pattern of the one who was to come",
+        "The king of all nations",
+        "The first priest",
+        "The greatest of the prophets"
+      ],
+      "answer": 0,
+      "explain": "Adam's story points forward to someone else."
+    }
+  ],
+  "reflection": "What changes when you think that your story does not end with Adam's failure?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

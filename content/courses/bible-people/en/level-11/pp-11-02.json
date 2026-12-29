@@ -1,0 +1,93 @@
+{
+  "id": "pp-11-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 11,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The stranger in the field",
+  "passageLabel": "Ruth gathers grain in the book of Ruth",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 2,
+    "verses": "1-23"
+  },
+  "estMinutes": 4,
+  "summary": "Ruth goes out to pick up the grain that the harvesters leave behind, so that she and Naomi can eat. Without knowing it, she comes to the field of Boaz, a relative of Naomi's husband. Boaz greets his workers with a blessing, asks about the young woman and makes sure that she is safe.",
+  "exercises": [
+    {
+      "id": "pp-11-02-e1",
+      "type": "fill_gap",
+      "text": "At mealtime Boaz gave her roasted ___, and she had some left over.",
+      "options": [
+        "grain",
+        "meat",
+        "fish"
+      ],
+      "answer": 0,
+      "explain": "She took what was left home to Naomi."
+    },
+    {
+      "id": "pp-11-02-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ruth goes to the fields",
+        "Boaz asks who she is",
+        "They eat together",
+        "Naomi hears the name of Boaz"
+      ],
+      "explain": "A day of hard work opened the door to a new life."
+    },
+    {
+      "id": "pp-11-02-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Boaz tell Ruth to do when she was thirsty?",
+      "options": [
+        "Ask in the town",
+        "Go home to Naomi",
+        "Drink from the water jars of his workers",
+        "Dig her own well"
+      ],
+      "answer": 2,
+      "explain": "She was treated as one of them, not as a stranger."
+    },
+    {
+      "id": "pp-11-02-e4",
+      "type": "true_false",
+      "statement": "Ruth worked from the morning with only a short rest.",
+      "answer": true,
+      "explain": "The foreman told Boaz how hard she had worked."
+    },
+    {
+      "id": "pp-11-02-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ruth",
+          "right": "Goes out to find food"
+        },
+        {
+          "left": "The foreman",
+          "right": "Tells who she is"
+        },
+        {
+          "left": "Boaz",
+          "right": "Protects and feeds her"
+        },
+        {
+          "left": "Naomi",
+          "right": "Sees God's kindness in it"
+        }
+      ],
+      "explain": "The Bible says that she happened to come to that field, but God was at work."
+    }
+  ],
+  "reflection": "Who is the stranger near you to whom you could show kindness?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

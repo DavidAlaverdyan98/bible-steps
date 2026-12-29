@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "After Moses",
+  "passageLabel": "God speaks to Joshua at the start of his book",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 1,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "Moses is dead, and Joshua must lead a whole nation across the Jordan. God repeats three times that he should be strong and brave, for the task is great. The promise that was with Moses will now be with him.",
+  "exercises": [
+    {
+      "id": "pp-8-03-e1",
+      "type": "fill_gap",
+      "text": "As I was with Moses, so I will be with ___.",
+      "options": [
+        "Egypt",
+        "them",
+        "you"
+      ],
+      "answer": 2,
+      "explain": "Leaders change, but God stays the same."
+    },
+    {
+      "id": "pp-8-03-e2",
+      "type": "true_false",
+      "statement": "God told Joshua to keep to the teaching of Moses without turning right or left.",
+      "answer": true,
+      "explain": "Success would come from staying close to God's word."
+    },
+    {
+      "id": "pp-8-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses dies",
+        "God speaks to Joshua",
+        "God promises the land",
+        "God promises to go with him everywhere"
+      ],
+      "explain": "Joshua's strength began with a promise."
+    },
+    {
+      "id": "pp-8-03-e4",
+      "type": "multiple_choice",
+      "prompt": "How is Moses described in this passage?",
+      "options": [
+        "As the father of Joshua",
+        "As the servant of the Lord",
+        "As the builder of cities",
+        "As the king of Israel"
+      ],
+      "answer": 1,
+      "explain": "Joshua had been the helper of this great servant."
+    },
+    {
+      "id": "pp-8-03-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Jordan",
+          "right": "The border to cross"
+        },
+        {
+          "left": "The book of the law",
+          "right": "Guide for every day"
+        },
+        {
+          "left": "The sole of the foot",
+          "right": "Every place it steps on will be given"
+        },
+        {
+          "left": "Fear",
+          "right": "God speaks to it again and again"
+        }
+      ],
+      "explain": "God repeats his encouragement because he knows our hearts."
+    }
+  ],
+  "reflection": "Which task feels too big for you, and what does God's promise say to it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

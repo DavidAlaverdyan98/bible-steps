@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Treasured in her heart",
+  "passageLabel": "Mary on the night of the birth in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "1-20"
+  },
+  "estMinutes": 4,
+  "summary": "Mary has made the long journey to Bethlehem, and there her time comes. She wraps her first child in cloths and lays him down where animals eat, because there is no room for them. That same night shepherds arrive and tell an amazing story.",
+  "exercises": [
+    {
+      "id": "pp-29-03-e1",
+      "type": "fill_gap",
+      "text": "Mary treasured all these things in her ___.",
+      "options": [
+        "heart",
+        "hand",
+        "house"
+      ],
+      "answer": 0,
+      "explain": "Perhaps Luke could write this story because she had remembered it."
+    },
+    {
+      "id": "pp-29-03-e2",
+      "type": "true_false",
+      "statement": "The shepherds told others what they had been told about the child.",
+      "answer": true,
+      "explain": "All who heard it were amazed."
+    },
+    {
+      "id": "pp-29-03-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The emperor's order",
+          "right": "Brings the family to Bethlehem"
+        },
+        {
+          "left": "The cloths",
+          "right": "Keep the baby warm"
+        },
+        {
+          "left": "The shepherds",
+          "right": "Come in a hurry"
+        },
+        {
+          "left": "The host of angels",
+          "right": "Praises God in the fields"
+        }
+      ],
+      "explain": "Around Mary there was much noise, but in her there was quiet wonder."
+    },
+    {
+      "id": "pp-29-03-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Mary travels with Joseph",
+        "Her son is born",
+        "The shepherds find the family",
+        "The shepherds go home praising God"
+      ],
+      "explain": "The greatest gift came in the simplest surroundings."
+    },
+    {
+      "id": "pp-29-03-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Mary do with the words of the shepherds?",
+      "options": [
+        "She asked them to be silent",
+        "She kept them and thought about them",
+        "She wrote them to the emperor",
+        "She did not believe them"
+      ],
+      "answer": 1,
+      "explain": "Mary was a woman who thought deeply."
+    }
+  ],
+  "reflection": "Which experience with God do you keep in your heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "A guest from far away",
+  "passageLabel": "The queen of Sheba visits Solomon in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 10,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "News of Solomon's wisdom and of the name of the Lord reaches a queen in a distant land. She travels to Jerusalem with camels and gifts and asks him all that is on her mind. When she has seen everything, she is breathless and praises Solomon's God.",
+  "exercises": [
+    {
+      "id": "pp-16-06-e1",
+      "type": "fill_gap",
+      "text": "I did not ___ it until I came and saw with my own eyes.",
+      "options": [
+        "buy",
+        "write",
+        "believe"
+      ],
+      "answer": 2,
+      "explain": "The queen was honest about her doubts."
+    },
+    {
+      "id": "pp-16-06-e2",
+      "type": "multiple_choice",
+      "prompt": "Whom did the queen call happy?",
+      "options": [
+        "The rich traders",
+        "Solomon's people and servants, who hear his wisdom",
+        "The camels, which could rest",
+        "Her own soldiers"
+      ],
+      "answer": 1,
+      "explain": "She saw that wisdom is good for the people around it."
+    },
+    {
+      "id": "pp-16-06-e3",
+      "type": "true_false",
+      "statement": "Solomon could not answer several of her questions.",
+      "answer": false,
+      "explain": "Nothing was hidden from him, and he explained everything to her."
+    },
+    {
+      "id": "pp-16-06-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The long journey",
+          "right": "Shows how much she longed for truth"
+        },
+        {
+          "left": "The questions",
+          "right": "Everything on her heart"
+        },
+        {
+          "left": "Solomon's table",
+          "right": "Amazes her"
+        },
+        {
+          "left": "Her praise",
+          "right": "Goes to the Lord"
+        }
+      ],
+      "explain": "A true gift points beyond the person to the one who gave it."
+    },
+    {
+      "id": "pp-16-06-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The queen hears a report",
+        "She arrives with a great company",
+        "She talks with Solomon about everything",
+        "She goes home to her land"
+      ],
+      "explain": "Solomon too gave her all that she wished."
+    }
+  ],
+  "reflection": "What question would you travel a long way to have answered?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

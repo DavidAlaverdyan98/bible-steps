@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Follow him, not me",
+  "passageLabel": "John points to Jesus in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 1,
+    "verses": "29-42"
+  },
+  "estMinutes": 4,
+  "summary": "John stands with two of his own disciples when Jesus walks by. He could keep them for himself, but he points to Jesus with one short sentence. The two leave their teacher and follow Jesus, and they spend the rest of the day with him.",
+  "exercises": [
+    {
+      "id": "pp-28-05-e1",
+      "type": "true_false",
+      "statement": "John's words led his own disciples away from him.",
+      "answer": true,
+      "explain": "That was exactly what he wanted."
+    },
+    {
+      "id": "pp-28-05-e2",
+      "type": "multiple_choice",
+      "prompt": "Which question did Jesus ask the two who followed him?",
+      "options": [
+        "What are you looking for",
+        "Who sent you",
+        "Can you fish",
+        "How old are you"
+      ],
+      "answer": 0,
+      "explain": "With these words Jesus still opens many conversations."
+    },
+    {
+      "id": "pp-28-05-e3",
+      "type": "fill_gap",
+      "text": "Come and ___, said Jesus, when they asked where he was staying.",
+      "options": [
+        "pay",
+        "see",
+        "wait"
+      ],
+      "answer": 1,
+      "explain": "He offered not a lecture but his company."
+    },
+    {
+      "id": "pp-28-05-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John sees Jesus walking by",
+        "Two disciples follow Jesus",
+        "They stay with him that day",
+        "Andrew fetches Simon"
+      ],
+      "explain": "One sentence from John set a whole chain in motion."
+    },
+    {
+      "id": "pp-28-05-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "John",
+          "right": "Points away from himself"
+        },
+        {
+          "left": "Andrew",
+          "right": "Brings his brother"
+        },
+        {
+          "left": "Simon",
+          "right": "Receives the name Cephas"
+        },
+        {
+          "left": "The other disciple",
+          "right": "Is not named"
+        }
+      ],
+      "explain": "A good guide steps aside when the goal is reached."
+    }
+  ],
+  "reflection": "Who first pointed you to Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

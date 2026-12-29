@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-10",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 10,
+  "version": 1,
+  "status": "draft",
+  "title": "Mary among the praying friends",
+  "passageLabel": "Waiting in the upper room in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 1,
+    "verses": "12-14"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus has gone up to heaven, and his friends return to Jerusalem. They climb up to an upper room and pray together day after day. Among them, named by name, is Mary, the mother of Jesus.",
+  "exercises": [
+    {
+      "id": "pp-29-10-e1",
+      "type": "true_false",
+      "statement": "The brothers of Jesus were also in the room.",
+      "answer": true,
+      "explain": "Earlier they had not believed in him, and now they prayed with the others."
+    },
+    {
+      "id": "pp-29-10-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Mount of Olives",
+          "right": "Where they came from"
+        },
+        {
+          "left": "The upper room",
+          "right": "Where they gathered"
+        },
+        {
+          "left": "The eleven",
+          "right": "The apostles without Judas"
+        },
+        {
+          "left": "The women",
+          "right": "Prayed together with the men"
+        }
+      ],
+      "explain": "Here the Bible mentions Mary for the last time by name in its story."
+    },
+    {
+      "id": "pp-29-10-e3",
+      "type": "fill_gap",
+      "text": "They all continued together in ___.",
+      "options": [
+        "silence",
+        "prayer",
+        "trade"
+      ],
+      "answer": 1,
+      "explain": "Mary, who had said yes at the beginning, was still there."
+    },
+    {
+      "id": "pp-29-10-e4",
+      "type": "multiple_choice",
+      "prompt": "For what were they waiting?",
+      "options": [
+        "The gift that the Father had promised",
+        "The next harvest",
+        "A letter from Rome",
+        "A new king from Greece"
+      ],
+      "answer": 0,
+      "explain": "Soon afterwards the Holy Spirit came at Pentecost."
+    },
+    {
+      "id": "pp-29-10-e5",
+      "type": "order_events",
+      "prompt": "Put moments from Mary's life in order.",
+      "items": [
+        "She hears the message of the angel",
+        "She lays her child in a manger",
+        "She stands beside the cross",
+        "She prays with the believers"
+      ],
+      "explain": "From the first page to the last we see her listening, trusting and praying."
+    }
+  ],
+  "reflection": "With whom could you pray regularly?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

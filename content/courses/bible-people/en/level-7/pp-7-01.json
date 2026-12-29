@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Hidden for three months",
+  "passageLabel": "The birth of Moses in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 2,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Pharaoh has ordered that every newborn Hebrew boy be thrown into the river. One mother hides her son for three months and then lays him in a small basket on the water. The king's own daughter finds him, feels pity for him and brings him up as her son.",
+  "exercises": [
+    {
+      "id": "pp-7-01-e1",
+      "type": "true_false",
+      "statement": "The princess did not know that the child was a Hebrew.",
+      "answer": false,
+      "explain": "She said at once that he was one of the Hebrew children."
+    },
+    {
+      "id": "pp-7-01-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The mother hides her son",
+        "She puts him in the basket",
+        "The princess hears him cry",
+        "She gives him a name"
+      ],
+      "explain": "The one who would free the people was saved in the house of their enemy."
+    },
+    {
+      "id": "pp-7-01-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The mother",
+          "right": "Hides her baby"
+        },
+        {
+          "left": "The sister",
+          "right": "Offers to find a nurse"
+        },
+        {
+          "left": "The princess",
+          "right": "Feels pity"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "Has given a cruel order"
+        }
+      ],
+      "explain": "Women who dared to be kind stood against a king's cruelty."
+    },
+    {
+      "id": "pp-7-01-e4",
+      "type": "multiple_choice",
+      "prompt": "How did the mother make the basket safe?",
+      "options": [
+        "She wrapped it in gold",
+        "She covered it with tar and pitch",
+        "She tied it to a boat",
+        "She filled it with stones"
+      ],
+      "answer": 1,
+      "explain": "Love did everything it could, and the rest was in God's hands."
+    },
+    {
+      "id": "pp-7-01-e5",
+      "type": "fill_gap",
+      "text": "The princess named him Moses, because she had ___ him out of the water.",
+      "options": [
+        "sold",
+        "sent",
+        "drawn"
+      ],
+      "answer": 2,
+      "explain": "The name tells how his life was saved."
+    }
+  ],
+  "reflection": "Whose quiet courage has protected you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

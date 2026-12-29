@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "The gift Elisha refused",
+  "passageLabel": "Naaman's thanks and Gehazi's greed in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 5,
+    "verses": "15-27"
+  },
+  "estMinutes": 4,
+  "summary": "Naaman comes back healed and wants to give Elisha rich presents, but the prophet accepts nothing. God's healing is not for sale. His servant Gehazi thinks that this is foolish, runs after the chariot and tells a lie to get silver and clothes.",
+  "exercises": [
+    {
+      "id": "pp-18-07-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Naaman ask to take home with him?",
+      "options": [
+        "A copy of the law",
+        "One of the prophets",
+        "As much earth as two mules could carry",
+        "Water from the Jordan"
+      ],
+      "answer": 2,
+      "explain": "He wanted to worship the Lord even in his own country."
+    },
+    {
+      "id": "pp-18-07-e2",
+      "type": "fill_gap",
+      "text": "As the Lord lives, I will accept ___, said Elisha.",
+      "options": [
+        "everything",
+        "silver",
+        "nothing"
+      ],
+      "answer": 2,
+      "explain": "Naaman was to learn that God's grace is free."
+    },
+    {
+      "id": "pp-18-07-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Naaman offers a present",
+        "Elisha says no",
+        "Gehazi runs after the chariot",
+        "Gehazi stands before his master and lies"
+      ],
+      "explain": "Gehazi got what he wanted and lost far more."
+    },
+    {
+      "id": "pp-18-07-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Naaman",
+          "right": "Is thankful and generous"
+        },
+        {
+          "left": "Elisha",
+          "right": "Keeps the gift of God free"
+        },
+        {
+          "left": "Gehazi",
+          "right": "Wants to earn from it"
+        },
+        {
+          "left": "The two servants",
+          "right": "Carry the silver back"
+        }
+      ],
+      "explain": "A foreigner found God, while someone very near lost his way."
+    },
+    {
+      "id": "pp-18-07-e5",
+      "type": "true_false",
+      "statement": "Elisha never found out what Gehazi had done.",
+      "answer": false,
+      "explain": "He knew it at once and asked him where he had been."
+    }
+  ],
+  "reflection": "Do you sometimes expect something in return for the good you do?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

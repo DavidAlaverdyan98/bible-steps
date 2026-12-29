@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "The stolen vineyard",
+  "passageLabel": "Elijah speaks for Naboth in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 21,
+    "verses": "1-24"
+  },
+  "estMinutes": 4,
+  "summary": "King Ahab wants the vineyard of his neighbour Naboth, but Naboth will not sell the land of his fathers. Queen Jezebel has him killed with the help of false witnesses. When Ahab goes to take the garden, Elijah is already standing there with God's word.",
+  "exercises": [
+    {
+      "id": "pp-17-08-e1",
+      "type": "fill_gap",
+      "text": "Have you found me, my ___? asked Ahab.",
+      "options": [
+        "enemy",
+        "brother",
+        "servant"
+      ],
+      "answer": 0,
+      "explain": "To the king, the man who told the truth looked like an enemy."
+    },
+    {
+      "id": "pp-17-08-e2",
+      "type": "true_false",
+      "statement": "Ahab lay down on his bed and refused to eat, because he did not get the vineyard.",
+      "answer": true,
+      "explain": "A king with everything was sulking over one small garden."
+    },
+    {
+      "id": "pp-17-08-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Naboth",
+          "right": "Keeps his family's land"
+        },
+        {
+          "left": "Jezebel",
+          "right": "Writes letters in the king's name"
+        },
+        {
+          "left": "The false witnesses",
+          "right": "Tell lies for money or favour"
+        },
+        {
+          "left": "Elijah",
+          "right": "Speaks for a dead man"
+        }
+      ],
+      "explain": "God sees injustice, even when the powerful cover it up."
+    },
+    {
+      "id": "pp-17-08-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Ahab do when he heard Elijah's words?",
+      "options": [
+        "He gave him the vineyard",
+        "He tore his clothes and fasted",
+        "He left the country",
+        "He laughed at him"
+      ],
+      "answer": 1,
+      "explain": "God saw that he humbled himself and delayed the disaster."
+    },
+    {
+      "id": "pp-17-08-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ahab asks for the vineyard",
+        "Letters go out with the king's seal",
+        "Naboth is killed",
+        "Elijah meets the king in the vineyard"
+      ],
+      "explain": "The little garden mattered to the God of heaven and earth."
+    }
+  ],
+  "reflection": "Who around you needs someone to speak up for them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

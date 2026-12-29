@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Not my feet!",
+  "passageLabel": "Jesus washes Peter's feet in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 13,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "At the last meal Jesus gets up, pours water into a basin and does the work of a servant. When he comes to Peter, Peter pulls back, because he finds it wrong. Then he hears that he must let Jesus serve him, and suddenly he wants much more than clean feet.",
+  "exercises": [
+    {
+      "id": "pp-31-06-e1",
+      "type": "true_false",
+      "statement": "After his first refusal Peter asked for his hands and head to be washed too.",
+      "answer": true,
+      "explain": "Peter seldom did anything by halves."
+    },
+    {
+      "id": "pp-31-06-e2",
+      "type": "fill_gap",
+      "text": "If I do not wash you, you have no ___ with me, said Jesus.",
+      "options": [
+        "time",
+        "supper",
+        "part"
+      ],
+      "answer": 2,
+      "explain": "Those who belong to Jesus let him serve them first."
+    },
+    {
+      "id": "pp-31-06-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The basin and towel",
+          "right": "The tools of a servant"
+        },
+        {
+          "left": "Peter's no",
+          "right": "Comes from respect"
+        },
+        {
+          "left": "Peter's yes",
+          "right": "Comes from love"
+        },
+        {
+          "left": "The example",
+          "right": "Do the same for each other"
+        }
+      ],
+      "explain": "Sometimes it is harder to receive help than to give it."
+    },
+    {
+      "id": "pp-31-06-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus gets up from the table",
+        "He comes to Simon Peter",
+        "He puts on his robe and sits down",
+        "He asks if they have understood"
+      ],
+      "explain": "The Lord knelt down, and so no service is too low for his friends."
+    },
+    {
+      "id": "pp-31-06-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say about understanding his action?",
+      "options": [
+        "It has no meaning",
+        "You must explain it to me",
+        "You will understand it later",
+        "Only teachers understand it"
+      ],
+      "answer": 2,
+      "explain": "After the cross and the resurrection it became clear."
+    }
+  ],
+  "reflection": "Is it hard for you to let others help you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

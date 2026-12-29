@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "If I perish, I perish",
+  "passageLabel": "Esther and Mordecai exchange messages in the book of Esther",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 4,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "Mordecai wears sackcloth and cries aloud in the streets, but Esther in her palace does not know why. Messages go back and forth until she learns of the danger. She is afraid, because she has not been called to the king for thirty days, but in the end she says: I will go.",
+  "exercises": [
+    {
+      "id": "pp-25-04-e1",
+      "type": "fill_gap",
+      "text": "If you stay ___ now, help will come from another place, said Mordecai.",
+      "options": [
+        "silent",
+        "awake",
+        "hungry"
+      ],
+      "answer": 0,
+      "explain": "He was sure that God's people would not be forgotten."
+    },
+    {
+      "id": "pp-25-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Mordecai cries in the city",
+        "Esther sends to ask what is wrong",
+        "Mordecai asks her to speak to the king",
+        "Esther decides to go"
+      ],
+      "explain": "If I perish, I perish, said Esther, and she was no longer only a queen but a helper."
+    },
+    {
+      "id": "pp-25-04-e3",
+      "type": "true_false",
+      "statement": "Mordecai refused the clothes that Esther sent to him.",
+      "answer": true,
+      "explain": "He did not want new clothes but help for his people."
+    },
+    {
+      "id": "pp-25-04-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The sackcloth",
+          "right": "Mordecai's sorrow"
+        },
+        {
+          "left": "The copy of the order",
+          "right": "Shows Esther the danger"
+        },
+        {
+          "left": "The golden sceptre",
+          "right": "Means life for the one who comes"
+        },
+        {
+          "left": "The three days",
+          "right": "Fasting before the great step"
+        }
+      ],
+      "explain": "Esther did not go alone, for all her people fasted with her."
+    },
+    {
+      "id": "pp-25-04-e5",
+      "type": "multiple_choice",
+      "prompt": "Who carried the messages between Esther and Mordecai?",
+      "options": [
+        "Haman",
+        "The king himself",
+        "Hegai",
+        "Hathach"
+      ],
+      "answer": 3,
+      "explain": "Even a servant in the background was part of the rescue."
+    }
+  ],
+  "reflection": "Which place or gift has been given to you perhaps for such a time as this?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The king who ate grass",
+  "passageLabel": "Nebuchadnezzar is humbled in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 4,
+    "verses": "28-37"
+  },
+  "estMinutes": 4,
+  "summary": "Daniel had warned King Nebuchadnezzar and asked him to do what is right and to be kind to the poor. A year later the king walks on his palace roof and admires his own greatness. While he is still speaking, he loses his mind and has to live like an animal in the fields.",
+  "exercises": [
+    {
+      "id": "pp-23-04-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the king do when the time was over?",
+      "options": [
+        "He hunted for treasure",
+        "He called his army",
+        "He built a new palace",
+        "He lifted his eyes to heaven"
+      ],
+      "answer": 3,
+      "explain": "His mind came back when he looked up."
+    },
+    {
+      "id": "pp-23-04-e2",
+      "type": "fill_gap",
+      "text": "Is this not great ___, which I have built? said the king.",
+      "options": [
+        "Babylon",
+        "Nineveh",
+        "Jerusalem"
+      ],
+      "answer": 0,
+      "explain": "He forgot that everything he had was given to him."
+    },
+    {
+      "id": "pp-23-04-e3",
+      "type": "true_false",
+      "statement": "The king himself tells this story and praises God in it.",
+      "answer": true,
+      "explain": "The proud man became a witness of God's greatness."
+    },
+    {
+      "id": "pp-23-04-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The palace roof",
+          "right": "The place of proud words"
+        },
+        {
+          "left": "The grass",
+          "right": "What the king ate"
+        },
+        {
+          "left": "The dew",
+          "right": "Fell on him at night"
+        },
+        {
+          "left": "The return of reason",
+          "right": "God's mercy"
+        }
+      ],
+      "explain": "God humbled him in order to heal him."
+    },
+    {
+      "id": "pp-23-04-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king boasts",
+        "A voice comes from heaven",
+        "He lives with the animals",
+        "He is given back his kingdom"
+      ],
+      "explain": "God is able to humble those who walk in pride, says the king at the end."
+    }
+  ],
+  "reflection": "For what do you praise yourself, although it was given to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

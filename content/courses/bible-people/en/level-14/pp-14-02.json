@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The prince who gave his place away",
+  "passageLabel": "Jonathan and David become friends in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 18,
+    "verses": "1-4"
+  },
+  "estMinutes": 4,
+  "summary": "After the fight with Goliath, Jonathan hears David speak with the king, and his heart is bound to him. Jonathan is the one who should follow Saul on the throne. Still he does not see a rival in David but a brother.",
+  "exercises": [
+    {
+      "id": "pp-14-02-e1",
+      "type": "true_false",
+      "statement": "Jonathan gave David his sword, his bow and his belt too.",
+      "answer": true,
+      "explain": "Weapons were precious, and he kept nothing back."
+    },
+    {
+      "id": "pp-14-02-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jonathan",
+          "right": "The king's son and heir"
+        },
+        {
+          "left": "David",
+          "right": "A shepherd from Bethlehem"
+        },
+        {
+          "left": "The belt and bow",
+          "right": "What a prince gives away"
+        },
+        {
+          "left": "Saul",
+          "right": "Keeps David at the court"
+        }
+      ],
+      "explain": "True friendship does not ask who is more important."
+    },
+    {
+      "id": "pp-14-02-e3",
+      "type": "fill_gap",
+      "text": "Jonathan and David made a ___ with each other.",
+      "options": [
+        "covenant",
+        "fire",
+        "song"
+      ],
+      "answer": 0,
+      "explain": "Their friendship was a promise and not only a feeling."
+    },
+    {
+      "id": "pp-14-02-e4",
+      "type": "multiple_choice",
+      "prompt": "How did Jonathan love David?",
+      "options": [
+        "As a distant relative",
+        "As his own soul",
+        "As a servant",
+        "As a teacher"
+      ],
+      "answer": 1,
+      "explain": "The Bible says it twice in a few lines."
+    },
+    {
+      "id": "pp-14-02-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David speaks with Saul",
+        "Jonathan's heart is bound to David",
+        "They make a covenant",
+        "Jonathan gives his own clothing"
+      ],
+      "explain": "Giving someone else honour is a sign of a free heart."
+    }
+  ],
+  "reflection": "To which friend could you say today what you value in them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

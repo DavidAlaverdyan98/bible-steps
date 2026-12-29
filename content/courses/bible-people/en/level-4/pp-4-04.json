@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The man who kept digging wells",
+  "passageLabel": "Isaac and the wells in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 26,
+    "verses": "12-33"
+  },
+  "estMinutes": 4,
+  "summary": "Isaac becomes rich, and his neighbours envy him and send him away. He digs one well after another, and twice others claim the water as theirs. Isaac does not fight, but moves on and digs again, until there is room for everyone.",
+  "exercises": [
+    {
+      "id": "pp-4-04-e1",
+      "type": "fill_gap",
+      "text": "Isaac named the third well Rehoboth, which speaks of ___.",
+      "options": [
+        "anger",
+        "gold",
+        "room"
+      ],
+      "answer": 2,
+      "explain": "Now the Lord has made space for us, he said."
+    },
+    {
+      "id": "pp-4-04-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The envious neighbours",
+          "right": "Stop up the wells"
+        },
+        {
+          "left": "The first two wells",
+          "right": "Bring quarrels"
+        },
+        {
+          "left": "The third well",
+          "right": "Brings peace"
+        },
+        {
+          "left": "The feast",
+          "right": "Seals the agreement"
+        }
+      ],
+      "explain": "Isaac's strength was patience."
+    },
+    {
+      "id": "pp-4-04-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaac is told to leave",
+        "He digs again after each quarrel",
+        "God tells him not to fear",
+        "He eats with those who once hated him"
+      ],
+      "explain": "Isaac made peace without taking revenge."
+    },
+    {
+      "id": "pp-4-04-e4",
+      "type": "multiple_choice",
+      "prompt": "What had been done to Abraham's old wells?",
+      "options": [
+        "They had been painted",
+        "They had been blessed",
+        "They had been sold",
+        "They had been filled with earth"
+      ],
+      "answer": 3,
+      "explain": "Isaac opened them again and gave them the names his father had used."
+    },
+    {
+      "id": "pp-4-04-e5",
+      "type": "true_false",
+      "statement": "The neighbours who had driven Isaac away later came to make peace with him.",
+      "answer": true,
+      "explain": "They had seen clearly that the Lord was with him."
+    }
+  ],
+  "reflection": "Where could you dig another well instead of fighting over the old one?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

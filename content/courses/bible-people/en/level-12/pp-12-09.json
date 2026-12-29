@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Clean hands",
+  "passageLabel": "Samuel's farewell speech in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 12,
+    "verses": "1-25"
+  },
+  "estMinutes": 4,
+  "summary": "Samuel has grown grey, and he stands before all the people. He asks whether he has ever taken an ox, cheated anyone or accepted a bribe. Nobody can accuse him, and he promises that he will never stop praying for them.",
+  "exercises": [
+    {
+      "id": "pp-12-09-e1",
+      "type": "true_false",
+      "statement": "Samuel told the people that God would now leave them for good.",
+      "answer": false,
+      "explain": "He said that the Lord would not reject his people, for the sake of his great name."
+    },
+    {
+      "id": "pp-12-09-e2",
+      "type": "multiple_choice",
+      "prompt": "What sign came when Samuel prayed?",
+      "options": [
+        "Thunder and rain during the wheat harvest",
+        "A great wind from the sea",
+        "A star in the daytime",
+        "Snow on the mountains"
+      ],
+      "answer": 0,
+      "explain": "Rain at that time of year was very unusual, and the people were afraid."
+    },
+    {
+      "id": "pp-12-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The people",
+          "right": "Say that Samuel was honest"
+        },
+        {
+          "left": "The new king",
+          "right": "Stands before them"
+        },
+        {
+          "left": "The thunder",
+          "right": "Shows how serious the moment is"
+        },
+        {
+          "left": "Samuel's promise",
+          "right": "Prayer and good teaching"
+        }
+      ],
+      "explain": "Samuel handed over his office but not his love."
+    },
+    {
+      "id": "pp-12-09-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel asks who has anything against him",
+        "He reminds them of God's deeds",
+        "Thunder and rain come",
+        "He promises to pray"
+      ],
+      "explain": "At the end of his life his hands were clean and his heart was open."
+    },
+    {
+      "id": "pp-12-09-e5",
+      "type": "fill_gap",
+      "text": "Far be it from me to sin against the Lord by ceasing to ___ for you.",
+      "options": [
+        "travel",
+        "pray",
+        "work"
+      ],
+      "answer": 1,
+      "explain": "For Samuel, forgetting to pray for others would have been a sin."
+    }
+  ],
+  "reflection": "Could you ask those around you the question that Samuel asked?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Words that would not burn",
+  "passageLabel": "Jeremiah's scroll in the book of Jeremiah",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 36,
+    "verses": "1-32"
+  },
+  "estMinutes": 4,
+  "summary": "Jeremiah may not go to the temple himself, so he dictates all of God's words to his friend Baruch. Baruch reads the scroll to the people, and then it is brought to the king. The king cuts it up piece by piece, but God tells Jeremiah to take a new scroll.",
+  "exercises": [
+    {
+      "id": "pp-21-08-e1",
+      "type": "true_false",
+      "statement": "The second scroll contained even more than the first.",
+      "answer": true,
+      "explain": "The king wanted to destroy the words, and in the end there were more of them."
+    },
+    {
+      "id": "pp-21-08-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jeremiah",
+          "right": "Speaks the words"
+        },
+        {
+          "left": "Baruch",
+          "right": "Writes them with ink"
+        },
+        {
+          "left": "The officials",
+          "right": "Tremble when they hear them"
+        },
+        {
+          "left": "The king",
+          "right": "Cuts the scroll with a knife"
+        }
+      ],
+      "explain": "Some hear God's word and tremble, and others try to be rid of it."
+    },
+    {
+      "id": "pp-21-08-e3",
+      "type": "fill_gap",
+      "text": "Take another ___ and write on it all the former words.",
+      "options": [
+        "stone",
+        "coat",
+        "scroll"
+      ],
+      "answer": 2,
+      "explain": "God's word cannot be silenced with a knife."
+    },
+    {
+      "id": "pp-21-08-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Baruch writes the scroll",
+        "He reads it in the temple",
+        "The king destroys it",
+        "A new scroll is written"
+      ],
+      "explain": "We can read Jeremiah's words today because he did not give up."
+    },
+    {
+      "id": "pp-21-08-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the officials tell Baruch to do before the king heard the scroll?",
+      "options": [
+        "To sell the scroll",
+        "To ask for money",
+        "To read more loudly",
+        "To hide together with Jeremiah"
+      ],
+      "answer": 3,
+      "explain": "They were afraid of what the king might do."
+    }
+  ],
+  "reflection": "What do you do with words of God that you do not like to hear?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

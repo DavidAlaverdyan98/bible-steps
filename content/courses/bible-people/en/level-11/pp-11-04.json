@@ -1,0 +1,93 @@
+{
+  "id": "pp-11-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 11,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Ten witnesses and one promise",
+  "passageLabel": "Boaz settles the matter in the book of Ruth",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 4,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "In the morning Boaz sits down where the town does its business and calls the closer relative and ten elders. The man would like the field, but when he hears that Ruth belongs with it, he gives up his right. Boaz declares before everyone that he will marry Ruth and keep the family's name alive.",
+  "exercises": [
+    {
+      "id": "pp-11-04-e1",
+      "type": "fill_gap",
+      "text": "Boaz said to the elders: today you are ___.",
+      "options": [
+        "witnesses",
+        "guests",
+        "soldiers"
+      ],
+      "answer": 0,
+      "explain": "He did the right thing openly, before everybody's eyes."
+    },
+    {
+      "id": "pp-11-04-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The ten elders",
+          "right": "Hear the agreement"
+        },
+        {
+          "left": "The unnamed relative",
+          "right": "Thinks first of himself"
+        },
+        {
+          "left": "Boaz",
+          "right": "Takes on the responsibility"
+        },
+        {
+          "left": "Mahlon",
+          "right": "Ruth's first husband, whose name is honoured"
+        }
+      ],
+      "explain": "Kindness here was also costly, and Boaz paid gladly."
+    },
+    {
+      "id": "pp-11-04-e3",
+      "type": "true_false",
+      "statement": "The witnesses wished that Ruth would be like Rachel and Leah.",
+      "answer": true,
+      "explain": "They prayed that the foreign woman would build up the house of Israel."
+    },
+    {
+      "id": "pp-11-04-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Boaz calls the relative to sit down",
+        "The relative says no",
+        "Boaz speaks to the elders",
+        "The people bless the marriage"
+      ],
+      "explain": "Naomi had said that Boaz would not rest until the matter was finished."
+    },
+    {
+      "id": "pp-11-04-e5",
+      "type": "multiple_choice",
+      "prompt": "Why did the other relative step back?",
+      "options": [
+        "He was already married to Naomi",
+        "He feared for his own inheritance",
+        "He wanted to move to Moab",
+        "He did not know Boaz"
+      ],
+      "answer": 1,
+      "explain": "We never even learn his name."
+    }
+  ],
+  "reflection": "Which promise should you carry out quickly and openly?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "The door to all nations",
+  "passageLabel": "Peter and Cornelius in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 10,
+    "verses": "9-48"
+  },
+  "estMinutes": 4,
+  "summary": "On a flat roof in Joppa Peter sees a sheet full of animals and hears a voice that confuses him. While he is still puzzling over it, messengers from a Roman officer stand at the door. In the house of Cornelius Peter understands what God wanted to show him.",
+  "exercises": [
+    {
+      "id": "pp-31-14-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Peter say when Cornelius fell at his feet?",
+      "options": [
+        "Go to Jerusalem",
+        "Stand up, I am only a man too",
+        "Stay there",
+        "Give me your sword"
+      ],
+      "answer": 1,
+      "explain": "Peter did not want the honour that belongs to God."
+    },
+    {
+      "id": "pp-31-14-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Cornelius sees an angel",
+        "Peter has a vision on the roof",
+        "Peter goes to Caesarea",
+        "The household is baptised"
+      ],
+      "explain": "One open door led to the good news going out to all peoples."
+    },
+    {
+      "id": "pp-31-14-e3",
+      "type": "true_false",
+      "statement": "Cornelius had gathered his relatives and close friends to listen to Peter.",
+      "answer": true,
+      "explain": "He did not want to hear the good news alone."
+    },
+    {
+      "id": "pp-31-14-e4",
+      "type": "fill_gap",
+      "text": "What God has made ___, you must not call unclean.",
+      "options": [
+        "clean",
+        "small",
+        "wild"
+      ],
+      "answer": 0,
+      "explain": "The vision was about people and not about food."
+    },
+    {
+      "id": "pp-31-14-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The sheet from heaven",
+          "right": "Holds every kind of animal"
+        },
+        {
+          "left": "Cornelius",
+          "right": "Prays and gives to the poor"
+        },
+        {
+          "left": "The messengers",
+          "right": "Come at exactly the right moment"
+        },
+        {
+          "left": "Peter",
+          "right": "Enters the house of a stranger"
+        }
+      ],
+      "explain": "That day Peter learned that God shows no favourites."
+    }
+  ],
+  "reflection": "About which people do you need to change your mind?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

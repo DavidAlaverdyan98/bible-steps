@@ -1,0 +1,94 @@
+{
+  "id": "pp-25-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Fast riders with good news",
+  "passageLabel": "A new letter for all the lands in the book of Esther",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 8,
+    "verses": "9-17"
+  },
+  "estMinutes": 4,
+  "summary": "The scribes write new letters to all the provinces from India to Ethiopia, to each people in its own language. Riders on fast horses carry them out, because there is not much time. The Jews may now gather and defend their lives.",
+  "exercises": [
+    {
+      "id": "pp-25-09-e1",
+      "type": "true_false",
+      "statement": "The letters were written only in the language of the Persians.",
+      "answer": false,
+      "explain": "Every people received them in its own language and writing."
+    },
+    {
+      "id": "pp-25-09-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The scribes",
+          "right": "Write in many languages"
+        },
+        {
+          "left": "The riders",
+          "right": "Hurry on royal horses"
+        },
+        {
+          "left": "Mordecai",
+          "right": "Leaves with a golden crown"
+        },
+        {
+          "left": "The city of Susa",
+          "right": "Rejoices aloud"
+        }
+      ],
+      "explain": "The city that had been troubled was now full of cheering."
+    },
+    {
+      "id": "pp-25-09-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The scribes are called",
+        "The letters are sealed",
+        "The riders set out",
+        "The cities celebrate"
+      ],
+      "explain": "Good news is worth hurrying for."
+    },
+    {
+      "id": "pp-25-09-e4",
+      "type": "fill_gap",
+      "text": "The Jews had light and gladness and ___.",
+      "options": [
+        "snow",
+        "joy",
+        "silver"
+      ],
+      "answer": 1,
+      "explain": "After long fear the word light says it all."
+    },
+    {
+      "id": "pp-25-09-e5",
+      "type": "multiple_choice",
+      "prompt": "What colours did Mordecai wear when he left the king?",
+      "options": [
+        "Only red",
+        "Green and yellow",
+        "Black and grey",
+        "Blue and white"
+      ],
+      "answer": 3,
+      "explain": "Not long before, he had been sitting there in sackcloth."
+    }
+  ],
+  "reflection": "To whom could you bring good news today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: In the next chapter the fighting that followed is described. The lesson speaks only of the right to defend their lives. Please decide whether more should be said."
+  }
+}

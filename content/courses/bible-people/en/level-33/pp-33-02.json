@@ -1,0 +1,93 @@
+{
+  "id": "pp-33-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 33,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Two days too late?",
+  "passageLabel": "The message about Lazarus in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 11,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "Lazarus of Bethany is ill, and his sisters send word to Jesus: the one you love is sick. Jesus loves all three of them, but he stays two more days where he is. When he finally sets out, he says that he is going to wake Lazarus up.",
+  "exercises": [
+    {
+      "id": "pp-33-02-e1",
+      "type": "multiple_choice",
+      "prompt": "Why were the disciples afraid to go to Judea?",
+      "options": [
+        "They had no food",
+        "People there had tried to stone Jesus",
+        "It was winter",
+        "The road was flooded"
+      ],
+      "answer": 1,
+      "explain": "They knew that the journey was dangerous."
+    },
+    {
+      "id": "pp-33-02-e2",
+      "type": "fill_gap",
+      "text": "Let us also go, that we may die with him, said ___.",
+      "options": [
+        "Judas",
+        "Peter",
+        "Thomas"
+      ],
+      "answer": 2,
+      "explain": "The one we call the doubter was ready to go along."
+    },
+    {
+      "id": "pp-33-02-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The sisters",
+          "right": "Send a short message"
+        },
+        {
+          "left": "Jesus",
+          "right": "Speaks of sleep"
+        },
+        {
+          "left": "The disciples",
+          "right": "Think of ordinary sleep"
+        },
+        {
+          "left": "Bethany",
+          "right": "The village of the three friends"
+        }
+      ],
+      "explain": "God's delay does not mean that his love is missing."
+    },
+    {
+      "id": "pp-33-02-e4",
+      "type": "true_false",
+      "statement": "Jesus waited because he did not care about the family.",
+      "answer": false,
+      "explain": "The Bible says clearly that he loved Martha, her sister and Lazarus."
+    },
+    {
+      "id": "pp-33-02-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Lazarus falls ill",
+        "The message reaches Jesus",
+        "Jesus waits two days",
+        "He sets out for Judea"
+      ],
+      "explain": "For the sisters it was the longest wait of their lives."
+    }
+  ],
+  "reflection": "Where does it seem to you that Jesus is coming too late?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

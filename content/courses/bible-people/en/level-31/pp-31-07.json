@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Before the rooster crowed",
+  "passageLabel": "Peter says that he does not know Jesus in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 22,
+    "verses": "54-62"
+  },
+  "estMinutes": 4,
+  "summary": "Peter had promised to go with Jesus to prison and to death. Now Jesus has been arrested, and Peter follows only at a distance. By a fire in the courtyard three people recognise him, and three times he says no.",
+  "exercises": [
+    {
+      "id": "pp-31-07-e1",
+      "type": "fill_gap",
+      "text": "Peter went outside and wept ___.",
+      "options": [
+        "quickly",
+        "softly",
+        "bitterly"
+      ],
+      "answer": 2,
+      "explain": "His tears show that he still loved Jesus."
+    },
+    {
+      "id": "pp-31-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter follows at a distance",
+        "He sits down among the servants",
+        "He denies Jesus for the third time",
+        "He goes out and weeps"
+      ],
+      "explain": "Jesus had prayed for Peter before Peter fell."
+    },
+    {
+      "id": "pp-31-07-e3",
+      "type": "multiple_choice",
+      "prompt": "What betrayed Peter's origin to the last speaker?",
+      "options": [
+        "He carried a net",
+        "He was a Galilean",
+        "He wore a crown",
+        "He sang a psalm"
+      ],
+      "answer": 1,
+      "explain": "He could hide his name, but not where he came from."
+    },
+    {
+      "id": "pp-31-07-e4",
+      "type": "true_false",
+      "statement": "Peter was the first of the disciples to stand up for Jesus in the courtyard.",
+      "answer": false,
+      "explain": "Fear was stronger than his promise."
+    },
+    {
+      "id": "pp-31-07-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The fire",
+          "right": "Gives warmth and light in the courtyard"
+        },
+        {
+          "left": "The rooster",
+          "right": "Reminds Peter of the words of Jesus"
+        },
+        {
+          "left": "The distance",
+          "right": "Shows Peter's fear"
+        },
+        {
+          "left": "The tears",
+          "right": "The beginning of the way back"
+        }
+      ],
+      "explain": "Peter failed badly, and yet his story was not over."
+    }
+  ],
+  "reflection": "What do you do when you have failed someone you love?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

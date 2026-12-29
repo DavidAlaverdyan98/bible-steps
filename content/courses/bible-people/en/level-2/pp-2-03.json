@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The first thing on dry ground",
+  "passageLabel": "The flood ends and Noah leaves the ark in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 8,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "God remembers Noah, sends a wind, and the water slowly goes down. The ark comes to rest on the mountains of Ararat, and Noah waits, sending out birds to learn whether the earth is dry. When at last he steps out, he builds an altar and thanks God before anything else.",
+  "exercises": [
+    {
+      "id": "pp-2-03-e1",
+      "type": "multiple_choice",
+      "prompt": "How did Noah know that the dove had found a home outside?",
+      "options": [
+        "It did not return any more",
+        "It sang from a tree",
+        "It brought another dove",
+        "It came back wet"
+      ],
+      "answer": 0,
+      "explain": "Noah had sent it out three times, waiting seven days between."
+    },
+    {
+      "id": "pp-2-03-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The wind",
+          "right": "Makes the water go down"
+        },
+        {
+          "left": "Ararat",
+          "right": "Where the ark rests"
+        },
+        {
+          "left": "The altar",
+          "right": "Noah's thanks"
+        },
+        {
+          "left": "Seedtime and harvest",
+          "right": "Will not stop"
+        }
+      ],
+      "explain": "For Armenians this story stands in front of their eyes every day, in a mountain."
+    },
+    {
+      "id": "pp-2-03-e3",
+      "type": "true_false",
+      "statement": "The dove came back the first time because it found no place to rest.",
+      "answer": true,
+      "explain": "Noah put out his hand and took the bird back inside."
+    },
+    {
+      "id": "pp-2-03-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A wind blows over the water",
+        "Noah opens the window of the ark",
+        "The dove stays away for good",
+        "The family steps out and gives thanks"
+      ],
+      "explain": "Noah had a whole world to rebuild, and he began with thanks."
+    },
+    {
+      "id": "pp-2-03-e5",
+      "type": "fill_gap",
+      "text": "As long as the earth lasts, day and ___ will not cease.",
+      "options": [
+        "war",
+        "night",
+        "rain"
+      ],
+      "answer": 1,
+      "explain": "God promised that the rhythm of life would go on."
+    }
+  ],
+  "reflection": "What is the first thing you do when a hard time is over?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

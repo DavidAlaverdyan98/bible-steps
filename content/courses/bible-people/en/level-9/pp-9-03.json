@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Wet wool and dry ground",
+  "passageLabel": "Gideon asks for a sign in the book of Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 6,
+    "verses": "33-40"
+  },
+  "estMinutes": 4,
+  "summary": "The enemy gathers in the valley, the Spirit of the Lord comes upon Gideon, and he blows the trumpet to call the people. But his heart is still unsure. Twice he lays wool on the ground and asks God for a sign in the dew, and twice God answers him.",
+  "exercises": [
+    {
+      "id": "pp-9-03-e1",
+      "type": "fill_gap",
+      "text": "The Spirit of the Lord came upon Gideon, and he blew the ___.",
+      "options": [
+        "dust",
+        "trumpet",
+        "candle"
+      ],
+      "answer": 1,
+      "explain": "Men from several tribes came at his call."
+    },
+    {
+      "id": "pp-9-03-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Gideon find on the first morning?",
+      "options": [
+        "Everything was frozen",
+        "The wool was gone",
+        "The ground was wet and the wool was dry",
+        "The wool was wet and the ground was dry"
+      ],
+      "answer": 3,
+      "explain": "He pressed a whole bowl of water out of the wool."
+    },
+    {
+      "id": "pp-9-03-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The valley",
+          "right": "Full of enemies"
+        },
+        {
+          "left": "The trumpet",
+          "right": "Calls the tribes"
+        },
+        {
+          "left": "The wool",
+          "right": "Laid out for a sign"
+        },
+        {
+          "left": "The dew",
+          "right": "God's quiet answer"
+        }
+      ],
+      "explain": "God did not laugh at a man who needed to be sure."
+    },
+    {
+      "id": "pp-9-03-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The enemies cross the river",
+        "Gideon calls the tribes together",
+        "He asks for the first sign",
+        "He asks for the second sign"
+      ],
+      "explain": "God led Gideon from fear to trust in small steps."
+    },
+    {
+      "id": "pp-9-03-e5",
+      "type": "true_false",
+      "statement": "Gideon asked God not to be angry about his second request.",
+      "answer": true,
+      "explain": "He knew that he was asking much, and God was patient with him."
+    }
+  ],
+  "reflection": "How has God been patient with your doubts?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "Too heavy for one man",
+  "passageLabel": "Moses is exhausted in Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 11,
+    "verses": "10-30"
+  },
+  "estMinutes": 4,
+  "summary": "The people weep because they want meat, and Moses can bear it no longer. He tells God that he would rather die than carry them all alone. God does not scold him, but gives him seventy elders to share the burden.",
+  "exercises": [
+    {
+      "id": "pp-7-16-e1",
+      "type": "true_false",
+      "statement": "Moses compared himself to a nurse carrying a baby.",
+      "answer": true,
+      "explain": "He asked God whether he was the mother of all these people."
+    },
+    {
+      "id": "pp-7-16-e2",
+      "type": "fill_gap",
+      "text": "Is the Lord's ___ too short? asked God.",
+      "options": [
+        "arm",
+        "day",
+        "road"
+      ],
+      "answer": 0,
+      "explain": "God's power had not become smaller in the desert."
+    },
+    {
+      "id": "pp-7-16-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The weeping people",
+          "right": "Long for the food of Egypt"
+        },
+        {
+          "left": "Moses",
+          "right": "Complains to God honestly"
+        },
+        {
+          "left": "The seventy elders",
+          "right": "Share the burden"
+        },
+        {
+          "left": "The Spirit",
+          "right": "Is given to them too"
+        }
+      ],
+      "explain": "God's answer to a tired leader was company."
+    },
+    {
+      "id": "pp-7-16-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Moses find hard to believe?",
+      "options": [
+        "That the cloud would return",
+        "That Aaron would help",
+        "That the elders were old",
+        "That God could give meat to so many people"
+      ],
+      "answer": 3,
+      "explain": "Even Moses had an hour when he counted and doubted."
+    },
+    {
+      "id": "pp-7-16-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people weep at their tents",
+        "Moses pours out his heart",
+        "God promises helpers and meat",
+        "The elders gather at the tent"
+      ],
+      "explain": "Moses could tell God everything, even that he had no strength left."
+    }
+  ],
+  "reflection": "What burden would you like to lay honestly before God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

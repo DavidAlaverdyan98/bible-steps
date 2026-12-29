@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Show me your glory",
+  "passageLabel": "Moses speaks with God as with a friend in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 33,
+    "verses": "12-23"
+  },
+  "estMinutes": 4,
+  "summary": "After the golden calf Moses does not want to go on unless God himself goes with them. God promises that his presence will go along and give him rest. Then Moses asks for even more: to see God's glory.",
+  "exercises": [
+    {
+      "id": "pp-7-14-e1",
+      "type": "true_false",
+      "statement": "Moses saw God's face clearly that day.",
+      "answer": false,
+      "explain": "God covered him with his hand and let him see only his back."
+    },
+    {
+      "id": "pp-7-14-e2",
+      "type": "fill_gap",
+      "text": "If your ___ does not go with us, do not send us up from here.",
+      "options": [
+        "army",
+        "presence",
+        "gold"
+      ],
+      "answer": 1,
+      "explain": "Moses wanted God more than an easy road."
+    },
+    {
+      "id": "pp-7-14-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses asks God to go with them",
+        "God promises rest",
+        "Moses asks to see his glory",
+        "God shows him a place in the rock"
+      ],
+      "explain": "Moses had met God many times, and still he longed to know him better."
+    },
+    {
+      "id": "pp-7-14-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Asks for more of God"
+        },
+        {
+          "left": "The Lord",
+          "right": "Makes his goodness pass by"
+        },
+        {
+          "left": "The rock",
+          "right": "A place of safety"
+        },
+        {
+          "left": "The hand",
+          "right": "Covers and protects"
+        }
+      ],
+      "explain": "We often see God best when we look back."
+    },
+    {
+      "id": "pp-7-14-e5",
+      "type": "multiple_choice",
+      "prompt": "Where did God place Moses while his glory passed by?",
+      "options": [
+        "On the roof of a tent",
+        "Under a tree",
+        "Beside the sea",
+        "In a cleft of the rock"
+      ],
+      "answer": 3,
+      "explain": "He was safely hidden and close at the same time."
+    }
+  ],
+  "reflection": "What would you ask God for, if you could ask as boldly as Moses?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

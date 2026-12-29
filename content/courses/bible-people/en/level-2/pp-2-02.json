@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "When the door closed",
+  "passageLabel": "Noah's family enters the ark in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 7,
+    "verses": "1-24"
+  },
+  "estMinutes": 4,
+  "summary": "God calls Noah and his whole family into the ark. The animals come in pairs, and then the Lord himself shuts the door behind them. The water lifts the boat above the earth, and those inside are safe.",
+  "exercises": [
+    {
+      "id": "pp-2-02-e1",
+      "type": "multiple_choice",
+      "prompt": "From where did the flood waters come?",
+      "options": [
+        "From a broken wall",
+        "Only from the great river",
+        "From melting snow",
+        "From the deep below and from the sky above"
+      ],
+      "answer": 3,
+      "explain": "The story describes a world whose order has come undone."
+    },
+    {
+      "id": "pp-2-02-e2",
+      "type": "true_false",
+      "statement": "Noah's sons had to leave their wives behind.",
+      "answer": false,
+      "explain": "Noah, his wife, his three sons and their wives all went in."
+    },
+    {
+      "id": "pp-2-02-e3",
+      "type": "fill_gap",
+      "text": "Eight people were kept ___ in the ark.",
+      "options": [
+        "silent",
+        "hungry",
+        "alive"
+      ],
+      "answer": 2,
+      "explain": "Everything they had known was gone, but they were not lost."
+    },
+    {
+      "id": "pp-2-02-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells the family to come in",
+        "The animals enter",
+        "The Lord shuts the door",
+        "The ark floats on the water"
+      ],
+      "explain": "Noah could build the boat, but keeping it safe was God's work."
+    },
+    {
+      "id": "pp-2-02-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The clean animals",
+          "right": "Taken in sevens"
+        },
+        {
+          "left": "The seven days",
+          "right": "Time before the rain"
+        },
+        {
+          "left": "The closed door",
+          "right": "God's protection"
+        },
+        {
+          "left": "The rising water",
+          "right": "Lifts the ark up"
+        }
+      ],
+      "explain": "The same water that destroyed the old world carried the boat."
+    }
+  ],
+  "reflection": "When did you have to wait inside a hard time and trust that God held the door?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

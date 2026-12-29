@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Songs behind bars",
+  "passageLabel": "Paul and Silas in prison in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 16,
+    "verses": "16-34"
+  },
+  "estMinutes": 4,
+  "summary": "Paul frees a slave girl from a spirit, and her owners lose their income. So Paul and Silas are beaten and locked into the innermost cell with their feet in stocks. In the middle of the night the other prisoners hear something that nobody expects in such a place.",
+  "exercises": [
+    {
+      "id": "pp-36-08-e1",
+      "type": "fill_gap",
+      "text": "The jailer washed their ___ that same night.",
+      "options": [
+        "cups",
+        "wounds",
+        "horses"
+      ],
+      "answer": 1,
+      "explain": "The first sign of his new faith was kindness."
+    },
+    {
+      "id": "pp-36-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul and Silas are beaten",
+        "The earth shakes",
+        "The jailer calls for a light",
+        "They eat together at his table"
+      ],
+      "explain": "They sang before they were free, not only afterwards."
+    },
+    {
+      "id": "pp-36-08-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Paul shout when the jailer drew his sword?",
+      "options": [
+        "Do not harm yourself, we are all here",
+        "Run for your life",
+        "Open the gate",
+        "Call the governor"
+      ],
+      "answer": 0,
+      "explain": "Paul saved the life of the man who guarded him."
+    },
+    {
+      "id": "pp-36-08-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The slave girl",
+          "right": "Is set free from a spirit"
+        },
+        {
+          "left": "Her owners",
+          "right": "Are angry about their loss"
+        },
+        {
+          "left": "The earthquake",
+          "right": "Opens every door"
+        },
+        {
+          "left": "The jailer",
+          "right": "Is baptised with his family"
+        }
+      ],
+      "explain": "Paul came out of prison with a new brother."
+    },
+    {
+      "id": "pp-36-08-e5",
+      "type": "true_false",
+      "statement": "The other prisoners were listening while Paul and Silas sang.",
+      "answer": true,
+      "explain": "Their song was a sermon in the dark."
+    }
+  ],
+  "reflection": "Which song or psalm could you sing in a dark hour?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

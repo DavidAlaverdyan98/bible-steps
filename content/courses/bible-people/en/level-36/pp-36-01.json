@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The young man with the cloaks",
+  "passageLabel": "Saul at the death of Stephen in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 7,
+    "verses": "54-60"
+  },
+  "estMinutes": 4,
+  "summary": "We meet Paul for the first time under his Hebrew name Saul, and it is a dark scene. Stephen is being stoned because of his faith, and Saul looks after the cloaks of the killers. He thinks that he is doing God a service.",
+  "exercises": [
+    {
+      "id": "pp-36-01-e1",
+      "type": "true_false",
+      "statement": "Saul was shocked and tried to stop the crowd.",
+      "answer": false,
+      "explain": "He agreed with the killing of Stephen."
+    },
+    {
+      "id": "pp-36-01-e2",
+      "type": "fill_gap",
+      "text": "Lord, do not hold this ___ against them! cried Stephen.",
+      "options": [
+        "sin",
+        "stone",
+        "coat"
+      ],
+      "answer": 0,
+      "explain": "Saul heard this prayer, and one day it was fulfilled in him."
+    },
+    {
+      "id": "pp-36-01-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Stephen see before he died?",
+      "options": [
+        "His family",
+        "A chariot of fire",
+        "Jesus standing at the right hand of God",
+        "The new temple"
+      ],
+      "answer": 2,
+      "explain": "Stephen looked up while the stones were flying."
+    },
+    {
+      "id": "pp-36-01-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The crowd becomes furious",
+        "Stephen sees heaven open",
+        "He is driven out of the city",
+        "He kneels down and prays"
+      ],
+      "explain": "Paul never forgot that he had once stood on the wrong side."
+    },
+    {
+      "id": "pp-36-01-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Stephen",
+          "right": "Dies with a prayer for others"
+        },
+        {
+          "left": "The witnesses",
+          "right": "Take off their cloaks"
+        },
+        {
+          "left": "The crowd",
+          "right": "Covers its ears"
+        },
+        {
+          "left": "Saul",
+          "right": "Stands by and agrees"
+        }
+      ],
+      "explain": "Nobody there would have guessed what God would make of Saul."
+    }
+  ],
+  "reflection": "Have you ever been sure that you were right and later seen that you were wrong?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

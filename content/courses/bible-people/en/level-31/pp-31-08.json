@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "The folded cloth",
+  "passageLabel": "Peter runs to the tomb in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Early on the first day of the week Mary Magdalene comes with bad news: the tomb is open. Peter and the other disciple run as fast as they can. Peter goes straight in and sees the linen cloths, but no body.",
+  "exercises": [
+    {
+      "id": "pp-31-08-e1",
+      "type": "true_false",
+      "statement": "The cloth for the head lay by itself, apart from the linen.",
+      "answer": true,
+      "explain": "No thief would have taken the time to do this."
+    },
+    {
+      "id": "pp-31-08-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary Magdalene",
+          "right": "Brings the news"
+        },
+        {
+          "left": "The other disciple",
+          "right": "Runs faster"
+        },
+        {
+          "left": "Peter",
+          "right": "Enters first"
+        },
+        {
+          "left": "The linen cloths",
+          "right": "Lie there empty"
+        }
+      ],
+      "explain": "After his failure Peter could have hidden, but he ran towards Jesus."
+    },
+    {
+      "id": "pp-31-08-e3",
+      "type": "fill_gap",
+      "text": "They did not yet understand the ___, that he must rise from the dead.",
+      "options": [
+        "weather",
+        "Scripture",
+        "soldiers"
+      ],
+      "answer": 1,
+      "explain": "Faith began before full understanding."
+    },
+    {
+      "id": "pp-31-08-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter hears the news",
+        "The two men run",
+        "Peter looks at the cloths",
+        "The disciples go home"
+      ],
+      "explain": "Peter went home with questions, and his answer would soon come to him alive."
+    },
+    {
+      "id": "pp-31-08-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Peter do when he came to the tomb?",
+      "options": [
+        "He called the soldiers",
+        "He waited at the garden gate",
+        "He went inside at once",
+        "He closed it again"
+      ],
+      "answer": 2,
+      "explain": "Peter wanted to see everything with his own eyes."
+    }
+  ],
+  "reflection": "What makes you run towards Jesus, even with a heavy heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

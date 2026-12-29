@@ -1,0 +1,94 @@
+{
+  "id": "pp-36-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "The last letter",
+  "passageLabel": "Paul writes to Timothy in the Second Letter to Timothy",
+  "passageRef": {
+    "book": "2TI",
+    "chapter": 4,
+    "verses": "6-18"
+  },
+  "estMinutes": 4,
+  "summary": "Paul is in prison again and feels that his life is nearly over. He writes to young Timothy, whom he loves like a son. He looks back without regret, looks forward with hope, and asks for his cloak and his books before winter.",
+  "exercises": [
+    {
+      "id": "pp-36-20-e1",
+      "type": "multiple_choice",
+      "prompt": "Which friend was the only one still with Paul?",
+      "options": [
+        "Luke",
+        "Lydia",
+        "Barnabas",
+        "Peter"
+      ],
+      "answer": 0,
+      "explain": "The doctor who had shared so many journeys with him stayed to the end."
+    },
+    {
+      "id": "pp-36-20-e2",
+      "type": "order_events",
+      "prompt": "Put moments from Paul's life in order.",
+      "items": [
+        "He watches over the cloaks",
+        "He sees the light on the road",
+        "He travels and founds churches",
+        "He writes his last letter"
+      ],
+      "explain": "The Lord will bring me safely into his heavenly kingdom, writes Paul."
+    },
+    {
+      "id": "pp-36-20-e3",
+      "type": "true_false",
+      "statement": "At his first hearing nobody stood by Paul.",
+      "answer": true,
+      "explain": "But the Lord stood by him and gave him strength."
+    },
+    {
+      "id": "pp-36-20-e4",
+      "type": "fill_gap",
+      "text": "I have fought the good fight, I have finished the ___, I have kept the faith.",
+      "options": [
+        "book",
+        "race",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "Paul speaks like a runner who sees the finish line."
+    },
+    {
+      "id": "pp-36-20-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The cloak",
+          "right": "Left with a friend in Troas"
+        },
+        {
+          "left": "The books",
+          "right": "Paul wants to read even now"
+        },
+        {
+          "left": "Mark",
+          "right": "Is useful again as a helper"
+        },
+        {
+          "left": "The crown",
+          "right": "Kept for all who love the Lord's coming"
+        }
+      ],
+      "explain": "Even the great apostle was cold and missed his friends."
+    }
+  ],
+  "reflection": "What would you like to be able to say at the end of your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Some scholars discuss when and by whom this letter was written. The lesson follows the letter's own words."
+  }
+}

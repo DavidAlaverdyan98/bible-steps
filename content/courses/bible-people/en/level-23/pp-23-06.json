@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "As he had always done",
+  "passageLabel": "Daniel is accused in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 6,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "King Darius trusts Daniel so much that he wants to put him over the whole kingdom. Jealous officials search for a fault, but they find none in his work. So they persuade the king to sign a law that nobody may pray to anyone but him for thirty days.",
+  "exercises": [
+    {
+      "id": "pp-23-06-e1",
+      "type": "true_false",
+      "statement": "Daniel prayed three times a day, just as he had done before.",
+      "answer": true,
+      "explain": "His prayer was a habit of many years and not a protest for one day."
+    },
+    {
+      "id": "pp-23-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "King Darius",
+          "right": "Signs without thinking"
+        },
+        {
+          "left": "The jealous officials",
+          "right": "Set a trap"
+        },
+        {
+          "left": "The law of the Medes and Persians",
+          "right": "Cannot be changed"
+        },
+        {
+          "left": "Daniel",
+          "right": "Kneels and gives thanks"
+        }
+      ],
+      "explain": "The officials knew Daniel well enough to be sure that he would pray."
+    },
+    {
+      "id": "pp-23-06-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel serves better than the others",
+        "The officials look for a fault",
+        "The king signs the law",
+        "Daniel goes home to pray"
+      ],
+      "explain": "Knowing the danger, Daniel still gave thanks to God."
+    },
+    {
+      "id": "pp-23-06-e4",
+      "type": "multiple_choice",
+      "prompt": "In which direction were Daniel's windows open?",
+      "options": [
+        "Towards the desert",
+        "Towards the palace",
+        "Towards the sea",
+        "Towards Jerusalem"
+      ],
+      "answer": 3,
+      "explain": "After many years in Babylon his heart was still turned to God's city."
+    },
+    {
+      "id": "pp-23-06-e5",
+      "type": "fill_gap",
+      "text": "Daniel was trustworthy, and no ___ or fault was found in him.",
+      "options": [
+        "courage",
+        "friend",
+        "corruption"
+      ],
+      "answer": 2,
+      "explain": "Even his enemies had to admit it."
+    }
+  ],
+  "reflection": "Which good habit would you keep, even if it had a price?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

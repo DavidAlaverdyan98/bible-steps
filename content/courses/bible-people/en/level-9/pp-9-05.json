@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The dream of a barley loaf",
+  "passageLabel": "Gideon's victory at night in the book of Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 7,
+    "verses": "9-25"
+  },
+  "estMinutes": 4,
+  "summary": "The night before the battle God knows that Gideon is still afraid, and he sends him to listen near the enemy camp. There Gideon hears a soldier tell a dream about a loaf of barley bread that knocks over a tent. He bows down and worships, and then he goes back and wakes his men.",
+  "exercises": [
+    {
+      "id": "pp-9-05-e1",
+      "type": "multiple_choice",
+      "prompt": "Who went down to the enemy camp with Gideon?",
+      "options": [
+        "His servant Purah",
+        "All three hundred",
+        "An angel",
+        "His father Joash"
+      ],
+      "answer": 0,
+      "explain": "God had given him company for the dark road."
+    },
+    {
+      "id": "pp-9-05-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gideon listens near the camp",
+        "He worships God",
+        "The men break their jars",
+        "The enemy flees"
+      ],
+      "explain": "The man who hid his wheat now stood in the open with a light in his hand."
+    },
+    {
+      "id": "pp-9-05-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The barley loaf",
+          "right": "A picture of simple Gideon"
+        },
+        {
+          "left": "The falling tent",
+          "right": "The defeat of Midian"
+        },
+        {
+          "left": "The broken jars",
+          "right": "Let the light shine out"
+        },
+        {
+          "left": "The three groups",
+          "right": "Stand around the camp"
+        }
+      ],
+      "explain": "Barley bread was the food of poor people, and God used just that picture."
+    },
+    {
+      "id": "pp-9-05-e4",
+      "type": "fill_gap",
+      "text": "The men shouted: a sword for the Lord and for ___!",
+      "options": [
+        "Moses",
+        "Gideon",
+        "David"
+      ],
+      "answer": 1,
+      "explain": "Gideon was named, but the Lord came first."
+    },
+    {
+      "id": "pp-9-05-e5",
+      "type": "true_false",
+      "statement": "Gideon's three hundred men killed the enemy with their swords while they slept.",
+      "answer": false,
+      "explain": "They stood still around the camp with trumpets and torches, and the enemies turned on each other."
+    }
+  ],
+  "reflection": "When did God encourage you through words you happened to hear?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

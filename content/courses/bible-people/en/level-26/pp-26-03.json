@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A tool in one hand",
+  "passageLabel": "The wall rises in the book of Nehemiah",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 4,
+    "verses": "1-23"
+  },
+  "estMinutes": 4,
+  "summary": "Enemies laugh at the builders, and when that does not help, they plan an attack. The people are tired, and there is still so much rubble. Nehemiah places families at the open places, and the builders work with one hand and hold a weapon in the other.",
+  "exercises": [
+    {
+      "id": "pp-26-03-e1",
+      "type": "multiple_choice",
+      "prompt": "What was the signal to gather in one place?",
+      "options": [
+        "A white flag",
+        "A bird's cry",
+        "The sound of the trumpet",
+        "A fire on the hill"
+      ],
+      "answer": 2,
+      "explain": "The workers were spread far along the wall."
+    },
+    {
+      "id": "pp-26-03-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sanballat",
+          "right": "Mocks the weak Jews"
+        },
+        {
+          "left": "The rubble",
+          "right": "Makes the work hard"
+        },
+        {
+          "left": "The families",
+          "right": "Guard the open places"
+        },
+        {
+          "left": "The trumpeter",
+          "right": "Stays beside Nehemiah"
+        }
+      ],
+      "explain": "From dawn until the stars came out they were at work."
+    },
+    {
+      "id": "pp-26-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The enemies mock",
+        "The builders lose strength",
+        "Nehemiah gives them courage",
+        "They sleep in their clothes at night"
+      ],
+      "explain": "Prayer did not replace the watchmen, and the watchmen did not replace prayer."
+    },
+    {
+      "id": "pp-26-03-e4",
+      "type": "true_false",
+      "statement": "Half of the men kept watch while the other half worked.",
+      "answer": true,
+      "explain": "Nobody had to do everything, but everybody did something."
+    },
+    {
+      "id": "pp-26-03-e5",
+      "type": "fill_gap",
+      "text": "Our God will ___ for us! said Nehemiah.",
+      "options": [
+        "fight",
+        "sleep",
+        "build"
+      ],
+      "answer": 0,
+      "explain": "The people trusted God and still kept their eyes open."
+    }
+  ],
+  "reflection": "What do you have to build and what do you have to protect at the same time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

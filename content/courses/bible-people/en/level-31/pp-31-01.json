@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A new name before he did anything",
+  "passageLabel": "Simon meets Jesus in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 1,
+    "verses": "35-42"
+  },
+  "estMinutes": 4,
+  "summary": "Andrew has found the Messiah, and the first person he tells is his brother Simon. He brings him to Jesus. Jesus looks at him and gives him a new name that means rock.",
+  "exercises": [
+    {
+      "id": "pp-31-01-e1",
+      "type": "true_false",
+      "statement": "Simon found Jesus on his own, without any help.",
+      "answer": false,
+      "explain": "His brother Andrew told him and brought him."
+    },
+    {
+      "id": "pp-31-01-e2",
+      "type": "fill_gap",
+      "text": "We have found the ___! said Andrew.",
+      "options": [
+        "treasure",
+        "boat",
+        "Messiah"
+      ],
+      "answer": 2,
+      "explain": "One brother could not keep the good news to himself."
+    },
+    {
+      "id": "pp-31-01-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Andrew",
+          "right": "Tells his brother first"
+        },
+        {
+          "left": "John the Baptist",
+          "right": "Had pointed to Jesus"
+        },
+        {
+          "left": "Simon",
+          "right": "Is brought to Jesus"
+        },
+        {
+          "left": "Jesus",
+          "right": "Looks at him and names him"
+        }
+      ],
+      "explain": "Peter's great story begins with a brother who cared."
+    },
+    {
+      "id": "pp-31-01-e4",
+      "type": "multiple_choice",
+      "prompt": "What does the name Cephas, or Peter, mean?",
+      "options": [
+        "River",
+        "Friend",
+        "Fisher",
+        "Rock"
+      ],
+      "answer": 3,
+      "explain": "Jesus saw already what Simon would become."
+    },
+    {
+      "id": "pp-31-01-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Andrew spends time with Jesus",
+        "He looks for his brother",
+        "He brings Simon",
+        "Jesus gives Simon a new name"
+      ],
+      "explain": "Jesus calls us by what he will make of us."
+    }
+  ],
+  "reflection": "What might Jesus see in you that you do not see yet?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

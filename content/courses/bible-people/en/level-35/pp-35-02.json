@@ -1,0 +1,93 @@
+{
+  "id": "pp-35-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 35,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "She saw where he was laid",
+  "passageLabel": "Mary Magdalene at the cross in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 15,
+    "verses": "40-47"
+  },
+  "estMinutes": 4,
+  "summary": "When Jesus dies, Mary Magdalene and other women are watching from a distance. They have followed him from Galilee and cannot leave now. In the evening she sees exactly where Joseph of Arimathea lays the body and how the stone is rolled in front.",
+  "exercises": [
+    {
+      "id": "pp-35-02-e1",
+      "type": "multiple_choice",
+      "prompt": "What had these women done in Galilee?",
+      "options": [
+        "They had followed Jesus and served him",
+        "They had written his words down",
+        "They had never met him",
+        "They had sold him fish"
+      ],
+      "answer": 0,
+      "explain": "They stayed faithful when the men had fled."
+    },
+    {
+      "id": "pp-35-02-e2",
+      "type": "true_false",
+      "statement": "Pilate was surprised that Jesus was already dead.",
+      "answer": true,
+      "explain": "He asked the Roman officer before he gave the body to Joseph."
+    },
+    {
+      "id": "pp-35-02-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary Magdalene",
+          "right": "Watches where Jesus is laid"
+        },
+        {
+          "left": "The other Mary",
+          "right": "Is there with her"
+        },
+        {
+          "left": "Joseph of Arimathea",
+          "right": "Asks boldly for the body"
+        },
+        {
+          "left": "The officer",
+          "right": "Confirms that Jesus has died"
+        }
+      ],
+      "explain": "Because the women had seen it all, they were the best witnesses of Easter morning."
+    },
+    {
+      "id": "pp-35-02-e4",
+      "type": "fill_gap",
+      "text": "Joseph rolled a ___ against the door of the tomb.",
+      "options": [
+        "barrel",
+        "stone",
+        "log"
+      ],
+      "answer": 1,
+      "explain": "For Mary it seemed to be the end of everything."
+    },
+    {
+      "id": "pp-35-02-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The women watch from far away",
+        "Joseph goes to Pilate",
+        "Jesus is wrapped in linen",
+        "Mary sees the place of the tomb"
+      ],
+      "explain": "She could do nothing more than watch, and precisely this became important."
+    }
+  ],
+  "reflection": "When was simply being there the only thing that you could do?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

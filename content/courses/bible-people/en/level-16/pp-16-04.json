@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "When the priests could not stand",
+  "passageLabel": "The temple is opened in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 8,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "After seven years of building, the temple is ready. Solomon gathers all Israel, and the priests carry the ark to its place in the innermost room. Then the glory of the Lord fills the house so strongly that the priests cannot go on with their work.",
+  "exercises": [
+    {
+      "id": "pp-16-04-e1",
+      "type": "true_false",
+      "statement": "Solomon said that God had forgotten the promise made to David.",
+      "answer": false,
+      "explain": "He praised God, who had done with his hand what he had said with his mouth."
+    },
+    {
+      "id": "pp-16-04-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The priests",
+          "right": "Carry the ark"
+        },
+        {
+          "left": "The people",
+          "right": "Stand before the king"
+        },
+        {
+          "left": "The innermost room",
+          "right": "The most holy place"
+        },
+        {
+          "left": "Solomon",
+          "right": "Turns and blesses the people"
+        }
+      ],
+      "explain": "The whole nation shared the great day."
+    },
+    {
+      "id": "pp-16-04-e3",
+      "type": "fill_gap",
+      "text": "The Lord said that he would live in a thick ___.",
+      "options": [
+        "cloud",
+        "forest",
+        "wall"
+      ],
+      "answer": 0,
+      "explain": "God came very near and still stayed greater than people can see."
+    },
+    {
+      "id": "pp-16-04-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The elders come to Jerusalem",
+        "The ark is carried in",
+        "The glory of the Lord fills the house",
+        "Solomon blesses the people"
+      ],
+      "explain": "The best thing in the temple was not the gold but the presence of God."
+    },
+    {
+      "id": "pp-16-04-e5",
+      "type": "multiple_choice",
+      "prompt": "What had God said about David's wish to build a temple?",
+      "options": [
+        "It was a foolish idea",
+        "It was good that this was in his heart",
+        "It belonged to Saul",
+        "It came too early in the day"
+      ],
+      "answer": 1,
+      "explain": "Even a good wish that another person fulfils matters to God."
+    }
+  ],
+  "reflection": "What makes a place holy for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

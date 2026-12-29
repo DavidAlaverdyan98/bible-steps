@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Seven days without a word",
+  "passageLabel": "Job and his three friends in the book of Job",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 2,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "Now Job loses his health as well and sits in the ashes, covered with painful sores. His wife can bear it no longer and tells him to give up on God. Three friends come from far away, and they hardly recognise him.",
+  "exercises": [
+    {
+      "id": "pp-27-02-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Job answer his wife?",
+      "options": [
+        "Shall we accept good from God and not trouble",
+        "You are right",
+        "Bring me a doctor",
+        "Let us move away"
+      ],
+      "answer": 0,
+      "explain": "Even in pain he did not let go of God."
+    },
+    {
+      "id": "pp-27-02-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Job's wife",
+          "right": "Despairs at his suffering"
+        },
+        {
+          "left": "Eliphaz, Bildad and Zophar",
+          "right": "Come to comfort him"
+        },
+        {
+          "left": "The ashes",
+          "right": "Where Job sits"
+        },
+        {
+          "left": "The dust on their heads",
+          "right": "Shows their sorrow"
+        }
+      ],
+      "explain": "Later the friends talked too much, but at first they did the right thing."
+    },
+    {
+      "id": "pp-27-02-e3",
+      "type": "true_false",
+      "statement": "The friends sat on the ground with Job for a whole week.",
+      "answer": true,
+      "explain": "Nobody spoke, because they saw how great his pain was."
+    },
+    {
+      "id": "pp-27-02-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job becomes ill",
+        "His wife speaks in despair",
+        "The friends hear of it and set out",
+        "They sit down beside him in silence"
+      ],
+      "explain": "We do not always need an answer, but we need someone who stays."
+    },
+    {
+      "id": "pp-27-02-e5",
+      "type": "fill_gap",
+      "text": "They sat with him seven days and seven ___.",
+      "options": [
+        "years",
+        "weeks",
+        "nights"
+      ],
+      "answer": 2,
+      "explain": "Their silence was the best thing they gave him."
+    }
+  ],
+  "reflection": "Beside whom could you simply sit without giving advice?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

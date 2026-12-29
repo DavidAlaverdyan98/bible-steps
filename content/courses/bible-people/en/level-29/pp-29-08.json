@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "They have no wine",
+  "passageLabel": "Mary at the wedding in Cana in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 2,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Mary is a guest at a wedding in Cana, and she notices a problem before the others do. She simply tells Jesus about it and leaves the rest to him. His answer sounds distant at first, but Mary goes on trusting.",
+  "exercises": [
+    {
+      "id": "pp-29-08-e1",
+      "type": "fill_gap",
+      "text": "My ___ has not yet come, said Jesus.",
+      "options": [
+        "hour",
+        "friend",
+        "letter"
+      ],
+      "answer": 0,
+      "explain": "In the Gospel of John this word points ahead to the cross."
+    },
+    {
+      "id": "pp-29-08-e2",
+      "type": "true_false",
+      "statement": "Mary told Jesus exactly how he should solve the problem.",
+      "answer": false,
+      "explain": "She only told him what was missing."
+    },
+    {
+      "id": "pp-29-08-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The wine runs out",
+        "Mary speaks to Jesus",
+        "The servants work",
+        "The guests drink the best wine"
+      ],
+      "explain": "The last words of Mary in this Gospel are an invitation to listen to her son."
+    },
+    {
+      "id": "pp-29-08-e4",
+      "type": "multiple_choice",
+      "prompt": "What were the six stone jars normally used for?",
+      "options": [
+        "Storing grain",
+        "Washing, according to custom",
+        "Growing flowers",
+        "Keeping money"
+      ],
+      "answer": 1,
+      "explain": "Something ordinary became the vessel of a miracle."
+    },
+    {
+      "id": "pp-29-08-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary",
+          "right": "Sees the need"
+        },
+        {
+          "left": "The servants",
+          "right": "Obey without asking why"
+        },
+        {
+          "left": "The bridegroom",
+          "right": "Does not know where the wine came from"
+        },
+        {
+          "left": "The disciples",
+          "right": "Believe in Jesus"
+        }
+      ],
+      "explain": "Mary's care for a wedding stood at the beginning of the signs of Jesus."
+    }
+  ],
+  "reflection": "What need do you see around you that you could simply tell Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

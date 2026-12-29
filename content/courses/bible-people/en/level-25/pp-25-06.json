@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "A sleepless night",
+  "passageLabel": "The king honours Mordecai in the book of Esther",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 6,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "That night the king cannot sleep and has the royal records read to him. So he hears that Mordecai once saved his life and was never rewarded. In the morning Haman comes to ask for Mordecai's death, but the king has a question for him first.",
+  "exercises": [
+    {
+      "id": "pp-25-06-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Haman suggest for the man whom the king wishes to honour?",
+      "options": [
+        "A sack of gold",
+        "A royal robe and a ride on the king's horse",
+        "A stone statue",
+        "A long holiday"
+      ],
+      "answer": 1,
+      "explain": "He was describing his own dream."
+    },
+    {
+      "id": "pp-25-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The king",
+          "right": "Lies awake and listens"
+        },
+        {
+          "left": "The old record",
+          "right": "Is read at the right moment"
+        },
+        {
+          "left": "Haman",
+          "right": "Must lead the horse"
+        },
+        {
+          "left": "Mordecai",
+          "right": "Goes back to his place at the gate"
+        }
+      ],
+      "explain": "A sleepless night became part of God's rescue."
+    },
+    {
+      "id": "pp-25-06-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king asks for the book",
+        "Haman enters the court",
+        "Mordecai rides through the city",
+        "Haman hurries home in shame"
+      ],
+      "explain": "God can use even a night without sleep."
+    },
+    {
+      "id": "pp-25-06-e4",
+      "type": "true_false",
+      "statement": "Haman guessed at once that the king was speaking of Mordecai.",
+      "answer": false,
+      "explain": "He thought that the king could only mean him."
+    },
+    {
+      "id": "pp-25-06-e5",
+      "type": "fill_gap",
+      "text": "This is what is done for the man whom the king delights to ___!",
+      "options": [
+        "honour",
+        "punish",
+        "forget"
+      ],
+      "answer": 0,
+      "explain": "Haman had to call these words through the streets."
+    }
+  ],
+  "reflection": "Can you remember a small coincidence that turned out to be important?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

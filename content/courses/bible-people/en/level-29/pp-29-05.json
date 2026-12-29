@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Strangers with treasures",
+  "passageLabel": "The wise men find Mary and the child in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 2,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Wise men from the East follow a star and look for a newborn king. In Jerusalem King Herod is alarmed by their question and secretly makes his own plans. The star leads them to a house, and there they see the child with Mary his mother.",
+  "exercises": [
+    {
+      "id": "pp-29-05-e1",
+      "type": "true_false",
+      "statement": "Herod told the wise men honestly what he wanted to do with the child.",
+      "answer": false,
+      "explain": "He said that he wanted to worship him, but it was a lie."
+    },
+    {
+      "id": "pp-29-05-e2",
+      "type": "multiple_choice",
+      "prompt": "Where did the teachers of the law say that the Messiah would be born?",
+      "options": [
+        "In Nazareth",
+        "In Rome",
+        "In Bethlehem",
+        "In Babylon"
+      ],
+      "answer": 2,
+      "explain": "They knew the answer, but they did not go to see."
+    },
+    {
+      "id": "pp-29-05-e3",
+      "type": "fill_gap",
+      "text": "When they saw the ___, they rejoiced with very great joy.",
+      "options": [
+        "river",
+        "palace",
+        "star"
+      ],
+      "answer": 2,
+      "explain": "After a long search they were almost there."
+    },
+    {
+      "id": "pp-29-05-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The wise men come to Jerusalem",
+        "The star goes before them",
+        "They kneel before the child",
+        "They go home by another way"
+      ],
+      "explain": "Mary saw that her son belonged not only to her but to the whole world."
+    },
+    {
+      "id": "pp-29-05-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gold, incense and myrrh",
+          "right": "The gifts of the wise men"
+        },
+        {
+          "left": "Herod",
+          "right": "Is afraid for his throne"
+        },
+        {
+          "left": "The dream",
+          "right": "Warns the wise men"
+        },
+        {
+          "left": "The other road",
+          "right": "Takes them home safely"
+        }
+      ],
+      "explain": "The first visitors from far away brought their best to a child in his mother's care."
+    }
+  ],
+  "reflection": "What treasure could you lay before Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

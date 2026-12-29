@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "A golden god at the foot of the mountain",
+  "passageLabel": "The golden calf in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 32,
+    "verses": "1-20"
+  },
+  "estMinutes": 4,
+  "summary": "Moses stays long on the mountain, and the people lose patience and ask Aaron to make them a god they can see. While they dance around a golden calf, Moses is asking God to spare them. When he comes down and sees it, he breaks the tablets in anger.",
+  "exercises": [
+    {
+      "id": "pp-7-13-e1",
+      "type": "true_false",
+      "statement": "God offered to make a new nation from Moses, but Moses prayed for the old one.",
+      "answer": true,
+      "explain": "He put the people before his own greatness."
+    },
+    {
+      "id": "pp-7-13-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Aaron",
+          "right": "Gives in to the crowd"
+        },
+        {
+          "left": "The people",
+          "right": "Want a god they can see"
+        },
+        {
+          "left": "Joshua",
+          "right": "Hears a noise in the camp"
+        },
+        {
+          "left": "Moses",
+          "right": "Stands up for the guilty"
+        }
+      ],
+      "explain": "Moses loved the people enough to be angry and to pray for them."
+    },
+    {
+      "id": "pp-7-13-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people grow tired of waiting",
+        "Aaron makes the calf",
+        "Moses prays on the mountain",
+        "Moses comes down and sees the dancing"
+      ],
+      "explain": "When God seems slow, people are quick to make other gods."
+    },
+    {
+      "id": "pp-7-13-e4",
+      "type": "fill_gap",
+      "text": "They have quickly turned aside from the ___ I commanded them, said the Lord.",
+      "options": [
+        "feast",
+        "city",
+        "way"
+      ],
+      "answer": 2,
+      "explain": "Only weeks before, they had promised to obey."
+    },
+    {
+      "id": "pp-7-13-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Moses do with the golden calf?",
+      "options": [
+        "He hid it in a cave",
+        "He gave it back to its owners",
+        "He sent it to Pharaoh",
+        "He burned it, ground it to powder and scattered it on water"
+      ],
+      "answer": 3,
+      "explain": "Nothing was left of the god made by human hands."
+    }
+  ],
+  "reflection": "What do you turn to when God seems to be silent?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

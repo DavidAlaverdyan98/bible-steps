@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Why have you done this to us?",
+  "passageLabel": "Mary searches for Jesus in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "41-52"
+  },
+  "estMinutes": 4,
+  "summary": "On the way home from the Passover feast Mary notices that her twelve-year-old son is not with the group. She and Joseph hurry back and search the whole city in fear. When they find him, he answers with words that they do not understand.",
+  "exercises": [
+    {
+      "id": "pp-29-07-e1",
+      "type": "multiple_choice",
+      "prompt": "With what feeling had Mary and Joseph searched?",
+      "options": [
+        "Great joy",
+        "Pride",
+        "Great worry",
+        "Boredom"
+      ],
+      "answer": 2,
+      "explain": "Every parent can understand Mary here."
+    },
+    {
+      "id": "pp-29-07-e2",
+      "type": "fill_gap",
+      "text": "Did you not know that I must be in my Father's ___? asked Jesus.",
+      "options": [
+        "garden",
+        "boat",
+        "house"
+      ],
+      "answer": 2,
+      "explain": "These are the first words of Jesus that the Bible tells us."
+    },
+    {
+      "id": "pp-29-07-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Passover",
+          "right": "Why they came to Jerusalem"
+        },
+        {
+          "left": "The relatives",
+          "right": "Where they looked first"
+        },
+        {
+          "left": "The teachers",
+          "right": "Were amazed at his answers"
+        },
+        {
+          "left": "Mary's heart",
+          "right": "Kept all these things"
+        }
+      ],
+      "explain": "Mary had to learn that her son belonged first of all to his Father in heaven."
+    },
+    {
+      "id": "pp-29-07-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The feast ends",
+        "They search among the travellers",
+        "They return to Jerusalem",
+        "They go home to Nazareth together"
+      ],
+      "explain": "Not understanding everything did not stop Mary from loving."
+    },
+    {
+      "id": "pp-29-07-e5",
+      "type": "true_false",
+      "statement": "They had travelled a whole day before they noticed that he was missing.",
+      "answer": true,
+      "explain": "Each of them thought that he was with relatives or friends."
+    }
+  ],
+  "reflection": "What do you find hard to understand about God, and can you keep it in your heart for now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

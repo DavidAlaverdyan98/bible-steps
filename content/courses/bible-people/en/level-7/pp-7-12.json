@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "Ten words at the mountain",
+  "passageLabel": "Moses and the commandments in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 20,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "At the mountain God first says who he is: the one who brought the people out of slavery. Then he gives them ten commands about loving God and treating other people rightly. The people are afraid of the thunder and ask Moses to speak to them instead of God.",
+  "exercises": [
+    {
+      "id": "pp-7-12-e1",
+      "type": "fill_gap",
+      "text": "Moses went near to the thick ___ where God was.",
+      "options": [
+        "darkness",
+        "forest",
+        "wall"
+      ],
+      "answer": 0,
+      "explain": "While others stepped back, Moses went closer."
+    },
+    {
+      "id": "pp-7-12-e2",
+      "type": "true_false",
+      "statement": "Moses told the people that God had come to frighten them away.",
+      "answer": false,
+      "explain": "He told them not to be afraid, because God had come to keep them from sin."
+    },
+    {
+      "id": "pp-7-12-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God says who he is",
+        "He gives his commands",
+        "The people tremble at the thunder",
+        "Moses goes near to God"
+      ],
+      "explain": "The rules came after the rescue, so they are an answer to love."
+    },
+    {
+      "id": "pp-7-12-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "No other gods",
+          "right": "Give God the first place"
+        },
+        {
+          "left": "No false witness",
+          "right": "Speak the truth about others"
+        },
+        {
+          "left": "Do not covet",
+          "right": "Guard your heart"
+        },
+        {
+          "left": "Rest on the seventh day",
+          "right": "Make time for God and people"
+        }
+      ],
+      "explain": "The commands show free people how to stay free."
+    },
+    {
+      "id": "pp-7-12-e5",
+      "type": "multiple_choice",
+      "prompt": "Which command comes with a promise of long life in the land?",
+      "options": [
+        "Do not kill",
+        "Honour your father and your mother",
+        "Do not steal",
+        "Do not covet"
+      ],
+      "answer": 1,
+      "explain": "The apostle Paul later calls it the first command with a promise."
+    }
+  ],
+  "reflection": "Which of the ten commands speaks most clearly to your life now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

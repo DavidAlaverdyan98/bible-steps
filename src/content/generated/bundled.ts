@@ -4,6 +4,16 @@
 import _bible_people_course from '../../../content/courses/bible-people/course.json';
 import _deeper_bible_course from '../../../content/courses/deeper-bible/course.json';
 import _simple_bible_course from '../../../content/courses/simple-bible/course.json';
+import _bible_people_en_level_1_pp_1_01 from '../../../content/courses/bible-people/en/level-1/pp-1-01.json';
+import _bible_people_en_level_1_pp_1_02 from '../../../content/courses/bible-people/en/level-1/pp-1-02.json';
+import _bible_people_en_level_1_pp_1_03 from '../../../content/courses/bible-people/en/level-1/pp-1-03.json';
+import _bible_people_en_level_1_pp_1_04 from '../../../content/courses/bible-people/en/level-1/pp-1-04.json';
+import _bible_people_en_level_1_pp_1_05 from '../../../content/courses/bible-people/en/level-1/pp-1-05.json';
+import _bible_people_hy_level_1_pp_1_01 from '../../../content/courses/bible-people/hy/level-1/pp-1-01.json';
+import _bible_people_hy_level_1_pp_1_02 from '../../../content/courses/bible-people/hy/level-1/pp-1-02.json';
+import _bible_people_hy_level_1_pp_1_03 from '../../../content/courses/bible-people/hy/level-1/pp-1-03.json';
+import _bible_people_hy_level_1_pp_1_04 from '../../../content/courses/bible-people/hy/level-1/pp-1-04.json';
+import _bible_people_hy_level_1_pp_1_05 from '../../../content/courses/bible-people/hy/level-1/pp-1-05.json';
 import _deeper_bible_en_level_1_db_1_01 from '../../../content/courses/deeper-bible/en/level-1/db-1-01.json';
 import _deeper_bible_en_level_1_db_1_02 from '../../../content/courses/deeper-bible/en/level-1/db-1-02.json';
 import _deeper_bible_en_level_1_db_1_03 from '../../../content/courses/deeper-bible/en/level-1/db-1-03.json';
@@ -33,6 +43,16 @@ export const bundledCourses: readonly unknown[] = [
 ];
 
 export const bundledLessons: readonly unknown[] = [
+  _bible_people_en_level_1_pp_1_01,
+  _bible_people_en_level_1_pp_1_02,
+  _bible_people_en_level_1_pp_1_03,
+  _bible_people_en_level_1_pp_1_04,
+  _bible_people_en_level_1_pp_1_05,
+  _bible_people_hy_level_1_pp_1_01,
+  _bible_people_hy_level_1_pp_1_02,
+  _bible_people_hy_level_1_pp_1_03,
+  _bible_people_hy_level_1_pp_1_04,
+  _bible_people_hy_level_1_pp_1_05,
   _deeper_bible_en_level_1_db_1_01,
   _deeper_bible_en_level_1_db_1_02,
   _deeper_bible_en_level_1_db_1_03,

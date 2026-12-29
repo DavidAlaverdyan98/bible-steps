@@ -1,0 +1,93 @@
+{
+  "id": "pp-24-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 24,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Four friends far from home",
+  "passageLabel": "Hananiah, Mishael and Azariah in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 1,
+    "verses": "3-21"
+  },
+  "estMinutes": 4,
+  "summary": "Three young men from Judah come to Babylon together with Daniel. At home they were called Hananiah, Mishael and Azariah, and each of these names spoke of God. In Babylon they are called Shadrach, Meshach and Abednego, but they stay together and stay faithful.",
+  "exercises": [
+    {
+      "id": "pp-24-01-e1",
+      "type": "true_false",
+      "statement": "The three friends looked thin and pale after the ten days.",
+      "answer": false,
+      "explain": "They looked healthier than all who ate the king's food."
+    },
+    {
+      "id": "pp-24-01-e2",
+      "type": "fill_gap",
+      "text": "The young men were taught the language and the ___ of the Chaldeans.",
+      "options": [
+        "dances",
+        "recipes",
+        "writings"
+      ],
+      "answer": 2,
+      "explain": "They learned everything about Babylon without losing their own faith."
+    },
+    {
+      "id": "pp-24-01-e3",
+      "type": "match_pairs",
+      "prompt": "Match the old name with the new one.",
+      "pairs": [
+        {
+          "left": "Hananiah",
+          "right": "Shadrach"
+        },
+        {
+          "left": "Mishael",
+          "right": "Meshach"
+        },
+        {
+          "left": "Azariah",
+          "right": "Abednego"
+        },
+        {
+          "left": "Daniel",
+          "right": "Belteshazzar"
+        }
+      ],
+      "explain": "Their new names were on the lists, but God knew who they were."
+    },
+    {
+      "id": "pp-24-01-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The young men are chosen",
+        "Their names are changed",
+        "They eat simple food",
+        "They enter the king's service"
+      ],
+      "explain": "It is easier to be faithful when friends are faithful with you."
+    },
+    {
+      "id": "pp-24-01-e5",
+      "type": "multiple_choice",
+      "prompt": "How much wiser were the four than the wise men of the kingdom?",
+      "options": [
+        "Twice",
+        "Ten times",
+        "Not at all",
+        "A hundred times"
+      ],
+      "answer": 1,
+      "explain": "The king himself found this out when he questioned them."
+    }
+  ],
+  "reflection": "Which friends help you to stay true to yourself and to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

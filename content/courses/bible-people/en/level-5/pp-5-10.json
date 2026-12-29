@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-10",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 10,
+  "version": 1,
+  "status": "draft",
+  "title": "Old Jacob goes to Egypt",
+  "passageLabel": "Jacob travels to see Joseph in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 46,
+    "verses": "1-30"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob is old when he hears that Joseph, the son he mourned for years, is alive. On the way he stops at Beersheba and offers sacrifices, and God tells him not to fear the journey. In Egypt father and son hold each other and weep for a long time.",
+  "exercises": [
+    {
+      "id": "pp-5-10-e1",
+      "type": "true_false",
+      "statement": "God promised to go down to Egypt with Jacob.",
+      "answer": true,
+      "explain": "He also promised that Jacob's family would become a great nation there."
+    },
+    {
+      "id": "pp-5-10-e2",
+      "type": "fill_gap",
+      "text": "Now I am ready to die, since I have seen your ___, said Israel.",
+      "options": [
+        "house",
+        "face",
+        "crown"
+      ],
+      "answer": 1,
+      "explain": "He did not ask to see Joseph's riches."
+    },
+    {
+      "id": "pp-5-10-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob sets out with all he has",
+        "God speaks to him at night",
+        "The family arrives in Egypt",
+        "Joseph embraces his father"
+      ],
+      "explain": "The boy who ran from home alone now travelled with a whole family."
+    },
+    {
+      "id": "pp-5-10-e4",
+      "type": "multiple_choice",
+      "prompt": "Whom did Jacob send ahead to Joseph?",
+      "options": [
+        "Esau",
+        "Benjamin",
+        "Pharaoh",
+        "Judah"
+      ],
+      "answer": 3,
+      "explain": "Judah was to prepare the way to Goshen."
+    },
+    {
+      "id": "pp-5-10-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Beersheba",
+          "right": "Jacob stops to worship"
+        },
+        {
+          "left": "The wagons",
+          "right": "Carry the children and the old man"
+        },
+        {
+          "left": "Goshen",
+          "right": "Where father and son meet"
+        },
+        {
+          "left": "The night vision",
+          "right": "God takes away his fear"
+        }
+      ],
+      "explain": "At every turning point of Jacob's life God spoke to him on the road."
+    }
+  ],
+  "reflection": "Looking back, where do you see that God travelled with you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

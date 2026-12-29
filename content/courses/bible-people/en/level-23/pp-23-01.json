@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A new name in a strange land",
+  "passageLabel": "Young Daniel in Babylon in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 1,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "Daniel is taken from Jerusalem to Babylon as a young man, together with others from good families. He receives a new language, new books and even a new name. But in his heart he decides that he will stay faithful to God, and he begins with something as small as food.",
+  "exercises": [
+    {
+      "id": "pp-23-01-e1",
+      "type": "multiple_choice",
+      "prompt": "How long was the test that Daniel suggested?",
+      "options": [
+        "Ten days",
+        "Forty days",
+        "Three years",
+        "One day"
+      ],
+      "answer": 0,
+      "explain": "It was long enough to show that God was with them."
+    },
+    {
+      "id": "pp-23-01-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel is brought to Babylon",
+        "He receives a new name",
+        "He asks for a test",
+        "The king finds him wiser than all others"
+      ],
+      "explain": "Great faithfulness often begins with small decisions."
+    },
+    {
+      "id": "pp-23-01-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nebuchadnezzar",
+          "right": "Brings the young men to Babylon"
+        },
+        {
+          "left": "Belteshazzar",
+          "right": "Daniel's new name"
+        },
+        {
+          "left": "The chief official",
+          "right": "Is kind to Daniel"
+        },
+        {
+          "left": "The three years",
+          "right": "Time of training"
+        }
+      ],
+      "explain": "They could change his name, but not his God."
+    },
+    {
+      "id": "pp-23-01-e4",
+      "type": "true_false",
+      "statement": "The palace official was ready to help Daniel without any fear.",
+      "answer": false,
+      "explain": "He liked Daniel, but he feared for his own head."
+    },
+    {
+      "id": "pp-23-01-e5",
+      "type": "fill_gap",
+      "text": "Daniel resolved in his ___ that he would not defile himself.",
+      "options": [
+        "letter",
+        "sleep",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "The decision was made inside, before anyone could see it."
+    }
+  ],
+  "reflection": "Which small decision could protect your heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

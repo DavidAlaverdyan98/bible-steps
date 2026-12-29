@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A sermon that almost cost his life",
+  "passageLabel": "Jeremiah in the temple court in the book of Jeremiah",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 26,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "Jeremiah stands in the court of the temple and tells the worshippers that even this holy house can be lost if they do not turn back. The priests and prophets seize him and shout that he must die. Calmly he answers that he is in their hands but that the Lord has really sent him.",
+  "exercises": [
+    {
+      "id": "pp-21-03-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the officials and the people decide in the end?",
+      "options": [
+        "He must leave the country",
+        "He must pay a fine",
+        "This man does not deserve to die",
+        "He must become a priest"
+      ],
+      "answer": 2,
+      "explain": "They recognised that he had spoken in the name of the Lord."
+    },
+    {
+      "id": "pp-21-03-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jeremiah speaks in the court",
+        "The crowd seizes him",
+        "The officials sit down at the gate",
+        "Jeremiah is set free"
+      ],
+      "explain": "A warning can be a form of love."
+    },
+    {
+      "id": "pp-21-03-e3",
+      "type": "fill_gap",
+      "text": "Do not hold back a single ___, God told Jeremiah.",
+      "options": [
+        "coin",
+        "tear",
+        "word"
+      ],
+      "answer": 2,
+      "explain": "Leaving out the hard part would not have helped anyone."
+    },
+    {
+      "id": "pp-21-03-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Shiloh",
+          "right": "A holy place that was destroyed"
+        },
+        {
+          "left": "The priests",
+          "right": "Want him dead"
+        },
+        {
+          "left": "The officials",
+          "right": "Listen to both sides"
+        },
+        {
+          "left": "Jeremiah",
+          "right": "Speaks without fear"
+        }
+      ],
+      "explain": "Jeremiah warned the people because God wanted to spare them."
+    },
+    {
+      "id": "pp-21-03-e5",
+      "type": "true_false",
+      "statement": "Jeremiah took his words back when he was threatened.",
+      "answer": false,
+      "explain": "He repeated the message and left his life in God's hands."
+    }
+  ],
+  "reflection": "When did somebody love you enough to warn you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

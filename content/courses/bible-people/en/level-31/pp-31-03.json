@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Eyes on Jesus",
+  "passageLabel": "Peter on the water in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 14,
+    "verses": "22-33"
+  },
+  "estMinutes": 4,
+  "summary": "The disciples are fighting against wind and waves in the dark, while Jesus prays on the mountain. Shortly before dawn he comes to them across the water. Peter wants to go to him, and Jesus says only one word: come.",
+  "exercises": [
+    {
+      "id": "pp-31-03-e1",
+      "type": "fill_gap",
+      "text": "Take ___! It is I, said Jesus to the frightened men.",
+      "options": [
+        "turns",
+        "bread",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "His voice reached them before the storm stopped."
+    },
+    {
+      "id": "pp-31-03-e2",
+      "type": "true_false",
+      "statement": "Peter began to sink when he noticed the wind.",
+      "answer": true,
+      "explain": "As long as he looked at Jesus, the water held him."
+    },
+    {
+      "id": "pp-31-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The boat struggles in the waves",
+        "Peter climbs out",
+        "Peter is afraid and sinks",
+        "They worship Jesus in the boat"
+      ],
+      "explain": "Even little faith is caught by a strong hand."
+    },
+    {
+      "id": "pp-31-03-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus ask Peter when he had caught him?",
+      "options": [
+        "Can you swim",
+        "Why did you doubt",
+        "Where is your boat",
+        "Who pushed you"
+      ],
+      "answer": 1,
+      "explain": "His hand was quicker than his question."
+    },
+    {
+      "id": "pp-31-03-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The mountain",
+          "right": "Where Jesus prayed alone"
+        },
+        {
+          "left": "The other disciples",
+          "right": "Stay in the boat"
+        },
+        {
+          "left": "The hand of Jesus",
+          "right": "Holds Peter at once"
+        },
+        {
+          "left": "The wind",
+          "right": "Stops when they climb in"
+        }
+      ],
+      "explain": "Peter failed after a few steps, but he was the only one who had stepped out."
+    }
+  ],
+  "reflection": "What is the wind that takes your eyes off Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Open his eyes",
+  "passageLabel": "Elisha in Dothan in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 6,
+    "verses": "8-23"
+  },
+  "estMinutes": 4,
+  "summary": "The king of Syria sends an army at night to catch Elisha, because the prophet always knows his secret plans. In the morning the servant sees horses and chariots around the town and is terrified. Elisha prays, and the servant sees the hills full of horses and chariots of fire.",
+  "exercises": [
+    {
+      "id": "pp-18-09-e1",
+      "type": "true_false",
+      "statement": "Elisha had the captured soldiers killed.",
+      "answer": false,
+      "explain": "He asked the king to give them food and water and to let them go home."
+    },
+    {
+      "id": "pp-18-09-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The army surrounds the town at night",
+        "The servant sees the chariots of fire",
+        "Elisha leads the soldiers away",
+        "They eat and return to their master"
+      ],
+      "explain": "Elisha defeated his enemies with a prayer and a meal."
+    },
+    {
+      "id": "pp-18-09-e3",
+      "type": "fill_gap",
+      "text": "Lord, open his ___, so that he may see.",
+      "options": [
+        "book",
+        "eyes",
+        "gate"
+      ],
+      "answer": 1,
+      "explain": "Elisha prayed not for more help but for his friend to see it."
+    },
+    {
+      "id": "pp-18-09-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Elisha say to calm his servant?",
+      "options": [
+        "We must run at once",
+        "The king will pay them",
+        "The enemy is asleep",
+        "Those with us are more than those with them"
+      ],
+      "answer": 3,
+      "explain": "He could see what the servant could not yet see."
+    },
+    {
+      "id": "pp-18-09-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Syrian king",
+          "right": "Wonders who betrays his plans"
+        },
+        {
+          "left": "The servant",
+          "right": "Sees only the danger"
+        },
+        {
+          "left": "The blinded soldiers",
+          "right": "Are led into Samaria"
+        },
+        {
+          "left": "The great meal",
+          "right": "Ends the fighting"
+        }
+      ],
+      "explain": "Kindness did what no battle had done."
+    }
+  ],
+  "reflection": "Whom could you surprise with kindness instead of paying them back?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

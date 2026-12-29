@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "God goes looking himself",
+  "passageLabel": "The good shepherd in the book of Ezekiel",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 34,
+    "verses": "11-16"
+  },
+  "estMinutes": 4,
+  "summary": "The leaders of Israel were meant to be shepherds, but they cared only for themselves. The sheep are scattered over all the mountains. Then God says something wonderful: I myself will search for my sheep and take care of them.",
+  "exercises": [
+    {
+      "id": "pp-22-03-e1",
+      "type": "multiple_choice",
+      "prompt": "Where will God let his sheep rest?",
+      "options": [
+        "In a dark cave",
+        "On a busy road",
+        "In the desert",
+        "On good pasture on the mountains of Israel"
+      ],
+      "answer": 3,
+      "explain": "He gives them food, safety and peace."
+    },
+    {
+      "id": "pp-22-03-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The bad shepherds feed themselves",
+        "The flock is scattered",
+        "God says that he will search",
+        "The sheep lie down in peace"
+      ],
+      "explain": "Jesus later said: I am the good shepherd."
+    },
+    {
+      "id": "pp-22-03-e3",
+      "type": "true_false",
+      "statement": "God promises to bring the sheep back from many different countries.",
+      "answer": true,
+      "explain": "No distance is too great for this shepherd."
+    },
+    {
+      "id": "pp-22-03-e4",
+      "type": "fill_gap",
+      "text": "I will search for the lost and bring ___ the strays.",
+      "options": [
+        "back",
+        "down",
+        "in"
+      ],
+      "answer": 0,
+      "explain": "God does not wait until the lost find the way alone."
+    },
+    {
+      "id": "pp-22-03-e5",
+      "type": "match_pairs",
+      "prompt": "Match the sheep with God's care.",
+      "pairs": [
+        {
+          "left": "The lost one",
+          "right": "He looks for it"
+        },
+        {
+          "left": "The stray",
+          "right": "He brings it back"
+        },
+        {
+          "left": "The hurt one",
+          "right": "He puts on a bandage"
+        },
+        {
+          "left": "The weak one",
+          "right": "He makes it strong"
+        }
+      ],
+      "explain": "Each sheep receives exactly what it needs."
+    }
+  ],
+  "reflection": "Which of these sheep is most like you today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

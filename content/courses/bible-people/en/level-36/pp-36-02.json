@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Stopped by the light",
+  "passageLabel": "Saul on the road to Damascus in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 9,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "Saul is travelling to Damascus with letters that allow him to arrest the followers of Jesus. Suddenly a light from heaven surrounds him, and he falls to the ground. He hears a voice that knows his name, and after that he can see nothing.",
+  "exercises": [
+    {
+      "id": "pp-36-02-e1",
+      "type": "multiple_choice",
+      "prompt": "What was the first question that Saul heard?",
+      "options": [
+        "Where are you going",
+        "Who sent you",
+        "What is your name",
+        "Why do you persecute me"
+      ],
+      "answer": 3,
+      "explain": "Whoever hurts the friends of Jesus hurts Jesus himself."
+    },
+    {
+      "id": "pp-36-02-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul asks the high priest for letters",
+        "Light shines around him",
+        "He asks: who are you, Lord",
+        "He is led into the city"
+      ],
+      "explain": "Jesus did not crush his enemy, he stopped him and called him."
+    },
+    {
+      "id": "pp-36-02-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The letters",
+          "right": "Give him power to arrest people"
+        },
+        {
+          "left": "The light",
+          "right": "Is stronger than his plans"
+        },
+        {
+          "left": "The blindness",
+          "right": "Makes him helpless"
+        },
+        {
+          "left": "Damascus",
+          "right": "Where he is led by the hand"
+        }
+      ],
+      "explain": "Saul had thought that he saw clearly, and now he began to see truly."
+    },
+    {
+      "id": "pp-36-02-e4",
+      "type": "true_false",
+      "statement": "Saul's companions heard the voice but saw nobody.",
+      "answer": true,
+      "explain": "They stood there speechless and then led him by the hand."
+    },
+    {
+      "id": "pp-36-02-e5",
+      "type": "fill_gap",
+      "text": "For three days Saul could not see, and he neither ate nor ___.",
+      "options": [
+        "prayed",
+        "drank",
+        "walked"
+      ],
+      "answer": 1,
+      "explain": "The strong man needed someone to lead him."
+    }
+  ],
+  "reflection": "Where has God stopped you on a wrong road?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-30-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 30,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Get up and go",
+  "passageLabel": "Joseph saves the child in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 2,
+    "verses": "13-18"
+  },
+  "estMinutes": 4,
+  "summary": "The wise men have left, and Joseph is asleep. An angel tells him to take the child and his mother and flee, because Herod wants to kill him. Joseph gets up while it is still night and sets out for a land that he does not know.",
+  "exercises": [
+    {
+      "id": "pp-30-03-e1",
+      "type": "fill_gap",
+      "text": "Get up, take the child and his mother, and ___ to Egypt.",
+      "options": [
+        "sail",
+        "write",
+        "flee"
+      ],
+      "answer": 2,
+      "explain": "Joseph received a command and no explanation of what would come next."
+    },
+    {
+      "id": "pp-30-03-e2",
+      "type": "true_false",
+      "statement": "The angel told Joseph the exact day on which he could return.",
+      "answer": false,
+      "explain": "He only said: stay there until I tell you."
+    },
+    {
+      "id": "pp-30-03-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joseph",
+          "right": "Acts without delay"
+        },
+        {
+          "left": "Herod",
+          "right": "Fears a small child"
+        },
+        {
+          "left": "Ramah",
+          "right": "Where weeping is heard"
+        },
+        {
+          "left": "The night road",
+          "right": "Hides the family"
+        }
+      ],
+      "explain": "God protected his Son through the quick feet of Joseph."
+    },
+    {
+      "id": "pp-30-03-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph is warned in a dream",
+        "He wakes his family",
+        "They travel to Egypt",
+        "They wait for God's next word"
+      ],
+      "explain": "Joseph did not know how long it would last, but he did the next right thing."
+    },
+    {
+      "id": "pp-30-03-e5",
+      "type": "multiple_choice",
+      "prompt": "Why did Herod become so angry?",
+      "options": [
+        "The wise men had not come back to him",
+        "The gold had been stolen",
+        "The star had gone out",
+        "His soldiers were asleep"
+      ],
+      "answer": 0,
+      "explain": "He had wanted to use them to find the child."
+    }
+  ],
+  "reflection": "What is the next right thing that you can do, even without knowing the whole plan?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

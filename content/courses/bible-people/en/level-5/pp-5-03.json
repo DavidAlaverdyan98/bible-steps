@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A stone for a pillow",
+  "passageLabel": "Jacob's dream on the road in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 28,
+    "verses": "10-22"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob is running from home, alone, with a stone under his head. In a dream he sees a stairway reaching up to heaven, and the Lord stands above it and promises to be with him. In the morning Jacob sets up the stone, pours oil on it and makes a vow.",
+  "exercises": [
+    {
+      "id": "pp-5-03-e1",
+      "type": "fill_gap",
+      "text": "I am with you and will ___ you wherever you go.",
+      "options": [
+        "test",
+        "keep",
+        "forget"
+      ],
+      "answer": 1,
+      "explain": "God's promise went with Jacob into an unknown land."
+    },
+    {
+      "id": "pp-5-03-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The sun goes down",
+        "Jacob dreams",
+        "God speaks to him",
+        "He pours oil on the stone"
+      ],
+      "explain": "God met Jacob at the moment when he had nothing to offer."
+    },
+    {
+      "id": "pp-5-03-e3",
+      "type": "true_false",
+      "statement": "Jacob went looking for this holy place on purpose.",
+      "answer": false,
+      "explain": "He stopped there only because the sun had set."
+    },
+    {
+      "id": "pp-5-03-e4",
+      "type": "multiple_choice",
+      "prompt": "Who was moving up and down the stairway?",
+      "options": [
+        "Angels of God",
+        "Kings of the earth",
+        "His brothers",
+        "Shepherds"
+      ],
+      "answer": 0,
+      "explain": "Heaven was not closed to a man who had done wrong."
+    },
+    {
+      "id": "pp-5-03-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The stone",
+          "right": "First a pillow, then a sign"
+        },
+        {
+          "left": "The oil",
+          "right": "Marks a holy place"
+        },
+        {
+          "left": "The vow",
+          "right": "Jacob's answer to God"
+        },
+        {
+          "left": "The stairway",
+          "right": "Joins earth and heaven"
+        }
+      ],
+      "explain": "Jesus later speaks of angels going up and down on the Son of Man."
+    }
+  ],
+  "reflection": "In what unexpected place have you felt that God was near?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

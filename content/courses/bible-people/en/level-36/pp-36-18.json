@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "Joy in chains",
+  "passageLabel": "Paul writes to his friends in the Letter to the Philippians",
+  "passageRef": {
+    "book": "PHP",
+    "chapter": 4,
+    "verses": "4-13"
+  },
+  "estMinutes": 4,
+  "summary": "Paul is a prisoner and does not know whether he will live. Still he writes his most joyful letter, to the church that began at Lydia's river. He tells his friends how prayer can guard the heart, and he shares a secret that he has learned.",
+  "exercises": [
+    {
+      "id": "pp-36-18-e1",
+      "type": "multiple_choice",
+      "prompt": "What does God's peace do, according to Paul?",
+      "options": [
+        "It makes people rich",
+        "It opens every prison",
+        "It explains everything",
+        "It guards hearts and minds in Christ"
+      ],
+      "answer": 3,
+      "explain": "This peace goes beyond all understanding."
+    },
+    {
+      "id": "pp-36-18-e2",
+      "type": "match_pairs",
+      "prompt": "Match the advice with its words.",
+      "pairs": [
+        {
+          "left": "In every situation",
+          "right": "Pray and give thanks"
+        },
+        {
+          "left": "With all people",
+          "right": "Be gentle"
+        },
+        {
+          "left": "In your thoughts",
+          "right": "Dwell on what is true and good"
+        },
+        {
+          "left": "In need and in plenty",
+          "right": "Be content"
+        }
+      ],
+      "explain": "Paul does not promise a life without worries, but he shows where to bring them."
+    },
+    {
+      "id": "pp-36-18-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul calls his friends to rejoice",
+        "He tells them to pray about everything",
+        "He tells them what to think about",
+        "He thanks them for their help"
+      ],
+      "explain": "The prisoner comforted those who were free."
+    },
+    {
+      "id": "pp-36-18-e4",
+      "type": "fill_gap",
+      "text": "I can do all things through him who ___ me.",
+      "options": [
+        "watches",
+        "strengthens",
+        "pays"
+      ],
+      "answer": 1,
+      "explain": "Paul says this about enduring good and bad days alike."
+    },
+    {
+      "id": "pp-36-18-e5",
+      "type": "true_false",
+      "statement": "Paul had learned to be content both when he had plenty and when he was hungry.",
+      "answer": true,
+      "explain": "Contentment did not come by itself, he had to learn it."
+    }
+  ],
+  "reflection": "Which worry would you like to turn into a prayer today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

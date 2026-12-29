@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "A voice in the night",
+  "passageLabel": "God calls young Samuel in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 3,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "In those days messages from God are rare. Young Samuel is lying down in the house of the Lord when he hears his name, and each time he runs to the old priest. The third time Eli understands who is calling and teaches the boy how to answer.",
+  "exercises": [
+    {
+      "id": "pp-12-04-e1",
+      "type": "true_false",
+      "statement": "Eli was angry each time the boy came to him.",
+      "answer": false,
+      "explain": "He sent him kindly back to lie down."
+    },
+    {
+      "id": "pp-12-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel lies down to sleep",
+        "He runs to Eli by mistake",
+        "Eli tells him what to answer",
+        "The Lord calls Samuel again"
+      ],
+      "explain": "Sometimes we need another person in order to recognise God's voice."
+    },
+    {
+      "id": "pp-12-04-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Samuel answer when the Lord called again?",
+      "options": [
+        "Let me sleep a little",
+        "Who are you, and where are you from",
+        "Call Eli instead",
+        "Speak, for your servant is listening"
+      ],
+      "answer": 3,
+      "explain": "The boy was ready to listen before he knew what he would hear."
+    },
+    {
+      "id": "pp-12-04-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Eli",
+          "right": "Is old and nearly blind"
+        },
+        {
+          "left": "Samuel",
+          "right": "Does not know the voice yet"
+        },
+        {
+          "left": "The lamp of God",
+          "right": "Has not gone out"
+        },
+        {
+          "left": "The Lord",
+          "right": "Comes and calls by name"
+        }
+      ],
+      "explain": "An old man could no longer see, but he could still guide a child to God."
+    },
+    {
+      "id": "pp-12-04-e5",
+      "type": "fill_gap",
+      "text": "In those days the ___ of the Lord was rare.",
+      "options": [
+        "oil",
+        "word",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "God broke the silence through a child."
+    }
+  ],
+  "reflection": "Who has helped you to recognise what God might be saying to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

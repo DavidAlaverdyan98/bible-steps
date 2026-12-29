@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Faithful when nobody is watching",
+  "passageLabel": "Joseph in the house of Potiphar in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 39,
+    "verses": "1-23"
+  },
+  "estMinutes": 4,
+  "summary": "In Egypt Joseph is a slave, but the Lord is with him, and his master trusts him with the whole house. The master's wife wants him to do wrong, and he refuses day after day. She accuses him falsely, and he ends up in prison, where God is still near him.",
+  "exercises": [
+    {
+      "id": "pp-6-03-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Joseph have charge of in Potiphar's house?",
+      "options": [
+        "Nothing at all",
+        "Only the horses",
+        "Only the gardens",
+        "Everything except the master's own food"
+      ],
+      "answer": 3,
+      "explain": "His master did not worry about anything as long as Joseph was there."
+    },
+    {
+      "id": "pp-6-03-e2",
+      "type": "fill_gap",
+      "text": "The keeper of the ___ also put Joseph in charge.",
+      "options": [
+        "temple",
+        "harbour",
+        "prison"
+      ],
+      "answer": 2,
+      "explain": "Wherever Joseph was, people learned to rely on him."
+    },
+    {
+      "id": "pp-6-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph comes to Potiphar's house",
+        "He is put in charge",
+        "He is falsely accused",
+        "He helps to run the prison"
+      ],
+      "explain": "The Bible repeats it four times in this chapter: the Lord was with Joseph."
+    },
+    {
+      "id": "pp-6-03-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Potiphar",
+          "right": "Trusts Joseph with his house"
+        },
+        {
+          "left": "Potiphar's wife",
+          "right": "Tells a lie"
+        },
+        {
+          "left": "The prison",
+          "right": "An unfair punishment"
+        },
+        {
+          "left": "The Lord",
+          "right": "Stays with Joseph"
+        }
+      ],
+      "explain": "Doing right did not make Joseph's life easier, but it kept his heart free."
+    },
+    {
+      "id": "pp-6-03-e5",
+      "type": "true_false",
+      "statement": "Potiphar's house became poorer after Joseph came.",
+      "answer": false,
+      "explain": "The Lord blessed the house because of Joseph."
+    }
+  ],
+  "reflection": "How do you act when doing the right thing seems to cost you something?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

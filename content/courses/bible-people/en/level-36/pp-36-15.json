@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "From the island to Rome",
+  "passageLabel": "Paul on Malta in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 28,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "The survivors learn that the island is called Malta. The people there see what happens to Paul by the fire and change their opinion of him completely. In spring the journey goes on, and at last Paul reaches Rome, where he has long wanted to go.",
+  "exercises": [
+    {
+      "id": "pp-36-15-e1",
+      "type": "multiple_choice",
+      "prompt": "Whom did Paul heal by prayer on Malta?",
+      "options": [
+        "The father of Publius",
+        "The captain",
+        "A Roman queen",
+        "The officer's horse"
+      ],
+      "answer": 0,
+      "explain": "After that the other sick people of the island came too."
+    },
+    {
+      "id": "pp-36-15-e2",
+      "type": "true_false",
+      "statement": "The islanders thought from beginning to end that Paul was a murderer.",
+      "answer": false,
+      "explain": "First they thought so, and then they said that he was a god."
+    },
+    {
+      "id": "pp-36-15-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The bundle of sticks",
+          "right": "Paul helps with the fire"
+        },
+        {
+          "left": "Publius",
+          "right": "Takes the strangers in for three days"
+        },
+        {
+          "left": "The three months",
+          "right": "The winter on the island"
+        },
+        {
+          "left": "The soldier",
+          "right": "Guards Paul in Rome"
+        }
+      ],
+      "explain": "In a storm, on an island and in chains, God's plan went on."
+    },
+    {
+      "id": "pp-36-15-e4",
+      "type": "fill_gap",
+      "text": "When Paul saw the brothers on the road to Rome, he thanked God and took ___.",
+      "options": [
+        "money",
+        "courage",
+        "leave"
+      ],
+      "answer": 1,
+      "explain": "Even strong believers need friends who come to meet them."
+    },
+    {
+      "id": "pp-36-15-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They reach the island",
+        "The sick are healed",
+        "A new ship takes them north",
+        "Paul lives in Rome under guard"
+      ],
+      "explain": "Paul came to the capital of the world as a prisoner with good news."
+    }
+  ],
+  "reflection": "Who came to meet you when you needed courage?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

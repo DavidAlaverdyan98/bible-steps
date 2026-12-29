@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A rescue by night",
+  "passageLabel": "Abram saves Lot in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 14,
+    "verses": "8-24"
+  },
+  "estMinutes": 4,
+  "summary": "Four kings plunder Sodom and carry away Lot with everything he owns. Abram takes the trained men of his house, attacks by night and brings everyone home. On the way back the priest and king Melchizedek meets him with bread and wine and blesses him in the name of God Most High.",
+  "exercises": [
+    {
+      "id": "pp-3-03-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Abram give to Melchizedek?",
+      "options": [
+        "A tenth of everything",
+        "His nephew",
+        "His best tent",
+        "A golden crown"
+      ],
+      "answer": 0,
+      "explain": "By this gift he showed that the victory came from God."
+    },
+    {
+      "id": "pp-3-03-e2",
+      "type": "fill_gap",
+      "text": "Melchizedek was king of ___.",
+      "options": [
+        "Sodom",
+        "Egypt",
+        "Salem"
+      ],
+      "answer": 2,
+      "explain": "He is king and priest at once, and later books of the Bible return to him."
+    },
+    {
+      "id": "pp-3-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Lot is carried away",
+        "Abram follows the kings",
+        "He brings back the people",
+        "Melchizedek brings bread and wine"
+      ],
+      "explain": "Lot had chosen the better land for himself, and Abram still went to save him."
+    },
+    {
+      "id": "pp-3-03-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Lot",
+          "right": "Is taken captive"
+        },
+        {
+          "left": "A man who escaped",
+          "right": "Brings the news"
+        },
+        {
+          "left": "Melchizedek",
+          "right": "Blesses Abram"
+        },
+        {
+          "left": "The king of Sodom",
+          "right": "Offers the goods"
+        }
+      ],
+      "explain": "Abram met two kings that day and accepted a gift from only one."
+    },
+    {
+      "id": "pp-3-03-e5",
+      "type": "true_false",
+      "statement": "Abram refused to keep even a thread from the king of Sodom.",
+      "answer": true,
+      "explain": "He did not want anyone to say that a human king had made him rich."
+    }
+  ],
+  "reflection": "Who needs your help, although they once thought only of themselves?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

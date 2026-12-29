@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Time to go home",
+  "passageLabel": "Jacob leaves Laban in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 31,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "Laban's sons complain, and Laban no longer looks at Jacob in a friendly way. The Lord tells Jacob to return to the land of his fathers. Jacob talks with Rachel and Leah in the field, and then the whole family leaves secretly.",
+  "exercises": [
+    {
+      "id": "pp-5-05-e1",
+      "type": "fill_gap",
+      "text": "I am the God of ___, where you poured oil on the stone.",
+      "options": [
+        "Egypt",
+        "Bethel",
+        "Babel"
+      ],
+      "answer": 1,
+      "explain": "God reminded Jacob of the night with the stairway."
+    },
+    {
+      "id": "pp-5-05-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Laban's face changes toward Jacob",
+        "God tells Jacob to return",
+        "Jacob speaks with his wives",
+        "They cross the river"
+      ],
+      "explain": "Going home also meant going to meet Esau."
+    },
+    {
+      "id": "pp-5-05-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Laban's sons",
+          "right": "Are full of envy"
+        },
+        {
+          "left": "Jacob",
+          "right": "Remembers God's care"
+        },
+        {
+          "left": "Rachel",
+          "right": "Takes her father's idols"
+        },
+        {
+          "left": "Laban",
+          "right": "Is away shearing his sheep"
+        }
+      ],
+      "explain": "Not everything in this family was clean, and yet God led them on."
+    },
+    {
+      "id": "pp-5-05-e4",
+      "type": "multiple_choice",
+      "prompt": "What had Laban changed again and again?",
+      "options": [
+        "The water of the well",
+        "The day of rest",
+        "The name of the town",
+        "Jacob's wages"
+      ],
+      "answer": 3,
+      "explain": "In spite of this, God had not allowed him to harm Jacob."
+    },
+    {
+      "id": "pp-5-05-e5",
+      "type": "true_false",
+      "statement": "Jacob asked his wives and listened to their answer before leaving.",
+      "answer": true,
+      "explain": "They told him to do whatever God had said."
+    }
+  ],
+  "reflection": "What unfinished matter waits for you on the way home?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

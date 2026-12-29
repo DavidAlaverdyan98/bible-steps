@@ -1,0 +1,93 @@
+{
+  "id": "pp-30-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 30,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A just man's hard night",
+  "passageLabel": "Joseph's decision in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 1,
+    "verses": "18-25"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph learns that Mary is expecting a child, and the child is not his. He is a just man and does not want to hurt her, so he plans to separate from her quietly. While he is still thinking, God shows him another way in a dream.",
+  "exercises": [
+    {
+      "id": "pp-30-01-e1",
+      "type": "true_false",
+      "statement": "Joseph discussed everything with the angel for a long time.",
+      "answer": false,
+      "explain": "The Bible does not give a single word of Joseph, only what he did."
+    },
+    {
+      "id": "pp-30-01-e2",
+      "type": "fill_gap",
+      "text": "When Joseph woke up, he ___ as the angel had told him.",
+      "options": [
+        "did",
+        "laughed",
+        "wrote"
+      ],
+      "answer": 0,
+      "explain": "His faith showed in what he did in the morning."
+    },
+    {
+      "id": "pp-30-01-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joseph",
+          "right": "Is just and gentle"
+        },
+        {
+          "left": "Mary",
+          "right": "Carries the promised child"
+        },
+        {
+          "left": "The dream",
+          "right": "Changes Joseph's plan"
+        },
+        {
+          "left": "The name Jesus",
+          "right": "Is given by Joseph"
+        }
+      ],
+      "explain": "Joseph protected Mary's honour with his own good name."
+    },
+    {
+      "id": "pp-30-01-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph hears about the child",
+        "He plans a quiet separation",
+        "An angel comes in his sleep",
+        "He takes Mary into his home"
+      ],
+      "explain": "Quiet obedience can be as great as a famous speech."
+    },
+    {
+      "id": "pp-30-01-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the angel tell Joseph not to fear?",
+      "options": [
+        "To travel at night",
+        "To meet the king",
+        "To speak in the synagogue",
+        "To take Mary home as his wife"
+      ],
+      "answer": 3,
+      "explain": "Joseph's plan was kind, but God's plan was greater."
+    }
+  ],
+  "reflection": "When were you ready to change your plan because God showed you something better?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

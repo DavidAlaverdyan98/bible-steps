@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The king who forgave",
+  "passageLabel": "Saul saves the town of Jabesh in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 11,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "A cruel enemy threatens the town of Jabesh, and the people of Gibeah weep when they hear of it. Saul is just coming from the field behind his oxen. God's Spirit comes upon him, he calls all Israel together and frees the town.",
+  "exercises": [
+    {
+      "id": "pp-13-03-e1",
+      "type": "true_false",
+      "statement": "Saul punished the men who had despised him.",
+      "answer": false,
+      "explain": "He said that nobody should die on the day the Lord had saved Israel."
+    },
+    {
+      "id": "pp-13-03-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nahash",
+          "right": "Threatens the town"
+        },
+        {
+          "left": "The messengers",
+          "right": "Carry the bad news"
+        },
+        {
+          "left": "The people of Gibeah",
+          "right": "Weep aloud"
+        },
+        {
+          "left": "Saul",
+          "right": "Calls everyone to help"
+        }
+      ],
+      "explain": "One person's courage turned weeping into action."
+    },
+    {
+      "id": "pp-13-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nahash surrounds Jabesh",
+        "Saul comes from the field",
+        "The town is set free",
+        "The kingdom is renewed at Gilgal"
+      ],
+      "explain": "Here we see Saul at his best: brave, humble and ready to forgive."
+    },
+    {
+      "id": "pp-13-03-e4",
+      "type": "fill_gap",
+      "text": "Tomorrow, when the ___ is hot, you will have help, said the messengers.",
+      "options": [
+        "sand",
+        "sun",
+        "bread"
+      ],
+      "answer": 1,
+      "explain": "The people of Jabesh were filled with joy."
+    },
+    {
+      "id": "pp-13-03-e5",
+      "type": "multiple_choice",
+      "prompt": "How long did the enemy give the town of Jabesh?",
+      "options": [
+        "A full year",
+        "One hour",
+        "Forty days",
+        "Seven days"
+      ],
+      "answer": 3,
+      "explain": "In that short time messengers ran through all the land."
+    }
+  ],
+  "reflection": "Whom could you forgive on a day when things are going well for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

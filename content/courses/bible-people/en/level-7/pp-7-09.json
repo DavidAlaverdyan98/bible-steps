@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Bread every morning",
+  "passageLabel": "Moses and the hungry people in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 16,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "In the desert the people are hungry and wish they had stayed in Egypt beside the pots of meat. God hears their grumbling and sends quails in the evening and bread from heaven in the morning. Each person gathers what is needed for one day.",
+  "exercises": [
+    {
+      "id": "pp-7-09-e1",
+      "type": "fill_gap",
+      "text": "He who gathered much had nothing left over, and he who gathered ___ lacked nothing.",
+      "options": [
+        "alone",
+        "little",
+        "late"
+      ],
+      "answer": 1,
+      "explain": "There was enough for everyone."
+    },
+    {
+      "id": "pp-7-09-e2",
+      "type": "true_false",
+      "statement": "The people grumbled against Moses, but he said that they were really grumbling against the Lord.",
+      "answer": true,
+      "explain": "Moses knew that he was not the one who fed them."
+    },
+    {
+      "id": "pp-7-09-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people grumble",
+        "God promises bread",
+        "Quails cover the camp",
+        "The people gather in the morning"
+      ],
+      "explain": "Freedom meant learning to depend on God each day."
+    },
+    {
+      "id": "pp-7-09-e4",
+      "type": "multiple_choice",
+      "prompt": "What happened to the bread that was kept until morning against the instructions?",
+      "options": [
+        "It was full of worms and smelled bad",
+        "It turned to stone",
+        "It became sweeter",
+        "It flew away"
+      ],
+      "answer": 0,
+      "explain": "The people had to learn to trust God for tomorrow as well."
+    },
+    {
+      "id": "pp-7-09-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The pots of meat",
+          "right": "What the people missed"
+        },
+        {
+          "left": "The quails",
+          "right": "Food in the evening"
+        },
+        {
+          "left": "The bread on the ground",
+          "right": "Food in the morning"
+        },
+        {
+          "left": "One day's portion",
+          "right": "A lesson in trust"
+        }
+      ],
+      "explain": "Jesus also taught people to ask for daily bread."
+    }
+  ],
+  "reflection": "What would change if you worried only about what you need today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

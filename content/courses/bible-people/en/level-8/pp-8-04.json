@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Help from an unexpected house",
+  "passageLabel": "Joshua's spies in Jericho",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 2,
+    "verses": "1-24"
+  },
+  "estMinutes": 4,
+  "summary": "Joshua secretly sends two men to look at Jericho. They are saved by Rahab, a woman whom respectable people would avoid, and she tells them that she believes in their God. The men return to Joshua and say that the Lord has given them the land.",
+  "exercises": [
+    {
+      "id": "pp-8-04-e1",
+      "type": "fill_gap",
+      "text": "The men waited three days in the ___ until it was safe.",
+      "options": [
+        "river",
+        "hills",
+        "palace"
+      ],
+      "answer": 1,
+      "explain": "Rahab had told them exactly what to do."
+    },
+    {
+      "id": "pp-8-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The spies come to Rahab's house",
+        "She sends the king's men away",
+        "She asks for mercy for her family",
+        "The spies report to Joshua"
+      ],
+      "explain": "Joshua learned that God had been in the city before him."
+    },
+    {
+      "id": "pp-8-04-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joshua",
+          "right": "Sends out two spies"
+        },
+        {
+          "left": "The king of Jericho",
+          "right": "Hears about the strangers"
+        },
+        {
+          "left": "Rahab",
+          "right": "Risks her life"
+        },
+        {
+          "left": "The promise",
+          "right": "Her family will be spared"
+        }
+      ],
+      "explain": "Rahab later appears in the family line of Jesus."
+    },
+    {
+      "id": "pp-8-04-e4",
+      "type": "true_false",
+      "statement": "Rahab said that the Lord is God in heaven above and on the earth below.",
+      "answer": true,
+      "explain": "A foreign woman spoke one of the clearest confessions of faith in the book."
+    },
+    {
+      "id": "pp-8-04-e5",
+      "type": "multiple_choice",
+      "prompt": "Where did Rahab hide the two men?",
+      "options": [
+        "Under stalks of flax on the roof",
+        "Behind a curtain",
+        "In a large jar",
+        "In a well in the garden"
+      ],
+      "answer": 0,
+      "explain": "Then she let them down by a rope through her window."
+    }
+  ],
+  "reflection": "From whom, whom you did not expect, have you received help?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

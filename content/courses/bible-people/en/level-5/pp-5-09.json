@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Back to Bethel",
+  "passageLabel": "Jacob returns to the place of his dream in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 35,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "God tells Jacob to go back to Bethel, where he once slept on a stone. Before they leave, Jacob asks his household to give up their foreign gods, and he buries these under a tree. At Bethel God appears again, blesses him and repeats the name Israel.",
+  "exercises": [
+    {
+      "id": "pp-5-09-e1",
+      "type": "multiple_choice",
+      "prompt": "How did Jacob describe God to his family?",
+      "options": [
+        "The one who answered me in my trouble",
+        "The one who made me rich in one day",
+        "The one who lives only at Bethel",
+        "The one I have never understood"
+      ],
+      "answer": 0,
+      "explain": "He told them what he himself had experienced."
+    },
+    {
+      "id": "pp-5-09-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God calls Jacob to Bethel",
+        "The idols are buried",
+        "The family travels in safety",
+        "God blesses Jacob again"
+      ],
+      "explain": "Jacob came back to the same place as a different man."
+    },
+    {
+      "id": "pp-5-09-e3",
+      "type": "fill_gap",
+      "text": "Jacob buried the idols under an ___ near Shechem.",
+      "options": [
+        "oak",
+        "altar",
+        "arch"
+      ],
+      "answer": 0,
+      "explain": "Something had to stay behind before they could go on."
+    },
+    {
+      "id": "pp-5-09-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bethel",
+          "right": "Where the dream had been"
+        },
+        {
+          "left": "The idols",
+          "right": "Left under the tree"
+        },
+        {
+          "left": "The altar",
+          "right": "Thanks for God's help"
+        },
+        {
+          "left": "The name Israel",
+          "right": "Given once again"
+        }
+      ],
+      "explain": "Jacob kept the vow he had made when he was young."
+    },
+    {
+      "id": "pp-5-09-e5",
+      "type": "true_false",
+      "statement": "Jacob's household kept its idols in secret.",
+      "answer": false,
+      "explain": "They gave him all the foreign gods and also their earrings."
+    }
+  ],
+  "reflection": "To which place or promise should you return?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

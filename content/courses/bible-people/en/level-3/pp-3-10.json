@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-10",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 10,
+  "version": 1,
+  "status": "draft",
+  "title": "Looking for a city",
+  "passageLabel": "Abraham and Sarah in the letter to the Hebrews",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 11,
+    "verses": "8-19"
+  },
+  "estMinutes": 4,
+  "summary": "The letter to the Hebrews remembers Abraham and Sarah as people who went on trusting when they saw very little. They lived in tents in the land that was promised to them, like strangers. They were waiting for a city whose builder is God.",
+  "exercises": [
+    {
+      "id": "pp-3-10-e1",
+      "type": "true_false",
+      "statement": "Hebrews mentions only Abraham and leaves out Sarah.",
+      "answer": false,
+      "explain": "It says that Sarah too received strength, because she trusted the one who had promised."
+    },
+    {
+      "id": "pp-3-10-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The tents",
+          "right": "Life as strangers"
+        },
+        {
+          "left": "The city",
+          "right": "What they were waiting for"
+        },
+        {
+          "left": "Isaac and Jacob",
+          "right": "Heirs of the same promise"
+        },
+        {
+          "left": "The stars and the sand",
+          "right": "Their many descendants"
+        }
+      ],
+      "explain": "Their home on earth was light, but their hope was firm."
+    },
+    {
+      "id": "pp-3-10-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Abraham believe on the mountain, according to Hebrews?",
+      "options": [
+        "That the angel was a dream",
+        "That the journey was a mistake",
+        "That God could raise the dead",
+        "That Isaac would run away"
+      ],
+      "answer": 2,
+      "explain": "This is how the letter explains his courage."
+    },
+    {
+      "id": "pp-3-10-e4",
+      "type": "fill_gap",
+      "text": "Abraham went out without ___ where he was going.",
+      "options": [
+        "asking",
+        "knowing",
+        "caring"
+      ],
+      "answer": 1,
+      "explain": "Faith does not mean having a map of the whole road."
+    },
+    {
+      "id": "pp-3-10-e5",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Abraham obeys and goes out",
+        "Sarah receives strength to have a child",
+        "They call themselves strangers",
+        "Abraham is ready to give Isaac"
+      ],
+      "explain": "Their whole life became one long answer to one word from God."
+    }
+  ],
+  "reflection": "What are you hoping for that cannot be seen yet?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

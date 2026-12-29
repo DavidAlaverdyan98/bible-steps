@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Read aloud in Nazareth",
+  "passageLabel": "Jesus opens the scroll of Isaiah in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 4,
+    "verses": "14-21"
+  },
+  "estMinutes": 4,
+  "summary": "On the Sabbath Jesus goes to the synagogue in Nazareth, as he always does. Someone hands him the scroll of Isaiah, and he finds the place about good news for the poor. He reads, sits down and says only one sentence about it.",
+  "exercises": [
+    {
+      "id": "pp-20-09-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say after he had read?",
+      "options": [
+        "Today this Scripture is fulfilled in your hearing",
+        "This was written only for the past",
+        "Come back tomorrow",
+        "I cannot explain it"
+      ],
+      "answer": 0,
+      "explain": "Centuries of waiting met in the little word today."
+    },
+    {
+      "id": "pp-20-09-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus stands up to read",
+        "He finds the place in Isaiah",
+        "He gives the scroll back and sits down",
+        "All eyes are fixed on him"
+      ],
+      "explain": "Isaiah's words had been waiting for this reader."
+    },
+    {
+      "id": "pp-20-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the person with the good news.",
+      "pairs": [
+        {
+          "left": "The poor",
+          "right": "Good news"
+        },
+        {
+          "left": "The captives",
+          "right": "Freedom"
+        },
+        {
+          "left": "The blind",
+          "right": "Sight"
+        },
+        {
+          "left": "The oppressed",
+          "right": "Release"
+        }
+      ],
+      "explain": "Jesus soon began to do exactly these things."
+    },
+    {
+      "id": "pp-20-09-e4",
+      "type": "true_false",
+      "statement": "Going to the synagogue on the Sabbath was a custom of Jesus.",
+      "answer": true,
+      "explain": "He knew the old prophets and read them with his people."
+    },
+    {
+      "id": "pp-20-09-e5",
+      "type": "fill_gap",
+      "text": "The Spirit of the Lord is ___ me.",
+      "options": [
+        "upon",
+        "against",
+        "behind"
+      ],
+      "answer": 0,
+      "explain": "Jesus read Isaiah's words as words about himself."
+    }
+  ],
+  "reflection": "Which part of this good news do you need most today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

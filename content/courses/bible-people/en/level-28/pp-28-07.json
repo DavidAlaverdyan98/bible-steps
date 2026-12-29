@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "A doubt sent from prison",
+  "passageLabel": "John's question to Jesus in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 11,
+    "verses": "2-6"
+  },
+  "estMinutes": 4,
+  "summary": "John is in prison and hears what Jesus is doing. It is not what he expected, and he sends his disciples with a question: are you the one, or should we wait for another? Jesus does not scold him but sends him an answer that John will understand.",
+  "exercises": [
+    {
+      "id": "pp-28-07-e1",
+      "type": "multiple_choice",
+      "prompt": "What were John's disciples to report to him?",
+      "options": [
+        "The number of soldiers",
+        "The names of the twelve",
+        "What they had heard and seen",
+        "The way out of prison"
+      ],
+      "answer": 2,
+      "explain": "Jesus answered with deeds that Isaiah had promised."
+    },
+    {
+      "id": "pp-28-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John hears about the works of Jesus",
+        "He sends his disciples",
+        "Jesus lists what is happening",
+        "The disciples bring the answer back"
+      ],
+      "explain": "Even the greatest witness had a dark hour, and he took his question to Jesus."
+    },
+    {
+      "id": "pp-28-07-e3",
+      "type": "match_pairs",
+      "prompt": "Match those who were helped with what happened.",
+      "pairs": [
+        {
+          "left": "The blind",
+          "right": "See again"
+        },
+        {
+          "left": "The lame",
+          "right": "Walk"
+        },
+        {
+          "left": "The deaf",
+          "right": "Hear"
+        },
+        {
+          "left": "The poor",
+          "right": "Receive good news"
+        }
+      ],
+      "explain": "John's prison door did not open, but he received an answer."
+    },
+    {
+      "id": "pp-28-07-e4",
+      "type": "fill_gap",
+      "text": "Blessed is anyone who does not ___ because of me.",
+      "options": [
+        "travel",
+        "stumble",
+        "laugh"
+      ],
+      "answer": 1,
+      "explain": "Jesus knew how hard it is to wait in the dark."
+    },
+    {
+      "id": "pp-28-07-e5",
+      "type": "true_false",
+      "statement": "Jesus was angry that John could doubt.",
+      "answer": false,
+      "explain": "He answered with kindness and spoke highly of John afterwards."
+    }
+  ],
+  "reflection": "What doubt or question could you bring honestly to Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

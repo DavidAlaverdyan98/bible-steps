@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A song that hurt the king",
+  "passageLabel": "Saul's jealousy in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 18,
+    "verses": "5-16"
+  },
+  "estMinutes": 4,
+  "summary": "The women sing that Saul has struck down thousands and David tens of thousands. The king hears only that someone is greater than he is. From that day he keeps an eye on David, and fear grows where joy could have been.",
+  "exercises": [
+    {
+      "id": "pp-13-05-e1",
+      "type": "fill_gap",
+      "text": "What more can he get but the ___? thought Saul.",
+      "options": [
+        "sword",
+        "kingdom",
+        "song"
+      ],
+      "answer": 1,
+      "explain": "One line of a song filled all his thoughts."
+    },
+    {
+      "id": "pp-13-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The singing women",
+          "right": "Mean to honour both men"
+        },
+        {
+          "left": "Saul",
+          "right": "Compares and grows bitter"
+        },
+        {
+          "left": "David",
+          "right": "Acts wisely"
+        },
+        {
+          "left": "Israel and Judah",
+          "right": "Love David"
+        }
+      ],
+      "explain": "Comparison turned a victory into a wound."
+    },
+    {
+      "id": "pp-13-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The women sing in the streets",
+        "Saul becomes angry",
+        "Saul attacks David in the house",
+        "Saul sends David away"
+      ],
+      "explain": "Jealousy hurt David for a time, but it destroyed Saul from within."
+    },
+    {
+      "id": "pp-13-05-e4",
+      "type": "true_false",
+      "statement": "Saul was afraid of David because the Lord was with him.",
+      "answer": true,
+      "explain": "Saul saw God's blessing on another and could not be glad about it."
+    },
+    {
+      "id": "pp-13-05-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Saul do to keep David far from him?",
+      "options": [
+        "He sent him back to the sheep",
+        "He sent him to Egypt",
+        "He put him in prison",
+        "He made him commander over a thousand men"
+      ],
+      "answer": 3,
+      "explain": "But there too David was successful and loved."
+    }
+  ],
+  "reflection": "With whom do you compare yourself, and what does it do to your heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

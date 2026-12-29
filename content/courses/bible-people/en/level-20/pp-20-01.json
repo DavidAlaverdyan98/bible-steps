@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The year King Uzziah died",
+  "passageLabel": "Isaiah's vision in the temple in the book of Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 6,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "In the year when King Uzziah dies, Isaiah sees the Lord on a high throne. The doorposts shake, the house fills with smoke, and Isaiah feels how unclean he is. God takes away his guilt, and then Isaiah hears a question that changes his life.",
+  "exercises": [
+    {
+      "id": "pp-20-01-e1",
+      "type": "true_false",
+      "statement": "God promised Isaiah that everyone would gladly listen to him.",
+      "answer": false,
+      "explain": "He told him beforehand that many would hear and not understand."
+    },
+    {
+      "id": "pp-20-01-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "King Uzziah",
+          "right": "Dies in that year"
+        },
+        {
+          "left": "The seraphim",
+          "right": "Have six wings each"
+        },
+        {
+          "left": "The altar",
+          "right": "Where cleansing comes from"
+        },
+        {
+          "left": "The holy seed",
+          "right": "Hope that remains at the end"
+        }
+      ],
+      "explain": "The human king had died, but the true King was on his throne."
+    },
+    {
+      "id": "pp-20-01-e3",
+      "type": "multiple_choice",
+      "prompt": "What filled the temple in Isaiah's vision?",
+      "options": [
+        "A flood of water",
+        "A choir of children",
+        "The hem of God's robe",
+        "A field of flowers"
+      ],
+      "answer": 2,
+      "explain": "Even the edge of God's glory was more than the house could hold."
+    },
+    {
+      "id": "pp-20-01-e4",
+      "type": "fill_gap",
+      "text": "Whom shall I ___, and who will go for us?",
+      "options": [
+        "send",
+        "choose",
+        "teach"
+      ],
+      "answer": 0,
+      "explain": "God asked, and he waited for a free answer."
+    },
+    {
+      "id": "pp-20-01-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaiah sees the throne",
+        "He cries: woe to me",
+        "His guilt is taken away",
+        "He says: here I am"
+      ],
+      "explain": "First God cleansed Isaiah, and then he sent him."
+    }
+  ],
+  "reflection": "What would you answer if God asked you: whom shall I send?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

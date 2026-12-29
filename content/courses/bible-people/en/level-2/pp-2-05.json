@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Building before the rain",
+  "passageLabel": "Noah among the people of faith in Hebrews",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 11,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "Many years later the letter to the Hebrews explains what made Noah different: he believed God about things that could not be seen yet. His faith was not only a thought, because he picked up his tools and built. In this way his household was saved.",
+  "exercises": [
+    {
+      "id": "pp-2-05-e1",
+      "type": "multiple_choice",
+      "prompt": "How does Hebrews describe faith?",
+      "options": [
+        "Being sure of what we hope for",
+        "Knowing every answer",
+        "Never being afraid",
+        "Being stronger than others"
+      ],
+      "answer": 0,
+      "explain": "Faith holds on to what God has said before it can be seen."
+    },
+    {
+      "id": "pp-2-05-e2",
+      "type": "order_events",
+      "prompt": "Put the parts of the chapter in order.",
+      "items": [
+        "What faith is",
+        "How the world was made",
+        "Abel and his gift",
+        "Noah and the ark"
+      ],
+      "explain": "Noah's trust could be seen in wood and nails long before the rain."
+    },
+    {
+      "id": "pp-2-05-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abel",
+          "right": "Brought a better offering"
+        },
+        {
+          "left": "Enoch",
+          "right": "Walked with God and did not see death"
+        },
+        {
+          "left": "Noah",
+          "right": "Built because he was warned"
+        },
+        {
+          "left": "The world",
+          "right": "Was made by God's word"
+        }
+      ],
+      "explain": "Each of them trusted God in his own way."
+    },
+    {
+      "id": "pp-2-05-e4",
+      "type": "true_false",
+      "statement": "The chapter names Abel and Enoch before Noah.",
+      "answer": true,
+      "explain": "Noah stands in a long line of people who trusted God."
+    },
+    {
+      "id": "pp-2-05-e5",
+      "type": "fill_gap",
+      "text": "Without faith it is impossible to ___ God.",
+      "options": [
+        "please",
+        "hear",
+        "name"
+      ],
+      "answer": 0,
+      "explain": "Noah pleased God by taking him at his word."
+    }
+  ],
+  "reflection": "What would you begin to do today if you really trusted God's word?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

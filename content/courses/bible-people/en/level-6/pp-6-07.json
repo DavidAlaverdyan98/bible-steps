@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Take me instead of him",
+  "passageLabel": "Judah speaks for Benjamin in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 44,
+    "verses": "1-34"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph has his silver cup hidden in Benjamin's sack and says that Benjamin must stay as his slave. Now the brothers could leave the favourite son behind, as they once did. But Judah steps forward and offers himself as a slave, so that the boy can go home to his father.",
+  "exercises": [
+    {
+      "id": "pp-6-07-e1",
+      "type": "fill_gap",
+      "text": "Let me stay as a slave in ___ of the boy, said Judah.",
+      "options": [
+        "place",
+        "praise",
+        "spite"
+      ],
+      "answer": 0,
+      "explain": "The man who once sold a brother now gives himself for one."
+    },
+    {
+      "id": "pp-6-07-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The silver cup",
+          "right": "Joseph's last test"
+        },
+        {
+          "left": "Benjamin",
+          "right": "Is accused without guilt"
+        },
+        {
+          "left": "Judah",
+          "right": "Offers his own freedom"
+        },
+        {
+          "left": "Jacob",
+          "right": "Waits at home in fear"
+        }
+      ],
+      "explain": "The test shows that the brothers' hearts have truly changed."
+    },
+    {
+      "id": "pp-6-07-e3",
+      "type": "multiple_choice",
+      "prompt": "Why did Judah plead so strongly for Benjamin?",
+      "options": [
+        "He wanted the cup",
+        "Pharaoh had asked him to",
+        "Their father would die of grief without him",
+        "Benjamin was the strongest"
+      ],
+      "answer": 2,
+      "explain": "This time Judah thought first of his father's pain."
+    },
+    {
+      "id": "pp-6-07-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The cup is hidden in the sack",
+        "The steward searches the bags",
+        "The brothers return in sorrow",
+        "Judah offers himself"
+      ],
+      "explain": "From Judah's family King David and later Jesus would come."
+    },
+    {
+      "id": "pp-6-07-e5",
+      "type": "true_false",
+      "statement": "All the brothers returned to the city with Benjamin.",
+      "answer": true,
+      "explain": "They could have gone home free, but they did not leave him."
+    }
+  ],
+  "reflection": "For whom would you be ready to stand up at your own cost?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A shining cloud",
+  "passageLabel": "Peter on the mountain in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 17,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus takes Peter, James and John up a high mountain. There his face shines like the sun, and two great men of old speak with him. Peter is still making plans when a bright cloud interrupts him.",
+  "exercises": [
+    {
+      "id": "pp-31-05-e1",
+      "type": "fill_gap",
+      "text": "His clothes became white as the ___.",
+      "options": [
+        "sand",
+        "light",
+        "bread"
+      ],
+      "answer": 1,
+      "explain": "For a moment the disciples saw who Jesus really is."
+    },
+    {
+      "id": "pp-31-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Stands for the law"
+        },
+        {
+          "left": "Elijah",
+          "right": "Stands for the prophets"
+        },
+        {
+          "left": "The bright cloud",
+          "right": "God's presence"
+        },
+        {
+          "left": "Peter",
+          "right": "Says that it is good to be here"
+        }
+      ],
+      "explain": "Years later Peter still wrote about what he had seen on that mountain."
+    },
+    {
+      "id": "pp-31-05-e3",
+      "type": "multiple_choice",
+      "prompt": "How did Jesus help the frightened disciples up?",
+      "options": [
+        "He went away",
+        "He touched them and said: do not be afraid",
+        "He gave them water",
+        "He called an angel"
+      ],
+      "answer": 1,
+      "explain": "The shining Lord had a gentle hand."
+    },
+    {
+      "id": "pp-31-05-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They climb the mountain",
+        "Moses and Elijah appear",
+        "The voice comes from the cloud",
+        "Jesus touches them"
+      ],
+      "explain": "They could not stay on the mountain, but the memory went down with them."
+    },
+    {
+      "id": "pp-31-05-e5",
+      "type": "true_false",
+      "statement": "The disciples fell face down when they heard the voice.",
+      "answer": true,
+      "explain": "They were filled with awe and could not look up."
+    }
+  ],
+  "reflection": "Which bright moment with God gives you strength for ordinary days?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

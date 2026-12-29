@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The night of the pale king",
+  "passageLabel": "Daniel at Belshazzar's feast in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 5,
+    "verses": "1-30"
+  },
+  "estMinutes": 4,
+  "summary": "King Belshazzar drinks wine from the holy cups of the temple and praises gods of gold and stone. Suddenly his face turns pale, and his knees knock together. The queen remembers Daniel, who is old by now, and he is called to read what nobody can read.",
+  "exercises": [
+    {
+      "id": "pp-23-05-e1",
+      "type": "fill_gap",
+      "text": "You did not honour the God who holds your ___ in his hand.",
+      "options": [
+        "breath",
+        "cup",
+        "crown"
+      ],
+      "answer": 0,
+      "explain": "Daniel spoke honestly to a powerful man."
+    },
+    {
+      "id": "pp-23-05-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king orders the holy cups",
+        "He is terrified at the sight",
+        "Daniel reads and explains",
+        "Belshazzar is killed in the night"
+      ],
+      "explain": "Another kingdom began that night, as Daniel had said."
+    },
+    {
+      "id": "pp-23-05-e3",
+      "type": "true_false",
+      "statement": "Belshazzar had never heard what happened to Nebuchadnezzar.",
+      "answer": false,
+      "explain": "Daniel told him: you knew all this and still did not humble your heart."
+    },
+    {
+      "id": "pp-23-05-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The holy cups",
+          "right": "Used for a drinking party"
+        },
+        {
+          "left": "The queen",
+          "right": "Remembers Daniel"
+        },
+        {
+          "left": "The lampstand",
+          "right": "Lights up the writing"
+        },
+        {
+          "left": "That same night",
+          "right": "The king loses his life"
+        }
+      ],
+      "explain": "God takes seriously what is holy."
+    },
+    {
+      "id": "pp-23-05-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the king promise to the one who could read the words?",
+      "options": [
+        "Half of his kingdom",
+        "Purple clothes, a gold chain and the third place in the kingdom",
+        "A ship full of spices",
+        "A new temple"
+      ],
+      "answer": 1,
+      "explain": "Daniel told him to keep his gifts."
+    }
+  ],
+  "reflection": "What would you not like to be weighed on God's scales, and what would you change today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The hidden farmer",
+  "passageLabel": "God calls Gideon in the book of Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 6,
+    "verses": "1-24"
+  },
+  "estMinutes": 4,
+  "summary": "For seven years raiders have taken Israel's harvest, and Gideon threshes his wheat in hiding. An angel of the Lord sits down under an oak and tells him that the Lord is with him. Gideon answers with an honest question: if God is with us, why has all this happened?",
+  "exercises": [
+    {
+      "id": "pp-9-01-e1",
+      "type": "true_false",
+      "statement": "Gideon prepared a meal for his visitor under the oak.",
+      "answer": true,
+      "explain": "Fire came out of the rock and consumed the food, and then Gideon knew who had visited him."
+    },
+    {
+      "id": "pp-9-01-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people suffer under Midian",
+        "The angel greets Gideon",
+        "Gideon brings food",
+        "Gideon builds an altar"
+      ],
+      "explain": "Honest questions did not send God away."
+    },
+    {
+      "id": "pp-9-01-e3",
+      "type": "multiple_choice",
+      "prompt": "What did God answer to Gideon's doubts about himself?",
+      "options": [
+        "You are stronger than you think",
+        "Find a better man",
+        "Wait seven more years",
+        "I will be with you"
+      ],
+      "answer": 3,
+      "explain": "God did not argue about Gideon's strength but promised his own nearness."
+    },
+    {
+      "id": "pp-9-01-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The raiders",
+          "right": "Take the harvest"
+        },
+        {
+          "left": "The oak",
+          "right": "Where the angel sits"
+        },
+        {
+          "left": "The meal",
+          "right": "Is burned up by fire"
+        },
+        {
+          "left": "The altar",
+          "right": "Gets a name of peace"
+        }
+      ],
+      "explain": "God came to a man who was hiding and spoke to his courage."
+    },
+    {
+      "id": "pp-9-01-e5",
+      "type": "fill_gap",
+      "text": "Go in this ___ of yours and save Israel.",
+      "options": [
+        "sadness",
+        "strength",
+        "robe"
+      ],
+      "answer": 1,
+      "explain": "God saw a rescuer where Gideon saw only a frightened man."
+    }
+  ],
+  "reflection": "What question would you ask God if he sat down beside you today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "We cannot keep silent",
+  "passageLabel": "Peter before the council in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 4,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "Because of the healed man Peter and John are arrested and spend a night in prison. The next day they stand before the same powerful men who had judged Jesus. This time Peter does not say that he does not know him.",
+  "exercises": [
+    {
+      "id": "pp-31-13-e1",
+      "type": "multiple_choice",
+      "prompt": "What surprised the council about Peter and John?",
+      "options": [
+        "They were ordinary men without schooling",
+        "They were very old",
+        "They were rich",
+        "They spoke Latin"
+      ],
+      "answer": 0,
+      "explain": "People noticed that they had been with Jesus."
+    },
+    {
+      "id": "pp-31-13-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The apostles are arrested",
+        "Peter answers the council",
+        "They are threatened",
+        "They are released"
+      ],
+      "explain": "We cannot help speaking of what we have seen and heard, they said."
+    },
+    {
+      "id": "pp-31-13-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The council",
+          "right": "Forbids them to speak of Jesus"
+        },
+        {
+          "left": "Peter",
+          "right": "Speaks openly, filled with the Spirit"
+        },
+        {
+          "left": "The healed man",
+          "right": "Stands as living proof"
+        },
+        {
+          "left": "The people",
+          "right": "Praise God for the healing"
+        }
+      ],
+      "explain": "They could not deny what everybody had seen."
+    },
+    {
+      "id": "pp-31-13-e4",
+      "type": "true_false",
+      "statement": "The council found a good reason to punish the healing.",
+      "answer": false,
+      "explain": "The healed man was standing there, and they had nothing to say against it."
+    },
+    {
+      "id": "pp-31-13-e5",
+      "type": "fill_gap",
+      "text": "The stone that the builders rejected has become the ___.",
+      "options": [
+        "cornerstone",
+        "doorstep",
+        "dust"
+      ],
+      "answer": 0,
+      "explain": "With these words from a psalm Peter spoke about Jesus."
+    }
+  ],
+  "reflection": "What have you experienced with God that you cannot keep to yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

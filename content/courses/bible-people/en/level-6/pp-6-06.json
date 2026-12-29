@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "They did not know him",
+  "passageLabel": "Joseph's brothers come for grain in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 42,
+    "verses": "1-24"
+  },
+  "estMinutes": 4,
+  "summary": "Hunger brings the brothers to Egypt, and they bow to the ground before the governor without knowing who he is. Joseph remembers his dreams, speaks harshly to them and tests them. When they talk about their old guilt, he turns away and weeps.",
+  "exercises": [
+    {
+      "id": "pp-6-06-e1",
+      "type": "true_false",
+      "statement": "The brothers felt no guilt about Joseph after so many years.",
+      "answer": false,
+      "explain": "They said that this trouble came because they had not listened to his cry."
+    },
+    {
+      "id": "pp-6-06-e2",
+      "type": "fill_gap",
+      "text": "Joseph spoke to them through an ___, so they did not know that he understood.",
+      "options": [
+        "angel",
+        "officer",
+        "interpreter"
+      ],
+      "answer": 2,
+      "explain": "He heard every word of their regret."
+    },
+    {
+      "id": "pp-6-06-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob sends ten sons for grain",
+        "They bow before the governor",
+        "He accuses them of spying",
+        "He keeps one of them"
+      ],
+      "explain": "Forgiveness was already growing in Joseph, but trust needed time."
+    },
+    {
+      "id": "pp-6-06-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The bowed brothers",
+          "right": "Joseph's dream comes true"
+        },
+        {
+          "left": "The harsh words",
+          "right": "A test"
+        },
+        {
+          "left": "The hidden tears",
+          "right": "Joseph still loves them"
+        },
+        {
+          "left": "The brothers' fear",
+          "right": "Old guilt wakes up"
+        }
+      ],
+      "explain": "Joseph wanted to know whether their hearts had changed."
+    },
+    {
+      "id": "pp-6-06-e5",
+      "type": "multiple_choice",
+      "prompt": "Which brother did Joseph keep in Egypt?",
+      "options": [
+        "Reuben",
+        "Judah",
+        "Levi",
+        "Simeon"
+      ],
+      "answer": 3,
+      "explain": "He was to stay until they came back with the youngest."
+    }
+  ],
+  "reflection": "What old guilt or old hurt still speaks up in you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

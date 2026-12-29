@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "He strengthened his hand in God",
+  "passageLabel": "Jonathan visits David in the wilderness in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 23,
+    "verses": "15-18"
+  },
+  "estMinutes": 4,
+  "summary": "David is hiding in the woods, because Saul is still hunting for him. Jonathan leaves the comfort of the palace and goes to find him. He brings no weapons and no army, but he gives his friend new courage in God.",
+  "exercises": [
+    {
+      "id": "pp-14-05-e1",
+      "type": "true_false",
+      "statement": "Jonathan stayed with David and never went home again.",
+      "answer": false,
+      "explain": "After their covenant he returned to his house."
+    },
+    {
+      "id": "pp-14-05-e2",
+      "type": "fill_gap",
+      "text": "Do not be afraid, my father's ___ will not find you.",
+      "options": [
+        "dog",
+        "letter",
+        "hand"
+      ],
+      "answer": 2,
+      "explain": "His words turned David's eyes from Saul to God."
+    },
+    {
+      "id": "pp-14-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David learns that Saul is hunting him",
+        "Jonathan goes to the woods",
+        "He speaks of David's future",
+        "The two part"
+      ],
+      "explain": "The Bible tells of no later meeting, but David never forgot this friend."
+    },
+    {
+      "id": "pp-14-05-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David",
+          "right": "Hides in the woods"
+        },
+        {
+          "left": "Jonathan",
+          "right": "Comes to encourage him"
+        },
+        {
+          "left": "Saul",
+          "right": "Hunts his own servant"
+        },
+        {
+          "left": "The covenant",
+          "right": "Is renewed before the Lord"
+        }
+      ],
+      "explain": "Encouragement is one of the greatest gifts of friendship."
+    },
+    {
+      "id": "pp-14-05-e5",
+      "type": "multiple_choice",
+      "prompt": "What place did Jonathan hope to have beside King David?",
+      "options": [
+        "The throne itself",
+        "No place at all",
+        "A place among the singers",
+        "The second place"
+      ],
+      "answer": 3,
+      "explain": "Jonathan gave up the crown without bitterness."
+    }
+  ],
+  "reflection": "Who needs you to come and strengthen their trust in God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

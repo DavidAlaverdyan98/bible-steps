@@ -1,0 +1,94 @@
+{
+  "id": "pp-1-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 1,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A promise at the closed gate",
+  "passageLabel": "Adam and Eve leave the garden in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 3,
+    "verses": "14-24"
+  },
+  "estMinutes": 4,
+  "summary": "God speaks to the serpent, to the woman and to the man about what their choice has brought: struggle, pain and hard work. Yet there is hope in these words, because a child of the woman will crush the serpent's head. God himself makes clothes of skin for Adam and Eve before they leave Eden.",
+  "exercises": [
+    {
+      "id": "pp-1-03-e1",
+      "type": "true_false",
+      "statement": "God told the serpent that it would win in the end.",
+      "answer": false,
+      "explain": "He said that its head would be crushed."
+    },
+    {
+      "id": "pp-1-03-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The serpent hears its sentence",
+        "The man hears about thorns and sweat",
+        "He gives his wife the name Eve",
+        "The way to the tree of life is guarded"
+      ],
+      "explain": "They lost the garden, but God did not leave them."
+    },
+    {
+      "id": "pp-1-03-e3",
+      "type": "multiple_choice",
+      "prompt": "What does the name Eve have to do with?",
+      "options": [
+        "Life",
+        "A garden",
+        "A river",
+        "Sorrow"
+      ],
+      "answer": 0,
+      "explain": "Adam gave her this name just after hearing about death."
+    },
+    {
+      "id": "pp-1-03-e4",
+      "type": "fill_gap",
+      "text": "God placed cherubim and a ___ sword on the way to the tree of life.",
+      "options": [
+        "golden",
+        "broken",
+        "flaming"
+      ],
+      "answer": 2,
+      "explain": "The way was closed, but it had not been destroyed."
+    },
+    {
+      "id": "pp-1-03-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Thorns",
+          "right": "The ground becomes hard to work"
+        },
+        {
+          "left": "Clothes of skin",
+          "right": "God still cares"
+        },
+        {
+          "left": "The child of the woman",
+          "right": "Hope for the future"
+        },
+        {
+          "left": "The guarded way",
+          "right": "They cannot go back"
+        }
+      ],
+      "explain": "Many Christians hear the first promise of a Saviour in this chapter."
+    }
+  ],
+  "reflection": "Where have you seen God's care even when you were living with the results of a mistake?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Many Christians read the words about the woman's child as the first promise of Christ. Others read them more generally. The lesson says \"many Christians\"."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "More than a prophet",
+  "passageLabel": "Jesus speaks about John in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 11,
+    "verses": "7-15"
+  },
+  "estMinutes": 4,
+  "summary": "John's messengers have hardly left when Jesus begins to praise him before the crowd. He asks them what they went out to the desert to see. John is no soft man in fine clothes but the messenger who prepares the way.",
+  "exercises": [
+    {
+      "id": "pp-28-08-e1",
+      "type": "fill_gap",
+      "text": "Did you go out to see a ___ shaken by the wind? asked Jesus.",
+      "options": [
+        "bird",
+        "reed",
+        "lamp"
+      ],
+      "answer": 1,
+      "explain": "John did not bend with every wind."
+    },
+    {
+      "id": "pp-28-08-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The reed",
+          "right": "What John was not"
+        },
+        {
+          "left": "Soft clothes",
+          "right": "Worn in kings' houses"
+        },
+        {
+          "left": "The messenger",
+          "right": "Prepares the way"
+        },
+        {
+          "left": "Elijah",
+          "right": "The prophet John is compared to"
+        }
+      ],
+      "explain": "Jesus saw John's whole life and not only his moment of doubt."
+    },
+    {
+      "id": "pp-28-08-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John's disciples leave",
+        "Jesus asks the crowd",
+        "He calls John more than a prophet",
+        "He invites those with ears to listen"
+      ],
+      "explain": "To be remembered like this by Jesus is worth more than fame."
+    },
+    {
+      "id": "pp-28-08-e4",
+      "type": "true_false",
+      "statement": "Jesus praised John after John's disciples had gone away.",
+      "answer": true,
+      "explain": "He spoke well of someone who was not there to hear it."
+    },
+    {
+      "id": "pp-28-08-e5",
+      "type": "multiple_choice",
+      "prompt": "Whom does Jesus call greater than John?",
+      "options": [
+        "The least in the kingdom of heaven",
+        "The king in the palace",
+        "The richest merchant",
+        "The oldest priest"
+      ],
+      "answer": 0,
+      "explain": "What Jesus gives is greater than all human greatness."
+    }
+  ],
+  "reflection": "What good thing could you say about someone who is not present?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

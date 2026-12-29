@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "The view from Mount Nebo",
+  "passageLabel": "The death of Moses in Deuteronomy",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 34,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Moses climbs Mount Nebo, and the Lord shows him the whole promised land from there. He sees it with his own eyes, but he will not cross over. Moses dies there as the servant of the Lord, and no one knows where his grave is.",
+  "exercises": [
+    {
+      "id": "pp-7-19-e1",
+      "type": "multiple_choice",
+      "prompt": "Who took over from Moses?",
+      "options": [
+        "Aaron",
+        "Joshua, son of Nun",
+        "Caleb",
+        "Samuel"
+      ],
+      "answer": 1,
+      "explain": "Moses had laid his hands on him, and he was full of wisdom."
+    },
+    {
+      "id": "pp-7-19-e2",
+      "type": "true_false",
+      "statement": "Moses was weak and almost blind when he died.",
+      "answer": false,
+      "explain": "His eyes were not dim, and his strength had not left him."
+    },
+    {
+      "id": "pp-7-19-e3",
+      "type": "fill_gap",
+      "text": "Israel never again had a prophet like Moses, whom the Lord knew ___ to face.",
+      "options": [
+        "hand",
+        "face",
+        "door"
+      ],
+      "answer": 1,
+      "explain": "This is what the book remembers about him above all."
+    },
+    {
+      "id": "pp-7-19-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mount Nebo",
+          "right": "Where Moses looks out"
+        },
+        {
+          "left": "The promised land",
+          "right": "Seen but not entered"
+        },
+        {
+          "left": "The thirty days",
+          "right": "The people weep"
+        },
+        {
+          "left": "The unknown grave",
+          "right": "God alone knows it"
+        }
+      ],
+      "explain": "His work went on in the hands of another."
+    },
+    {
+      "id": "pp-7-19-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses climbs the mountain",
+        "God shows him the land",
+        "Moses dies in Moab",
+        "Joshua leads the people"
+      ],
+      "explain": "Centuries later Moses did stand in that land, on a mountain beside Jesus."
+    }
+  ],
+  "reflection": "What good work are you doing whose end you may not see yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

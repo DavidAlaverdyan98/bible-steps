@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Afraid of tomorrow",
+  "passageLabel": "Jacob prepares to meet Esau in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 32,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob hears that Esau is coming with four hundred men, and he is terrified. He divides his family into two camps, sends rich gifts ahead and prays. In his prayer he admits that he does not deserve all the kindness God has shown him.",
+  "exercises": [
+    {
+      "id": "pp-5-06-e1",
+      "type": "multiple_choice",
+      "prompt": "With what had Jacob once crossed the Jordan?",
+      "options": [
+        "A bag of gold",
+        "Only his staff",
+        "A herd of camels",
+        "Two camps"
+      ],
+      "answer": 1,
+      "explain": "Now he saw how much God had given him."
+    },
+    {
+      "id": "pp-5-06-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob sends messengers to Esau",
+        "He hears of the many men",
+        "He prays to God",
+        "He sends herds as gifts"
+      ],
+      "explain": "Fear did not stop Jacob from going forward."
+    },
+    {
+      "id": "pp-5-06-e3",
+      "type": "fill_gap",
+      "text": "I am not ___ of all your faithful love, he prayed.",
+      "options": [
+        "worthy",
+        "tired",
+        "afraid"
+      ],
+      "answer": 0,
+      "explain": "The proud young man had become humble."
+    },
+    {
+      "id": "pp-5-06-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The messengers",
+          "right": "Bring frightening news"
+        },
+        {
+          "left": "The two camps",
+          "right": "A plan in case of attack"
+        },
+        {
+          "left": "The gifts",
+          "right": "Should soften Esau"
+        },
+        {
+          "left": "The prayer",
+          "right": "Jacob's true help"
+        }
+      ],
+      "explain": "Jacob planned like a man who is afraid and prayed like a man who trusts."
+    },
+    {
+      "id": "pp-5-06-e5",
+      "type": "true_false",
+      "statement": "In his prayer Jacob reminded God of his promises.",
+      "answer": true,
+      "explain": "He said: you told me to return, and you said that you would do me good."
+    }
+  ],
+  "reflection": "Which fear about tomorrow could you turn into a prayer tonight?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

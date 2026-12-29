@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "A meeting by the river",
+  "passageLabel": "Paul meets Lydia in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 16,
+    "verses": "11-15"
+  },
+  "estMinutes": 4,
+  "summary": "After a dream about a man asking for help, Paul crosses the sea to Europe for the first time. In Philippi there seems to be no synagogue, but outside the gate some women are praying by the river. One of them is a businesswoman who listens with all her heart.",
+  "exercises": [
+    {
+      "id": "pp-36-07-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did Paul go on the Sabbath in Philippi?",
+      "options": [
+        "To the harbour tax office",
+        "To the governor's palace",
+        "To the theatre",
+        "To the river outside the gate"
+      ],
+      "answer": 3,
+      "explain": "He sat down and simply began to talk with the women there."
+    },
+    {
+      "id": "pp-36-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul sails to Macedonia",
+        "He looks for a place of prayer",
+        "Lydia listens to him",
+        "Lydia opens her house"
+      ],
+      "explain": "Great things often begin at a quiet riverbank."
+    },
+    {
+      "id": "pp-36-07-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The river",
+          "right": "The place of prayer"
+        },
+        {
+          "left": "Lydia",
+          "right": "Listens and believes"
+        },
+        {
+          "left": "Her household",
+          "right": "Is baptised with her"
+        },
+        {
+          "left": "Philippi",
+          "right": "A Roman city in Macedonia"
+        }
+      ],
+      "explain": "The church in Europe began with a small group of praying women."
+    },
+    {
+      "id": "pp-36-07-e4",
+      "type": "fill_gap",
+      "text": "If you consider me faithful to the Lord, come and ___ at my house, said Lydia.",
+      "options": [
+        "stay",
+        "trade",
+        "sing"
+      ],
+      "answer": 0,
+      "explain": "Her open door became a home for the first believers there."
+    },
+    {
+      "id": "pp-36-07-e5",
+      "type": "true_false",
+      "statement": "Lydia came from the city of Thyatira and already honoured God.",
+      "answer": true,
+      "explain": "God had prepared her before Paul arrived."
+    }
+  ],
+  "reflection": "Whom could you welcome into your home so that faith can grow there?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

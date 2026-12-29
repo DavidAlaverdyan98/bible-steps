@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "One man will not bow",
+  "passageLabel": "Haman's anger in the book of Esther",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 3,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "The king gives Haman the highest place in the kingdom, and all the servants bow before him. Mordecai does not bow. Haman's pride is so hurt that he wants to destroy not only this one man but the whole Jewish people.",
+  "exercises": [
+    {
+      "id": "pp-25-03-e1",
+      "type": "fill_gap",
+      "text": "The king took off his ___ and gave it to Haman.",
+      "options": [
+        "sword",
+        "crown",
+        "ring"
+      ],
+      "answer": 2,
+      "explain": "With it Haman could sign whatever he liked."
+    },
+    {
+      "id": "pp-25-03-e2",
+      "type": "true_false",
+      "statement": "The other servants spoke to Mordecai day after day about his refusal.",
+      "answer": true,
+      "explain": "He had told them that he was a Jew, and he did not give in."
+    },
+    {
+      "id": "pp-25-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Haman is raised to power",
+        "Mordecai refuses to bow",
+        "Haman talks to the king",
+        "Riders carry the letters into all lands"
+      ],
+      "explain": "The king and Haman sat down to drink, but the city of Susa was troubled."
+    },
+    {
+      "id": "pp-25-03-e4",
+      "type": "multiple_choice",
+      "prompt": "How did Haman choose the day for his plan?",
+      "options": [
+        "By casting lots",
+        "By a race",
+        "By reading the stars with Daniel",
+        "By asking the queen"
+      ],
+      "answer": 0,
+      "explain": "The lot was called pur, and we will hear that word again."
+    },
+    {
+      "id": "pp-25-03-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Haman",
+          "right": "Is filled with rage"
+        },
+        {
+          "left": "Mordecai",
+          "right": "Stays standing"
+        },
+        {
+          "left": "The silver",
+          "right": "Haman offers it to the king"
+        },
+        {
+          "left": "The letters",
+          "right": "Carry the terrible order"
+        }
+      ],
+      "explain": "Hatred often begins with wounded pride."
+    }
+  ],
+  "reflection": "How do you react when someone does not give you the respect you expect?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

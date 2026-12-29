@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Two against an army",
+  "passageLabel": "Jonathan climbs to the enemy camp in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 14,
+    "verses": "1-23"
+  },
+  "estMinutes": 4,
+  "summary": "Saul's army is small and afraid, and it sits still under a tree. Jonathan, the king's son, takes only the young man who carries his weapons and climbs up steep rocks to the enemy post. He believes that God can save with many people or with few.",
+  "exercises": [
+    {
+      "id": "pp-14-01-e1",
+      "type": "true_false",
+      "statement": "Jonathan told his father about the plan before he left.",
+      "answer": false,
+      "explain": "Nobody in the camp knew that he had gone."
+    },
+    {
+      "id": "pp-14-01-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jonathan shares his idea",
+        "The two show themselves to the enemy",
+        "They climb on hands and feet",
+        "The enemy camp falls into confusion"
+      ],
+      "explain": "That day the Lord saved Israel, says the Bible."
+    },
+    {
+      "id": "pp-14-01-e3",
+      "type": "multiple_choice",
+      "prompt": "Which words of the enemy were the sign for Jonathan to climb?",
+      "options": [
+        "Wait until we come down",
+        "Go back home",
+        "Who are you",
+        "Come up to us"
+      ],
+      "answer": 3,
+      "explain": "He was ready to stay or to go, as God would show him."
+    },
+    {
+      "id": "pp-14-01-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Saul",
+          "right": "Waits under the tree"
+        },
+        {
+          "left": "Jonathan",
+          "right": "Climbs the rocks"
+        },
+        {
+          "left": "The armour bearer",
+          "right": "Goes with him"
+        },
+        {
+          "left": "The earth",
+          "right": "Trembles"
+        }
+      ],
+      "explain": "God used two willing people while hundreds were waiting."
+    },
+    {
+      "id": "pp-14-01-e5",
+      "type": "fill_gap",
+      "text": "I am with you ___ and soul, answered his companion.",
+      "options": [
+        "hand",
+        "tent",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "Courage grows when somebody says: I am coming with you."
+    }
+  ],
+  "reflection": "What small step of faith could you take with one good friend?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

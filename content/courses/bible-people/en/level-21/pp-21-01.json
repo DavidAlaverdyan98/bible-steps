@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "I am too young",
+  "passageLabel": "Jeremiah's calling in the book of Jeremiah",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 1,
+    "verses": "4-19"
+  },
+  "estMinutes": 4,
+  "summary": "God tells Jeremiah that he has chosen him to speak to the nations. Jeremiah answers that he does not know how to speak and is far too young. God does not accept this excuse, but he promises his presence and puts his own words into Jeremiah's mouth.",
+  "exercises": [
+    {
+      "id": "pp-21-01-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Jeremiah see in the first picture that God showed him?",
+      "options": [
+        "An empty boat",
+        "A golden crown",
+        "A branch of an almond tree",
+        "A sleeping lion"
+      ],
+      "answer": 2,
+      "explain": "The almond is the first tree to wake in spring, and God is awake to keep his word."
+    },
+    {
+      "id": "pp-21-01-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God says that he has chosen him",
+        "Jeremiah says he is too young",
+        "God gives him his words",
+        "Jeremiah sees a boiling pot"
+      ],
+      "explain": "God does not look for perfect speakers but for willing people."
+    },
+    {
+      "id": "pp-21-01-e3",
+      "type": "fill_gap",
+      "text": "Before I formed you in the womb, I ___ you.",
+      "options": [
+        "knew",
+        "feared",
+        "sold"
+      ],
+      "answer": 0,
+      "explain": "Jeremiah's life had been in God's thoughts from the very beginning."
+    },
+    {
+      "id": "pp-21-01-e4",
+      "type": "match_pairs",
+      "prompt": "Match the picture with its meaning.",
+      "pairs": [
+        {
+          "left": "The almond branch",
+          "right": "God watches over his word"
+        },
+        {
+          "left": "The boiling pot",
+          "right": "Trouble comes from the north"
+        },
+        {
+          "left": "The iron pillar",
+          "right": "Jeremiah will stand firm"
+        },
+        {
+          "left": "Planting and building",
+          "right": "There will be new life"
+        }
+      ],
+      "explain": "The task was hard, but God showed him from the start that he would not stand alone."
+    },
+    {
+      "id": "pp-21-01-e5",
+      "type": "true_false",
+      "statement": "God said that Jeremiah should be a prophet for nations and not only for his own town.",
+      "answer": true,
+      "explain": "The shy young man was given a very wide task."
+    }
+  ],
+  "reflection": "Which excuse do you use when God asks something of you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

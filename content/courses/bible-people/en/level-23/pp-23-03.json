@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The statue and the small stone",
+  "passageLabel": "Daniel explains the dream in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 2,
+    "verses": "31-49"
+  },
+  "estMinutes": 4,
+  "summary": "The king saw a huge statue with a golden head, a silver chest, a bronze belly and legs of iron. A stone that no human hand had cut hit the feet, and the whole statue turned to dust. Daniel explains that kingdoms come and go, but God will set up one that never ends.",
+  "exercises": [
+    {
+      "id": "pp-23-03-e1",
+      "type": "multiple_choice",
+      "prompt": "Who is the golden head, as Daniel explains?",
+      "options": [
+        "The king of Egypt",
+        "Nebuchadnezzar",
+        "The high priest",
+        "Daniel"
+      ],
+      "answer": 1,
+      "explain": "Daniel told the king that his power was a gift from heaven."
+    },
+    {
+      "id": "pp-23-03-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king hears his own dream",
+        "Daniel explains the metals",
+        "The king bows down",
+        "Daniel receives a high office"
+      ],
+      "explain": "What looks great can fall, and what looks small may fill the earth."
+    },
+    {
+      "id": "pp-23-03-e3",
+      "type": "fill_gap",
+      "text": "The stone was cut out without human ___.",
+      "options": [
+        "hands",
+        "eyes",
+        "words"
+      ],
+      "answer": 0,
+      "explain": "God's kingdom is not built by human strength."
+    },
+    {
+      "id": "pp-23-03-e4",
+      "type": "true_false",
+      "statement": "Daniel kept all the honour for himself and forgot his friends.",
+      "answer": false,
+      "explain": "He asked the king to give them positions too."
+    },
+    {
+      "id": "pp-23-03-e5",
+      "type": "match_pairs",
+      "prompt": "Match the part of the statue with its material.",
+      "pairs": [
+        {
+          "left": "The head",
+          "right": "Gold"
+        },
+        {
+          "left": "The chest and arms",
+          "right": "Silver"
+        },
+        {
+          "left": "The belly",
+          "right": "Bronze"
+        },
+        {
+          "left": "The legs",
+          "right": "Iron"
+        }
+      ],
+      "explain": "All of it looked strong, but it stood on weak feet."
+    }
+  ],
+  "reflection": "What in your life is built on something that will last?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

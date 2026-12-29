@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A little boy at the holy place",
+  "passageLabel": "Hannah brings Samuel to Eli in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 1,
+    "verses": "21-28"
+  },
+  "estMinutes": 4,
+  "summary": "Hannah keeps Samuel at home until he is weaned. Then she takes him to the house of the Lord, together with gifts, and stands again before Eli. She gives back to God the child she asked him for, and she does it without bitterness.",
+  "exercises": [
+    {
+      "id": "pp-12-02-e1",
+      "type": "true_false",
+      "statement": "Elkanah was against Hannah's plan and would not allow it.",
+      "answer": false,
+      "explain": "He told her to do what seemed best to her."
+    },
+    {
+      "id": "pp-12-02-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hannah nurses her son",
+        "She takes him to the house of the Lord",
+        "She speaks to Eli",
+        "They worship the Lord there"
+      ],
+      "explain": "She had promised in her pain, and she kept the promise in her joy."
+    },
+    {
+      "id": "pp-12-02-e3",
+      "type": "multiple_choice",
+      "prompt": "How long was Samuel to belong to the Lord?",
+      "options": [
+        "Until he was twelve",
+        "Until Eli died",
+        "As long as he lived",
+        "For one year"
+      ],
+      "answer": 2,
+      "explain": "Hannah gave her son for his whole life."
+    },
+    {
+      "id": "pp-12-02-e4",
+      "type": "fill_gap",
+      "text": "Eli heard: I am the ___ who stood here beside you praying.",
+      "options": [
+        "widow",
+        "woman",
+        "servant"
+      ],
+      "answer": 1,
+      "explain": "Hannah wanted the old priest to know how God had answered."
+    },
+    {
+      "id": "pp-12-02-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The small child",
+          "right": "God's gift to Hannah"
+        },
+        {
+          "left": "The journey",
+          "right": "Hannah keeps her word"
+        },
+        {
+          "left": "Eli",
+          "right": "Learns that the prayer was heard"
+        },
+        {
+          "left": "The worship",
+          "right": "Ends the scene"
+        }
+      ],
+      "explain": "Giving the child away did not mean loving him less."
+    }
+  ],
+  "reflection": "What has God given you that you could use for him?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

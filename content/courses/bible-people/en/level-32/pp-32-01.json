@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Nets left behind",
+  "passageLabel": "John is called at the lake in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 1,
+    "verses": "16-20"
+  },
+  "estMinutes": 4,
+  "summary": "John is sitting in the boat with his brother James and mending nets. Jesus walks along the shore of Galilee and calls them. They leave their father Zebedee with the hired men and go with him.",
+  "exercises": [
+    {
+      "id": "pp-32-01-e1",
+      "type": "multiple_choice",
+      "prompt": "What were John and James doing when Jesus called them?",
+      "options": [
+        "Eating",
+        "Sleeping",
+        "Selling fish",
+        "Mending their nets"
+      ],
+      "answer": 3,
+      "explain": "Jesus often calls people in the middle of their work."
+    },
+    {
+      "id": "pp-32-01-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Zebedee",
+          "right": "The father who stays in the boat"
+        },
+        {
+          "left": "James",
+          "right": "John's brother"
+        },
+        {
+          "left": "Simon and Andrew",
+          "right": "Called just before"
+        },
+        {
+          "left": "The hired men",
+          "right": "Go on with the work"
+        }
+      ],
+      "explain": "John was perhaps still very young, and this day decided his life."
+    },
+    {
+      "id": "pp-32-01-e3",
+      "type": "fill_gap",
+      "text": "He called them, and at ___ they followed him.",
+      "options": [
+        "once",
+        "night",
+        "last"
+      ],
+      "answer": 0,
+      "explain": "John did not ask for time to think it over."
+    },
+    {
+      "id": "pp-32-01-e4",
+      "type": "true_false",
+      "statement": "John was a poor man without a family business.",
+      "answer": false,
+      "explain": "His father had a boat and even hired workers."
+    },
+    {
+      "id": "pp-32-01-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus walks by the lake",
+        "He calls Simon and Andrew",
+        "He sees the sons of Zebedee",
+        "John leaves the boat"
+      ],
+      "explain": "At the end of his long life John still wrote about the one who had called him."
+    }
+  ],
+  "reflection": "What did you have to leave in order to begin something important?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

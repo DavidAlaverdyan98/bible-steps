@@ -1,0 +1,94 @@
+{
+  "id": "pp-31-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Rock and stumbling block",
+  "passageLabel": "Peter's confession in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 16,
+    "verses": "13-23"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus asks his disciples who he is, and Peter answers with a great confession. Jesus calls him blessed and speaks of the church that he will build. A moment later Peter tries to keep Jesus from the way of suffering, and he hears very sharp words.",
+  "exercises": [
+    {
+      "id": "pp-31-04-e1",
+      "type": "true_false",
+      "statement": "Jesus said that his Father in heaven had shown this to Peter.",
+      "answer": true,
+      "explain": "True faith is a gift and not only clever thinking."
+    },
+    {
+      "id": "pp-31-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus asks who he is",
+        "Peter answers",
+        "Jesus speaks of his suffering",
+        "Peter takes him aside and objects"
+      ],
+      "explain": "Jesus did not take back his call when Peter made a mistake."
+    },
+    {
+      "id": "pp-31-04-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "You are the Christ",
+          "right": "Peter's confession"
+        },
+        {
+          "left": "The rock",
+          "right": "The new meaning of his name"
+        },
+        {
+          "left": "The keys",
+          "right": "Trust and responsibility"
+        },
+        {
+          "left": "Get behind me",
+          "right": "Jesus corrects him"
+        }
+      ],
+      "explain": "In a few minutes Peter was very right and very wrong."
+    },
+    {
+      "id": "pp-31-04-e4",
+      "type": "multiple_choice",
+      "prompt": "Whom did some people think that Jesus was?",
+      "options": [
+        "A Roman",
+        "The king of Egypt",
+        "Elijah or one of the prophets",
+        "A soldier of Herod"
+      ],
+      "answer": 2,
+      "explain": "People had high opinions of Jesus, but they were still too low."
+    },
+    {
+      "id": "pp-31-04-e5",
+      "type": "fill_gap",
+      "text": "I will give you the ___ of the kingdom of heaven.",
+      "options": [
+        "maps",
+        "songs",
+        "keys"
+      ],
+      "answer": 2,
+      "explain": "Jesus gave Peter a great responsibility."
+    }
+  ],
+  "reflection": "Who is Jesus for you, in your own words?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches understand the words about the rock and the keys differently. The lesson does not take a side."
+  }
+}

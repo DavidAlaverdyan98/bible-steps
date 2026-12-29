@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A visit that took courage",
+  "passageLabel": "Ananias goes to Saul in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 9,
+    "verses": "10-22"
+  },
+  "estMinutes": 4,
+  "summary": "In Damascus lives a disciple named Ananias. The Lord sends him to the very man of whom all believers are afraid. Ananias tells God about his worries, but he goes, and Saul receives his sight, his baptism and his first friend.",
+  "exercises": [
+    {
+      "id": "pp-36-03-e1",
+      "type": "fill_gap",
+      "text": "He is a chosen ___ for me, said the Lord about Saul.",
+      "options": [
+        "instrument",
+        "enemy",
+        "king"
+      ],
+      "answer": 0,
+      "explain": "God saw in the persecutor the future messenger."
+    },
+    {
+      "id": "pp-36-03-e2",
+      "type": "true_false",
+      "statement": "The Lord told Ananias that Saul was praying.",
+      "answer": true,
+      "explain": "The feared man was on his knees."
+    },
+    {
+      "id": "pp-36-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Lord speaks to Ananias",
+        "Ananias goes to the house",
+        "Saul can see again",
+        "Saul is baptised"
+      ],
+      "explain": "Sometimes God uses an unknown person to open a great door."
+    },
+    {
+      "id": "pp-36-03-e4",
+      "type": "multiple_choice",
+      "prompt": "What fell from Saul's eyes?",
+      "options": [
+        "A bandage",
+        "Two coins",
+        "Dust and sand",
+        "Something like scales"
+      ],
+      "answer": 3,
+      "explain": "At once he could see again."
+    },
+    {
+      "id": "pp-36-03-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Straight Street",
+          "right": "Where Saul is staying"
+        },
+        {
+          "left": "Judas of Damascus",
+          "right": "Owns the house"
+        },
+        {
+          "left": "Ananias",
+          "right": "Lays his hands on Saul"
+        },
+        {
+          "left": "The food",
+          "right": "Gives Saul new strength"
+        }
+      ],
+      "explain": "Without the brave step of Ananias we might never have heard of Paul."
+    }
+  ],
+  "reflection": "Is there someone who frightens you, but to whom God may be sending you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

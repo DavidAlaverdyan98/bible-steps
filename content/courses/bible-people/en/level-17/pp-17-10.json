@@ -1,0 +1,94 @@
+{
+  "id": "pp-17-10",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 10,
+  "version": 1,
+  "status": "draft",
+  "title": "A person like us",
+  "passageLabel": "Elijah in the Letter of James",
+  "passageRef": {
+    "book": "JAS",
+    "chapter": 5,
+    "verses": "13-18"
+  },
+  "estMinutes": 4,
+  "summary": "Long after Elijah, James writes to Christians about prayer. He tells the suffering to pray, the happy to sing and the sick to call the elders. Then he gives an example: Elijah, who was a human being just like us, and whose prayer reached heaven.",
+  "exercises": [
+    {
+      "id": "pp-17-10-e1",
+      "type": "multiple_choice",
+      "prompt": "What does James want believers to tell each other?",
+      "options": [
+        "Their family trees",
+        "Their dreams",
+        "Their prices",
+        "Their sins"
+      ],
+      "answer": 3,
+      "explain": "Honest words and shared prayer bring healing."
+    },
+    {
+      "id": "pp-17-10-e2",
+      "type": "match_pairs",
+      "prompt": "Match the situation with what James advises.",
+      "pairs": [
+        {
+          "left": "Someone suffers",
+          "right": "Pray"
+        },
+        {
+          "left": "Someone is happy",
+          "right": "Sing praise"
+        },
+        {
+          "left": "Someone is ill",
+          "right": "Call the elders"
+        },
+        {
+          "left": "Someone has sinned",
+          "right": "Confess and be forgiven"
+        }
+      ],
+      "explain": "For every situation in life there is a way to turn to God."
+    },
+    {
+      "id": "pp-17-10-e3",
+      "type": "true_false",
+      "statement": "James says that only prophets should pray for others.",
+      "answer": false,
+      "explain": "He asks all believers to pray for one another."
+    },
+    {
+      "id": "pp-17-10-e4",
+      "type": "fill_gap",
+      "text": "The prayer of a ___ person is powerful.",
+      "options": [
+        "righteous",
+        "rich",
+        "famous"
+      ],
+      "answer": 0,
+      "explain": "The power is God's, and he likes to work through prayer."
+    },
+    {
+      "id": "pp-17-10-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "James speaks to those who suffer",
+        "He speaks to the sick",
+        "He asks people to pray for one another",
+        "He tells about Elijah and the rain"
+      ],
+      "explain": "Elijah was afraid, tired and sad at times, and still God heard him."
+    }
+  ],
+  "reflection": "What would you pray for if you believed that your prayer counts as much as Elijah's?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches understand the anointing of the sick in different ways. The lesson only repeats what James says."
+  }
+}

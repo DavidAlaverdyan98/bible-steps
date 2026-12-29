@@ -1,0 +1,93 @@
+{
+  "id": "pp-30-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 30,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The road to his fathers' town",
+  "passageLabel": "Joseph travels to Bethlehem in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "The emperor in Rome wants to count all the people of his empire. Joseph belongs to the family of David, and so he must go from Nazareth to Bethlehem. He takes Mary with him, although her child is due very soon.",
+  "exercises": [
+    {
+      "id": "pp-30-02-e1",
+      "type": "true_false",
+      "statement": "Joseph went to Bethlehem because of his family line.",
+      "answer": true,
+      "explain": "An order from Rome brought him to the town that the prophets had named."
+    },
+    {
+      "id": "pp-30-02-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joseph",
+          "right": "Cares for his family on the way"
+        },
+        {
+          "left": "The town of David",
+          "right": "Bethlehem"
+        },
+        {
+          "left": "The counting",
+          "right": "Ordered by the emperor"
+        },
+        {
+          "left": "The first child",
+          "right": "Is wrapped in cloths"
+        }
+      ],
+      "explain": "Joseph could offer little, but he was there."
+    },
+    {
+      "id": "pp-30-02-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The order comes from Rome",
+        "Joseph leaves Nazareth",
+        "They reach Bethlehem",
+        "The child is born"
+      ],
+      "explain": "God trusted a simple craftsman with his greatest gift."
+    },
+    {
+      "id": "pp-30-02-e4",
+      "type": "multiple_choice",
+      "prompt": "Which emperor gave the order to count the people?",
+      "options": [
+        "Pharaoh",
+        "Cyrus",
+        "Augustus",
+        "Nero"
+      ],
+      "answer": 2,
+      "explain": "The mighty emperor did not know that he was serving God's plan."
+    },
+    {
+      "id": "pp-30-02-e5",
+      "type": "fill_gap",
+      "text": "There was no ___ for them in the inn.",
+      "options": [
+        "light",
+        "room",
+        "bread"
+      ],
+      "answer": 1,
+      "explain": "Joseph had to look for a place where nobody would expect one."
+    }
+  ],
+  "reflection": "Who relies on you to walk a hard road with them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

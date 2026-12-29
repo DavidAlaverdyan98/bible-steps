@@ -1,0 +1,94 @@
+{
+  "id": "pp-13-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The monument at Carmel",
+  "passageLabel": "Saul and Samuel after the war in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 15,
+    "verses": "10-31"
+  },
+  "estMinutes": 4,
+  "summary": "Saul has won a battle and sets up a monument for himself. When Samuel comes, the king says that he has done everything God asked, but he has kept the best animals. Samuel has wept all night for him, and now he must tell him that he will lose the kingdom.",
+  "exercises": [
+    {
+      "id": "pp-13-04-e1",
+      "type": "fill_gap",
+      "text": "Saul admitted: I was afraid of the ___ and listened to them.",
+      "options": [
+        "people",
+        "priests",
+        "animals"
+      ],
+      "answer": 0,
+      "explain": "A king who fears people cannot lead them well."
+    },
+    {
+      "id": "pp-13-04-e2",
+      "type": "true_false",
+      "statement": "Saul said that he alone had decided to keep the best animals.",
+      "answer": false,
+      "explain": "He pointed to the people, and later he admitted that he had been afraid of them."
+    },
+    {
+      "id": "pp-13-04-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel cries to God all night",
+        "Saul greets him with a blessing",
+        "Saul makes excuses",
+        "Samuel's cloak is torn"
+      ],
+      "explain": "Saul asked Samuel to honour him before the elders, because appearance still mattered to him."
+    },
+    {
+      "id": "pp-13-04-e4",
+      "type": "multiple_choice",
+      "prompt": "What had Saul once been in his own eyes?",
+      "options": [
+        "Wise",
+        "Small",
+        "Strong",
+        "Holy"
+      ],
+      "answer": 1,
+      "explain": "Samuel reminded him how humbly he had begun."
+    },
+    {
+      "id": "pp-13-04-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The monument",
+          "right": "Saul honours himself"
+        },
+        {
+          "left": "The best animals",
+          "right": "What he kept"
+        },
+        {
+          "left": "The torn cloak",
+          "right": "A picture of the lost kingdom"
+        },
+        {
+          "left": "Samuel",
+          "right": "Mourns for Saul"
+        }
+      ],
+      "explain": "Saul wanted both God's favour and his own way."
+    }
+  ],
+  "reflection": "Which excuse do you use most often instead of simply saying: I was wrong?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The command about the Amalekites raises hard questions about war in the Old Testament. The lesson looks only at Saul's heart. Please decide whether readers need more explanation."
+  }
+}

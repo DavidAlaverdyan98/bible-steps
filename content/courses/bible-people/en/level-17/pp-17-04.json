@@ -1,0 +1,94 @@
+{
+  "id": "pp-17-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "How long will you limp?",
+  "passageLabel": "Elijah on Mount Carmel in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 18,
+    "verses": "20-40"
+  },
+  "estMinutes": 4,
+  "summary": "Elijah asks the people how long they will waver between two opinions, and nobody answers. He proposes a simple test: the God who answers with fire is God. Alone he stands against four hundred and fifty prophets, and his only strength is a short prayer.",
+  "exercises": [
+    {
+      "id": "pp-17-04-e1",
+      "type": "fill_gap",
+      "text": "If the Lord is God, ___ him!",
+      "options": [
+        "feed",
+        "forget",
+        "follow"
+      ],
+      "answer": 2,
+      "explain": "Elijah asked for a clear decision."
+    },
+    {
+      "id": "pp-17-04-e2",
+      "type": "true_false",
+      "statement": "Elijah let the prophets of Baal choose their bull and begin first.",
+      "answer": true,
+      "explain": "He gave them every advantage, because he trusted God completely."
+    },
+    {
+      "id": "pp-17-04-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Elijah want the people to understand from the answer?",
+      "options": [
+        "That the drought was an accident",
+        "That God was turning their hearts back",
+        "That Elijah was a great man",
+        "That sacrifices were unnecessary"
+      ],
+      "answer": 1,
+      "explain": "The miracle was meant for hearts, not for eyes."
+    },
+    {
+      "id": "pp-17-04-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The silent people",
+          "right": "Cannot decide"
+        },
+        {
+          "left": "The trench",
+          "right": "Is filled with water"
+        },
+        {
+          "left": "The fire",
+          "right": "Falls and burns even the stones"
+        },
+        {
+          "left": "The mountain",
+          "right": "Carmel, near the sea"
+        }
+      ],
+      "explain": "The time of limping between two sides was over."
+    },
+    {
+      "id": "pp-17-04-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elijah asks his question",
+        "The other prophets call until noon",
+        "Elijah pours water on the altar",
+        "Fire falls from heaven"
+      ],
+      "explain": "God answered the prayer of one man who stood alone."
+    }
+  ],
+  "reflection": "Between which two things are you wavering at the moment?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The end of the chapter also tells how the prophets of Baal were put to death. The lesson leaves this out for younger readers. Please decide whether it should be mentioned."
+  }
+}

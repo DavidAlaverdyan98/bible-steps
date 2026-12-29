@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A cloud as small as a hand",
+  "passageLabel": "Elijah prays for rain in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 18,
+    "verses": "41-46"
+  },
+  "estMinutes": 4,
+  "summary": "There has been no rain for years, but Elijah already hears the sound of it. He bows down on the top of Carmel and prays while his servant looks out to sea. Again and again the answer is: there is nothing.",
+  "exercises": [
+    {
+      "id": "pp-17-05-e1",
+      "type": "multiple_choice",
+      "prompt": "How many times did the servant have to go and look?",
+      "options": [
+        "Ten times",
+        "Once",
+        "Seven times",
+        "Twice"
+      ],
+      "answer": 2,
+      "explain": "Elijah did not stop praying when he saw nothing."
+    },
+    {
+      "id": "pp-17-05-e2",
+      "type": "fill_gap",
+      "text": "Elijah put his face between his ___.",
+      "options": [
+        "hands",
+        "knees",
+        "books"
+      ],
+      "answer": 1,
+      "explain": "His whole body showed how deeply he prayed."
+    },
+    {
+      "id": "pp-17-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elijah says that rain is coming",
+        "He bows down on the mountain",
+        "A little cloud rises from the sea",
+        "The sky grows black, and heavy rain falls"
+      ],
+      "explain": "Faith can see a great rain in a very small cloud."
+    },
+    {
+      "id": "pp-17-05-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The servant",
+          "right": "Looks towards the sea"
+        },
+        {
+          "left": "Ahab",
+          "right": "Goes to eat and drink"
+        },
+        {
+          "left": "The small cloud",
+          "right": "The first sign"
+        },
+        {
+          "left": "Jezreel",
+          "right": "Where the king drives in the rain"
+        }
+      ],
+      "explain": "One man eats, one man prays, and God sends rain for all."
+    },
+    {
+      "id": "pp-17-05-e5",
+      "type": "true_false",
+      "statement": "The hand of the Lord was on Elijah, and he ran ahead of the king's chariot.",
+      "answer": true,
+      "explain": "The man who had knelt so long now had new strength to run."
+    }
+  ],
+  "reflection": "For what have you prayed again and again without seeing anything yet?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

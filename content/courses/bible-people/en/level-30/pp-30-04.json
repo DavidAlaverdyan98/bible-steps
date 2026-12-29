@@ -1,0 +1,93 @@
+{
+  "id": "pp-30-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 30,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Home to a quiet town",
+  "passageLabel": "Joseph brings the family back in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 2,
+    "verses": "19-23"
+  },
+  "estMinutes": 4,
+  "summary": "Herod is dead, and an angel tells Joseph that it is time to go home. On the way he hears that Herod's son now rules in Judea, and he is afraid. Warned once more in a dream, he goes north and settles in a little town in Galilee.",
+  "exercises": [
+    {
+      "id": "pp-30-04-e1",
+      "type": "fill_gap",
+      "text": "Those who wanted to take the child's ___ are dead, said the angel.",
+      "options": [
+        "gold",
+        "life",
+        "name"
+      ],
+      "answer": 1,
+      "explain": "The danger was over, and the way was open."
+    },
+    {
+      "id": "pp-30-04-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Egypt",
+          "right": "A shelter for a time"
+        },
+        {
+          "left": "Judea",
+          "right": "Still dangerous"
+        },
+        {
+          "left": "Galilee",
+          "right": "The region in the north"
+        },
+        {
+          "left": "Nazareth",
+          "right": "Where Jesus grows up"
+        }
+      ],
+      "explain": "Joseph found a safe place in which Jesus could become big and strong."
+    },
+    {
+      "id": "pp-30-04-e3",
+      "type": "true_false",
+      "statement": "Joseph was afraid to settle in Judea.",
+      "answer": true,
+      "explain": "Even a man who trusts God may be careful."
+    },
+    {
+      "id": "pp-30-04-e4",
+      "type": "multiple_choice",
+      "prompt": "Who ruled in Judea after Herod?",
+      "options": [
+        "Archelaus",
+        "Augustus",
+        "Agrippa",
+        "Pilate"
+      ],
+      "answer": 0,
+      "explain": "He was Herod's son, and Joseph did not feel safe under him."
+    },
+    {
+      "id": "pp-30-04-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Herod dies",
+        "An angel appears to Joseph in Egypt",
+        "Joseph hears who rules in Judea",
+        "The family settles in Nazareth"
+      ],
+      "explain": "Again and again God spoke at night, and in the morning Joseph obeyed."
+    }
+  ],
+  "reflection": "For whom are you building a safe place to grow?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

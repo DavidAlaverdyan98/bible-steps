@@ -1,0 +1,94 @@
+{
+  "id": "pp-27-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Left by everyone, held by one",
+  "passageLabel": "Job's hope in the book of Job",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 19,
+    "verses": "13-27"
+  },
+  "estMinutes": 4,
+  "summary": "Job's friends say that he must have done something wrong, and their words hurt like blows. His relatives stay away, his servants no longer answer him, and even children look down on him. In this loneliness Job says one of the brightest sentences of the Old Testament.",
+  "exercises": [
+    {
+      "id": "pp-27-03-e1",
+      "type": "true_false",
+      "statement": "Job's relatives and guests stood by him in his suffering.",
+      "answer": false,
+      "explain": "They kept away from him and treated him as a stranger."
+    },
+    {
+      "id": "pp-27-03-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The brothers",
+          "right": "Stay far away"
+        },
+        {
+          "left": "The servants",
+          "right": "Do not answer when he calls"
+        },
+        {
+          "left": "The friends",
+          "right": "Hurt him with words"
+        },
+        {
+          "left": "The Redeemer",
+          "right": "Will stand up for him at the end"
+        }
+      ],
+      "explain": "When people leave, God can become more real than ever."
+    },
+    {
+      "id": "pp-27-03-e3",
+      "type": "fill_gap",
+      "text": "My heart faints with ___ within me, says Job.",
+      "options": [
+        "anger",
+        "laughter",
+        "longing"
+      ],
+      "answer": 2,
+      "explain": "He longed to see God with his own eyes."
+    },
+    {
+      "id": "pp-27-03-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job describes his loneliness",
+        "He asks for pity",
+        "He speaks of his Redeemer",
+        "He looks forward to seeing God"
+      ],
+      "explain": "Christians hear in Job's words a longing that Jesus fulfils."
+    },
+    {
+      "id": "pp-27-03-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Job ask of his friends?",
+      "options": [
+        "Bring my children back",
+        "Have pity on me",
+        "Give me money",
+        "Speak louder"
+      ],
+      "answer": 1,
+      "explain": "He needed compassion and not explanations."
+    }
+  ],
+  "reflection": "Which sentence of hope would you write down for hard days?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The Hebrew text of this passage is difficult, and translations differ. The lesson says only what most of them share."
+  }
+}

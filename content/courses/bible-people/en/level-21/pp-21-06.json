@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Not on stone this time",
+  "passageLabel": "The promise of a new covenant in the book of Jeremiah",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 31,
+    "verses": "31-34"
+  },
+  "estMinutes": 4,
+  "summary": "The people have broken the covenant that God made with them when he led them out of Egypt. In the middle of dark years Jeremiah hears a promise: God will make a new covenant. This time he will write his teaching inside them, and all of them will know him.",
+  "exercises": [
+    {
+      "id": "pp-21-06-e1",
+      "type": "multiple_choice",
+      "prompt": "Where had God's commandments been written before?",
+      "options": [
+        "On the city walls",
+        "On leaves",
+        "On tablets of stone",
+        "On gold coins"
+      ],
+      "answer": 2,
+      "explain": "What is outside us can be forgotten, but what is in the heart moves us from within."
+    },
+    {
+      "id": "pp-21-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The first covenant",
+          "right": "Made on the way out of Egypt"
+        },
+        {
+          "left": "The new covenant",
+          "right": "Written within people"
+        },
+        {
+          "left": "The old teaching",
+          "right": "Know the Lord, says one to another"
+        },
+        {
+          "left": "The new knowing",
+          "right": "From the least to the greatest"
+        }
+      ],
+      "explain": "Jesus spoke of the new covenant at the last supper with his disciples."
+    },
+    {
+      "id": "pp-21-06-e3",
+      "type": "true_false",
+      "statement": "The new covenant is promised to the least and to the greatest alike.",
+      "answer": true,
+      "explain": "Nobody is too small to know God."
+    },
+    {
+      "id": "pp-21-06-e4",
+      "type": "fill_gap",
+      "text": "I will remember their sins no ___.",
+      "options": [
+        "less",
+        "more",
+        "later"
+      ],
+      "answer": 1,
+      "explain": "God promises to forgive completely."
+    },
+    {
+      "id": "pp-21-06-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God leads Israel out of Egypt",
+        "The people break the covenant",
+        "Jeremiah hears the new promise",
+        "Jesus lifts the cup of the new covenant"
+      ],
+      "explain": "Where people failed, God began again."
+    }
+  ],
+  "reflection": "What would you like God to write on your heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

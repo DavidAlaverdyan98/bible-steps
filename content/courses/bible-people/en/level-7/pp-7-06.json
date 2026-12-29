@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "The river that failed",
+  "passageLabel": "Moses and the Nile in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 7,
+    "verses": "14-25"
+  },
+  "estMinutes": 4,
+  "summary": "God sends Moses to meet Pharaoh by the river early in the morning. The Nile, on which all of Egypt depends, turns to blood, and nobody can drink from it. Pharaoh goes back into his palace and does not take even this to heart.",
+  "exercises": [
+    {
+      "id": "pp-7-06-e1",
+      "type": "true_false",
+      "statement": "Pharaoh was deeply moved and went to Moses to ask for prayer.",
+      "answer": false,
+      "explain": "He turned round, went into his palace and paid no attention."
+    },
+    {
+      "id": "pp-7-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Carries the warning"
+        },
+        {
+          "left": "Aaron",
+          "right": "Stretches out the staff"
+        },
+        {
+          "left": "The river",
+          "right": "Loses its good water"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "Keeps a hard heart"
+        }
+      ],
+      "explain": "What the Egyptians trusted most could not save them."
+    },
+    {
+      "id": "pp-7-06-e3",
+      "type": "fill_gap",
+      "text": "By this you will know that I am the ___.",
+      "options": [
+        "king",
+        "river",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "The sign was an answer to Pharaoh's question about who God was."
+    },
+    {
+      "id": "pp-7-06-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did Moses have to wait for Pharaoh?",
+      "options": [
+        "In the temple",
+        "On the bank of the river",
+        "At the palace door",
+        "On a mountain"
+      ],
+      "answer": 1,
+      "explain": "Pharaoh came out to the water in the morning."
+    },
+    {
+      "id": "pp-7-06-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks to Moses",
+        "Moses meets Pharaoh by the water",
+        "The river changes",
+        "The people dig for water"
+      ],
+      "explain": "Moses said the same words again and again: let my people go."
+    }
+  ],
+  "reflection": "What do you depend on so much that you would be lost without it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Too many soldiers",
+  "passageLabel": "God makes Gideon's army smaller in the book of Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 7,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "Gideon already has fewer men than the enemy, but God says that they are too many. If they win with such an army, they will think that they did it alone. First the fearful go home, and then most of the others, until only three hundred are left.",
+  "exercises": [
+    {
+      "id": "pp-9-04-e1",
+      "type": "multiple_choice",
+      "prompt": "How did the chosen men drink?",
+      "options": [
+        "From golden cups",
+        "From a deep well",
+        "They did not drink at all",
+        "From their hands, lapping the water"
+      ],
+      "answer": 3,
+      "explain": "The others knelt down to drink."
+    },
+    {
+      "id": "pp-9-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The army camps by the spring",
+        "The fearful go home",
+        "The rest drink at the water",
+        "Three hundred are chosen"
+      ],
+      "explain": "God does not need many people, but he does want trust."
+    },
+    {
+      "id": "pp-9-04-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Twenty-two thousand",
+          "right": "Go home because of fear"
+        },
+        {
+          "left": "Ten thousand",
+          "right": "Are brought to the water"
+        },
+        {
+          "left": "Three hundred",
+          "right": "Stay with Gideon"
+        },
+        {
+          "left": "The enemy camp",
+          "right": "Lies below in the valley"
+        }
+      ],
+      "explain": "Each time the number became smaller, trust had to grow."
+    },
+    {
+      "id": "pp-9-04-e4",
+      "type": "true_false",
+      "statement": "Gideon himself decided how to choose the men at the water.",
+      "answer": false,
+      "explain": "God told him to watch how they drank."
+    },
+    {
+      "id": "pp-9-04-e5",
+      "type": "fill_gap",
+      "text": "Israel might boast and say: my own ___ has saved me.",
+      "options": [
+        "gold",
+        "king",
+        "hand"
+      ],
+      "answer": 2,
+      "explain": "God wanted the people to know whom to thank."
+    }
+  ],
+  "reflection": "Where do you feel too few or too weak, and what might God want to show there?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-17",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 17,
+  "version": 1,
+  "status": "draft",
+  "title": "When your own family speaks against you",
+  "passageLabel": "Miriam and Aaron criticise Moses in Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 12,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Miriam and Aaron speak against Moses because of his wife, and they ask whether God has spoken only through him. Moses says nothing to defend himself, but the Lord speaks for him. When Miriam becomes ill, Moses prays at once for the sister who has hurt him.",
+  "exercises": [
+    {
+      "id": "pp-7-17-e1",
+      "type": "multiple_choice",
+      "prompt": "How is Moses described in this chapter?",
+      "options": [
+        "As the strongest man in Israel",
+        "As the most humble man on earth",
+        "As a man without friends",
+        "As a man who loved to argue"
+      ],
+      "answer": 1,
+      "explain": "He did not need to prove his greatness."
+    },
+    {
+      "id": "pp-7-17-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Miriam",
+          "right": "Speaks against her brother"
+        },
+        {
+          "left": "Aaron",
+          "right": "Admits that they acted foolishly"
+        },
+        {
+          "left": "The Lord",
+          "right": "Defends Moses"
+        },
+        {
+          "left": "Moses",
+          "right": "Prays for his sister"
+        }
+      ],
+      "explain": "God said that he speaks with Moses face to face."
+    },
+    {
+      "id": "pp-7-17-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Miriam and Aaron criticise Moses",
+        "God calls the three of them",
+        "Miriam becomes ill",
+        "Moses prays for her"
+      ],
+      "explain": "Moses answered an insult with a prayer."
+    },
+    {
+      "id": "pp-7-17-e4",
+      "type": "true_false",
+      "statement": "The people did not travel on until Miriam was brought back.",
+      "answer": true,
+      "explain": "They waited for her for seven days."
+    },
+    {
+      "id": "pp-7-17-e5",
+      "type": "fill_gap",
+      "text": "God, please ___ her! cried Moses.",
+      "options": [
+        "send",
+        "judge",
+        "heal"
+      ],
+      "answer": 2,
+      "explain": "His prayer for his sister is only a few words long."
+    }
+  ],
+  "reflection": "For whom who has hurt you could you pray one short prayer?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

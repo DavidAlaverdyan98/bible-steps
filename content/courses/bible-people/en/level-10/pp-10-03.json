@@ -1,0 +1,93 @@
+{
+  "id": "pp-10-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 10,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Thirsty after the victory",
+  "passageLabel": "Samson and the men of Judah in the book of Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 15,
+    "verses": "9-20"
+  },
+  "estMinutes": 4,
+  "summary": "Three thousand men of his own people come to tie Samson up and hand him over, because they are afraid of the Philistines. The ropes fall from his arms like burnt thread, and he wins a great fight alone. Then he nearly dies of thirst and calls to God, who opens a spring for him.",
+  "exercises": [
+    {
+      "id": "pp-10-03-e1",
+      "type": "fill_gap",
+      "text": "Samson fought with the ___ of a donkey.",
+      "options": [
+        "jawbone",
+        "saddle",
+        "tail"
+      ],
+      "answer": 0,
+      "explain": "He had no real weapon at all."
+    },
+    {
+      "id": "pp-10-03-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The men of Judah",
+          "right": "Prefer quiet to freedom"
+        },
+        {
+          "left": "The new ropes",
+          "right": "Melt like burnt flax"
+        },
+        {
+          "left": "The thirst",
+          "right": "Shows that Samson is weak too"
+        },
+        {
+          "left": "The spring",
+          "right": "God's answer to a prayer"
+        }
+      ],
+      "explain": "The strongest man needed water like everyone else."
+    },
+    {
+      "id": "pp-10-03-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The men of Judah find Samson",
+        "They tie him up",
+        "He breaks the ropes and fights",
+        "God gives him water"
+      ],
+      "explain": "Here Samson prays for the first time in his story."
+    },
+    {
+      "id": "pp-10-03-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Samson ask the men of Judah to promise?",
+      "options": [
+        "That they would not kill him themselves",
+        "That they would fight beside him",
+        "That they would bring him water",
+        "That they would make him king"
+      ],
+      "answer": 0,
+      "explain": "He let his own people tie him with two new ropes."
+    },
+    {
+      "id": "pp-10-03-e5",
+      "type": "true_false",
+      "statement": "Samson won and then felt that he needed nothing more.",
+      "answer": false,
+      "explain": "He was so thirsty that he thought he would die, and he cried out to the Lord."
+    }
+  ],
+  "reflection": "What need reminds you that you cannot live by your own strength?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

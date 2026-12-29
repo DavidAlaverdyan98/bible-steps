@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Seven years and seven more",
+  "passageLabel": "Jacob works for Laban in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 29,
+    "verses": "1-30"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob rolls the stone from the well for Rachel, his cousin, and weeps with joy. He agrees to work seven years for her, because he loves her. But on the wedding night Laban gives him Leah instead, and Jacob has to promise seven more years.",
+  "exercises": [
+    {
+      "id": "pp-5-04-e1",
+      "type": "true_false",
+      "statement": "Laban had told Jacob before the wedding that Leah must marry first.",
+      "answer": false,
+      "explain": "Jacob learned of this custom only in the morning, when it was too late."
+    },
+    {
+      "id": "pp-5-04-e2",
+      "type": "fill_gap",
+      "text": "When Jacob saw Leah in the morning, he asked: why have you ___ me?",
+      "options": [
+        "deceived",
+        "paid",
+        "called"
+      ],
+      "answer": 0,
+      "explain": "He now knew how his father and Esau had felt."
+    },
+    {
+      "id": "pp-5-04-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob meets Rachel",
+        "He works seven years",
+        "He finds that he was tricked",
+        "He agrees to work again"
+      ],
+      "explain": "Love made the work light, and deceit made it long."
+    },
+    {
+      "id": "pp-5-04-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rachel",
+          "right": "Comes with her father's sheep"
+        },
+        {
+          "left": "Leah",
+          "right": "Is married first"
+        },
+        {
+          "left": "Laban",
+          "right": "Changes the bride"
+        },
+        {
+          "left": "Jacob",
+          "right": "Works fourteen years"
+        }
+      ],
+      "explain": "God can use even our bitter lessons to change us."
+    },
+    {
+      "id": "pp-5-04-e5",
+      "type": "multiple_choice",
+      "prompt": "How did Laban explain what he had done?",
+      "options": [
+        "The younger is not married before the older here",
+        "Rachel had refused",
+        "The feast had cost too much",
+        "Jacob had worked badly"
+      ],
+      "answer": 0,
+      "explain": "Jacob, the younger son who took the place of the older, heard these words."
+    }
+  ],
+  "reflection": "What did you learn when someone treated you as you had once treated others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

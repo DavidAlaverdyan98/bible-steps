@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Two against a crowd",
+  "passageLabel": "Joshua and Caleb speak up in Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 14,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "The people are crying, because ten of the men who explored the land have frightened them. They want a new leader and a way back to slavery. Joshua and Caleb tear their clothes in grief and beg them not to be afraid, because the Lord is with them.",
+  "exercises": [
+    {
+      "id": "pp-8-02-e1",
+      "type": "true_false",
+      "statement": "The crowd thanked Joshua and Caleb for their brave words.",
+      "answer": false,
+      "explain": "The whole assembly talked of stoning them."
+    },
+    {
+      "id": "pp-8-02-e2",
+      "type": "multiple_choice",
+      "prompt": "How did Joshua and Caleb describe the land?",
+      "options": [
+        "Exceedingly good",
+        "Too small for everyone",
+        "Impossible to live in",
+        "Dry and empty"
+      ],
+      "answer": 0,
+      "explain": "They had seen the same land as the others but with trust."
+    },
+    {
+      "id": "pp-8-02-e3",
+      "type": "fill_gap",
+      "text": "Do not be afraid of them, for the ___ is with us.",
+      "options": [
+        "army",
+        "Lord",
+        "night"
+      ],
+      "answer": 1,
+      "explain": "Their courage did not rest on their own strength."
+    },
+    {
+      "id": "pp-8-02-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The crying people",
+          "right": "Wish they had died in Egypt"
+        },
+        {
+          "left": "Moses and Aaron",
+          "right": "Fall on their faces"
+        },
+        {
+          "left": "Joshua and Caleb",
+          "right": "Encourage everyone"
+        },
+        {
+          "left": "The glory of the Lord",
+          "right": "Appears at the tent"
+        }
+      ],
+      "explain": "The majority was loud, but it was not right."
+    },
+    {
+      "id": "pp-8-02-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people weep all night",
+        "They want to choose a new leader",
+        "Joshua and Caleb speak",
+        "The glory of the Lord appears"
+      ],
+      "explain": "Forty years later only these two of that generation entered the land."
+    }
+  ],
+  "reflection": "When was it hard for you to say the truth because everyone thought otherwise?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

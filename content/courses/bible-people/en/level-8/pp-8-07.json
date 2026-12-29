@@ -1,0 +1,94 @@
+{
+  "id": "pp-8-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "The city that was not taken by force",
+  "passageLabel": "Jericho in the book of Joshua",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 6,
+    "verses": "1-27"
+  },
+  "estMinutes": 4,
+  "summary": "God gives Joshua a battle plan that sounds very strange: walk around the city in silence, day after day. Joshua passes it on without changing it. On the seventh day the people shout, the wall falls, and Joshua keeps the promise made to Rahab.",
+  "exercises": [
+    {
+      "id": "pp-8-07-e1",
+      "type": "true_false",
+      "statement": "Joshua changed God's plan because it seemed foolish to him.",
+      "answer": false,
+      "explain": "He gave the priests and the people the same instructions he had received."
+    },
+    {
+      "id": "pp-8-07-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The closed gates",
+          "right": "Nobody goes in or out"
+        },
+        {
+          "left": "The ark",
+          "right": "Is carried around the city"
+        },
+        {
+          "left": "The long blast of the horn",
+          "right": "The sign to shout"
+        },
+        {
+          "left": "The two spies",
+          "right": "Bring Rahab's family out"
+        }
+      ],
+      "explain": "The victory was a gift, and so nobody could boast."
+    },
+    {
+      "id": "pp-8-07-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God gives Joshua the plan",
+        "They walk round once each day",
+        "The wall falls down",
+        "Rahab and her family are brought to safety"
+      ],
+      "explain": "Joshua's part was to listen, to be patient and to keep his word."
+    },
+    {
+      "id": "pp-8-07-e4",
+      "type": "fill_gap",
+      "text": "Joshua told the people: you shall not ___ until the day I tell you.",
+      "options": [
+        "walk",
+        "eat",
+        "shout"
+      ],
+      "answer": 2,
+      "explain": "Keeping silent for six days was part of trusting God."
+    },
+    {
+      "id": "pp-8-07-e5",
+      "type": "multiple_choice",
+      "prompt": "Who was brought out safely with Rahab?",
+      "options": [
+        "Her parents, her brothers and all who belonged to her",
+        "Only her youngest child",
+        "The king of Jericho",
+        "Nobody else"
+      ],
+      "answer": 0,
+      "explain": "The promise covered her whole family."
+    }
+  ],
+  "reflection": "Where do you need patience to go one more round?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The story speaks of the destruction of the whole city, which troubles many readers. The lesson keeps to Joshua's trust and to the rescue of Rahab."
+  }
+}

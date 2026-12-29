@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "We, not they",
+  "passageLabel": "Daniel's prayer in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 9,
+    "verses": "1-19"
+  },
+  "estMinutes": 4,
+  "summary": "Daniel reads in the scroll of Jeremiah that Jerusalem will lie in ruins for seventy years. He understands that the time is nearly over, and he begins to fast and pray. In his prayer he does not accuse the others but says again and again: we have sinned.",
+  "exercises": [
+    {
+      "id": "pp-23-09-e1",
+      "type": "true_false",
+      "statement": "Daniel was moved to pray by reading an older prophet.",
+      "answer": true,
+      "explain": "Reading Scripture opened his mouth in prayer."
+    },
+    {
+      "id": "pp-23-09-e2",
+      "type": "fill_gap",
+      "text": "Lord, hear! Lord, forgive! Lord, act and do not ___!",
+      "options": [
+        "speak",
+        "delay",
+        "sleep"
+      ],
+      "answer": 1,
+      "explain": "His short sentences sound like someone knocking on a door."
+    },
+    {
+      "id": "pp-23-09-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel reads about the seventy years",
+        "He turns to God with fasting",
+        "He confesses the people's guilt",
+        "He asks God to restore the city"
+      ],
+      "explain": "Whoever says we instead of they prays with love."
+    },
+    {
+      "id": "pp-23-09-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jeremiah's scroll",
+          "right": "Gives Daniel understanding"
+        },
+        {
+          "left": "Sackcloth and ashes",
+          "right": "Show his sorrow"
+        },
+        {
+          "left": "The ruined temple",
+          "right": "Hurts his heart"
+        },
+        {
+          "left": "God's name",
+          "right": "The reason for his hope"
+        }
+      ],
+      "explain": "Daniel prays for a city that he left as a boy."
+    },
+    {
+      "id": "pp-23-09-e5",
+      "type": "multiple_choice",
+      "prompt": "On what does Daniel rely when he asks for help?",
+      "options": [
+        "On the age of the city",
+        "On the king's favour",
+        "On God's great mercy",
+        "On his own good deeds"
+      ],
+      "answer": 2,
+      "explain": "He says it clearly: not because we are righteous."
+    }
+  ],
+  "reflection": "For whose guilt or need could you say we instead of they?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

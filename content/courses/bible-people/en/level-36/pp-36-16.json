@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "A list no one would envy",
+  "passageLabel": "Paul's sufferings in the Second Letter to the Corinthians",
+  "passageRef": {
+    "book": "2CO",
+    "chapter": 11,
+    "verses": "23-30"
+  },
+  "estMinutes": 4,
+  "summary": "Some teachers in Corinth boast of their success and look down on Paul. He answers with a list of a very different kind: beatings, shipwrecks, hunger, cold and sleepless nights. On top of it all comes his daily concern for the churches.",
+  "exercises": [
+    {
+      "id": "pp-36-16-e1",
+      "type": "multiple_choice",
+      "prompt": "How many times had Paul been shipwrecked before he wrote this?",
+      "options": [
+        "Ten times",
+        "Once",
+        "Never",
+        "Three times"
+      ],
+      "answer": 3,
+      "explain": "The great storm on the way to Rome was still to come."
+    },
+    {
+      "id": "pp-36-16-e2",
+      "type": "order_events",
+      "prompt": "Put the parts of Paul's list in order.",
+      "items": [
+        "Hard work and prison",
+        "Shipwreck and dangers on the road",
+        "Hunger, thirst and cold",
+        "Daily concern for the churches"
+      ],
+      "explain": "At the end Paul boasts of only one thing: his weakness."
+    },
+    {
+      "id": "pp-36-16-e3",
+      "type": "match_pairs",
+      "prompt": "Match the danger with where Paul met it.",
+      "pairs": [
+        {
+          "left": "Rivers",
+          "right": "On long journeys on foot"
+        },
+        {
+          "left": "Robbers",
+          "right": "On lonely roads"
+        },
+        {
+          "left": "False brothers",
+          "right": "Among his own people"
+        },
+        {
+          "left": "A night and a day in the deep",
+          "right": "On the open sea"
+        }
+      ],
+      "explain": "No success story could have shown his love so clearly."
+    },
+    {
+      "id": "pp-36-16-e4",
+      "type": "true_false",
+      "statement": "Paul boasted of these things with great pleasure.",
+      "answer": false,
+      "explain": "He said that he was speaking like a fool, because others had forced him to compare."
+    },
+    {
+      "id": "pp-36-16-e5",
+      "type": "fill_gap",
+      "text": "Who is ___, and I am not weak? asks Paul.",
+      "options": [
+        "famous",
+        "weak",
+        "rich"
+      ],
+      "answer": 1,
+      "explain": "He felt the pain of others as his own."
+    }
+  ],
+  "reflection": "What has your love for someone cost you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "A face full of light",
+  "passageLabel": "Moses comes down from Mount Sinai in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 34,
+    "verses": "29-35"
+  },
+  "estMinutes": 4,
+  "summary": "Moses comes down with the new tablets, and his face is shining, because he has spoken with God. He does not notice it himself, but the others are afraid to come near. He calls them to him, tells them everything and then covers his face with a veil.",
+  "exercises": [
+    {
+      "id": "pp-7-15-e1",
+      "type": "fill_gap",
+      "text": "Moses did not ___ that his face was shining.",
+      "options": [
+        "hope",
+        "know",
+        "say"
+      ],
+      "answer": 1,
+      "explain": "Those who live close to God are often the last to notice it."
+    },
+    {
+      "id": "pp-7-15-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses comes down the mountain",
+        "The people see his face and are afraid",
+        "Moses calls them near",
+        "He puts on a veil"
+      ],
+      "explain": "Time spent with God leaves a trace that others can see."
+    },
+    {
+      "id": "pp-7-15-e3",
+      "type": "true_false",
+      "statement": "Moses took off the veil when he went in to speak with the Lord.",
+      "answer": true,
+      "explain": "Before God nothing had to be hidden."
+    },
+    {
+      "id": "pp-7-15-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The two tablets",
+          "right": "Are in his hands"
+        },
+        {
+          "left": "The shining face",
+          "right": "Comes from being with God"
+        },
+        {
+          "left": "The veil",
+          "right": "Covers the light"
+        },
+        {
+          "left": "The people",
+          "right": "First step back, then come near"
+        }
+      ],
+      "explain": "Paul later writes that all who look to the Lord are changed."
+    },
+    {
+      "id": "pp-7-15-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Aaron and the people feel when they saw Moses?",
+      "options": [
+        "Boredom",
+        "Anger",
+        "Envy",
+        "Fear"
+      ],
+      "answer": 3,
+      "explain": "The light reminded them how near God had been."
+    }
+  ],
+  "reflection": "In whose face or life have you seen something of God's light?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Almost persuaded",
+  "passageLabel": "Paul before King Agrippa in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 26,
+    "verses": "1-32"
+  },
+  "estMinutes": 4,
+  "summary": "Paul has been a prisoner for years when King Agrippa wants to hear him. In front of the king, his sister and many important guests Paul stretches out his hand and tells the story of his life. The governor interrupts him loudly, but Paul stays friendly.",
+  "exercises": [
+    {
+      "id": "pp-36-13-e1",
+      "type": "fill_gap",
+      "text": "I was not disobedient to the heavenly ___, said Paul.",
+      "options": [
+        "king",
+        "vision",
+        "book"
+      ],
+      "answer": 1,
+      "explain": "His whole life had followed from that one meeting."
+    },
+    {
+      "id": "pp-36-13-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Agrippa",
+          "right": "Knows the customs of the Jews"
+        },
+        {
+          "left": "Bernice",
+          "right": "Comes with great display"
+        },
+        {
+          "left": "Festus",
+          "right": "Does not understand Paul"
+        },
+        {
+          "left": "The chains",
+          "right": "What Paul would not wish on anyone"
+        }
+      ],
+      "explain": "Paul wished for all of them what he had, except his chains."
+    },
+    {
+      "id": "pp-36-13-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul is allowed to speak",
+        "He tells of his life as a persecutor",
+        "He tells of the light at midday",
+        "Agrippa and Festus talk alone"
+      ],
+      "explain": "The prisoner was freer than the powerful people who listened to him."
+    },
+    {
+      "id": "pp-36-13-e4",
+      "type": "true_false",
+      "statement": "Agrippa said that Paul could have been set free if he had not appealed to the emperor.",
+      "answer": true,
+      "explain": "They found nothing that deserved death or prison."
+    },
+    {
+      "id": "pp-36-13-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the governor Festus shout at Paul?",
+      "options": [
+        "You are out of your mind",
+        "Give him water",
+        "Speak louder",
+        "You are free"
+      ],
+      "answer": 0,
+      "explain": "Paul answered politely that his words were true and sensible."
+    }
+  ],
+  "reflection": "How would you tell in a few sentences what Jesus has changed in your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

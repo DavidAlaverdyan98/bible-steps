@@ -1,0 +1,94 @@
+{
+  "id": "pp-32-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A prisoner sees heaven",
+  "passageLabel": "John on the island of Patmos in the book of Revelation",
+  "passageRef": {
+    "book": "REV",
+    "chapter": 1,
+    "verses": "9-20"
+  },
+  "estMinutes": 4,
+  "summary": "John is a prisoner on a small island because he has spoken about Jesus. On the Lord's day he hears a voice behind him, loud as a trumpet. He turns round and sees someone whose face shines like the sun.",
+  "exercises": [
+    {
+      "id": "pp-32-05-e1",
+      "type": "multiple_choice",
+      "prompt": "What was John to do with what he saw?",
+      "options": [
+        "Sell it to the soldiers",
+        "Hide it in a cave",
+        "Write it in a book for seven churches",
+        "Forget it"
+      ],
+      "answer": 2,
+      "explain": "The island could hold John, but not his message."
+    },
+    {
+      "id": "pp-32-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the picture with its meaning.",
+      "pairs": [
+        {
+          "left": "The seven lampstands",
+          "right": "The seven churches"
+        },
+        {
+          "left": "The seven stars",
+          "right": "The angels of the churches"
+        },
+        {
+          "left": "The keys",
+          "right": "Power over death"
+        },
+        {
+          "left": "The trumpet voice",
+          "right": "Calls John to write"
+        }
+      ],
+      "explain": "The risen Lord walks among the lampstands, close to his churches."
+    },
+    {
+      "id": "pp-32-05-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John is on the island",
+        "He hears a loud voice",
+        "He turns and falls down",
+        "He is told to write"
+      ],
+      "explain": "In the loneliest place John saw most clearly who holds the world."
+    },
+    {
+      "id": "pp-32-05-e4",
+      "type": "fill_gap",
+      "text": "I am the first and the ___, says the one who lives.",
+      "options": [
+        "second",
+        "oldest",
+        "last"
+      ],
+      "answer": 2,
+      "explain": "Everything is held in his hands from beginning to end."
+    },
+    {
+      "id": "pp-32-05-e5",
+      "type": "true_false",
+      "statement": "John calls himself a brother who shares the suffering of his readers.",
+      "answer": true,
+      "explain": "He did not write as a great lord but as one of them."
+    }
+  ],
+  "reflection": "In which lonely time has God shown you something?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The Book of Revelation names its writer only as John. Tradition sees the apostle in him, and some readers disagree."
+  }
+}

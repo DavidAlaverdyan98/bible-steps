@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Asleep between two soldiers",
+  "passageLabel": "Peter is freed from prison in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 12,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "King Herod has had James killed, and now Peter lies in prison with two chains. The night before his trial he is sound asleep. An angel wakes him, and the iron gate opens by itself.",
+  "exercises": [
+    {
+      "id": "pp-31-15-e1",
+      "type": "true_false",
+      "statement": "The friends in the house believed at once that Peter was at the door.",
+      "answer": false,
+      "explain": "They told Rhoda that she was out of her mind, although they had been praying for him."
+    },
+    {
+      "id": "pp-31-15-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter sleeps in chains",
+        "The angel strikes his side",
+        "The iron gate opens",
+        "Peter tells his friends what happened"
+      ],
+      "explain": "Peter, who once could not watch with Jesus, could now sleep in peace in the greatest danger."
+    },
+    {
+      "id": "pp-31-15-e3",
+      "type": "fill_gap",
+      "text": "Put on your cloak and ___ me, said the angel.",
+      "options": [
+        "carry",
+        "forget",
+        "follow"
+      ],
+      "answer": 2,
+      "explain": "Step by step Peter was led into freedom."
+    },
+    {
+      "id": "pp-31-15-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The chains",
+          "right": "Fall from his hands"
+        },
+        {
+          "left": "The guards",
+          "right": "Notice nothing"
+        },
+        {
+          "left": "Rhoda",
+          "right": "Leaves Peter standing at the door for joy"
+        },
+        {
+          "left": "The house of Mary, the mother of Mark",
+          "right": "Where the friends are praying"
+        }
+      ],
+      "explain": "God's answer stood at the door while they were still asking."
+    },
+    {
+      "id": "pp-31-15-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Peter think at first about what was happening?",
+      "options": [
+        "That Rhoda had helped him",
+        "That it was a trap",
+        "That he was seeing a vision",
+        "That it was already day"
+      ],
+      "answer": 2,
+      "explain": "Only when he stood alone in the street did he understand."
+    }
+  ],
+  "reflection": "For which person in trouble could you pray together with others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

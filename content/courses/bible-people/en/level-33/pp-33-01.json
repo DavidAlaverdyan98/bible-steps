@@ -1,0 +1,93 @@
+{
+  "id": "pp-33-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 33,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Two sisters, one guest",
+  "passageLabel": "Martha and Mary welcome Jesus in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 10,
+    "verses": "38-42"
+  },
+  "estMinutes": 4,
+  "summary": "Martha opens her house to Jesus and has a lot to do. Her sister Mary sits down at his feet and listens to him. Martha becomes upset and asks Jesus to send Mary into the kitchen.",
+  "exercises": [
+    {
+      "id": "pp-33-01-e1",
+      "type": "fill_gap",
+      "text": "Mary has chosen the good part, and it will not be ___ away from her.",
+      "options": [
+        "taken",
+        "thrown",
+        "sold"
+      ],
+      "answer": 0,
+      "explain": "What we receive from Jesus stays with us."
+    },
+    {
+      "id": "pp-33-01-e2",
+      "type": "true_false",
+      "statement": "Jesus had come to Mary's house without being invited.",
+      "answer": false,
+      "explain": "It was Martha who welcomed him into her home."
+    },
+    {
+      "id": "pp-33-01-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Martha welcomes Jesus",
+        "Mary sits down to listen",
+        "Martha complains",
+        "Jesus answers her"
+      ],
+      "explain": "Jesus did not need a perfect meal, he wanted to be with them."
+    },
+    {
+      "id": "pp-33-01-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Martha ask Jesus?",
+      "options": [
+        "How long will you stay",
+        "Will you teach me too",
+        "Do you not care that I work alone",
+        "Are you hungry"
+      ],
+      "answer": 2,
+      "explain": "Behind her question was tiredness and disappointment."
+    },
+    {
+      "id": "pp-33-01-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Martha",
+          "right": "Serves with full hands"
+        },
+        {
+          "left": "Mary",
+          "right": "Listens with an open heart"
+        },
+        {
+          "left": "Jesus",
+          "right": "Loves both sisters"
+        },
+        {
+          "left": "The better part",
+          "right": "Time with Jesus"
+        }
+      ],
+      "explain": "Work is good, but it must not make us forget the guest."
+    }
+  ],
+  "reflection": "What keeps you so busy that you no longer listen?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

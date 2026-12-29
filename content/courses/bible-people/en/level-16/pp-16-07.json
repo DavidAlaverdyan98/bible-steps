@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "What a father wants his child to know",
+  "passageLabel": "A father's advice in the book of Proverbs",
+  "passageRef": {
+    "book": "PRO",
+    "chapter": 3,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Many of the proverbs carry the name of Solomon. In this part a father speaks to his child about a good life. The centre of it is trust in the Lord with the whole heart, on all paths and even when he corrects us.",
+  "exercises": [
+    {
+      "id": "pp-16-07-e1",
+      "type": "true_false",
+      "statement": "God corrects those whom he loves, as a father corrects his child.",
+      "answer": true,
+      "explain": "Correction is not a sign that he has turned away."
+    },
+    {
+      "id": "pp-16-07-e2",
+      "type": "fill_gap",
+      "text": "Do not lean on your own ___.",
+      "options": [
+        "staff",
+        "understanding",
+        "neighbour"
+      ],
+      "answer": 1,
+      "explain": "Thinking is good, but it is not strong enough to carry everything."
+    },
+    {
+      "id": "pp-16-07-e3",
+      "type": "multiple_choice",
+      "prompt": "With what should we honour the Lord?",
+      "options": [
+        "With long speeches",
+        "With silence only",
+        "With what we own and the first of our harvest",
+        "With expensive clothes"
+      ],
+      "answer": 2,
+      "explain": "Trust also shows in how we use what we have."
+    },
+    {
+      "id": "pp-16-07-e4",
+      "type": "order_events",
+      "prompt": "Put the advice in order.",
+      "items": [
+        "Do not forget the teaching",
+        "Trust in the Lord",
+        "Do not think yourself wise",
+        "Do not despise correction"
+      ],
+      "explain": "Each step leads a little further away from pride."
+    },
+    {
+      "id": "pp-16-07-e5",
+      "type": "match_pairs",
+      "prompt": "Match the advice with its promise.",
+      "pairs": [
+        {
+          "left": "Keep the teaching",
+          "right": "Long life and peace"
+        },
+        {
+          "left": "Think of God on all your ways",
+          "right": "Straight paths"
+        },
+        {
+          "left": "Turn away from evil",
+          "right": "Health and refreshment"
+        },
+        {
+          "left": "Honour God with your goods",
+          "right": "Full barns"
+        }
+      ],
+      "explain": "These are words of wisdom about how life usually works, not a guarantee against every trouble."
+    }
+  ],
+  "reflection": "In which matter do you find it hard to lean on God rather than on yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

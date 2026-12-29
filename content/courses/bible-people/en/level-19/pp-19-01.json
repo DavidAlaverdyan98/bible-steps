@@ -1,0 +1,93 @@
+{
+  "id": "pp-19-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 19,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Running the other way",
+  "passageLabel": "Jonah on the ship in the book of Jonah",
+  "passageRef": {
+    "book": "JON",
+    "chapter": 1,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "God sends Jonah to the great city of Nineveh, but he goes down to the harbour and pays for a ship to Tarshish. A violent storm comes up, and the frightened sailors pray to their gods and throw the cargo overboard. Jonah is asleep below deck until the captain wakes him.",
+  "exercises": [
+    {
+      "id": "pp-19-01-e1",
+      "type": "fill_gap",
+      "text": "How can you ___? Get up and call on your God! said the captain.",
+      "options": [
+        "eat",
+        "sleep",
+        "sing"
+      ],
+      "answer": 1,
+      "explain": "A sailor from another people called the prophet to prayer."
+    },
+    {
+      "id": "pp-19-01-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nineveh",
+          "right": "Where God sends Jonah"
+        },
+        {
+          "left": "Tarshish",
+          "right": "Where Jonah wants to go"
+        },
+        {
+          "left": "Joppa",
+          "right": "The harbour with the ship"
+        },
+        {
+          "left": "The great fish",
+          "right": "Sent by God"
+        }
+      ],
+      "explain": "Jonah ran from God, but God did not run from Jonah."
+    },
+    {
+      "id": "pp-19-01-e3",
+      "type": "multiple_choice",
+      "prompt": "How did the sailors find out who was the cause of the storm?",
+      "options": [
+        "They read a letter",
+        "They counted the passengers",
+        "They cast lots",
+        "They asked a prophet"
+      ],
+      "answer": 2,
+      "explain": "The lot fell on Jonah, and he told them everything."
+    },
+    {
+      "id": "pp-19-01-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jonah boards the ship",
+        "A storm rises",
+        "The sailors throw him into the sea",
+        "The fish swallows Jonah"
+      ],
+      "explain": "The sea became calm, and the sailors honoured the Lord."
+    },
+    {
+      "id": "pp-19-01-e5",
+      "type": "true_false",
+      "statement": "Jonah himself told the sailors to throw him into the sea.",
+      "answer": true,
+      "explain": "He knew that the storm had come because of him."
+    }
+  ],
+  "reflection": "From which task or conversation are you running away?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

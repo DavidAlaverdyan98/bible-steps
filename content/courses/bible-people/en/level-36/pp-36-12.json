@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "Riot in the temple",
+  "passageLabel": "Paul is arrested in Jerusalem in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 21,
+    "verses": "27-40"
+  },
+  "estMinutes": 4,
+  "summary": "Some people see Paul in the temple and shout that he has brought foreigners into the holy place. In a few minutes the whole city is in uproar, and the crowd wants to kill him. Roman soldiers pull him out, and on the stairs Paul asks to be allowed to say something.",
+  "exercises": [
+    {
+      "id": "pp-36-12-e1",
+      "type": "multiple_choice",
+      "prompt": "In what language did Paul first speak to the commander, to his surprise?",
+      "options": [
+        "Persian",
+        "Latin",
+        "Greek",
+        "Egyptian"
+      ],
+      "answer": 2,
+      "explain": "The commander had taken him for a rebel from Egypt."
+    },
+    {
+      "id": "pp-36-12-e2",
+      "type": "true_false",
+      "statement": "The people had really seen Paul bring a foreigner into the temple.",
+      "answer": false,
+      "explain": "They had only seen a foreigner with him in the city and supposed the rest."
+    },
+    {
+      "id": "pp-36-12-e3",
+      "type": "fill_gap",
+      "text": "I am a Jew from ___, a citizen of no unimportant city.",
+      "options": [
+        "Athens",
+        "Rome",
+        "Tarsus"
+      ],
+      "answer": 2,
+      "explain": "Paul was proud of his home and used it to gain a hearing."
+    },
+    {
+      "id": "pp-36-12-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul is seized in the temple",
+        "The commander runs down with soldiers",
+        "Paul asks for permission to speak",
+        "The crowd becomes silent"
+      ],
+      "explain": "To the people who had just beaten him Paul wanted to tell the good news."
+    },
+    {
+      "id": "pp-36-12-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The crowd",
+          "right": "Shouts one thing and another"
+        },
+        {
+          "left": "The commander",
+          "right": "Has him bound with two chains"
+        },
+        {
+          "left": "The soldiers",
+          "right": "Carry him up the stairs"
+        },
+        {
+          "left": "Paul",
+          "right": "Motions with his hand for silence"
+        }
+      ],
+      "explain": "A false rumour had nearly cost Paul his life."
+    }
+  ],
+  "reflection": "Have you ever judged someone because of a rumour?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

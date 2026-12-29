@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Standing for the book",
+  "passageLabel": "The people hear God's law in the book of Nehemiah",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 8,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "The wall is finished, and all the people come together in the open square by the Water Gate. From early morning until midday they listen to Ezra reading from the law. Teachers walk among them and explain, so that everyone can follow.",
+  "exercises": [
+    {
+      "id": "pp-26-05-e1",
+      "type": "fill_gap",
+      "text": "Ezra stood on a ___ platform that had been made for the occasion.",
+      "options": [
+        "stone",
+        "golden",
+        "wooden"
+      ],
+      "answer": 2,
+      "explain": "Everybody was to see him and hear him well."
+    },
+    {
+      "id": "pp-26-05-e2",
+      "type": "multiple_choice",
+      "prompt": "What did the people do when Ezra opened the book?",
+      "options": [
+        "They stood up",
+        "They went home",
+        "They began to eat",
+        "They sat down"
+      ],
+      "answer": 0,
+      "explain": "They showed how much God's word meant to them."
+    },
+    {
+      "id": "pp-26-05-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ezra",
+          "right": "Reads from the law"
+        },
+        {
+          "left": "The Levites",
+          "right": "Explain the words"
+        },
+        {
+          "left": "Nehemiah",
+          "right": "Tells the people not to mourn"
+        },
+        {
+          "left": "The people",
+          "right": "Lift their hands and say amen"
+        }
+      ],
+      "explain": "After the wall was built, the hearts were built up too."
+    },
+    {
+      "id": "pp-26-05-e4",
+      "type": "true_false",
+      "statement": "Only the men were allowed to listen to the reading.",
+      "answer": false,
+      "explain": "Men, women and all who could understand were there."
+    },
+    {
+      "id": "pp-26-05-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people gather in the square",
+        "Ezra opens the book",
+        "The Levites explain it",
+        "The people go to eat and to share"
+      ],
+      "explain": "Nehemiah knew that a city needs more than walls: it needs God's word and shared joy."
+    }
+  ],
+  "reflection": "When did a passage from the Bible last become really clear to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

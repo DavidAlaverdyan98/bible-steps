@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Down the wall in a basket",
+  "passageLabel": "Saul's first months as a believer in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 9,
+    "verses": "23-31"
+  },
+  "estMinutes": 4,
+  "summary": "Saul begins to preach in Damascus that Jesus is the Son of God, and soon people plan to kill him. His friends help him to escape in an unusual way. In Jerusalem the disciples are afraid of him, until one man takes his side.",
+  "exercises": [
+    {
+      "id": "pp-36-04-e1",
+      "type": "fill_gap",
+      "text": "Saul's friends let him down through the wall in a ___ at night.",
+      "options": [
+        "boat",
+        "basket",
+        "barrel"
+      ],
+      "answer": 1,
+      "explain": "The proud young man left Damascus in a very humble way."
+    },
+    {
+      "id": "pp-36-04-e2",
+      "type": "multiple_choice",
+      "prompt": "Who brought Saul to the apostles and spoke for him?",
+      "options": [
+        "Pilate",
+        "Nicodemus",
+        "Barnabas",
+        "Thomas"
+      ],
+      "answer": 2,
+      "explain": "His name means son of encouragement, and he lived up to it."
+    },
+    {
+      "id": "pp-36-04-e3",
+      "type": "true_false",
+      "statement": "The disciples in Jerusalem welcomed Saul with open arms at once.",
+      "answer": false,
+      "explain": "They did not believe that he was really a disciple."
+    },
+    {
+      "id": "pp-36-04-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul preaches in Damascus",
+        "He escapes at night",
+        "Barnabas speaks for him",
+        "The believers send him home to Tarsus"
+      ],
+      "explain": "Then the churches had peace and grew."
+    },
+    {
+      "id": "pp-36-04-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The guarded gates",
+          "right": "Where his enemies wait"
+        },
+        {
+          "left": "The basket",
+          "right": "The way to freedom"
+        },
+        {
+          "left": "Barnabas",
+          "right": "Trusts him first"
+        },
+        {
+          "left": "Tarsus",
+          "right": "Where he is sent for safety"
+        }
+      ],
+      "explain": "Everyone who begins again needs a Barnabas."
+    }
+  ],
+  "reflection": "For whom could you be a Barnabas and say: give this person a chance?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

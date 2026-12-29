@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Until the sun came up",
+  "passageLabel": "Jacob wrestles through the night in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 32,
+    "verses": "22-32"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob stays behind alone, and someone wrestles with him until dawn. His hip is hurt, but he will not let go until he is blessed. He receives a new name, and when the sun rises he goes on, limping.",
+  "exercises": [
+    {
+      "id": "pp-5-07-e1",
+      "type": "fill_gap",
+      "text": "The sun rose on Jacob as he passed by, ___ because of his hip.",
+      "options": [
+        "limping",
+        "singing",
+        "running"
+      ],
+      "answer": 0,
+      "explain": "His weakness became a memory of the night that changed him."
+    },
+    {
+      "id": "pp-5-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob is left alone",
+        "He wrestles until dawn",
+        "He is given a new name",
+        "He limps away in the sunlight"
+      ],
+      "explain": "Jacob met God before he met Esau."
+    },
+    {
+      "id": "pp-5-07-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The night",
+          "right": "The time of struggle"
+        },
+        {
+          "left": "The touch on the hip",
+          "right": "Jacob's weakness"
+        },
+        {
+          "left": "The new name",
+          "right": "A new beginning"
+        },
+        {
+          "left": "The sunrise",
+          "right": "Jacob goes forward"
+        }
+      ],
+      "explain": "Years before, Jacob stole a blessing, and now he asked for one honestly."
+    },
+    {
+      "id": "pp-5-07-e4",
+      "type": "true_false",
+      "statement": "Jacob learned the name of the one who wrestled with him.",
+      "answer": false,
+      "explain": "He asked for it, but received a blessing instead of an answer."
+    },
+    {
+      "id": "pp-5-07-e5",
+      "type": "multiple_choice",
+      "prompt": "Why did Jacob call the place Peniel?",
+      "options": [
+        "He had found water there",
+        "He had buried a friend there",
+        "He had seen God face to face and lived",
+        "He had won much gold there"
+      ],
+      "answer": 2,
+      "explain": "The name speaks of the face of God."
+    }
+  ],
+  "reflection": "What have you been wrestling with God about?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

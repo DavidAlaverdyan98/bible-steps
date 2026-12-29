@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-04",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Between a father and a friend",
+  "passageLabel": "Jonathan and David part in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 20,
+    "verses": "1-42"
+  },
+  "estMinutes": 4,
+  "summary": "David says that there is only a step between him and death. Jonathan cannot believe it, and at the new moon feast he tests his father's heart. That evening he learns the truth, and the next morning he has to send his best friend away.",
+  "exercises": [
+    {
+      "id": "pp-14-04-e1",
+      "type": "true_false",
+      "statement": "Jonathan ate nothing on the second day of the feast.",
+      "answer": true,
+      "explain": "He was grieved because his father had treated David shamefully."
+    },
+    {
+      "id": "pp-14-04-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David asks what he has done wrong",
+        "Saul notices the empty place",
+        "Jonathan leaves the table",
+        "The friends weep and part"
+      ],
+      "explain": "Go in peace, said Jonathan, though his own heart was breaking."
+    },
+    {
+      "id": "pp-14-04-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Jonathan ask David to promise?",
+      "options": [
+        "A revenge on Saul",
+        "A house in Bethlehem",
+        "Half of the kingdom",
+        "Kindness to his family for ever"
+      ],
+      "answer": 3,
+      "explain": "Jonathan already believed that God would give David victory."
+    },
+    {
+      "id": "pp-14-04-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The empty seat",
+          "right": "Makes Saul ask questions"
+        },
+        {
+          "left": "The new moon",
+          "right": "The time of the feast"
+        },
+        {
+          "left": "The boy",
+          "right": "Knows nothing of the plan"
+        },
+        {
+          "left": "The stone in the field",
+          "right": "Where David waits"
+        }
+      ],
+      "explain": "Everyday things carried a secret that saved a life."
+    },
+    {
+      "id": "pp-14-04-e5",
+      "type": "fill_gap",
+      "text": "Whatever your soul ___, I will do it for you, said Jonathan.",
+      "options": [
+        "desires",
+        "forgets",
+        "loses"
+      ],
+      "answer": 0,
+      "explain": "These are words of a friend who holds nothing back."
+    }
+  ],
+  "reflection": "When were you torn between two people whom you love?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

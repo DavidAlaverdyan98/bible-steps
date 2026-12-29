@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "He chose the harder road",
+  "passageLabel": "Moses among the people of faith in Hebrews",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 11,
+    "verses": "23-29"
+  },
+  "estMinutes": 4,
+  "summary": "The letter to the Hebrews looks back and asks why Moses did what he did. He could have been called the son of Pharaoh's daughter, but he chose to suffer with God's people. He kept going, because he lived as if he could see the God who is invisible.",
+  "exercises": [
+    {
+      "id": "pp-7-20-e1",
+      "type": "true_false",
+      "statement": "Hebrews also praises the faith of Moses' parents.",
+      "answer": true,
+      "explain": "They hid him and were not afraid of the king's order."
+    },
+    {
+      "id": "pp-7-20-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "His parents",
+          "right": "Hid him for three months"
+        },
+        {
+          "left": "The palace",
+          "right": "Pleasure for a short time"
+        },
+        {
+          "left": "The people of God",
+          "right": "Shared suffering"
+        },
+        {
+          "left": "The invisible God",
+          "right": "The source of his strength"
+        }
+      ],
+      "explain": "Each choice in his life said whom he trusted."
+    },
+    {
+      "id": "pp-7-20-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Moses refuse?",
+      "options": [
+        "To leave the river",
+        "To be called the son of Pharaoh's daughter",
+        "To speak with God",
+        "To help his brother"
+      ],
+      "answer": 1,
+      "explain": "A comfortable name was not worth as much to him as his people."
+    },
+    {
+      "id": "pp-7-20-e4",
+      "type": "order_events",
+      "prompt": "Put the events in the order of the passage.",
+      "items": [
+        "His parents hide him",
+        "He refuses the royal name",
+        "He leaves Egypt",
+        "The people cross the sea"
+      ],
+      "explain": "Faith was not a feeling for Moses, but a road he walked."
+    },
+    {
+      "id": "pp-7-20-e5",
+      "type": "fill_gap",
+      "text": "He counted disgrace for Christ greater riches than the ___ of Egypt.",
+      "options": [
+        "treasures",
+        "rivers",
+        "armies"
+      ],
+      "answer": 0,
+      "explain": "The letter measures wealth in a new way."
+    }
+  ],
+  "reflection": "Between which two roads do you have to choose, and which one leads closer to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

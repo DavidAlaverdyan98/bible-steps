@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Buying a field in wartime",
+  "passageLabel": "Jeremiah buys land in the book of Jeremiah",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 32,
+    "verses": "6-15"
+  },
+  "estMinutes": 4,
+  "summary": "The army of Babylon stands around Jerusalem, and Jeremiah is a prisoner in the court of the guard. Just then his cousin comes and offers him a field in their home village. It is the worst time to buy land, but Jeremiah buys it, because God tells him to.",
+  "exercises": [
+    {
+      "id": "pp-21-07-e1",
+      "type": "true_false",
+      "statement": "Jeremiah knew beforehand that his cousin would come.",
+      "answer": true,
+      "explain": "The Lord had told him, so he recognised that this was from God."
+    },
+    {
+      "id": "pp-21-07-e2",
+      "type": "multiple_choice",
+      "prompt": "Where were the papers of the purchase kept?",
+      "options": [
+        "In a clay jar",
+        "Under a tree",
+        "In the king's treasury",
+        "In the temple lamp"
+      ],
+      "answer": 0,
+      "explain": "They were to last for a long time."
+    },
+    {
+      "id": "pp-21-07-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Anathoth",
+          "right": "Jeremiah's home village"
+        },
+        {
+          "left": "Baruch",
+          "right": "Takes care of the documents"
+        },
+        {
+          "left": "The seventeen pieces of silver",
+          "right": "The price of the field"
+        },
+        {
+          "left": "The witnesses",
+          "right": "Sign the paper"
+        }
+      ],
+      "explain": "Hope is more than a feeling, it can also be a deed."
+    },
+    {
+      "id": "pp-21-07-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The army surrounds the city",
+        "The cousin offers the field",
+        "Jeremiah weighs out the silver",
+        "Baruch puts the papers in a jar"
+      ],
+      "explain": "Jeremiah put his money where his faith was."
+    },
+    {
+      "id": "pp-21-07-e5",
+      "type": "fill_gap",
+      "text": "Houses, fields and ___ will again be bought in this land.",
+      "options": [
+        "armies",
+        "prisoners",
+        "vineyards"
+      ],
+      "answer": 2,
+      "explain": "The purchase was a promise that everybody could touch."
+    }
+  ],
+  "reflection": "What could you plant or begin today as a sign of hope?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

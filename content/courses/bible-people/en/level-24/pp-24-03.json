@@ -1,0 +1,93 @@
+{
+  "id": "pp-24-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 24,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Everyone bows, three stand",
+  "passageLabel": "The golden statue in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 3,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "King Nebuchadnezzar sets up a huge statue and calls all his officials to its dedication. When the horns and harps sound, everyone must fall down and worship it. In the great crowd three men remain standing, and it does not go unnoticed.",
+  "exercises": [
+    {
+      "id": "pp-24-03-e1",
+      "type": "multiple_choice",
+      "prompt": "Who accused the three men before the king?",
+      "options": [
+        "Daniel",
+        "Their own families",
+        "The musicians",
+        "Certain Chaldeans"
+      ],
+      "answer": 3,
+      "explain": "Envy may have played a part, for they mentioned the high positions of the three."
+    },
+    {
+      "id": "pp-24-03-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The statue is set up",
+        "The officials gather",
+        "The music begins",
+        "The three are reported to the king"
+      ],
+      "explain": "They made no speech and simply did not bow."
+    },
+    {
+      "id": "pp-24-03-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The plain of Dura",
+          "right": "Where the statue stands"
+        },
+        {
+          "left": "The herald",
+          "right": "Calls out the order"
+        },
+        {
+          "left": "The crowd",
+          "right": "Falls down together"
+        },
+        {
+          "left": "The three friends",
+          "right": "Remain standing"
+        }
+      ],
+      "explain": "It takes courage to stand when everybody else bows."
+    },
+    {
+      "id": "pp-24-03-e4",
+      "type": "fill_gap",
+      "text": "Whoever does not fall down will be thrown into a blazing ___.",
+      "options": [
+        "den",
+        "river",
+        "furnace"
+      ],
+      "answer": 2,
+      "explain": "It was a threat meant to silence every conscience."
+    },
+    {
+      "id": "pp-24-03-e5",
+      "type": "true_false",
+      "statement": "The three friends had high positions in the province of Babylon.",
+      "answer": true,
+      "explain": "They had much to lose when they refused."
+    }
+  ],
+  "reflection": "When is it hard for you to be the only one who does something differently?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

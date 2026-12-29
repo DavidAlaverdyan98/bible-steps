@@ -1,0 +1,93 @@
+{
+  "id": "pp-34-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 34,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "In broad daylight",
+  "passageLabel": "Nicodemus helps to bury Jesus in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 19,
+    "verses": "38-42"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus has died on the cross, and most of his friends have disappeared. Joseph of Arimathea asks Pilate for the body. Then Nicodemus comes too, the man who had once come at night, and he brings a very large and costly amount of spices.",
+  "exercises": [
+    {
+      "id": "pp-34-05-e1",
+      "type": "true_false",
+      "statement": "Nicodemus came secretly after midnight, so that nobody would see him.",
+      "answer": false,
+      "explain": "The burial had to be finished before the Sabbath began, so he came while it was still day."
+    },
+    {
+      "id": "pp-34-05-e2",
+      "type": "match_pairs",
+      "prompt": "Match the step with what Nicodemus did.",
+      "pairs": [
+        {
+          "left": "At night",
+          "right": "He comes with questions"
+        },
+        {
+          "left": "In the council",
+          "right": "He asks for fairness"
+        },
+        {
+          "left": "At the cross",
+          "right": "He gives his best"
+        },
+        {
+          "left": "In the garden",
+          "right": "He lays Jesus to rest"
+        }
+      ],
+      "explain": "His faith grew slowly, step by step."
+    },
+    {
+      "id": "pp-34-05-e3",
+      "type": "multiple_choice",
+      "prompt": "Who gave permission to take the body of Jesus?",
+      "options": [
+        "The emperor",
+        "Pilate",
+        "Herod",
+        "Caiaphas"
+      ],
+      "answer": 1,
+      "explain": "Joseph and Nicodemus risked their good name for this."
+    },
+    {
+      "id": "pp-34-05-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus dies on the cross",
+        "Pilate agrees to Joseph's request",
+        "Nicodemus arrives with his gift",
+        "The two men bury Jesus near by"
+      ],
+      "explain": "When it was most dangerous to belong to Jesus, Nicodemus stood beside him openly."
+    },
+    {
+      "id": "pp-34-05-e5",
+      "type": "fill_gap",
+      "text": "They wrapped the body in linen with the ___, as was the custom.",
+      "options": [
+        "spices",
+        "letters",
+        "flowers"
+      ],
+      "answer": 0,
+      "explain": "Their love could not save Jesus, but it honoured him."
+    }
+  ],
+  "reflection": "Which step would bring your faith a little more into the daylight?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

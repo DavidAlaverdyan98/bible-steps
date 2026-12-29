@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The man who walked with God",
+  "passageLabel": "God speaks to Noah in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 6,
+    "verses": "9-22"
+  },
+  "estMinutes": 4,
+  "summary": "Noah is a good man among people who have filled the earth with cruelty, and the Bible says that he walked with God. God tells him to build a huge boat, because a flood is coming. Noah does everything just as God commands him.",
+  "exercises": [
+    {
+      "id": "pp-2-01-e1",
+      "type": "fill_gap",
+      "text": "Noah was a righteous man among the people of his ___.",
+      "options": [
+        "army",
+        "time",
+        "palace"
+      ],
+      "answer": 1,
+      "explain": "He did not wait for others to change first."
+    },
+    {
+      "id": "pp-2-01-e2",
+      "type": "true_false",
+      "statement": "God told Noah to store food of every kind in the ark.",
+      "answer": true,
+      "explain": "The boat had to be ready for a long stay."
+    },
+    {
+      "id": "pp-2-01-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God sees that the earth is ruined",
+        "He tells Noah about the flood",
+        "He explains how to build",
+        "Noah does all that he was told"
+      ],
+      "explain": "The passage does not record a single word of Noah, only what he did."
+    },
+    {
+      "id": "pp-2-01-e4",
+      "type": "multiple_choice",
+      "prompt": "Who were Noah's three sons?",
+      "options": [
+        "Esau, Jacob and Joseph",
+        "Eliab, Abinadab and Shammah",
+        "Cain, Abel and Seth",
+        "Shem, Ham and Japheth"
+      ],
+      "answer": 3,
+      "explain": "The families of many nations later come from them."
+    },
+    {
+      "id": "pp-2-01-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The rooms",
+          "right": "Places for people and animals"
+        },
+        {
+          "left": "The pitch",
+          "right": "Keeps the water out"
+        },
+        {
+          "left": "The door",
+          "right": "Placed in the side"
+        },
+        {
+          "left": "The covenant",
+          "right": "God's bond with Noah"
+        }
+      ],
+      "explain": "God gave a clear plan, and Noah followed it piece by piece."
+    }
+  ],
+  "reflection": "In what matter do you need to live differently from the people around you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

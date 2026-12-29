@@ -1,0 +1,94 @@
+{
+  "id": "pp-17-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Enough, Lord",
+  "passageLabel": "Elijah under the broom tree in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 19,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "Right after his greatest victory Elijah receives a death threat from Queen Jezebel. He runs for his life, leaves his servant behind and walks alone into the wilderness. There he sits down and tells God that he cannot go on.",
+  "exercises": [
+    {
+      "id": "pp-17-06-e1",
+      "type": "true_false",
+      "statement": "A strong believer never feels hopeless.",
+      "answer": false,
+      "explain": "Elijah was one of the greatest prophets, and he wished to die."
+    },
+    {
+      "id": "pp-17-06-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A messenger brings the threat",
+        "Elijah walks a day into the wilderness",
+        "He eats and sleeps again",
+        "He goes on in the strength of that food"
+      ],
+      "explain": "Sometimes the holiest thing you can do is to eat, rest and let God care for you."
+    },
+    {
+      "id": "pp-17-06-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jezebel",
+          "right": "Sends a threat"
+        },
+        {
+          "left": "Beersheba",
+          "right": "Where the servant stays behind"
+        },
+        {
+          "left": "The tree",
+          "right": "Gives a little shade"
+        },
+        {
+          "left": "The angel",
+          "right": "Touches him twice"
+        }
+      ],
+      "explain": "God cared for body and soul before he spoke of a new task."
+    },
+    {
+      "id": "pp-17-06-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Elijah find beside his head when he woke up?",
+      "options": [
+        "Fresh bread and a jar of water",
+        "A sword",
+        "His old cloak",
+        "A letter from the king"
+      ],
+      "answer": 0,
+      "explain": "God's first answer to his despair was food and sleep."
+    },
+    {
+      "id": "pp-17-06-e5",
+      "type": "fill_gap",
+      "text": "The ___ is too long for you, said the angel.",
+      "options": [
+        "night",
+        "story",
+        "journey"
+      ],
+      "answer": 2,
+      "explain": "The angel spoke kindly about his weakness."
+    }
+  ],
+  "reflection": "What do you need most when you are exhausted?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: This lesson speaks of a man who wished to die. The app could add a line telling readers to talk to someone they trust when they feel this way."
+  }
+}

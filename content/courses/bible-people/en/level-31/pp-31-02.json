@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Out into the deep",
+  "passageLabel": "Peter's great catch in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 5,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Peter has worked all night and caught nothing, and now he is washing his nets. Jesus asks to use his boat as a pulpit, and afterwards he sends him out into deep water. What happens there brings Peter to his knees.",
+  "exercises": [
+    {
+      "id": "pp-31-02-e1",
+      "type": "true_false",
+      "statement": "Peter caught nothing because he had stayed at home that night.",
+      "answer": false,
+      "explain": "He had worked hard the whole night through."
+    },
+    {
+      "id": "pp-31-02-e2",
+      "type": "fill_gap",
+      "text": "Do not be afraid, from now on you will catch ___.",
+      "options": [
+        "people",
+        "whales",
+        "thieves"
+      ],
+      "answer": 0,
+      "explain": "Jesus did not go away but gave Peter a new life."
+    },
+    {
+      "id": "pp-31-02-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus teaches from the boat",
+        "They row into deep water",
+        "Two boats are filled",
+        "Peter leaves everything and follows"
+      ],
+      "explain": "The biggest catch of his life was the one Peter left behind."
+    },
+    {
+      "id": "pp-31-02-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Peter say when he fell down before Jesus?",
+      "options": [
+        "Give me more fish",
+        "Go away from me, for I am a sinful man",
+        "Teach my brother",
+        "Buy my boat"
+      ],
+      "answer": 1,
+      "explain": "Close to Jesus he saw himself more clearly."
+    },
+    {
+      "id": "pp-31-02-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The empty nets",
+          "right": "A night without success"
+        },
+        {
+          "left": "The boat",
+          "right": "Becomes a place for teaching"
+        },
+        {
+          "left": "The partners",
+          "right": "Help to pull in the fish"
+        },
+        {
+          "left": "The shore",
+          "right": "Where they leave everything"
+        }
+      ],
+      "explain": "Jesus entered Peter's working day and changed it."
+    }
+  ],
+  "reflection": "Where is Jesus inviting you to try once more?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

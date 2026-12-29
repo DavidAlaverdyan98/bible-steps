@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "A family before Pharaoh",
+  "passageLabel": "Joseph brings his father to Pharaoh in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 47,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph tells Pharaoh that his family has come, and he presents five of his brothers. They say openly that they are shepherds, and Pharaoh gives them the best of the land. Then old Jacob stands before the mighty king and blesses him.",
+  "exercises": [
+    {
+      "id": "pp-6-09-e1",
+      "type": "fill_gap",
+      "text": "Jacob ___ Pharaoh, both when he came and when he left.",
+      "options": [
+        "blessed",
+        "paid",
+        "feared"
+      ],
+      "answer": 0,
+      "explain": "The old traveller had something that the king could not buy."
+    },
+    {
+      "id": "pp-6-09-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph speaks with Pharaoh",
+        "The brothers are presented",
+        "Jacob comes before the king",
+        "Joseph settles the family"
+      ],
+      "explain": "Joseph was not ashamed of his simple family in the royal palace."
+    },
+    {
+      "id": "pp-6-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The five brothers",
+          "right": "Say that they are shepherds"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "Gives land in Goshen"
+        },
+        {
+          "left": "Jacob",
+          "right": "Speaks a blessing"
+        },
+        {
+          "left": "Joseph",
+          "right": "Gives food to the whole family"
+        }
+      ],
+      "explain": "The boy who was sold now feeds the ones who sold him."
+    },
+    {
+      "id": "pp-6-09-e4",
+      "type": "multiple_choice",
+      "prompt": "How did Jacob describe the years of his life?",
+      "options": [
+        "Long and proud",
+        "Few and difficult",
+        "Easy and rich",
+        "Quiet and boring"
+      ],
+      "answer": 1,
+      "explain": "He spoke of his life as a journey."
+    },
+    {
+      "id": "pp-6-09-e5",
+      "type": "true_false",
+      "statement": "Pharaoh offered work to capable men among Joseph's brothers.",
+      "answer": true,
+      "explain": "They were to look after his own animals."
+    }
+  ],
+  "reflection": "How do you honour your parents and your roots when life takes you higher?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

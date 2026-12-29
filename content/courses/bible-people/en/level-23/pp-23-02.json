@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-02",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A dream nobody could tell",
+  "passageLabel": "Daniel and the king's secret in the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 2,
+    "verses": "1-30"
+  },
+  "estMinutes": 4,
+  "summary": "King Nebuchadnezzar has a dream that robs him of his sleep. He wants his wise men to tell him both the dream and its meaning, and when they cannot, he orders them all to be killed. Daniel asks for time and goes home to pray with his friends.",
+  "exercises": [
+    {
+      "id": "pp-23-02-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Daniel do first after the secret was shown to him?",
+      "options": [
+        "He asked for money",
+        "He praised God",
+        "He went to sleep",
+        "He ran to the king"
+      ],
+      "answer": 1,
+      "explain": "Before he told anyone, he thanked the giver."
+    },
+    {
+      "id": "pp-23-02-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king cannot sleep",
+        "He threatens the wise men",
+        "Daniel asks for time",
+        "Daniel stands before the king"
+      ],
+      "explain": "Prayer gave Daniel calm in a deadly hurry."
+    },
+    {
+      "id": "pp-23-02-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Arioch",
+          "right": "Is sent to kill the wise men"
+        },
+        {
+          "left": "The astrologers",
+          "right": "Have no answer"
+        },
+        {
+          "left": "The three friends",
+          "right": "Pray with Daniel"
+        },
+        {
+          "left": "The night",
+          "right": "When God shows the dream"
+        }
+      ],
+      "explain": "Daniel saved even the wise men who served other gods."
+    },
+    {
+      "id": "pp-23-02-e4",
+      "type": "fill_gap",
+      "text": "There is a God in ___ who reveals secrets, said Daniel to the king.",
+      "options": [
+        "Babylon",
+        "dreams",
+        "heaven"
+      ],
+      "answer": 2,
+      "explain": "Daniel did not take the honour for himself."
+    },
+    {
+      "id": "pp-23-02-e5",
+      "type": "true_false",
+      "statement": "The wise men said that only the gods could do what the king asked.",
+      "answer": true,
+      "explain": "Without wanting to, they prepared the way for Daniel's God."
+    }
+  ],
+  "reflection": "Whom do you ask to pray with you when things become difficult?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

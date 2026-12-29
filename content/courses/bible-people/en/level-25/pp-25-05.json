@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Two invitations",
+  "passageLabel": "Esther before the king in the book of Esther",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 5,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "On the third day Esther puts on her royal robes and steps into the inner court. The king sees her, is pleased and holds out his golden sceptre. He offers her up to half of his kingdom, but she only invites him and Haman to a meal.",
+  "exercises": [
+    {
+      "id": "pp-25-05-e1",
+      "type": "fill_gap",
+      "text": "Esther came near and touched the top of the ___.",
+      "options": [
+        "table",
+        "sceptre",
+        "wall"
+      ],
+      "answer": 1,
+      "explain": "At this moment she knew that she would live."
+    },
+    {
+      "id": "pp-25-05-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Esther stands in the court",
+        "The king holds out the sceptre",
+        "They eat at Esther's table",
+        "Haman has a gallows built"
+      ],
+      "explain": "Courage is sometimes loud and sometimes sets a table."
+    },
+    {
+      "id": "pp-25-05-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Esther",
+          "right": "Is brave and patient"
+        },
+        {
+          "left": "The king",
+          "right": "Is curious about her wish"
+        },
+        {
+          "left": "Haman",
+          "right": "Goes home proud and then angry"
+        },
+        {
+          "left": "Zeresh",
+          "right": "Advises him to build a gallows"
+        }
+      ],
+      "explain": "While Haman planned death, Esther prepared a meal."
+    },
+    {
+      "id": "pp-25-05-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Esther ask for at the first banquet?",
+      "options": [
+        "A long journey",
+        "Half of the kingdom",
+        "That they come again the next day",
+        "A new palace"
+      ],
+      "answer": 2,
+      "explain": "She waited patiently for the right moment."
+    },
+    {
+      "id": "pp-25-05-e5",
+      "type": "true_false",
+      "statement": "Haman told his wife and friends that he could enjoy nothing as long as he saw Mordecai.",
+      "answer": true,
+      "explain": "One man who did not bow spoiled all his happiness."
+    }
+  ],
+  "reflection": "When is it wise for you to wait for the right moment to speak?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

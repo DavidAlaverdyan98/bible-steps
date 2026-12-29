@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Old rags and strong ropes",
+  "passageLabel": "Jeremiah in the cistern in the book of Jeremiah",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 38,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "Powerful men want to silence Jeremiah and let him down into a deep cistern with no water, only mud. He sinks in, and nobody seems to care. But a foreigner from Ethiopia who works in the palace goes to the king and speaks up for him.",
+  "exercises": [
+    {
+      "id": "pp-21-09-e1",
+      "type": "true_false",
+      "statement": "King Zedekiah protected Jeremiah bravely from the officials.",
+      "answer": false,
+      "explain": "He said that he could do nothing against them, and he let them act."
+    },
+    {
+      "id": "pp-21-09-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jeremiah is let down into the cistern",
+        "Ebed-Melech speaks to the king",
+        "He throws down the rags",
+        "Jeremiah is pulled up"
+      ],
+      "explain": "Courage and tenderness together saved a life."
+    },
+    {
+      "id": "pp-21-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The officials",
+          "right": "Want to silence the prophet"
+        },
+        {
+          "left": "King Zedekiah",
+          "right": "Is weak and changes his mind"
+        },
+        {
+          "left": "Ebed-Melech",
+          "right": "Has courage and kindness"
+        },
+        {
+          "left": "The thirty men",
+          "right": "Help to pull him out"
+        }
+      ],
+      "explain": "A foreigner did what God's own people had failed to do."
+    },
+    {
+      "id": "pp-21-09-e4",
+      "type": "multiple_choice",
+      "prompt": "Why did Ebed-Melech throw old rags down to Jeremiah?",
+      "options": [
+        "To make a flag",
+        "To wipe the walls",
+        "To keep him warm at night",
+        "To protect his arms from the ropes"
+      ],
+      "answer": 3,
+      "explain": "Even in an urgent rescue he thought of what might hurt."
+    },
+    {
+      "id": "pp-21-09-e5",
+      "type": "fill_gap",
+      "text": "Jeremiah sank into the ___.",
+      "options": [
+        "sea",
+        "snow",
+        "mud"
+      ],
+      "answer": 2,
+      "explain": "His enemies wanted him to die there quietly."
+    }
+  ],
+  "reflection": "How could you help someone, not only quickly but also gently?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

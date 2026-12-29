@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A visitor in Nazareth",
+  "passageLabel": "Gabriel speaks to Mary in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 1,
+    "verses": "26-38"
+  },
+  "estMinutes": 4,
+  "summary": "Mary is a young woman in a small town, and she is engaged to Joseph. An angel greets her with words that trouble her, and she wonders what they mean. He tells her that she will have a son whose kingdom will never end.",
+  "exercises": [
+    {
+      "id": "pp-29-01-e1",
+      "type": "true_false",
+      "statement": "Mary was troubled by the greeting and thought about it.",
+      "answer": true,
+      "explain": "She did not answer quickly but listened carefully."
+    },
+    {
+      "id": "pp-29-01-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nazareth",
+          "right": "A small town in Galilee"
+        },
+        {
+          "left": "Gabriel",
+          "right": "Brings God's message"
+        },
+        {
+          "left": "The throne of David",
+          "right": "Promised to her son"
+        },
+        {
+          "left": "Mary's yes",
+          "right": "The answer of trust"
+        }
+      ],
+      "explain": "God did not begin in a palace but with a young woman in a village."
+    },
+    {
+      "id": "pp-29-01-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The angel greets Mary",
+        "She is troubled",
+        "She asks how it can happen",
+        "She says yes to God"
+      ],
+      "explain": "Mary did not see the whole way, but she knew who was leading her."
+    },
+    {
+      "id": "pp-29-01-e4",
+      "type": "fill_gap",
+      "text": "I am the ___ of the Lord, said Mary, let it be as you have said.",
+      "options": [
+        "teacher",
+        "servant",
+        "sister"
+      ],
+      "answer": 1,
+      "explain": "With this yes she put her whole life in God's hands."
+    },
+    {
+      "id": "pp-29-01-e5",
+      "type": "multiple_choice",
+      "prompt": "What news about her relative did the angel give Mary?",
+      "options": [
+        "Elizabeth has moved away",
+        "Elizabeth is ill",
+        "Elizabeth is angry",
+        "Elizabeth is expecting a child in her old age"
+      ],
+      "answer": 3,
+      "explain": "It was a sign to strengthen Mary's trust."
+    }
+  ],
+  "reflection": "To what is God asking you to say yes, although you do not see the whole way?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "pp-20-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "A man of sorrows",
+  "passageLabel": "The suffering servant in the book of Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 53,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Isaiah describes a servant of God whom nobody admires. He is despised, he knows pain, and people think that God is punishing him. But the prophet says that he carries what belongs to others, and that through his wounds healing comes.",
+  "exercises": [
+    {
+      "id": "pp-20-08-e1",
+      "type": "true_false",
+      "statement": "Nothing in the servant's appearance attracted people to him.",
+      "answer": true,
+      "explain": "God's greatest work was hidden in someone who looked unimportant."
+    },
+    {
+      "id": "pp-20-08-e2",
+      "type": "multiple_choice",
+      "prompt": "What does the servant do for those who did wrong?",
+      "options": [
+        "He accuses them",
+        "He avoids them",
+        "He prays for them",
+        "He forgets them"
+      ],
+      "answer": 2,
+      "explain": "Even in his suffering he thinks of others."
+    },
+    {
+      "id": "pp-20-08-e3",
+      "type": "fill_gap",
+      "text": "By his ___ we are healed.",
+      "options": [
+        "words",
+        "wounds",
+        "songs"
+      ],
+      "answer": 1,
+      "explain": "This is one of the best loved sentences of the prophet."
+    },
+    {
+      "id": "pp-20-08-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The young plant",
+          "right": "Grows out of dry ground"
+        },
+        {
+          "left": "The hidden faces",
+          "right": "People turn away from him"
+        },
+        {
+          "left": "The silent mouth",
+          "right": "He does not defend himself"
+        },
+        {
+          "left": "The light after suffering",
+          "right": "God does not leave him in death"
+        }
+      ],
+      "explain": "Christians see Jesus and his cross in this song."
+    },
+    {
+      "id": "pp-20-08-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "He grows up without beauty",
+        "He is despised",
+        "He gives his life",
+        "He sees light and is satisfied"
+      ],
+      "explain": "The way goes through suffering, but it does not end there."
+    }
+  ],
+  "reflection": "What does it mean to you that someone has carried your sorrows?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Jewish and Christian readers explain the servant in different ways. The lesson says plainly that it follows the Christian reading."
+  }
+}

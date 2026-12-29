@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-05",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Trouble in the pot",
+  "passageLabel": "Elisha feeds the hungry in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 4,
+    "verses": "38-44"
+  },
+  "estMinutes": 4,
+  "summary": "There is hunger in the land, and Elisha has a large pot of soup cooked for the prophets. Someone adds wild fruits that he does not know, and the food becomes dangerous. A little later a man brings twenty loaves, and Elisha gives them to a hundred people.",
+  "exercises": [
+    {
+      "id": "pp-18-05-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Elisha throw into the pot?",
+      "options": [
+        "Flour",
+        "Salt",
+        "Oil",
+        "Honey"
+      ],
+      "answer": 0,
+      "explain": "After that the food did nobody any harm."
+    },
+    {
+      "id": "pp-18-05-e2",
+      "type": "true_false",
+      "statement": "Elisha kept the twenty loaves for himself.",
+      "answer": false,
+      "explain": "He told his servant to give them to the people."
+    },
+    {
+      "id": "pp-18-05-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The man who gathered herbs",
+          "right": "Makes a mistake"
+        },
+        {
+          "left": "The hungry prophets",
+          "right": "Cry out in fear"
+        },
+        {
+          "left": "The visitor",
+          "right": "Brings the first bread of his harvest"
+        },
+        {
+          "left": "The servant",
+          "right": "Doubts that it is enough"
+        }
+      ],
+      "explain": "Centuries later Jesus also fed a crowd with a few loaves."
+    },
+    {
+      "id": "pp-18-05-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The soup is cooked in the big pot",
+        "The people cry that there is death in it",
+        "The food becomes safe",
+        "Bread for a hundred is shared"
+      ],
+      "explain": "God cares about something as simple as a pot of soup."
+    },
+    {
+      "id": "pp-18-05-e5",
+      "type": "fill_gap",
+      "text": "They will eat, and there will be some ___ over.",
+      "options": [
+        "sold",
+        "left",
+        "thrown"
+      ],
+      "answer": 1,
+      "explain": "And that is exactly what happened."
+    }
+  ],
+  "reflection": "When have you thought that it was not enough, and then it was enough?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

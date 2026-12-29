@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-03",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A song that turns the world upside down",
+  "passageLabel": "Hannah's prayer of thanks in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 2,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Hannah's heart is full of joy, and she sings. In her song God lifts the poor out of the dust, feeds the hungry and humbles the proud. What God has done for one sad woman shows how he looks at the whole world.",
+  "exercises": [
+    {
+      "id": "pp-12-03-e1",
+      "type": "multiple_choice",
+      "prompt": "To what does Hannah compare God?",
+      "options": [
+        "A lamp",
+        "A rock",
+        "A river",
+        "A bird"
+      ],
+      "answer": 1,
+      "explain": "There is no one like him, she says."
+    },
+    {
+      "id": "pp-12-03-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The hungry",
+          "right": "Are satisfied"
+        },
+        {
+          "left": "The childless woman",
+          "right": "Has children"
+        },
+        {
+          "left": "The bow of the strong",
+          "right": "Is broken"
+        },
+        {
+          "left": "The feet of the faithful",
+          "right": "Are guarded"
+        }
+      ],
+      "explain": "Many years later Mary, the mother of Jesus, sang in a very similar way."
+    },
+    {
+      "id": "pp-12-03-e3",
+      "type": "order_events",
+      "prompt": "Put the parts in order.",
+      "items": [
+        "Hannah's joy in the Lord",
+        "God humbles and lifts up",
+        "God will give strength to his king",
+        "Samuel stays to serve with Eli"
+      ],
+      "explain": "At the end of the song comes the hope of a king, before Israel has ever had one."
+    },
+    {
+      "id": "pp-12-03-e4",
+      "type": "true_false",
+      "statement": "Hannah's song speaks only about her own child.",
+      "answer": false,
+      "explain": "She sings about the poor, the hungry, the proud and even about a future king."
+    },
+    {
+      "id": "pp-12-03-e5",
+      "type": "fill_gap",
+      "text": "The Lord raises the poor from the ___ and seats them with princes.",
+      "options": [
+        "bed",
+        "dust",
+        "sea"
+      ],
+      "answer": 1,
+      "explain": "Hannah had felt like dust herself."
+    }
+  ],
+  "reflection": "If you wrote a song of thanks, what would its first line be?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

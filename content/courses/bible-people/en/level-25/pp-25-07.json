@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Now Esther speaks",
+  "passageLabel": "The second banquet in the book of Esther",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 7,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "At the second meal the king asks once more what Esther wants. Now she speaks: she and her people have been sold to be destroyed. The king wants to know who dares to do such a thing, and Esther points to the man at her own table.",
+  "exercises": [
+    {
+      "id": "pp-25-07-e1",
+      "type": "fill_gap",
+      "text": "The enemy is this wicked ___! said Esther.",
+      "options": [
+        "Haman",
+        "Mordecai",
+        "Hegai"
+      ],
+      "answer": 0,
+      "explain": "It takes courage to call evil by its name."
+    },
+    {
+      "id": "pp-25-07-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Esther say about being sold as slaves?",
+      "options": [
+        "She would have kept silent about it",
+        "She had asked for it",
+        "She had paid for it",
+        "She would have agreed gladly"
+      ],
+      "answer": 0,
+      "explain": "She spoke only because lives were at stake."
+    },
+    {
+      "id": "pp-25-07-e3",
+      "type": "true_false",
+      "statement": "Haman stayed calm and defended himself with good reasons.",
+      "answer": false,
+      "explain": "He was terrified before the king and the queen."
+    },
+    {
+      "id": "pp-25-07-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The queen",
+          "right": "Risks her life for others"
+        },
+        {
+          "left": "The king",
+          "right": "Leaves the room full of rage"
+        },
+        {
+          "left": "Haman",
+          "right": "Begs for his life"
+        },
+        {
+          "left": "The gallows",
+          "right": "Meant for Mordecai, used for Haman"
+        }
+      ],
+      "explain": "The trap that Haman had set caught him himself."
+    },
+    {
+      "id": "pp-25-07-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king asks for Esther's wish",
+        "Esther pleads for her people",
+        "She names the enemy",
+        "Haman loses his power and his life"
+      ],
+      "explain": "Esther could have saved only herself, but she spoke for everyone."
+    }
+  ],
+  "reflection": "For whom should you no longer keep silent?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

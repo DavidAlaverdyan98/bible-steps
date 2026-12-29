@@ -1,0 +1,94 @@
+{
+  "id": "pp-28-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "A birthday and a terrible promise",
+  "passageLabel": "The death of John in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 6,
+    "verses": "14-29"
+  },
+  "estMinutes": 4,
+  "summary": "John has told King Herod that it was wrong to take his brother's wife. Herod puts him in prison but likes to listen to him, because he knows that John is a holy man. On his birthday he makes a careless promise, and his pride costs John his life.",
+  "exercises": [
+    {
+      "id": "pp-28-09-e1",
+      "type": "multiple_choice",
+      "prompt": "Who told the girl what she should ask for?",
+      "options": [
+        "One of the guests",
+        "Her mother Herodias",
+        "A soldier",
+        "The high priest"
+      ],
+      "answer": 1,
+      "explain": "Herodias had long been angry with John."
+    },
+    {
+      "id": "pp-28-09-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John speaks out against the wrong",
+        "He is put in prison",
+        "Herod makes a promise at the feast",
+        "John's disciples bury him"
+      ],
+      "explain": "The voice of truth can be killed, but it cannot be made untrue."
+    },
+    {
+      "id": "pp-28-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Herod",
+          "right": "Hears John gladly and yet fears people"
+        },
+        {
+          "left": "Herodias",
+          "right": "Bears a grudge"
+        },
+        {
+          "left": "The daughter",
+          "right": "Dances before the guests"
+        },
+        {
+          "left": "John's disciples",
+          "right": "Lay his body in a tomb"
+        }
+      ],
+      "explain": "John lost his life, but not his honour before God."
+    },
+    {
+      "id": "pp-28-09-e4",
+      "type": "true_false",
+      "statement": "Herod was very sad about the request, but he did not want to break his word before his guests.",
+      "answer": true,
+      "explain": "He feared their opinion more than doing wrong."
+    },
+    {
+      "id": "pp-28-09-e5",
+      "type": "fill_gap",
+      "text": "It is not ___ for you to have your brother's wife, John had told Herod.",
+      "options": [
+        "lawful",
+        "easy",
+        "cheap"
+      ],
+      "answer": 0,
+      "explain": "He spoke the truth even to a king."
+    }
+  ],
+  "reflection": "Has fear of what others think ever led you to do something you regretted?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The passage tells of an execution. The lesson does not describe it. Please check that the tone suits younger readers."
+  }
+}

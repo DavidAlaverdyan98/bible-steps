@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Twelve pairs of oxen",
+  "passageLabel": "Elisha is called in the first book of Kings",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 19,
+    "verses": "19-21"
+  },
+  "estMinutes": 4,
+  "summary": "Elisha is ploughing a field with twelve pairs of oxen when the prophet Elijah passes by and throws a cloak over him. He understands at once what it means. He says goodbye to his parents, gives a feast and follows Elijah as his helper.",
+  "exercises": [
+    {
+      "id": "pp-18-01-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Elisha use as firewood for the farewell meal?",
+      "options": [
+        "The door of his house",
+        "His old bed",
+        "The wooden gear of his oxen",
+        "Branches from the forest"
+      ],
+      "answer": 2,
+      "explain": "After that there was no plough to come back to."
+    },
+    {
+      "id": "pp-18-01-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The thrown cloak",
+          "right": "A call without words"
+        },
+        {
+          "left": "The oxen",
+          "right": "Become a meal"
+        },
+        {
+          "left": "The neighbours",
+          "right": "Eat with him"
+        },
+        {
+          "left": "Elijah",
+          "right": "His new master"
+        }
+      ],
+      "explain": "Elisha turned what he had into a gift for others."
+    },
+    {
+      "id": "pp-18-01-e3",
+      "type": "true_false",
+      "statement": "Elisha was working with the twelfth pair of oxen himself.",
+      "answer": true,
+      "explain": "God called him in the middle of his everyday work."
+    },
+    {
+      "id": "pp-18-01-e4",
+      "type": "fill_gap",
+      "text": "Let me kiss my father and my ___ goodbye, and then I will follow you.",
+      "options": [
+        "teacher",
+        "mother",
+        "king"
+      ],
+      "answer": 1,
+      "explain": "Elisha left with love and not in anger."
+    },
+    {
+      "id": "pp-18-01-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elisha works in the field",
+        "Elijah throws his cloak on him",
+        "Elisha runs after him",
+        "He becomes Elijah's servant"
+      ],
+      "explain": "The future prophet began by serving."
+    }
+  ],
+  "reflection": "What would you have to let go of if God called you to something new?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

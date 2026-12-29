@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-01",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Tears at the feast",
+  "passageLabel": "Hannah's sorrow in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 1,
+    "verses": "1-20"
+  },
+  "estMinutes": 4,
+  "summary": "Every year Elkanah's family goes to worship, and every year the other wife hurts Hannah because she has no children. Hannah cries and cannot eat. At last she goes to pray alone, tells God everything and makes a vow.",
+  "exercises": [
+    {
+      "id": "pp-12-01-e1",
+      "type": "true_false",
+      "statement": "Elkanah's love was enough to take away Hannah's pain.",
+      "answer": false,
+      "explain": "He loved her and tried to comfort her, but she still wept."
+    },
+    {
+      "id": "pp-12-01-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The family travels to the feast",
+        "Hannah is mocked and weeps",
+        "She prays with all her heart",
+        "A son is born to her"
+      ],
+      "explain": "The name Samuel reminded her that she had asked God for him."
+    },
+    {
+      "id": "pp-12-01-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Elkanah",
+          "right": "Gives Hannah a special portion"
+        },
+        {
+          "left": "Peninnah",
+          "right": "Mocks her year after year"
+        },
+        {
+          "left": "Eli",
+          "right": "Wishes her peace"
+        },
+        {
+          "left": "Hannah",
+          "right": "Makes a vow to God"
+        }
+      ],
+      "explain": "The Lord remembered Hannah, says the Bible."
+    },
+    {
+      "id": "pp-12-01-e4",
+      "type": "fill_gap",
+      "text": "Hannah told Eli that she was pouring out her ___ before the Lord.",
+      "options": [
+        "oil",
+        "wine",
+        "soul"
+      ],
+      "answer": 2,
+      "explain": "Prayer can be more than polite words."
+    },
+    {
+      "id": "pp-12-01-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Hannah do after the priest's blessing?",
+      "options": [
+        "She wept even more",
+        "She ate, and her face was no longer sad",
+        "She stopped coming to worship",
+        "She left her husband"
+      ],
+      "answer": 1,
+      "explain": "Nothing had changed outside, but she had given her pain to God."
+    }
+  ],
+  "reflection": "What would you say to God if you poured out your whole soul?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

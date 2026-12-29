@@ -1,0 +1,94 @@
+{
+  "id": "pp-29-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "A family on the run",
+  "passageLabel": "Mary's family flees to Egypt in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 2,
+    "verses": "13-23"
+  },
+  "estMinutes": 4,
+  "summary": "In the middle of the night Mary has to get up, take her little child and leave everything behind. King Herod is looking for the child in order to kill him. They become refugees in Egypt until it is safe to return.",
+  "exercises": [
+    {
+      "id": "pp-29-06-e1",
+      "type": "true_false",
+      "statement": "The family stayed in Egypt until Herod had died.",
+      "answer": true,
+      "explain": "Mary lived for some time as a stranger in a foreign land."
+    },
+    {
+      "id": "pp-29-06-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The warning comes",
+        "The family leaves in the dark",
+        "They live in a foreign land",
+        "They settle in Galilee"
+      ],
+      "explain": "Jesus, whom Mary carried to safety, knows the life of refugees from his own childhood."
+    },
+    {
+      "id": "pp-29-06-e3",
+      "type": "fill_gap",
+      "text": "Out of ___ I called my son: Matthew remembers these old words.",
+      "options": [
+        "Galilee",
+        "Egypt",
+        "Rome"
+      ],
+      "answer": 1,
+      "explain": "The way of Jesus follows the old way of his people."
+    },
+    {
+      "id": "pp-29-06-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The night",
+          "right": "The time of the flight"
+        },
+        {
+          "left": "Egypt",
+          "right": "The land of safety"
+        },
+        {
+          "left": "Rachel weeping",
+          "right": "A picture of the mothers' sorrow"
+        },
+        {
+          "left": "Nazareth",
+          "right": "The new home"
+        }
+      ],
+      "explain": "Mary knew what it is like to be afraid for a child."
+    },
+    {
+      "id": "pp-29-06-e5",
+      "type": "multiple_choice",
+      "prompt": "When did they set out?",
+      "options": [
+        "On a market day",
+        "After a feast",
+        "At night",
+        "At noon"
+      ],
+      "answer": 2,
+      "explain": "There was no time to wait for morning."
+    }
+  ],
+  "reflection": "Whom do you know who had to leave their home, and how could you support them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The passage also speaks of the killing of the children in Bethlehem. The lesson only hints at it through the picture of Rachel."
+  }
+}
