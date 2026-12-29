@@ -6,16 +6,16 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
-- [ ] **Two decisions are numbered D95** (`docs/decisions.md`): "Show all levels" (Courses section)
+- [x] **Two decisions are numbered D95** (`docs/decisions.md`): "Show all levels" (Courses section)
   and "The app also opens in Expo Go" (Game design section). Code and tests cite both as D95.
   *Fix:* renumber the later one, D97 for example, and update its citations in code and docs.
-  *(People of the Bible, Part 1, Dec 29, 2026)*
-- [ ] **Practice items from a person lesson in a course the user doesn't take stay hidden**
+  *(People of the Bible, Part 1, Dec 29, 2026)* — fixed in `32b4faf` (Expo Go is now D97).
+- [x] **Practice items from a person lesson in a course the user doesn't take stay hidden**
   (`supabase/functions/sync/run.ts`, `reviewDueToday` counts active courses only). A mistake made
   in a Deeper Bible lesson played from a person's page joins Deeper Bible's review queue (R16), so
   Practice shows it only once that course is added. *Fix, if David wants:* count those items in
   Practice too, or keep them hidden on purpose and say so in D96. *(People of the Bible, Part 1,
-  Dec 29, 2026)*
+  Dec 29, 2026)* — fixed in `97f3e95` (David chose: show them).
 - [ ] **Four pgTAP files fail on the local database because of leftover data**
   (`04_no_client_writes` 58, `09_social_tables_and_rls` 116 and 120, `12_challenges` 14,
   `14_moderation` 1). The local project holds rows from earlier runs and the three
