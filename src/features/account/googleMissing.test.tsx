@@ -9,7 +9,7 @@ import { SIGNED_OUT, useAccount } from '@/state/account';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 
 /* An app without the Google sign-in native module, as in Expo Go: loading the package throws, the
-   way it does on the phone. These imports above load the whole app; before D95 they crashed. */
+   way it does on the phone. These imports above load the whole app; before D97 they crashed. */
 jest.mock('@react-native-google-signin/google-signin', () => {
   throw new Error(
     "TurboModuleRegistry.getEnforcing(...): 'RNGoogleSignin' could not be found. Verify that a module by this name is registered in the native binary.",
@@ -45,7 +45,7 @@ const missingLogged = () =>
     .mocked(console.error)
     .mock.calls.some(([m]) => typeof m === 'string' && m.includes('RNGoogleSignin is missing'));
 
-describe('without the Google sign-in module (D95)', () => {
+describe('without the Google sign-in module (D97)', () => {
   beforeEach(async () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
     useAccount.setState(SIGNED_OUT);
@@ -54,7 +54,7 @@ describe('without the Google sign-in module (D95)', () => {
   });
   afterEach(() => jest.restoreAllMocks());
 
-  it('D95: the root layout loads and shows the first screen', async () => {
+  it('D97: the root layout loads and shows the first screen', async () => {
     await renderRouter({
       _layout: RootLayout,
       index: () => <Text>first screen</Text>,
@@ -62,7 +62,7 @@ describe('without the Google sign-in module (D95)', () => {
     expect(await screen.findByText('first screen')).toBeOnTheScreen();
   });
 
-  it('D95: sign-up hides the Google button, and a build that should have it logs a clear error', async () => {
+  it('D97: sign-up hides the Google button, and a build that should have it logs a clear error', async () => {
     await renderRouter({ 'sign-up': SignUpRoute }, { initialUrl: '/sign-up?mode=sign_in' });
     await waitFor(() => expect(missingLogged()).toBe(true));
     await act(async () => {});
@@ -70,7 +70,7 @@ describe('without the Google sign-in module (D95)', () => {
     expect(screen.queryByRole('button', { name: 'Sign in with Google' })).toBeNull();
   });
 
-  it('D95, R28: Google sign-in reports unavailable, and sign-out (also used by deletion) still finishes', async () => {
+  it('D97, R28: Google sign-in reports unavailable, and sign-out (also used by deletion) still finishes', async () => {
     expect(await nativeIdToken('google')).toEqual({ ok: false, error: { kind: 'unavailable' } });
     await expect(nativeSignOut()).resolves.toBeUndefined();
   });

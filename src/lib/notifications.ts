@@ -104,7 +104,7 @@ export type PushToken = { token: string; platform: 'ios' | 'android' };
 
 /**
  * R40: this phone's Expo push token, or null (no permission, no Firebase/APNs setup in this build,
- * offline, or Expo Go, whose push token would belong to Expo Go, D95). The token itself is never
+ * offline, or Expo Go, whose push token would belong to Expo Go, D97). The token itself is never
  * logged (D79).
  */
 export async function expoPushToken(): Promise<PushToken | null> {

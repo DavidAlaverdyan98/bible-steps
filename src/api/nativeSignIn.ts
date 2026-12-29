@@ -16,7 +16,7 @@ export type SignInError = { kind: 'cancelled' } | { kind: 'unavailable' } | { ki
 
 /**
  * Apple sign-in only exists on iPhone (and needs iOS 13+). Not in Expo Go: there Apple signs the
- * token for Expo Go's app ID, which our server doesn't accept (D95).
+ * token for Expo Go's app ID, which our server doesn't accept (D97).
  */
 export async function appleAvailable(): Promise<boolean> {
   if (Platform.OS !== 'ios' || inExpoGo()) return false;
@@ -49,7 +49,7 @@ type GooglePackage = typeof import('@react-native-google-signin/google-signin');
 let googlePackage: GooglePackage | null | undefined;
 
 /**
- * The Google sign-in package, loaded the first time it's needed, never at app start (D95): its
+ * The Google sign-in package, loaded the first time it's needed, never at app start (D97): its
  * native module is missing in Expo Go, and loading the package without it throws. Null when this
  * app has no native module for it. Expo Go never has it; every other build should, so there a
  * missing module is logged as an error. A plain require (eslint.config.js): Jest can't run import().

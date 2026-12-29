@@ -79,7 +79,7 @@ describe('sign-up routes', () => {
     expect(takePendingInvite()).toBeNull();
   });
 
-  it('D95: with the Google sign-in module in the build, S11 shows the Google button', async () => {
+  it('D97: with the Google sign-in module in the build, S11 shows the Google button', async () => {
     await renderRouter(routes, { initialUrl: '/sign-up?mode=sign_in' });
     expect(await screen.findByRole('button', { name: 'Sign in with Google' })).toBeOnTheScreen();
   });

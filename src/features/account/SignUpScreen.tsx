@@ -25,7 +25,7 @@ export type SignUpScreenProps = {
   mode: SignUpMode;
   /** Apple sign-in exists only on iPhone. */
   appleShown: boolean;
-  /** Google sign-in needs its native module, which Expo Go doesn't have (D95). */
+  /** Google sign-in needs its native module, which Expo Go doesn't have (D97). */
   googleShown: boolean;
   privacyUrl: string | undefined;
   termsUrl: string | undefined;

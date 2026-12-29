@@ -63,12 +63,12 @@ describe('native sign-out that fails', () => {
   });
 });
 
-describe('Google sign-in with its native module (D95)', () => {
-  it('D95: Google is available', async () => {
+describe('Google sign-in with its native module (D97)', () => {
+  it('D97: Google is available', async () => {
     expect(await googleAvailable()).toBe(true);
   });
 
-  it('D95: the Google sheet gives the ID token', async () => {
+  it('D97: the Google sheet gives the ID token', async () => {
     jest
       .mocked(GoogleSignin.signIn)
       .mockResolvedValue({ type: 'success', data: { idToken: 'google-id-token' } } as Awaited<
@@ -81,11 +81,11 @@ describe('Google sign-in with its native module (D95)', () => {
   });
 });
 
-describe('in Expo Go (D95)', () => {
+describe('in Expo Go (D97)', () => {
   beforeEach(() => jest.mocked(inExpoGo).mockReturnValue(true));
   afterEach(() => jest.mocked(inExpoGo).mockReturnValue(false));
 
-  it('D95: Google is hidden and never set up; sign-out still finishes', async () => {
+  it('D97: Google is hidden and never set up; sign-out still finishes', async () => {
     jest.mocked(GoogleSignin.configure).mockClear();
     const fresh = freshModule();
     expect(await fresh.googleAvailable()).toBe(false);
@@ -97,7 +97,7 @@ describe('in Expo Go (D95)', () => {
     expect(GoogleSignin.configure).not.toHaveBeenCalled();
   });
 
-  it('D95: Apple is hidden on iPhone, where its token would be for Expo Go', async () => {
+  it('D97: Apple is hidden on iPhone, where its token would be for Expo Go', async () => {
     const os = Platform.OS;
     Platform.OS = 'ios';
     try {

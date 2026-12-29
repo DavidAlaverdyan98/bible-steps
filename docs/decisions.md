@@ -1005,7 +1005,7 @@ Equal tabs wrapped "Դասընթացներ" onto two lines. So:
 - The label row has a fixed height, so the bar doesn't change height or jump when the tab or the
   language changes.
 
-**D95 — The app also opens in Expo Go (D35)** · `CONFIRMED` (Dec 27, 2026, David)
+**D97 — The app also opens in Expo Go (D35)** · `CONFIRMED` (Dec 27, 2026, David; numbered D95 until Dec 29, 2026, when it was renumbered because D95 is "Show all levels")
 The development build stays the way to run and test the app (D35), but the app must also open in
 Expo Go on iPhone and Android, for a quick look without a build. In Expo Go:
 - The Google sign-in package (`@react-native-google-signin/google-signin`, the only native package
