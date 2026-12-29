@@ -1,0 +1,93 @@
+{
+  "id": "db-29-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 29,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Written on the heart",
+  "passageLabel": "Jeremiah promises a new covenant",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 31,
+    "verses": "31-34"
+  },
+  "estMinutes": 4,
+  "summary": "While Jerusalem is falling, Jeremiah receives the greatest promise of his book: a new covenant. This time God will not write his teaching on stone but on hearts. All will know him, from the least to the greatest, and he will forgive their guilt and remember it no more.",
+  "exercises": [
+    {
+      "id": "db-29-01-e21",
+      "type": "true_false",
+      "statement": "The new covenant means that God's teaching is no longer important.",
+      "answer": false,
+      "explain": "The same teaching now comes from inside, from the heart."
+    },
+    {
+      "id": "db-29-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What is the foundation of this knowing of God?",
+      "options": [
+        "The temple is rebuilt",
+        "The king is strong",
+        "The people have become wise",
+        "God forgives their guilt"
+      ],
+      "answer": 3,
+      "explain": "Forgiveness opens the door to a new closeness."
+    },
+    {
+      "id": "db-29-01-e23",
+      "type": "fill_gap",
+      "text": "I will be their God, and they will be my ___.",
+      "options": [
+        "army",
+        "guests",
+        "people"
+      ],
+      "answer": 2,
+      "explain": "The old words of the covenant are heard again, now for a new beginning."
+    },
+    {
+      "id": "db-29-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Tables of stone",
+          "right": "The first covenant"
+        },
+        {
+          "left": "The heart",
+          "right": "The new place of the law"
+        },
+        {
+          "left": "From the least to the greatest",
+          "right": "All know God"
+        },
+        {
+          "left": "Remember no more",
+          "right": "Full forgiveness"
+        }
+      ],
+      "explain": "At his last supper Jesus calls the cup the new covenant."
+    },
+    {
+      "id": "db-29-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The days are coming",
+        "It will not be like the old covenant",
+        "I will write it on their hearts",
+        "I will forgive their guilt"
+      ],
+      "explain": "God does not lower his goal. He changes the heart."
+    }
+  ],
+  "reflection": "What do you do gladly today that you once did only from duty?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

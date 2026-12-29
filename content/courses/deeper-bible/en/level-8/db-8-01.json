@@ -1,0 +1,93 @@
+{
+  "id": "db-8-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 8,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "I am who I am",
+  "passageLabel": "Moses at the burning bush",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 3,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Moses asks for God's name because the people will want to know who has sent him. God answers: I am who I am. The name is not a formula to control God but a promise of his presence, given by the one who has seen the misery of his people.",
+  "exercises": [
+    {
+      "id": "db-8-01-e21",
+      "type": "true_false",
+      "statement": "Before God tells his name, he says that he has seen the suffering of his people.",
+      "answer": true,
+      "explain": "The God of the name is a God who hears and comes down."
+    },
+    {
+      "id": "db-8-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What promise did God give when Moses asked, who am I?",
+      "options": [
+        "It will be easy",
+        "You are strong enough",
+        "You will be king",
+        "I will be with you"
+      ],
+      "answer": 3,
+      "explain": "God does not speak about Moses' ability but about his own presence."
+    },
+    {
+      "id": "db-8-01-e23",
+      "type": "fill_gap",
+      "text": "Take off your ___, for this is holy ground.",
+      "options": [
+        "cloak",
+        "crown",
+        "sandals"
+      ],
+      "answer": 2,
+      "explain": "Holiness calls for respect and closeness at once."
+    },
+    {
+      "id": "db-8-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The burning bush",
+          "right": "Burns but is not consumed"
+        },
+        {
+          "left": "Holy ground",
+          "right": "God is here"
+        },
+        {
+          "left": "The God of your fathers",
+          "right": "Faithful to the old promise"
+        },
+        {
+          "left": "I am",
+          "right": "The name of God"
+        }
+      ],
+      "explain": "In many Bibles the name is written as Lord, out of respect."
+    },
+    {
+      "id": "db-8-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses sees the bush",
+        "God calls him by name",
+        "God speaks of his people's misery",
+        "Moses asks for God's name"
+      ],
+      "explain": "God first called Moses by name and then revealed his own name."
+    }
+  ],
+  "reflection": "What does it mean to you that God says: I am here?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

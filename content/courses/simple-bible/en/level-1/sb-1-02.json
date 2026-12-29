@@ -6,77 +6,88 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Jesus is baptised in the Jordan",
-  "passageLabel": "The baptism of Jesus in the Gospel of Matthew",
+  "title": "People in God's image",
+  "passageLabel": "The creation of people in Genesis",
   "passageRef": {
-    "book": "MAT",
-    "chapter": 3,
-    "verses": "13-17"
+    "book": "GEN",
+    "chapter": 1,
+    "verses": "26-31"
   },
-  "estMinutes": 4,
-  "summary": "Jesus comes from Galilee to the Jordan River to be baptised by John, who at first feels he is not worthy to do it. When Jesus comes up out of the water, the Spirit of God comes down on him like a dove, and a voice from heaven calls him God's beloved Son.",
+  "estMinutes": 3,
+  "summary": "On the sixth day God makes the land animals and then people. He makes man and woman in his own image and blesses them. He trusts them to look after the earth, and he calls everything very good.",
   "exercises": [
     {
-      "id": "sb-1-02-e1",
-      "type": "multiple_choice",
-      "prompt": "From which region did Jesus come to be baptised by John?",
-      "options": ["Egypt", "Galilee", "Rome", "Babylon"],
-      "answer": 1,
-      "explain": "Matthew says Jesus came from Galilee to the Jordan River to be baptised by John."
-    },
-    {
-      "id": "sb-1-02-e2",
-      "type": "multiple_choice",
-      "prompt": "Where did John baptise Jesus?",
-      "options": [
-        "In the Jordan River",
-        "In the Sea of Galilee",
-        "In a pool in Jerusalem",
-        "In the Mediterranean Sea"
-      ],
-      "answer": 0,
-      "explain": "John was baptising people in the Jordan River, and Jesus came to him there."
-    },
-    {
-      "id": "sb-1-02-e3",
+      "id": "sb-1-02-e21",
       "type": "true_false",
-      "statement": "At first, John did not want to baptise Jesus.",
+      "statement": "God made both man and woman in his image.",
       "answer": true,
-      "explain": "John tried to stop him, saying that he himself needed to be baptised by Jesus. Jesus answered that it was right to do this, and John agreed."
+      "explain": "Genesis says this about both of them, so every person has great worth."
     },
     {
-      "id": "sb-1-02-e4",
+      "id": "sb-1-02-e22",
       "type": "multiple_choice",
-      "prompt": "When Jesus came up out of the water, what came down on him like a dove?",
-      "options": ["An angel", "Fire from heaven", "The Spirit of God", "A bright cloud"],
-      "answer": 2,
-      "explain": "Matthew says the heavens opened and Jesus saw the Spirit of God coming down like a dove and resting on him."
-    },
-    {
-      "id": "sb-1-02-e5",
-      "type": "multiple_choice",
-      "prompt": "What did the voice from heaven say about Jesus?",
+      "prompt": "What task did God give to people?",
       "options": [
-        "That he is a prophet like Moses",
-        "That he is God's beloved Son, and God is pleased with him",
-        "That he should go to Jerusalem",
-        "That John should follow him"
+        "To make new seas",
+        "To count the stars",
+        "To build a tower",
+        "To care for the earth and its creatures"
       ],
-      "answer": 1,
-      "explain": "A voice from heaven called Jesus God's beloved Son, the one God is pleased with."
+      "answer": 3,
+      "explain": "God trusted people with the world he had made."
     },
     {
-      "id": "sb-1-02-e6",
-      "type": "true_false",
-      "statement": "After the baptism, nothing unusual happened.",
-      "answer": false,
-      "explain": "Heaven opened, the Spirit came down and a voice spoke from heaven. It was a moment that showed who Jesus is."
+      "id": "sb-1-02-e23",
+      "type": "fill_gap",
+      "text": "After making people, God saw that everything was very ___.",
+      "options": [
+        "quiet",
+        "small",
+        "good"
+      ],
+      "answer": 2,
+      "explain": "Before this God called things good; now, with everything complete, he calls it very good."
+    },
+    {
+      "id": "sb-1-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Land animals",
+          "right": "Made on the sixth day, before people"
+        },
+        {
+          "left": "People",
+          "right": "Made in God's image"
+        },
+        {
+          "left": "Plants with seeds",
+          "right": "Given to people as food"
+        },
+        {
+          "left": "The whole creation",
+          "right": "Called very good"
+        }
+      ],
+      "explain": "People belong to creation, and they also have a special place in it."
+    },
+    {
+      "id": "sb-1-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God makes the land animals",
+        "God makes people",
+        "God blesses them",
+        "God sees that everything is very good"
+      ],
+      "explain": "People come last, when everything they need is ready."
     }
   ],
-  "reflection": "John felt Jesus did not need to be baptised. Why do you think Jesus chose to be baptised anyway?",
+  "reflection": "How would you treat others if you remembered that each person bears God's image?",
   "meta": {
-    "author": "Draft by Claude, to be edited by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: the Armenian Church celebrates the Nativity and the Baptism (Theophany) together on 6 January. Consider mentioning this in the Armenian version."
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
   }
 }

@@ -1,0 +1,93 @@
+{
+  "id": "sb-32-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 32,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Too tired to go on",
+  "passageLabel": "Elijah under the broom tree",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 19,
+    "verses": "1-8"
+  },
+  "estMinutes": 3,
+  "summary": "Queen Jezebel wants to kill Elijah, and he runs into the desert. He sits down under a bush and says that he has had enough. An angel touches him and gives him bread and water twice, and with this strength he walks to God's mountain.",
+  "exercises": [
+    {
+      "id": "sb-32-02-e21",
+      "type": "true_false",
+      "statement": "God scolded Elijah for being tired.",
+      "answer": false,
+      "explain": "God first let him sleep and gave him food."
+    },
+    {
+      "id": "sb-32-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the angel say to Elijah?",
+      "options": [
+        "Stop crying",
+        "Get up and eat",
+        "Build an altar",
+        "Go back and fight"
+      ],
+      "answer": 1,
+      "explain": "The journey was too long for him without strength."
+    },
+    {
+      "id": "sb-32-02-e23",
+      "type": "fill_gap",
+      "text": "Elijah walked forty days and nights to Mount ___.",
+      "options": [
+        "Carmel",
+        "Horeb",
+        "Ararat"
+      ],
+      "answer": 1,
+      "explain": "This is the mountain where God had spoken to Moses."
+    },
+    {
+      "id": "sb-32-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jezebel",
+          "right": "Threatened Elijah"
+        },
+        {
+          "left": "Elijah",
+          "right": "Wanted to give up"
+        },
+        {
+          "left": "The angel",
+          "right": "Brought food"
+        },
+        {
+          "left": "The bread",
+          "right": "Was baked on hot stones"
+        }
+      ],
+      "explain": "Even a brave prophet had a day when he could not go on."
+    },
+    {
+      "id": "sb-32-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jezebel sends a threat",
+        "Elijah flees",
+        "He sleeps under a bush",
+        "The angel feeds him"
+      ],
+      "explain": "After great success came great tiredness."
+    }
+  ],
+  "reflection": "What do you need when you are at the end of your strength?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

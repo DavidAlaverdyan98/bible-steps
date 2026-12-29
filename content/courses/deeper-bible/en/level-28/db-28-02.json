@@ -1,0 +1,93 @@
+{
+  "id": "db-28-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 28,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The temple burns",
+  "passageLabel": "The end of Jerusalem in Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 25,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "More than a century later Babylon stands before Jerusalem. The city starves, the wall is broken, and King Zedekiah is captured while fleeing. The temple, the palace and the houses burn, and what Solomon built is gone, along with the land, the king and the house of God.",
+  "exercises": [
+    {
+      "id": "db-28-02-e21",
+      "type": "true_false",
+      "statement": "Judah had learned from the fall of the north and was spared.",
+      "answer": false,
+      "explain": "It went the same way, and a century later Jerusalem fell too."
+    },
+    {
+      "id": "db-28-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What three things did the people lose at once?",
+      "options": [
+        "Ships, gold and roads",
+        "Horses, tents and wells",
+        "Books, songs and clothes",
+        "Land, king and temple"
+      ],
+      "answer": 3,
+      "explain": "Everything that had seemed to guarantee God's nearness was gone."
+    },
+    {
+      "id": "db-28-02-e23",
+      "type": "fill_gap",
+      "text": "The house of the Lord was ___.",
+      "options": [
+        "sold",
+        "burned",
+        "hidden"
+      ],
+      "answer": 1,
+      "explain": "The glory that had once filled it was no longer there."
+    },
+    {
+      "id": "db-28-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nebuchadnezzar",
+          "right": "King of Babylon"
+        },
+        {
+          "left": "Zedekiah",
+          "right": "Fled and was captured"
+        },
+        {
+          "left": "The temple",
+          "right": "Went up in flames"
+        },
+        {
+          "left": "The poorest",
+          "right": "Stayed on the land"
+        }
+      ],
+      "explain": "Could faith live without temple and king? The next centuries would show it."
+    },
+    {
+      "id": "db-28-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The army surrounds the city",
+        "Bread runs out",
+        "The king flees",
+        "The temple is burned"
+      ],
+      "explain": "Some of the deepest parts of the Bible were written after this day."
+    }
+  ],
+  "reflection": "What has remained for you when supports broke away?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

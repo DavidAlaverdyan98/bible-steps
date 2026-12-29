@@ -1,0 +1,93 @@
+{
+  "id": "db-48-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 48,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A living hope",
+  "passageLabel": "Peter writes to scattered Christians",
+  "passageRef": {
+    "book": "1PE",
+    "chapter": 1,
+    "verses": "3-9"
+  },
+  "estMinutes": 4,
+  "summary": "Peter writes to people who live as strangers and are tested, and he begins with praise. God has given them new birth to a living hope through the resurrection of Jesus. Their inheritance cannot perish, and their faith is refined like gold in fire; without having seen Jesus, they love him.",
+  "exercises": [
+    {
+      "id": "db-48-05-e21",
+      "type": "true_false",
+      "statement": "Peter's readers love Jesus although they have never seen him.",
+      "answer": true,
+      "explain": "Peter had seen him, and he admires them for it."
+    },
+    {
+      "id": "db-48-05-e22",
+      "type": "multiple_choice",
+      "prompt": "With what does Peter compare tested faith?",
+      "options": [
+        "A house on sand",
+        "A field in winter",
+        "Gold in the fire",
+        "A ship in port"
+      ],
+      "answer": 2,
+      "explain": "Yet gold passes away, he says, and faith is more precious."
+    },
+    {
+      "id": "db-48-05-e23",
+      "type": "fill_gap",
+      "text": "God has given us a living ___ through the resurrection of Jesus.",
+      "options": [
+        "hope",
+        "river",
+        "song"
+      ],
+      "answer": 0,
+      "explain": "Hope is alive because Jesus is alive."
+    },
+    {
+      "id": "db-48-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The inheritance",
+          "right": "Kept in heaven"
+        },
+        {
+          "left": "The fire",
+          "right": "Shows what is genuine"
+        },
+        {
+          "left": "The strangers",
+          "right": "Scattered in many lands"
+        },
+        {
+          "left": "The joy",
+          "right": "Beyond words"
+        }
+      ],
+      "explain": "Peter had sunk, denied and been restored. He knows how faith is tested."
+    },
+    {
+      "id": "db-48-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the holding on through this level.",
+      "items": [
+        "God is our refuge",
+        "But even if he does not",
+        "Nothing can separate us",
+        "A living hope"
+      ],
+      "explain": "Holding on does not mean that we are strong, but that we are held."
+    }
+  ],
+  "reflection": "What has remained genuine in you after a time of testing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

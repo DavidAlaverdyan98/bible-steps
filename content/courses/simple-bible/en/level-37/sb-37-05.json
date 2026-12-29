@@ -1,0 +1,93 @@
+{
+  "id": "sb-37-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 37,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A place for you",
+  "passageLabel": "Jesus speaks of his Father's house in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 14,
+    "verses": "1-7"
+  },
+  "estMinutes": 3,
+  "summary": "On his last evening the disciples are troubled. Jesus tells them that there are many rooms in his Father's house and that he is going to prepare a place for them. Thomas asks about the way, and Jesus says: I am the way, the truth and the life.",
+  "exercises": [
+    {
+      "id": "sb-37-05-e21",
+      "type": "true_false",
+      "statement": "Jesus promised to come back and take his friends with him.",
+      "answer": true,
+      "explain": "He wants them to be where he is."
+    },
+    {
+      "id": "sb-37-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Who said that they did not know the way?",
+      "options": [
+        "Andrew",
+        "Peter",
+        "Matthew",
+        "Thomas"
+      ],
+      "answer": 3,
+      "explain": "His honest question led to a famous answer."
+    },
+    {
+      "id": "sb-37-05-e23",
+      "type": "fill_gap",
+      "text": "In my Father's house there are many ___.",
+      "options": [
+        "rooms",
+        "books",
+        "gates"
+      ],
+      "answer": 0,
+      "explain": "There is space, and nobody needs to stay outside."
+    },
+    {
+      "id": "sb-37-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The troubled heart",
+          "right": "Is told to trust"
+        },
+        {
+          "left": "The Father's house",
+          "right": "Has room for many"
+        },
+        {
+          "left": "Thomas",
+          "right": "Asked about the way"
+        },
+        {
+          "left": "Jesus",
+          "right": "Is the way"
+        }
+      ],
+      "explain": "The captives longed for Jerusalem. Jesus speaks of a home that no one can burn."
+    },
+    {
+      "id": "sb-37-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus says: do not be troubled",
+        "He speaks of his Father's house",
+        "Thomas asks a question",
+        "Jesus says that he is the way"
+      ],
+      "explain": "The way home is a person we can follow."
+    }
+  ],
+  "reflection": "What does the word home mean to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

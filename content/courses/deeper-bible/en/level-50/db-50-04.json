@@ -1,0 +1,93 @@
+{
+  "id": "db-50-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 50,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "A city without a temple",
+  "passageLabel": "The light of the new Jerusalem",
+  "passageRef": {
+    "book": "REV",
+    "chapter": 21,
+    "verses": "22-27"
+  },
+  "estMinutes": 4,
+  "summary": "John looks for the temple in the city and finds none, for God and the Lamb are its temple. It needs neither sun nor moon, because God's glory gives it light. Its gates are never shut, and the nations bring their glory into it, but nothing false comes in.",
+  "exercises": [
+    {
+      "id": "db-50-04-e21",
+      "type": "true_false",
+      "statement": "The gates of the city stay open.",
+      "answer": true,
+      "explain": "Gates are closed out of fear, and here there is nothing left to fear."
+    },
+    {
+      "id": "db-50-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Why does the city need no temple?",
+      "options": [
+        "It stands on a mountain",
+        "It is too small",
+        "God and the Lamb are its temple",
+        "The builders were tired"
+      ],
+      "answer": 2,
+      "explain": "A temple was always a place of nearness. Now the whole city is that."
+    },
+    {
+      "id": "db-50-04-e23",
+      "type": "fill_gap",
+      "text": "The city has no need of sun or moon, for the ___ of God gives it light.",
+      "options": [
+        "book",
+        "glory",
+        "sword"
+      ],
+      "answer": 1,
+      "explain": "Its lamp, says John, is the Lamb."
+    },
+    {
+      "id": "db-50-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The gates",
+          "right": "Are never shut"
+        },
+        {
+          "left": "The nations",
+          "right": "Walk in its light"
+        },
+        {
+          "left": "The kings",
+          "right": "Bring their glory into it"
+        },
+        {
+          "left": "The book of life",
+          "right": "Belongs to the Lamb"
+        }
+      ],
+      "explain": "Isaiah saw the nations stream to God's light. Here they arrive."
+    },
+    {
+      "id": "db-50-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "I saw no temple in the city",
+        "The glory of God gives it light",
+        "The nations walk by its light",
+        "Nothing impure enters it"
+      ],
+      "explain": "Tent, temple, Christ, church and now a whole city: God's dwelling grows and grows."
+    }
+  ],
+  "reflection": "What of the beauty of your people would you like to carry through these gates?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

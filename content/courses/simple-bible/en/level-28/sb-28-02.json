@@ -1,0 +1,93 @@
+{
+  "id": "sb-28-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 28,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Nathan's story",
+  "passageLabel": "Nathan speaks to David in the second book of Samuel",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 12,
+    "verses": "1-14"
+  },
+  "estMinutes": 3,
+  "summary": "God sends the prophet Nathan to David with a story: a rich man with many sheep takes the only lamb of a poor man. David is furious, and Nathan says: you are that man. David admits that he has sinned against the Lord.",
+  "exercises": [
+    {
+      "id": "sb-28-02-e21",
+      "type": "true_false",
+      "statement": "David judged the rich man before he knew that the story was about himself.",
+      "answer": true,
+      "explain": "The story helped him to see his own wrong clearly."
+    },
+    {
+      "id": "sb-28-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the poor man have?",
+      "options": [
+        "A horse",
+        "A hundred sheep",
+        "A field",
+        "One little lamb"
+      ],
+      "answer": 3,
+      "explain": "The lamb ate from his table and was like a daughter to him."
+    },
+    {
+      "id": "sb-28-02-e23",
+      "type": "fill_gap",
+      "text": "David said: I have sinned against the ___.",
+      "options": [
+        "city",
+        "Lord",
+        "army"
+      ],
+      "answer": 1,
+      "explain": "Saul had made excuses, but David said the truth in one short sentence."
+    },
+    {
+      "id": "sb-28-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nathan",
+          "right": "Had the courage to speak"
+        },
+        {
+          "left": "The rich man",
+          "right": "Took what was not his"
+        },
+        {
+          "left": "The poor man",
+          "right": "Loved his lamb"
+        },
+        {
+          "left": "David",
+          "right": "Admitted his sin"
+        }
+      ],
+      "explain": "God forgave David, but sad results of his deed remained."
+    },
+    {
+      "id": "sb-28-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nathan tells the story",
+        "David becomes angry",
+        "Nathan says: you are the man",
+        "David admits his sin"
+      ],
+      "explain": "Truth hurt first and then opened the way to forgiveness."
+    }
+  ],
+  "reflection": "Who may tell you the truth about yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

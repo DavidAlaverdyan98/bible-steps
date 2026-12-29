@@ -1,0 +1,93 @@
+{
+  "id": "db-5-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 5,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Why does God wait?",
+  "passageLabel": "Peter's second letter speaks of the Lord's patience",
+  "passageRef": {
+    "book": "2PE",
+    "chapter": 3,
+    "verses": "3-13"
+  },
+  "estMinutes": 4,
+  "summary": "Some people laughed: where is his promised coming? Peter answers that God does not count time as we do. What looks like delay is patience, because he wants people to turn and not to be lost; Christians wait for new heavens and a new earth where righteousness lives.",
+  "exercises": [
+    {
+      "id": "db-5-05-e21",
+      "type": "true_false",
+      "statement": "Peter says that God is slow because he has forgotten his promise.",
+      "answer": false,
+      "explain": "He is patient, because he wants everyone to come to repentance."
+    },
+    {
+      "id": "db-5-05-e22",
+      "type": "multiple_choice",
+      "prompt": "How does Peter describe God's time?",
+      "options": [
+        "One day is like a thousand years",
+        "One year is like a day of work",
+        "Time does not exist",
+        "God counts by the moon"
+      ],
+      "answer": 0,
+      "explain": "Peter takes the thought from a psalm of Moses."
+    },
+    {
+      "id": "db-5-05-e23",
+      "type": "fill_gap",
+      "text": "He does not want anyone to be ___.",
+      "options": [
+        "tired",
+        "late",
+        "lost"
+      ],
+      "answer": 2,
+      "explain": "God's waiting is an open door."
+    },
+    {
+      "id": "db-5-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The mockers",
+          "right": "Ask where the promise is"
+        },
+        {
+          "left": "The flood",
+          "right": "An earlier judgment"
+        },
+        {
+          "left": "Patience",
+          "right": "Room to turn back"
+        },
+        {
+          "left": "New heavens and a new earth",
+          "right": "The home of righteousness"
+        }
+      ],
+      "explain": "Peter looks back to the flood and forward to the new world."
+    },
+    {
+      "id": "db-5-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Mockers ask their question",
+        "Peter recalls the flood",
+        "He explains God's patience",
+        "He speaks of the new earth"
+      ],
+      "explain": "From the days of Noah on, judgment is never God's last word."
+    }
+  ],
+  "reflection": "How would you like to use the time that God's patience gives you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

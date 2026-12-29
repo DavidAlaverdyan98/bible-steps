@@ -1,0 +1,93 @@
+{
+  "id": "sb-44-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 44,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Father, forgive them\"",
+  "passageLabel": "The crucifixion in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 23,
+    "verses": "32-49"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus is crucified between two criminals and prays for those who do it: Father, forgive them. One of the criminals asks him to remember him, and Jesus promises him paradise that very day. It becomes dark, and Jesus gives his spirit into the Father's hands.",
+  "exercises": [
+    {
+      "id": "sb-44-04-e21",
+      "type": "true_false",
+      "statement": "Jesus prayed for the people who crucified him.",
+      "answer": true,
+      "explain": "He did himself what he had taught: love your enemies."
+    },
+    {
+      "id": "sb-44-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus promise the man beside him?",
+      "options": [
+        "Today you will be with me in paradise",
+        "You will see your home",
+        "You will come down from the cross",
+        "You will be rich"
+      ],
+      "answer": 0,
+      "explain": "The man brought nothing but his trust."
+    },
+    {
+      "id": "sb-44-04-e23",
+      "type": "fill_gap",
+      "text": "Father, into your ___ I put my spirit.",
+      "options": [
+        "book",
+        "hands",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "These were his last words before he died."
+    },
+    {
+      "id": "sb-44-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "One criminal",
+          "right": "Mocked him"
+        },
+        {
+          "left": "The other criminal",
+          "right": "Asked to be remembered"
+        },
+        {
+          "left": "The officer",
+          "right": "Called him righteous"
+        },
+        {
+          "left": "The women",
+          "right": "Watched from a distance"
+        }
+      ],
+      "explain": "Different people stood near the cross, and each saw him differently."
+    },
+    {
+      "id": "sb-44-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus is crucified",
+        "He prays for his enemies",
+        "He speaks to the man beside him",
+        "He dies"
+      ],
+      "explain": "Even at the cross his thoughts were with others."
+    }
+  ],
+  "reflection": "What would you say to Jesus as you stand by his cross?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

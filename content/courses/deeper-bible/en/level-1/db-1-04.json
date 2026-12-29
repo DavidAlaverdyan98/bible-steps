@@ -6,96 +6,88 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Abram sets out",
-  "passageLabel": "The call of Abram in the book of Genesis",
+  "title": "Written so that you may believe",
+  "passageLabel": "John explains why he wrote his Gospel",
   "passageRef": {
-    "book": "GEN",
-    "chapter": 12,
-    "verses": "1-9"
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "30-31"
   },
   "estMinutes": 4,
-  "summary": "God tells Abram to leave his country and his father's household for a land God will show him, and promises to bless him and, through him, all the peoples of the earth. Abram sets out with his wife Sarai, his nephew Lot and all they own. In the land of Canaan, wherever he stops, he builds an altar and calls on the name of the Lord.",
+  "summary": "John says openly that he has not written down everything Jesus did. He chose certain signs for one purpose: that readers may believe that Jesus is the Messiah, the Son of God, and have life in his name. The Bible wants more than to inform us.",
   "exercises": [
     {
-      "id": "db-1-04-e1",
-      "type": "multiple_choice",
-      "prompt": "What did God ask Abram to do?",
-      "options": [
-        "Leave his country and family for a land God would show him",
-        "Build a great city in Harran",
-        "Become king over his people",
-        "Stay where he was and wait"
-      ],
-      "answer": 0,
-      "explain": "God called Abram to leave everything familiar before he knew where he was going, trusting God to show him the way."
+      "id": "db-1-04-e21",
+      "type": "true_false",
+      "statement": "John claims that he has written down everything that Jesus did.",
+      "answer": false,
+      "explain": "He says that there were many other signs which are not in his book."
     },
     {
-      "id": "db-1-04-e2",
+      "id": "db-1-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What is the goal of John's Gospel?",
+      "options": [
+        "Rules for priests",
+        "A list of kings",
+        "A complete diary",
+        "Faith and life"
+      ],
+      "answer": 3,
+      "explain": "John writes as a witness who invites, and not as a neutral reporter."
+    },
+    {
+      "id": "db-1-04-e23",
+      "type": "fill_gap",
+      "text": "By believing you may have ___ in his name.",
+      "options": [
+        "life",
+        "rest",
+        "gold"
+      ],
+      "answer": 0,
+      "explain": "In John, life means living with God already now and for ever."
+    },
+    {
+      "id": "db-1-04-e24",
       "type": "match_pairs",
-      "prompt": "Match each name with who or what it is.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Sarai",
-          "right": "Abram's wife"
+          "left": "Sign",
+          "right": "A miracle that points beyond itself"
         },
         {
-          "left": "Lot",
-          "right": "Abram's nephew"
+          "left": "Messiah",
+          "right": "The king whom God promised"
         },
         {
-          "left": "Harran",
-          "right": "The place Abram set out from"
+          "left": "Son of God",
+          "right": "Shows how close he is to the Father"
         },
         {
-          "left": "Canaan",
-          "right": "The land Abram travelled to"
+          "left": "Name",
+          "right": "Stands for the person himself"
         }
       ],
-      "explain": "Abram did not travel alone: his household went with him from Harran into Canaan."
+      "explain": "These words appear just after Thomas has seen and believed."
     },
     {
-      "id": "db-1-04-e3",
-      "type": "true_false",
-      "statement": "Abram was a young man when he left Harran.",
-      "answer": false,
-      "explain": "Genesis says Abram was seventy-five years old when he set out, so God's call came late in his life."
-    },
-    {
-      "id": "db-1-04-e4",
-      "type": "fill_gap",
-      "text": "God promised that all the peoples of the earth would be ___ through Abram.",
-      "options": [
-        "blessed",
-        "judged",
-        "counted"
+      "id": "db-1-04-e25",
+      "type": "order_events",
+      "prompt": "Put the steps of John's thought in order.",
+      "items": [
+        "Jesus did many signs",
+        "Some of them are written here",
+        "Readers come to believe",
+        "They have life"
       ],
-      "answer": 0,
-      "explain": "God's promise reached far beyond one family: through Abram, blessing would come to every people."
-    },
-    {
-      "id": "db-1-04-e5",
-      "type": "multiple_choice",
-      "prompt": "What did Abram do at the places where he stopped in Canaan?",
-      "options": [
-        "He built altars to the Lord",
-        "He built walls around towns",
-        "He dug deep wells",
-        "He fought the people who lived there"
-      ],
-      "answer": 0,
-      "explain": "At Shechem and again near Bethel, Abram built an altar, marking the land God had promised with worship."
-    },
-    {
-      "id": "db-1-04-e6",
-      "type": "true_false",
-      "statement": "When Abram arrived, nobody was living in the land of Canaan.",
-      "answer": false,
-      "explain": "Genesis notes that the Canaanites were living in the land at that time, and still God promised it to Abram's descendants."
+      "explain": "The reader today stands where John's first readers stood."
     }
   ],
-  "reflection": "Abram set out without knowing exactly where he was going. What is one small step of trust you could take this week?",
+  "reflection": "What do you expect when you open the Bible?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
+    "author": "AI draft, to be checked by David",
     "reviewedBy": []
   }
 }

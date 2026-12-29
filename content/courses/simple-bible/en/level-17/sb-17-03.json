@@ -1,0 +1,93 @@
+{
+  "id": "sb-17-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 17,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The bronze snake",
+  "passageLabel": "The bronze snake in Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 21,
+    "verses": "4-9"
+  },
+  "estMinutes": 3,
+  "summary": "The people grow impatient and speak against God and Moses. Poisonous snakes come among them, and many are bitten. God tells Moses to put a bronze snake on a pole, and everyone who looks at it lives.",
+  "exercises": [
+    {
+      "id": "sb-17-03-e21",
+      "type": "true_false",
+      "statement": "Only the leaders could be healed by looking at the snake.",
+      "answer": false,
+      "explain": "Anyone who had been bitten could look and live."
+    },
+    {
+      "id": "sb-17-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the people say to Moses when the snakes came?",
+      "options": [
+        "Give us weapons",
+        "Build us a wall",
+        "We have sinned; pray for us",
+        "We want gold"
+      ],
+      "answer": 2,
+      "explain": "They admitted their fault, and Moses prayed for them."
+    },
+    {
+      "id": "sb-17-03-e23",
+      "type": "fill_gap",
+      "text": "Moses set the bronze snake on a ___ so that all could see it.",
+      "options": [
+        "tent",
+        "tree",
+        "pole"
+      ],
+      "answer": 2,
+      "explain": "They had to do only one thing: look and trust."
+    },
+    {
+      "id": "sb-17-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The people",
+          "right": "Complained about the food"
+        },
+        {
+          "left": "The snakes",
+          "right": "Bit many people"
+        },
+        {
+          "left": "Moses",
+          "right": "Prayed for them"
+        },
+        {
+          "left": "The bronze snake",
+          "right": "Was lifted up"
+        }
+      ],
+      "explain": "The cure looked simple, but it needed trust in God's word."
+    },
+    {
+      "id": "sb-17-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people complain",
+        "Snakes come among them",
+        "Moses prays",
+        "Those who look are healed"
+      ],
+      "explain": "God gave help as soon as they turned back to him."
+    }
+  ],
+  "reflection": "Where do you look first when you are hurt?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

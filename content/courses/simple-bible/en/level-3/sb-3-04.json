@@ -6,85 +6,88 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "The tower of Babel",
-  "passageLabel": "The tower of Babel in the book of Genesis",
+  "title": "The rainbow promise",
+  "passageLabel": "God's covenant with Noah in Genesis",
   "passageRef": {
     "book": "GEN",
-    "chapter": 11,
-    "verses": "1-9"
+    "chapter": 9,
+    "verses": "8-17"
   },
-  "estMinutes": 4,
-  "summary": "After the flood, the whole world speaks one language. On a plain in Shinar, people start to build a city with a tower reaching to the sky, to make a name for themselves and to stay in one place. God mixes up their language so that they cannot understand each other, and they stop building and spread out over the earth.",
+  "estMinutes": 3,
+  "summary": "God makes a promise to Noah, to his family and to every living creature. Never again will a flood destroy all life. The rainbow in the clouds is the sign of this promise.",
   "exercises": [
     {
-      "id": "sb-3-04-e1",
-      "type": "multiple_choice",
-      "prompt": "How many languages did people speak at the start of the story?",
-      "options": [
-        "One language",
-        "Two languages",
-        "A different one for every family"
-      ],
-      "answer": 0,
-      "explain": "At first the whole world had one language and used the same words."
-    },
-    {
-      "id": "sb-3-04-e2",
-      "type": "fill_gap",
-      "text": "Instead of stone, they built with ___.",
-      "options": [
-        "bricks",
-        "wood",
-        "gold"
-      ],
-      "answer": 0,
-      "explain": "They baked bricks hard in the fire and used tar to hold them together."
-    },
-    {
-      "id": "sb-3-04-e3",
-      "type": "multiple_choice",
-      "prompt": "Why did the people want to build the tower?",
-      "options": [
-        "To make a name for themselves",
-        "To escape another flood",
-        "To give thanks to God",
-        "To watch for enemies"
-      ],
-      "answer": 0,
-      "explain": "They wanted to become famous and to keep from being scattered over the earth."
-    },
-    {
-      "id": "sb-3-04-e4",
+      "id": "sb-3-04-e21",
       "type": "true_false",
-      "statement": "The people finished the tower and the city.",
+      "statement": "God's promise was only for Noah's family.",
       "answer": false,
-      "explain": "Once they could no longer understand each other, they stopped building the city."
+      "explain": "The promise was also for the animals and for all who would live after them."
     },
     {
-      "id": "sb-3-04-e5",
-      "type": "order_events",
-      "prompt": "Put these events in order.",
-      "items": [
-        "Everyone speaks one language",
-        "People settle on a plain in Shinar",
-        "They start building a city and a tower",
-        "God mixes up their language",
-        "People spread out over the earth"
+      "id": "sb-3-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What is the rainbow a sign of?",
+      "options": [
+        "The end of rain",
+        "A good harvest",
+        "God's promise",
+        "God's anger"
       ],
-      "explain": "The people wanted to stay together and become great; in the end they were scattered, just as they had feared."
+      "answer": 2,
+      "explain": "Whenever the rainbow appears in the clouds, God remembers his covenant."
     },
     {
-      "id": "sb-3-04-e6",
-      "type": "true_false",
-      "statement": "The city was called Babel because there God mixed up the language of the people.",
-      "answer": true,
-      "explain": "Genesis links the name Babel with a Hebrew word that means to mix up or confuse."
+      "id": "sb-3-04-e23",
+      "type": "fill_gap",
+      "text": "Never again will a ___ destroy all life on the earth.",
+      "options": [
+        "wind",
+        "fire",
+        "flood"
+      ],
+      "answer": 2,
+      "explain": "This was the heart of the promise God gave after the water went down."
+    },
+    {
+      "id": "sb-3-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The rainbow",
+          "right": "The sign of the promise"
+        },
+        {
+          "left": "The clouds",
+          "right": "Where the sign appears"
+        },
+        {
+          "left": "Noah and his family",
+          "right": "Heard the promise"
+        },
+        {
+          "left": "Every living creature",
+          "right": "Is included in the promise"
+        }
+      ],
+      "explain": "God's care reaches to every creature he has made."
+    },
+    {
+      "id": "sb-3-04-e25",
+      "type": "order_events",
+      "prompt": "Put the parts of the promise in order.",
+      "items": [
+        "God says he is making a covenant",
+        "God promises no more such floods",
+        "God shows the sign in the clouds",
+        "God says he will remember"
+      ],
+      "explain": "First comes the promise, and then the sign that helps people trust it."
     }
   ],
-  "reflection": "The builders wanted to make a name for themselves. Where are you tempted to prove yourself, and how could you trust God there instead?",
+  "reflection": "Which promise has helped you to keep going?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: the Armenian Bible may render the name Babel differently; check the last exercise against the reviewers' Bible."
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
   }
 }

@@ -1,0 +1,93 @@
+{
+  "id": "sb-10-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 10,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The brothers come for food",
+  "passageLabel": "Joseph's brothers in Egypt, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 42,
+    "verses": "1-24"
+  },
+  "estMinutes": 3,
+  "summary": "Hunger comes, and Jacob sends ten sons to Egypt to buy grain. They bow to Joseph but do not recognise him, though he knows them. He speaks harshly to test them, and in secret he weeps.",
+  "exercises": [
+    {
+      "id": "sb-10-02-e21",
+      "type": "true_false",
+      "statement": "The brothers recognised Joseph at once.",
+      "answer": false,
+      "explain": "Many years had passed, and he spoke to them through a translator."
+    },
+    {
+      "id": "sb-10-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Which brother stayed at home with Jacob?",
+      "options": [
+        "Reuben",
+        "Simeon",
+        "Benjamin",
+        "Judah"
+      ],
+      "answer": 2,
+      "explain": "Jacob was afraid of losing him too, because he was Rachel's other son."
+    },
+    {
+      "id": "sb-10-02-e23",
+      "type": "fill_gap",
+      "text": "Joseph told the brothers to bring their youngest ___.",
+      "options": [
+        "servant",
+        "sheep",
+        "brother"
+      ],
+      "answer": 2,
+      "explain": "He wanted to see Benjamin and to learn whether his brothers had changed."
+    },
+    {
+      "id": "sb-10-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joseph",
+          "right": "Recognised his brothers"
+        },
+        {
+          "left": "Simeon",
+          "right": "Was kept in Egypt"
+        },
+        {
+          "left": "Benjamin",
+          "right": "Stayed with his father"
+        },
+        {
+          "left": "Reuben",
+          "right": "Reminded them of their guilt"
+        }
+      ],
+      "explain": "The brothers still carried what they had done long ago."
+    },
+    {
+      "id": "sb-10-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hunger comes to the land",
+        "Ten brothers go to Egypt",
+        "They bow to Joseph",
+        "Simeon is kept there"
+      ],
+      "explain": "Joseph's old dream came true, but he did not use it for revenge."
+    }
+  ],
+  "reflection": "What old guilt or hurt still needs healing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

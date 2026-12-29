@@ -42,6 +42,34 @@ it('R4: future roads stay hidden and the light stops at the current lamp', () =>
   ]);
 });
 
+describe('D95: "Show all levels" (development builds)', () => {
+  const lessons = [
+    item(1, 'done'),
+    item(2, 'current'),
+    item(1, 'locked', 2),
+    item(2, 'locked', 2),
+    item(1, 'locked', 3),
+  ];
+
+  it('D95: on, every level shows, and locked lamps stay locked', () => {
+    const rows = roadRows(course, 'en', lessons, [], 320, 88, true);
+    expect(rows.filter((r) => r.kind === 'level').map((r) => r.level)).toEqual([3, 2, 1]);
+    expect(rows.filter((r) => r.kind === 'lamp').map((r) => r.state)).toEqual([
+      'locked',
+      'locked',
+      'locked',
+      'current',
+      'done',
+    ]);
+  });
+
+  it('D95: off, the road is exactly the designed one: later levels hidden', () => {
+    const off = roadRows(course, 'en', lessons, [], 320, 88, false);
+    expect(off).toEqual(roadRows(course, 'en', lessons, [], 320, 88));
+    expect(off.filter((r) => r.kind === 'level').map((r) => r.level)).toEqual([1]);
+  });
+});
+
 it('R22: manifest-only levels have one waiting banner even with two languages', () => {
   const pack = {
     course: course.id,

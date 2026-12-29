@@ -1,0 +1,93 @@
+{
+  "id": "sb-36-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 36,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The lost book is found",
+  "passageLabel": "King Josiah and the book of the law",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 22,
+    "verses": "1-13"
+  },
+  "estMinutes": 3,
+  "summary": "Young King Josiah wants to repair the temple. During the work the high priest finds the forgotten book of God's law. When it is read to the king, he tears his clothes, because his people have not lived by it.",
+  "exercises": [
+    {
+      "id": "sb-36-01-e21",
+      "type": "true_false",
+      "statement": "Josiah was angry that someone had found the book.",
+      "answer": false,
+      "explain": "He took the words to heart and wanted to know what God was saying."
+    },
+    {
+      "id": "sb-36-01-e22",
+      "type": "multiple_choice",
+      "prompt": "How old was Josiah when he became king?",
+      "options": [
+        "Fifty",
+        "Thirty",
+        "Seventy",
+        "Eight"
+      ],
+      "answer": 3,
+      "explain": "He began very young, and he chose the way of David."
+    },
+    {
+      "id": "sb-36-01-e23",
+      "type": "fill_gap",
+      "text": "The book was found in the ___.",
+      "options": [
+        "river",
+        "temple",
+        "market"
+      ],
+      "answer": 1,
+      "explain": "God's word had been lost in God's own house."
+    },
+    {
+      "id": "sb-36-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Josiah",
+          "right": "Tore his clothes in sorrow"
+        },
+        {
+          "left": "Hilkiah",
+          "right": "Found the book"
+        },
+        {
+          "left": "Shaphan",
+          "right": "Read it to the king"
+        },
+        {
+          "left": "The builders",
+          "right": "Repaired the temple"
+        }
+      ],
+      "explain": "Many hands had a part in finding what was lost."
+    },
+    {
+      "id": "sb-36-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Josiah orders repairs",
+        "The book is found",
+        "It is read to the king",
+        "He sends people to ask the Lord"
+      ],
+      "explain": "A book on a shelf changes nothing. A book that is read can change a king."
+    }
+  ],
+  "reflection": "When did you last read something from the Bible that touched you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

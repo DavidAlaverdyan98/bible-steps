@@ -1,0 +1,93 @@
+{
+  "id": "db-24-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 24,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Two by two",
+  "passageLabel": "Jesus sends out the seventy in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 10,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus sends out seventy others, two by two, ahead of him. They are to travel light, without purse or bag, and depend on the welcome of others. Their first word at every house is peace, and their message is that the kingdom of God has come near.",
+  "exercises": [
+    {
+      "id": "db-24-04-e21",
+      "type": "true_false",
+      "statement": "Jesus told them to take plenty of money and supplies.",
+      "answer": false,
+      "explain": "They were to go without a purse, a bag or sandals."
+    },
+    {
+      "id": "db-24-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What should they say first when entering a house?",
+      "options": [
+        "Peace to this house",
+        "Who is the owner?",
+        "What is there to eat?",
+        "We are tired"
+      ],
+      "answer": 0,
+      "explain": "They bring something before they receive something."
+    },
+    {
+      "id": "db-24-04-e23",
+      "type": "fill_gap",
+      "text": "I send you out like lambs among ___.",
+      "options": [
+        "wolves",
+        "sheep",
+        "lions"
+      ],
+      "answer": 0,
+      "explain": "Jesus hides nothing of the danger, and still he sends them unarmed."
+    },
+    {
+      "id": "db-24-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Two by two",
+          "right": "Nobody goes alone"
+        },
+        {
+          "left": "No purse",
+          "right": "Trust in God"
+        },
+        {
+          "left": "Peace",
+          "right": "The first word"
+        },
+        {
+          "left": "The harvest",
+          "right": "Many people wait"
+        }
+      ],
+      "explain": "Isaiah, Jeremiah and Ezekiel each stood alone. Now a whole group is sent."
+    },
+    {
+      "id": "db-24-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus chooses the seventy",
+        "He sends them two by two",
+        "They greet the house with peace",
+        "They say that the kingdom is near"
+      ],
+      "explain": "Some manuscripts speak of seventy-two. In Genesis the nations are counted in a similar number."
+    }
+  ],
+  "reflection": "With whom could you go two by two?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

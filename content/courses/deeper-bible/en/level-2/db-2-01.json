@@ -6,103 +6,89 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Slavery and the name of God",
-  "passageLabel": "Moses and the burning bush in the book of Exodus",
+  "title": "And God said",
+  "passageLabel": "The first chapter of Genesis",
   "passageRef": {
-    "book": "EXO",
-    "chapter": 3,
-    "verses": "1-15"
+    "book": "GEN",
+    "chapter": 1,
+    "verses": "1-25"
   },
   "estMinutes": 4,
-  "summary": "The Israelites are slaves in Egypt when God appears to Moses in a bush that burns but is not burned up. God says he has seen his people's suffering and heard their cry, and he sends Moses to Pharaoh to bring them out. When Moses asks for God's name, God gives a name linked to the verb that means to be, the name of the God who is and who will be with his people.",
+  "summary": "Genesis begins with God and not with an explanation of him. He creates through his word, and what was formless receives order, light and life. Again and again we hear that it was good; the text wants us to know who made the world and what he thinks of it.",
   "exercises": [
     {
-      "id": "db-2-01-e1",
-      "type": "multiple_choice",
-      "prompt": "Where did God appear to Moses?",
-      "options": [
-        "In a bush that burned but did not burn up",
-        "In a dream at night",
-        "In Pharaoh's palace",
-        "On the bank of the river Nile"
-      ],
-      "answer": 0,
-      "explain": "At Horeb, the mountain of God, Moses saw a bush on fire that was not consumed, and God called to him from it."
-    },
-    {
-      "id": "db-2-01-e2",
+      "id": "db-2-01-e21",
       "type": "true_false",
-      "statement": "God told Moses to take off his sandals because the ground was holy.",
-      "answer": true,
-      "explain": "The place where Moses stood was holy because God was present there."
+      "statement": "In Genesis the sun and the moon are gods to be worshipped.",
+      "answer": false,
+      "explain": "Many ancient peoples worshipped them, but here they are only lights that God has made."
     },
     {
-      "id": "db-2-01-e3",
+      "id": "db-2-01-e22",
+      "type": "multiple_choice",
+      "prompt": "How does God create in this chapter?",
+      "options": [
+        "With tools",
+        "By fighting other gods",
+        "Through angels",
+        "By his word"
+      ],
+      "answer": 3,
+      "explain": "The power of God's word runs through the whole Bible from here on."
+    },
+    {
+      "id": "db-2-01-e23",
+      "type": "fill_gap",
+      "text": "In the beginning God created the heavens and the ___.",
+      "options": [
+        "law",
+        "earth",
+        "temple"
+      ],
+      "answer": 1,
+      "explain": "Heavens and earth together means everything that exists."
+    },
+    {
+      "id": "db-2-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Formless and empty",
+          "right": "The state before God orders it"
+        },
+        {
+          "left": "Separating",
+          "right": "God makes room for life"
+        },
+        {
+          "left": "It was good",
+          "right": "God's judgment on his work"
+        },
+        {
+          "left": "According to its kind",
+          "right": "Order and variety"
+        }
+      ],
+      "explain": "First God prepares the spaces, and then he fills them."
+    },
+    {
+      "id": "db-2-01-e25",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Moses keeps his father-in-law's flock",
-        "He sees the burning bush",
-        "God calls him by name",
-        "God sends him to Pharaoh",
-        "Moses asks for God's name"
+        "Light appears",
+        "Dry land and plants",
+        "Sun, moon and stars",
+        "Fish and birds"
       ],
-      "explain": "The scene moves from an ordinary working day to a call that will change Israel's history."
-    },
-    {
-      "id": "db-2-01-e4",
-      "type": "fill_gap",
-      "text": "God says he has seen his people's suffering and has come down to ___ them.",
-      "options": [
-        "rescue",
-        "test",
-        "leave"
-      ],
-      "answer": 0,
-      "explain": "This is the heart of Exodus: God sees, hears, knows and comes down to save."
-    },
-    {
-      "id": "db-2-01-e5",
-      "type": "match_pairs",
-      "prompt": "Match each name with who or what it is.",
-      "pairs": [
-        {
-          "left": "Horeb",
-          "right": "The mountain where Moses saw the bush"
-        },
-        {
-          "left": "Jethro",
-          "right": "Moses' father-in-law, whose flock he kept"
-        },
-        {
-          "left": "Pharaoh",
-          "right": "The king of Egypt"
-        },
-        {
-          "left": "Abraham, Isaac and Jacob",
-          "right": "The ancestors God had made promises to"
-        }
-      ],
-      "explain": "God's call ties a shepherd in Midian, about to face the king of Egypt, back to the promises made in Genesis."
-    },
-    {
-      "id": "db-2-01-e6",
-      "type": "multiple_choice",
-      "prompt": "What does God's name tell Moses about him?",
-      "options": [
-        "That God is, and will be with his people",
-        "That God's name must stay secret",
-        "That God belongs only to this mountain",
-        "That Moses must choose a name for God"
-      ],
-      "answer": 0,
-      "explain": "God's name is linked to the verb that means to be: he is the God who exists and is present. Many English Bibles print this name as LORD in capital letters."
+      "explain": "The order is like a carefully built house that is then filled with life."
     }
   ],
-  "reflection": "God told Moses he had seen and heard his people's suffering. What would you like to tell God today, knowing that he sees and hears?",
+  "reflection": "How do you look at nature when you hear that God called it good?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
+    "author": "AI draft, to be checked by David",
     "reviewedBy": [],
-    "notes": "REVIEWER CHECK: the explanation of God's name (linked to the verb to be) is the usual reading; check the wording, and how the reviewers' Armenian Bible renders the name."
+    "notes": "REVIEWER CHECK: Christians understand the days of creation in different ways. The lesson keeps to what the text says about God and the world."
   }
 }

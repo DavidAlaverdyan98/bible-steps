@@ -1,0 +1,93 @@
+{
+  "id": "db-7-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 7,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "You meant evil, God meant good",
+  "passageLabel": "Joseph and his brothers in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 50,
+    "verses": "15-21"
+  },
+  "estMinutes": 4,
+  "summary": "After their father dies, Joseph's brothers fear revenge. Joseph weeps and says that he is not in God's place. He does not call their evil good, but he sees that God used even this to save many lives.",
+  "exercises": [
+    {
+      "id": "db-7-03-e21",
+      "type": "true_false",
+      "statement": "Joseph told his brothers that they had done nothing wrong.",
+      "answer": false,
+      "explain": "He named the evil clearly and still forgave them."
+    },
+    {
+      "id": "db-7-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did Joseph not take revenge?",
+      "options": [
+        "He was afraid of them",
+        "He knew that he was not in the place of God",
+        "He had forgotten everything",
+        "He had no power"
+      ],
+      "answer": 1,
+      "explain": "He leaves judgment to God, and this sets him free to forgive."
+    },
+    {
+      "id": "db-7-03-e23",
+      "type": "fill_gap",
+      "text": "You meant evil against me, but God meant it for ___.",
+      "options": [
+        "gold",
+        "good",
+        "war"
+      ],
+      "answer": 1,
+      "explain": "These words look back over the whole story of Joseph."
+    },
+    {
+      "id": "db-7-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The brothers",
+          "right": "Feared revenge"
+        },
+        {
+          "left": "Joseph",
+          "right": "Spoke kindly to them"
+        },
+        {
+          "left": "God",
+          "right": "Kept many people alive"
+        },
+        {
+          "left": "The children",
+          "right": "Joseph promised to care for them"
+        }
+      ],
+      "explain": "Forgiveness here becomes practical: Joseph promises food and safety."
+    },
+    {
+      "id": "db-7-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Their father has died",
+        "The brothers send a message",
+        "Joseph weeps",
+        "He comforts them"
+      ],
+      "explain": "Genesis began with a brother's murder and ends with a brother's forgiveness."
+    }
+  ],
+  "reflection": "Where can you see good that God has brought out of something painful?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

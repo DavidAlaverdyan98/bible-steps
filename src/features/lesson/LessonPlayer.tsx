@@ -34,8 +34,15 @@ function courseTitle(courseId: string, lang: LessonEntry['lesson']['lang']): str
  * Intro → exercises with feedback → Complete → (S16 when a level or the course was just completed).
  * × and Android back ask before leaving a lesson.
  */
-export function LessonPlayer({ entry, onExit, onFinished, random, moments }: LessonPlayerProps) {
-  const player = useLessonPlayer(entry, { random, moments });
+export function LessonPlayer({
+  entry,
+  onExit,
+  onFinished,
+  random,
+  moments,
+  testMode = false,
+}: LessonPlayerProps) {
+  const player = useLessonPlayer(entry, { random, moments, testMode });
   const [leaving, setLeaving] = useState(false);
   const { stage } = player;
   const inLesson = stage.name === 'exercise';
@@ -58,7 +65,9 @@ export function LessonPlayer({ entry, onExit, onFinished, random, moments }: Les
 
   switch (stage.name) {
     case 'intro':
-      return <LessonIntro entry={entry} onStart={player.start} onClose={onExit} />;
+      return (
+        <LessonIntro entry={entry} testMode={testMode} onStart={player.start} onClose={onExit} />
+      );
     case 'exercise':
       return (
         <>
@@ -84,6 +93,7 @@ export function LessonPlayer({ entry, onExit, onFinished, random, moments }: Les
           fromMinutes={stage.fromMinutes}
           fromStreak={stage.fromStreak}
           reflection={entry.lesson.reflection}
+          testMode={testMode}
           onContinue={() => {
             if (!player.toMilestone()) done();
           }}

@@ -1,0 +1,93 @@
+{
+  "id": "db-31-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 31,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The time has come",
+  "passageLabel": "The first words of Jesus in Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 1,
+    "verses": "14-15"
+  },
+  "estMinutes": 4,
+  "summary": "John is in prison, and just then Jesus comes to Galilee with a short message. The time is fulfilled, and the kingdom of God has come near. What Daniel saw from afar now stands at the door, and Jesus asks for two things: repent and believe the good news.",
+  "exercises": [
+    {
+      "id": "db-31-03-e21",
+      "type": "true_false",
+      "statement": "Jesus waited until John was free before he began to preach.",
+      "answer": false,
+      "explain": "He began after John had been arrested."
+    },
+    {
+      "id": "db-31-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the word repent mean at its root?",
+      "options": [
+        "To change one's mind and turn around",
+        "To weep all day",
+        "To leave home",
+        "To pay a fine"
+      ],
+      "answer": 0,
+      "explain": "It is not first a feeling but a new direction."
+    },
+    {
+      "id": "db-31-03-e23",
+      "type": "fill_gap",
+      "text": "The ___ is fulfilled, and the kingdom of God is near.",
+      "options": [
+        "debt",
+        "house",
+        "time"
+      ],
+      "answer": 2,
+      "explain": "The word means the right moment and not the hour on a clock."
+    },
+    {
+      "id": "db-31-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The time is fulfilled",
+          "right": "God's moment has come"
+        },
+        {
+          "left": "The kingdom is near",
+          "right": "God begins to rule"
+        },
+        {
+          "left": "Repent",
+          "right": "Turn around"
+        },
+        {
+          "left": "Believe",
+          "right": "Trust the good news"
+        }
+      ],
+      "explain": "In two lines Mark gives the summary of all Jesus' preaching."
+    },
+    {
+      "id": "db-31-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "John is arrested",
+        "Jesus comes to Galilee",
+        "The kingdom of God is near",
+        "Repent and believe"
+      ],
+      "explain": "The kingdom is not a place on a map but God's rule, which begins where Jesus is."
+    }
+  ],
+  "reflection": "In what direction would you like to turn around today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

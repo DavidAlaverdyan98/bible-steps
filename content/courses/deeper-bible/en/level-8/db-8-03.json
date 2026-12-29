@@ -1,0 +1,93 @@
+{
+  "id": "db-8-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 8,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "As far as the east is from the west",
+  "passageLabel": "David praises God's mercy in the Psalms",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 103,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "David speaks to his own soul and tells it not to forget what God has done. He quotes the words that Moses heard on the mountain and turns them into song. God removes our guilt as far as the east is from the west, and as a father he knows that we are dust.",
+  "exercises": [
+    {
+      "id": "db-8-03-e21",
+      "type": "true_false",
+      "statement": "David quotes the words about God that Moses once heard.",
+      "answer": true,
+      "explain": "The name of God had become a prayer."
+    },
+    {
+      "id": "db-8-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What does God remember about us, according to this psalm?",
+      "options": [
+        "Every mistake",
+        "Our enemies",
+        "That we are dust",
+        "Our riches"
+      ],
+      "answer": 2,
+      "explain": "He knows how fragile we are, and this makes him gentle."
+    },
+    {
+      "id": "db-8-03-e23",
+      "type": "fill_gap",
+      "text": "Bless the Lord, O my soul, and forget not all his ___.",
+      "options": [
+        "enemies",
+        "battles",
+        "benefits"
+      ],
+      "answer": 2,
+      "explain": "David fights forgetfulness with praise."
+    },
+    {
+      "id": "db-8-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "East and west",
+          "right": "So far our guilt is removed"
+        },
+        {
+          "left": "Heaven above the earth",
+          "right": "So great is his mercy"
+        },
+        {
+          "left": "A father",
+          "right": "Has compassion on his children"
+        },
+        {
+          "left": "An eagle",
+          "right": "A picture of new strength"
+        }
+      ],
+      "explain": "David looks for the greatest measures he knows."
+    },
+    {
+      "id": "db-8-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Bless the Lord, my soul",
+        "He forgives all your guilt",
+        "He is merciful and gracious",
+        "As a father has compassion on his children"
+      ],
+      "explain": "What Genesis said about dust and breath becomes a comfort here."
+    }
+  ],
+  "reflection": "What do you want to remind your soul of today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

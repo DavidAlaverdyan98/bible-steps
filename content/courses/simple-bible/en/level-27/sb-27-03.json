@@ -1,0 +1,93 @@
+{
+  "id": "sb-27-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 27,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The Lord is my shepherd",
+  "passageLabel": "The shepherd psalm of David",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 23,
+    "verses": "1-6"
+  },
+  "estMinutes": 3,
+  "summary": "David once cared for sheep, and now he sings that the Lord cares for him in the same way. God gives him rest, leads him to water and stays with him in the dark valley. At the end a table is ready, the cup is full, and he may live in God's house.",
+  "exercises": [
+    {
+      "id": "sb-27-03-e21",
+      "type": "true_false",
+      "statement": "The psalm says that we will never walk through a dark valley.",
+      "answer": false,
+      "explain": "It says that we need not be afraid there, because God is with us."
+    },
+    {
+      "id": "sb-27-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Which two things of the shepherd bring comfort?",
+      "options": [
+        "The rod and the staff",
+        "The fire and the tent",
+        "The bag and the bread",
+        "The coat and the hat"
+      ],
+      "answer": 0,
+      "explain": "With them the shepherd guides the sheep and protects them."
+    },
+    {
+      "id": "sb-27-03-e23",
+      "type": "fill_gap",
+      "text": "The Lord leads me beside quiet ___.",
+      "options": [
+        "roads",
+        "cities",
+        "waters"
+      ],
+      "answer": 2,
+      "explain": "Sheep drink where the water is calm."
+    },
+    {
+      "id": "sb-27-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Green pastures",
+          "right": "Rest and food"
+        },
+        {
+          "left": "The dark valley",
+          "right": "Danger and sorrow"
+        },
+        {
+          "left": "The full cup",
+          "right": "More than enough"
+        },
+        {
+          "left": "The house of the Lord",
+          "right": "Home for ever"
+        }
+      ],
+      "explain": "Each picture says something about life with God."
+    },
+    {
+      "id": "sb-27-03-e25",
+      "type": "order_events",
+      "prompt": "Put the pictures in the order of the psalm.",
+      "items": [
+        "Green pastures",
+        "The dark valley",
+        "The prepared table",
+        "The house of the Lord"
+      ],
+      "explain": "The path leads from the field through danger to home."
+    }
+  ],
+  "reflection": "Which picture from this psalm speaks to you today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

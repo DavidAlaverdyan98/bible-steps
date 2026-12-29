@@ -1,0 +1,93 @@
+{
+  "id": "sb-48-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 48,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "God has no favourites",
+  "passageLabel": "Good news in the house of Cornelius",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 10,
+    "verses": "34-48"
+  },
+  "estMinutes": 3,
+  "summary": "Peter says that God has no favourites and welcomes people from every nation. He tells the household of Cornelius about Jesus, his death and his resurrection. While he is still speaking, the Holy Spirit comes upon all who are listening, and they are baptised.",
+  "exercises": [
+    {
+      "id": "sb-48-05-e21",
+      "type": "true_false",
+      "statement": "Peter's companions were amazed that foreigners also received the Spirit.",
+      "answer": true,
+      "explain": "God was doing something greater than they had expected."
+    },
+    {
+      "id": "sb-48-05-e22",
+      "type": "multiple_choice",
+      "prompt": "When did the Holy Spirit come?",
+      "options": [
+        "Before Peter arrived",
+        "After a long journey",
+        "While Peter was still speaking",
+        "A year later"
+      ],
+      "answer": 2,
+      "explain": "God did not wait for Peter to finish."
+    },
+    {
+      "id": "sb-48-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus went about doing ___ and healing.",
+      "options": [
+        "good",
+        "battle",
+        "trade"
+      ],
+      "answer": 0,
+      "explain": "Peter tells the life of Jesus in a few words."
+    },
+    {
+      "id": "sb-48-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter",
+          "right": "Told about Jesus"
+        },
+        {
+          "left": "Cornelius",
+          "right": "Had gathered family and friends"
+        },
+        {
+          "left": "The Holy Spirit",
+          "right": "Came upon the listeners"
+        },
+        {
+          "left": "Peter's companions",
+          "right": "Were amazed"
+        }
+      ],
+      "explain": "At Pentecost the Spirit came in Jerusalem. Now he came in a Roman house."
+    },
+    {
+      "id": "sb-48-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter begins to speak",
+        "He tells of the death and resurrection of Jesus",
+        "The Spirit comes upon them",
+        "They are baptised"
+      ],
+      "explain": "The light for the nations had crossed the doorstep."
+    }
+  ],
+  "reflection": "How can you show someone that they are welcome?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-15-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 15,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "At the edge of the land",
+  "passageLabel": "The people rebel in the wilderness",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 14,
+    "verses": "1-19"
+  },
+  "estMinutes": 4,
+  "summary": "The people have heard about the giants and want to go back to Egypt. God is grieved: how long will they not trust me? Moses steps in and prays, and he reminds God of his own name, slow to anger and rich in love.",
+  "exercises": [
+    {
+      "id": "db-15-01-e21",
+      "type": "true_false",
+      "statement": "Moses asked God to destroy the people and begin again with him.",
+      "answer": false,
+      "explain": "He asked for forgiveness for the people who had wanted to stone their leaders."
+    },
+    {
+      "id": "db-15-01-e22",
+      "type": "multiple_choice",
+      "prompt": "With what does Moses argue in his prayer?",
+      "options": [
+        "With God's own name and faithfulness",
+        "With his own success",
+        "With threats",
+        "With the people's good deeds"
+      ],
+      "answer": 0,
+      "explain": "Moses holds God to what he once said about himself."
+    },
+    {
+      "id": "db-15-01-e23",
+      "type": "fill_gap",
+      "text": "Let us choose a leader and go back to ___.",
+      "options": [
+        "Canaan",
+        "Sinai",
+        "Egypt"
+      ],
+      "answer": 2,
+      "explain": "In fear, even slavery can look like safety."
+    },
+    {
+      "id": "db-15-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The people",
+          "right": "Want to go back"
+        },
+        {
+          "left": "Joshua and Caleb",
+          "right": "Trust the promise"
+        },
+        {
+          "left": "God",
+          "right": "Asks: how long?"
+        },
+        {
+          "left": "Moses",
+          "right": "Prays for the people"
+        }
+      ],
+      "explain": "Joshua and Caleb had seen the same giants and yet judged differently."
+    },
+    {
+      "id": "db-15-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people weep all night",
+        "Joshua and Caleb encourage them",
+        "God speaks to Moses",
+        "Moses prays for forgiveness"
+      ],
+      "explain": "Freedom is quickly gained but slowly learned."
+    }
+  ],
+  "reflection": "When have you longed to go back to something that did not do you good?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

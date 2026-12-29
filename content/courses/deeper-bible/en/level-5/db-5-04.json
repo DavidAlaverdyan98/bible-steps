@@ -1,0 +1,94 @@
+{
+  "id": "db-5-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 5,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Brought to God",
+  "passageLabel": "Peter writes about suffering, Noah and baptism",
+  "passageRef": {
+    "book": "1PE",
+    "chapter": 3,
+    "verses": "18-22"
+  },
+  "estMinutes": 4,
+  "summary": "Peter writes to Christians who suffer for doing good. He reminds them that Christ, the righteous one, suffered for the unrighteous to bring them to God. Then he recalls the days of Noah: as the ark carried a few through the water, so baptism is a sign of being saved through the risen Christ.",
+  "exercises": [
+    {
+      "id": "db-5-04-e21",
+      "type": "true_false",
+      "statement": "Peter compares baptism with the rescue of Noah's family through water.",
+      "answer": true,
+      "explain": "The same water that brought judgment carried the ark."
+    },
+    {
+      "id": "db-5-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did Christ suffer, according to Peter?",
+      "options": [
+        "To bring us to God",
+        "To escape the world",
+        "To frighten his enemies",
+        "To become famous"
+      ],
+      "answer": 0,
+      "explain": "In one short phrase Peter names the goal of the cross."
+    },
+    {
+      "id": "db-5-04-e23",
+      "type": "fill_gap",
+      "text": "Christ died once for sins, the righteous for the ___.",
+      "options": [
+        "angels",
+        "unrighteous",
+        "strong"
+      ],
+      "answer": 1,
+      "explain": "The one word once means that it is enough for ever."
+    },
+    {
+      "id": "db-5-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The ark",
+          "right": "Rescue through judgment"
+        },
+        {
+          "left": "Eight people",
+          "right": "Noah's family"
+        },
+        {
+          "left": "Baptism",
+          "right": "Asks God for a good conscience"
+        },
+        {
+          "left": "The right hand of God",
+          "right": "The place of the risen Christ"
+        }
+      ],
+      "explain": "Peter sees one line from the flood to the cross."
+    },
+    {
+      "id": "db-5-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Christ suffers for sins",
+        "Peter remembers Noah's days",
+        "Baptism is compared with the flood",
+        "Christ is at God's right hand"
+      ],
+      "explain": "The bow in the clouds promised that God would not destroy. The cross shows how he saves."
+    }
+  ],
+  "reflection": "What difference does it make in hard times that Christ himself suffered?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The words about the spirits in prison are among the most difficult in the New Testament, and there are several explanations. Churches also differ in their understanding of baptism. The lesson does not decide either question."
+  }
+}

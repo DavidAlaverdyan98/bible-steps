@@ -1,0 +1,93 @@
+{
+  "id": "db-35-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 35,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The song of the vineyard",
+  "passageLabel": "Isaiah sings of a disappointed love",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 5,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "Isaiah sings about his friend, who dug, cleared the stones, planted the best vines and waited for good grapes. The vineyard gave only sour ones. Then the song turns out to be about Israel: God looked for justice and found bloodshed, he looked for righteousness and heard a cry.",
+  "exercises": [
+    {
+      "id": "db-35-03-e21",
+      "type": "true_false",
+      "statement": "The owner had done everything for his vineyard.",
+      "answer": true,
+      "explain": "This is why the sour grapes hurt him so much."
+    },
+    {
+      "id": "db-35-03-e22",
+      "type": "multiple_choice",
+      "prompt": "For what did God look in his vineyard?",
+      "options": [
+        "Silence",
+        "More land",
+        "Gold",
+        "Justice"
+      ],
+      "answer": 3,
+      "explain": "In Hebrew justice and bloodshed sound almost the same, and so the shock is great."
+    },
+    {
+      "id": "db-35-03-e23",
+      "type": "fill_gap",
+      "text": "What more could I have done for my ___?",
+      "options": [
+        "palace",
+        "vineyard",
+        "army"
+      ],
+      "answer": 1,
+      "explain": "The question sounds more hurt than angry."
+    },
+    {
+      "id": "db-35-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The friend",
+          "right": "God"
+        },
+        {
+          "left": "The vineyard",
+          "right": "The house of Israel"
+        },
+        {
+          "left": "The good grapes",
+          "right": "Justice"
+        },
+        {
+          "left": "The sour grapes",
+          "right": "Violence"
+        }
+      ],
+      "explain": "Like Nathan's story, the song draws the listeners in before they notice it is about them."
+    },
+    {
+      "id": "db-35-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The owner digs and clears stones",
+        "He plants good vines",
+        "He waits for good grapes",
+        "He finds only sour ones"
+      ],
+      "explain": "The vineyard needed not only a better owner but a new vine."
+    }
+  ],
+  "reflection": "What fruit do you think God would like to find in your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

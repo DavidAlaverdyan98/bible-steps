@@ -1,0 +1,93 @@
+{
+  "id": "sb-24-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 24,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The lowest seat",
+  "passageLabel": "Jesus speaks about places at a feast in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 14,
+    "verses": "7-11"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus is a guest at a meal and sees how people choose the best places. He tells them to take the lowest seat, so that the host may invite them to come higher. Whoever makes himself great will be humbled, and whoever humbles himself will be lifted up.",
+  "exercises": [
+    {
+      "id": "sb-24-04-e21",
+      "type": "true_false",
+      "statement": "Jesus told this story because he saw guests choosing the places of honour.",
+      "answer": true,
+      "explain": "He taught from what was happening right in front of them."
+    },
+    {
+      "id": "sb-24-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What may happen to someone who takes the best seat?",
+      "options": [
+        "He will get more food",
+        "He will become king",
+        "He will be asked to sing",
+        "He may have to give it to someone else"
+      ],
+      "answer": 3,
+      "explain": "It is a shame to be moved down in front of everyone."
+    },
+    {
+      "id": "sb-24-04-e23",
+      "type": "fill_gap",
+      "text": "Whoever humbles himself will be ___.",
+      "options": [
+        "paid",
+        "forgotten",
+        "lifted up"
+      ],
+      "answer": 2,
+      "explain": "Honour is a gift. It is not something we grab."
+    },
+    {
+      "id": "sb-24-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The best seat",
+          "right": "Pride can lose it"
+        },
+        {
+          "left": "The lowest seat",
+          "right": "A place to start from"
+        },
+        {
+          "left": "The host",
+          "right": "Decides who comes higher"
+        },
+        {
+          "left": "The other guests",
+          "right": "See the honour given"
+        }
+      ],
+      "explain": "It is safer to wait for honour than to demand it."
+    },
+    {
+      "id": "sb-24-04-e25",
+      "type": "order_events",
+      "prompt": "Put the steps of the advice in order.",
+      "items": [
+        "You are invited to a feast",
+        "You sit in the lowest place",
+        "The host comes to you",
+        "He asks you to move up"
+      ],
+      "explain": "The host, and not the guest, gives the place of honour."
+    }
+  ],
+  "reflection": "Where could you let someone else have the better place?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-50-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 50,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The greatest of these is love",
+  "passageLabel": "Paul's song of love",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 13,
+    "verses": "1-13"
+  },
+  "estMinutes": 3,
+  "summary": "Paul says that even the greatest gifts are nothing without love. Love is patient and kind, it does not envy and does not keep a record of wrongs. Faith, hope and love remain, and the greatest of them is love.",
+  "exercises": [
+    {
+      "id": "sb-50-02-e21",
+      "type": "true_false",
+      "statement": "Paul says that knowledge is more important than love.",
+      "answer": false,
+      "explain": "Knowledge will pass away, but love never ends."
+    },
+    {
+      "id": "sb-50-02-e22",
+      "type": "multiple_choice",
+      "prompt": "With what does Paul compare words without love?",
+      "options": [
+        "A noisy gong",
+        "A sweet song",
+        "A bright lamp",
+        "A quiet stream"
+      ],
+      "answer": 0,
+      "explain": "Beautiful words sound empty if love is missing."
+    },
+    {
+      "id": "sb-50-02-e23",
+      "type": "fill_gap",
+      "text": "Love is patient, love is ___.",
+      "options": [
+        "proud",
+        "kind",
+        "loud"
+      ],
+      "answer": 1,
+      "explain": "Love shows itself in how we treat one another."
+    },
+    {
+      "id": "sb-50-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Patient",
+          "right": "Waits calmly"
+        },
+        {
+          "left": "Kind",
+          "right": "Does good"
+        },
+        {
+          "left": "Does not envy",
+          "right": "Is glad for others"
+        },
+        {
+          "left": "Does not count wrongs",
+          "right": "Forgives"
+        }
+      ],
+      "explain": "Read these words with the name of Jesus in place of love, and they still fit."
+    },
+    {
+      "id": "sb-50-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the chapter.",
+      "items": [
+        "Without love I am nothing",
+        "Love is patient and kind",
+        "Now we see only dimly",
+        "The greatest is love"
+      ],
+      "explain": "All the stories of this course tell in some way of this love."
+    }
+  ],
+  "reflection": "Which word about love would you like to practise this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

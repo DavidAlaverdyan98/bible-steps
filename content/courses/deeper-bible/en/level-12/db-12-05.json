@@ -1,0 +1,93 @@
+{
+  "id": "db-12-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 12,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "You are God's temple",
+  "passageLabel": "Paul speaks of building in Corinth",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 3,
+    "verses": "10-17"
+  },
+  "estMinutes": 4,
+  "summary": "Paul has laid the foundation, and others build on it. The foundation is Jesus Christ, but what people build on it will be tested as if by fire. Then he says something bold: you together are God's temple, and his Spirit lives in you.",
+  "exercises": [
+    {
+      "id": "db-12-05-e21",
+      "type": "true_false",
+      "statement": "When Paul says you are God's temple, he is speaking to the whole community.",
+      "answer": true,
+      "explain": "In Greek the word for you is plural here."
+    },
+    {
+      "id": "db-12-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What is the only foundation?",
+      "options": [
+        "The apostle Paul",
+        "Good works",
+        "Jesus Christ",
+        "The city of Corinth"
+      ],
+      "answer": 2,
+      "explain": "Teachers come and go, but the foundation stays."
+    },
+    {
+      "id": "db-12-05-e23",
+      "type": "fill_gap",
+      "text": "Do you not know that you are God's ___?",
+      "options": [
+        "army",
+        "field",
+        "temple"
+      ],
+      "answer": 2,
+      "explain": "In a city full of temples this was an astonishing word."
+    },
+    {
+      "id": "db-12-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gold and precious stones",
+          "right": "What lasts"
+        },
+        {
+          "left": "Wood and straw",
+          "right": "What burns up"
+        },
+        {
+          "left": "The fire",
+          "right": "Shows the quality of the work"
+        },
+        {
+          "left": "The Spirit",
+          "right": "Lives among the believers"
+        }
+      ],
+      "explain": "God's dwelling is no longer made of cloth or stone but of people."
+    },
+    {
+      "id": "db-12-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the way of God's dwelling through this level.",
+      "items": [
+        "The tent in the desert",
+        "Solomon's temple",
+        "The Word becomes flesh",
+        "The community as a temple"
+      ],
+      "explain": "God comes closer and closer to people."
+    }
+  ],
+  "reflection": "What do you build with in your community: straw or gold?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

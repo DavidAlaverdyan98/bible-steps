@@ -1,0 +1,93 @@
+{
+  "id": "db-11-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 11,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Love your neighbour",
+  "passageLabel": "Holiness in everyday life in Leviticus",
+  "passageRef": {
+    "book": "LEV",
+    "chapter": 19,
+    "verses": "9-18"
+  },
+  "estMinutes": 4,
+  "summary": "The commandment to love your neighbour stands in the middle of very practical laws. Leave part of the harvest for the poor, pay the worker the same day, do not mock the deaf. Holiness is not far from life; it can be seen at the edge of a field.",
+  "exercises": [
+    {
+      "id": "db-11-02-e21",
+      "type": "true_false",
+      "statement": "The words love your neighbour as yourself appear for the first time in the New Testament.",
+      "answer": false,
+      "explain": "Jesus quotes them from Leviticus."
+    },
+    {
+      "id": "db-11-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What should the farmer do at harvest time?",
+      "options": [
+        "Work on the Sabbath",
+        "Burn the edges",
+        "Gather every grain",
+        "Leave some for the poor and the stranger"
+      ],
+      "answer": 3,
+      "explain": "Ruth would later live from exactly this law."
+    },
+    {
+      "id": "db-11-02-e23",
+      "type": "fill_gap",
+      "text": "You shall not put a stumbling block before the ___.",
+      "options": [
+        "rich",
+        "king",
+        "blind"
+      ],
+      "answer": 2,
+      "explain": "Whoever takes advantage of a weak person has to do with God."
+    },
+    {
+      "id": "db-11-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The edge of the field",
+          "right": "For the poor and the stranger"
+        },
+        {
+          "left": "The wages",
+          "right": "Paid on the same day"
+        },
+        {
+          "left": "The court",
+          "right": "No favour for poor or rich"
+        },
+        {
+          "left": "The heart",
+          "right": "Do not hate your brother"
+        }
+      ],
+      "explain": "Love here is first of all fair and reliable."
+    },
+    {
+      "id": "db-11-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Leave some of the harvest",
+        "Do not cheat or steal",
+        "Judge fairly",
+        "Love your neighbour as yourself"
+      ],
+      "explain": "Again and again we hear the reason: I am the Lord."
+    }
+  ],
+  "reflection": "Where is the edge of your field, from which others could live?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

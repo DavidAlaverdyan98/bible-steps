@@ -1,0 +1,93 @@
+{
+  "id": "db-39-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 39,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The cup of salvation",
+  "passageLabel": "A psalm of thanks",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 116,
+    "verses": "12-19"
+  },
+  "estMinutes": 4,
+  "summary": "Someone who has been saved from death asks: what can I give back to the Lord for all his goodness? The answer is surprising: he lifts the cup of salvation, that is, he receives once more. Then he keeps his promises openly, in the midst of God's people.",
+  "exercises": [
+    {
+      "id": "db-39-01-e21",
+      "type": "true_false",
+      "statement": "The singer decides to repay God in full.",
+      "answer": false,
+      "explain": "He knows that this is impossible. He gives thanks by receiving again."
+    },
+    {
+      "id": "db-39-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Where does the singer want to keep his vows?",
+      "options": [
+        "At the king's table",
+        "In a foreign land",
+        "Only in secret",
+        "In the presence of all God's people"
+      ],
+      "answer": 3,
+      "explain": "Thanks wants to be shared."
+    },
+    {
+      "id": "db-39-01-e23",
+      "type": "fill_gap",
+      "text": "I will lift up the ___ of salvation.",
+      "options": [
+        "sword",
+        "gate",
+        "cup"
+      ],
+      "answer": 2,
+      "explain": "This psalm is one of those sung at the Passover meal."
+    },
+    {
+      "id": "db-39-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The cup",
+          "right": "A sign of salvation"
+        },
+        {
+          "left": "The vows",
+          "right": "Are kept openly"
+        },
+        {
+          "left": "The bonds",
+          "right": "Have been loosed"
+        },
+        {
+          "left": "The death of his faithful",
+          "right": "Is precious to God"
+        }
+      ],
+      "explain": "So it may well be that Jesus sang these words on the night of his last supper."
+    },
+    {
+      "id": "db-39-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "What can I give back to the Lord?",
+        "I lift up the cup of salvation",
+        "You have loosed my bonds",
+        "I offer a sacrifice of thanks"
+      ],
+      "explain": "Later the Lord's Supper is also called Eucharist, which means thanksgiving."
+    }
+  ],
+  "reflection": "For what would you lift the cup of thanks today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

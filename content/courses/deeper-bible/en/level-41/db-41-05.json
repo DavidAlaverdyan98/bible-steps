@@ -1,0 +1,93 @@
+{
+  "id": "db-41-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 41,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The first of the harvest",
+  "passageLabel": "What follows from the resurrection",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 15,
+    "verses": "12-28"
+  },
+  "estMinutes": 4,
+  "summary": "Some in Corinth say that there is no resurrection of the dead. Paul thinks this through to the end: then Christ has not been raised either, and faith is empty. But Christ has been raised, the firstfruits of a great harvest, and the last enemy to be destroyed is death.",
+  "exercises": [
+    {
+      "id": "db-41-05-e21",
+      "type": "true_false",
+      "statement": "For Paul the resurrection is a beautiful but unimportant side issue.",
+      "answer": false,
+      "explain": "Without it, he says, faith would be in vain."
+    },
+    {
+      "id": "db-41-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the picture of the firstfruits say?",
+      "options": [
+        "The harvest is over",
+        "The field is empty",
+        "The fruit was sour",
+        "The rest of the harvest will follow"
+      ],
+      "answer": 3,
+      "explain": "What happened to Christ is the beginning of what will happen to his own."
+    },
+    {
+      "id": "db-41-05-e23",
+      "type": "fill_gap",
+      "text": "The last ___ to be destroyed is death.",
+      "options": [
+        "friend",
+        "king",
+        "enemy"
+      ],
+      "answer": 2,
+      "explain": "The Bible never calls death a friend. It calls it an enemy that will be defeated."
+    },
+    {
+      "id": "db-41-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Adam",
+          "right": "Through him death came"
+        },
+        {
+          "left": "Christ",
+          "right": "Through him comes the resurrection"
+        },
+        {
+          "left": "The firstfruits",
+          "right": "The beginning of the harvest"
+        },
+        {
+          "left": "The last enemy",
+          "right": "Death"
+        }
+      ],
+      "explain": "Here the long road from the garden of Genesis finds its answer."
+    },
+    {
+      "id": "db-41-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the hope through this level.",
+      "items": [
+        "Job hopes to see God",
+        "Daniel hears of the awakening",
+        "The disciples find the empty tomb",
+        "Paul speaks of the great harvest"
+      ],
+      "explain": "What was a hope for Job is now a name and a face."
+    }
+  ],
+  "reflection": "What would be different in your day if you truly counted on the resurrection?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

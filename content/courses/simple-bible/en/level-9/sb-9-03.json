@@ -1,0 +1,93 @@
+{
+  "id": "sb-9-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 9,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Faithful in Egypt",
+  "passageLabel": "Joseph in Potiphar's house, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 39,
+    "verses": "1-23"
+  },
+  "estMinutes": 3,
+  "summary": "Joseph becomes a servant in the house of Potiphar, an Egyptian officer. God is with him, and everything goes well in his hands. When Potiphar's wife wants him to do wrong, he refuses, and because of her lie he is put in prison.",
+  "exercises": [
+    {
+      "id": "sb-9-03-e21",
+      "type": "true_false",
+      "statement": "Joseph ran away and left his cloak in her hand.",
+      "answer": true,
+      "explain": "He chose to lose his cloak and his good name rather than to do wrong."
+    },
+    {
+      "id": "sb-9-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did Joseph refuse to do wrong?",
+      "options": [
+        "He was afraid of the dark",
+        "He wanted more money",
+        "He was too tired",
+        "He did not want to sin against God"
+      ],
+      "answer": 3,
+      "explain": "He also did not want to betray Potiphar, who had trusted him."
+    },
+    {
+      "id": "sb-9-03-e23",
+      "type": "fill_gap",
+      "text": "Even in prison the Lord was ___ Joseph.",
+      "options": [
+        "with",
+        "against",
+        "far from"
+      ],
+      "answer": 0,
+      "explain": "Genesis repeats this at the start and at the end of the story."
+    },
+    {
+      "id": "sb-9-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Potiphar",
+          "right": "Trusted Joseph with his house"
+        },
+        {
+          "left": "Potiphar's wife",
+          "right": "Told a lie"
+        },
+        {
+          "left": "The prison keeper",
+          "right": "Gave Joseph responsibility"
+        },
+        {
+          "left": "Joseph",
+          "right": "Stayed honest"
+        }
+      ],
+      "explain": "Wherever Joseph was, people saw that they could rely on him."
+    },
+    {
+      "id": "sb-9-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph serves Potiphar",
+        "He refuses to do wrong",
+        "He is falsely accused",
+        "He is put in prison"
+      ],
+      "explain": "Doing right did not bring an easy life at once."
+    }
+  ],
+  "reflection": "When was it costly for you to do what is right?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

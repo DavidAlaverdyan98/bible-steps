@@ -1,0 +1,93 @@
+{
+  "id": "sb-23-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 23,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Speak, I am listening\"",
+  "passageLabel": "God calls Samuel in the night",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 3,
+    "verses": "1-19"
+  },
+  "estMinutes": 3,
+  "summary": "Young Samuel sleeps in the house of God and hears someone call his name. Three times he runs to Eli, but Eli has not called him. Eli understands that it is God, and the next time Samuel answers: speak, your servant is listening.",
+  "exercises": [
+    {
+      "id": "sb-23-03-e21",
+      "type": "true_false",
+      "statement": "Samuel knew at once that God was calling.",
+      "answer": false,
+      "explain": "He did not yet know God's voice and needed Eli to help him."
+    },
+    {
+      "id": "sb-23-03-e22",
+      "type": "multiple_choice",
+      "prompt": "To whom did Samuel run each time?",
+      "options": [
+        "To Eli",
+        "To the king",
+        "To his friend",
+        "To his mother"
+      ],
+      "answer": 0,
+      "explain": "He thought that the old priest needed him."
+    },
+    {
+      "id": "sb-23-03-e23",
+      "type": "fill_gap",
+      "text": "The boy was sleeping near the ___ of God.",
+      "options": [
+        "well",
+        "gate",
+        "ark"
+      ],
+      "answer": 2,
+      "explain": "He served in the place where Israel worshipped."
+    },
+    {
+      "id": "sb-23-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Samuel",
+          "right": "Answered the call"
+        },
+        {
+          "left": "Eli",
+          "right": "Taught him what to say"
+        },
+        {
+          "left": "God",
+          "right": "Called four times"
+        },
+        {
+          "left": "The message",
+          "right": "Was hard to tell"
+        }
+      ],
+      "explain": "Samuel's first task was to tell the truth, even when it was not easy."
+    },
+    {
+      "id": "sb-23-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel hears his name",
+        "He runs to Eli",
+        "Eli tells him what to say",
+        "God gives him a message"
+      ],
+      "explain": "Hannah spoke to God, and her son learned to listen."
+    }
+  ],
+  "reflection": "When do you make time to listen and not only to speak?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

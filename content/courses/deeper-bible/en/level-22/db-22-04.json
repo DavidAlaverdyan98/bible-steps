@@ -1,0 +1,93 @@
+{
+  "id": "db-22-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 22,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "If the Lord wills",
+  "passageLabel": "James writes about our plans",
+  "passageRef": {
+    "book": "JAS",
+    "chapter": 4,
+    "verses": "13-17"
+  },
+  "estMinutes": 4,
+  "summary": "James speaks to people who plan the next year, their business and their profit as if time belonged to them. He reminds them that life is like a mist that appears for a little while. He does not forbid planning, but he wants us to say: if the Lord wills, we shall live and do this or that.",
+  "exercises": [
+    {
+      "id": "db-22-04-e21",
+      "type": "true_false",
+      "statement": "James forbids Christians to make plans.",
+      "answer": false,
+      "explain": "He warns against arrogance, as if we held tomorrow in our hands."
+    },
+    {
+      "id": "db-22-04-e22",
+      "type": "multiple_choice",
+      "prompt": "To what does James compare our life?",
+      "options": [
+        "A mist",
+        "A mountain",
+        "A strong tree",
+        "A river of gold"
+      ],
+      "answer": 0,
+      "explain": "It is the picture that the Teacher also used."
+    },
+    {
+      "id": "db-22-04-e23",
+      "type": "fill_gap",
+      "text": "Whoever knows the good and does not do it, for them it is ___.",
+      "options": [
+        "rest",
+        "peace",
+        "sin"
+      ],
+      "answer": 2,
+      "explain": "James turns from tomorrow to what can be done today."
+    },
+    {
+      "id": "db-22-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Today or tomorrow we will go",
+          "right": "Planning without God"
+        },
+        {
+          "left": "The mist",
+          "right": "How short life is"
+        },
+        {
+          "left": "If the Lord wills",
+          "right": "Planning with trust"
+        },
+        {
+          "left": "The good we know",
+          "right": "Should be done now"
+        }
+      ],
+      "explain": "Small words can show who holds our time."
+    },
+    {
+      "id": "db-22-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "You make your plans",
+        "You do not know tomorrow",
+        "Say: if the Lord wills",
+        "Do the good that you know"
+      ],
+      "explain": "To know our limits does not make life smaller but wiser."
+    }
+  ],
+  "reflection": "Which good thing do you know that should not wait until tomorrow?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

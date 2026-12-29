@@ -1,0 +1,93 @@
+{
+  "id": "sb-36-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 36,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The king who burned the scroll",
+  "passageLabel": "King Jehoiakim and Jeremiah's scroll",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 36,
+    "verses": "1-26"
+  },
+  "estMinutes": 3,
+  "summary": "Jeremiah tells God's words to Baruch, who writes them on a scroll and reads them to the people. When the scroll is read to King Jehoiakim, he cuts it piece by piece and throws it into the fire. He is not afraid and does not listen.",
+  "exercises": [
+    {
+      "id": "sb-36-03-e21",
+      "type": "true_false",
+      "statement": "King Jehoiakim tore his clothes in sorrow, like Josiah.",
+      "answer": false,
+      "explain": "His father Josiah had done so, but Jehoiakim cut up the scroll."
+    },
+    {
+      "id": "sb-36-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Who wrote down Jeremiah's words?",
+      "options": [
+        "Baruch",
+        "Samuel",
+        "Jonah",
+        "Solomon"
+      ],
+      "answer": 0,
+      "explain": "He wrote and also read the words aloud in the temple."
+    },
+    {
+      "id": "sb-36-03-e23",
+      "type": "fill_gap",
+      "text": "The king sat by the ___ while the scroll was read to him.",
+      "options": [
+        "river",
+        "window",
+        "fire"
+      ],
+      "answer": 2,
+      "explain": "It was winter, and he burned the scroll in the flames."
+    },
+    {
+      "id": "sb-36-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jeremiah",
+          "right": "Spoke the words"
+        },
+        {
+          "left": "Baruch",
+          "right": "Wrote them down"
+        },
+        {
+          "left": "Jehudi",
+          "right": "Read them to the king"
+        },
+        {
+          "left": "The king",
+          "right": "Burned the scroll"
+        }
+      ],
+      "explain": "Afterwards Jeremiah had everything written again, and more was added."
+    },
+    {
+      "id": "sb-36-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Baruch writes the scroll",
+        "He reads it to the people",
+        "It is read to the king",
+        "The king burns it"
+      ],
+      "explain": "Paper can burn, but God's word is not lost."
+    }
+  ],
+  "reflection": "What do you do with words you do not like to hear?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

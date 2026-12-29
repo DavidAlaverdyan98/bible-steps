@@ -82,12 +82,42 @@ describe('progress store', () => {
     };
     const kv = memoryKeyValue({ progress: JSON.stringify(v0) });
     const store = await open(kv);
+    // Saved before the old lessons were replaced: they also move to the retired ID (D94).
+    const retired = { lessonId: 'sb-1-01.old', wrongExerciseIds: [] };
     expect(store.getState().results).toEqual([
-      fakeResult(),
-      fakeResult({ clientResultId: 'id-2' }),
+      fakeResult(retired),
+      fakeResult({ clientResultId: 'id-2', ...retired }),
     ]);
     await flush();
     expect(JSON.parse(kv.snapshot().progress ?? '').version).toBe(PROGRESS_VERSION);
+  });
+
+  it('D94: a version-1 snapshot moves old results to the retired ID; the rest stay', async () => {
+    const old = fakeResult({ sync: 'accepted' });
+    const newLesson = fakeResult({ clientResultId: 'new', exerciseCount: 5 });
+    const later = fakeResult({ clientResultId: 'later', lessonId: 'sb-4-01' });
+    const practice = fakeResult({ clientResultId: 'p', kind: 'practice', lessonId: null });
+    const v1 = { state: { results: [old, newLesson, later, practice], rejected: [] }, version: 1 };
+    const kv = memoryKeyValue({ progress: JSON.stringify(v1) });
+    const store = await open(kv);
+    expect(store.getState().results).toEqual([
+      { ...old, lessonId: 'sb-1-01.old', wrongExerciseIds: [] },
+      newLesson,
+      later,
+      practice,
+    ]);
+  });
+
+  it('D94: it runs once: opening the app again renames nothing', async () => {
+    const kv = memoryKeyValue({
+      progress: JSON.stringify({ state: { results: [fakeResult()] }, version: 1 }),
+    });
+    const first = await open(kv);
+    // A result of the same ID and size saved after the switch is never touched.
+    first.getState().addResult(fakeResult({ clientResultId: 'after', lessonId: 'sb-1-02' }));
+    await flush();
+    const reopened = await open(kv);
+    expect(reopened.getState().results.map((r) => r.lessonId)).toEqual(['sb-1-01.old', 'sb-1-02']);
   });
 
   it('D43: a damaged result is dropped and the others are kept', async () => {

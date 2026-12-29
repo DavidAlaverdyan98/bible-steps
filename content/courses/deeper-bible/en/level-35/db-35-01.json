@@ -1,0 +1,93 @@
+{
+  "id": "db-35-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 35,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "I myself will search for them",
+  "passageLabel": "God the shepherd in Ezekiel",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 34,
+    "verses": "11-16"
+  },
+  "estMinutes": 4,
+  "summary": "The leaders of Israel were bad shepherds, who fed themselves and let the flock be scattered. Now God takes over himself: I myself will search for my sheep. He will look for the lost, bind up the injured and strengthen the weak, and in the end he will do justice as well.",
+  "exercises": [
+    {
+      "id": "db-35-01-e21",
+      "type": "true_false",
+      "statement": "God asks the bad shepherds to try once more.",
+      "answer": false,
+      "explain": "He says that he will do it himself."
+    },
+    {
+      "id": "db-35-01-e22",
+      "type": "multiple_choice",
+      "prompt": "On what kind of day were the sheep scattered?",
+      "options": [
+        "A feast day",
+        "A day of harvest",
+        "A day of sunshine",
+        "A day of clouds and darkness"
+      ],
+      "answer": 3,
+      "explain": "God looks for people especially where it became dark for them."
+    },
+    {
+      "id": "db-35-01-e23",
+      "type": "fill_gap",
+      "text": "I will bind up the ___ and strengthen the weak.",
+      "options": [
+        "injured",
+        "grain",
+        "doors"
+      ],
+      "answer": 0,
+      "explain": "God sees each sheep and what it needs."
+    },
+    {
+      "id": "db-35-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The lost",
+          "right": "I will seek"
+        },
+        {
+          "left": "The strayed",
+          "right": "I will bring back"
+        },
+        {
+          "left": "The injured",
+          "right": "I will bind up"
+        },
+        {
+          "left": "The weak",
+          "right": "I will strengthen"
+        }
+      ],
+      "explain": "Four wounds and four answers."
+    },
+    {
+      "id": "db-35-01-e25",
+      "type": "order_events",
+      "prompt": "Put God's words in order.",
+      "items": [
+        "I myself will search for my sheep",
+        "I will rescue them on the dark day",
+        "I will feed them on good pasture",
+        "I will seek the lost"
+      ],
+      "explain": "When Jesus says I am the good shepherd, his listeners know this chapter."
+    }
+  ],
+  "reflection": "Which of the four are you now: lost, strayed, injured or weak?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

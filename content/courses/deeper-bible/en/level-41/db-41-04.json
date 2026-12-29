@@ -1,0 +1,93 @@
+{
+  "id": "db-41-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 41,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "What I received I passed on",
+  "passageLabel": "Paul sums up the gospel in Corinth",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 15,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Paul repeats a very old summary of faith, which he himself had received: Christ died for our sins, was buried, was raised on the third day and appeared. He names witnesses who can still be asked. Last of all he names himself, the persecutor, whom grace has changed.",
+  "exercises": [
+    {
+      "id": "db-41-04-e21",
+      "type": "true_false",
+      "statement": "Paul says that most of the more than five hundred witnesses were still alive.",
+      "answer": true,
+      "explain": "His readers could go and ask them."
+    },
+    {
+      "id": "db-41-04-e22",
+      "type": "multiple_choice",
+      "prompt": "To whom did the risen Jesus appear first, according to this list?",
+      "options": [
+        "Pilate",
+        "Cephas, that is, Peter",
+        "Paul",
+        "The emperor"
+      ],
+      "answer": 1,
+      "explain": "The one who had denied him is named first here."
+    },
+    {
+      "id": "db-41-04-e23",
+      "type": "fill_gap",
+      "text": "By the ___ of God I am what I am.",
+      "options": [
+        "law",
+        "power",
+        "grace"
+      ],
+      "answer": 2,
+      "explain": "Paul does not hide his past. He shows what God has made of it."
+    },
+    {
+      "id": "db-41-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Died",
+          "right": "For our sins"
+        },
+        {
+          "left": "Buried",
+          "right": "He was truly dead"
+        },
+        {
+          "left": "Raised",
+          "right": "On the third day"
+        },
+        {
+          "left": "Appeared",
+          "right": "To many witnesses"
+        }
+      ],
+      "explain": "Paul adds: according to the Scriptures. The Easter faith has long roots."
+    },
+    {
+      "id": "db-41-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Christ died for our sins",
+        "He was raised on the third day",
+        "He appeared to many",
+        "Last of all he appeared to Paul"
+      ],
+      "explain": "What we believe has been carried to us through many hands."
+    }
+  ],
+  "reflection": "From whom did you receive the faith, and to whom could you pass it on?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

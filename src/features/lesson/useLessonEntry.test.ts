@@ -41,6 +41,19 @@ describe('useLessonEntry', () => {
     expect((await entryFor('sb-1-01')).ok).toBe(true);
   });
 
+  it('D95: with "Show all levels" on, a locked lesson opens in test mode', async () => {
+    const { result } = await renderHook(() => useLessonEntry('sb-1-05', true));
+    const entry = result.current;
+    expect(entry.ok && [entry.value.lesson.id, entry.value.testMode]).toEqual(['sb-1-05', true]);
+  });
+
+  it('D95: an unlocked lesson is never in test mode, with the switch on or off', async () => {
+    for (const allowLocked of [false, true]) {
+      const { result } = await renderHook(() => useLessonEntry('sb-1-01', allowLocked));
+      expect(result.current.ok && result.current.value.testMode).toBe(false);
+    }
+  });
+
   it('an unknown lesson is still an error', async () => {
     const entry = await entryFor('nope');
     expect(entry).toEqual({ ok: false, error: { kind: 'unknown-lesson', lessonId: 'nope' } });

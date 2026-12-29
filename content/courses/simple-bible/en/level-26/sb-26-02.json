@@ -1,0 +1,93 @@
+{
+  "id": "sb-26-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 26,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Three arrows",
+  "passageLabel": "Jonathan warns David in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 20,
+    "verses": "18-42"
+  },
+  "estMinutes": 3,
+  "summary": "Jonathan promises to find out whether his father wants to kill David. They agree on a secret sign with arrows. When Jonathan learns the truth, he warns David, and the two friends weep and promise to stay faithful for ever.",
+  "exercises": [
+    {
+      "id": "sb-26-02-e21",
+      "type": "true_false",
+      "statement": "Saul was angry with Jonathan for defending David.",
+      "answer": true,
+      "explain": "He even threw a spear at his own son."
+    },
+    {
+      "id": "sb-26-02-e22",
+      "type": "multiple_choice",
+      "prompt": "How did Jonathan give the secret sign?",
+      "options": [
+        "He blew a horn",
+        "He called to the boy that the arrow was further on",
+        "He lit a fire",
+        "He sent a letter"
+      ],
+      "answer": 1,
+      "explain": "The boy knew nothing. Only David understood."
+    },
+    {
+      "id": "sb-26-02-e23",
+      "type": "fill_gap",
+      "text": "Jonathan and David made a promise before the ___.",
+      "options": [
+        "Lord",
+        "king",
+        "army"
+      ],
+      "answer": 0,
+      "explain": "God was the witness of their friendship."
+    },
+    {
+      "id": "sb-26-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jonathan",
+          "right": "Risked his father's anger"
+        },
+        {
+          "left": "David",
+          "right": "Hid in the field"
+        },
+        {
+          "left": "The boy",
+          "right": "Collected the arrows"
+        },
+        {
+          "left": "David's empty seat",
+          "right": "Was noticed by Saul"
+        }
+      ],
+      "explain": "True friendship cost Jonathan something."
+    },
+    {
+      "id": "sb-26-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The friends agree on a sign",
+        "Saul notices that David is missing",
+        "Jonathan shoots the arrows",
+        "The friends say goodbye"
+      ],
+      "explain": "They parted in tears but also in peace."
+    }
+  ],
+  "reflection": "Which friend can you rely on, and who can rely on you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

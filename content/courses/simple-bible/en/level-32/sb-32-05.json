@@ -1,0 +1,93 @@
+{
+  "id": "sb-32-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 32,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Come to me and rest",
+  "passageLabel": "Jesus invites the weary in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 11,
+    "verses": "25-30"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus thanks the Father for showing his secrets to simple people. Then he invites everyone who is tired and carries a heavy load to come to him. He is gentle and humble, and with him they will find rest.",
+  "exercises": [
+    {
+      "id": "sb-32-05-e21",
+      "type": "true_false",
+      "statement": "Jesus called himself gentle and humble in heart.",
+      "answer": true,
+      "explain": "We need not be afraid to come to him with our tiredness."
+    },
+    {
+      "id": "sb-32-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Whom does Jesus invite?",
+      "options": [
+        "The tired and burdened",
+        "Only the learned",
+        "Only his relatives",
+        "Only the strong"
+      ],
+      "answer": 0,
+      "explain": "It is an open invitation to everyone who needs rest."
+    },
+    {
+      "id": "sb-32-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus says that his yoke is ___.",
+      "options": [
+        "broken",
+        "heavy",
+        "easy"
+      ],
+      "answer": 2,
+      "explain": "A yoke joined two animals so that they could pull together."
+    },
+    {
+      "id": "sb-32-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The heavy load",
+          "right": "Tiredness and worry"
+        },
+        {
+          "left": "The yoke",
+          "right": "Learning and walking with Jesus"
+        },
+        {
+          "left": "Rest",
+          "right": "What Jesus promises"
+        },
+        {
+          "left": "Little children",
+          "right": "Understand what the wise may miss"
+        }
+      ],
+      "explain": "Jesus takes away our burden and walks beside us."
+    },
+    {
+      "id": "sb-32-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order Jesus says them.",
+      "items": [
+        "He thanks the Father",
+        "Come to me",
+        "Learn from me",
+        "You will find rest"
+      ],
+      "explain": "The invitation comes first, and learning follows from closeness."
+    }
+  ],
+  "reflection": "What load would you like to put down today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

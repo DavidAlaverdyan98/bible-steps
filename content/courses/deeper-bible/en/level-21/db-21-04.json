@@ -1,0 +1,93 @@
+{
+  "id": "db-21-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 21,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Who sinned?",
+  "passageLabel": "Jesus and the man born blind in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 9,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "The disciples see a man blind from birth and ask whose fault it is, his own or his parents'. Jesus refuses to look for guilt. He looks at what God can do and acts: he makes mud, sends the man to wash, and the man comes back seeing.",
+  "exercises": [
+    {
+      "id": "db-21-04-e21",
+      "type": "true_false",
+      "statement": "Jesus explained that the man was blind because of his parents' sin.",
+      "answer": false,
+      "explain": "He said that neither he nor his parents had caused it by sinning."
+    },
+    {
+      "id": "db-21-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the disciples want to know first?",
+      "options": [
+        "Who was to blame",
+        "What his name was",
+        "Where he lived",
+        "How to help him"
+      ],
+      "answer": 0,
+      "explain": "It is an old question, and Job's friends asked it too."
+    },
+    {
+      "id": "db-21-04-e23",
+      "type": "fill_gap",
+      "text": "As long as I am in the world, I am the ___ of the world.",
+      "options": [
+        "light",
+        "king",
+        "judge"
+      ],
+      "answer": 0,
+      "explain": "Jesus says it before he opens the eyes of a blind man."
+    },
+    {
+      "id": "db-21-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The disciples",
+          "right": "Look for the guilty one"
+        },
+        {
+          "left": "Jesus",
+          "right": "Looks for God's work"
+        },
+        {
+          "left": "The pool of Siloam",
+          "right": "There the man washes"
+        },
+        {
+          "left": "The neighbours",
+          "right": "Argue whether it is he"
+        }
+      ],
+      "explain": "Whoever sees a person in need should ask not whose fault it is but what love can do."
+    },
+    {
+      "id": "db-21-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The disciples ask about guilt",
+        "Jesus makes mud",
+        "The man washes",
+        "He comes back seeing"
+      ],
+      "explain": "Jesus does not answer every why, but he does not leave the man in the dark."
+    }
+  ],
+  "reflection": "Where do you ask about guilt although help is needed?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

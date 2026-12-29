@@ -1,0 +1,93 @@
+{
+  "id": "sb-32-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 32,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Fire on the mountain",
+  "passageLabel": "Elijah on Mount Carmel",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 18,
+    "verses": "20-39"
+  },
+  "estMinutes": 3,
+  "summary": "On Mount Carmel Elijah asks the people how long they will go on limping between two opinions. The prophets of Baal call to their god all day, and nothing happens. Elijah repairs the Lord's altar, pours water over it and prays, and fire falls from heaven.",
+  "exercises": [
+    {
+      "id": "sb-32-01-e21",
+      "type": "true_false",
+      "statement": "Elijah had water poured over the wood and the sacrifice.",
+      "answer": true,
+      "explain": "Nobody could say that the fire had come by a trick."
+    },
+    {
+      "id": "sb-32-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the prophets of Baal receive as an answer?",
+      "options": [
+        "Rain",
+        "Fire",
+        "A voice",
+        "No answer at all"
+      ],
+      "answer": 3,
+      "explain": "They shouted and danced, but no one listened."
+    },
+    {
+      "id": "sb-32-01-e23",
+      "type": "fill_gap",
+      "text": "Elijah built the altar with ___ stones.",
+      "options": [
+        "twelve",
+        "three",
+        "seven"
+      ],
+      "answer": 0,
+      "explain": "They stood for the tribes of Israel, which the Lord had made one people."
+    },
+    {
+      "id": "sb-32-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Elijah",
+          "right": "Stood alone for the Lord"
+        },
+        {
+          "left": "The prophets of Baal",
+          "right": "Were four hundred and fifty"
+        },
+        {
+          "left": "The people",
+          "right": "Fell down and said: the Lord is God"
+        },
+        {
+          "left": "The fire",
+          "right": "Burned even the stones"
+        }
+      ],
+      "explain": "A simple prayer was answered where loud shouting was not."
+    },
+    {
+      "id": "sb-32-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elijah asks the people to choose",
+        "Baal's prophets call in vain",
+        "Elijah repairs the altar",
+        "Fire falls"
+      ],
+      "explain": "Joshua had once asked the people to choose, and now Elijah did the same."
+    }
+  ],
+  "reflection": "Between which two opinions are you standing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

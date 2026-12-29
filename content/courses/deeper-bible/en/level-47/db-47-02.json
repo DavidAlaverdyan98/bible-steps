@@ -1,0 +1,93 @@
+{
+  "id": "db-47-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 47,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Overcome evil with good",
+  "passageLabel": "Paul on love in everyday life",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 12,
+    "verses": "9-21"
+  },
+  "estMinutes": 4,
+  "summary": "Paul strings short sentences together like beads: love sincerely, welcome strangers, rejoice with those who rejoice, weep with those who weep. The hardest come at the end. Do not take revenge, feed your hungry enemy, and do not let evil overcome you, but overcome evil with good.",
+  "exercises": [
+    {
+      "id": "db-47-02-e21",
+      "type": "true_false",
+      "statement": "Paul knows that peace does not depend on us alone.",
+      "answer": true,
+      "explain": "He writes: as far as it depends on you, live in peace with all."
+    },
+    {
+      "id": "db-47-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What should one do if an enemy is hungry?",
+      "options": [
+        "Wait until they ask",
+        "Tell the neighbours",
+        "Laugh",
+        "Give them something to eat"
+      ],
+      "answer": 3,
+      "explain": "Kindness can awaken what no blow can reach."
+    },
+    {
+      "id": "db-47-02-e23",
+      "type": "fill_gap",
+      "text": "Rejoice with those who rejoice, ___ with those who weep.",
+      "options": [
+        "argue",
+        "weep",
+        "hurry"
+      ],
+      "answer": 1,
+      "explain": "Sharing joy is sometimes even harder than sharing sorrow."
+    },
+    {
+      "id": "db-47-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Love",
+          "right": "Without pretending"
+        },
+        {
+          "left": "Hospitality",
+          "right": "To strangers"
+        },
+        {
+          "left": "Persecutors",
+          "right": "Bless them"
+        },
+        {
+          "left": "Revenge",
+          "right": "Leave it to God"
+        }
+      ],
+      "explain": "What Jesus said on the mountain, Paul carries into the kitchen and the street."
+    },
+    {
+      "id": "db-47-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Let love be sincere",
+        "Bless those who persecute you",
+        "Do not take revenge",
+        "Overcome evil with good"
+      ],
+      "explain": "Every sentence is short enough for one day."
+    }
+  ],
+  "reflection": "Which of these short sentences will you take with you into tomorrow?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

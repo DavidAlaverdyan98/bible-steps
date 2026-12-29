@@ -1,0 +1,94 @@
+{
+  "id": "db-4-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 4,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "One man and one man",
+  "passageLabel": "Paul compares Adam and Christ in Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 5,
+    "verses": "12-21"
+  },
+  "estMinutes": 4,
+  "summary": "Paul places two figures side by side: Adam and Christ. Through the one came sin and death into the world, and through the other come grace and life. The two are not equal, because the gift is far greater than the fall; where sin increased, grace overflowed.",
+  "exercises": [
+    {
+      "id": "db-4-05-e21",
+      "type": "true_false",
+      "statement": "According to Paul, sin is stronger than grace.",
+      "answer": false,
+      "explain": "He says how much more several times: grace reaches further than the harm."
+    },
+    {
+      "id": "db-4-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What came through the one man Jesus Christ?",
+      "options": [
+        "A stronger army",
+        "A new law of food",
+        "Knowledge of the stars",
+        "Grace and the gift of righteousness"
+      ],
+      "answer": 3,
+      "explain": "Paul speaks of a gift, and a gift can only be received."
+    },
+    {
+      "id": "db-4-05-e23",
+      "type": "fill_gap",
+      "text": "Where sin increased, ___ increased all the more.",
+      "options": [
+        "fear",
+        "grace",
+        "wisdom"
+      ],
+      "answer": 1,
+      "explain": "This is the heart of the passage."
+    },
+    {
+      "id": "db-4-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Adam",
+          "right": "Disobedience"
+        },
+        {
+          "left": "Christ",
+          "right": "Obedience"
+        },
+        {
+          "left": "Death",
+          "right": "Ruled through sin"
+        },
+        {
+          "left": "Grace",
+          "right": "Rules to give eternal life"
+        }
+      ],
+      "explain": "Paul reads the story of Genesis from its answer."
+    },
+    {
+      "id": "db-4-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Sin comes into the world through one man",
+        "Death reaches all people",
+        "The gift is greater than the fall",
+        "Grace leads to eternal life"
+      ],
+      "explain": "The question in the garden was where are you. In Christ God himself comes to where we are."
+    }
+  ],
+  "reflection": "Where in your life do you need grace to be greater?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches explain in different ways how the sin of Adam affects everyone. The lesson stays with Paul's comparison."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-8-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 8,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Esau runs to his brother",
+  "passageLabel": "Jacob and Esau meet again, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 33,
+    "verses": "1-11"
+  },
+  "estMinutes": 3,
+  "summary": "Jacob sees Esau coming with four hundred men and bows to the ground seven times. But Esau runs to him, hugs him and kisses him. The brothers weep together, and Jacob says that seeing Esau's face is like seeing the face of God.",
+  "exercises": [
+    {
+      "id": "sb-8-03-e21",
+      "type": "true_false",
+      "statement": "Esau came to take revenge and attacked Jacob.",
+      "answer": false,
+      "explain": "Jacob feared this, but Esau ran to hug him."
+    },
+    {
+      "id": "sb-8-03-e22",
+      "type": "multiple_choice",
+      "prompt": "How many men came with Esau?",
+      "options": [
+        "A thousand",
+        "Ten",
+        "Four hundred",
+        "Seven"
+      ],
+      "answer": 2,
+      "explain": "So many men frightened Jacob, but Esau came in peace."
+    },
+    {
+      "id": "sb-8-03-e23",
+      "type": "fill_gap",
+      "text": "Jacob bowed to the ground ___ times.",
+      "options": [
+        "twelve",
+        "seven",
+        "three"
+      ],
+      "answer": 1,
+      "explain": "He showed his brother deep respect after the wrong he had done."
+    },
+    {
+      "id": "sb-8-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Esau",
+          "right": "Ran to hug his brother"
+        },
+        {
+          "left": "Jacob",
+          "right": "Bowed down"
+        },
+        {
+          "left": "The gifts",
+          "right": "Jacob asked Esau to accept them"
+        },
+        {
+          "left": "The tears",
+          "right": "Both brothers wept"
+        }
+      ],
+      "explain": "Esau said he had enough, but took the gifts when Jacob insisted."
+    },
+    {
+      "id": "sb-8-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob sees Esau coming",
+        "Jacob bows down",
+        "Esau runs and hugs him",
+        "Jacob offers his gifts"
+      ],
+      "explain": "Forgiveness came before the gifts."
+    }
+  ],
+  "reflection": "Is there someone to whom you could take the first step?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

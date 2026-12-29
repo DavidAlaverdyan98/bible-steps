@@ -1,0 +1,93 @@
+{
+  "id": "db-22-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 22,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Not in vain",
+  "passageLabel": "Paul speaks of the last victory",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 15,
+    "verses": "50-58"
+  },
+  "estMinutes": 4,
+  "summary": "Paul writes of a mystery: the perishable will put on the imperishable, and death will be swallowed up in victory. He even mocks death: where is your sting? From this he draws a very practical conclusion: be steadfast, because your work in the Lord is not in vain.",
+  "exercises": [
+    {
+      "id": "db-22-05-e21",
+      "type": "true_false",
+      "statement": "From the hope of resurrection Paul draws strength for daily work.",
+      "answer": true,
+      "explain": "Hope does not make us idle but steadfast."
+    },
+    {
+      "id": "db-22-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What will be swallowed up in victory?",
+      "options": [
+        "Death",
+        "The sea",
+        "The temple",
+        "The sun"
+      ],
+      "answer": 0,
+      "explain": "Paul takes up the words of the prophet Isaiah."
+    },
+    {
+      "id": "db-22-05-e23",
+      "type": "fill_gap",
+      "text": "Your labour in the Lord is not in ___.",
+      "options": [
+        "vain",
+        "secret",
+        "writing"
+      ],
+      "answer": 0,
+      "explain": "The Teacher asked what remains. Here is Paul's answer."
+    },
+    {
+      "id": "db-22-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The trumpet",
+          "right": "Announces the change"
+        },
+        {
+          "left": "The perishable",
+          "right": "Puts on the imperishable"
+        },
+        {
+          "left": "The sting",
+          "right": "Is taken from death"
+        },
+        {
+          "left": "Thanks",
+          "right": "To God, who gives the victory"
+        }
+      ],
+      "explain": "Everything under the sun passes, but the sun is not the last horizon."
+    },
+    {
+      "id": "db-22-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Paul tells a mystery",
+        "The trumpet will sound",
+        "Death is swallowed up",
+        "Your work is not in vain"
+      ],
+      "explain": "This level began with everything is breath and ends with not in vain."
+    }
+  ],
+  "reflection": "Which quiet work of yours looks different in this light?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-40-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 40,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Esther becomes queen",
+  "passageLabel": "Esther in the king's palace",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 2,
+    "verses": "5-20"
+  },
+  "estMinutes": 3,
+  "summary": "Esther is a Jewish orphan in Persia, brought up by her cousin Mordecai. She is taken to the palace, and the king chooses her as his queen. Mordecai tells her not to say yet to which people she belongs.",
+  "exercises": [
+    {
+      "id": "sb-40-01-e21",
+      "type": "true_false",
+      "statement": "Mordecai came every day to ask how Esther was.",
+      "answer": true,
+      "explain": "He cared for her like a father, even when she lived in the palace."
+    },
+    {
+      "id": "sb-40-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Who had brought Esther up?",
+      "options": [
+        "Haman",
+        "The king",
+        "Mordecai",
+        "Nehemiah"
+      ],
+      "answer": 2,
+      "explain": "Her parents had died, and he took her in as his own daughter."
+    },
+    {
+      "id": "sb-40-01-e23",
+      "type": "fill_gap",
+      "text": "The king put the royal ___ on Esther's head.",
+      "options": [
+        "crown",
+        "hand",
+        "cloak"
+      ],
+      "answer": 0,
+      "explain": "An orphan from a foreign people became queen."
+    },
+    {
+      "id": "sb-40-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Esther",
+          "right": "Was an orphan"
+        },
+        {
+          "left": "Mordecai",
+          "right": "Her cousin"
+        },
+        {
+          "left": "The king",
+          "right": "Ruled in Persia"
+        },
+        {
+          "left": "Hegai",
+          "right": "Cared for the women in the palace"
+        }
+      ],
+      "explain": "Esther won the favour of everyone who saw her."
+    },
+    {
+      "id": "sb-40-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Esther loses her parents",
+        "Mordecai takes her in",
+        "She comes to the palace",
+        "She becomes queen"
+      ],
+      "explain": "She did not yet know why she had been brought to this place."
+    }
+  ],
+  "reflection": "What place has God given you that you did not choose yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

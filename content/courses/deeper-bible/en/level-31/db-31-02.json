@@ -1,0 +1,93 @@
+{
+  "id": "db-31-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 31,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "One like a son of man",
+  "passageLabel": "Daniel's vision of the throne",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 7,
+    "verses": "9-14"
+  },
+  "estMinutes": 4,
+  "summary": "Before this scene Daniel sees beasts that stand for violent empires. Then thrones are set up, and the Ancient of Days takes his seat, and the books are opened. With the clouds of heaven comes one like a son of man, a human figure and not a beast, and to him an everlasting rule is given.",
+  "exercises": [
+    {
+      "id": "db-31-02-e21",
+      "type": "true_false",
+      "statement": "The rule passes from beasts to one who has a human face.",
+      "answer": true,
+      "explain": "God's kingdom is humane, unlike the empires."
+    },
+    {
+      "id": "db-31-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Which title did Jesus often use for himself?",
+      "options": [
+        "Lord of the beasts",
+        "King of Babylon",
+        "Ancient of Days",
+        "Son of Man"
+      ],
+      "answer": 3,
+      "explain": "At his trial he spoke of the Son of Man coming on the clouds."
+    },
+    {
+      "id": "db-31-02-e23",
+      "type": "fill_gap",
+      "text": "His kingdom is one that shall not be ___.",
+      "options": [
+        "counted",
+        "seen",
+        "destroyed"
+      ],
+      "answer": 2,
+      "explain": "Peoples, nations and languages will serve him."
+    },
+    {
+      "id": "db-31-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The beasts",
+          "right": "Violent empires"
+        },
+        {
+          "left": "The Ancient of Days",
+          "right": "God as eternal judge"
+        },
+        {
+          "left": "The open books",
+          "right": "Nothing is forgotten"
+        },
+        {
+          "left": "The Son of Man",
+          "right": "Receives everlasting rule"
+        }
+      ],
+      "explain": "The statue and the vision say the same thing in different pictures."
+    },
+    {
+      "id": "db-31-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Thrones are set up",
+        "The books are opened",
+        "The Son of Man comes on the clouds",
+        "He receives the kingdom"
+      ],
+      "explain": "Daniel wrote for people under pressure: the beasts do not have the last word."
+    }
+  ],
+  "reflection": "What gives you courage when power looks like a beast?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

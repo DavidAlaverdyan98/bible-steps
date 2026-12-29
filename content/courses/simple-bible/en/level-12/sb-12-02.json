@@ -1,0 +1,93 @@
+{
+  "id": "sb-12-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 12,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Please send someone else\"",
+  "passageLabel": "Moses makes excuses, in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 4,
+    "verses": "1-17"
+  },
+  "estMinutes": 3,
+  "summary": "Moses is afraid that nobody will believe him. God gives him signs: his staff becomes a snake, and his hand becomes ill and then well. Moses says he cannot speak well, and God gives him his brother Aaron as a helper.",
+  "exercises": [
+    {
+      "id": "sb-12-02-e21",
+      "type": "true_false",
+      "statement": "Moses agreed at once and with great joy.",
+      "answer": false,
+      "explain": "He gave one excuse after another and in the end asked God to send someone else."
+    },
+    {
+      "id": "sb-12-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did God use as a sign in Moses' hand?",
+      "options": [
+        "A crown",
+        "A sword",
+        "A book",
+        "His staff"
+      ],
+      "answer": 3,
+      "explain": "God asked: what is in your hand? An ordinary shepherd's stick became a sign."
+    },
+    {
+      "id": "sb-12-02-e23",
+      "type": "fill_gap",
+      "text": "Moses said that he was slow of ___.",
+      "options": [
+        "sight",
+        "speech",
+        "foot"
+      ],
+      "answer": 1,
+      "explain": "God answered that he himself had made the human mouth."
+    },
+    {
+      "id": "sb-12-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The staff",
+          "right": "Became a snake"
+        },
+        {
+          "left": "Moses' hand",
+          "right": "Became ill and then well"
+        },
+        {
+          "left": "Aaron",
+          "right": "Could speak well"
+        },
+        {
+          "left": "God",
+          "right": "Would teach them what to say"
+        }
+      ],
+      "explain": "God did not take the task away. He gave help."
+    },
+    {
+      "id": "sb-12-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses fears that nobody will believe",
+        "God gives him signs",
+        "Moses says he speaks badly",
+        "God gives him Aaron"
+      ],
+      "explain": "Each fear received an answer."
+    }
+  ],
+  "reflection": "What excuse do you often use when a good task scares you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

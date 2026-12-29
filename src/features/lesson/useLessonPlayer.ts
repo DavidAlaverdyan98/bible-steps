@@ -66,6 +66,11 @@ export type PlayerOptions = {
   moments?: Moments;
   /** A Practice session, saved under this course (D64); it starts at once. */
   practice?: { courseId: string };
+  /**
+   * D95: a locked lesson opened with "Show all levels" on (development builds): finishing it saves
+   * nothing, so no progress, minutes, streak, Practice items, challenge points or sync.
+   */
+  testMode?: boolean;
 };
 
 function exerciseStage(session: SessionState, random: Random): PlayerStage {
@@ -89,6 +94,7 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
   const random = options.random ?? Math.random;
   const moments = options.moments ?? appMoments;
   const practice = options.practice;
+  const testMode = options.testMode ?? false;
   const [stage, setStage] = useState<PlayerStage>(() =>
     practice ? startStage(entry.lesson, true, random) : { name: 'intro' },
   );
@@ -142,6 +148,20 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
     if (!done.ok) {
       log.warn(`Finishing the lesson failed: ${done.error.kind}`);
       return update({ name: 'failed' });
+    }
+    if (testMode) {
+      // D95: nothing is saved, so nothing changes: no level reveal, no milestone, no sync.
+      const { snapshot } = useServer.getState();
+      const before = visibleTo(useProgress.getState().results, useAccount.getState().userId);
+      const day = done.value.localDate;
+      return update({
+        name: 'complete',
+        result: done.value,
+        moment: moments.lessonComplete(0, false),
+        fromMinutes: minutesOn(before, snapshot, day),
+        fromStreak: streakOn(before, snapshot, day).current,
+        completion: null,
+      });
     }
     // Read before the result is saved: only a first finish completes a level (D67), and S09 needs
     // the before-state to animate the ring, flip the streak and pick one celebration moment (D73).

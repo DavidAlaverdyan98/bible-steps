@@ -1,0 +1,93 @@
+{
+  "id": "db-3-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 3,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "What are human beings?",
+  "passageLabel": "A psalm of David under the night sky",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 8,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "David looks at the moon and the stars and asks why God cares for such small beings. His answer is astonishing: God has crowned them with glory and honour. The psalm begins and ends with praise of God's name, so human greatness stays inside God's greatness.",
+  "exercises": [
+    {
+      "id": "db-3-03-e21",
+      "type": "true_false",
+      "statement": "David decides that human beings are too small to matter to God.",
+      "answer": false,
+      "explain": "He wonders at their smallness and then at the honour God gives them."
+    },
+    {
+      "id": "db-3-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What makes David ask his question?",
+      "options": [
+        "A king's feast",
+        "The sight of the moon and stars",
+        "A sick child",
+        "A lost battle"
+      ],
+      "answer": 1,
+      "explain": "Wonder is where good questions often begin."
+    },
+    {
+      "id": "db-3-03-e23",
+      "type": "fill_gap",
+      "text": "You have ___ them with glory and honour.",
+      "options": [
+        "crowned",
+        "covered",
+        "tested"
+      ],
+      "answer": 0,
+      "explain": "Every human being wears this crown."
+    },
+    {
+      "id": "db-3-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Babies and children",
+          "right": "God is praised by the weak"
+        },
+        {
+          "left": "The moon and stars",
+          "right": "The work of God's fingers"
+        },
+        {
+          "left": "Glory and honour",
+          "right": "The human crown"
+        },
+        {
+          "left": "Animals",
+          "right": "Entrusted to people"
+        }
+      ],
+      "explain": "The psalm sings what Genesis says about the image of God."
+    },
+    {
+      "id": "db-3-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "How great is your name",
+        "I look at your heavens",
+        "What are human beings",
+        "You crowned them with honour"
+      ],
+      "explain": "Later the letter to the Hebrews reads this psalm as words about Jesus."
+    }
+  ],
+  "reflection": "Which side do you need to hear more today: that you are small, or that you are crowned?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

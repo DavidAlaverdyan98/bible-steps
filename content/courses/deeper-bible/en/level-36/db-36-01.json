@@ -1,0 +1,93 @@
+{
+  "id": "db-36-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 36,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The meek will inherit the land",
+  "passageLabel": "A psalm of David about patience",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 37,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "David looks at people who do wrong and prosper, and he says: do not fret. They fade like grass. Whoever trusts in the Lord, does good and waits quietly will see that the meek and not the violent will inherit the land.",
+  "exercises": [
+    {
+      "id": "db-36-01-e21",
+      "type": "true_false",
+      "statement": "The psalm warns that fretting leads only to evil.",
+      "answer": true,
+      "explain": "Again and again it advises: do not fret, but trust."
+    },
+    {
+      "id": "db-36-01-e22",
+      "type": "multiple_choice",
+      "prompt": "To what does the psalm compare those who do wrong?",
+      "options": [
+        "Deep rivers",
+        "High mountains",
+        "Grass that soon withers",
+        "Strong oaks"
+      ],
+      "answer": 2,
+      "explain": "What looks green today is dry tomorrow."
+    },
+    {
+      "id": "db-36-01-e23",
+      "type": "fill_gap",
+      "text": "Commit your way to the ___ and trust in him.",
+      "options": [
+        "wise",
+        "king",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "The Hebrew picture is to roll your way onto God."
+    },
+    {
+      "id": "db-36-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Do not fret",
+          "right": "Give up envy"
+        },
+        {
+          "left": "Trust and do good",
+          "right": "Stay active"
+        },
+        {
+          "left": "Be still",
+          "right": "Wait for the Lord"
+        },
+        {
+          "left": "The meek",
+          "right": "Will inherit the land"
+        }
+      ],
+      "explain": "Meekness is not weakness but strength that does not strike out."
+    },
+    {
+      "id": "db-36-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Do not fret over those who do wrong",
+        "Trust in the Lord and do good",
+        "Be still and wait for him",
+        "The meek will inherit the land"
+      ],
+      "explain": "Jesus will take up the last line almost word for word on the mountain."
+    }
+  ],
+  "reflection": "What makes you envious or angry, and what would trust look like there?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

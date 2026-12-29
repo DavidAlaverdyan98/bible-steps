@@ -1,0 +1,93 @@
+{
+  "id": "sb-20-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 20,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Three hundred are enough",
+  "passageLabel": "Gideon's small army in Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 7,
+    "verses": "1-22"
+  },
+  "estMinutes": 3,
+  "summary": "Gideon has thirty-two thousand men, but God says that is too many. Only three hundred are left. At night they blow trumpets, break jars and hold up torches, and the enemy army runs away in panic.",
+  "exercises": [
+    {
+      "id": "sb-20-03-e21",
+      "type": "true_false",
+      "statement": "God wanted Gideon to have a bigger army.",
+      "answer": false,
+      "explain": "God made it smaller, so that the people would not boast of their own strength."
+    },
+    {
+      "id": "sb-20-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did each man carry at night?",
+      "options": [
+        "A rope and a stone",
+        "A sword and a shield",
+        "A trumpet and a jar with a torch",
+        "Bread and water"
+      ],
+      "answer": 2,
+      "explain": "Light, sound and surprise frightened the great army."
+    },
+    {
+      "id": "sb-20-03-e23",
+      "type": "fill_gap",
+      "text": "First, everyone who was ___ was allowed to go home.",
+      "options": [
+        "hungry",
+        "tall",
+        "afraid"
+      ],
+      "answer": 2,
+      "explain": "More than half of the men left."
+    },
+    {
+      "id": "sb-20-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Thirty-two thousand",
+          "right": "The first number"
+        },
+        {
+          "left": "Three hundred",
+          "right": "Those who stayed"
+        },
+        {
+          "left": "The jars",
+          "right": "Hid the torches"
+        },
+        {
+          "left": "The enemy",
+          "right": "Fled in the night"
+        }
+      ],
+      "explain": "When little was left, everyone could see that God had helped."
+    },
+    {
+      "id": "sb-20-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Those who are afraid go home",
+        "Three hundred are chosen",
+        "They break the jars",
+        "The enemy runs away"
+      ],
+      "explain": "Step by step Gideon learned to trust God and not numbers."
+    }
+  ],
+  "reflection": "Where do you feel that you have too little?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

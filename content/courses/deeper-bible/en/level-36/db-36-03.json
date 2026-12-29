@@ -1,0 +1,94 @@
+{
+  "id": "db-36-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 36,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Love your enemies",
+  "passageLabel": "Jesus on revenge and enemies in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 5,
+    "verses": "38-48"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus speaks of the other cheek, the second mile and love for enemies. He does not call evil good, but he breaks the chain in which evil always answers evil. The reason is the Father in heaven, who makes his sun rise on the evil and on the good.",
+  "exercises": [
+    {
+      "id": "db-36-03-e21",
+      "type": "true_false",
+      "statement": "Jesus says that it is enough to love those who love us.",
+      "answer": false,
+      "explain": "Everyone can do that. The Father's love goes further."
+    },
+    {
+      "id": "db-36-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What should one do for those who persecute, according to Jesus?",
+      "options": [
+        "Pay them",
+        "Take them to court",
+        "Pray for them",
+        "Avoid talking about them"
+      ],
+      "answer": 2,
+      "explain": "Whoever prays for an enemy begins to see a person."
+    },
+    {
+      "id": "db-36-03-e23",
+      "type": "fill_gap",
+      "text": "Your Father makes his ___ rise on the evil and on the good.",
+      "options": [
+        "voice",
+        "star",
+        "sun"
+      ],
+      "answer": 2,
+      "explain": "A sunny morning can be a sermon about God."
+    },
+    {
+      "id": "db-36-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "An eye for an eye",
+          "right": "Limited revenge"
+        },
+        {
+          "left": "The other cheek",
+          "right": "Does not strike back"
+        },
+        {
+          "left": "The second mile",
+          "right": "Gives freely what was forced"
+        },
+        {
+          "left": "The enemy",
+          "right": "Becomes a person to pray for"
+        }
+      ],
+      "explain": "Roman soldiers could force people to carry a load for one mile."
+    },
+    {
+      "id": "db-36-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "An eye for an eye",
+        "Turn the other cheek",
+        "Love your enemies",
+        "Be perfect as your Father"
+      ],
+      "explain": "Perfect means here undivided and whole in love."
+    }
+  ],
+  "reflection": "For which difficult person could you pray today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The passage does not say that people should stay in violent or abusive situations. A pastor may wish to add this when teaching it."
+  }
+}

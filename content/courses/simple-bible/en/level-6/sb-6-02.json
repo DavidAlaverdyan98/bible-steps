@@ -1,0 +1,93 @@
+{
+  "id": "sb-6-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 6,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Rebekah at the well",
+  "passageLabel": "Abraham's servant meets Rebekah in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 24,
+    "verses": "1-27"
+  },
+  "estMinutes": 3,
+  "summary": "Abraham sends his servant far away to find a wife for Isaac. At a well the servant prays for a clear sign. Before he finishes praying, Rebekah comes and gives water to him and to all his camels.",
+  "exercises": [
+    {
+      "id": "sb-6-02-e21",
+      "type": "true_false",
+      "statement": "Rebekah came before the servant had finished his prayer.",
+      "answer": true,
+      "explain": "God had already prepared the answer while he was still speaking."
+    },
+    {
+      "id": "sb-6-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What sign did the servant ask for?",
+      "options": [
+        "A voice from heaven",
+        "A bright star",
+        "A girl who would also offer water to his camels",
+        "A girl with a gold ring"
+      ],
+      "answer": 2,
+      "explain": "Such kindness to a stranger would show a generous heart."
+    },
+    {
+      "id": "sb-6-02-e23",
+      "type": "fill_gap",
+      "text": "The servant came with ___ camels.",
+      "options": [
+        "ten",
+        "two",
+        "forty"
+      ],
+      "answer": 0,
+      "explain": "Camels drink a lot, so Rebekah did hard work with a willing heart."
+    },
+    {
+      "id": "sb-6-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abraham",
+          "right": "Sent his servant"
+        },
+        {
+          "left": "The servant",
+          "right": "Prayed at the well"
+        },
+        {
+          "left": "Rebekah",
+          "right": "Gave water to the camels"
+        },
+        {
+          "left": "Isaac",
+          "right": "Needed a wife"
+        }
+      ],
+      "explain": "Each person had a part in how God led the family."
+    },
+    {
+      "id": "sb-6-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The servant travels far",
+        "He prays at the well",
+        "Rebekah gives him water",
+        "He thanks God"
+      ],
+      "explain": "His journey was surrounded by prayer, from request to thanks."
+    }
+  ],
+  "reflection": "Whom could you help today without being asked?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

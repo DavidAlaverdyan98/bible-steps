@@ -1,0 +1,93 @@
+{
+  "id": "sb-38-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 38,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Daniel makes up his mind",
+  "passageLabel": "Daniel and his friends in Babylon",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 1,
+    "verses": "1-20"
+  },
+  "estMinutes": 3,
+  "summary": "Daniel and three friends are taken to Babylon to serve the king. Daniel decides not to eat the king's food and asks to be tested with vegetables and water for ten days. After ten days they look healthier than all the others.",
+  "exercises": [
+    {
+      "id": "sb-38-01-e21",
+      "type": "true_false",
+      "statement": "Daniel asked politely and suggested a test.",
+      "answer": true,
+      "explain": "He stood firm without being rude."
+    },
+    {
+      "id": "sb-38-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Daniel and his friends eat?",
+      "options": [
+        "Vegetables",
+        "Only honey",
+        "The king's meat",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explain": "They wanted to stay faithful to God, even in small things."
+    },
+    {
+      "id": "sb-38-01-e23",
+      "type": "fill_gap",
+      "text": "God gave the four young men wisdom and ___.",
+      "options": [
+        "gold",
+        "understanding",
+        "horses"
+      ],
+      "answer": 1,
+      "explain": "The king found them ten times better than his wise men."
+    },
+    {
+      "id": "sb-38-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Daniel",
+          "right": "Asked for a test"
+        },
+        {
+          "left": "The three friends",
+          "right": "Hananiah, Mishael and Azariah"
+        },
+        {
+          "left": "The official",
+          "right": "Was afraid of the king"
+        },
+        {
+          "left": "Nebuchadnezzar",
+          "right": "Questioned the young men"
+        }
+      ],
+      "explain": "They learned the language of Babylon but kept the faith of their home."
+    },
+    {
+      "id": "sb-38-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They are taken to Babylon",
+        "Daniel decides not to eat the king's food",
+        "They are tested for ten days",
+        "The king chooses them"
+      ],
+      "explain": "Being faithful in small things prepared them for greater tests."
+    }
+  ],
+  "reflection": "In what small thing would you like to stay faithful?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

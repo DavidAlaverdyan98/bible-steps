@@ -1,0 +1,93 @@
+{
+  "id": "sb-44-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 44,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A garden and a tomb",
+  "passageLabel": "The burial of Jesus in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 19,
+    "verses": "38-42"
+  },
+  "estMinutes": 3,
+  "summary": "Joseph of Arimathea asks Pilate for the body of Jesus. Nicodemus, who once came by night, brings a large amount of myrrh and aloes. They wrap the body in linen and lay it in a new tomb in a garden.",
+  "exercises": [
+    {
+      "id": "sb-44-05-e21",
+      "type": "true_false",
+      "statement": "Joseph had been a secret disciple because he was afraid.",
+      "answer": true,
+      "explain": "Now, at the hardest time, he showed his love openly."
+    },
+    {
+      "id": "sb-44-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Nicodemus bring?",
+      "options": [
+        "Oil lamps",
+        "Myrrh and aloes",
+        "Gold and silver",
+        "Bread and wine"
+      ],
+      "answer": 1,
+      "explain": "He brought a gift fit for a king."
+    },
+    {
+      "id": "sb-44-05-e23",
+      "type": "fill_gap",
+      "text": "The tomb was in a ___ near the place of the cross.",
+      "options": [
+        "palace",
+        "garden",
+        "market"
+      ],
+      "answer": 1,
+      "explain": "No one had ever been buried there before."
+    },
+    {
+      "id": "sb-44-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joseph",
+          "right": "Asked for the body"
+        },
+        {
+          "left": "Pilate",
+          "right": "Gave permission"
+        },
+        {
+          "left": "Nicodemus",
+          "right": "Brought the spices"
+        },
+        {
+          "left": "The garden",
+          "right": "Had a new tomb"
+        }
+      ],
+      "explain": "Two quiet men found courage when others had run away."
+    },
+    {
+      "id": "sb-44-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph goes to Pilate",
+        "Nicodemus brings spices",
+        "They wrap the body in linen",
+        "They lay it in the tomb"
+      ],
+      "explain": "In a garden people first lost life with God. In a garden a new morning would come."
+    }
+  ],
+  "reflection": "How can you show love when there seems to be no hope?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

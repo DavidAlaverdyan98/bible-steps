@@ -1,0 +1,93 @@
+{
+  "id": "sb-46-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 46,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Go to all nations",
+  "passageLabel": "The great commission in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 28,
+    "verses": "16-20"
+  },
+  "estMinutes": 3,
+  "summary": "The eleven disciples meet Jesus on a mountain in Galilee. Some worship him, and some doubt. He sends them to make disciples of all nations, to baptise and to teach, and promises to be with them always.",
+  "exercises": [
+    {
+      "id": "sb-46-04-e21",
+      "type": "true_false",
+      "statement": "Even among the eleven some still doubted.",
+      "answer": true,
+      "explain": "Jesus sent them all the same."
+    },
+    {
+      "id": "sb-46-04-e22",
+      "type": "multiple_choice",
+      "prompt": "To whom are the disciples sent?",
+      "options": [
+        "Only to kings",
+        "To all nations",
+        "Only to friends",
+        "Only to Galilee"
+      ],
+      "answer": 1,
+      "explain": "The call of the psalm to tell the nations now had messengers."
+    },
+    {
+      "id": "sb-46-04-e23",
+      "type": "fill_gap",
+      "text": "I am with you ___, to the end of the age.",
+      "options": [
+        "soon",
+        "sometimes",
+        "always"
+      ],
+      "answer": 2,
+      "explain": "The command stands between his power and his presence."
+    },
+    {
+      "id": "sb-46-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The mountain",
+          "right": "Where they met Jesus"
+        },
+        {
+          "left": "All authority",
+          "right": "Is given to Jesus"
+        },
+        {
+          "left": "All nations",
+          "right": "Should hear"
+        },
+        {
+          "left": "Every day",
+          "right": "He is with them"
+        }
+      ],
+      "explain": "He does not send anyone alone."
+    },
+    {
+      "id": "sb-46-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The eleven go to Galilee",
+        "They see Jesus and worship him",
+        "He sends them to the nations",
+        "He promises to be with them"
+      ],
+      "explain": "The Gospel that began with \"God with us\" ends with \"I am with you\"."
+    }
+  ],
+  "reflection": "Whom could you tell something about Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

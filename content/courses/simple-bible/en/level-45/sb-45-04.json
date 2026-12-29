@@ -1,0 +1,93 @@
+{
+  "id": "sb-45-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 45,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The road to Emmaus",
+  "passageLabel": "Two disciples meet the risen Jesus in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 24,
+    "verses": "13-35"
+  },
+  "estMinutes": 3,
+  "summary": "Two sad disciples walk to Emmaus, and a stranger joins them. He explains what the Scriptures say about the Messiah, and their hearts burn within them. When he breaks the bread, they recognise Jesus.",
+  "exercises": [
+    {
+      "id": "sb-45-04-e21",
+      "type": "true_false",
+      "statement": "The two disciples recognised Jesus as soon as he joined them.",
+      "answer": false,
+      "explain": "Their eyes were opened only when he broke the bread."
+    },
+    {
+      "id": "sb-45-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the stranger explain on the road?",
+      "options": [
+        "The Scriptures about the Messiah",
+        "The price of bread",
+        "The way to Rome",
+        "The stars in the sky"
+      ],
+      "answer": 0,
+      "explain": "He began with Moses and all the prophets."
+    },
+    {
+      "id": "sb-45-04-e23",
+      "type": "fill_gap",
+      "text": "Did not our ___ burn within us?",
+      "options": [
+        "lamps",
+        "hearts",
+        "hands"
+      ],
+      "answer": 1,
+      "explain": "God's word warmed them before they knew who was speaking."
+    },
+    {
+      "id": "sb-45-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cleopas",
+          "right": "One of the two disciples"
+        },
+        {
+          "left": "The stranger",
+          "right": "Was Jesus himself"
+        },
+        {
+          "left": "The bread",
+          "right": "Opened their eyes"
+        },
+        {
+          "left": "The eleven",
+          "right": "Heard the news that night"
+        }
+      ],
+      "explain": "The Old and the New Testament met on that road."
+    },
+    {
+      "id": "sb-45-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus joins them on the road",
+        "He explains the Scriptures",
+        "He breaks the bread",
+        "They hurry back to Jerusalem"
+      ],
+      "explain": "They left in sadness and returned in joy."
+    }
+  ],
+  "reflection": "When did you notice only later that Jesus had been with you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

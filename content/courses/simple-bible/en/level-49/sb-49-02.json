@@ -1,0 +1,93 @@
+{
+  "id": "sb-49-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 49,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The unknown God",
+  "passageLabel": "Paul in Athens",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 17,
+    "verses": "16-34"
+  },
+  "estMinutes": 3,
+  "summary": "In Athens Paul sees many idols and an altar with the words: to an unknown god. He tells the thinkers of the city about the God who made the world and is not far from anyone. When he speaks of the resurrection, some mock, some want to hear more, and some believe.",
+  "exercises": [
+    {
+      "id": "sb-49-02-e21",
+      "type": "true_false",
+      "statement": "Paul said that God is not far from each one of us.",
+      "answer": true,
+      "explain": "He gives everyone life and breath."
+    },
+    {
+      "id": "sb-49-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Where did Paul speak to the thinkers?",
+      "options": [
+        "In a boat",
+        "In a prison",
+        "At the Areopagus",
+        "In the temple in Jerusalem"
+      ],
+      "answer": 2,
+      "explain": "It was a well-known place where new ideas were discussed."
+    },
+    {
+      "id": "sb-49-02-e23",
+      "type": "fill_gap",
+      "text": "God does not live in ___ made by hands.",
+      "options": [
+        "hearts",
+        "songs",
+        "temples"
+      ],
+      "answer": 2,
+      "explain": "Solomon had said the same when he built the temple."
+    },
+    {
+      "id": "sb-49-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The altar",
+          "right": "Was for an unknown god"
+        },
+        {
+          "left": "Paul",
+          "right": "Spoke of the Creator"
+        },
+        {
+          "left": "Some listeners",
+          "right": "Mocked"
+        },
+        {
+          "left": "Dionysius and Damaris",
+          "right": "Believed"
+        }
+      ],
+      "explain": "Paul began with what the people already knew."
+    },
+    {
+      "id": "sb-49-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul sees the idols",
+        "He speaks in the market place",
+        "He is brought to the Areopagus",
+        "Some of them believe"
+      ],
+      "explain": "The same message received three different answers."
+    }
+  ],
+  "reflection": "How would you explain to someone who God is?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

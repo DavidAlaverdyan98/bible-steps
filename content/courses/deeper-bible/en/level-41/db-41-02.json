@@ -1,0 +1,93 @@
+{
+  "id": "db-41-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 41,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Those who sleep in the dust",
+  "passageLabel": "The end of the book of Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 12,
+    "verses": "1-3"
+  },
+  "estMinutes": 4,
+  "summary": "Daniel hears of a time of great distress, and at the same time of a book in which God's people are written. Then the Old Testament speaks as clearly as almost nowhere else: many who sleep in the dust of the earth will awake. Those who led others to righteousness will shine like the stars.",
+  "exercises": [
+    {
+      "id": "db-41-02-e21",
+      "type": "true_false",
+      "statement": "The passage uses sleep as a picture of death.",
+      "answer": true,
+      "explain": "Sleep is not the end, for one can be woken from it."
+    },
+    {
+      "id": "db-41-02-e22",
+      "type": "multiple_choice",
+      "prompt": "To what are those compared who lead many to righteousness?",
+      "options": [
+        "The stars",
+        "Deep rivers",
+        "Golden cups",
+        "Strong walls"
+      ],
+      "answer": 0,
+      "explain": "Their light is meant for others and lasts for ever."
+    },
+    {
+      "id": "db-41-02-e23",
+      "type": "fill_gap",
+      "text": "Many who sleep in the ___ of the earth shall awake.",
+      "options": [
+        "caves",
+        "dust",
+        "seas"
+      ],
+      "answer": 1,
+      "explain": "In Genesis it was said: to dust you shall return. Here someone calls out of the dust."
+    },
+    {
+      "id": "db-41-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The time of distress",
+          "right": "Is not hidden"
+        },
+        {
+          "left": "The book",
+          "right": "God knows the names"
+        },
+        {
+          "left": "The awakening",
+          "right": "God is stronger than death"
+        },
+        {
+          "left": "The stars",
+          "right": "The wise will shine"
+        }
+      ],
+      "explain": "People who were persecuted for their faith drew courage from these words."
+    },
+    {
+      "id": "db-41-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "A time of distress comes",
+        "God's people are rescued",
+        "Many who sleep in the dust awake",
+        "The wise shine like the stars"
+      ],
+      "explain": "Job hoped for himself. Daniel hears of hope for many."
+    }
+  ],
+  "reflection": "Who has been like a star for you on your way to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

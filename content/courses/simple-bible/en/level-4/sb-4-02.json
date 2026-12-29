@@ -1,0 +1,93 @@
+{
+  "id": "sb-4-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 4,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Abram leaves home",
+  "passageLabel": "God calls Abram in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 12,
+    "verses": "1-9"
+  },
+  "estMinutes": 3,
+  "summary": "God tells Abram to leave his land and go to a place God will show him. He promises to bless Abram and, through him, all the families of the earth. Abram trusts God and goes with Sarai and Lot.",
+  "exercises": [
+    {
+      "id": "sb-4-02-e21",
+      "type": "true_false",
+      "statement": "God promised that all families of the earth would be blessed through Abram.",
+      "answer": true,
+      "explain": "At Babel people wanted a great name for themselves. Here God gives a blessing meant for everyone."
+    },
+    {
+      "id": "sb-4-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did God ask Abram to leave?",
+      "options": [
+        "His flocks",
+        "His prayers",
+        "His wife",
+        "His country and his father's house"
+      ],
+      "answer": 3,
+      "explain": "God asked him to leave what was familiar and to trust."
+    },
+    {
+      "id": "sb-4-02-e23",
+      "type": "fill_gap",
+      "text": "Abram was ___ years old when he left Haran.",
+      "options": [
+        "thirty",
+        "twenty",
+        "seventy-five"
+      ],
+      "answer": 2,
+      "explain": "God's call can come at any age."
+    },
+    {
+      "id": "sb-4-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abram",
+          "right": "Trusted God and set out"
+        },
+        {
+          "left": "Sarai",
+          "right": "Abram's wife"
+        },
+        {
+          "left": "Lot",
+          "right": "The son of Abram's brother"
+        },
+        {
+          "left": "Canaan",
+          "right": "The land God promised"
+        }
+      ],
+      "explain": "Abram did not travel alone. His family went with him."
+    },
+    {
+      "id": "sb-4-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God calls Abram",
+        "Abram leaves Haran",
+        "He comes to Canaan",
+        "He builds an altar to God"
+      ],
+      "explain": "Abram answered God's promise first by going, and then with worship."
+    }
+  ],
+  "reflection": "What would be hard for you to leave behind?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

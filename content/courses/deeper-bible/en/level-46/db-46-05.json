@@ -1,0 +1,94 @@
+{
+  "id": "db-46-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 46,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Show me your faith",
+  "passageLabel": "James on faith and works",
+  "passageRef": {
+    "book": "JAS",
+    "chapter": 2,
+    "verses": "14-26"
+  },
+  "estMinutes": 4,
+  "summary": "James asks a practical question: what good is it to say go in peace, keep warm, to someone who has nothing to wear? Faith that has no consequences is like a body without breath. He gives Abraham and Rahab as examples, whose trust could be seen in what they did.",
+  "exercises": [
+    {
+      "id": "db-46-05-e21",
+      "type": "true_false",
+      "statement": "James thinks that friendly words are enough for someone who is hungry.",
+      "answer": false,
+      "explain": "Words without help do nothing for a hungry person."
+    },
+    {
+      "id": "db-46-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Which two people does James give as examples?",
+      "options": [
+        "Moses and Aaron",
+        "Ruth and Naomi",
+        "Abraham and Rahab",
+        "David and Saul"
+      ],
+      "answer": 2,
+      "explain": "A patriarch and a woman of Jericho: living faith is found in both."
+    },
+    {
+      "id": "db-46-05-e23",
+      "type": "fill_gap",
+      "text": "As the body without the spirit is dead, so faith without works is ___.",
+      "options": [
+        "dead",
+        "young",
+        "quiet"
+      ],
+      "answer": 0,
+      "explain": "James does not say little faith but dead faith."
+    },
+    {
+      "id": "db-46-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Keep warm and be filled",
+          "right": "Words without help"
+        },
+        {
+          "left": "The demons",
+          "right": "Believe and tremble"
+        },
+        {
+          "left": "Abraham",
+          "right": "His faith was active"
+        },
+        {
+          "left": "Rahab",
+          "right": "Received the messengers"
+        }
+      ],
+      "explain": "Paul fights against works as a price for salvation, and James against words without life."
+    },
+    {
+      "id": "db-46-05-e25",
+      "type": "order_events",
+      "prompt": "Follow faith through this level.",
+      "items": [
+        "Habakkuk: the righteous live by faith",
+        "Romans: justified by grace",
+        "Ephesians: created for good works",
+        "James: show me your faith"
+      ],
+      "explain": "Grace gives life, and life moves."
+    }
+  ],
+  "reflection": "Where could someone see your faith today without hearing you speak?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The relationship between Paul and James on faith and works has been explained in different ways. The lesson lets both speak and does not play them off against each other."
+  }
+}

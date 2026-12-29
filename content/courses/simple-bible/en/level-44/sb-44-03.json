@@ -1,0 +1,93 @@
+{
+  "id": "sb-44-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 44,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Pilate gives in",
+  "passageLabel": "Jesus before Pilate in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 23,
+    "verses": "13-25"
+  },
+  "estMinutes": 3,
+  "summary": "Pilate says that he finds no guilt in Jesus and wants to let him go. But the crowd shouts for Barabbas, who is in prison for murder, and demands that Jesus be crucified. In the end Pilate gives in to their voices.",
+  "exercises": [
+    {
+      "id": "sb-44-03-e21",
+      "type": "true_false",
+      "statement": "Pilate found that Jesus was guilty of murder.",
+      "answer": false,
+      "explain": "Three times he said that Jesus did not deserve death."
+    },
+    {
+      "id": "sb-44-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Whom did the crowd want released?",
+      "options": [
+        "Lazarus",
+        "Barabbas",
+        "Peter",
+        "Barnabas"
+      ],
+      "answer": 1,
+      "explain": "The guilty man went free, and the innocent one was condemned."
+    },
+    {
+      "id": "sb-44-03-e23",
+      "type": "fill_gap",
+      "text": "The ___ of the crowd won in the end.",
+      "options": [
+        "voices",
+        "swords",
+        "money"
+      ],
+      "answer": 0,
+      "explain": "Pilate knew what was right but did not do it."
+    },
+    {
+      "id": "sb-44-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pilate",
+          "right": "Found no guilt in him"
+        },
+        {
+          "left": "Herod",
+          "right": "Also sent him back"
+        },
+        {
+          "left": "Barabbas",
+          "right": "Was set free"
+        },
+        {
+          "left": "The crowd",
+          "right": "Shouted for the cross"
+        }
+      ],
+      "explain": "Like the servant in Isaiah, Jesus suffered without guilt."
+    },
+    {
+      "id": "sb-44-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Pilate finds no guilt",
+        "The crowd asks for Barabbas",
+        "They shout: crucify him",
+        "Pilate gives in"
+      ],
+      "explain": "A loud voice is not always a true one."
+    }
+  ],
+  "reflection": "When is it hard for you to do right against many voices?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

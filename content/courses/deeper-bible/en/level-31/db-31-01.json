@@ -1,0 +1,94 @@
+{
+  "id": "db-31-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 31,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A stone not cut by hands",
+  "passageLabel": "Nebuchadnezzar's dream in Daniel",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 2,
+    "verses": "31-45"
+  },
+  "estMinutes": 4,
+  "summary": "King Nebuchadnezzar dreams of a huge statue of gold, silver, bronze, iron and clay. A stone that no human hand has cut strikes its feet, and the whole statue becomes dust. Daniel explains that kingdoms follow one another, but God will set up a kingdom that will never be destroyed.",
+  "exercises": [
+    {
+      "id": "db-31-01-e21",
+      "type": "true_false",
+      "statement": "In the dream the golden head lasts for ever.",
+      "answer": false,
+      "explain": "Every part of the statue passes, however splendid it is."
+    },
+    {
+      "id": "db-31-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What happens to the stone in the end?",
+      "options": [
+        "It is built into a wall",
+        "It is thrown into the sea",
+        "It breaks",
+        "It becomes a mountain that fills the earth"
+      ],
+      "answer": 3,
+      "explain": "God's kingdom begins small and fills everything."
+    },
+    {
+      "id": "db-31-01-e23",
+      "type": "fill_gap",
+      "text": "The feet were made of iron and ___.",
+      "options": [
+        "gold",
+        "clay",
+        "wood"
+      ],
+      "answer": 1,
+      "explain": "We still speak of a giant with feet of clay."
+    },
+    {
+      "id": "db-31-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The head of gold",
+          "right": "Nebuchadnezzar"
+        },
+        {
+          "left": "The iron",
+          "right": "Hard as conquest"
+        },
+        {
+          "left": "Iron and clay",
+          "right": "Do not hold together"
+        },
+        {
+          "left": "The stone",
+          "right": "God's kingdom"
+        }
+      ],
+      "explain": "Daniel said this to the most powerful man of his time."
+    },
+    {
+      "id": "db-31-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king sees the statue",
+        "The stone strikes the feet",
+        "The statue turns to dust",
+        "The stone becomes a mountain"
+      ],
+      "explain": "History belongs to God and not to the powerful."
+    }
+  ],
+  "reflection": "Which great statue of our time do you think will pass away?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Interpreters connect the kingdoms after Babylon with different empires. The lesson does not name them."
+  }
+}

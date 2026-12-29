@@ -1,0 +1,93 @@
+{
+  "id": "db-30-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 30,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Good news for the poor",
+  "passageLabel": "The anointed messenger in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 61,
+    "verses": "1-3"
+  },
+  "estMinutes": 4,
+  "summary": "Someone speaks who has been anointed by the Spirit of the Lord. He is sent to bring good news to the poor, to bind up broken hearts and to proclaim freedom to captives. Those who mourn receive a garland instead of ashes and are to become like strong oaks.",
+  "exercises": [
+    {
+      "id": "db-30-03-e21",
+      "type": "true_false",
+      "statement": "The messenger is sent above all to the powerful.",
+      "answer": false,
+      "explain": "He is sent to the poor, the broken-hearted and the captives."
+    },
+    {
+      "id": "db-30-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What do those who mourn receive instead of ashes?",
+      "options": [
+        "A sword",
+        "A new law",
+        "A garland or crown of beauty",
+        "A sealed letter"
+      ],
+      "answer": 2,
+      "explain": "Ashes on the head were a sign of grief."
+    },
+    {
+      "id": "db-30-03-e23",
+      "type": "fill_gap",
+      "text": "To proclaim the ___ of the Lord's favour.",
+      "options": [
+        "year",
+        "price",
+        "secret"
+      ],
+      "answer": 0,
+      "explain": "In Israel there was a year when debts were cancelled and slaves went free."
+    },
+    {
+      "id": "db-30-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The poor",
+          "right": "Hear good news"
+        },
+        {
+          "left": "The broken-hearted",
+          "right": "Are bound up"
+        },
+        {
+          "left": "The captives",
+          "right": "Hear of freedom"
+        },
+        {
+          "left": "The mourners",
+          "right": "Receive oil of joy"
+        }
+      ],
+      "explain": "Oaks do not grow in a day. Healing too takes time."
+    },
+    {
+      "id": "db-30-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The Spirit of the Lord is upon me",
+        "Good news for the poor",
+        "Freedom for the captives",
+        "Oaks of righteousness"
+      ],
+      "explain": "Mourners become trees in whose shade others can rest."
+    }
+  ],
+  "reflection": "What would you like God to give you in exchange for your ashes?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

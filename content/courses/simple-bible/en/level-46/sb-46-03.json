@@ -1,0 +1,93 @@
+{
+  "id": "sb-46-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 46,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Do you love me?\"",
+  "passageLabel": "Jesus and Peter by the lake in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 21,
+    "verses": "15-19"
+  },
+  "estMinutes": 3,
+  "summary": "After breakfast Jesus asks Peter three times whether he loves him. Three times Peter says yes, and Jesus trusts him with his sheep. He ends with the words from the beginning: follow me.",
+  "exercises": [
+    {
+      "id": "sb-46-03-e21",
+      "type": "true_false",
+      "statement": "Jesus told Peter that he could no longer be useful to him.",
+      "answer": false,
+      "explain": "He trusted him with the care of his sheep."
+    },
+    {
+      "id": "sb-46-03-e22",
+      "type": "multiple_choice",
+      "prompt": "How many times did Jesus ask Peter?",
+      "options": [
+        "Once",
+        "Three times",
+        "Seven times",
+        "Ten times"
+      ],
+      "answer": 1,
+      "explain": "Peter had denied him three times, and three times he could speak of his love."
+    },
+    {
+      "id": "sb-46-03-e23",
+      "type": "fill_gap",
+      "text": "Jesus told Peter: feed my ___.",
+      "options": [
+        "fish",
+        "camels",
+        "sheep"
+      ],
+      "answer": 2,
+      "explain": "Love for Jesus is shown in care for his people."
+    },
+    {
+      "id": "sb-46-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The question",
+          "right": "Do you love me?"
+        },
+        {
+          "left": "Peter's answer",
+          "right": "You know that I love you"
+        },
+        {
+          "left": "The task",
+          "right": "Feed my sheep"
+        },
+        {
+          "left": "The last call",
+          "right": "Follow me"
+        }
+      ],
+      "explain": "Peter's bitter tears had now found an answer."
+    },
+    {
+      "id": "sb-46-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They finish breakfast",
+        "Jesus asks Peter",
+        "Peter is grieved at the third question",
+        "Jesus says: follow me"
+      ],
+      "explain": "Failure was not the last word over Peter."
+    }
+  ],
+  "reflection": "What would you answer if Jesus asked you: do you love me?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

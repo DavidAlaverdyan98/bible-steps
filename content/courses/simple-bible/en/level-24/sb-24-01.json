@@ -1,0 +1,93 @@
+{
+  "id": "sb-24-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 24,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "\"We want a king\"",
+  "passageLabel": "Israel asks for a king in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 8,
+    "verses": "1-22"
+  },
+  "estMinutes": 3,
+  "summary": "Samuel is old, and his sons do not judge fairly. The people ask for a king, so that they can be like other nations. God tells Samuel to warn them what a king will take from them, but they insist.",
+  "exercises": [
+    {
+      "id": "sb-24-01-e21",
+      "type": "true_false",
+      "statement": "Samuel told the people that a king would never take anything from them.",
+      "answer": false,
+      "explain": "He warned that a king would take their sons, their fields and part of their harvest."
+    },
+    {
+      "id": "sb-24-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Whom were the people really rejecting?",
+      "options": [
+        "Pharaoh",
+        "The priests",
+        "God as their king",
+        "Their neighbours"
+      ],
+      "answer": 2,
+      "explain": "God told Samuel that the people were not rejecting him but God himself."
+    },
+    {
+      "id": "sb-24-01-e23",
+      "type": "fill_gap",
+      "text": "The people wanted to be like all the other ___.",
+      "options": [
+        "tribes",
+        "nations",
+        "families"
+      ],
+      "answer": 1,
+      "explain": "They had been called to be different, but they wanted to be the same."
+    },
+    {
+      "id": "sb-24-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Samuel",
+          "right": "Prayed about the request"
+        },
+        {
+          "left": "Samuel's sons",
+          "right": "Took bribes"
+        },
+        {
+          "left": "The people",
+          "right": "Demanded a king"
+        },
+        {
+          "left": "God",
+          "right": "Let them have their wish"
+        }
+      ],
+      "explain": "Sometimes God lets people have what they insist on."
+    },
+    {
+      "id": "sb-24-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The elders come to Samuel",
+        "Samuel prays",
+        "Samuel warns the people",
+        "They still ask for a king"
+      ],
+      "explain": "They heard the warning, but they had already decided."
+    }
+  ],
+  "reflection": "When do you want something only because others have it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

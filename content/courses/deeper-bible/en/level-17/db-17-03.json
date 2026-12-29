@@ -1,0 +1,93 @@
+{
+  "id": "db-17-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 17,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A child for Naomi",
+  "passageLabel": "The end of the book of Ruth",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 4,
+    "verses": "9-17"
+  },
+  "estMinutes": 4,
+  "summary": "In the dark time of the judges a quiet story ends in a village. Boaz buys back the field and takes the foreign widow Ruth as his wife. Naomi, who had called herself bitter, holds a child in her arms, and that child will be the grandfather of King David.",
+  "exercises": [
+    {
+      "id": "db-17-03-e21",
+      "type": "true_false",
+      "statement": "Naomi remained bitter and alone to the end of the book.",
+      "answer": false,
+      "explain": "The women of the village say that Ruth is better to her than seven sons."
+    },
+    {
+      "id": "db-17-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What was Boaz for this family?",
+      "options": [
+        "The judge",
+        "The enemy",
+        "The king",
+        "The redeemer"
+      ],
+      "answer": 3,
+      "explain": "A redeemer was a relative who bought back what had been lost."
+    },
+    {
+      "id": "db-17-03-e23",
+      "type": "fill_gap",
+      "text": "The child was called ___.",
+      "options": [
+        "Eli",
+        "Obed",
+        "Gideon"
+      ],
+      "answer": 1,
+      "explain": "His name means servant, and he became the father of Jesse."
+    },
+    {
+      "id": "db-17-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Boaz",
+          "right": "Redeems the field"
+        },
+        {
+          "left": "Ruth",
+          "right": "The faithful foreigner"
+        },
+        {
+          "left": "Naomi",
+          "right": "Has joy again"
+        },
+        {
+          "left": "Obed",
+          "right": "Grandfather of David"
+        }
+      ],
+      "explain": "Not judges and battles but faithfulness carries the promise forward here."
+    },
+    {
+      "id": "db-17-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Boaz speaks at the city gate",
+        "He takes Ruth as his wife",
+        "A son is born",
+        "Naomi holds the child"
+      ],
+      "explain": "God works in the everyday, even when history looks dark."
+    }
+  ],
+  "reflection": "Where do you see small faithfulness that will matter later?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

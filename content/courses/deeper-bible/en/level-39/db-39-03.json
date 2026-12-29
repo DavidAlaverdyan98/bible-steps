@@ -1,0 +1,93 @@
+{
+  "id": "db-39-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 39,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A new commandment",
+  "passageLabel": "After the meal in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 13,
+    "verses": "31-35"
+  },
+  "estMinutes": 4,
+  "summary": "Judas has gone out into the night, and Jesus speaks to those who remain. He gives them a new commandment: love one another as I have loved you. The command to love is old, and what is new is the measure, for a few hours later he will show how far his love goes.",
+  "exercises": [
+    {
+      "id": "db-39-03-e21",
+      "type": "true_false",
+      "statement": "The world is to recognise the disciples by their clothing and rules.",
+      "answer": false,
+      "explain": "Jesus names a single mark: love for one another."
+    },
+    {
+      "id": "db-39-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What is new about this commandment?",
+      "options": [
+        "It replaces prayer",
+        "It is shorter",
+        "As I have loved you",
+        "It is only for leaders"
+      ],
+      "answer": 2,
+      "explain": "Moses had already commanded love for the neighbour. The new measure is Jesus."
+    },
+    {
+      "id": "db-39-03-e23",
+      "type": "fill_gap",
+      "text": "By this everyone will ___ that you are my disciples.",
+      "options": [
+        "write",
+        "know",
+        "forget"
+      ],
+      "answer": 1,
+      "explain": "Love is the visible side of faith."
+    },
+    {
+      "id": "db-39-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Judas",
+          "right": "Goes out into the night"
+        },
+        {
+          "left": "Glory",
+          "right": "Means the way to the cross"
+        },
+        {
+          "left": "The new commandment",
+          "right": "Love one another"
+        },
+        {
+          "left": "Everyone",
+          "right": "Will recognise the disciples"
+        }
+      ],
+      "explain": "The measure in the law was as yourself, and the measure of Jesus is as I have loved you."
+    },
+    {
+      "id": "db-39-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Judas has gone out",
+        "Now the Son of Man is glorified",
+        "I am with you only a little longer",
+        "Love one another"
+      ],
+      "explain": "Whoever eats together at the Lord's table belongs together after it as well."
+    }
+  ],
+  "reflection": "By what do people around you recognise that you belong to Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

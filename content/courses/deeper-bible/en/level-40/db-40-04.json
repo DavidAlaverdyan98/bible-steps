@@ -1,0 +1,93 @@
+{
+  "id": "db-40-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 40,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "A new creation",
+  "passageLabel": "Paul on reconciliation in Corinth",
+  "passageRef": {
+    "book": "2CO",
+    "chapter": 5,
+    "verses": "14-21"
+  },
+  "estMinutes": 4,
+  "summary": "What does the cross change? Paul answers with the word reconciliation: God was in Christ and reconciled the world to himself. Whoever is in Christ is a new creation, and those who have been reconciled become ambassadors who ask others: be reconciled to God.",
+  "exercises": [
+    {
+      "id": "db-40-04-e21",
+      "type": "true_false",
+      "statement": "It was God who took the first step and reconciled the world to himself.",
+      "answer": true,
+      "explain": "People are asked only to accept the outstretched hand."
+    },
+    {
+      "id": "db-40-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What does Paul call himself and his co-workers?",
+      "options": [
+        "Judges of the world",
+        "Merchants",
+        "Kings",
+        "Ambassadors for Christ"
+      ],
+      "answer": 3,
+      "explain": "An ambassador speaks not in his own name but for the one who sends him."
+    },
+    {
+      "id": "db-40-04-e23",
+      "type": "fill_gap",
+      "text": "The ___ of Christ urges us on.",
+      "options": [
+        "love",
+        "law",
+        "fear"
+      ],
+      "answer": 0,
+      "explain": "Not a bad conscience but love is the engine."
+    },
+    {
+      "id": "db-40-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "New creation",
+          "right": "The old has passed away"
+        },
+        {
+          "left": "Reconciliation",
+          "right": "God restores the relationship"
+        },
+        {
+          "left": "Ambassador",
+          "right": "Speaks for Christ"
+        },
+        {
+          "left": "He who knew no sin",
+          "right": "Christ took our place"
+        }
+      ],
+      "explain": "Creation, broken in the first pages of the Bible, begins anew here."
+    },
+    {
+      "id": "db-40-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The love of Christ urges us on",
+        "Whoever is in Christ is a new creation",
+        "God reconciled the world to himself",
+        "Be reconciled to God"
+      ],
+      "explain": "The servant in Isaiah bore the guilt of many. Paul says who this is."
+    }
+  ],
+  "reflection": "With whom could you be an ambassador of reconciliation this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

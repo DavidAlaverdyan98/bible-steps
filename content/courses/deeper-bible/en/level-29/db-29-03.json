@@ -1,0 +1,93 @@
+{
+  "id": "db-29-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 29,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Can these bones live?",
+  "passageLabel": "Ezekiel in the valley of dry bones",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 37,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "The exiles say: our bones are dried up, our hope is gone. God leads Ezekiel into a valley full of dry bones and tells him to speak to them. First bones, sinews and skin come together, and then the breath comes, and they stand up, a very great army.",
+  "exercises": [
+    {
+      "id": "db-29-03-e21",
+      "type": "true_false",
+      "statement": "At first the bodies were complete but had no breath in them.",
+      "answer": true,
+      "explain": "Form alone does not give life. It needs the breath of God."
+    },
+    {
+      "id": "db-29-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Ezekiel answer when God asked whether the bones could live?",
+      "options": [
+        "Give me time",
+        "Lord God, you know",
+        "Yes, if I help them",
+        "Certainly not"
+      ],
+      "answer": 1,
+      "explain": "He neither says no nor pretends to know."
+    },
+    {
+      "id": "db-29-03-e23",
+      "type": "fill_gap",
+      "text": "The Hebrew word for breath also means wind and ___.",
+      "options": [
+        "stone",
+        "spirit",
+        "water"
+      ],
+      "answer": 1,
+      "explain": "The whole passage plays with these three meanings."
+    },
+    {
+      "id": "db-29-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The dry bones",
+          "right": "The people without hope"
+        },
+        {
+          "left": "The word",
+          "right": "Ezekiel must speak to the bones"
+        },
+        {
+          "left": "The breath",
+          "right": "Comes from the four winds"
+        },
+        {
+          "left": "The opened graves",
+          "right": "God brings them home"
+        }
+      ],
+      "explain": "As in Genesis, there is first the body and then the breath of life."
+    },
+    {
+      "id": "db-29-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ezekiel sees the bones",
+        "He speaks God's word to them",
+        "The bones come together",
+        "The breath gives them life"
+      ],
+      "explain": "The vision speaks first of the exiles, and it has given many hope beyond death."
+    }
+  ],
+  "reflection": "What in your life looks like dry bones, and what would you say to God about it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

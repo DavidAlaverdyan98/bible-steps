@@ -1,0 +1,93 @@
+{
+  "id": "sb-36-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 36,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The potter's hands",
+  "passageLabel": "Jeremiah in the potter's house",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 18,
+    "verses": "1-10"
+  },
+  "estMinutes": 3,
+  "summary": "God sends Jeremiah to a potter. He sees how a pot is spoiled in the potter's hands and how the potter makes a new one from the same clay. God says that his people are like clay in his hands.",
+  "exercises": [
+    {
+      "id": "sb-36-02-e21",
+      "type": "true_false",
+      "statement": "The potter threw the spoiled clay away.",
+      "answer": false,
+      "explain": "He used the same clay to make another pot."
+    },
+    {
+      "id": "sb-36-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Where did Jeremiah see the lesson?",
+      "options": [
+        "In the palace",
+        "In a school",
+        "On a ship",
+        "In a potter's workshop"
+      ],
+      "answer": 3,
+      "explain": "God taught him through ordinary work."
+    },
+    {
+      "id": "sb-36-02-e23",
+      "type": "fill_gap",
+      "text": "Like clay in the hand of the potter, so are you in my ___.",
+      "options": [
+        "book",
+        "house",
+        "hand"
+      ],
+      "answer": 2,
+      "explain": "God is patient, and he can begin again."
+    },
+    {
+      "id": "sb-36-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The potter",
+          "right": "A picture of God"
+        },
+        {
+          "left": "The clay",
+          "right": "A picture of the people"
+        },
+        {
+          "left": "The spoiled pot",
+          "right": "Something went wrong"
+        },
+        {
+          "left": "The new pot",
+          "right": "A new beginning"
+        }
+      ],
+      "explain": "If people turn from evil, God is ready to do them good."
+    },
+    {
+      "id": "sb-36-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jeremiah goes to the potter",
+        "The pot is spoiled",
+        "The potter makes a new one",
+        "God explains the picture"
+      ],
+      "explain": "First he looked, and then he understood."
+    }
+  ],
+  "reflection": "What would you like God to shape anew in you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

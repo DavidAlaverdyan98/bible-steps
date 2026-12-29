@@ -1,0 +1,93 @@
+{
+  "id": "sb-41-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 41,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Nehemiah sees the broken wall",
+  "passageLabel": "Nehemiah asks the king and comes to Jerusalem",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 2,
+    "verses": "1-18"
+  },
+  "estMinutes": 3,
+  "summary": "Nehemiah serves the king of Persia and is sad because Jerusalem lies in ruins. The king sees his face and asks what he wants. Nehemiah prays, asks to be sent home, and then looks at the broken walls by night.",
+  "exercises": [
+    {
+      "id": "sb-41-02-e21",
+      "type": "true_false",
+      "statement": "Nehemiah prayed before he answered the king.",
+      "answer": true,
+      "explain": "Even one short moment was enough for a prayer."
+    },
+    {
+      "id": "sb-41-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What was Nehemiah's work at the palace?",
+      "options": [
+        "He served the king's wine",
+        "He wrote letters",
+        "He guarded the gates",
+        "He cared for the horses"
+      ],
+      "answer": 0,
+      "explain": "He stood close to the king, and the king trusted him."
+    },
+    {
+      "id": "sb-41-02-e23",
+      "type": "fill_gap",
+      "text": "Nehemiah looked at the walls by ___.",
+      "options": [
+        "noon",
+        "night",
+        "boat"
+      ],
+      "answer": 1,
+      "explain": "He wanted to understand the problem before he spoke about it."
+    },
+    {
+      "id": "sb-41-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The king",
+          "right": "Let Nehemiah go"
+        },
+        {
+          "left": "The letters",
+          "right": "Opened the way"
+        },
+        {
+          "left": "The walls",
+          "right": "Were broken down"
+        },
+        {
+          "left": "The people",
+          "right": "Said: let us start building"
+        }
+      ],
+      "explain": "Nehemiah told them how God's hand had helped him."
+    },
+    {
+      "id": "sb-41-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king asks why he is sad",
+        "Nehemiah asks to go home",
+        "He looks at the walls by night",
+        "He calls the people to build"
+      ],
+      "explain": "First he prayed, then he looked, and then he called others."
+    }
+  ],
+  "reflection": "What broken thing around you would you like to repair?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "db-29-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 29,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Born from above",
+  "passageLabel": "Jesus and Nicodemus in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 3,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "Nicodemus, a respected teacher, comes to Jesus by night. Jesus tells him that a person must be born anew, and the Greek word also means from above. As the wind blows where it will, so it is with everyone born of the Spirit, and this new life can only be received as a gift.",
+  "exercises": [
+    {
+      "id": "db-29-04-e21",
+      "type": "true_false",
+      "statement": "Jesus told Nicodemus that his learning was enough.",
+      "answer": false,
+      "explain": "He told even this respected teacher that he had to be born anew."
+    },
+    {
+      "id": "db-29-04-e22",
+      "type": "multiple_choice",
+      "prompt": "With what does Jesus compare the working of the Spirit?",
+      "options": [
+        "A river",
+        "A house",
+        "A lamp",
+        "The wind"
+      ],
+      "answer": 3,
+      "explain": "In Greek too the same word means wind and spirit."
+    },
+    {
+      "id": "db-29-04-e23",
+      "type": "fill_gap",
+      "text": "What is born of the Spirit is ___.",
+      "options": [
+        "flesh",
+        "spirit",
+        "dust"
+      ],
+      "answer": 1,
+      "explain": "The new life has a new source."
+    },
+    {
+      "id": "db-29-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nicodemus",
+          "right": "Comes by night"
+        },
+        {
+          "left": "Born anew",
+          "right": "Can also mean from above"
+        },
+        {
+          "left": "Water and Spirit",
+          "right": "Remind of Ezekiel's promise"
+        },
+        {
+          "left": "The wind",
+          "right": "One hears it but does not control it"
+        }
+      ],
+      "explain": "Ezekiel had spoken of water and of the Spirit in one promise."
+    },
+    {
+      "id": "db-29-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nicodemus comes at night",
+        "Jesus speaks of a new birth",
+        "Nicodemus asks how this can be",
+        "Jesus speaks of the wind"
+      ],
+      "explain": "Nobody can give birth to themselves, and this is just the point."
+    }
+  ],
+  "reflection": "What in you needs a new beginning and not only an improvement?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches understand the words about water and Spirit in different ways, for example with regard to baptism. The lesson does not decide this."
+  }
+}

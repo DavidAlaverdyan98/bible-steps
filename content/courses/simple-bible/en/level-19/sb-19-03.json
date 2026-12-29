@@ -1,0 +1,93 @@
+{
+  "id": "sb-19-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 19,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Choose today\"",
+  "passageLabel": "Joshua's last call to the people",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 24,
+    "verses": "14-28"
+  },
+  "estMinutes": 3,
+  "summary": "Joshua is old and gathers all the tribes at Shechem. He asks them to choose whom they will serve, and he says that he and his house will serve the Lord. The people promise to do the same, and Joshua sets up a large stone as a witness.",
+  "exercises": [
+    {
+      "id": "sb-19-03-e21",
+      "type": "true_false",
+      "statement": "Joshua told the people that they had no choice.",
+      "answer": false,
+      "explain": "He asked them to choose for themselves and gave his own answer first."
+    },
+    {
+      "id": "sb-19-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Joshua tell them to throw away?",
+      "options": [
+        "Their food",
+        "Their foreign gods",
+        "Their tools",
+        "Their clothes"
+      ],
+      "answer": 1,
+      "explain": "They could not serve the Lord and hold on to idols."
+    },
+    {
+      "id": "sb-19-03-e23",
+      "type": "fill_gap",
+      "text": "Joshua said that he and his ___ would serve the Lord.",
+      "options": [
+        "house",
+        "army",
+        "horse"
+      ],
+      "answer": 0,
+      "explain": "He spoke for his family and not only for himself."
+    },
+    {
+      "id": "sb-19-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joshua",
+          "right": "Asked them to choose"
+        },
+        {
+          "left": "The people",
+          "right": "Promised to serve the Lord"
+        },
+        {
+          "left": "The stone",
+          "right": "Was a witness"
+        },
+        {
+          "left": "Shechem",
+          "right": "The meeting place"
+        }
+      ],
+      "explain": "Another stone helped the people to remember, as at the Jordan."
+    },
+    {
+      "id": "sb-19-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joshua calls the people to choose",
+        "The people answer",
+        "Joshua writes down the words",
+        "He sets up a stone"
+      ],
+      "explain": "A promise is easier to keep when it is remembered."
+    }
+  ],
+  "reflection": "What do you choose for yourself and your home today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-11-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 11,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The wise men follow a star",
+  "passageLabel": "The wise men in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 2,
+    "verses": "1-12"
+  },
+  "estMinutes": 3,
+  "summary": "Wise men from the east follow a star to find the newborn king. King Herod is troubled and pretends that he wants to worship the child too. The wise men find Jesus with Mary, give him gifts and go home by another road.",
+  "exercises": [
+    {
+      "id": "sb-11-04-e21",
+      "type": "true_false",
+      "statement": "The wise men did not go back to Herod.",
+      "answer": true,
+      "explain": "They were warned in a dream, and so they took another road."
+    },
+    {
+      "id": "sb-11-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Which gifts did the wise men bring?",
+      "options": [
+        "Sheep, wool and milk",
+        "Bread, fish and wine",
+        "Gold, frankincense and myrrh",
+        "Silver, silk and salt"
+      ],
+      "answer": 2,
+      "explain": "These were costly gifts, fit for a king."
+    },
+    {
+      "id": "sb-11-04-e23",
+      "type": "fill_gap",
+      "text": "The star led the wise men to the town of ___.",
+      "options": [
+        "Nazareth",
+        "Bethlehem",
+        "Jericho"
+      ],
+      "answer": 1,
+      "explain": "The prophets had written that a ruler would come from this small town."
+    },
+    {
+      "id": "sb-11-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The wise men",
+          "right": "Came from the east"
+        },
+        {
+          "left": "Herod",
+          "right": "Was afraid for his power"
+        },
+        {
+          "left": "The star",
+          "right": "Showed the way"
+        },
+        {
+          "left": "The scribes",
+          "right": "Knew the prophet's words"
+        }
+      ],
+      "explain": "People from far away came to worship, while the king close by felt threatened."
+    },
+    {
+      "id": "sb-11-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The wise men see the star",
+        "They ask in Jerusalem",
+        "They find the child",
+        "They return by another road"
+      ],
+      "explain": "Pharaoh had once feared Hebrew babies, and now Herod feared one child."
+    }
+  ],
+  "reflection": "What gift would you like to bring to Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

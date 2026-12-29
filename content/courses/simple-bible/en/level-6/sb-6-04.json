@@ -1,0 +1,93 @@
+{
+  "id": "sb-6-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 6,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Joseph trusts too",
+  "passageLabel": "The angel speaks to Joseph in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 1,
+    "verses": "18-25"
+  },
+  "estMinutes": 3,
+  "summary": "Joseph learns that Mary is expecting a child, and he plans to end the engagement quietly. In a dream an angel tells him not to be afraid, because the child is from the Holy Spirit. Joseph wakes up and does what the angel said.",
+  "exercises": [
+    {
+      "id": "sb-6-04-e21",
+      "type": "true_false",
+      "statement": "Joseph did not want to shame Mary in public.",
+      "answer": true,
+      "explain": "Matthew calls him a just man. He wanted to act kindly even when he was hurt."
+    },
+    {
+      "id": "sb-6-04-e22",
+      "type": "multiple_choice",
+      "prompt": "How did God speak to Joseph?",
+      "options": [
+        "Through a storm",
+        "Through a letter",
+        "Through a king",
+        "Through an angel in a dream"
+      ],
+      "answer": 3,
+      "explain": "Dreams are important again and again in the story of Jesus' birth."
+    },
+    {
+      "id": "sb-6-04-e23",
+      "type": "fill_gap",
+      "text": "Another name for the child is Immanuel, which means \"God is ___ us\".",
+      "options": [
+        "behind",
+        "above",
+        "with"
+      ],
+      "answer": 2,
+      "explain": "This name tells what the birth of Jesus means: God has come near."
+    },
+    {
+      "id": "sb-6-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joseph",
+          "right": "A just man from David's family"
+        },
+        {
+          "left": "Mary",
+          "right": "Was engaged to Joseph"
+        },
+        {
+          "left": "The angel",
+          "right": "Said: do not be afraid"
+        },
+        {
+          "left": "Jesus",
+          "right": "Would save his people from their sins"
+        }
+      ],
+      "explain": "The angel explained the name Jesus by what the child would do."
+    },
+    {
+      "id": "sb-6-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph hears about the child",
+        "He plans to leave quietly",
+        "An angel speaks in a dream",
+        "Joseph takes Mary as his wife"
+      ],
+      "explain": "Mary trusted, and now Joseph trusted as well."
+    }
+  ],
+  "reflection": "How can you be kind when you feel hurt?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

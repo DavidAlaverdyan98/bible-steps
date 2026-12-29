@@ -1,0 +1,93 @@
+{
+  "id": "sb-33-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 33,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Jesus touches the sick man",
+  "passageLabel": "Jesus heals a man with leprosy in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 1,
+    "verses": "40-45"
+  },
+  "estMinutes": 3,
+  "summary": "A man with a skin disease kneels before Jesus and says: if you are willing, you can make me clean. People keep away from such sick men, but Jesus reaches out and touches him. At once the man is healed.",
+  "exercises": [
+    {
+      "id": "sb-33-04-e21",
+      "type": "true_false",
+      "statement": "Jesus touched the man before he was healed.",
+      "answer": true,
+      "explain": "Others were afraid to touch him. Jesus gave him closeness as well as health."
+    },
+    {
+      "id": "sb-33-04-e22",
+      "type": "multiple_choice",
+      "prompt": "To whom did Jesus send the man afterwards?",
+      "options": [
+        "To the priest",
+        "To the market",
+        "To the king",
+        "To the soldiers"
+      ],
+      "answer": 0,
+      "explain": "The priest could confirm that he was healthy and could live among people again."
+    },
+    {
+      "id": "sb-33-04-e23",
+      "type": "fill_gap",
+      "text": "Jesus said: I am ___. Be clean!",
+      "options": [
+        "tired",
+        "willing",
+        "busy"
+      ],
+      "answer": 1,
+      "explain": "The man was sure of his power but not of his will, and Jesus answered exactly this."
+    },
+    {
+      "id": "sb-33-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The sick man",
+          "right": "Knelt down"
+        },
+        {
+          "left": "Jesus",
+          "right": "Was moved with pity"
+        },
+        {
+          "left": "The disease",
+          "right": "Kept people away from him"
+        },
+        {
+          "left": "The news",
+          "right": "Spread everywhere"
+        }
+      ],
+      "explain": "The man could not keep silent about what had happened."
+    },
+    {
+      "id": "sb-33-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The man kneels before Jesus",
+        "Jesus touches him",
+        "The disease leaves him",
+        "He tells everyone"
+      ],
+      "explain": "Naaman was healed by obeying a word, and this man by a word and a touch."
+    }
+  ],
+  "reflection": "Who around you is waiting for someone to come close?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

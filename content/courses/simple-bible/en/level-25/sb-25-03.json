@@ -1,0 +1,93 @@
+{
+  "id": "sb-25-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 25,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A sling and five stones",
+  "passageLabel": "David and Goliath in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 17,
+    "verses": "32-50"
+  },
+  "estMinutes": 3,
+  "summary": "David tells Saul that God, who saved him from the lion and the bear, will help him now. Saul's armour is too heavy, so David takes only his staff, his sling and five smooth stones. He trusts in the name of the Lord, and with one stone the giant falls.",
+  "exercises": [
+    {
+      "id": "sb-25-03-e21",
+      "type": "true_false",
+      "statement": "David fought in King Saul's armour.",
+      "answer": false,
+      "explain": "He tried it on but took it off, because he was not used to it."
+    },
+    {
+      "id": "sb-25-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Where did David find his stones?",
+      "options": [
+        "In Saul's tent",
+        "On a mountain",
+        "In a stream",
+        "On the road"
+      ],
+      "answer": 2,
+      "explain": "He chose five smooth stones and put them in his shepherd's bag."
+    },
+    {
+      "id": "sb-25-03-e23",
+      "type": "fill_gap",
+      "text": "David said that he was coming in the ___ of the Lord.",
+      "options": [
+        "house",
+        "name",
+        "boat"
+      ],
+      "answer": 1,
+      "explain": "He did not trust in the sling itself but in God."
+    },
+    {
+      "id": "sb-25-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Goliath",
+          "right": "Came with sword and spear"
+        },
+        {
+          "left": "David",
+          "right": "Came with a sling"
+        },
+        {
+          "left": "The lion and the bear",
+          "right": "David had fought them as a shepherd"
+        },
+        {
+          "left": "Saul",
+          "right": "Offered his armour"
+        }
+      ],
+      "explain": "What David had learned with his sheep now helped a whole people."
+    },
+    {
+      "id": "sb-25-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David speaks with Saul",
+        "He tries on the armour",
+        "He chooses five stones",
+        "The giant falls"
+      ],
+      "explain": "Long before that day David had learned to trust God in small things."
+    }
+  ],
+  "reflection": "What has God already helped you through?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

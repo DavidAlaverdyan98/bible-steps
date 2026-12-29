@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import type { KeyValue } from '@/data/keyValue';
+import { isOldExerciseId, retireLessonIds } from '@/domain/retiredLessons.ts';
 import { mergeReview, type ReviewDelta, type ReviewQueue } from '@/domain/review.ts';
 import { deviceKeyValue, jsonStorage } from '@/data/storage';
 import { log } from '@/lib/log';
@@ -34,7 +35,7 @@ export type Server = ServerData & {
   resetAll: () => void;
 };
 
-export const SERVER_VERSION = 1;
+export const SERVER_VERSION = 2;
 const EMPTY: ServerData = { snapshot: null, lastSyncAt: null, review: null };
 
 const ServerDataSchema = z.object({
@@ -43,6 +44,31 @@ const ServerDataSchema = z.object({
   /** Missing in data saved before Step 3. */
   review: ReviewQueueSchema.nullable().default(null),
 });
+
+/**
+ * Version 1 was saved before the 50 old lessons were replaced (D94): their completions move to the
+ * retired ID and their Practice items go, once. Data that fails the check is left to `mergeServer`.
+ */
+export function migrateServer(saved: unknown, version: number): unknown {
+  if (version >= SERVER_VERSION) return saved;
+  const parsed = ServerDataSchema.safeParse(saved);
+  if (!parsed.success) return saved;
+  const { snapshot, review } = parsed.data;
+  return {
+    ...parsed.data,
+    snapshot: snapshot && {
+      ...snapshot,
+      courses: snapshot.courses.map((c) => ({
+        ...c,
+        completedLessonIds: retireLessonIds(c.completedLessonIds),
+      })),
+    },
+    review: review && {
+      ...review,
+      items: review.items.filter((i) => !isOldExerciseId(i.exerciseId)),
+    },
+  };
+}
 
 /** D43: a saved snapshot that fails the check is dropped; the next sync brings a new one. */
 export function mergeServer(saved: unknown, current: Server): Server {
@@ -84,6 +110,7 @@ export function createServerStore(kv: KeyValue) {
           },
         },
         partialize: ({ snapshot, lastSyncAt, review }) => ({ snapshot, lastSyncAt, review }),
+        migrate: (saved, version) => migrateServer(saved, version) as ServerData,
         merge: mergeServer,
       },
     ),

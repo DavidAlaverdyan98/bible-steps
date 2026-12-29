@@ -1,0 +1,93 @@
+{
+  "id": "sb-35-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 35,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Here I am, send me\"",
+  "passageLabel": "Isaiah's vision in the temple",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 6,
+    "verses": "1-8"
+  },
+  "estMinutes": 3,
+  "summary": "Isaiah sees the Lord on a high throne, and winged beings call out: holy, holy, holy. Isaiah feels lost because of his unclean lips. A burning coal touches his mouth, his guilt is taken away, and he says: here I am, send me.",
+  "exercises": [
+    {
+      "id": "sb-35-01-e21",
+      "type": "true_false",
+      "statement": "Isaiah offered to go before he knew all the details.",
+      "answer": true,
+      "explain": "He had just been forgiven, and he answered gladly."
+    },
+    {
+      "id": "sb-35-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What touched Isaiah's lips?",
+      "options": [
+        "Honey",
+        "A feather",
+        "A burning coal",
+        "Cold water"
+      ],
+      "answer": 2,
+      "explain": "It came from the altar and was a sign that his guilt was gone."
+    },
+    {
+      "id": "sb-35-01-e23",
+      "type": "fill_gap",
+      "text": "The winged beings called out: ___, holy, holy is the Lord.",
+      "options": [
+        "holy",
+        "quiet",
+        "great"
+      ],
+      "answer": 0,
+      "explain": "The word is repeated three times to show how different God is from everything else."
+    },
+    {
+      "id": "sb-35-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The throne",
+          "right": "Was high and lifted up"
+        },
+        {
+          "left": "The seraphim",
+          "right": "Had six wings"
+        },
+        {
+          "left": "Isaiah",
+          "right": "Said: I am lost"
+        },
+        {
+          "left": "The coal",
+          "right": "Came from the altar"
+        }
+      ],
+      "explain": "Seeing God helped Isaiah to see himself."
+    },
+    {
+      "id": "sb-35-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaiah sees the Lord",
+        "He admits his guilt",
+        "The coal touches his lips",
+        "He says: send me"
+      ],
+      "explain": "First cleansing and then the task."
+    }
+  ],
+  "reflection": "What would you answer if God asked: whom shall I send?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

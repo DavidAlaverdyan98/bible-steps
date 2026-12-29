@@ -1,0 +1,93 @@
+{
+  "id": "db-18-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 18,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The kings of the earth rage",
+  "passageLabel": "A psalm about God's anointed king",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 2,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "The rulers of the earth plan to throw off God's rule, and the one enthroned in heaven laughs at their noise. He has set his king on Zion and says to him: you are my son. The psalm ends not with a threat but with an invitation: happy are all who take refuge in him.",
+  "exercises": [
+    {
+      "id": "db-18-03-e21",
+      "type": "true_false",
+      "statement": "God trembles when the powerful of the earth unite against him.",
+      "answer": false,
+      "explain": "He laughs, because their power is small compared with his."
+    },
+    {
+      "id": "db-18-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the word Messiah mean?",
+      "options": [
+        "The hidden one",
+        "The builder",
+        "The strong one",
+        "The anointed one"
+      ],
+      "answer": 3,
+      "explain": "Kings were anointed with oil, and the psalm speaks of such an anointed one."
+    },
+    {
+      "id": "db-18-03-e23",
+      "type": "fill_gap",
+      "text": "You are my ___; today I have become your father.",
+      "options": [
+        "friend",
+        "son",
+        "servant"
+      ],
+      "answer": 1,
+      "explain": "The psalm takes up the promise given to David."
+    },
+    {
+      "id": "db-18-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The nations",
+          "right": "Rage in vain"
+        },
+        {
+          "left": "The one enthroned in heaven",
+          "right": "Laughs"
+        },
+        {
+          "left": "The king on Zion",
+          "right": "God's anointed"
+        },
+        {
+          "left": "Those who take refuge",
+          "right": "Are happy"
+        }
+      ],
+      "explain": "The first Christians prayed this psalm when they were threatened."
+    },
+    {
+      "id": "db-18-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "The nations rage",
+        "God laughs in heaven",
+        "He names his king",
+        "The kings are warned and invited"
+      ],
+      "explain": "The psalm hopes for a king greater than any who sat on David's throne."
+    }
+  ],
+  "reflection": "Which loud power of our time does this psalm make smaller for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

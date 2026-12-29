@@ -1,0 +1,94 @@
+{
+  "id": "sb-6-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 6,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "God will provide",
+  "passageLabel": "Abraham and Isaac on the mountain, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 22,
+    "verses": "1-14"
+  },
+  "estMinutes": 3,
+  "summary": "God tests Abraham by asking for Isaac, the son he had promised. Abraham goes to the mountain, trusting God even when he does not understand. God stops him before Isaac is hurt and gives a ram in his place.",
+  "exercises": [
+    {
+      "id": "sb-6-01-e21",
+      "type": "true_false",
+      "statement": "God let Isaac be harmed.",
+      "answer": false,
+      "explain": "The angel called out in time, and Isaac went home with his father."
+    },
+    {
+      "id": "sb-6-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Isaac ask on the way?",
+      "options": [
+        "Who are these men?",
+        "When will we eat?",
+        "Where is the lamb?",
+        "Where is my mother?"
+      ],
+      "answer": 2,
+      "explain": "Abraham answered that God himself would provide the lamb."
+    },
+    {
+      "id": "sb-6-01-e23",
+      "type": "fill_gap",
+      "text": "Abraham saw a ___ caught in a bush by its horns.",
+      "options": [
+        "ram",
+        "lion",
+        "camel"
+      ],
+      "answer": 0,
+      "explain": "God gave the animal that was offered instead of Isaac."
+    },
+    {
+      "id": "sb-6-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abraham",
+          "right": "Trusted God"
+        },
+        {
+          "left": "Isaac",
+          "right": "Carried the wood"
+        },
+        {
+          "left": "The angel",
+          "right": "Called out to stop him"
+        },
+        {
+          "left": "The ram",
+          "right": "Took Isaac's place"
+        }
+      ],
+      "explain": "Abraham named the place \"The Lord will provide\"."
+    },
+    {
+      "id": "sb-6-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They travel for three days",
+        "Abraham builds an altar",
+        "The angel calls to him",
+        "Abraham finds the ram"
+      ],
+      "explain": "Help came at the hardest moment."
+    }
+  ],
+  "reflection": "When have you trusted God without understanding everything?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: This passage can disturb readers. Please check that the lesson makes it clear that God stopped Abraham and did not want a child to be harmed."
+  }
+}

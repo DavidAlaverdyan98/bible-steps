@@ -1,0 +1,93 @@
+{
+  "id": "sb-42-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 42,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Lazarus, come out!",
+  "passageLabel": "Jesus raises Lazarus in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 11,
+    "verses": "17-44"
+  },
+  "estMinutes": 3,
+  "summary": "Lazarus has been in the tomb for four days when Jesus comes to his sisters Martha and Mary. Jesus weeps with them. Then he has the stone taken away and calls loudly, and Lazarus comes out alive.",
+  "exercises": [
+    {
+      "id": "sb-42-01-e21",
+      "type": "true_false",
+      "statement": "Jesus wept at the tomb of his friend.",
+      "answer": true,
+      "explain": "He knew what he was going to do, and still he shared their pain."
+    },
+    {
+      "id": "sb-42-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say to Martha?",
+      "options": [
+        "It is too late",
+        "I am the resurrection and the life",
+        "Go home and rest",
+        "You should have called a doctor"
+      ],
+      "answer": 1,
+      "explain": "He spoke of life before she had seen anything."
+    },
+    {
+      "id": "sb-42-01-e23",
+      "type": "fill_gap",
+      "text": "Lazarus had been in the tomb for ___ days.",
+      "options": [
+        "two",
+        "four",
+        "ten"
+      ],
+      "answer": 1,
+      "explain": "No one had any hope left."
+    },
+    {
+      "id": "sb-42-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Martha",
+          "right": "Went out to meet Jesus"
+        },
+        {
+          "left": "Mary",
+          "right": "Fell at his feet weeping"
+        },
+        {
+          "left": "The stone",
+          "right": "Had to be taken away"
+        },
+        {
+          "left": "Lazarus",
+          "right": "Came out wrapped in cloths"
+        }
+      ],
+      "explain": "Jesus stands with us in sorrow, and he is stronger than death."
+    },
+    {
+      "id": "sb-42-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Martha meets Jesus",
+        "Jesus weeps",
+        "The stone is taken away",
+        "Lazarus comes out"
+      ],
+      "explain": "One word from Jesus reached where no one else could."
+    }
+  ],
+  "reflection": "With what sorrow would you go to Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

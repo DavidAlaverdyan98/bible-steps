@@ -1,0 +1,93 @@
+{
+  "id": "sb-9-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 9,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Sold by his brothers",
+  "passageLabel": "Joseph is sold, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 37,
+    "verses": "12-36"
+  },
+  "estMinutes": 3,
+  "summary": "Jacob sends Joseph to see how his brothers are doing. They throw him into an empty pit and sell him to traders going to Egypt. Then they dip his coat in blood and let their father believe that he is dead.",
+  "exercises": [
+    {
+      "id": "sb-9-02-e21",
+      "type": "true_false",
+      "statement": "All the brothers told Jacob the truth when they came home.",
+      "answer": false,
+      "explain": "They showed him the coat with blood on it and hid what they had done."
+    },
+    {
+      "id": "sb-9-02-e22",
+      "type": "multiple_choice",
+      "prompt": "For how much was Joseph sold?",
+      "options": [
+        "One gold ring",
+        "A hundred sheep",
+        "Twenty pieces of silver",
+        "A camel"
+      ],
+      "answer": 2,
+      "explain": "Traders bought him and took him to Egypt."
+    },
+    {
+      "id": "sb-9-02-e23",
+      "type": "fill_gap",
+      "text": "Reuben wanted to ___ Joseph secretly.",
+      "options": [
+        "hurt",
+        "save",
+        "sell"
+      ],
+      "answer": 1,
+      "explain": "He asked the others not to kill him and planned to bring him back to his father."
+    },
+    {
+      "id": "sb-9-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Reuben",
+          "right": "Hoped to rescue Joseph"
+        },
+        {
+          "left": "Judah",
+          "right": "Suggested selling him"
+        },
+        {
+          "left": "The traders",
+          "right": "Took him to Egypt"
+        },
+        {
+          "left": "Jacob",
+          "right": "Wept for many days"
+        }
+      ],
+      "explain": "Each choice made Joseph's road darker, but it was not the end."
+    },
+    {
+      "id": "sb-9-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph finds his brothers",
+        "They throw him into a pit",
+        "They sell him",
+        "Jacob sees the coat"
+      ],
+      "explain": "Jacob had once deceived his own father with clothes, and now a coat deceived him."
+    }
+  ],
+  "reflection": "How can you help when a group turns against one person?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

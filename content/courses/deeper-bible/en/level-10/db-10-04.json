@@ -1,0 +1,94 @@
+{
+  "id": "db-10-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 10,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Living stones",
+  "passageLabel": "Peter writes about God's people",
+  "passageRef": {
+    "book": "1PE",
+    "chapter": 2,
+    "verses": "4-10"
+  },
+  "estMinutes": 4,
+  "summary": "Peter takes the words of Sinai and speaks them to Christians from many nations: a royal priesthood, a holy nation, God's own people. Christ is the living stone that people rejected and God chose. They are living stones too, built together into one house.",
+  "exercises": [
+    {
+      "id": "db-10-04-e21",
+      "type": "true_false",
+      "statement": "Peter calls believers what God had called Israel at Sinai.",
+      "answer": true,
+      "explain": "Once they were not a people, and now they are God's people."
+    },
+    {
+      "id": "db-10-04-e22",
+      "type": "multiple_choice",
+      "prompt": "For what purpose are they chosen, according to Peter?",
+      "options": [
+        "To become famous",
+        "To proclaim God's great deeds",
+        "To judge the world",
+        "To live in hiding"
+      ],
+      "answer": 1,
+      "explain": "Like Israel, they are chosen in order to serve others."
+    },
+    {
+      "id": "db-10-04-e23",
+      "type": "fill_gap",
+      "text": "Out of darkness into his marvellous ___.",
+      "options": [
+        "light",
+        "house",
+        "garden"
+      ],
+      "answer": 0,
+      "explain": "Light was also God's first word in creation."
+    },
+    {
+      "id": "db-10-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The living stone",
+          "right": "Christ"
+        },
+        {
+          "left": "Living stones",
+          "right": "The believers"
+        },
+        {
+          "left": "The spiritual house",
+          "right": "Built together"
+        },
+        {
+          "left": "The holy priesthood",
+          "right": "Offers its life to God"
+        }
+      ],
+      "explain": "A single stone is not yet a house."
+    },
+    {
+      "id": "db-10-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Come to the living stone",
+        "You are built into a house",
+        "You are a chosen people",
+        "You have received mercy"
+      ],
+      "explain": "Peter, whose name means rock, knew something about stones."
+    }
+  ],
+  "reflection": "Beside whom has God set you like a stone in a wall?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Christians describe the relation between Israel and the church in different ways. The lesson does not say that God has rejected Israel."
+  }
+}

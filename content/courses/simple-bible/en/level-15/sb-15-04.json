@@ -1,0 +1,93 @@
+{
+  "id": "sb-15-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 15,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The greatest commandment",
+  "passageLabel": "The question about the greatest commandment in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 22,
+    "verses": "34-40"
+  },
+  "estMinutes": 3,
+  "summary": "A teacher of the law asks Jesus which commandment is the greatest. Jesus answers: love God with all your heart, soul and mind. The second is like it: love your neighbour as yourself.",
+  "exercises": [
+    {
+      "id": "sb-15-04-e21",
+      "type": "true_false",
+      "statement": "Jesus joined love for God with love for people.",
+      "answer": true,
+      "explain": "He was asked for one commandment, and he gave two that belong together."
+    },
+    {
+      "id": "sb-15-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Who asked Jesus the question?",
+      "options": [
+        "A Roman soldier",
+        "A teacher of the law",
+        "A child",
+        "A fisherman"
+      ],
+      "answer": 1,
+      "explain": "He wanted to test Jesus, but the answer became a treasure for everyone."
+    },
+    {
+      "id": "sb-15-04-e23",
+      "type": "fill_gap",
+      "text": "Love your neighbour as ___.",
+      "options": [
+        "a guest",
+        "yourself",
+        "a king"
+      ],
+      "answer": 1,
+      "explain": "We know what we ourselves need, and so we can understand what others need."
+    },
+    {
+      "id": "sb-15-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The first commandment",
+          "right": "Love God"
+        },
+        {
+          "left": "The second commandment",
+          "right": "Love your neighbour"
+        },
+        {
+          "left": "The law and the prophets",
+          "right": "Depend on these two"
+        },
+        {
+          "left": "Heart, soul and mind",
+          "right": "The whole person"
+        }
+      ],
+      "explain": "All the good rules grow from love."
+    },
+    {
+      "id": "sb-15-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Pharisees gather",
+        "One of them asks a question",
+        "Jesus speaks of love for God",
+        "Jesus speaks of love for the neighbour"
+      ],
+      "explain": "The Ten Commandments follow the same path, from God to neighbour."
+    }
+  ],
+  "reflection": "How can you show love to one person today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

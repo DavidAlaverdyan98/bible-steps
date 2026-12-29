@@ -1,0 +1,93 @@
+{
+  "id": "sb-36-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 36,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Reading on the road",
+  "passageLabel": "Philip and the Ethiopian official in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 8,
+    "verses": "26-40"
+  },
+  "estMinutes": 3,
+  "summary": "An important official from Ethiopia is travelling home in his chariot and reading the prophet Isaiah. Philip runs up and asks if he understands. Philip explains the good news about Jesus, and the man asks to be baptised by the roadside.",
+  "exercises": [
+    {
+      "id": "sb-36-05-e21",
+      "type": "true_false",
+      "statement": "The official said that he needed someone to explain the text.",
+      "answer": true,
+      "explain": "It is no shame to ask for help when we read the Bible."
+    },
+    {
+      "id": "sb-36-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Which book was the man reading?",
+      "options": [
+        "Genesis",
+        "Isaiah",
+        "Jonah",
+        "Ruth"
+      ],
+      "answer": 1,
+      "explain": "He was reading about someone who was led like a sheep and did not open his mouth."
+    },
+    {
+      "id": "sb-36-05-e23",
+      "type": "fill_gap",
+      "text": "After his baptism the man went on his way full of ___.",
+      "options": [
+        "anger",
+        "fear",
+        "joy"
+      ],
+      "answer": 2,
+      "explain": "Philip was gone, but the good news travelled on with him."
+    },
+    {
+      "id": "sb-36-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The angel",
+          "right": "Sent Philip to the road"
+        },
+        {
+          "left": "Philip",
+          "right": "Explained the Scripture"
+        },
+        {
+          "left": "The official",
+          "right": "Served the queen of Ethiopia"
+        },
+        {
+          "left": "The water",
+          "right": "Where he was baptised"
+        }
+      ],
+      "explain": "God's word reached another land through one reader."
+    },
+    {
+      "id": "sb-36-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Philip hears him reading",
+        "He sits beside him in the chariot",
+        "He tells him about Jesus",
+        "The man is baptised"
+      ],
+      "explain": "First came the word, then understanding, and then joy."
+    }
+  ],
+  "reflection": "With whom could you read and talk about the Bible?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

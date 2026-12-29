@@ -1,0 +1,93 @@
+{
+  "id": "sb-30-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 30,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Longing for God's house",
+  "passageLabel": "A psalm of travellers on the way to the temple",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 84,
+    "verses": "1-12"
+  },
+  "estMinutes": 3,
+  "summary": "A singer longs for the house of God with his whole heart. Even the sparrow finds a home there. He says that people who walk towards God grow stronger on the way and that one day in God's house is better than a thousand elsewhere.",
+  "exercises": [
+    {
+      "id": "sb-30-03-e21",
+      "type": "true_false",
+      "statement": "The singer would rather live in rich tents than stand at God's door.",
+      "answer": false,
+      "explain": "He says the opposite: just to stand at the door of God's house is better."
+    },
+    {
+      "id": "sb-30-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Which bird finds a nest near the altar?",
+      "options": [
+        "The swallow",
+        "The eagle",
+        "The raven",
+        "The owl"
+      ],
+      "answer": 0,
+      "explain": "If small birds are welcome there, then so are people."
+    },
+    {
+      "id": "sb-30-03-e23",
+      "type": "fill_gap",
+      "text": "The Lord God is a sun and a ___.",
+      "options": [
+        "mountain",
+        "shield",
+        "river"
+      ],
+      "answer": 1,
+      "explain": "The sun gives light, and the shield protects."
+    },
+    {
+      "id": "sb-30-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "One day with God",
+          "right": "Better than a thousand elsewhere"
+        },
+        {
+          "left": "The sparrow",
+          "right": "Finds a home"
+        },
+        {
+          "left": "The dry valley",
+          "right": "Becomes a place of springs"
+        },
+        {
+          "left": "The travellers",
+          "right": "Grow stronger on the way"
+        }
+      ],
+      "explain": "The psalm turns a hard road into a song."
+    },
+    {
+      "id": "sb-30-03-e25",
+      "type": "order_events",
+      "prompt": "Put the pictures in the order of the psalm.",
+      "items": [
+        "The heart longs for God's house",
+        "The birds find a nest",
+        "The travellers pass through the valley",
+        "God is called a sun and shield"
+      ],
+      "explain": "The song begins with longing and ends with trust."
+    }
+  ],
+  "reflection": "What gives you strength on a long road?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

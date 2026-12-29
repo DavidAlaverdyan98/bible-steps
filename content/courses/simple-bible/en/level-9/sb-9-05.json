@@ -1,0 +1,93 @@
+{
+  "id": "sb-9-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 9,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Songs at midnight",
+  "passageLabel": "Paul and Silas in prison, in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 16,
+    "verses": "16-34"
+  },
+  "estMinutes": 3,
+  "summary": "Paul and Silas are beaten and put in prison in Philippi. At midnight they pray and sing to God, and an earthquake opens the doors. They do not run away, and the jailer and his family come to believe in Jesus.",
+  "exercises": [
+    {
+      "id": "sb-9-05-e21",
+      "type": "true_false",
+      "statement": "Paul and Silas ran away when the doors opened.",
+      "answer": false,
+      "explain": "They stayed, and because of this the jailer's life was saved."
+    },
+    {
+      "id": "sb-9-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What were Paul and Silas doing at midnight?",
+      "options": [
+        "Digging a tunnel",
+        "Quarrelling",
+        "Praying and singing",
+        "Sleeping"
+      ],
+      "answer": 2,
+      "explain": "Like Joseph, they trusted that God was with them in prison."
+    },
+    {
+      "id": "sb-9-05-e23",
+      "type": "fill_gap",
+      "text": "The jailer asked what he must do to be ___.",
+      "options": [
+        "saved",
+        "rich",
+        "free"
+      ],
+      "answer": 0,
+      "explain": "They told him to believe in the Lord Jesus."
+    },
+    {
+      "id": "sb-9-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Paul and Silas",
+          "right": "Sang in prison"
+        },
+        {
+          "left": "The prisoners",
+          "right": "Listened to them"
+        },
+        {
+          "left": "The earthquake",
+          "right": "Opened the doors"
+        },
+        {
+          "left": "The jailer",
+          "right": "Washed their wounds"
+        }
+      ],
+      "explain": "The man who had locked them up now cared for them."
+    },
+    {
+      "id": "sb-9-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul and Silas are put in prison",
+        "They sing at midnight",
+        "The earth shakes",
+        "The jailer and his family are baptised"
+      ],
+      "explain": "A dark night ended with a meal and joy."
+    }
+  ],
+  "reflection": "What helps you to hope when the night is long?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

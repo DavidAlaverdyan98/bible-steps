@@ -14,30 +14,551 @@
     {
       "level": 1,
       "title": {
-        "hy": "Հիսուսի կյանքը",
-        "en": "The life of Jesus"
+        "hy": "Աստված ստեղծում է աշխարհը",
+        "en": "God makes the world"
+      },
+      "about": {
+        "hy": "Առաջին լույսից մինչև Խոսքը, որն ապրեց մեր մեջ։",
+        "en": "From the first light to the Word who came to live with us."
       }
     },
     {
       "level": 2,
       "title": {
-        "hy": "Հիսուսն ուսուցանում և բժշկում է",
-        "en": "Jesus teaches and heals"
+        "hy": "Առաջին սխալ ընտրությունը",
+        "en": "The first wrong choice"
       },
       "about": {
-        "hy": "Հիսուսի բժշկություններն ու հրաշքները, Նրա պատմած առակները և մարդիկ, որոնց Նա հանդիպեց։",
-        "en": "Healings, miracles, stories Jesus told and people he met."
+        "hy": "Մարդիկ սխալ ընտրություն են անում, բայց Աստված փնտրում է նրանց։",
+        "en": "People choose wrongly, and God still looks for them."
       }
     },
     {
       "level": 3,
       "title": {
-        "hy": "Սկզբում",
-        "en": "In the beginning"
+        "hy": "Նոյն ու ջրհեղեղը",
+        "en": "Noah and the flood"
       },
       "about": {
-        "hy": "Ինչպես Աստված ստեղծեց աշխարհը և ինչպես սկսվեց Իր ժողովրդի պատմությունը։",
-        "en": "How God made the world, and how the story of his people began."
+        "hy": "Տապան, ծիածան և ամուր կանգնած տուն։",
+        "en": "An ark, a rainbow and a house that stands firm."
+      }
+    },
+    {
+      "level": 4,
+      "title": {
+        "hy": "Աստված կանչում է, մարդիկ գնում են",
+        "en": "God calls, people follow"
+      },
+      "about": {
+        "hy": "Աբրամը թողնում է տունը, ձկնորսները՝ ցանցերը։",
+        "en": "Abram leaves home, and fishermen leave their nets."
+      }
+    },
+    {
+      "level": 5,
+      "title": {
+        "hy": "Խոստացված զավակը",
+        "en": "A promised child"
+      },
+      "about": {
+        "hy": "Աբրահամն ու Զաքարիան զավակի են սպասում և տեսնում, որ Աստված պահում է խոսքը։",
+        "en": "Abraham and Zechariah wait for a child and see God keep his word."
+      }
+    },
+    {
+      "level": 6,
+      "title": {
+        "hy": "Վստահել Աստծուն",
+        "en": "Trusting God"
+      },
+      "about": {
+        "hy": "Աբրահամը, Մարիամն ու Հովսեփը սովորում են վստահել Աստծուն։",
+        "en": "Abraham, Mary and Joseph learn to trust God."
+      }
+    },
+    {
+      "level": 7,
+      "title": {
+        "hy": "Եղբայրներ և քույրեր",
+        "en": "Brothers and sisters"
+      },
+      "about": {
+        "hy": "Պատմություններ ընտանիքի, վեճերի և Աստծո մոտ լինելու մասին։",
+        "en": "Stories of families, quarrels and God's nearness."
+      }
+    },
+    {
+      "level": 8,
+      "title": {
+        "hy": "Վերադարձ տուն",
+        "en": "Coming home"
+      },
+      "about": {
+        "hy": "Հակոբն ու կորած որդին գտնում են տան ճանապարհը։",
+        "en": "Jacob and a lost son find the way home."
+      }
+    },
+    {
+      "level": 9,
+      "title": {
+        "hy": "Աստված մեզ հետ է դժվար օրերին",
+        "en": "God is with us in hard times"
+      },
+      "about": {
+        "hy": "Հովսեփը Եգիպտոսում և Պողոսը բանտում մենակ չեն։",
+        "en": "Joseph in Egypt and Paul in prison are not alone."
+      }
+    },
+    {
+      "level": 10,
+      "title": {
+        "hy": "Սովորում ենք ներել",
+        "en": "Learning to forgive"
+      },
+      "about": {
+        "hy": "Հովսեփը ներում է եղբայրներին, իսկ Հիսուսը սովորեցնում է ներել։",
+        "en": "Joseph forgives his brothers, and Jesus teaches us to forgive."
+      }
+    },
+    {
+      "level": 11,
+      "title": {
+        "hy": "Փրկված մանուկը",
+        "en": "A child is saved"
+      },
+      "about": {
+        "hy": "Աստված պահպանում է փոքրիկ Մովսեսին և մանուկ Հիսուսին։",
+        "en": "God protects little Moses and little Jesus."
+      }
+    },
+    {
+      "level": 12,
+      "title": {
+        "hy": "«Ես ուղարկում եմ քեզ»",
+        "en": "\"I am sending you\""
+      },
+      "about": {
+        "hy": "Աստված ուղարկում է Մովսեսին, իսկ Հիսուսը կանչում է աշակերտներին։",
+        "en": "God sends Moses, and Jesus calls his disciples."
+      }
+    },
+    {
+      "level": 13,
+      "title": {
+        "hy": "Աստված ազատում է",
+        "en": "God rescues"
+      },
+      "about": {
+        "hy": "Ելքը Եգիպտոսից և խաղաղությունը փոթորկից հետո։",
+        "en": "The way out of Egypt and the calm after the storm."
+      }
+    },
+    {
+      "level": 14,
+      "title": {
+        "hy": "Հաց և ջուր",
+        "en": "Bread and water"
+      },
+      "about": {
+        "hy": "Աստված կերակրում է ժողովրդին անապատում, իսկ Հիսուսը կենդանի ջուր է տալիս։",
+        "en": "God feeds his people in the desert, and Jesus gives living water."
+      }
+    },
+    {
+      "level": 15,
+      "title": {
+        "hy": "Աստված բարի ճանապարհ է ցույց տալիս",
+        "en": "God shows a good way"
+      },
+      "about": {
+        "hy": "Պատվիրանները և սերը, որը լրացնում է դրանք։",
+        "en": "The commandments and the love that fulfils them."
+      }
+    },
+    {
+      "level": 16,
+      "title": {
+        "hy": "Տուն Աստծո համար",
+        "en": "A house for God"
+      },
+      "about": {
+        "hy": "Անապատի վրանից մինչև Երուսաղեմի տաճարը։",
+        "en": "From the tent in the desert to the temple in Jerusalem."
+      }
+    },
+    {
+      "level": 17,
+      "title": {
+        "hy": "Մի՛ վախեցեք, նայե՛ք Աստծուն",
+        "en": "Do not be afraid, look to God"
+      },
+      "about": {
+        "hy": "Երբ վախը մեծ է, օգնում է Աստծուն նայելը։",
+        "en": "When fear is great, it helps to look to God."
+      }
+    },
+    {
+      "level": 18,
+      "title": {
+        "hy": "Հորդանան գետի մոտ",
+        "en": "At the river Jordan"
+      },
+      "about": {
+        "hy": "Հեսուն անցնում է գետը, իսկ Հիսուսը մկրտվում է այնտեղ։",
+        "en": "Joshua crosses the river, and Jesus is baptised in it."
+      }
+    },
+    {
+      "level": 19,
+      "title": {
+        "hy": "Հորդանանից Երիքով",
+        "en": "From the Jordan to Jericho"
+      },
+      "about": {
+        "hy": "Ընկնող պարիսպներ, հստակ ընտրություն և երկու երախտապարտ մարդ։",
+        "en": "Falling walls, a clear choice and two grateful men."
+      }
+    },
+    {
+      "level": 20,
+      "title": {
+        "hy": "Փոքր՝ մարդկանց աչքում",
+        "en": "Small in people's eyes"
+      },
+      "about": {
+        "hy": "Աստված մեծ գործեր է անում քիչ մարդկանցով և փոքր սկիզբներով։",
+        "en": "God does great things with few people and small beginnings."
+      }
+    },
+    {
+      "level": 21,
+      "title": {
+        "hy": "Իսկական ուժը",
+        "en": "True strength"
+      },
+      "about": {
+        "hy": "Սամսոնի ուժը և այն ուժը, որ գալիս է Աստծուց։",
+        "en": "Samson's strength and the strength that comes from God."
+      }
+    },
+    {
+      "level": 22,
+      "title": {
+        "hy": "Բարություն օտարին",
+        "en": "Kindness to a stranger"
+      },
+      "about": {
+        "hy": "Հռութը, Բոոսը և մի սամարացի ցույց են տալիս, թե ինչ է բարությունը։",
+        "en": "Ruth, Boaz and a Samaritan show what kindness is."
+      }
+    },
+    {
+      "level": 23,
+      "title": {
+        "hy": "Աստված լսում է աղոթքը",
+        "en": "God hears prayer"
+      },
+      "about": {
+        "hy": "Աննան աղոթում է, Սամուելը լսում է, և Հիսուսն ընդունում է մանուկներին։",
+        "en": "Hannah prays, Samuel listens, and Jesus welcomes children."
+      }
+    },
+    {
+      "level": 24,
+      "title": {
+        "hy": "Ո՞վ է մեծ",
+        "en": "Who is great?"
+      },
+      "about": {
+        "hy": "Ժողովուրդը թագավոր է ուզում, իսկ Հիսուսը խոսում է ծառայելու մասին։",
+        "en": "A people wants a king, and Jesus speaks about serving."
+      }
+    },
+    {
+      "level": 25,
+      "title": {
+        "hy": "Հովիվը",
+        "en": "The shepherd"
+      },
+      "about": {
+        "hy": "Հովիվ Դավիթը և բարի հովիվ Հիսուսը։",
+        "en": "David the shepherd boy and Jesus the good shepherd."
+      }
+    },
+    {
+      "level": 26,
+      "title": {
+        "hy": "Ընկերներ և թշնամիներ",
+        "en": "Friends and enemies"
+      },
+      "about": {
+        "hy": "Դավիթն ու Հովնաթանը, Սավուղի նախանձը և սերը թշնամիների հանդեպ։",
+        "en": "David and Jonathan, Saul's envy and love for enemies."
+      }
+    },
+    {
+      "level": 27,
+      "title": {
+        "hy": "Ուրախություն և տեղ սեղանի շուրջ",
+        "en": "Joy and a place at the table"
+      },
+      "about": {
+        "hy": "Աստված իր սեղանի շուրջ տեղ է տալիս մոռացվածներին։",
+        "en": "God makes room at his table for those who are forgotten."
+      }
+    },
+    {
+      "level": 28,
+      "title": {
+        "hy": "Զղջալ Աստծո առաջ",
+        "en": "Saying sorry to God"
+      },
+      "about": {
+        "hy": "Դավիթն ընդունում է իր սխալը և ողորմություն գտնում։",
+        "en": "David admits his wrong and finds mercy."
+      }
+    },
+    {
+      "level": 29,
+      "title": {
+        "hy": "Իմաստություն և գանձ",
+        "en": "Wisdom and treasure"
+      },
+      "about": {
+        "hy": "Սողոմոնն իմաստություն է խնդրում, իսկ Հիսուսը խոսում է իսկական գանձի մասին։",
+        "en": "Solomon asks for wisdom, and Jesus speaks of true treasure."
+      }
+    },
+    {
+      "level": 30,
+      "title": {
+        "hy": "Աղոթքի տունը",
+        "en": "The house of prayer"
+      },
+      "about": {
+        "hy": "Սողոմոնը տաճար է կառուցում, իսկ Հիսուսն ուսուցանում է Աստծո տանը։",
+        "en": "Solomon builds the temple, and Jesus teaches in God's house."
+      }
+    },
+    {
+      "level": 31,
+      "title": {
+        "hy": "Աստված հոգ է տանում քաղցածի ու տխուրի մասին",
+        "en": "God cares for the hungry and the sad"
+      },
+      "about": {
+        "hy": "Եղիան և Հիսուսն օգնություն են բերում կարիքի մեջ եղած տներին։",
+        "en": "Elijah and Jesus bring help to homes in need."
+      }
+    },
+    {
+      "level": 32,
+      "title": {
+        "hy": "Լեռան վրա",
+        "en": "On the mountain"
+      },
+      "about": {
+        "hy": "Եղիան լսում է Աստծո մեղմ ձայնը, իսկ աշակերտները տեսնում են Հիսուսի փառքը։",
+        "en": "Elijah hears God's quiet voice, and disciples see the glory of Jesus."
+      }
+    },
+    {
+      "level": 33,
+      "title": {
+        "hy": "Աստծո հոգատարության նշաններ",
+        "en": "Signs of God's care"
+      },
+      "about": {
+        "hy": "Յուղը, ջուրը և բժշկությունը ցույց են տալիս, որ Աստված հոգ է տանում։",
+        "en": "Oil, water and healing show that God cares."
+      }
+    },
+    {
+      "level": 34,
+      "title": {
+        "hy": "Հովնանն ու Աստծո ողորմությունը",
+        "en": "Jonah and God's mercy"
+      },
+      "about": {
+        "hy": "Հովնանը փախչում է, բայց Աստված ավելի ողորմած է, քան նա սպասում էր։",
+        "en": "Jonah runs away, and God is kinder than he expected."
+      }
+    },
+    {
+      "level": 35,
+      "title": {
+        "hy": "Լույսին սպասելով",
+        "en": "Waiting for the light"
+      },
+      "about": {
+        "hy": "Մարգարեները լույս են խոստանում, իսկ Հովհաննեսը պատրաստում է ճանապարհը։",
+        "en": "The prophets promise a light, and John prepares the way."
+      }
+    },
+    {
+      "level": 36,
+      "title": {
+        "hy": "Լսել Աստծո խոսքը",
+        "en": "Listening to God's word"
+      },
+      "about": {
+        "hy": "Կորած գիրքը, բրուտը և սերմնացանը սովորեցնում են լսել։",
+        "en": "A lost book, a potter and a sower teach us to listen."
+      }
+    },
+    {
+      "level": 37,
+      "title": {
+        "hy": "Տնից հեռու",
+        "en": "Far from home"
+      },
+      "about": {
+        "hy": "Աստված օտար երկրում չի մոռանում իր ժողովրդին։",
+        "en": "God does not forget his people in a foreign land."
+      }
+    },
+    {
+      "level": 38,
+      "title": {
+        "hy": "Ամուր կանգնել",
+        "en": "Standing firm"
+      },
+      "about": {
+        "hy": "Դանիելը, նրա ընկերները և առաքյալները հավատարիմ են մնում։",
+        "en": "Daniel, his friends and the apostles stay faithful."
+      }
+    },
+    {
+      "level": 39,
+      "title": {
+        "hy": "Աղոթել վտանգի պահին",
+        "en": "Praying in danger"
+      },
+      "about": {
+        "hy": "Դանիելն առյուծների մեջ և Պետրոսը բանտում։",
+        "en": "Daniel among the lions and Peter in prison."
+      }
+    },
+    {
+      "level": 40,
+      "title": {
+        "hy": "Գործածեք Աստծո տվածը",
+        "en": "Use what God gave you"
+      },
+      "about": {
+        "hy": "Եսթերը քաջ է, իսկ Հիսուսը խոսում է լույսի և տաղանդների մասին։",
+        "en": "Esther is brave, and Jesus speaks of light and talents."
+      }
+    },
+    {
+      "level": 41,
+      "title": {
+        "hy": "Կառուցել միասին",
+        "en": "Building together"
+      },
+      "about": {
+        "hy": "Ժողովուրդը վերադառնում է տուն և կառուցում կողք կողքի։",
+        "en": "The people return home and build side by side."
+      }
+    },
+    {
+      "level": 42,
+      "title": {
+        "hy": "Թագավորը գալիս է",
+        "en": "The King is coming"
+      },
+      "about": {
+        "hy": "Հեզ թագավորի խոստումը և Հիսուսի մուտքը Երուսաղեմ։",
+        "en": "A promise of a humble king, and Jesus enters Jerusalem."
+      }
+    },
+    {
+      "level": 43,
+      "title": {
+        "hy": "Վերջին երեկոն",
+        "en": "The last evening"
+      },
+      "about": {
+        "hy": "Հիսուսը լվանում է ոտքերը, կիսում հացը և աղոթում պարտեզում։",
+        "en": "Jesus washes feet, shares bread and prays in the garden."
+      }
+    },
+    {
+      "level": 44,
+      "title": {
+        "hy": "Խաչը",
+        "en": "The cross"
+      },
+      "about": {
+        "hy": "Հիսուսը տալիս է իր կյանքը, և ընկերները նրան գերեզման են դնում։",
+        "en": "Jesus gives his life, and his friends lay him in a tomb."
+      }
+    },
+    {
+      "level": 45,
+      "title": {
+        "hy": "Հարյա՛վ",
+        "en": "He is risen"
+      },
+      "about": {
+        "hy": "Դատարկ գերեզմանը և ընկերները, որոնք հանդիպում են կենդանի Հիսուսին։",
+        "en": "An empty tomb, and friends who meet the living Jesus."
+      }
+    },
+    {
+      "level": 46,
+      "title": {
+        "hy": "Գնացե՛ք և պատմե՛ք",
+        "en": "Go and tell"
+      },
+      "about": {
+        "hy": "Հիսուսն ընկերներին ուղարկում է պատմելու ամբողջ աշխարհին։",
+        "en": "Jesus sends his friends to tell the whole world."
+      }
+    },
+    {
+      "level": 47,
+      "title": {
+        "hy": "Սուրբ Հոգին գալիս է",
+        "en": "The Holy Spirit comes"
+      },
+      "about": {
+        "hy": "Առաջին եկեղեցին աղոթում է, կիսվում և օգնում։",
+        "en": "The first church prays, shares and helps."
+      }
+    },
+    {
+      "level": 48,
+      "title": {
+        "hy": "Բարի լուր բոլորի համար",
+        "en": "Good news for everyone"
+      },
+      "about": {
+        "hy": "Հիսուսի մասին լուրը հասնում է Սավուղին և Կոռնելիոսի տանը։",
+        "en": "The news about Jesus reaches Saul and the house of Cornelius."
+      }
+    },
+    {
+      "level": 49,
+      "title": {
+        "hy": "Պողոսի ճանապարհորդությունները",
+        "en": "Paul's journeys"
+      },
+      "about": {
+        "hy": "Նոր քաղաքներ, փոթորիկ ծովում և բարի կղզեցիներ։",
+        "en": "New cities, a storm at sea and kind islanders."
+      }
+    },
+    {
+      "level": 50,
+      "title": {
+        "hy": "Հույս, որ մնում է",
+        "en": "Hope that stays"
+      },
+      "about": {
+        "hy": "Ուրախություն, սեր և նոր աշխարհի Աստծո խոստումը։",
+        "en": "Joy, love and God's promise of a new world."
       }
     }
   ]

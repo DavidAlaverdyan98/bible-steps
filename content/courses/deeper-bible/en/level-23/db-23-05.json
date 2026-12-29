@@ -1,0 +1,93 @@
+{
+  "id": "db-23-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 23,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "When we have no words",
+  "passageLabel": "The Spirit helps us to pray in Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 8,
+    "verses": "18-27"
+  },
+  "estMinutes": 4,
+  "summary": "Paul hears groaning in three places: creation groans, we groan, and the Spirit groans with us. The world is in labour, waiting for freedom, and we wait with it. When we do not know what to pray, the Spirit himself brings our wordless sighs before God.",
+  "exercises": [
+    {
+      "id": "db-23-05-e21",
+      "type": "true_false",
+      "statement": "According to Paul, the Spirit helps us when we do not know how to pray.",
+      "answer": true,
+      "explain": "Even a sigh can be a prayer."
+    },
+    {
+      "id": "db-23-05-e22",
+      "type": "multiple_choice",
+      "prompt": "To what does Paul compare the groaning of creation?",
+      "options": [
+        "A lost battle",
+        "A storm at sea",
+        "The pains of birth",
+        "A broken wall"
+      ],
+      "answer": 2,
+      "explain": "Labour pains hurt, but they are waiting for new life."
+    },
+    {
+      "id": "db-23-05-e23",
+      "type": "fill_gap",
+      "text": "Hope that is ___ is no longer hope.",
+      "options": [
+        "seen",
+        "bought",
+        "sung"
+      ],
+      "answer": 0,
+      "explain": "Waiting belongs to hope, and so does patience."
+    },
+    {
+      "id": "db-23-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Creation",
+          "right": "Waits for freedom"
+        },
+        {
+          "left": "We",
+          "right": "Wait for the redemption of our bodies"
+        },
+        {
+          "left": "The Spirit",
+          "right": "Prays with us without words"
+        },
+        {
+          "left": "God",
+          "right": "Knows our hearts"
+        }
+      ],
+      "explain": "Under all our prayers there is a deeper prayer that we do not hear."
+    },
+    {
+      "id": "db-23-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Present suffering is not the end",
+        "Creation groans",
+        "We hope for what we do not see",
+        "The Spirit helps our weakness"
+      ],
+      "explain": "From how long to the wordless sigh, God hears every kind of prayer."
+    }
+  ],
+  "reflection": "How is it for you to know that you do not need the right words?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

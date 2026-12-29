@@ -1,0 +1,93 @@
+{
+  "id": "db-42-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 42,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "On sons and daughters",
+  "passageLabel": "Joel's great promise",
+  "passageRef": {
+    "book": "JOL",
+    "chapter": 2,
+    "verses": "28-32"
+  },
+  "estMinutes": 4,
+  "summary": "After a plague of locusts and a call to return, Joel hears a promise without borders. God will pour out his Spirit on all people: sons and daughters, old and young, even servants. And everyone who calls on the name of the Lord will be saved.",
+  "exercises": [
+    {
+      "id": "db-42-02-e21",
+      "type": "true_false",
+      "statement": "Joel promises the Spirit only to priests and kings.",
+      "answer": false,
+      "explain": "He names people of every age and standing, women as well as men."
+    },
+    {
+      "id": "db-42-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What will the old people do, according to Joel?",
+      "options": [
+        "Build walls",
+        "Keep silent",
+        "Leave the country",
+        "Dream dreams"
+      ],
+      "answer": 3,
+      "explain": "Nobody is too old and nobody too young for God's Spirit."
+    },
+    {
+      "id": "db-42-02-e23",
+      "type": "fill_gap",
+      "text": "I will ___ out my Spirit on all people.",
+      "options": [
+        "write",
+        "pour",
+        "send"
+      ],
+      "answer": 1,
+      "explain": "The picture is rain on dry land and not a few drops."
+    },
+    {
+      "id": "db-42-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sons and daughters",
+          "right": "Will prophesy"
+        },
+        {
+          "left": "The old",
+          "right": "Will dream dreams"
+        },
+        {
+          "left": "The young",
+          "right": "Will see visions"
+        },
+        {
+          "left": "Servants",
+          "right": "Receive the Spirit too"
+        }
+      ],
+      "explain": "What Moses had wished for, Joel hears as a promise."
+    },
+    {
+      "id": "db-42-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "God pours out his Spirit",
+        "Sons and daughters prophesy",
+        "There are signs in the sky",
+        "Whoever calls on the Lord is saved"
+      ],
+      "explain": "Peter will begin with this very passage at Pentecost."
+    }
+  ],
+  "reflection": "Which dream or longing has God put into your heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

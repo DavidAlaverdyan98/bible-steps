@@ -1,0 +1,93 @@
+{
+  "id": "db-20-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 20,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "An invitation to the table",
+  "passageLabel": "Wisdom's feast in Proverbs",
+  "passageRef": {
+    "book": "PRO",
+    "chapter": 9,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Wisdom has built her house, set her table and sent out invitations. She calls from the highest places of the city, and she calls the simple in particular: come, eat my bread, leave your foolishness and live. Wisdom is not a secret for a few but an open table.",
+  "exercises": [
+    {
+      "id": "db-20-03-e21",
+      "type": "true_false",
+      "statement": "Wisdom invites only the learned to her house.",
+      "answer": false,
+      "explain": "She calls the simple to come in."
+    },
+    {
+      "id": "db-20-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What does Wisdom offer her guests?",
+      "options": [
+        "Swords and shields",
+        "Bread and wine",
+        "Gold and silver",
+        "Books and pens"
+      ],
+      "answer": 1,
+      "explain": "The meal is a picture of what nourishes a life."
+    },
+    {
+      "id": "db-20-03-e23",
+      "type": "fill_gap",
+      "text": "Leave your foolishness and ___.",
+      "options": [
+        "sleep",
+        "live",
+        "travel"
+      ],
+      "answer": 1,
+      "explain": "Moses had said: choose life."
+    },
+    {
+      "id": "db-20-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Seven pillars",
+          "right": "The house is complete"
+        },
+        {
+          "left": "The mocker",
+          "right": "Hates being corrected"
+        },
+        {
+          "left": "The wise person",
+          "right": "Loves being corrected"
+        },
+        {
+          "left": "The fear of the Lord",
+          "right": "The beginning of wisdom"
+        }
+      ],
+      "explain": "How we take correction shows how wise we are."
+    },
+    {
+      "id": "db-20-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Wisdom builds her house",
+        "She prepares the table",
+        "She calls the simple",
+        "The fear of the Lord is the beginning"
+      ],
+      "explain": "Jesus too tells of a host who invites those no one expects."
+    }
+  ],
+  "reflection": "How do you react when someone corrects you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

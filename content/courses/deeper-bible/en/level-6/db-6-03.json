@@ -1,0 +1,93 @@
+{
+  "id": "db-6-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 6,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A new name and a sign",
+  "passageLabel": "The sign of the covenant in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 17,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "When Abram is ninety-nine, God appears to him again and gives him a new name: Abraham, father of many nations. The name says what cannot yet be seen. Circumcision becomes the sign on the body that this family belongs to God.",
+  "exercises": [
+    {
+      "id": "db-6-03-e21",
+      "type": "true_false",
+      "statement": "Abraham received his new name before Isaac was born.",
+      "answer": true,
+      "explain": "God calls him by the promise and not by what he has so far."
+    },
+    {
+      "id": "db-6-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the name Abraham point to in this passage?",
+      "options": [
+        "Friend of kings",
+        "Man of the desert",
+        "Father of many nations",
+        "Son of the sea"
+      ],
+      "answer": 2,
+      "explain": "Every time someone called him, he heard the promise."
+    },
+    {
+      "id": "db-6-03-e23",
+      "type": "fill_gap",
+      "text": "I will be your ___, and the God of your descendants.",
+      "options": [
+        "God",
+        "servant",
+        "guest"
+      ],
+      "answer": 0,
+      "explain": "This is the heart of the covenant: belonging together."
+    },
+    {
+      "id": "db-6-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Walk before me",
+          "right": "Live openly with God"
+        },
+        {
+          "left": "The new name",
+          "right": "A new future"
+        },
+        {
+          "left": "Circumcision",
+          "right": "The sign of the covenant"
+        },
+        {
+          "left": "An everlasting covenant",
+          "right": "God does not withdraw"
+        }
+      ],
+      "explain": "A sign reminds people of a promise that is greater than the sign."
+    },
+    {
+      "id": "db-6-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God appears to Abram",
+        "Abram falls on his face",
+        "God gives him a new name",
+        "God gives the sign of the covenant"
+      ],
+      "explain": "First the promise is given, and only then the sign."
+    }
+  ],
+  "reflection": "What would you like God to call you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

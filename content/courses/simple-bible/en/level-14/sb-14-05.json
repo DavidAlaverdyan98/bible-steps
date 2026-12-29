@@ -1,0 +1,93 @@
+{
+  "id": "sb-14-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 14,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Living water",
+  "passageLabel": "Jesus and the woman at the well in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 4,
+    "verses": "5-26"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus is tired and asks a Samaritan woman at a well for a drink. She is surprised, for Jews and Samaritans keep apart. Jesus offers her living water, and in the end he tells her that he is the promised Messiah.",
+  "exercises": [
+    {
+      "id": "sb-14-05-e21",
+      "type": "true_false",
+      "statement": "Jesus asked the woman for a drink.",
+      "answer": true,
+      "explain": "He began by asking for her help, and then he offered her far more."
+    },
+    {
+      "id": "sb-14-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why was the woman surprised?",
+      "options": [
+        "Jews and Samaritans kept apart",
+        "Jesus was singing",
+        "The well was dry",
+        "It was night"
+      ],
+      "answer": 0,
+      "explain": "Jesus crossed a wall that people had built between them."
+    },
+    {
+      "id": "sb-14-05-e23",
+      "type": "fill_gap",
+      "text": "The well was known as ___'s well.",
+      "options": [
+        "Noah",
+        "David",
+        "Jacob"
+      ],
+      "answer": 2,
+      "explain": "It was an old place, linked with the family of Israel."
+    },
+    {
+      "id": "sb-14-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The well",
+          "right": "Gives water for a day"
+        },
+        {
+          "left": "Living water",
+          "right": "Jesus' gift"
+        },
+        {
+          "left": "The woman",
+          "right": "Came alone to draw water"
+        },
+        {
+          "left": "Jesus",
+          "right": "Knew the story of her life"
+        }
+      ],
+      "explain": "He knew all about her and still spoke with respect."
+    },
+    {
+      "id": "sb-14-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus sits by the well",
+        "He asks for a drink",
+        "He speaks of living water",
+        "He says he is the Messiah"
+      ],
+      "explain": "Water from a rock kept Israel alive. Now Jesus promises a spring inside a person."
+    }
+  ],
+  "reflection": "What would you ask Jesus if you met him at a well?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

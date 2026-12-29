@@ -1,0 +1,93 @@
+{
+  "id": "db-38-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 38,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Daughter, go in peace",
+  "passageLabel": "The woman who touched his cloak in Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 5,
+    "verses": "24-34"
+  },
+  "estMinutes": 4,
+  "summary": "For twelve years a woman has suffered from bleeding, has spent everything on doctors and was considered unclean. She secretly touches the cloak of Jesus and is healed. But Jesus does not let her go away secretly: he looks for her, listens to the whole truth and calls her daughter.",
+  "exercises": [
+    {
+      "id": "db-38-03-e21",
+      "type": "true_false",
+      "statement": "Jesus was angry because she had made him unclean by touching him.",
+      "answer": false,
+      "explain": "He called her daughter and sent her away in peace."
+    },
+    {
+      "id": "db-38-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did Jesus stop in the middle of the crowd?",
+      "options": [
+        "He wanted to meet the one who had touched him",
+        "He had lost his way",
+        "The road was closed",
+        "He was tired"
+      ],
+      "answer": 0,
+      "explain": "Her body was already healed. Now he restores her place among people."
+    },
+    {
+      "id": "db-38-03-e23",
+      "type": "fill_gap",
+      "text": "Daughter, your ___ has made you well.",
+      "options": [
+        "faith",
+        "money",
+        "fear"
+      ],
+      "answer": 0,
+      "explain": "Not the cloth of the cloak but trust in Jesus made the difference."
+    },
+    {
+      "id": "db-38-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Twelve years",
+          "right": "The length of her suffering"
+        },
+        {
+          "left": "The doctors",
+          "right": "Had cost her everything"
+        },
+        {
+          "left": "The cloak",
+          "right": "She touched it in secret"
+        },
+        {
+          "left": "Daughter",
+          "right": "Gives her a family"
+        }
+      ],
+      "explain": "The word daughter gives her a place among her people again."
+    },
+    {
+      "id": "db-38-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The woman comes from behind",
+        "She touches his cloak",
+        "Jesus looks for her",
+        "She tells him the whole truth"
+      ],
+      "explain": "Impurity did not pass to Jesus. His purity passed to her."
+    }
+  ],
+  "reflection": "What whole truth would you like to tell Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-47-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 47,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Seven people serve at the tables",
+  "passageLabel": "The church solves a problem",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 6,
+    "verses": "1-7"
+  },
+  "estMinutes": 3,
+  "summary": "The church grows, and some widows are forgotten when food is shared out. The apostles take the complaint seriously and ask the church to choose seven trusted people. Now the poor are cared for, and the word of God spreads further.",
+  "exercises": [
+    {
+      "id": "sb-47-05-e21",
+      "type": "true_false",
+      "statement": "The apostles were angry about the complaint and did nothing.",
+      "answer": false,
+      "explain": "They listened and found a good solution together with everyone."
+    },
+    {
+      "id": "sb-47-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Who had been overlooked?",
+      "options": [
+        "The merchants",
+        "The priests",
+        "Some of the widows",
+        "The soldiers"
+      ],
+      "answer": 2,
+      "explain": "They were Greek-speaking women who did not have enough help."
+    },
+    {
+      "id": "sb-47-05-e23",
+      "type": "fill_gap",
+      "text": "Among the seven was ___, a man full of faith.",
+      "options": [
+        "Judas",
+        "Stephen",
+        "Pilate"
+      ],
+      "answer": 1,
+      "explain": "We shall soon hear more about him."
+    },
+    {
+      "id": "sb-47-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The apostles",
+          "right": "Prayed and preached"
+        },
+        {
+          "left": "The seven",
+          "right": "Took care of the food"
+        },
+        {
+          "left": "The widows",
+          "right": "Needed help"
+        },
+        {
+          "left": "The church",
+          "right": "Chose the seven"
+        }
+      ],
+      "explain": "Serving at tables and serving with words both belong to God's work."
+    },
+    {
+      "id": "sb-47-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A complaint is heard",
+        "The apostles call everyone together",
+        "Seven people are chosen",
+        "The apostles pray for them"
+      ],
+      "explain": "A problem became a chance for more people to serve."
+    }
+  ],
+  "reflection": "What service suits you: with words, with your hands, or both?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-37-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 37,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Four kinds of ground",
+  "passageLabel": "The parable of the sower in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 13,
+    "verses": "1-23"
+  },
+  "estMinutes": 4,
+  "summary": "A sower scatters seed generously, even on the path and among thorns. The seed is the same everywhere, but the ground is different: hard, shallow, overgrown or good. Jesus tells of people who hear, and he explains why the same word grows in one and withers in another.",
+  "exercises": [
+    {
+      "id": "db-37-02-e21",
+      "type": "true_false",
+      "statement": "In the parable the seed is the same everywhere.",
+      "answer": true,
+      "explain": "The difference lies in the ground on which it falls."
+    },
+    {
+      "id": "db-37-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What do the thorns stand for?",
+      "options": [
+        "Worries and the lure of wealth",
+        "Wild animals",
+        "Foreign soldiers",
+        "Cold winters"
+      ],
+      "answer": 0,
+      "explain": "They do not attack the word, they only take its place."
+    },
+    {
+      "id": "db-37-02-e23",
+      "type": "fill_gap",
+      "text": "Whoever has ears, let them ___.",
+      "options": [
+        "hear",
+        "sleep",
+        "speak"
+      ],
+      "answer": 0,
+      "explain": "Hearing in the Bible means letting something in."
+    },
+    {
+      "id": "db-37-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The path",
+          "right": "Hears without understanding"
+        },
+        {
+          "left": "The rocky ground",
+          "right": "Has no root"
+        },
+        {
+          "left": "The thorns",
+          "right": "Choke the word"
+        },
+        {
+          "left": "The good ground",
+          "right": "Hears, understands and bears fruit"
+        }
+      ],
+      "explain": "The same heart can be different ground at different times."
+    },
+    {
+      "id": "db-37-02-e25",
+      "type": "order_events",
+      "prompt": "Put the kinds of ground in the order of the parable.",
+      "items": [
+        "The path",
+        "The rocky ground",
+        "The thorns",
+        "The good ground"
+      ],
+      "explain": "The harvest is so rich that it makes up for all the losses."
+    }
+  ],
+  "reflection": "Which ground describes your heart this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

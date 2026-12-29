@@ -1,0 +1,93 @@
+{
+  "id": "db-43-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 43,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "I do not need you?",
+  "passageLabel": "The body with many parts in Corinth",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 12,
+    "verses": "12-27"
+  },
+  "estMinutes": 4,
+  "summary": "Paul describes the church as a body and lets its parts talk with some humour. The foot thinks that it does not belong because it is not a hand, and the eye tells the hand that it does not need it. But no part can live alone, and those that seem weaker are the most necessary.",
+  "exercises": [
+    {
+      "id": "db-43-03-e21",
+      "type": "true_false",
+      "statement": "Paul speaks both to those who feel useless and to those who feel superior.",
+      "answer": true,
+      "explain": "The foot feels too small, and the eye too important. Both are wrong."
+    },
+    {
+      "id": "db-43-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What happens when one part suffers?",
+      "options": [
+        "The others do not notice",
+        "All suffer with it",
+        "The body grows faster",
+        "It is removed"
+      ],
+      "answer": 1,
+      "explain": "A small wound in the foot is felt by the whole body."
+    },
+    {
+      "id": "db-43-03-e23",
+      "type": "fill_gap",
+      "text": "You are the ___ of Christ, and each of you is a part of it.",
+      "options": [
+        "house",
+        "crown",
+        "body"
+      ],
+      "answer": 2,
+      "explain": "Paul does not say you should be, but you are."
+    },
+    {
+      "id": "db-43-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The foot",
+          "right": "Thinks it does not belong"
+        },
+        {
+          "left": "The eye",
+          "right": "Thinks it needs no one"
+        },
+        {
+          "left": "The weaker parts",
+          "right": "Are necessary"
+        },
+        {
+          "left": "One Spirit",
+          "right": "Makes them one body"
+        }
+      ],
+      "explain": "Jews and Greeks, slaves and free people stood side by side in this body."
+    },
+    {
+      "id": "db-43-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The body is one and has many parts",
+        "The foot says that it does not belong",
+        "The eye says that it does not need the hand",
+        "If one suffers, all suffer"
+      ],
+      "explain": "Difference is no danger to unity. It is what makes a body."
+    }
+  ],
+  "reflection": "Do you think more often like the foot or like the eye?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

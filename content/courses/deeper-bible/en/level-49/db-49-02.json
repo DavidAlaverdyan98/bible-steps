@@ -1,0 +1,93 @@
+{
+  "id": "db-49-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 49,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The bridegroom is late",
+  "passageLabel": "The parable of the ten young women",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 25,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "Ten young women wait with their lamps for the bridegroom, who is long in coming. All ten fall asleep, but five have taken extra oil with them. When the cry is heard at midnight, those who are ready go in to the feast, and the parable ends with the call to stay awake.",
+  "exercises": [
+    {
+      "id": "db-49-02-e21",
+      "type": "true_false",
+      "statement": "Only the five foolish women fell asleep.",
+      "answer": false,
+      "explain": "All of them slept. The difference was the oil."
+    },
+    {
+      "id": "db-49-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What had the wise women taken with them?",
+      "options": [
+        "Extra oil",
+        "Warm blankets",
+        "A guide",
+        "More bread"
+      ],
+      "answer": 0,
+      "explain": "They reckoned with the waiting taking a long time."
+    },
+    {
+      "id": "db-49-02-e23",
+      "type": "fill_gap",
+      "text": "At midnight a ___ was heard: the bridegroom is coming!",
+      "options": [
+        "cry",
+        "song",
+        "storm"
+      ],
+      "answer": 0,
+      "explain": "He comes, but at an hour that nobody had expected."
+    },
+    {
+      "id": "db-49-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The bridegroom",
+          "right": "Comes late but surely"
+        },
+        {
+          "left": "The lamps",
+          "right": "Need oil"
+        },
+        {
+          "left": "The wise",
+          "right": "Are ready for a long wait"
+        },
+        {
+          "left": "The closed door",
+          "right": "There is a too late"
+        }
+      ],
+      "explain": "Not everything can be borrowed. Nobody can trust God for me."
+    },
+    {
+      "id": "db-49-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ten women take their lamps",
+        "All of them fall asleep",
+        "A cry is heard at midnight",
+        "Those who are ready go in to the feast"
+      ],
+      "explain": "Isaiah saw the feast. Jesus asks whether we are getting ready for it."
+    }
+  ],
+  "reflection": "What gives your lamp oil when the waiting is long?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "db-39-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 39,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Do this in remembrance of me",
+  "passageLabel": "The last supper in Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 22,
+    "verses": "14-20"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus has longed to eat this Passover with his friends before he suffers. He takes the old signs of the exodus, the bread and the cup, and gives them a new centre: my body given for you, the new covenant in my blood. The next morning will show what these words cost.",
+  "exercises": [
+    {
+      "id": "db-39-02-e21",
+      "type": "true_false",
+      "statement": "Jesus had longed to eat this meal with his disciples.",
+      "answer": true,
+      "explain": "He knew what lay before him, and he wanted to be with his friends."
+    },
+    {
+      "id": "db-39-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Which older feast stands behind this meal?",
+      "options": [
+        "The Feast of Weeks",
+        "The Day of Atonement",
+        "The Passover",
+        "The New Year"
+      ],
+      "answer": 2,
+      "explain": "Freedom from Egypt becomes a picture of a greater freedom."
+    },
+    {
+      "id": "db-39-02-e23",
+      "type": "fill_gap",
+      "text": "This cup is the new ___ in my blood.",
+      "options": [
+        "covenant",
+        "wine",
+        "law"
+      ],
+      "answer": 0,
+      "explain": "Jeremiah's promise is heard at this table."
+    },
+    {
+      "id": "db-39-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The bread",
+          "right": "Given for you"
+        },
+        {
+          "left": "The cup",
+          "right": "The new covenant"
+        },
+        {
+          "left": "Remembrance",
+          "right": "Do this again and again"
+        },
+        {
+          "left": "The kingdom of God",
+          "right": "The meal looks forward"
+        }
+      ],
+      "explain": "The table looks back to the cross and forward to the great feast."
+    },
+    {
+      "id": "db-39-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus takes his place at the table",
+        "He speaks of his longing",
+        "He breaks the bread",
+        "He gives the cup after supper"
+      ],
+      "explain": "Even Peter, who denied him, and Judas, who betrayed him, sat at this table."
+    }
+  ],
+  "reflection": "What comes alive for you when you remember Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Churches understand the presence of Christ in the Lord's Supper in different ways. The lesson uses the words of Jesus without explaining them further."
+  }
+}

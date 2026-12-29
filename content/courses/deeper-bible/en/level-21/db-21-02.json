@@ -1,0 +1,93 @@
+{
+  "id": "db-21-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 21,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Where were you?",
+  "passageLabel": "God answers Job out of the storm",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 38,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "For many chapters Job has asked why, and his friends have explained too much. Now God speaks out of the storm, but instead of explaining he asks where Job was when the foundations of the earth were laid. Job learns that the world is wider than his pain, and that God speaks with him.",
+  "exercises": [
+    {
+      "id": "db-21-02-e21",
+      "type": "true_false",
+      "statement": "God finally explained to Job the reason for his suffering.",
+      "answer": false,
+      "explain": "He gave no reason. He gave Job himself and a wider view."
+    },
+    {
+      "id": "db-21-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did God lay, according to his first question?",
+      "options": [
+        "The foundations of the earth",
+        "The stones of the altar",
+        "The table of the king",
+        "The walls of Uz"
+      ],
+      "answer": 0,
+      "explain": "The one who asks why hears a question that is greater still."
+    },
+    {
+      "id": "db-21-02-e23",
+      "type": "fill_gap",
+      "text": "The morning stars ___ together at creation.",
+      "options": [
+        "fell",
+        "sang",
+        "wept"
+      ],
+      "answer": 1,
+      "explain": "Even in this hard answer there is joy over the world."
+    },
+    {
+      "id": "db-21-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The storm",
+          "right": "From there God speaks"
+        },
+        {
+          "left": "The foundation",
+          "right": "God laid it"
+        },
+        {
+          "left": "The sea",
+          "right": "Received its doors and bars"
+        },
+        {
+          "left": "The morning stars",
+          "right": "Sang for joy"
+        }
+      ],
+      "explain": "God had set limits to the sea. Not even chaos is without limits."
+    },
+    {
+      "id": "db-21-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "God speaks out of the storm",
+        "He asks about the foundations of the earth",
+        "The morning stars sing",
+        "He sets limits to the sea"
+      ],
+      "explain": "Job had wished for a meeting with God, and now it is given to him."
+    }
+  ],
+  "reflection": "Would an explanation be enough for you, or do you need someone to be there?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

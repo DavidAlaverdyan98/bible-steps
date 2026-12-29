@@ -1,0 +1,93 @@
+{
+  "id": "db-29-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 29,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A heart of flesh",
+  "passageLabel": "Ezekiel promises a new spirit",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 36,
+    "verses": "24-28"
+  },
+  "estMinutes": 4,
+  "summary": "Ezekiel speaks to exiles whose hearts have become like stone. God promises to gather them, to sprinkle clean water on them, and to give them a new heart and a new spirit. A stone feels nothing and does not grow, but a heart of flesh is alive and can answer.",
+  "exercises": [
+    {
+      "id": "db-29-02-e21",
+      "type": "true_false",
+      "statement": "The people are to make their hearts soft by their own effort first.",
+      "answer": false,
+      "explain": "God says I will again and again. The new heart is his gift."
+    },
+    {
+      "id": "db-29-02-e22",
+      "type": "multiple_choice",
+      "prompt": "With what will God cleanse the people?",
+      "options": [
+        "Clean water",
+        "Oil",
+        "Sand",
+        "Fire"
+      ],
+      "answer": 0,
+      "explain": "Water is the sign that something old is washed away."
+    },
+    {
+      "id": "db-29-02-e23",
+      "type": "fill_gap",
+      "text": "I will put my ___ within you.",
+      "options": [
+        "silver",
+        "sword",
+        "Spirit"
+      ],
+      "answer": 2,
+      "explain": "God does not only tell people what to do; he gives the strength for it."
+    },
+    {
+      "id": "db-29-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The heart of stone",
+          "right": "Hard and without feeling"
+        },
+        {
+          "left": "The heart of flesh",
+          "right": "Alive and able to answer"
+        },
+        {
+          "left": "Clean water",
+          "right": "Washes away guilt"
+        },
+        {
+          "left": "The Spirit",
+          "right": "Gives strength to live differently"
+        }
+      ],
+      "explain": "Moses asked for circumcised hearts, and David prayed for a clean heart. Here God answers."
+    },
+    {
+      "id": "db-29-02-e25",
+      "type": "order_events",
+      "prompt": "Put God's promises in order.",
+      "items": [
+        "I will gather you",
+        "I will sprinkle clean water on you",
+        "I will give you a new heart",
+        "I will put my Spirit in you"
+      ],
+      "explain": "Jeremiah spoke of writing on the heart, and Ezekiel of a new heart."
+    }
+  ],
+  "reflection": "Where has your heart become hard, and where has it become soft?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

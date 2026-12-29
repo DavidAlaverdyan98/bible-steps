@@ -1,0 +1,93 @@
+{
+  "id": "sb-46-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 46,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Sing a new song",
+  "passageLabel": "A psalm for all nations",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 96,
+    "verses": "1-13"
+  },
+  "estMinutes": 3,
+  "summary": "The psalm calls the whole earth to sing a new song to the Lord. Day after day people should tell of his salvation among all nations. The sky, the sea, the fields and the trees rejoice, because he comes to judge the earth fairly.",
+  "exercises": [
+    {
+      "id": "sb-46-01-e21",
+      "type": "true_false",
+      "statement": "The psalm says that only one nation should praise God.",
+      "answer": false,
+      "explain": "It calls all the families of the nations."
+    },
+    {
+      "id": "sb-46-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What are people to tell among the nations?",
+      "options": [
+        "Old quarrels",
+        "The king's victories",
+        "The price of gold",
+        "God's glory and his wonders"
+      ],
+      "answer": 3,
+      "explain": "Good news is meant to be passed on."
+    },
+    {
+      "id": "sb-46-01-e23",
+      "type": "fill_gap",
+      "text": "Sing to the Lord a new ___!",
+      "options": [
+        "song",
+        "name",
+        "tent"
+      ],
+      "answer": 0,
+      "explain": "A new deed of God calls for a new song."
+    },
+    {
+      "id": "sb-46-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The sky",
+          "right": "Is glad"
+        },
+        {
+          "left": "The sea",
+          "right": "Roars"
+        },
+        {
+          "left": "The fields",
+          "right": "Rejoice"
+        },
+        {
+          "left": "The trees",
+          "right": "Sing for joy"
+        }
+      ],
+      "explain": "All creation joins the choir."
+    },
+    {
+      "id": "sb-46-01-e25",
+      "type": "order_events",
+      "prompt": "Put the calls in the order of the psalm.",
+      "items": [
+        "Sing to the Lord",
+        "Tell of his glory among the nations",
+        "Bring an offering",
+        "Let the sky be glad"
+      ],
+      "explain": "After Easter the disciples would do exactly this and tell all nations."
+    }
+  ],
+  "reflection": "What would you sing about in your own new song?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

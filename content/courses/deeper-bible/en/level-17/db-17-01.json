@@ -1,0 +1,93 @@
+{
+  "id": "db-17-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 17,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The circle of Judges",
+  "passageLabel": "A summary of the time of the judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 2,
+    "verses": "10-19"
+  },
+  "estMinutes": 4,
+  "summary": "After Joshua a generation grows up that does not know the Lord. The same circle repeats: the people turn away, enemies oppress them, they groan, and God sends a judge to save them. When the judge dies, it begins again, and still God's compassion does not run out.",
+  "exercises": [
+    {
+      "id": "db-17-01-e21",
+      "type": "true_false",
+      "statement": "God raised up judges because he was moved by the people's groaning.",
+      "answer": true,
+      "explain": "His help was compassion and not a reward."
+    },
+    {
+      "id": "db-17-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What happened each time after a judge died?",
+      "options": [
+        "The people turned away again",
+        "Peace lasted for ever",
+        "A king was chosen",
+        "The enemies left"
+      ],
+      "answer": 0,
+      "explain": "A good leader cannot replace a changed heart."
+    },
+    {
+      "id": "db-17-01-e23",
+      "type": "fill_gap",
+      "text": "A generation grew up that did not know the ___.",
+      "options": [
+        "Lord",
+        "desert",
+        "enemy"
+      ],
+      "answer": 0,
+      "explain": "Faith is not inherited like a house. It has to be passed on and received."
+    },
+    {
+      "id": "db-17-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Turning away",
+          "right": "The people serve other gods"
+        },
+        {
+          "left": "Oppression",
+          "right": "Enemies take over"
+        },
+        {
+          "left": "Groaning",
+          "right": "The cry in need"
+        },
+        {
+          "left": "Rescue",
+          "right": "God sends a judge"
+        }
+      ],
+      "explain": "This circle is the key to the whole book."
+    },
+    {
+      "id": "db-17-01-e25",
+      "type": "order_events",
+      "prompt": "Follow the circle.",
+      "items": [
+        "The people forget God",
+        "Enemies oppress them",
+        "They cry out",
+        "God sends a judge"
+      ],
+      "explain": "At the end of the book, everyone does what is right in their own eyes."
+    }
+  ],
+  "reflection": "Which circle in your life would you like God to break?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

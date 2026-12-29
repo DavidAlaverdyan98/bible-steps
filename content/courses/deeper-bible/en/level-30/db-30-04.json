@@ -1,0 +1,93 @@
+{
+  "id": "db-30-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 30,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Today it is fulfilled",
+  "passageLabel": "Jesus in the synagogue of Nazareth",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 4,
+    "verses": "16-21"
+  },
+  "estMinutes": 4,
+  "summary": "In his home town Jesus stands up to read and finds the place in Isaiah about the anointed messenger. He closes the scroll and sits down, and all eyes are on him. His sermon begins with one sentence: today this Scripture is fulfilled in your hearing.",
+  "exercises": [
+    {
+      "id": "db-30-04-e21",
+      "type": "true_false",
+      "statement": "Jesus used words from Isaiah to describe his own mission.",
+      "answer": true,
+      "explain": "Whoever wants to know what he came for can read these lines."
+    },
+    {
+      "id": "db-30-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Where did Jesus stop reading in Isaiah?",
+      "options": [
+        "At the year of the Lord's favour",
+        "At the story of creation",
+        "At the end of the book",
+        "At the first word"
+      ],
+      "answer": 0,
+      "explain": "The next line in Isaiah speaks of a day of vengeance. Jesus does not read it."
+    },
+    {
+      "id": "db-30-04-e23",
+      "type": "fill_gap",
+      "text": "Today this Scripture has been ___ in your hearing.",
+      "options": [
+        "written",
+        "forgotten",
+        "fulfilled"
+      ],
+      "answer": 2,
+      "explain": "The word today moves the promise into the present."
+    },
+    {
+      "id": "db-30-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nazareth",
+          "right": "Where he had grown up"
+        },
+        {
+          "left": "The scroll of Isaiah",
+          "right": "Is handed to him"
+        },
+        {
+          "left": "All eyes",
+          "right": "Look at him"
+        },
+        {
+          "left": "The good news",
+          "right": "For the poor"
+        }
+      ],
+      "explain": "In Luke this is the first sermon of Jesus that we hear."
+    },
+    {
+      "id": "db-30-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus comes to Nazareth",
+        "He stands up to read",
+        "He gives the scroll back",
+        "He says: today it is fulfilled"
+      ],
+      "explain": "The messenger of Isaiah now has a voice and a face."
+    }
+  ],
+  "reflection": "In which word of this mission do you find yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

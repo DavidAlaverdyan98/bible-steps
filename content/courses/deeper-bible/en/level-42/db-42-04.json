@@ -1,0 +1,94 @@
+{
+  "id": "db-42-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 42,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Everyone in their own language",
+  "passageLabel": "Pentecost in the book of Acts",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 2,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "On the day of Pentecost the disciples are gathered when a sound like wind fills the house and tongues as of fire rest on each of them. They speak, and pilgrims from many countries hear of God's great deeds in their own languages. Some are amazed, some mock, and Peter explains it with the words of Joel.",
+  "exercises": [
+    {
+      "id": "db-42-04-e21",
+      "type": "true_false",
+      "statement": "At Pentecost all peoples had to learn one common language first.",
+      "answer": false,
+      "explain": "Each heard in their own language. God came to them."
+    },
+    {
+      "id": "db-42-04-e22",
+      "type": "multiple_choice",
+      "prompt": "With which prophet does Peter explain what happened?",
+      "options": [
+        "Amos",
+        "Joel",
+        "Malachi",
+        "Jonah"
+      ],
+      "answer": 1,
+      "explain": "The promise about sons and daughters has begun to be fulfilled."
+    },
+    {
+      "id": "db-42-04-e23",
+      "type": "fill_gap",
+      "text": "Peter said: they are not ___, as you suppose.",
+      "options": [
+        "lost",
+        "asleep",
+        "drunk"
+      ],
+      "answer": 2,
+      "explain": "It was only about nine in the morning, he added."
+    },
+    {
+      "id": "db-42-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Wind",
+          "right": "Reminds of God's breath"
+        },
+        {
+          "left": "Fire",
+          "right": "Rests on each one"
+        },
+        {
+          "left": "The languages",
+          "right": "All understand"
+        },
+        {
+          "left": "The mockers",
+          "right": "Speak of new wine"
+        }
+      ],
+      "explain": "At Babel languages divided people. Here they carry one message to all."
+    },
+    {
+      "id": "db-42-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The disciples are together",
+        "A sound like wind fills the house",
+        "The pilgrims hear their own languages",
+        "Peter stands up and speaks"
+      ],
+      "explain": "Wind and fire: God's old signs, but now they rest on every single one."
+    }
+  ],
+  "reflection": "In which language, or in which way, does the message about God reach your heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Christians have different views on speaking in tongues today. The lesson tells only what happened at Pentecost."
+  }
+}

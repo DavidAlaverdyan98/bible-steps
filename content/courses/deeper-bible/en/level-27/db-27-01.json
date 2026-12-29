@@ -1,0 +1,93 @@
+{
+  "id": "db-27-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 27,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Who answers with fire?",
+  "passageLabel": "Elijah on Mount Carmel",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 18,
+    "verses": "20-39"
+  },
+  "estMinutes": 4,
+  "summary": "On Mount Carmel Elijah asks the people: how long will you go limping between two opinions? The prophets of Baal shout and dance the whole day, and no one answers. Elijah repairs the broken altar, pours water over the offering and prays a short prayer, and the fire falls.",
+  "exercises": [
+    {
+      "id": "db-27-01-e21",
+      "type": "true_false",
+      "statement": "Elijah prayed louder and longer than the prophets of Baal.",
+      "answer": false,
+      "explain": "His prayer was short, because God does not need to be woken up."
+    },
+    {
+      "id": "db-27-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Elijah do before he prayed?",
+      "options": [
+        "He put on armour",
+        "He repaired the altar of the Lord",
+        "He lit a torch",
+        "He called the king"
+      ],
+      "answer": 1,
+      "explain": "He took twelve stones for the twelve tribes: the people belong together again."
+    },
+    {
+      "id": "db-27-01-e23",
+      "type": "fill_gap",
+      "text": "The people fell down and said: the Lord, he is ___!",
+      "options": [
+        "near",
+        "king",
+        "God"
+      ],
+      "answer": 2,
+      "explain": "It is exactly what the name Elijah means: my God is the Lord."
+    },
+    {
+      "id": "db-27-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Baal",
+          "right": "Was worshipped as god of rain and storm"
+        },
+        {
+          "left": "The silence",
+          "right": "No voice, no answer"
+        },
+        {
+          "left": "The water",
+          "right": "Made it humanly impossible"
+        },
+        {
+          "left": "The fire",
+          "right": "God's answer"
+        }
+      ],
+      "explain": "In the drought the god of rain had been silent too."
+    },
+    {
+      "id": "db-27-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The prophets of Baal call out",
+        "Elijah repairs the altar",
+        "He pours water on the offering",
+        "The fire falls"
+      ],
+      "explain": "The real question is not which god is stronger but who is God at all."
+    }
+  ],
+  "reflection": "Between which two opinions are you limping?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

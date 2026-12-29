@@ -1,0 +1,93 @@
+{
+  "id": "db-20-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 20,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Trust with all your heart",
+  "passageLabel": "A father's advice in Proverbs",
+  "passageRef": {
+    "book": "PRO",
+    "chapter": 3,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "A father asks his child to keep love and faithfulness close, like a necklace, and to write them on the heart. The centre of his advice is trust: rely on the Lord with all your heart and not only on your own understanding. This does not mean to stop thinking, but not to be wise in one's own eyes.",
+  "exercises": [
+    {
+      "id": "db-20-02-e21",
+      "type": "true_false",
+      "statement": "Trusting God means that we should no longer use our mind.",
+      "answer": false,
+      "explain": "Proverbs praises thinking, but it warns against relying on ourselves alone."
+    },
+    {
+      "id": "db-20-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Where should love and faithfulness be written?",
+      "options": [
+        "On the city wall",
+        "On the tablet of the heart",
+        "On a coin",
+        "In the sand"
+      ],
+      "answer": 1,
+      "explain": "Moses had said the same about God's words."
+    },
+    {
+      "id": "db-20-02-e23",
+      "type": "fill_gap",
+      "text": "In all your ways acknowledge him, and he will make your ___ straight.",
+      "options": [
+        "clothes",
+        "walls",
+        "paths"
+      ],
+      "answer": 2,
+      "explain": "A straight path is one that leads to its goal."
+    },
+    {
+      "id": "db-20-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Love and faithfulness",
+          "right": "Wear them like a necklace"
+        },
+        {
+          "left": "Your own understanding",
+          "right": "Good but limited"
+        },
+        {
+          "left": "In all your ways",
+          "right": "Not only in church"
+        },
+        {
+          "left": "Healing",
+          "right": "A gift for the whole person"
+        }
+      ],
+      "explain": "Love and faithfulness are the very words God used of himself before Moses."
+    },
+    {
+      "id": "db-20-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Do not forget my teaching",
+        "Keep love and faithfulness",
+        "Trust in the Lord",
+        "Do not be wise in your own eyes"
+      ],
+      "explain": "Trust is wisdom's first step in everyday life."
+    }
+  ],
+  "reflection": "In which decision do you want to rely not only on yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

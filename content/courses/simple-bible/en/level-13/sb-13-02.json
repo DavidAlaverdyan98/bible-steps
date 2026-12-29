@@ -1,0 +1,93 @@
+{
+  "id": "sb-13-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 13,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The night of Passover",
+  "passageLabel": "The Passover night in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 12,
+    "verses": "21-42"
+  },
+  "estMinutes": 3,
+  "summary": "On the last night in Egypt each family of Israel puts the blood of a lamb around its door. Death comes to the houses of Egypt but passes over the marked houses. That night Pharaoh finally tells them to go.",
+  "exercises": [
+    {
+      "id": "sb-13-02-e21",
+      "type": "true_false",
+      "statement": "The people were told to keep this night and to explain it to their children.",
+      "answer": true,
+      "explain": "Parents would tell the story again and again, so that no one would forget who set them free."
+    },
+    {
+      "id": "sb-13-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the families put on their door frames?",
+      "options": [
+        "White paint",
+        "The blood of a lamb",
+        "Green branches",
+        "A written law"
+      ],
+      "answer": 1,
+      "explain": "The mark was a sign that this family trusted God's word."
+    },
+    {
+      "id": "sb-13-02-e23",
+      "type": "fill_gap",
+      "text": "The people left so quickly that their bread had no ___.",
+      "options": [
+        "water",
+        "salt",
+        "yeast"
+      ],
+      "answer": 2,
+      "explain": "The flat bread later reminded them of that hurried night."
+    },
+    {
+      "id": "sb-13-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The lamb",
+          "right": "Its blood marked the door"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "Told them to go in the night"
+        },
+        {
+          "left": "The Egyptians",
+          "right": "Hurried them to leave"
+        },
+        {
+          "left": "The children",
+          "right": "Would ask what this means"
+        }
+      ],
+      "explain": "One night changed slaves into a free people."
+    },
+    {
+      "id": "sb-13-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The families mark their doors",
+        "Midnight comes",
+        "Pharaoh calls Moses and Aaron",
+        "The people leave Egypt"
+      ],
+      "explain": "Freedom came after a night of trust."
+    }
+  ],
+  "reflection": "What story of God's help should your family remember?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

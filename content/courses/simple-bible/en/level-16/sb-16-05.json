@@ -1,0 +1,93 @@
+{
+  "id": "sb-16-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 16,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Two small coins",
+  "passageLabel": "The poor widow's gift in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 12,
+    "verses": "41-44"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus sits in the temple and watches people give money. Rich people put in large sums, and a poor widow puts in two small coins. Jesus says that she has given more than all the others, because she gave all she had.",
+  "exercises": [
+    {
+      "id": "sb-16-05-e21",
+      "type": "true_false",
+      "statement": "Jesus said that the widow gave more than the rich.",
+      "answer": true,
+      "explain": "They gave from what they had left over. She gave what she needed to live on."
+    },
+    {
+      "id": "sb-16-05-e22",
+      "type": "multiple_choice",
+      "prompt": "How much did the widow give?",
+      "options": [
+        "Ten silver coins",
+        "Nothing",
+        "Two small coins",
+        "A gold ring"
+      ],
+      "answer": 2,
+      "explain": "Others might not even have noticed so small a gift, but Jesus did."
+    },
+    {
+      "id": "sb-16-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus called his ___ to tell them about her.",
+      "options": [
+        "disciples",
+        "brothers",
+        "soldiers"
+      ],
+      "answer": 0,
+      "explain": "He wanted them to learn to see as he sees."
+    },
+    {
+      "id": "sb-16-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The rich",
+          "right": "Gave much and kept much"
+        },
+        {
+          "left": "The widow",
+          "right": "Gave everything"
+        },
+        {
+          "left": "Jesus",
+          "right": "Watched how people gave"
+        },
+        {
+          "left": "The disciples",
+          "right": "Learned from her"
+        }
+      ],
+      "explain": "God looks at the heart behind the gift."
+    },
+    {
+      "id": "sb-16-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus sits down opposite the money box",
+        "The rich put in large sums",
+        "The widow puts in two coins",
+        "Jesus speaks about her"
+      ],
+      "explain": "Long before, Israel had brought willing gifts for God's tent. She had the same heart."
+    }
+  ],
+  "reflection": "What small thing can you give with your whole heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

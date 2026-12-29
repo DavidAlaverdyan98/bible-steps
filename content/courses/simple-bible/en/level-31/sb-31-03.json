@@ -1,0 +1,93 @@
+{
+  "id": "sb-31-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 31,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A handful of flour",
+  "passageLabel": "Elijah and the widow of Zarephath",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 17,
+    "verses": "8-24"
+  },
+  "estMinutes": 3,
+  "summary": "God sends Elijah to a poor widow in a foreign land. She has only a little flour and oil left for her last meal with her son. She shares it with Elijah, and the flour and oil do not run out until the rain returns.",
+  "exercises": [
+    {
+      "id": "sb-31-03-e21",
+      "type": "true_false",
+      "statement": "The widow was rich and had full barns.",
+      "answer": false,
+      "explain": "She was gathering sticks to cook one last meal."
+    },
+    {
+      "id": "sb-31-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the widow have left?",
+      "options": [
+        "A field",
+        "A bag of silver",
+        "A sheep",
+        "A little flour and oil"
+      ],
+      "answer": 3,
+      "explain": "Out of this very little she first baked bread for a guest."
+    },
+    {
+      "id": "sb-31-03-e23",
+      "type": "fill_gap",
+      "text": "Later the widow's ___ died, and Elijah prayed until he lived again.",
+      "options": [
+        "father",
+        "sister",
+        "son"
+      ],
+      "answer": 2,
+      "explain": "The widow said that now she knew Elijah was a man of God."
+    },
+    {
+      "id": "sb-31-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Elijah",
+          "right": "Asked for water and bread"
+        },
+        {
+          "left": "The widow",
+          "right": "Shared what little she had"
+        },
+        {
+          "left": "The jar of flour",
+          "right": "Did not become empty"
+        },
+        {
+          "left": "The boy",
+          "right": "Was given back to his mother"
+        }
+      ],
+      "explain": "God cared for a prophet and for a foreign family through each other."
+    },
+    {
+      "id": "sb-31-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elijah meets the widow at the gate",
+        "She bakes bread for him",
+        "The food does not run out",
+        "Her son is brought back to life"
+      ],
+      "explain": "Trust opened the door to help that came day after day."
+    }
+  ],
+  "reflection": "What could you share, even if you have only a little?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

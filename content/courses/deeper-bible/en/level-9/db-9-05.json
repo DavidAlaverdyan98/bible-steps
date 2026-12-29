@@ -1,0 +1,93 @@
+{
+  "id": "db-9-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 9,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Not with silver or gold",
+  "passageLabel": "Peter writes about the price of freedom",
+  "passageRef": {
+    "book": "1PE",
+    "chapter": 1,
+    "verses": "17-21"
+  },
+  "estMinutes": 4,
+  "summary": "Peter reminds his readers that they were bought free, like slaves whose price has been paid. The price was not silver or gold but the precious blood of Christ, a lamb without blemish. God had this in mind before the world was made, so their faith and hope rest on him.",
+  "exercises": [
+    {
+      "id": "db-9-05-e21",
+      "type": "true_false",
+      "statement": "According to Peter, God's plan is older than the world.",
+      "answer": true,
+      "explain": "The rescue was not an emergency solution."
+    },
+    {
+      "id": "db-9-05-e22",
+      "type": "multiple_choice",
+      "prompt": "From what were they set free, according to Peter?",
+      "options": [
+        "From paying taxes",
+        "From the empty way of life of their ancestors",
+        "From all illness",
+        "From Roman citizenship"
+      ],
+      "answer": 1,
+      "explain": "One can be free on the outside and still live an empty life."
+    },
+    {
+      "id": "db-9-05-e23",
+      "type": "fill_gap",
+      "text": "You were redeemed with the precious ___ of Christ.",
+      "options": [
+        "book",
+        "blood",
+        "gold"
+      ],
+      "answer": 1,
+      "explain": "Peter uses the language of the Passover night."
+    },
+    {
+      "id": "db-9-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Silver and gold",
+          "right": "Pass away"
+        },
+        {
+          "left": "The lamb",
+          "right": "Without blemish or spot"
+        },
+        {
+          "left": "Redeemed",
+          "right": "Bought free"
+        },
+        {
+          "left": "Before the world was made",
+          "right": "God's plan was ready"
+        }
+      ],
+      "explain": "Exodus, Paul and Peter all speak of the same lamb."
+    },
+    {
+      "id": "db-9-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Live in reverence before the Father",
+        "You were not redeemed with silver",
+        "You were redeemed with Christ's blood",
+        "Your faith and hope are in God"
+      ],
+      "explain": "Those who know what they cost know what they are worth."
+    }
+  ],
+  "reflection": "How does it change your view of yourself that such a price was paid?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

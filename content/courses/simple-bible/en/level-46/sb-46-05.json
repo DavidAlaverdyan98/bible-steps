@@ -1,0 +1,93 @@
+{
+  "id": "sb-46-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 46,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Jesus is taken up to heaven",
+  "passageLabel": "The ascension in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 1,
+    "verses": "1-11"
+  },
+  "estMinutes": 3,
+  "summary": "For forty days the risen Jesus speaks with his disciples about the kingdom of God. He promises them the Holy Spirit and says that they will be his witnesses to the ends of the earth. Then he is lifted up, and a cloud hides him from their sight.",
+  "exercises": [
+    {
+      "id": "sb-46-05-e21",
+      "type": "true_false",
+      "statement": "Jesus told the disciples the exact time when everything would be fulfilled.",
+      "answer": false,
+      "explain": "He said that those times are in the Father's hands."
+    },
+    {
+      "id": "sb-46-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the disciples have to wait for?",
+      "options": [
+        "A ship",
+        "The Holy Spirit",
+        "A letter from Rome",
+        "A new king"
+      ],
+      "answer": 1,
+      "explain": "They were not to begin in their own strength."
+    },
+    {
+      "id": "sb-46-05-e23",
+      "type": "fill_gap",
+      "text": "You will be my ___ to the ends of the earth.",
+      "options": [
+        "soldiers",
+        "witnesses",
+        "judges"
+      ],
+      "answer": 1,
+      "explain": "A witness tells what they have seen and heard."
+    },
+    {
+      "id": "sb-46-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Forty days",
+          "right": "He appeared to them"
+        },
+        {
+          "left": "The cloud",
+          "right": "Hid him from their sight"
+        },
+        {
+          "left": "Two men in white",
+          "right": "Spoke to the disciples"
+        },
+        {
+          "left": "Jerusalem",
+          "right": "There they were to wait"
+        }
+      ],
+      "explain": "The two men said that Jesus would come again."
+    },
+    {
+      "id": "sb-46-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus speaks about the kingdom",
+        "He promises the Holy Spirit",
+        "He is taken up",
+        "Two men in white speak to them"
+      ],
+      "explain": "They stopped looking up and went back to wait and pray."
+    }
+  ],
+  "reflection": "What are you waiting for from God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

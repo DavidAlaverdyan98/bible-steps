@@ -1,0 +1,93 @@
+{
+  "id": "sb-49-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 49,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Lydia opens her home",
+  "passageLabel": "Paul in Philippi in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 16,
+    "verses": "11-15"
+  },
+  "estMinutes": 3,
+  "summary": "In Philippi Paul and his friends look for a place of prayer by the river and speak with the women there. One of them is Lydia, who sells purple cloth. The Lord opens her heart, she is baptised with her household, and she invites the travellers to stay.",
+  "exercises": [
+    {
+      "id": "sb-49-01-e21",
+      "type": "true_false",
+      "statement": "Lydia invited Paul and his friends to stay at her house.",
+      "answer": true,
+      "explain": "An open heart led to an open door."
+    },
+    {
+      "id": "sb-49-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Lydia sell?",
+      "options": [
+        "Fish",
+        "Books",
+        "Bread",
+        "Purple cloth"
+      ],
+      "answer": 3,
+      "explain": "Purple was expensive, and rich people wore it."
+    },
+    {
+      "id": "sb-49-01-e23",
+      "type": "fill_gap",
+      "text": "The Lord opened Lydia's ___.",
+      "options": [
+        "purse",
+        "window",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "Paul spoke, but it was God who made her listen."
+    },
+    {
+      "id": "sb-49-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Paul",
+          "right": "Spoke with the women"
+        },
+        {
+          "left": "The river",
+          "right": "A place of prayer"
+        },
+        {
+          "left": "Lydia",
+          "right": "Sold purple cloth"
+        },
+        {
+          "left": "Her house",
+          "right": "Became a home for the travellers"
+        }
+      ],
+      "explain": "A small meeting by a river became the beginning of a church."
+    },
+    {
+      "id": "sb-49-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They sail to Macedonia",
+        "They go to the river",
+        "Lydia listens",
+        "She invites them to her home"
+      ],
+      "explain": "Saul, who used to enter houses to arrest people, was now a welcome guest."
+    }
+  ],
+  "reflection": "For whom could you open your door?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

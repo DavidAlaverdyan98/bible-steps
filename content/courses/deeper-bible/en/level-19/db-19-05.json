@@ -1,0 +1,93 @@
+{
+  "id": "db-19-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 19,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Walking in the light",
+  "passageLabel": "The first letter of John",
+  "passageRef": {
+    "book": "1JN",
+    "chapter": 1,
+    "verses": "5-10"
+  },
+  "estMinutes": 4,
+  "summary": "John writes that God is light and that in him there is no darkness at all. To walk in the light does not mean to be without fault, but to hide nothing. If we say we have no sin, we deceive ourselves; if we confess, God is faithful and just and forgives us.",
+  "exercises": [
+    {
+      "id": "db-19-05-e21",
+      "type": "true_false",
+      "statement": "John says that real Christians have no sin to confess.",
+      "answer": false,
+      "explain": "Whoever claims this deceives themselves."
+    },
+    {
+      "id": "db-19-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What are the results of walking in the light?",
+      "options": [
+        "Riches and honour",
+        "Fellowship with one another and cleansing",
+        "A life without questions",
+        "Freedom from all illness"
+      ],
+      "answer": 1,
+      "explain": "Honesty before God also brings people closer to each other."
+    },
+    {
+      "id": "db-19-05-e23",
+      "type": "fill_gap",
+      "text": "If we ___ our sins, he is faithful and just to forgive us.",
+      "options": [
+        "forget",
+        "confess",
+        "hide"
+      ],
+      "answer": 1,
+      "explain": "Forgiveness rests on God's faithfulness and not on our feelings."
+    },
+    {
+      "id": "db-19-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "God",
+          "right": "Is light"
+        },
+        {
+          "left": "Darkness",
+          "right": "Hiding and lying"
+        },
+        {
+          "left": "Walking in the light",
+          "right": "Living openly"
+        },
+        {
+          "left": "Confessing",
+          "right": "Saying the truth about oneself"
+        }
+      ],
+      "explain": "Light can hurt the eyes at first, but it shows the way home."
+    },
+    {
+      "id": "db-19-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the way back through this level.",
+      "items": [
+        "David hears the truth",
+        "He breaks his silence",
+        "The son comes home",
+        "We walk in the light"
+      ],
+      "explain": "Turning back is not a single moment only but a way of living."
+    }
+  ],
+  "reflection": "What would you like to bring from the dark into the light?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

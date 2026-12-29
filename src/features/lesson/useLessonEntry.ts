@@ -1,24 +1,31 @@
 import { env } from '@/config/env';
 import { getLesson, type ContentError, type LessonEntry } from '@/content/loader';
-import { err, type Result } from '@/lib/result';
+import { err, ok, type Result } from '@/lib/result';
 import { useContentLanguage, useLessonStates } from '@/state/selectors';
 
 export type LessonEntryError = ContentError | { kind: 'locked-lesson'; lessonId: string };
 
+/** D95: `testMode` plays a locked lesson that saves nothing (development builds only). */
+export type PlayableEntry = LessonEntry & { testMode: boolean };
+
 /**
  * The lesson to play, in the app language, as this build's channel shows it (R23, D32). A locked
- * lesson is refused even when its route is opened directly, for example from a link (R4); a
- * finished one can be repeated (D9).
+ * lesson is refused even when its route is opened directly, for example from a link (R4), unless
+ * `allowLocked` ("Show all levels" on, D95): then it plays in test mode. A finished one can be
+ * repeated (D9).
  */
 export function useLessonEntry(
   lessonId: string | undefined,
-): Result<LessonEntry, LessonEntryError> {
+  allowLocked = false,
+): Result<PlayableEntry, LessonEntryError> {
   const lang = useContentLanguage();
   const entry = getLesson(lessonId ?? '', lang, env.contentChannel);
   const states = useLessonStates(entry.ok ? entry.value.lesson.course : null);
   if (!entry.ok) return entry;
-  const state = states.find((s) => s.entry.lesson.id === entry.value.lesson.id)?.state;
-  return state === 'locked'
-    ? err({ kind: 'locked-lesson', lessonId: entry.value.lesson.id })
-    : entry;
+  const locked =
+    states.find((s) => s.entry.lesson.id === entry.value.lesson.id)?.state === 'locked';
+  if (locked && !allowLocked) {
+    return err({ kind: 'locked-lesson', lessonId: entry.value.lesson.id });
+  }
+  return ok({ ...entry.value, testMode: locked });
 }

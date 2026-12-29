@@ -1,0 +1,93 @@
+{
+  "id": "db-24-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 24,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Set apart from birth",
+  "passageLabel": "Paul tells his own story in Galatians",
+  "passageRef": {
+    "book": "GAL",
+    "chapter": 1,
+    "verses": "11-24"
+  },
+  "estMinutes": 4,
+  "summary": "Paul had persecuted the church and was proud of his zeal. Then God, who had set him apart before he was born, revealed his Son to him by grace, so that he should proclaim him among the nations. People said with amazement: the one who once attacked the faith now preaches it.",
+  "exercises": [
+    {
+      "id": "db-24-05-e21",
+      "type": "true_false",
+      "statement": "Paul says that he received his message from a famous teacher.",
+      "answer": false,
+      "explain": "He says that he received it through a revelation of Jesus Christ."
+    },
+    {
+      "id": "db-24-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the churches do when they heard about Paul?",
+      "options": [
+        "They wrote him a warning",
+        "They praised God",
+        "They chose him as king",
+        "They laughed"
+      ],
+      "answer": 1,
+      "explain": "The change in one person made others thank God."
+    },
+    {
+      "id": "db-24-05-e23",
+      "type": "fill_gap",
+      "text": "God called me through his ___.",
+      "options": [
+        "grace",
+        "anger",
+        "army"
+      ],
+      "answer": 0,
+      "explain": "Paul can explain his life only with this word."
+    },
+    {
+      "id": "db-24-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Before",
+          "right": "Persecuted the church"
+        },
+        {
+          "left": "God's call",
+          "right": "Began before his birth"
+        },
+        {
+          "left": "The nations",
+          "right": "Paul's field of work"
+        },
+        {
+          "left": "The churches",
+          "right": "Praised God because of him"
+        }
+      ],
+      "explain": "His words remind us of Jeremiah, who was also known before birth."
+    },
+    {
+      "id": "db-24-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul persecutes the church",
+        "God reveals his Son to him",
+        "He goes to Arabia",
+        "Later he visits Peter"
+      ],
+      "explain": "From Isaiah to Paul, the call begins with God and never with human merit."
+    }
+  ],
+  "reflection": "How would you tell in three sentences what God has done in your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

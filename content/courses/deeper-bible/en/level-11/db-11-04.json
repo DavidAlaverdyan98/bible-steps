@@ -1,0 +1,93 @@
+{
+  "id": "db-11-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 11,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Deeper than the letter",
+  "passageLabel": "Jesus and the law in the Sermon on the Mount",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 5,
+    "verses": "17-26"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus says that he has not come to abolish the law but to fulfil it. Then he shows how deep it goes: the command not to kill already concerns the anger and contempt in us. Whoever remembers a quarrel should first make peace with his brother and only then bring his gift to the altar.",
+  "exercises": [
+    {
+      "id": "db-11-04-e21",
+      "type": "true_false",
+      "statement": "Jesus said that he had come to do away with the law.",
+      "answer": false,
+      "explain": "He came to bring it to its full meaning."
+    },
+    {
+      "id": "db-11-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What should someone do who remembers at the altar that a brother has something against him?",
+      "options": [
+        "First go and be reconciled",
+        "Pray longer",
+        "Say nothing",
+        "Bring a larger gift"
+      ],
+      "answer": 0,
+      "explain": "Peace with a neighbour belongs to the worship of God."
+    },
+    {
+      "id": "db-11-04-e23",
+      "type": "fill_gap",
+      "text": "Leave your ___ there before the altar.",
+      "options": [
+        "friend",
+        "cloak",
+        "gift"
+      ],
+      "answer": 2,
+      "explain": "God can wait for the gift, but the brother should not have to wait."
+    },
+    {
+      "id": "db-11-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "To fulfil",
+          "right": "To bring to full meaning"
+        },
+        {
+          "left": "Anger",
+          "right": "The beginning of violence"
+        },
+        {
+          "left": "An insult",
+          "right": "Contempt for God's image"
+        },
+        {
+          "left": "Reconciliation",
+          "right": "Comes before the offering"
+        }
+      ],
+      "explain": "Remember God's words to Cain about sin at the door."
+    },
+    {
+      "id": "db-11-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "I have come to fulfil the law",
+        "You have heard: do not kill",
+        "Whoever is angry stands under judgment",
+        "First be reconciled to your brother"
+      ],
+      "explain": "Jesus goes from the deed to its root, as the last commandment did."
+    }
+  ],
+  "reflection": "With whom do you need to make peace before you pray?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

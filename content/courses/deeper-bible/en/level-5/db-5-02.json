@@ -1,0 +1,93 @@
+{
+  "id": "db-5-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 5,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The bow in the clouds",
+  "passageLabel": "God's covenant with Noah in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 9,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "After the flood God makes a covenant with Noah, with his descendants and even with the animals. He will never again destroy the earth with a flood. The sign is his bow in the clouds; God binds himself by a promise, although he knows the human heart.",
+  "exercises": [
+    {
+      "id": "db-5-02-e21",
+      "type": "true_false",
+      "statement": "The covenant includes the animals too.",
+      "answer": true,
+      "explain": "God mentions every living creature several times."
+    },
+    {
+      "id": "db-5-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Who will look at the bow and remember, according to the text?",
+      "options": [
+        "The birds",
+        "The kings of the earth",
+        "God",
+        "Only Noah"
+      ],
+      "answer": 2,
+      "explain": "We see the bow and may know that God remembers."
+    },
+    {
+      "id": "db-5-02-e23",
+      "type": "fill_gap",
+      "text": "I set my ___ in the clouds.",
+      "options": [
+        "sword",
+        "throne",
+        "bow"
+      ],
+      "answer": 2,
+      "explain": "The Hebrew word is also used for a warrior's bow. Many see here a weapon that God has hung up."
+    },
+    {
+      "id": "db-5-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Blood",
+          "right": "Stands for life"
+        },
+        {
+          "left": "The image of God",
+          "right": "Reason to protect human life"
+        },
+        {
+          "left": "The covenant",
+          "right": "God's binding promise"
+        },
+        {
+          "left": "The bow",
+          "right": "The sign in the sky"
+        }
+      ],
+      "explain": "Human life is protected because people still bear God's image, even after the flood."
+    },
+    {
+      "id": "db-5-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God blesses Noah and his sons",
+        "He protects human life",
+        "He makes a covenant",
+        "He gives the bow as a sign"
+      ],
+      "explain": "After judgment God's word is a promise."
+    }
+  ],
+  "reflection": "Which sign reminds you of God's faithfulness?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

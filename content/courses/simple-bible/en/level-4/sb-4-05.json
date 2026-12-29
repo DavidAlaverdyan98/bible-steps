@@ -1,0 +1,93 @@
+{
+  "id": "sb-4-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 4,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A soldier who trusted",
+  "passageLabel": "The centurion's servant in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 8,
+    "verses": "5-13"
+  },
+  "estMinutes": 3,
+  "summary": "A Roman officer asks Jesus to help his sick servant. He believes that Jesus only needs to say the word. Jesus is amazed at such faith and says that many will come from east and west to sit with Abraham in God's kingdom.",
+  "exercises": [
+    {
+      "id": "sb-4-05-e21",
+      "type": "true_false",
+      "statement": "The officer believed Jesus could heal without coming to his house.",
+      "answer": true,
+      "explain": "He knew what an order means, and he trusted that the word of Jesus was enough."
+    },
+    {
+      "id": "sb-4-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Who was ill in the officer's house?",
+      "options": [
+        "His servant",
+        "His son",
+        "His mother",
+        "His horse"
+      ],
+      "answer": 0,
+      "explain": "The officer came to ask for someone who worked for him."
+    },
+    {
+      "id": "sb-4-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus said he had not found such ___ in Israel.",
+      "options": [
+        "faith",
+        "strength",
+        "gold"
+      ],
+      "answer": 0,
+      "explain": "A foreigner became an example of trust."
+    },
+    {
+      "id": "sb-4-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The officer",
+          "right": "Asked for help"
+        },
+        {
+          "left": "The servant",
+          "right": "Lay ill at home"
+        },
+        {
+          "left": "Jesus",
+          "right": "Was amazed at the faith"
+        },
+        {
+          "left": "People from east and west",
+          "right": "Will sit with Abraham"
+        }
+      ],
+      "explain": "God promised Abraham a blessing for all peoples, and here we see it begin."
+    },
+    {
+      "id": "sb-4-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The officer comes to Jesus",
+        "Jesus offers to come",
+        "The officer asks for just a word",
+        "The servant gets well"
+      ],
+      "explain": "The servant was healed in that same hour."
+    }
+  ],
+  "reflection": "For whom would you ask help from God today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

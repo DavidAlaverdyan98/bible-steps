@@ -1,0 +1,93 @@
+{
+  "id": "sb-27-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 27,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "David dances for joy",
+  "passageLabel": "The ark comes to Jerusalem in the second book of Samuel",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 6,
+    "verses": "12-19"
+  },
+  "estMinutes": 3,
+  "summary": "King David brings the ark of God to Jerusalem with shouting and trumpets. He dances before the Lord with all his strength. When the ark is in its tent, he blesses the people and gives food to everyone.",
+  "exercises": [
+    {
+      "id": "sb-27-01-e21",
+      "type": "true_false",
+      "statement": "David gave food to both men and women that day.",
+      "answer": true,
+      "explain": "Each person received bread and more, so that all could share the joy."
+    },
+    {
+      "id": "sb-27-01-e22",
+      "type": "multiple_choice",
+      "prompt": "How did David come before the ark?",
+      "options": [
+        "Asleep",
+        "Riding a horse",
+        "Dancing",
+        "Sitting on a throne"
+      ],
+      "answer": 2,
+      "explain": "The king was not ashamed to show his joy before God."
+    },
+    {
+      "id": "sb-27-01-e23",
+      "type": "fill_gap",
+      "text": "Michal looked out of a ___ and despised David.",
+      "options": [
+        "window",
+        "tower",
+        "door"
+      ],
+      "answer": 0,
+      "explain": "Saul's daughter thought that such dancing did not suit a king."
+    },
+    {
+      "id": "sb-27-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The ark",
+          "right": "The sign of God's presence"
+        },
+        {
+          "left": "David",
+          "right": "Danced before the Lord"
+        },
+        {
+          "left": "The people",
+          "right": "Shouted for joy"
+        },
+        {
+          "left": "Michal",
+          "right": "Watched from above"
+        }
+      ],
+      "explain": "One event brought joy to many and anger to one."
+    },
+    {
+      "id": "sb-27-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The ark is brought up with joy",
+        "David dances",
+        "The ark is set in its tent",
+        "David gives food to the people"
+      ],
+      "explain": "Joy before God turned into a meal for everyone."
+    }
+  ],
+  "reflection": "How do you show your joy to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-45-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 45,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Swords into ploughshares",
+  "passageLabel": "Isaiah's vision of peace",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 2,
+    "verses": "1-5"
+  },
+  "estMinutes": 4,
+  "summary": "Isaiah sees the hill of the temple raised above all mountains, and the nations stream towards it. They do not come with armies but because they want to learn God's ways. God settles their quarrels, and so weapons are no longer needed: swords become ploughshares and spears pruning hooks.",
+  "exercises": [
+    {
+      "id": "db-45-01-e21",
+      "type": "true_false",
+      "statement": "In the vision the nations come of their own free will.",
+      "answer": true,
+      "explain": "They say to one another: come, let us go up to the mountain of the Lord."
+    },
+    {
+      "id": "db-45-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What will the nations no longer learn?",
+      "options": [
+        "Farming",
+        "War",
+        "Singing",
+        "Reading"
+      ],
+      "answer": 1,
+      "explain": "Peace too has to be learned, and the teacher is God."
+    },
+    {
+      "id": "db-45-01-e23",
+      "type": "fill_gap",
+      "text": "Come, let us walk in the ___ of the Lord!",
+      "options": [
+        "army",
+        "shadow",
+        "light"
+      ],
+      "answer": 2,
+      "explain": "The vision of the future ends with a step for today."
+    },
+    {
+      "id": "db-45-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The sword",
+          "right": "Becomes a ploughshare"
+        },
+        {
+          "left": "The spear",
+          "right": "Becomes a pruning hook"
+        },
+        {
+          "left": "The mountain",
+          "right": "Draws the nations"
+        },
+        {
+          "left": "The word of the Lord",
+          "right": "Goes out from Jerusalem"
+        }
+      ],
+      "explain": "The metal stays the same, but now it feeds people instead of killing them."
+    },
+    {
+      "id": "db-45-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The mountain of the Lord stands firm",
+        "The nations stream to it",
+        "Swords become ploughshares",
+        "Let us walk in the light"
+      ],
+      "explain": "The prophet Micah hands down almost the same words."
+    }
+  ],
+  "reflection": "What in your life is still a sword and could become a tool?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

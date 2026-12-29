@@ -1,0 +1,93 @@
+{
+  "id": "db-46-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 46,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Not ashamed of the gospel",
+  "passageLabel": "The theme of the letter to the Romans",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 1,
+    "verses": "16-17"
+  },
+  "estMinutes": 4,
+  "summary": "Paul writes to the capital of the empire, where power counts, and he says: I am not ashamed of the gospel. For it is the power of God for salvation to everyone who believes. In it God's righteousness is revealed, and Paul supports this with the words of Habakkuk.",
+  "exercises": [
+    {
+      "id": "db-46-02-e21",
+      "type": "true_false",
+      "statement": "Paul speaks of the gospel as a power and not only as a teaching.",
+      "answer": true,
+      "explain": "Good news does something with those who trust in it."
+    },
+    {
+      "id": "db-46-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Which prophet does Paul quote?",
+      "options": [
+        "Elijah",
+        "Habakkuk",
+        "Haggai",
+        "Joel"
+      ],
+      "answer": 1,
+      "explain": "Six hundred years lie between the watchtower and this letter."
+    },
+    {
+      "id": "db-46-02-e23",
+      "type": "fill_gap",
+      "text": "I am not ___ of the gospel.",
+      "options": [
+        "tired",
+        "sure",
+        "ashamed"
+      ],
+      "answer": 2,
+      "explain": "A message about a crucified man sounded shameful in Rome."
+    },
+    {
+      "id": "db-46-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The gospel",
+          "right": "God's power to save"
+        },
+        {
+          "left": "Everyone who believes",
+          "right": "There is no limit"
+        },
+        {
+          "left": "Righteousness",
+          "right": "Comes from God"
+        },
+        {
+          "left": "Faith",
+          "right": "The open hand"
+        }
+      ],
+      "explain": "Paul says to the Jew first and also to the Greek: nobody is left out."
+    },
+    {
+      "id": "db-46-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "I am not ashamed",
+        "The gospel is God's power",
+        "It is for everyone who believes",
+        "The righteous shall live by faith"
+      ],
+      "explain": "These two sentences hold the whole letter in a nutshell."
+    }
+  ],
+  "reflection": "In what situation do you find it hard to stand by your faith?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

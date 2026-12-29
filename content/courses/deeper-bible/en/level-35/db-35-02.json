@@ -1,0 +1,93 @@
+{
+  "id": "db-35-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 35,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The good shepherd",
+  "passageLabel": "Jesus the shepherd in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 10,
+    "verses": "11-18"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus takes up the words of Ezekiel and says: I am the good shepherd. The hired hand runs when the wolf comes, but the good shepherd lays down his life for the sheep. He also has other sheep that are not of this fold, and there will be one flock and one shepherd.",
+  "exercises": [
+    {
+      "id": "db-35-02-e21",
+      "type": "true_false",
+      "statement": "Jesus says that he gives his life of his own accord.",
+      "answer": true,
+      "explain": "No one takes it from him by force. This makes it a gift."
+    },
+    {
+      "id": "db-35-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Whom does Jesus mean, most probably, by the other sheep?",
+      "options": [
+        "People from other nations",
+        "The angels",
+        "The hired hands",
+        "Wild animals"
+      ],
+      "answer": 0,
+      "explain": "The promise to Abraham reaches as far as these words."
+    },
+    {
+      "id": "db-35-02-e23",
+      "type": "fill_gap",
+      "text": "I know my own, and my own ___ me.",
+      "options": [
+        "fear",
+        "pay",
+        "know"
+      ],
+      "answer": 2,
+      "explain": "Jesus compares this with how he and the Father know each other."
+    },
+    {
+      "id": "db-35-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The hired hand",
+          "right": "Runs from the wolf"
+        },
+        {
+          "left": "The wolf",
+          "right": "Scatters the flock"
+        },
+        {
+          "left": "The good shepherd",
+          "right": "Gives his life"
+        },
+        {
+          "left": "One flock",
+          "right": "Many peoples together"
+        }
+      ],
+      "explain": "No human shepherd would die so that his sheep live. This one does."
+    },
+    {
+      "id": "db-35-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "I am the good shepherd",
+        "The hired hand runs away",
+        "I know my sheep",
+        "I have other sheep too"
+      ],
+      "explain": "God said I myself will search for them. Jesus says: that is what I am doing."
+    }
+  ],
+  "reflection": "How do you recognise the voice of the good shepherd among many voices?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}
