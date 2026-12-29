@@ -120,7 +120,7 @@ export async function runSync(
     catalog,
     completedLessonIds: new Set(completed.map((c) => c.lessonId)),
     marks,
-    people: [],
+    people: await store.readPeople(tx),
     recentAccepted: await store.readRecentAccepted(tx, userId, since),
   });
   if (!judged.ok) {
@@ -197,7 +197,14 @@ export async function runSync(
   queue = queue.filter((i) => !removed.has(i.exerciseId));
   const review = await saveReview(tx, userId, before, queue, removed, now, request.reviewCursor);
 
-  // 6. The enrollment's mark moves forward only past done lessons, never back (D16, D96).
+  // 6. The enrollment's mark moves forward only past done lessons, never back (D16, D96). A
+  //    course without a row gets one only for a user's very first lesson played on its road
+  //    (D47, R25); a lesson finished from a person's page never adds a course (R5, R7).
+  const openedOnRoad = new Set<string>();
+  for (const v of judged.value) {
+    const courseId = payloadById.get(v.clientResultId)?.courseId;
+    if (courseId && v.openInCourse && v.verdict.status !== 'rejected') openedOnRoad.add(courseId);
+  }
   for (const courseId of touchedCourses) {
     const ordered = catalog
       .filter((l) => l.courseId === courseId)
@@ -205,7 +212,11 @@ export async function runSync(
       .map((l) => l.lessonId);
     const done = completedNow.filter((c) => c.courseId === courseId).map((c) => c.lessonId);
     const current = nextMark(ordered, done, marks.get(courseId) ?? null);
-    if (current) await store.saveEnrollment(tx, userId, courseId, current, now);
+    if (current === null) continue;
+    if (marks.has(courseId)) await store.saveMark(tx, userId, courseId, current);
+    else if (marks.size === 0 && openedOnRoad.has(courseId)) {
+      await store.saveEnrollment(tx, userId, courseId, current, now);
+    }
   }
 
   // 7. Rebuild the touched days (D1, D49, D53) and replay the streak (D4).
@@ -309,6 +320,8 @@ export async function runSync(
           ].sort(),
         })),
         totals,
+        // D96: every lesson done, in any course, also courses the user doesn't take.
+        completedLessonIds: [...new Set(completedNow.map((c) => c.lessonId))].sort(),
         reviewDueToday: dueItems(queue, today).filter((i) => activeCourses.has(i.courseId)).length,
         ...(challenges === undefined ? {} : { challenges }),
       },

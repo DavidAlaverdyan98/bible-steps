@@ -2,6 +2,7 @@ import { TERMS_VERSION } from './domain/config.ts';
 import { consentNeeded } from './domain/consent.ts';
 import type { TransactionSql } from './deps.ts';
 import type { ReviewItem, ReviewLevel } from './domain/review.ts';
+import type { PersonPath } from './domain/people.ts';
 import type { CatalogLesson } from './domain/serverChecks.ts';
 import { localDate } from './domain/time.ts';
 
@@ -87,6 +88,17 @@ export async function readCatalog(tx: Tx): Promise<CatalogEntry[]> {
 }
 
 /** Lessons completed (accepted or progress_only), with their course (D16). */
+/** D96: People of the Bible, each person's lessons in story order. Not user data. */
+export async function readPeople(tx: Tx): Promise<PersonPath[]> {
+  const rows = await tx<{ person_id: string; lesson_id: string }[]>`
+    select person_id, lesson_id from public.people_lessons order by person_id, position`;
+  const byPerson = new Map<string, string[]>();
+  for (const r of rows) {
+    byPerson.set(r.person_id, [...(byPerson.get(r.person_id) ?? []), r.lesson_id]);
+  }
+  return [...byPerson].map(([personId, lessonIds]) => ({ personId, lessonIds }));
+}
+
 export async function readCompleted(
   tx: Tx,
   userId: string,
@@ -176,6 +188,21 @@ export async function insertResult(tx: Tx, userId: string, r: NewResultRow): Pro
       ${r.startedAt}, ${r.finishedAt}, ${r.receivedAt}, ${r.localDate}, ${r.minutes},
       ${r.exerciseCount}, ${r.mistakes}, ${r.isRepeat}, ${r.status}, ${r.flags}::text[])
     on conflict (user_id, client_result_id) do nothing`;
+}
+
+/**
+ * D96: moves an existing enrollment's mark. Never creates a course: a lesson finished from a
+ * person's page must not add its course to the user's courses (R5, R7).
+ */
+export async function saveMark(
+  tx: Tx,
+  userId: string,
+  courseId: string,
+  currentLessonId: string,
+): Promise<void> {
+  await tx`
+    update public.course_enrollment set current_lesson_id = ${currentLessonId}
+     where user_id = ${userId} and course_id = ${courseId}`;
 }
 
 export async function saveEnrollment(

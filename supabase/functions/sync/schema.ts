@@ -125,6 +125,11 @@ export type SyncResponse = {
       currentLessonId: string;
       completedLessonIds: string[];
     }[];
+    /**
+     * D96: every lesson done, in any course (a lesson done from a person's page may be in a course
+     * the user doesn't take). New in D96: older apps ignore it.
+     */
+    completedLessonIds: string[];
     /** D86: all-time totals for Me: different lessons finished, official minutes, best streak, first day. */
     totals: { lessons: number; minutes: number; bestStreak: number; firstDay: string | null };
     /** R20: items due today in active courses, never the queue's total. */
