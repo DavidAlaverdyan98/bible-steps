@@ -1,6 +1,7 @@
 import type { TransactionSql } from "../_shared/deps.ts";
 import { z } from "../_shared/deps.ts";
-import { nextMark } from "../_shared/domain/unlock.ts";
+import { PEOPLE_COURSE_ID } from "../_shared/domain/config.ts";
+import { highestUnlockedId } from "../_shared/domain/unlock.ts";
 import type { Outcome } from "../_shared/endpoint.ts";
 import * as store from "../_shared/store.ts";
 import type { SyncResponse } from "../sync/schema.ts";
@@ -48,7 +49,8 @@ export async function runEnrollment(
       .filter((l) => l.courseId === input.courseId)
       .sort((a, b) => a.level - b.level || a.position - b.position)
       .map((l) => l.lessonId);
-    if (ordered.length === 0) {
+    // D98: People of the Bible is never in "My courses"; it opens only through its folder.
+    if (ordered.length === 0 || input.courseId === PEOPLE_COURSE_ID) {
       return {
         ok: false,
         status: 404,
@@ -56,12 +58,11 @@ export async function runEnrollment(
         message: "No such course.",
       };
     }
-    // D16, D96: a new course starts at its first lesson not done; a course added again keeps
-    // its stored mark (addEnrollment leaves it).
+    // D16, D41: a course added again starts where its progress left off.
     const done = completed.filter((c) => c.courseId === input.courseId).map((
       c,
     ) => c.lessonId);
-    const current = nextMark(ordered, done) ?? ordered[0] ?? "";
+    const current = highestUnlockedId(ordered, done) ?? ordered[0] ?? "";
     await store.addEnrollment(tx, userId, input.courseId, current, now);
   } else {
     await store.removeEnrollment(tx, userId, input.courseId);

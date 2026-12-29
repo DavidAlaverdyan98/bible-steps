@@ -1,86 +1,85 @@
 // GENERATED – do not edit. Copied from src/domain/unlock.ts by `npm run sync:domain` (D23).
 // Change the source file, then run `npm run sync:domain`.
 
-import { REPLACED_LESSON_IDS } from './retiredLessons.ts';
+/* Lessons unlock in order within a course (R4, D16, D41), or within each person (D98). */
 
-/* Lessons unlock in order within a course (R4, D16, D96; D96 replaces D41).
-   A lesson is open if it is done, if every lesson before it is done, or if it is at or before the
-   course's "kept open up to" mark (`course_enrollment.current_lesson_id`), which never moves back.
-   A lesson finished from a person's page (D96) is done, but opens nothing on the road after it. */
+import { PEOPLE_COURSE_ID } from './config.ts';
 
 export type LessonState = 'done' | 'current' | 'locked';
 
-/** The first lesson not done; the length of the course when every lesson is done. */
-function frontIndex(orderedIds: readonly string[], completed: ReadonlySet<string>): number {
-  const i = orderedIds.findIndex((id) => !completed.has(id));
-  return i === -1 ? orderedIds.length : i;
-}
-
 /**
- * D96: where the stored mark sits in `orderedIds`, or -1 when it counts for nothing: a lesson not
- * in the course (removed), or an old mark among the 50 replaced lessons (D94) whose lesson before
- * it isn't done. An old mark was set by progress that was retired, so it must not open the new
- * lessons that reuse those IDs.
- */
-export function markIndex(
-  orderedIds: readonly string[],
-  completed: ReadonlySet<string>,
-  mark: string | null,
-): number {
-  if (mark === null) return -1;
-  const i = orderedIds.indexOf(mark);
-  if (i <= 0) return i;
-  const before = orderedIds[i - 1];
-  if (REPLACED_LESSON_IDS.has(mark) && before !== undefined && !completed.has(before)) return -1;
-  return i;
-}
-
-/**
- * `orderedIds` is the course's lessons sorted by (level, position). Done lessons are "done";
- * open lessons not done yet are "current"; the rest are "locked". `mark` is the course's stored
- * mark, or null when there is none (no account, or a course never taken, D47).
+ * `orderedIds` is the course's lessons sorted by (level, position). Everything up to the lesson
+ * after the highest finished one is unlocked; unlocked lessons not yet finished are "current".
  */
 export function lessonStates(
   orderedIds: readonly string[],
   completedIds: Iterable<string>,
-  mark: string | null = null,
 ): { id: string; state: LessonState }[] {
   const completed = new Set(completedIds);
-  const lastOpen = Math.max(
-    frontIndex(orderedIds, completed),
-    markIndex(orderedIds, completed, mark),
-  );
+  const highestDone = orderedIds.reduce((max, id, i) => (completed.has(id) ? i : max), -1);
   return orderedIds.map((id, i) => ({
     id,
-    state: completed.has(id) ? 'done' : i <= lastOpen ? 'current' : 'locked',
+    state: completed.has(id) ? 'done' : i <= highestDone + 1 ? 'current' : 'locked',
   }));
 }
 
-/**
- * The lesson "Continue" opens: the first current one, or null when every lesson is done. After a
- * lesson is inserted before the mark, that is the inserted lesson.
- */
+/** The lesson "Continue" opens: the first current one, or null when every lesson is done. */
 export function nextLessonId(
   orderedIds: readonly string[],
   completedIds: Iterable<string>,
-  mark: string | null = null,
 ): string | null {
-  return (
-    lessonStates(orderedIds, completedIds, mark).find((s) => s.state === 'current')?.id ?? null
-  );
+  return lessonStates(orderedIds, completedIds).find((s) => s.state === 'current')?.id ?? null;
 }
 
 /**
- * D96: the mark to store: the later of the stored mark (if it counts) and the first lesson not
- * done (the last lesson when all are done). It never moves back, and lessons done from a person's
- * page never move it past a lesson that isn't done. Null for an empty course.
+ * What `course_enrollment.current_lesson_id` stores (D16): the highest unlocked lesson, i.e. the
+ * one after the highest finished one, or the last lesson when the last is done. Null for an empty
+ * course.
  */
-export function nextMark(
+export function highestUnlockedId(
   orderedIds: readonly string[],
   completedIds: Iterable<string>,
-  mark: string | null = null,
 ): string | null {
+  const states = lessonStates(orderedIds, completedIds);
+  const lastOpen = states.findLastIndex((s) => s.state !== 'locked');
+  return states[lastOpen]?.id ?? null;
+}
+
+/** A lesson's place in its course: its level, in (level, position) order. */
+export type PlacedLesson = { id: string; level: number };
+
+/**
+ * D98: People of the Bible, where each level is one person. In every level the first lesson is
+ * open and each next one opens once the one before it is done; levels never lock each other.
+ * `lessons` is sorted by (level, position).
+ */
+export function levelLessonStates(
+  lessons: readonly PlacedLesson[],
+  completedIds: Iterable<string>,
+): { id: string; state: LessonState }[] {
   const completed = new Set(completedIds);
-  const front = Math.min(frontIndex(orderedIds, completed), orderedIds.length - 1);
-  return orderedIds[Math.max(front, markIndex(orderedIds, completed, mark))] ?? null;
+  return lessons.map((lesson, i) => {
+    const before = lessons[i - 1];
+    const first = before === undefined || before.level !== lesson.level;
+    const state: LessonState = completed.has(lesson.id)
+      ? 'done'
+      : first || completed.has(before.id)
+        ? 'current'
+        : 'locked';
+    return { id: lesson.id, state };
+  });
+}
+
+/** R4, D41, D98: a course's lessons by its own rule: People of the Bible per person, others in order. */
+export function courseLessonStates(
+  courseId: string,
+  lessons: readonly PlacedLesson[],
+  completedIds: Iterable<string>,
+): { id: string; state: LessonState }[] {
+  return courseId === PEOPLE_COURSE_ID
+    ? levelLessonStates(lessons, completedIds)
+    : lessonStates(
+        lessons.map((l) => l.id),
+        completedIds,
+      );
 }

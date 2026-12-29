@@ -1,10 +1,16 @@
-/* Level and course complete (S16, R4, D67). */
+/* Level and course complete (S16, R4, D67); a person's story finished (D98). */
+
+import { PEOPLE_COURSE_ID } from './config.ts';
 
 export type Completion =
   | { readonly kind: 'level'; readonly level: number; readonly nextLevel: number | null }
-  | { readonly kind: 'course' };
+  | { readonly kind: 'course' }
+  /** D98: a person in People of the Bible, whose level is the person's `order`. */
+  | { readonly kind: 'person'; readonly level: number };
 
 export type CompletionInput = {
+  /** The lesson's course: People of the Bible completes a person, never a level or the course. */
+  readonly courseId?: string;
   /** The lesson just finished. */
   readonly lessonId: string;
   /** The course's lessons on this phone, with their levels. */
@@ -32,6 +38,8 @@ export function completionAfter(input: CompletionInput): Completion | null {
     return ids.length > 0 && ids.every((l) => done.has(l.id));
   };
   if (!allDone(lesson.level)) return null;
+  // D98: people don't lock each other, so no level opens and the course never "completes".
+  if (input.courseId === PEOPLE_COURSE_ID) return { kind: 'person', level: lesson.level };
   const levels = [...new Set([...input.courseLevels, lesson.level])].sort((a, b) => a - b);
   if (levels.every(allDone)) return { kind: 'course' };
   const nextLevel = levels.find((l) => l > lesson.level) ?? null;

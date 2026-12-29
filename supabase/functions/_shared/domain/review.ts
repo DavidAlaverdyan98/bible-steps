@@ -2,6 +2,7 @@
 // Change the source file, then run `npm run sync:domain`.
 
 import {
+  PEOPLE_COURSE_ID,
   PRACTICE_ITEMS_PER_MINUTE,
   PRACTICE_MAX_ITEMS,
   PRACTICE_MIN_ITEMS,
@@ -103,6 +104,17 @@ export function applyResult(items: readonly ReviewItem[], result: ReviewResult):
   return [...queue.values()].sort((a, b) => a.exerciseId.localeCompare(b.exerciseId));
 }
 
+/**
+ * R19, D98: the items Practice uses: those of active courses, plus People of the Bible, which is
+ * never in "My courses" but counts like any course.
+ */
+export function practiceItems(
+  items: readonly ReviewItem[],
+  activeCourseIds: ReadonlySet<string>,
+): ReviewItem[] {
+  return items.filter((i) => activeCourseIds.has(i.courseId) || i.courseId === PEOPLE_COURSE_ID);
+}
+
 /** R19, R20, D15: items due today or earlier, weakest first, then the earliest due. */
 export function dueItems(items: readonly ReviewItem[], today: LocalDate): ReviewItem[] {
   return items
@@ -113,19 +125,6 @@ export function dueItems(items: readonly ReviewItem[], today: LocalDate): Review
         a.dueDate.localeCompare(b.dueDate) ||
         a.exerciseId.localeCompare(b.exerciseId),
     );
-}
-
-/**
- * R19, R20, D96: the items Practice uses: those of the user's active courses, and every mistake
- * from a People of the Bible lesson, also in a course the user hasn't added (or removed). They are
- * due and repeated like any other item; the course is never added for the user.
- */
-export function practiceItems<T extends Pick<ReviewItem, 'courseId' | 'lessonId'>>(
-  items: readonly T[],
-  activeCourseIds: ReadonlySet<string>,
-  personLessonIds: ReadonlySet<string>,
-): T[] {
-  return items.filter((i) => activeCourseIds.has(i.courseId) || personLessonIds.has(i.lessonId));
 }
 
 /** D8: minutes left in today's goal × 3 items, between 6 and 30; 6 once the goal is met. */

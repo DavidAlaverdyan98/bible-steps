@@ -1,7 +1,7 @@
 import { NEW_TESTAMENT_ART } from './personArtNew';
 import { OLD_TESTAMENT_ART } from './personArtOld';
 
-/* People of the Bible logos (D96): one simple symbol per person, drawn on a 48 × 48 grid. Never a
+/* People of the Bible logos (D98): one simple symbol per person, drawn on a 48 × 48 grid. Never a
    face or a figure (AGENTS.md 9), only an object from the person's story. Pure data, so the app
    (PersonIcon) and the preview page (scripts/people-icons-preview.ts) draw the same thing. */
 

@@ -83,3 +83,32 @@ describe('completionAfter', () => {
     );
   });
 });
+
+describe('People of the Bible (D98)', () => {
+  const lessons = [
+    { id: 'pp-1-01', level: 1 },
+    { id: 'pp-1-02', level: 1 },
+    { id: 'pp-2-01', level: 2 },
+  ];
+  const after = (lessonId: string, doneBefore: string[]) =>
+    completionAfter({
+      courseId: 'bible-people',
+      lessonId,
+      lessons,
+      courseLevels: [1, 2],
+      doneBefore,
+    });
+
+  it("D98: the last lesson of a person finishes that person's story, never a level", () => {
+    expect(after('pp-1-02', ['pp-1-01'])).toEqual({ kind: 'person', level: 1 });
+    expect(after('pp-1-01', [])).toBeNull();
+  });
+
+  it('D98: finishing every person is still a person, not the course', () => {
+    expect(after('pp-2-01', ['pp-1-01', 'pp-1-02'])).toEqual({ kind: 'person', level: 2 });
+  });
+
+  it('D98, D67: a repeat finishes nothing again', () => {
+    expect(after('pp-1-02', ['pp-1-01', 'pp-1-02'])).toBeNull();
+  });
+});

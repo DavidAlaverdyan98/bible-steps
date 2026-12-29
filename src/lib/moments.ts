@@ -18,6 +18,7 @@ export const HERO_LINES = {
   streakExtended: ['hero.streakExtended.1'],
   levelComplete: ['hero.levelComplete.1'],
   courseComplete: ['hero.courseComplete.1'],
+  personComplete: ['hero.personComplete.1'],
 } as const;
 
 type LineKey = (typeof HERO_LINES)[keyof typeof HERO_LINES][number];
@@ -126,6 +127,16 @@ export function createMoments({ haptics, sounds, soundEnabled, random, later }: 
       return {
         mood: 'cheer',
         line: { key: pick(random, HERO_LINES.levelComplete) },
+        confetti: false,
+      };
+    },
+    /** D98: a person's story finished: the level sound and a cheer, no confetti, nothing earned. */
+    personComplete(): MomentResult {
+      haptics.success();
+      play('levelComplete');
+      return {
+        mood: 'cheer',
+        line: { key: pick(random, HERO_LINES.personComplete) },
         confetti: false,
       };
     },

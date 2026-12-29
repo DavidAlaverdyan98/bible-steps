@@ -8,9 +8,9 @@ import { personIconColors } from '@/ui/tokens';
 import { PERSON_ART } from './personArt';
 import { PersonIcon } from './PersonIcon';
 
-describe('PersonIcon (D96)', () => {
+describe('PersonIcon (D98)', () => {
   it.each(['light', 'dark'] as const)(
-    'D96: the logo sits on its %s tile and is hidden from screen readers',
+    'D98: the logo sits on its %s tile and is hidden from screen readers',
     async (scheme) => {
       await render(
         <ThemeOverride scheme={scheme}>
@@ -23,15 +23,18 @@ describe('PersonIcon (D96)', () => {
     },
   );
 
-  it('D96: every person in content/people.json has a logo, and every logo has a person', () => {
+  it('D98: every person in content/people.json has a logo', () => {
     const file = JSON.parse(
       readFileSync(join(__dirname, '..', '..', '..', 'content', 'people.json'), 'utf8'),
     ) as { people: { icon: string }[] };
-    const named = file.people.map((p) => p.icon).sort();
-    expect(Object.keys(PERSON_ART).sort()).toEqual(named);
+    for (const p of file.people) expect(PERSON_ART[p.icon]).toBeDefined();
   });
 
-  it('D96: no two logos are the same drawing', () => {
+  it('D98: all 36 people have their logo drawn, ready for the new people.json', () => {
+    expect(Object.keys(PERSON_ART)).toHaveLength(36);
+  });
+
+  it('D98: no two logos are the same drawing', () => {
     const drawings = Object.values(PERSON_ART).map((art) => art.map((s) => s.d).join('|'));
     expect(new Set(drawings).size).toBe(drawings.length);
   });

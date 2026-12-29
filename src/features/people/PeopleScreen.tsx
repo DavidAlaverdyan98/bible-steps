@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import type { PersonView } from '@/state/peopleModel';
+import type { PersonView } from '@/state/people';
 import { useContentLanguage } from '@/state/selectors';
 import { EmptyState } from '@/ui/EmptyState';
 import { IconButton } from '@/ui/IconButton';
-import { ProgressBar } from '@/ui/ProgressBar';
 import { SceneCard } from '@/ui/SceneCard';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
@@ -13,6 +12,7 @@ import { useTheme } from '@/ui/theme';
 import { sizes, spacing } from '@/ui/tokens';
 
 import { PersonIcon } from './PersonIcon';
+import { PersonProgress, personProgressLabel } from './PersonProgress';
 
 export type PeopleScreenProps = {
   people: readonly PersonView[];
@@ -20,10 +20,10 @@ export type PeopleScreenProps = {
   onBack: () => void;
 };
 
-/** D96: every person this build shows, with a logo, name and how many of their lessons are done. */
+/** D98: every person this build shows, with a logo, name and how many of their lessons are done. */
 export function PeopleScreen({ people, onOpenPerson, onBack }: PeopleScreenProps) {
   const { t } = useTranslation();
-  const { road, colors } = useTheme();
+  const { road } = useTheme();
   const lang = useContentLanguage();
   return (
     <Screen scroll background={road.sky}>
@@ -32,15 +32,15 @@ export function PeopleScreen({ people, onOpenPerson, onBack }: PeopleScreenProps
         {t('people.title')}
       </Text>
       {people.length === 0 ? <EmptyState line={t('people.notFound')} mood="thinking" /> : null}
-      {people.map(({ person, lessons, done }) => {
+      {people.map((view) => {
+        const { person } = view;
         const name = person.name[lang];
         const subtitle = person.subtitle[lang];
-        const total = lessons.length;
         return (
           <Pressable
             key={person.id}
             accessibilityRole="button"
-            accessibilityLabel={`${name}. ${subtitle}. ${t('people.progressLabel', { count: done, total })}`}
+            accessibilityLabel={`${name}. ${subtitle}. ${personProgressLabel(view, t)}`}
             onPress={() => onOpenPerson(person.id)}
           >
             <SceneCard style={styles.card}>
@@ -50,23 +50,7 @@ export function PeopleScreen({ people, onOpenPerson, onBack }: PeopleScreenProps
                 <Text variant="caption" color={{ value: road.muted }}>
                   {subtitle}
                 </Text>
-                <View style={styles.progress}>
-                  <View
-                    style={styles.bar}
-                    accessibilityElementsHidden
-                    importantForAccessibility="no-hide-descendants"
-                  >
-                    <ProgressBar
-                      done={done}
-                      total={total}
-                      height={spacing.s}
-                      colors={{ fill: colors.success, track: road.barTrack }}
-                    />
-                  </View>
-                  <Text variant="caption" color={{ value: road.muted }}>
-                    {t('people.progress', { count: done, total })}
-                  </Text>
-                </View>
+                <PersonProgress view={view} />
               </View>
             </SceneCard>
           </Pressable>
@@ -79,6 +63,4 @@ export function PeopleScreen({ people, onOpenPerson, onBack }: PeopleScreenProps
 const styles = StyleSheet.create({
   card: { padding: spacing.m, flexDirection: 'row', flexWrap: 'wrap', gap: spacing.m },
   text: { flexGrow: 1, flexBasis: sizes.courseTextMin, gap: spacing.xs },
-  progress: { flexDirection: 'row', alignItems: 'center', gap: spacing.s, flexWrap: 'wrap' },
-  bar: { flexGrow: 1, flexBasis: sizes.courseTextMin / 2 },
 });

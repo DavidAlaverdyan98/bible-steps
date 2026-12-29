@@ -8,6 +8,9 @@ export const DEFAULT_GOAL: GoalMinutes = 10;
 /** D26: a wrong exercise comes back at the end of the lesson at most this many times. */
 export const MAX_REPEATS = 2;
 
+/** D98: People of the Bible, the course shown only through its folder; one level per person. */
+export const PEOPLE_COURSE_ID = 'bible-people';
+
 /** D38: the "Three in a row!" banner. */
 export const RIGHT_IN_A_ROW_BANNER = 3;
 

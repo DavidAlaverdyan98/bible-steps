@@ -5,7 +5,7 @@ import { PERSON_ART } from '../src/features/people/personArt';
 import { colors, personIconColors, type ColorScheme } from '../src/ui/tokens';
 
 // npm run people:icons-preview -- <out.html>
-// Writes a page with every drawn People of the Bible logo (D96), by day and by night, at the
+// Writes a page with every drawn People of the Bible logo (D98), by day and by night, at the
 // app's sizes, from the same data the app draws. Nothing leaves this PC.
 
 const out = resolve(process.argv[2] ?? 'dist/people-icons.html');

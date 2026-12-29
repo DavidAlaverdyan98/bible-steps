@@ -172,6 +172,15 @@ Deno.test({ name: "enrollment", ...opts }, async (t) => {
           404,
           "unknown_course",
         ]);
+        // D98: People of the Bible is never added to "My courses".
+        const people = await enroll(u.token, {
+          courseId: "bible-people",
+          action: "add",
+        });
+        assertEquals([people.status, (await people.json()).error.code], [
+          404,
+          "unknown_course",
+        ]);
         const fresh = await newUser({ consent: false });
         const noConsent = await enroll(fresh.token, {
           courseId: COURSE,
@@ -194,31 +203,6 @@ Deno.test({ name: "enrollment", ...opts }, async (t) => {
         const rows =
           await sql`select 1 from public.course_enrollment where user_id = ${fresh.id}`;
         assertEquals(rows.length, 0);
-      },
-    );
-
-    await t.step(
-      "D96: a course added after a person's lessons starts at its first lesson not done",
-      async () => {
-        await sql`insert into public.people_lessons (person_id, position, lesson_id)
-                  values ('fn-enroll-person', 1, ${lessonId(9)})`;
-        try {
-          const u = await newUser();
-          // A lesson from a person's page as the very first lesson: no course row is made.
-          await ok(
-            await handleSync(request(u.token, body([result(9)])), deps()),
-          );
-          const list = await courses(
-            await enroll(u.token, { courseId: COURSE, action: "add" }),
-          );
-          assertEquals(
-            list.map((c) => [c.currentLessonId, c.completedLessonIds]),
-            [[lessonId(1), [lessonId(9)]]],
-          );
-        } finally {
-          await sql`delete from public.people_lessons
-                    where person_id = 'fn-enroll-person'`;
-        }
       },
     );
   } finally {

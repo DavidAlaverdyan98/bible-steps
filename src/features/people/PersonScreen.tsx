@@ -3,13 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { readerUrl } from '@/config/reader';
-import { getCourses } from '@/content/loader';
 import { log } from '@/lib/log';
-import type { PersonView } from '@/state/peopleModel';
+import type { PersonView } from '@/state/people';
 import { useContentLanguage } from '@/state/selectors';
 import { EmptyState } from '@/ui/EmptyState';
 import { IconButton } from '@/ui/IconButton';
-import { ProgressBar } from '@/ui/ProgressBar';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
@@ -17,6 +15,7 @@ import { borderWidth, radius, sizes, spacing } from '@/ui/tokens';
 
 import { PersonIcon } from './PersonIcon';
 import { PersonLessonRow } from './PersonLessonRow';
+import { PersonProgress, personProgressLabel } from './PersonProgress';
 
 export type PersonScreenProps = {
   view: PersonView | null;
@@ -28,9 +27,8 @@ export type PersonScreenProps = {
 };
 
 /**
- * D96: one person: logo, name and subtitle, their lessons in story order (done, open or locked,
- * with the course each comes from) and links to related people. Opening a lesson never adds its
- * course to my courses.
+ * D98: one person: logo, name and subtitle, their lessons in story order (done, open or locked)
+ * and links to related people. While their pack downloads, the page says so (R22).
  */
 export function PersonScreen({
   view,
@@ -40,7 +38,7 @@ export function PersonScreen({
   onBack,
 }: PersonScreenProps) {
   const { t } = useTranslation();
-  const { road, colors } = useTheme();
+  const { road } = useTheme();
   const lang = useContentLanguage();
   const back = <IconButton icon="arrow-back" label={t('courses.back')} onPress={onBack} />;
   if (!view) {
@@ -51,11 +49,8 @@ export function PersonScreen({
       </Screen>
     );
   }
-  const { person, lessons, done } = view;
-  const courses = getCourses();
-  const courseTitle = (courseId: string) =>
-    (courses.ok ? courses.value.find((c) => c.id === courseId)?.title[lang] : undefined) ?? '';
-  const nextId = lessons.find((l) => l.state === 'open' && l.entry)?.lessonId;
+  const { person, lessons } = view;
+  const nextId = lessons.find((l) => l.state === 'open')?.lessonId;
   const related = person.related.flatMap((id) => people.find((p) => p.person.id === id) ?? []);
   const muted = { value: road.muted };
   return (
@@ -70,35 +65,21 @@ export function PersonScreen({
           <Text color={muted}>{person.subtitle[lang]}</Text>
         </View>
       </View>
-      <View
-        accessible
-        accessibilityLabel={t('people.progressLabel', { count: done, total: lessons.length })}
-        style={styles.progress}
-      >
-        <View style={styles.bar}>
-          <ProgressBar
-            done={done}
-            total={lessons.length}
-            height={spacing.s}
-            colors={{ fill: colors.success, track: road.barTrack }}
-          />
-        </View>
-        <Text variant="caption" color={muted}>
-          {t('people.progress', { count: done, total: lessons.length })}
-        </Text>
+      <View accessible accessibilityLabel={personProgressLabel(view, t)}>
+        <PersonProgress view={view} />
       </View>
-      <Text variant="label" accessibilityRole="header" color={muted} style={styles.caps}>
-        {t('people.lessons')}
-      </Text>
+      {lessons.length > 0 ? (
+        <Text variant="label" accessibilityRole="header" color={muted} style={styles.caps}>
+          {t('people.lessons')}
+        </Text>
+      ) : null}
       {lessons.map((lesson) => (
         <PersonLessonRow
           key={lesson.lessonId}
           lesson={lesson}
-          courseTitle={courseTitle(lesson.courseId)}
           next={lesson.lessonId === nextId}
           onOpen={() => onOpenLesson(lesson.lessonId)}
           onRead={() => {
-            if (!lesson.entry) return;
             // D25: the in-app browser, so coming back is one tap.
             const { passageRef, lang: lessonLang } = lesson.entry.lesson;
             WebBrowser.openBrowserAsync(readerUrl(passageRef, lessonLang)).catch(() =>
@@ -137,8 +118,6 @@ export function PersonScreen({
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.l },
   headerText: { flexGrow: 1, flexBasis: sizes.courseTextMin, gap: spacing.xs },
-  progress: { flexDirection: 'row', alignItems: 'center', gap: spacing.s, flexWrap: 'wrap' },
-  bar: { flexGrow: 1, flexBasis: sizes.courseTextMin / 2 },
   caps: { textTransform: 'uppercase' },
   related: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.s },
   chip: {

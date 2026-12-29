@@ -9,7 +9,7 @@ import { radius, sizes, spacing } from '@/ui/tokens';
 
 import { PersonIcon } from './PersonIcon';
 
-/** D96: the folder on the Courses tab that opens People of the Bible. */
+/** D98: the folder on the Courses tab that opens People of the Bible. */
 export function PeopleFolderCard({
   count,
   icons,

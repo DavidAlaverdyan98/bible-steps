@@ -168,9 +168,6 @@ describe('retired lessons (D94)', () => {
       timeZone: 'Asia/Yerevan',
       catalog,
       completedLessonIds: new Set(retireLessonIds(['sb-1-01', 'sb-1-02', 'sb-1-03'])),
-      // D96: the old mark the server may still hold for those lessons.
-      marks: new Map([['simple-bible', 'sb-1-04']]),
-      people: [],
       recentAccepted: [],
     };
     const send = (lessonId: string): ResultToJudge => ({

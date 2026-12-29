@@ -273,8 +273,7 @@ Every table has RLS on. Clients may only `SELECT` their own rows (friends' data 
 |---|---|---|
 | `profiles` | `user_id` PK, `time_zone`, `time_zone_changed_at`, `daily_goal_minutes`, `ui_language`, `consent_learning_data_at`, `terms_version`, `terms_accepted_at`, `age_confirmed_at`, `created_at`; Step 4 adds `username` (citext, unique), `avatar_id`, `challenge_push_muted`, `username_reset_at` (set by a rename, D80) | 2, 4 |
 | `lessons_catalog` | `lesson_id` PK, `course_id`, `level`, `position`, `est_minutes`, `exercise_count`, `version`, `status`; Step 3 adds `exercise_ids text[]` (D17, D64) (written only by `catalog:publish`; readable when signed in) | 2, 3 |
-| `course_enrollment` | PK (`user_id`, `course_id`), `added_at`, `active`, `current_lesson_id` (D96: the "kept open up to" mark, only moves forward) | 2 |
-| `people_lessons` | PK (`person_id`, `position`), `lesson_id`: People of the Bible in story order (D96); written only by `catalog:publish`; no client access | People |
+| `course_enrollment` | PK (`user_id`, `course_id`), `added_at`, `active`, `current_lesson_id` | 2 |
 | `lesson_results` | `id`, `user_id`, `client_result_id`, `kind`, `lesson_id`, `course_id`, `started_at`, `finished_at`, `received_at`, `local_date`, `minutes`, `exercise_count`, `mistakes`, `is_repeat`, `status`, `flags text[]`; UNIQUE (`user_id`, `client_result_id`) | 2 |
 | `daily_activity` | PK (`user_id`, `local_date`), `minutes`, `sessions` (accepted sessions; 1+ is a streak day, D71), `goal_minutes`, `goal_met` (the goal only), `protected` | 2 |
 | `streaks` | `user_id` PK, `current`, `longest`, `grace_days` (always 0 since D71; to drop), `last_goal_date` (the last streak day since D71; to rename), `computed_at` (a cache of the replay, D4) | 2 |
@@ -333,7 +332,6 @@ type SyncResponse = {
     streak: { current: number; longest: number; graceDays: 0 };  // graceDays: always 0, for older phones (D71)
     days: { date: string; minutes: number; sessions: number; goalMinutes: number; goalMet: boolean; protected: boolean }[]; // last 35
     courses: { courseId: string; active: boolean; addedAt: string; currentLessonId: string; completedLessonIds: string[] }[];
-    completedLessonIds: string[];   // D96: every lesson done, in any course (also courses not taken)
     totals: { lessons: number; minutes: number; bestStreak: number; firstDay: string | null }; // D86: all time, from every day row
     reviewDueToday: number;           // Step 3: due today in active courses (R20)
     challenges?: ChallengeSummary[];  // Step 4 (D78): kept in memory on the phone, never saved; left out if the server fails to read them (the results still sync)

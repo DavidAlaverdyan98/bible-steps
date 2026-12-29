@@ -2,79 +2,48 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import type { PersonLesson } from '@/state/peopleModel';
+import type { PersonLesson } from '@/state/people';
 import { Badge } from '@/ui/Badge';
 import { SceneCard } from '@/ui/SceneCard';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
-import { courseColorId, sizes, spacing } from '@/ui/tokens';
+import { sizes, spacing } from '@/ui/tokens';
 
 const STATE_ICON = {
   done: 'checkmark-circle',
   open: 'play-circle',
   locked: 'lock-closed',
 } as const;
+const STATE_LABEL = {
+  done: 'people.lessonDone',
+  open: 'people.lessonOpen',
+  locked: 'people.lessonLocked',
+} as const;
 
 /**
- * D96: one lesson on a person's page: done, open or locked, its course, its passage in words and
- * "Read in the Bible" (never a reference, R14). A lesson not downloaded yet says so (R22).
+ * D98: one lesson on a person's page: done, open or locked, its passage in words and "Read in the
+ * Bible" (never a reference, R14). Done lessons can be repeated (D9).
  */
 export function PersonLessonRow({
   lesson,
-  courseTitle,
   next,
   onOpen,
   onRead,
 }: {
   lesson: PersonLesson;
-  courseTitle: string;
   /** The first open lesson not done yet. */
   next: boolean;
   onOpen: () => void;
   onRead: () => void;
 }) {
   const { t } = useTranslation();
-  const { colors, road, course } = useTheme();
-  const tint = course(courseColorId(lesson.courseId)).action;
+  const { colors, road } = useTheme();
   const { entry, state } = lesson;
   const iconColor =
     state === 'done' ? colors.success : state === 'open' ? colors.primary : road.muted;
   const muted = { value: road.muted };
-  const status = (
-    <Ionicons
-      name={entry ? STATE_ICON[state] : 'cloud-download-outline'}
-      size={sizes.iconLarge}
-      color={entry ? iconColor : road.muted}
-    />
-  );
-  if (!entry) {
-    return (
-      <SceneCard style={styles.card}>
-        <View
-          accessible
-          accessibilityLabel={`${t('people.lessonComing', { course: courseTitle })}. ${t('people.notDownloaded')}`}
-          style={styles.row}
-        >
-          {status}
-          <View style={styles.text}>
-            <Text variant="caption" color={{ value: tint }}>
-              {courseTitle}
-            </Text>
-            <Text color={muted}>{t('people.notDownloaded')}</Text>
-          </View>
-        </View>
-      </SceneCard>
-    );
-  }
   const title = entry.lesson.title;
-  const label = t(
-    state === 'done'
-      ? 'people.lessonDone'
-      : state === 'open'
-        ? 'people.lessonOpen'
-        : 'people.lessonLocked',
-    { title, course: courseTitle },
-  );
+  const label = t(STATE_LABEL[state], { title });
   return (
     <SceneCard style={styles.card}>
       <Pressable
@@ -86,14 +55,13 @@ export function PersonLessonRow({
         onPress={onOpen}
         style={styles.row}
       >
-        {status}
+        <Ionicons name={STATE_ICON[state]} size={sizes.iconLarge} color={iconColor} />
         <View style={styles.text}>
-          <View style={styles.top}>
-            <Text variant="caption" color={{ value: tint }}>
-              {courseTitle}
-            </Text>
-            {next ? <Badge label={t('people.upNext')} tone="info" /> : null}
-          </View>
+          {next ? (
+            <View style={styles.top}>
+              <Badge label={t('people.upNext')} tone="info" />
+            </View>
+          ) : null}
           <Text variant="label">{title}</Text>
           <Text variant="caption" color={muted}>
             {entry.lesson.passageLabel}

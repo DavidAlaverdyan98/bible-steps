@@ -1,7 +1,7 @@
 import { bar, circle } from './artPaths';
 import type { PersonArt } from './personArt';
 
-/* Logos for the people of the New Testament (D96). Objects only, never a face or a figure. */
+/* Logos for the people of the New Testament (D98). Objects only, never a face or a figure. */
 
 const river: PersonArt = [
   {

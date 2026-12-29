@@ -6,7 +6,7 @@ import { personIconColors, radius, sizes } from '@/ui/tokens';
 
 import { PERSON_ART } from './personArt';
 
-/** D96: a person's logo on its tile. Decorative: the person's name sits next to it. */
+/** D98: a person's logo on its tile. Decorative: the person's name sits next to it. */
 export function PersonIcon({ icon, size = sizes.courseTile }: { icon: string; size?: number }) {
   const { scheme } = useTheme();
   const tones = personIconColors[scheme];

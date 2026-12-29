@@ -64,6 +64,9 @@
     },
     "courseComplete": {
       "1": "Դուք ավարտեցիք ամբողջ դասընթացը։ Ապրե՛ք։"
+    },
+    "personComplete": {
+      "1": "Մի ամբողջ պատմություն՝ սկզբից մինչև վերջ։"
     }
   },
   "home": {
@@ -827,15 +830,20 @@
     "lessons": "Դասեր",
     "related": "Կապված մարդիկ",
     "relatedLabel": "Բացել՝ {{name}}",
-    "lessonDone": "{{title}}, {{course}}, անցած է",
-    "lessonOpen": "{{title}}, {{course}}, բաց է",
-    "lessonLocked": "{{title}}, {{course}}, դեռ բաց չէ",
-    "lessonComing": "{{course}}, դասը դեռ ներբեռնված չէ",
+    "lessonDone": "{{title}}, անցած է",
+    "lessonOpen": "{{title}}, բաց է",
+    "lessonLocked": "{{title}}, դեռ բաց չէ",
     "upNext": "Հաջորդը",
     "lockedHint": "Կբացվի, երբ ավարտեք նախորդ դասը։",
     "read": "Կարդալ Աստվածաշնչում",
     "readLabel": "Կարդալ Աստվածաշնչում՝ {{passage}}",
-    "notDownloaded": "Այս դասը կներբեռնվի, երբ առցանց լինեք։",
-    "notFound": "Այս անձը հասանելի չէ։"
+    "notDownloaded": "Այս մարդու դասերը կներբեռնվեն, երբ առցանց լինեք։",
+    "notFound": "Այս անձը հասանելի չէ։",
+    "finished": "Ավարտված է",
+    "completeTitle": "Դուք ավարտեցիք պատմությունը՝ «{{name}}»",
+    "completeCount_one": "Անցած դասեր՝ {{count, number}}",
+    "completeCount_other": "Անցած դասեր՝ {{count, number}}",
+    "completeNext": "Կարդացեք հաջորդը",
+    "completeNextLabel": "Բացել՝ «{{name}}»"
   }
 }

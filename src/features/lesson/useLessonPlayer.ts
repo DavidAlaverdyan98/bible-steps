@@ -212,7 +212,11 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
     const s = current.current;
     if (s.name !== 'complete' || !s.completion) return false;
     const moment =
-      s.completion.kind === 'course' ? moments.courseComplete() : moments.levelComplete();
+      s.completion.kind === 'course'
+        ? moments.courseComplete()
+        : s.completion.kind === 'person'
+          ? moments.personComplete()
+          : moments.levelComplete();
     update({ name: 'milestone', result: s.result, completion: s.completion, moment });
     return true;
   };

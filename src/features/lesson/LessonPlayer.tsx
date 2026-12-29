@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackHandler } from 'react-native';
 
-import { getCourses, type LessonEntry } from '@/content/loader';
+import { getCourse, type LessonEntry } from '@/content/loader';
 import { speed } from '@/lib/speed';
 import { EmptyState } from '@/ui/EmptyState';
 import { Screen } from '@/ui/Screen';
@@ -10,6 +10,7 @@ import { courseColorId } from '@/ui/tokens';
 
 import { CourseComplete } from '../milestones/CourseComplete';
 import { LevelComplete } from '../milestones/LevelComplete';
+import { PersonComplete } from '../milestones/PersonComplete';
 
 import { ExerciseView } from './ExerciseView';
 import { LeaveSheet } from './LeaveSheet';
@@ -22,22 +23,25 @@ export type LessonPlayerProps = PlayerOptions & {
   onExit: () => void;
   /** Continue on the Complete screen; leaving like any other exit when not given. */
   onFinished?: () => void;
+  /** D98: after a person's story, open another person (from "Read next"); else Continue. */
+  onOpenPerson?: (personId: string) => void;
 };
 
 /** The course's title in the lesson's language, for S16. */
 function courseTitle(courseId: string, lang: LessonEntry['lesson']['lang']): string {
-  const courses = getCourses();
-  return (courses.ok ? courses.value.find((c) => c.id === courseId)?.title[lang] : null) ?? '';
+  return getCourse(courseId)?.title[lang] ?? '';
 }
 
 /**
- * Intro → exercises with feedback → Complete → (S16 when a level or the course was just completed).
+ * Intro → exercises with feedback → Complete → (S16 when a level or the course was just completed;
+ * D98: a person's story in People of the Bible).
  * × and Android back ask before leaving a lesson.
  */
 export function LessonPlayer({
   entry,
   onExit,
   onFinished,
+  onOpenPerson,
   random,
   moments,
   testMode = false,
@@ -100,6 +104,17 @@ export function LessonPlayer({
         />
       );
     case 'milestone':
+      if (stage.completion.kind === 'person') {
+        return (
+          <PersonComplete
+            level={stage.completion.level}
+            lang={lesson.lang}
+            moment={stage.moment}
+            onOpenPerson={onOpenPerson ?? (() => done())}
+            onContinue={done}
+          />
+        );
+      }
       return stage.completion.kind === 'course' ? (
         <CourseComplete
           courseId={lesson.course}

@@ -50,3 +50,13 @@ describe('enrollment', () => {
     );
   });
 });
+
+describe('People of the Bible (D98)', () => {
+  it('D98: the server keeps a row for People of the Bible, but it never joins "my courses"', () => {
+    const server = [
+      { courseId: 'simple-bible', active: true, addedAt: '2027-01-01T00:00:00.000Z' },
+      { courseId: 'bible-people', active: true, addedAt: '2027-01-02T00:00:00.000Z' },
+    ];
+    expect(mergeServerCourses([], server, []).map((c) => c.courseId)).toEqual(['simple-bible']);
+  });
+});

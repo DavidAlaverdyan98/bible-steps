@@ -4,6 +4,8 @@
 /* The courses a user takes (R2, R3, R5, R6). A removed course stays in the list as inactive, so
    its progress is kept; adding it again makes it active and the most recently added (D14). */
 
+import { PEOPLE_COURSE_ID } from './config.ts';
+
 export type Enrollment = {
   readonly courseId: string;
   /** ISO instant of the last time it was added. */
@@ -34,7 +36,8 @@ export function unenroll(list: readonly Enrollment[], courseId: string): Enrollm
 
 /**
  * The server's courses win (R29), except those with a change not sent yet (`pending`). Courses
- * only on this phone stay; new ones from the server are added at the end.
+ * only on this phone stay; new ones from the server are added at the end. People of the Bible is
+ * never one of "my courses" (D98): the server keeps a row for its progress, the phone skips it.
  */
 export function mergeServerCourses(
   local: readonly Enrollment[],
@@ -50,7 +53,7 @@ export function mergeServerCourses(
   });
   const known = new Set(local.map((c) => c.courseId));
   for (const s of server) {
-    if (known.has(s.courseId) || !take(s)) continue;
+    if (known.has(s.courseId) || !take(s) || s.courseId === PEOPLE_COURSE_ID) continue;
     merged.push({ courseId: s.courseId, active: s.active, addedAt: s.addedAt ?? EPOCH });
   }
   return merged;

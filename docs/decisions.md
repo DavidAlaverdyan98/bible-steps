@@ -130,7 +130,6 @@ the most recently *added* course.
 Lessons are ordered by (level, position). Finishing lesson N with status `accepted` or
 `progress_only` unlocks N+1; finishing the last lesson of a level unlocks the first lesson of the
 next level. `course_enrollment.current_lesson_id` points at the highest unlocked lesson.
-Since Dec 29, 2026 that column is D96's "kept open up to" mark, and lessons open as D96 says.
 
 **D17 — Content IDs never change** · `DEFAULT`
 Lesson IDs and exercise IDs are permanent. An exercise whose meaning changes gets a new ID. When an
@@ -162,10 +161,7 @@ a validator error. So Armenian and English users always see the same path.
 For a day before the earliest entry in the goal history, the earliest goal applies; with no history at
 all, the default (10 minutes). A goal change applies from the day it was made (D1).
 
-**D41 — Lessons added later (D16)** · `REPLACED by D96` (Dec 29, 2026; was `CONFIRMED` Dec 8, 2026)
-*Replaced:* with People of the Bible a lesson can be finished far ahead of the road, and this rule
-would then open every lesson before it. D96 keeps the case it solved (an inserted lesson is never
-skipped) without that. The old text, for the record:
+**D41 — Lessons added later (D16)** · `CONFIRMED` (Dec 8, 2026; in force again since D98, Dec 29, 2026)
 Every lesson up to the one after the highest finished lesson is unlocked. Unlocked lessons that aren't
 finished show as current, and "Continue" opens the first of them, so a lesson inserted by a content
 update is not skipped.
@@ -202,9 +198,8 @@ pack ships its lessons (Task 6.4 and the release steps).
 
 **D47 — A course with no enrollment yet (D16, D41)** · `CONFIRMED` (Dec 9, 2026)
 The server finds the unlocked lessons from the course's catalog order and the user's completed
-lessons, as the phone does (D41; since Dec 29, 2026, D96). With nothing completed, only the first
-lesson (level 1, position 1) is unlocked. Since D96, `sync` creates the course's row only for a
-user's very first lesson played on its road, never for a lesson from a person's page.
+lessons, as the phone does (D41). With nothing completed, only the first lesson (level 1, position 1)
+is unlocked.
 
 **D48 — A batch is judged oldest first** · `CONFIRMED` (Dec 9, 2026)
 `sync` judges a batch in `finished_at` order. Each lesson judged `accepted` or `progress_only` counts
@@ -299,7 +294,10 @@ them. Development builds get a switch for that; everyone else keeps the road as 
   challenge points, level reveal or sync. Unlocked lessons play and save as normal.
 - **Off.** The road is exactly the designed one.
 
-**D96 — People of the Bible, and when a lesson is open (R4, R14, R23, R29; replaces D41)** · `CONFIRMED` (Dec 29, 2026, David)
+**D96 — People of the Bible, and when a lesson is open (R4, R14, R23, R29; replaced D41)** · `REPLACED by D98` (Dec 29, 2026; was `CONFIRMED` the same day)
+*Replaced:* people now have their own lessons (D98), so no lesson is shared with a course and none of
+this is needed: D41 applies again, and the `people_lessons` table, the mark rule and
+`completedLessonIds` were removed before reaching a cloud project. The old text, for the record:
 People of the Bible (`content/people.json`, 36 people) lists existing lessons of Simple Bible and
 Deeper Bible per person, in story order. Lessons are never copied: a lesson is the same lesson
 wherever it is played.
@@ -355,6 +353,38 @@ wherever it is played.
   3. `npx supabase functions deploy sync --no-verify-jwt` and
      `npx supabase functions deploy enrollment --no-verify-jwt`;
   4. the app update.
+
+
+**D98 — People of the Bible is its own course (R2–R7, R14, R16–R20, R22, R23, R29; replaces D96)** · `CONFIRMED` (Dec 29, 2026, David)
+Every person has their own lessons; nothing is taken from Simple Bible or Deeper Bible.
+- **The course.** `bible-people`, code `pp` (`PEOPLE_COURSE_ID` in `src/domain/config.ts`). Each
+  person is one level, level = `order` in `content/people.json`; lessons are `pp-<order>-<nn>`, in
+  the usual format, hy and en. A person's `lessons` are exactly their level's lessons, in order.
+- **Only through its folder.** The course is never in the course list, onboarding, the road, Home's
+  course, "My courses" or course suggestions: `getCourses` leaves it out (`getCourse` still finds
+  it), the phone never adds it from the server's courses, and `enrollment` refuses to add it.
+  The server keeps its `course_enrollment` row like any course's (created by `sync`, D47), which
+  carries its done lessons to the phone.
+- **Unlocking.** In each person the first lesson is open and the next opens once the one before it
+  is done; people never lock each other (`levelLessonStates` / `courseLessonStates` in
+  `src/domain/unlock.ts`, used by the phone and by `serverChecks.ts`). Every other course keeps
+  D41 exactly. A lesson added to a person later is next, and the person is no longer "Finished".
+- **Counting.** Minutes, streak, challenge points and repeats (D9) count as in any course; finishing
+  a lesson here changes nothing in other courses. Practice always includes this course's items
+  (`practiceItems` in `src/domain/review.ts`, on the phone and in `sync`'s `reviewDueToday`).
+- **Downloads.** Level 1 (Adam and Eve) ships inside the app like every course's level 1; each other
+  person is one pack (one level). A person whose pack isn't on the phone yet is listed and says it
+  downloads when online. Production shows approved lessons only and hides people without any.
+- **Finishing a person.** After their last lesson: "You finished <name>'s story" with their logo, the
+  lessons done, and up to three unfinished related people to read next, else the next unfinished
+  person in the list. No level text and nothing "opened"; no extra points or lamps. In the list and
+  on the page a "Finished" mark with a full bar; every lesson can be repeated. The Armenian title
+  puts the name in «quotes» so it needs no case ending.
+- **Checks.** `validate:content`: every `pp-` lesson belongs to exactly one person, no person uses an
+  `sb-` or `db-` lesson, each person's lessons are their level's in order, in hy and en. Until the
+  real files arrive, `people.json` is empty (the folder stays hidden) and tests use sample people.
+- **Server.** No migration and no new table: `lessons_catalog` already has each lesson's level and
+  position. `sync` and `enrollment` are as on main apart from the points above.
 
 ## Accounts
 

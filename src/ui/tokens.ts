@@ -121,7 +121,7 @@ export const avatarColors = {
 } as const;
 
 /**
- * D96: People of the Bible logos. Day: warm brown ink on cream; night: lamp-gold ink on navy.
+ * D98: People of the Bible logos. Day: warm brown ink on cream; night: lamp-gold ink on navy.
  * Fixed artwork colours per theme; `ink` on `tile` is above 3:1 in both (meaningful graphics).
  */
 export const personIconColors = {
@@ -255,7 +255,7 @@ export const sizes = {
   icon: 24,
   iconLarge: 32,
   courseTile: 64,
-  /** D96: a person's logo in the people list, on the person's page, and as a related link. */
+  /** D98: a person's logo in the people list, on the person's page, and as a related link. */
   personTile: { list: 56, header: 96, related: 40 },
   courseTextMin: 160,
   courseBadge: 11,

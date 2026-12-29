@@ -1,6 +1,5 @@
 import { memoryKeyValue } from '@/data/keyValue';
 import { localDate } from '@/domain/time.ts';
-import { lessonStates } from '@/domain/unlock.ts';
 
 import { createServerStore, SERVER_VERSION } from './server';
 import { fakeServerState, hydrated } from './testing';
@@ -110,47 +109,6 @@ describe('server store', () => {
     expect((await open(kv)).getState().snapshot?.courses[0]?.completedLessonIds).toEqual([
       'sb-1-01',
     ]);
-  });
-
-  it('D96: the mark survives a restart, so lessons up to it stay open offline', async () => {
-    const kv = memoryKeyValue();
-    const course = { courseId: 'simple-bible', active: true, completedLessonIds: ['sb-4-01'] };
-    (await open(kv))
-      .getState()
-      .saveSnapshot(fakeServerState({ courses: [{ ...course, currentLessonId: 'sb-4-03' }] }), AT);
-    await flush();
-    const snapshot = (await open(kv)).getState().snapshot;
-    const saved = snapshot?.courses[0];
-    if (!saved) throw new Error('snapshot');
-    const order = ['sb-4-01', 'sb-4-02', 'sb-4-03', 'sb-4-04'];
-    expect(
-      lessonStates(order, saved.completedLessonIds, saved.currentLessonId).map((x) => x.state),
-    ).toEqual(['done', 'current', 'current', 'locked']);
-  });
-
-  it('D96, D94: an old mark in a version-1 snapshot opens none of the new lessons', async () => {
-    const saved = fakeServerState({
-      courses: [
-        {
-          courseId: 'simple-bible',
-          active: true,
-          currentLessonId: 'sb-3-02',
-          completedLessonIds: ['sb-1-01', 'sb-1-02'],
-        },
-      ],
-    });
-    const kv = memoryKeyValue({
-      server: JSON.stringify({
-        state: { snapshot: saved, lastSyncAt: AT, review: null },
-        version: 1,
-      }),
-    });
-    const course = (await open(kv)).getState().snapshot?.courses[0];
-    if (!course) throw new Error('snapshot');
-    const order = ['sb-1-01', 'sb-1-02', 'sb-1-03', 'sb-3-01', 'sb-3-02', 'sb-3-03'];
-    expect(
-      lessonStates(order, course.completedLessonIds, course.currentLessonId).map((x) => x.state),
-    ).toEqual(['current', 'locked', 'locked', 'locked', 'locked', 'locked']);
   });
 });
 

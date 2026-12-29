@@ -64,6 +64,9 @@
     },
     "courseComplete": {
       "1": "You finished the whole course. Well done!"
+    },
+    "personComplete": {
+      "1": "A whole story, from start to finish!"
     }
   },
   "home": {
@@ -827,15 +830,20 @@
     "lessons": "Lessons",
     "related": "Related people",
     "relatedLabel": "Open {{name}}",
-    "lessonDone": "{{title}}, {{course}}, done",
-    "lessonOpen": "{{title}}, {{course}}, open",
-    "lessonLocked": "{{title}}, {{course}}, not yet open",
-    "lessonComing": "{{course}} lesson, not downloaded yet",
+    "lessonDone": "{{title}}, done",
+    "lessonOpen": "{{title}}, open",
+    "lessonLocked": "{{title}}, not yet open",
     "upNext": "Up next",
     "lockedHint": "Opens when you finish the lesson before it.",
     "read": "Read in the Bible",
     "readLabel": "Read in the Bible: {{passage}}",
-    "notDownloaded": "This lesson downloads when you're online.",
-    "notFound": "This person isn't available."
+    "notDownloaded": "This person's lessons download when you're online.",
+    "notFound": "This person isn't available.",
+    "finished": "Finished",
+    "completeTitle": "You finished {{name}}'s story",
+    "completeCount_one": "{{count, number}} lesson done",
+    "completeCount_other": "{{count, number}} lessons done",
+    "completeNext": "Read next",
+    "completeNextLabel": "Open {{name}}"
   }
 }

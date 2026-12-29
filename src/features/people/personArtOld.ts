@@ -2,7 +2,7 @@ import { bar, circle, ellipse, flame, poly, star } from './artPaths';
 import type { PersonArt } from './personArt';
 import { PROPHETS_ART } from './personArtProphets';
 
-/* Logos for the people of the Old Testament (D96). Objects only, never a face or a figure. */
+/* Logos for the people of the Old Testament (D98). Objects only, never a face or a figure. */
 
 const leaf: PersonArt = [
   { d: 'M6 42L11 37', stroke: 'ink', width: 3 },

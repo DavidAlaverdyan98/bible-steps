@@ -1,9 +1,14 @@
 import { z } from 'zod';
 
+import { PEOPLE_COURSE_ID } from '../domain/config.ts';
+
 import { COURSE_ID, LESSON_ID } from './schema';
 
-/* People of the Bible (D96): content/people.json. Each person lists existing lessons in story
-   order; the lessons themselves stay in their courses and are never copied. */
+/* People of the Bible (D98): content/people.json. Each person is one level of the course
+   `bible-people` (level = `order`) and lists that level's lessons, `pp-<order>-<nn>`. */
+
+/** The lesson ID code of People of the Bible (D98). */
+export const PEOPLE_LESSON_CODE = 'pp';
 
 const Words = z.strictObject({ en: z.string().min(1), hy: z.string().min(1) });
 
@@ -20,7 +25,8 @@ export const PersonSchema = z.strictObject({
 
 export const PeopleFileSchema = z.strictObject({
   version: z.literal(1),
-  people: z.array(PersonSchema).min(1),
+  /** Empty until the people's lessons are written (D98): the folder then stays hidden. */
+  people: z.array(PersonSchema),
 });
 
 export type Person = z.infer<typeof PersonSchema>;
@@ -28,17 +34,25 @@ export type PeopleFile = z.infer<typeof PeopleFileSchema>;
 
 export const PEOPLE_PATH = 'content/people.json';
 
-/** Where each lesson ID exists: the languages it has a file in. */
-export type LessonLanguages = ReadonlyMap<string, ReadonlySet<string>>;
+/** Where each lesson file sits: its course, level and position, and the languages it exists in. */
+export type LessonPlace = {
+  course: string;
+  level: number;
+  position: number;
+  langs: ReadonlySet<string>;
+};
+export type LessonPlaces = ReadonlyMap<string, LessonPlace>;
 
 const LANGUAGES = ['en', 'hy'] as const;
 
 /**
- * D96: every lesson exists in hy and en, every related person exists, and nothing appears twice
- * (people, orders, icons, a person's lessons or related people). Names and subtitles are words
- * only: no digits (R14). Returns one message per problem; none means the file is good.
+ * D98: People of the Bible is its own course (`bible-people`), one level per person, level =
+ * `order`. A person lists exactly the lessons of their level, in position order, each in hy and en;
+ * no person uses a lesson of another course; every People of the Bible lesson belongs to exactly
+ * one person. Every related person exists, nothing appears twice, and names and subtitles have no
+ * digits (R14). Returns one message per problem; none means the file is good.
  */
-export function checkPeople(data: unknown, lessons: LessonLanguages): string[] {
+export function checkPeople(data: unknown, lessons: LessonPlaces): string[] {
   const parsed = PeopleFileSchema.safeParse(data);
   if (!parsed.success) {
     return parsed.error.issues.map((i) => `${PEOPLE_PATH} › ${i.path.join('.')}: ${i.message}`);
@@ -55,6 +69,8 @@ export function checkPeople(data: unknown, lessons: LessonLanguages): string[] {
     errors.push(`${PEOPLE_PATH}: order ${n} twice`);
   for (const icon of twice(people.map((p) => p.icon)))
     errors.push(`${PEOPLE_PATH}: icon ${icon} twice`);
+  for (const id of twice(people.flatMap((p) => p.lessons)))
+    errors.push(`${PEOPLE_PATH}: ${id} belongs to more than one person`);
 
   const ids = new Set(people.map((p) => p.id));
   for (const p of people) {
@@ -62,12 +78,25 @@ export function checkPeople(data: unknown, lessons: LessonLanguages): string[] {
       if (/\d/.test(p.name[lang])) at(p, `name.${lang}`, 'no digits (R14)');
       if (/\d/.test(p.subtitle[lang])) at(p, `subtitle.${lang}`, 'no digits (R14)');
     }
-    for (const id of twice(p.lessons)) at(p, 'lessons', `${id} twice`);
     for (const id of p.lessons) {
-      const langs = lessons.get(id);
-      for (const lang of LANGUAGES) {
-        if (!langs?.has(lang)) at(p, 'lessons', `${id} has no ${lang} lesson`);
+      if (!id.startsWith(`${PEOPLE_LESSON_CODE}-`)) {
+        at(p, 'lessons', `${id} is not a People of the Bible lesson (only ${PEOPLE_LESSON_CODE}- lessons)`);
+        continue;
       }
+      const place = lessons.get(id);
+      for (const lang of LANGUAGES) {
+        if (!place?.langs.has(lang)) at(p, 'lessons', `${id} has no ${lang} lesson`);
+      }
+      if (place && (place.course !== PEOPLE_COURSE_ID || place.level !== p.order)) {
+        at(p, 'lessons', `${id} is in ${place.course} level ${place.level}, not ${PEOPLE_COURSE_ID} level ${p.order}`);
+      }
+    }
+    const own = [...lessons]
+      .filter(([, l]) => l.course === PEOPLE_COURSE_ID && l.level === p.order)
+      .sort(([, a], [, b]) => a.position - b.position)
+      .map(([id]) => id);
+    if (own.join() !== p.lessons.join()) {
+      at(p, 'lessons', `must be the lessons of level ${p.order} in order: ${own.join(', ') || 'none'}`);
     }
     for (const id of twice(p.related)) at(p, 'related', `${id} twice`);
     for (const id of p.related) {
@@ -75,49 +104,26 @@ export function checkPeople(data: unknown, lessons: LessonLanguages): string[] {
       else if (!ids.has(id)) at(p, 'related', `unknown person ${id}`);
     }
   }
+  const listed = new Set(people.flatMap((p) => p.lessons));
+  for (const [id, l] of lessons) {
+    if (l.course === PEOPLE_COURSE_ID && !listed.has(id)) {
+      errors.push(`${PEOPLE_PATH}: ${id} belongs to no person`);
+    }
+  }
   return errors;
 }
 
-/**
- * D96 warnings: a person whose list starts with a course's first lesson. A brand-new user whose
- * very first lesson is that one, played from the person's page, gets that course added by sync
- * (D47), because the server can't tell where a lesson was played. Accepted for now; listed so it
- * is a choice. Only for a file `checkPeople` accepts.
- */
-export function peopleWarnings(data: unknown, firstLessonIds: ReadonlySet<string>): string[] {
-  const parsed = PeopleFileSchema.safeParse(data);
-  if (!parsed.success) return [];
-  return parsed.data.people.flatMap((p) => {
-    const first = p.lessons[0];
-    return first !== undefined && firstLessonIds.has(first)
-      ? [
-          `${PEOPLE_PATH} › ${p.id}.lessons: starts with ${first}, the first lesson of its course; a new user who starts here gets that course added (D47, D96)`,
-        ]
-      : [];
-  });
-}
-
-/** The first lesson (level 1, position 1) of each course in `files`. */
-export function firstLessonIds(files: readonly { path: string; data: unknown }[]): Set<string> {
-  const out = new Set<string>();
+/** Where each lesson of `files` (lesson files only) sits, with the languages it exists in. */
+export function lessonPlaces(files: readonly { path: string; data: unknown }[]): Map<string, LessonPlace> {
+  const out = new Map<string, LessonPlace & { langs: Set<string> }>();
   for (const f of files) {
     if (f.path.endsWith('/course.json') || typeof f.data !== 'object' || f.data === null) continue;
-    const { id, level, position } = f.data as { id?: unknown; level?: unknown; position?: unknown };
-    if (typeof id === 'string' && level === 1 && position === 1) out.add(id);
-  }
-  return out;
-}
-
-/** The lesson IDs of `files` (lesson files only) with the languages each exists in. */
-export function lessonLanguages(
-  files: readonly { path: string; data: unknown }[],
-): Map<string, Set<string>> {
-  const out = new Map<string, Set<string>>();
-  for (const f of files) {
-    if (f.path.endsWith('/course.json') || typeof f.data !== 'object' || f.data === null) continue;
-    const { id, lang } = f.data as { id?: unknown; lang?: unknown };
-    if (typeof id !== 'string' || typeof lang !== 'string') continue;
-    out.set(id, (out.get(id) ?? new Set()).add(lang));
+    const { id, lang, course, level, position } = f.data as Record<string, unknown>;
+    if (typeof id !== 'string' || typeof lang !== 'string' || typeof course !== 'string') continue;
+    if (typeof level !== 'number' || typeof position !== 'number') continue;
+    const place = out.get(id) ?? { course, level, position, langs: new Set<string>() };
+    place.langs.add(lang);
+    out.set(id, place);
   }
   return out;
 }

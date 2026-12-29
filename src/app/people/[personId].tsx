@@ -10,7 +10,7 @@ export default function PersonRoute() {
     <PersonScreen
       view={people.find((p) => p.person.id === personId) ?? null}
       people={people}
-      // D96: from a person's page a lesson opens without adding its course (R5, R7).
+      // D98: from a person's page a lesson opens without adding its course (R5, R7).
       onOpenLesson={(lessonId) =>
         router.push({ pathname: '/lesson/[lessonId]', params: { lessonId } })
       }

@@ -263,43 +263,24 @@ describe('review queue', () => {
   });
 });
 
-describe('Practice and People of the Bible (D96)', () => {
-  const DAY = '2027-03-10';
-  const sb = item('a', 1, DAY, 'sb');
-  const db = item('b', 1, DAY, 'db');
-  const dbOther = { ...item('c', 1, DAY, 'db'), lessonId: 'db-9-01' };
-
-  it('R20: items of courses the user has not added are left out', () => {
-    expect(practiceItems([sb, db], new Set(['sb']), new Set())).toEqual([sb]);
+describe('Practice and People of the Bible (D98)', () => {
+  const item = (courseId: string, exerciseId: string): ReviewItem => ({
+    exerciseId,
+    lessonId: exerciseId.replace(/-e\d+$/, ''),
+    courseId,
+    level: 1,
+    dueDate: d('2027-01-10'),
   });
 
-  it('D96: a mistake from a person lesson is in Practice, also in a course not added', () => {
-    // db-1-01 belongs to a person; db-9-01 does not.
-    expect(practiceItems([sb, db, dbOther], new Set(['sb']), new Set(['db-1-01']))).toEqual([
-      sb,
-      db,
+  it('D98: Practice has People of the Bible items though the course is never in My courses', () => {
+    const items = [
+      item('simple-bible', 'sb-1-01-e1'),
+      item('deeper-bible', 'db-1-01-e1'),
+      item('bible-people', 'pp-2-01-e1'),
+    ];
+    expect(practiceItems(items, new Set(['simple-bible'])).map((i) => i.exerciseId)).toEqual([
+      'sb-1-01-e1',
+      'pp-2-01-e1',
     ]);
-    expect(practiceItems([db], new Set(), new Set(['db-1-01']))).toEqual([db]);
-  });
-
-  it('D96: those items are due and repeated like any other', () => {
-    const queue = applyResult([], {
-      kind: 'lesson',
-      courseId: 'db',
-      lessonId: 'db-1-01',
-      localDate: d(DAY),
-      wrongExerciseIds: ['b'],
-    });
-    const due = practiceItems(dueItems(queue, d('2027-03-11')), new Set(), new Set(['db-1-01']));
-    expect(due.map((i) => [i.exerciseId, i.level])).toEqual([['b', 1]]);
-    const after = applyResult(queue, {
-      kind: 'practice',
-      courseId: 'db',
-      lessonId: null,
-      localDate: d('2027-03-11'),
-      wrongExerciseIds: [],
-      practiceAnswers: [{ exerciseId: 'b', correct: true }],
-    });
-    expect(after.map((i) => [i.exerciseId, i.level, i.dueDate])).toEqual([['b', 2, '2027-03-14']]);
   });
 });

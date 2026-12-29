@@ -20,16 +20,19 @@ mark an item `[x]` with its commit hash once fixed.
   (`04_no_client_writes` 58, `09_social_tables_and_rls` 116 and 120, `12_challenges` 14,
   `14_moderation` 1). The local project holds rows from earlier runs and the three
   `admin.d94_*` backup tables from `retire-old-lessons.sql`, which those counts don't expect.
-  None comes from the D96 change (`01` and the new `19` pass). *Fix:* `npm run db:reset` on the
+  None comes from the People of the Bible change. *Fix:* `npm run db:reset` on the
   local project (it wipes local data), then `npm run db:test`. *(People of the Bible, Part 1,
   Dec 29, 2026)*
   *Checked Dec 29, 2026:* on a clean throwaway stack (every migration, no data) all 19 files pass
   (510 tests), so only the local data is at fault. Your local database was not touched.
-- [ ] **A lesson shared by two people can show locked on one page and open on the other**
+  *Dec 29, 2026 (D98):* the `people_lessons` migration and its test `19` are gone; see the D98
+  report for removing that table from the local database without losing data.
+- [x] **A lesson shared by two people can show locked on one page and open on the other**
   (`src/state/peopleModel.ts`, `peopleViews`). Each page follows its own person's order (D96), so
   a lesson Jonathan's page opens may still be locked on David's, though the lesson screen plays it.
   It is correct by the rule, but may surprise. *Fix if wanted:* show such a row as open with a note
-  "open from Jonathan's page", or leave as is. *(People of the Bible, Part 2, Dec 29, 2026)*
+  "open from Jonathan's page", or leave as is. *(People of the Bible, Part 2, Dec 29, 2026)* —
+  no longer applies: since D98 every person has their own lessons, so no lesson is shared.
 
 - [ ] **In Expo Go, sign-up (S11) has no button to press** (`src/features/account/SignUpScreen.tsx`).
   D97 hides Google and Apple there, so after the first lesson (D34) Expo Go shows a sign-up screen

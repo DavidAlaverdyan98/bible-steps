@@ -68,8 +68,6 @@ it.each([
       now: saved.finishedAt,
       timeZone: 'UTC',
       completedLessonIds: new Set(),
-      marks: new Map(),
-      people: [],
       recentAccepted: [],
       catalog: built.rows
         .filter((r) => published || r.course_id !== 'deeper-bible')

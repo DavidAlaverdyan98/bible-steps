@@ -4,55 +4,105 @@ import * as RN from 'react-native';
 
 import { env } from '@/config/env';
 import { readerUrl } from '@/config/reader';
-import { getLesson } from '@/content/loader';
+import { getCourse, getCourses, getLesson } from '@/content/loader';
 import type { ManifestEntry } from '@/content/packFormat';
+import { sampleTitle } from '@/content/testing/samplePeople';
+import { localDate } from '@/domain/time.ts';
 import { i18n, setUiLanguage } from '@/i18n';
 import { setClockForTests } from '@/lib/clock';
 import { SIGNED_OUT, useAccount } from '@/state/account';
 import { usePacks } from '@/state/packs';
 import { usePeople } from '@/state/people';
 import { useProgress } from '@/state/progress';
+import { useDueItems } from '@/state/review';
 import { useServer } from '@/state/server';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 import { fakeResult } from '@/state/testing';
 
 import { CoursesScreen } from '../courses/CoursesScreen';
 import { useLessonEntry } from '../lesson/useLessonEntry';
+import { completionFor } from '../milestones/completion';
+import { PersonComplete } from '../milestones/PersonComplete';
 import { PeopleScreen } from './PeopleScreen';
 import { PersonScreen } from './PersonScreen';
 
+/* People of the Bible (D98) with the sample people of src/content/testing/samplePeople.ts until
+   the real files arrive: Adam and Eve and Noah on the phone, Abraham in a pack. */
+
+jest.mock('@/content/peopleData', () => ({
+  PEOPLE: jest.requireActual<typeof import('@/content/testing/samplePeople')>(
+    '@/content/testing/samplePeople',
+  ).SAMPLE_PEOPLE,
+}));
+jest.mock('@/content/loader', () => {
+  const actual = jest.requireActual<typeof import('@/content/loader')>('@/content/loader');
+  const { SAMPLE_BUNDLE } = jest.requireActual<typeof import('@/content/testing/samplePeople')>(
+    '@/content/testing/samplePeople',
+  );
+  const loader = actual.createContentLoader(SAMPLE_BUNDLE);
+  return {
+    ...actual,
+    getCourses: loader.getCourses,
+    getCourse: loader.getCourse,
+    getLessons: loader.getLessons,
+    getLesson: loader.getLesson,
+    setDownloadedLessons: loader.setDownloaded,
+  };
+});
 jest.mock('@/config/env', () => ({
   ...jest.requireActual<typeof import('@/config/env')>('@/config/env'),
   env: { contentChannel: 'development', feedbackUrl: undefined },
 }));
-/** The channel this build shows lessons for (R23); the people hooks read it at each render. */
-const setChannel = (contentChannel: 'development' | 'production') =>
-  Object.assign(env, { contentChannel });
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(() => Promise.resolve()) }));
 
-/* In tests only level 1 is on the phone, so Adam and Eve (sb-1-02, sb-1-03 first) is the one
-   person shown until a pack is listed in the manifest. */
+const setChannel = (contentChannel: 'development' | 'production') =>
+  Object.assign(env, { contentChannel });
 
-function pack(course: string, level: number): ManifestEntry {
-  return {
-    course,
-    lang: 'en',
-    level,
-    version: 1,
-    sha256: 'a'.repeat(64),
-    path: `packs/${course}-${level}.json`,
-    lessons: 5,
-    bytes: 1000,
-    title: { en: 'Level', hy: 'Մակարդակ' },
-  };
-}
+/** Abraham's pack (level 3) is listed in the manifest but not downloaded. */
+const abrahamPack: ManifestEntry = {
+  course: 'bible-people',
+  lang: 'en',
+  level: 3,
+  version: 1,
+  sha256: 'a'.repeat(64),
+  path: 'packs/bible-people-3.json',
+  lessons: 1,
+  bytes: 1000,
+  title: { en: 'Abraham and Sarah', hy: 'Աբրահամ և Սառա' },
+};
 
 const done = (...lessonIds: string[]) =>
   useProgress.setState({
     results: lessonIds.map((lessonId, i) =>
-      fakeResult({ lessonId, clientResultId: `3b2c7a8e-0000-4000-8000-00000000000${i}` }),
+      fakeResult({
+        lessonId,
+        courseId: 'bible-people',
+        clientResultId: `3b2c7a8e-0000-4000-8000-00000000000${i}`,
+        wrongExerciseIds: [],
+      }),
     ),
   });
+
+const lang = () => (i18n.language === 'hy' ? 'hy' : 'en');
+const title = (level: number, position: number) => sampleTitle(level, position, lang());
+
+type Node = { type: string; props: Record<string, unknown>; children: (Node | string)[] | null };
+
+/** Every Text on the screen: what it shows and whether it may be cut to a number of lines. */
+function texts(): { shown: string; numberOfLines: unknown }[] {
+  const found: { shown: string; numberOfLines: unknown }[] = [];
+  const walk = (node: Node | string | null) => {
+    if (!node || typeof node === 'string') return;
+    if (node.type === 'Text') {
+      const shown = (node.children ?? []).filter((c) => typeof c === 'string').join('');
+      found.push({ shown, numberOfLines: node.props.numberOfLines });
+    }
+    (node.children ?? []).forEach(walk);
+  };
+  const root = screen.toJSON() as Node | Node[] | null;
+  (Array.isArray(root) ? root : [root]).forEach(walk);
+  return found;
+}
 
 function PersonPage({
   id,
@@ -75,35 +125,18 @@ function PersonPage({
   );
 }
 
-function PeoplePage({ onOpenPerson }: { onOpenPerson: (id: string) => void }) {
+function PeoplePage({ onOpenPerson = jest.fn() }: { onOpenPerson?: (id: string) => void }) {
   return <PeopleScreen people={usePeople()} onOpenPerson={onOpenPerson} onBack={jest.fn()} />;
 }
 
-type Node = { type: string; props: Record<string, unknown>; children: (Node | string)[] | null };
+const lessonButton = (key: 'lessonDone' | 'lessonOpen' | 'lessonLocked', t: string, next = false) =>
+  screen.getByRole('button', {
+    name: next
+      ? `${i18n.t(`people.${key}`, { title: t })}. ${i18n.t('people.upNext')}`
+      : i18n.t(`people.${key}`, { title: t }),
+  });
 
-/** Every Text on the screen: what it shows and whether it may be cut to a number of lines. */
-function texts(): { shown: string; numberOfLines: unknown }[] {
-  const found: { shown: string; numberOfLines: unknown }[] = [];
-  const walk = (node: Node | string | null) => {
-    if (!node || typeof node === 'string') return;
-    if (node.type === 'Text') {
-      const shown = (node.children ?? []).filter((c) => typeof c === 'string').join('');
-      found.push({ shown, numberOfLines: node.props.numberOfLines });
-    }
-    (node.children ?? []).forEach(walk);
-  };
-  const root = screen.toJSON() as Node | Node[] | null;
-  (Array.isArray(root) ? root : [root]).forEach(walk);
-  return found;
-}
-
-const title = (id: string) => {
-  const r = getLesson(id, i18n.language === 'hy' ? 'hy' : 'en', 'development');
-  if (!r.ok) throw new Error(id);
-  return r.value.lesson.title;
-};
-
-describe('People of the Bible screens (D96)', () => {
+describe('People of the Bible screens (D98)', () => {
   beforeEach(() => {
     setClockForTests({
       now: () => new Date('2027-01-11T15:00:00Z'),
@@ -122,20 +155,32 @@ describe('People of the Bible screens (D96)', () => {
     jest.restoreAllMocks();
   });
 
+  it('D98: the course is not in the course list, only behind its folder', () => {
+    expect((getCourses().ok ? getCourses() : null)?.ok).toBe(true);
+    const listed = getCourses();
+    expect(listed.ok && listed.value.map((c) => c.id)).not.toContain('bible-people');
+    expect(getCourse('bible-people')?.code).toBe('pp');
+  });
+
   it.each(['en', 'hy'] as const)(
-    'D96: the Courses tab has a People of the Bible folder (%s)',
-    async (lang) => {
-      await i18n.changeLanguage(lang);
+    'D98: the Courses tab shows the folder, not a course card (%s)',
+    async (l) => {
+      await i18n.changeLanguage(l);
       const onOpenPeople = jest.fn();
       await render(<CoursesScreen onOpenCourse={jest.fn()} onOpenPeople={onOpenPeople} />);
       expect(screen.getByRole('header', { name: i18n.t('people.title') })).toBeOnTheScreen();
-      expect(screen.getByText(i18n.t('people.count', { count: 1 }))).toBeOnTheScreen();
+      expect(screen.getByText(i18n.t('people.count', { count: 2 }))).toBeOnTheScreen();
+      expect(
+        screen.queryByRole('button', {
+          name: i18n.t('courses.addLabel', { course: i18n.t('people.title') }),
+        }),
+      ).toBeNull();
       fireEvent.press(screen.getByRole('button', { name: i18n.t('people.openLabel') }));
       expect(onOpenPeople).toHaveBeenCalled();
     },
   );
 
-  it('R23, D96: production shows approved lessons only, so with none approved the folder is hidden', async () => {
+  it('R23, D98: production shows approved lessons only; with none, the folder is hidden', async () => {
     setChannel('production');
     await render(<CoursesScreen onOpenCourse={jest.fn()} onOpenPeople={jest.fn()} />);
     expect(screen.queryByText(i18n.t('people.title'))).toBeNull();
@@ -143,13 +188,13 @@ describe('People of the Bible screens (D96)', () => {
   });
 
   it.each(['en', 'hy'] as const)(
-    'D96: the list shows each person with logo, name and progress (%s)',
-    async (lang) => {
-      await i18n.changeLanguage(lang);
-      done('sb-1-02');
+    'D98: the list shows each person with logo, name and progress (%s)',
+    async (l) => {
+      await i18n.changeLanguage(l);
+      done('pp-1-01');
       const onOpenPerson = jest.fn();
       await render(<PeoplePage onOpenPerson={onOpenPerson} />);
-      const name = lang === 'hy' ? 'Ադամ և Եվա' : 'Adam and Eve';
+      const name = l === 'hy' ? 'Ադամ և Եվա' : 'Adam and Eve';
       expect(screen.getByText(name)).toBeOnTheScreen();
       expect(screen.getByText(i18n.t('people.progress', { count: 1, total: 2 }))).toBeOnTheScreen();
       expect(screen.getByTestId('person-icon-leaf', { includeHiddenElements: true })).toBeTruthy();
@@ -158,120 +203,186 @@ describe('People of the Bible screens (D96)', () => {
     },
   );
 
-  it("D96: a person's first lesson is open and up next; the next one is locked", async () => {
+  it("D98: a person's first lesson is open and up next, the next one locked; no course labels", async () => {
     const onOpenLesson = jest.fn();
     await render(<PersonPage id="adam-and-eve" onOpenLesson={onOpenLesson} />);
-    const course = 'Simple Bible';
-    const first = screen.getByRole('button', {
-      name: `${i18n.t('people.lessonOpen', { title: title('sb-1-02'), course })}. ${i18n.t('people.upNext')}`,
-    });
-    const second = screen.getByRole('button', {
-      name: i18n.t('people.lessonLocked', { title: title('sb-1-03'), course }),
-    });
+    const second = lessonButton('lessonLocked', title(1, 2));
     expect(second).toBeDisabled();
     expect(screen.getByText(i18n.t('people.lockedHint'))).toBeOnTheScreen();
-    fireEvent.press(second);
-    expect(onOpenLesson).not.toHaveBeenCalled();
-    fireEvent.press(first);
-    expect(onOpenLesson).toHaveBeenCalledWith('sb-1-02');
-    // R5, R7: opening a lesson from a person's page never adds its course.
+    fireEvent.press(lessonButton('lessonOpen', title(1, 1), true));
+    expect(onOpenLesson).toHaveBeenCalledWith('pp-1-01');
+    expect(screen.queryByText('Simple Bible')).toBeNull();
+    expect(screen.queryByText('Deeper Bible')).toBeNull();
+    // R5, R7: the course is never added to "My courses".
     expect(useSettings.getState().activeCourses).toEqual([]);
   });
 
-  it('D96: a lesson done anywhere shows done, and the next lesson of the person opens', async () => {
-    done('sb-1-02');
-    await render(<PersonPage id="adam-and-eve" />);
-    const course = 'Simple Bible';
-    expect(
-      screen.getByRole('button', {
-        name: i18n.t('people.lessonDone', { title: title('sb-1-02'), course }),
-      }),
-    ).toBeEnabled();
-    expect(
-      screen.getByRole('button', {
-        name: `${i18n.t('people.lessonOpen', { title: title('sb-1-03'), course })}. ${i18n.t('people.upNext')}`,
-      }),
-    ).toBeEnabled();
-    expect(
-      screen.getByLabelText(i18n.t('people.progressLabel', { count: 1, total: 2 })),
-    ).toBeOnTheScreen();
+  it("D98: people don't lock each other, and the lesson screen follows the same rule", async () => {
+    await render(<PersonPage id="noah" />);
+    expect(lessonButton('lessonOpen', title(2, 1), true)).toBeEnabled();
+    const open = (await renderHook(() => useLessonEntry('pp-2-01'))).result.current;
+    expect(open.ok && open.value.testMode).toBe(false);
+    const locked = (await renderHook(() => useLessonEntry('pp-2-02'))).result.current;
+    expect(locked).toEqual({ ok: false, error: { kind: 'locked-lesson', lessonId: 'pp-2-02' } });
   });
 
-  it('D96: the lesson screen plays a lesson a person opens, though its course road has not reached it', async () => {
-    // Nothing done: the road opens sb-1-01 only; Adam and Eve open sb-1-02.
-    const open = (await renderHook(() => useLessonEntry('sb-1-02'))).result.current;
-    expect(open.ok && open.value.testMode).toBe(false);
-    const locked = (await renderHook(() => useLessonEntry('sb-1-03'))).result.current;
-    expect(locked).toEqual({ ok: false, error: { kind: 'locked-lesson', lessonId: 'sb-1-03' } });
+  it('D98: a finished person shows "Finished" with a full bar, and every lesson can be repeated', async () => {
+    done('pp-1-01', 'pp-1-02');
+    const onOpenLesson = jest.fn();
+    await render(<PersonPage id="adam-and-eve" onOpenLesson={onOpenLesson} />);
+    expect(screen.getByText(i18n.t('people.finished'))).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText(
+        `${i18n.t('people.finished')}. ${i18n.t('people.progressLabel', { count: 2, total: 2 })}`,
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText(i18n.t('people.upNext'))).toBeNull();
+    fireEvent.press(lessonButton('lessonDone', title(1, 1)));
+    expect(onOpenLesson).toHaveBeenCalledWith('pp-1-01');
+  });
+
+  it('D98: a lesson added later is next and takes the "Finished" mark away', async () => {
+    // Noah has two lessons; only the first is done, as if the second had been added later.
+    done('pp-2-01');
+    await render(<PersonPage id="noah" />);
+    expect(screen.queryByText(i18n.t('people.finished'))).toBeNull();
+    expect(lessonButton('lessonOpen', title(2, 2), true)).toBeEnabled();
   });
 
   it.each(['en', 'hy'] as const)(
     'R14, D25: "Read in the Bible" names the passage in words and opens the reader (%s)',
-    async (lang) => {
-      await i18n.changeLanguage(lang);
+    async (l) => {
+      await i18n.changeLanguage(l);
       await render(<PersonPage id="adam-and-eve" />);
-      const r = getLesson('sb-1-02', lang, 'development');
-      if (!r.ok) throw new Error('sb-1-02');
+      const r = getLesson('pp-1-01', l, 'development');
+      if (!r.ok) throw new Error('pp-1-01');
       const { passageLabel, passageRef } = r.value.lesson;
-      expect(screen.getByText(passageLabel)).toBeOnTheScreen();
+      expect(screen.getAllByText(passageLabel).length).toBeGreaterThan(0);
       fireEvent.press(
-        screen.getByRole('link', { name: i18n.t('people.readLabel', { passage: passageLabel }) }),
+        screen.getAllByRole('link', {
+          name: i18n.t('people.readLabel', { passage: passageLabel }),
+        })[0]!,
       );
       expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
         readerUrl(passageRef, r.value.lesson.lang),
       );
-      // No chapter or verse numbers anywhere on the page.
       for (const { shown } of texts()) {
         expect(shown).not.toMatch(/\d+\s*[:.,]\s*\d+/);
-        expect(shown).not.toContain(String(passageRef.chapter) + ' ');
+        expect(shown).not.toContain(`${passageRef.chapter} `);
       }
     },
   );
 
-  it("R22, D96: a lesson in a level not downloaded yet says so, and the person's chain waits for it", async () => {
-    usePacks.setState({ known: [pack('simple-bible', 2)] });
-    done('sb-1-02', 'sb-1-03');
-    await render(<PersonPage id="adam-and-eve" />);
-    // sb-2-01, sb-2-02 and sb-2-03 come in the level 2 pack; Deeper Bible's levels aren't listed.
-    expect(screen.getAllByText(i18n.t('people.notDownloaded'))).toHaveLength(3);
-    expect(
-      screen.getAllByLabelText(
-        `${i18n.t('people.lessonComing', { course: 'Simple Bible' })}. ${i18n.t('people.notDownloaded')}`,
-      ),
-    ).toHaveLength(3);
-    expect(screen.queryByText(i18n.t('people.upNext'))).toBeNull();
+  it("R22, D98: a person whose pack isn't downloaded yet is listed and says so", async () => {
+    usePacks.setState({ known: [abrahamPack] });
+    await render(<PeoplePage />);
+    expect(screen.getByText('Abraham and Sarah')).toBeOnTheScreen();
+    expect(screen.getByText(i18n.t('people.notDownloaded'))).toBeOnTheScreen();
   });
 
-  it('D96: a related person this build does not show yet has no link', async () => {
-    await render(<PersonPage id="adam-and-eve" />);
-    expect(screen.queryByText(i18n.t('people.related'))).toBeNull(); // Noah has no lesson here yet
-  });
-
-  it('D96: related people are links to their pages', async () => {
+  it('D98: related people are links; one this build does not show has none', async () => {
     const onOpenPerson = jest.fn();
-    usePacks.setState({ known: [pack('simple-bible', 3)] });
-    await render(<PersonPage id="adam-and-eve" onOpenPerson={onOpenPerson} />);
-    expect(screen.getByRole('header', { name: i18n.t('people.related') })).toBeOnTheScreen();
+    await render(<PersonPage id="noah" onOpenPerson={onOpenPerson} />);
+    expect(
+      screen.queryByRole('link', {
+        name: i18n.t('people.relatedLabel', { name: 'Abraham and Sarah' }),
+      }),
+    ).toBeNull();
     fireEvent.press(
-      screen.getByRole('link', { name: i18n.t('people.relatedLabel', { name: 'Noah' }) }),
+      screen.getByRole('link', { name: i18n.t('people.relatedLabel', { name: 'Adam and Eve' }) }),
     );
-    expect(onOpenPerson).toHaveBeenCalledWith('noah');
+    expect(onOpenPerson).toHaveBeenCalledWith('adam-and-eve');
   });
 
-  it('D96: a person this build does not show has a clear message', async () => {
-    await render(<PersonPage id="noah" />);
+  it('D98: a person this build does not show has a clear message', async () => {
+    await render(<PersonPage id="abraham" />);
     expect(screen.getByText(i18n.t('people.notFound'))).toBeOnTheScreen();
+  });
+
+  it('D98: finishing the last lesson of a person finishes their story, not a level', () => {
+    done('pp-1-01');
+    expect(completionFor({ id: 'pp-1-02', course: 'bible-people', lang: 'en' })).toEqual({
+      kind: 'person',
+      level: 1,
+    });
+    expect(completionFor({ id: 'pp-2-01', course: 'bible-people', lang: 'en' })).toBeNull();
+  });
+
+  it.each(['en', 'hy'] as const)(
+    'D98: "You finished … story" shows the logo, the lessons and related people to read next (%s)',
+    async (l) => {
+      await i18n.changeLanguage(l);
+      done('pp-1-01', 'pp-1-02');
+      const onOpenPerson = jest.fn();
+      await render(
+        <PersonComplete
+          level={1}
+          lang={l}
+          moment={{ mood: 'cheer', line: null, confetti: false }}
+          onOpenPerson={onOpenPerson}
+          onContinue={jest.fn()}
+        />,
+      );
+      const name = l === 'hy' ? 'Ադամ և Եվա' : 'Adam and Eve';
+      expect(screen.getByText(i18n.t('people.completeTitle', { name }))).toBeOnTheScreen();
+      expect(screen.getByText(i18n.t('people.completeCount', { count: 2 }))).toBeOnTheScreen();
+      expect(screen.queryByText(i18n.t('milestone.levelTitle', { number: 1 }))).toBeNull();
+      const noah = l === 'hy' ? 'Նոյ' : 'Noah';
+      fireEvent.press(
+        screen.getByRole('button', { name: i18n.t('people.completeNextLabel', { name: noah }) }),
+      );
+      expect(onOpenPerson).toHaveBeenCalledWith('noah');
+    },
+  );
+
+  it('D98: with every related person finished, the next unfinished person is suggested', async () => {
+    usePacks.setState({ known: [abrahamPack] });
+    done('pp-1-01', 'pp-1-02', 'pp-2-01', 'pp-2-02');
+    await render(
+      <PersonComplete
+        level={1}
+        lang="en"
+        moment={{ mood: 'cheer', line: null, confetti: false }}
+        onOpenPerson={jest.fn()}
+        onContinue={jest.fn()}
+      />,
+    );
+    expect(
+      screen.queryByRole('button', { name: i18n.t('people.completeNextLabel', { name: 'Noah' }) }),
+    ).toBeNull();
+    expect(
+      screen.getByRole('button', {
+        name: i18n.t('people.completeNextLabel', { name: 'Abraham and Sarah' }),
+      }),
+    ).toBeOnTheScreen();
+  });
+
+  it("R19, D98: Practice has a person's mistakes though the course is never in My courses", async () => {
+    useProgress.setState({
+      results: [
+        fakeResult({
+          lessonId: 'pp-1-01',
+          courseId: 'bible-people',
+          localDate: localDate('2027-01-10'),
+          finishedAt: '2027-01-10T08:04:00.000Z',
+          wrongExerciseIds: ['pp-1-01-e1'],
+        }),
+      ],
+    });
+    const due = (await renderHook(() => useDueItems())).result.current;
+    expect(due.map((i) => [i.courseId, i.exerciseId])).toEqual([['bible-people', 'pp-1-01-e1']]);
+    expect(useSettings.getState().activeCourses).toEqual([]);
   });
 
   it.each(['en', 'hy'] as const)(
     'Accessibility: on a small phone at 200% text nothing is cut off (%s)',
-    async (lang) => {
+    async (l) => {
       jest
         .spyOn(RN, 'useWindowDimensions')
         .mockReturnValue({ width: 320, height: 568, scale: 2, fontScale: 2 });
-      await i18n.changeLanguage(lang);
+      await i18n.changeLanguage(l);
       await render(<PersonPage id="adam-and-eve" />);
-      expect(screen.getByText(title('sb-1-02'))).toBeOnTheScreen();
+      expect(screen.getByText(title(1, 1))).toBeOnTheScreen();
       expect(screen.getAllByText(i18n.t('people.read'))).toHaveLength(2);
       for (const { numberOfLines } of texts()) expect(numberOfLines).toBeUndefined();
     },

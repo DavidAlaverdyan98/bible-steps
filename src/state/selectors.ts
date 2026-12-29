@@ -16,7 +16,7 @@ import {
   previewStreak,
 } from '@/domain/preview.ts';
 import type { LocalDate } from '@/domain/time.ts';
-import { lessonStates, type LessonState } from '@/domain/unlock.ts';
+import { courseLessonStates, type LessonState } from '@/domain/unlock.ts';
 import type { Lang, SessionResult } from '@/domain/types.ts';
 import { useToday } from '@/lib/clock';
 import { log } from '@/lib/log';
@@ -125,11 +125,7 @@ export function useContentLanguage(): Lang {
 
 export type LessonWithState = { entry: LessonEntry; state: LessonState };
 
-/**
- * R4, D16, D96: a course's lessons in order, each done, current or locked; none for null. The
- * course's "kept open up to" mark comes from the last server state saved on the phone, so it also
- * works offline; the server only ever moves it forward.
- */
+/** R4, D16, D41: a course's lessons in order, each done, current or locked; none for null. */
 export function useLessonStates(courseId: string | null): LessonWithState[] {
   const lang = useContentLanguage();
   const results = useMyResults();
@@ -148,19 +144,19 @@ export function useLessonStates(courseId: string | null): LessonWithState[] {
   }, [courseId, lang, packsRevision]);
   return useMemo(() => {
     const done = courseId === null ? [] : doneLessonIds(snapshot, results, courseId);
-    const mark = snapshot?.courses.find((c) => c.courseId === courseId)?.currentLessonId ?? null;
     const states = new Map(
-      lessonStates(
-        entries.map((e) => e.lesson.id),
+      // R4, D41; D98: People of the Bible opens per person.
+      courseLessonStates(
+        courseId ?? '',
+        entries.map((e) => ({ id: e.lesson.id, level: e.lesson.level })),
         done,
-        mark,
       ).map((s) => [s.id, s.state]),
     );
     return entries.map((entry) => ({ entry, state: states.get(entry.lesson.id) ?? 'locked' }));
   }, [entries, results, snapshot, courseId]);
 }
 
-/** R4, D96: the lesson "Continue" opens, or null when the course is finished. */
+/** R4, D41: the lesson "Continue" opens, or null when the course is finished. */
 export function useNextLesson(courseId: string | null): LessonEntry | null {
   const lessons = useLessonStates(courseId);
   return lessons.find((l) => l.state === 'current')?.entry ?? null;

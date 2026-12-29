@@ -1,4 +1,5 @@
 import { env, type ContentChannel } from '@/config/env';
+import { PEOPLE_COURSE_ID } from '@/domain/config.ts';
 import { err, ok, type Result } from '@/lib/result';
 
 import { showsTestCourse } from './devOnly';
@@ -70,10 +71,19 @@ export function createContentLoader(bundle: Bundle) {
       downloaded = lessons;
     },
 
-    /** Every course, in catalog order. */
+    /**
+     * The courses a user picks from, in catalog order: every course but People of the Bible, which
+     * opens only through its folder (D98).
+     */
     getCourses(): Result<Course[], ContentError> {
       const all = load();
-      return all.ok ? ok(all.value.courses) : all;
+      return all.ok ? ok(all.value.courses.filter((c) => c.id !== PEOPLE_COURSE_ID)) : all;
+    },
+
+    /** One course by id, People of the Bible included (D98). */
+    getCourse(courseId: string): Course | undefined {
+      const all = load();
+      return all.ok ? all.value.courses.find((c) => c.id === courseId) : undefined;
     },
 
     /**
@@ -142,6 +152,7 @@ export function bundleFor(
 const bundled = createContentLoader(bundleFor(env.contentChannel));
 
 export const getCourses = bundled.getCourses;
+export const getCourse = bundled.getCourse;
 export const getLessons = bundled.getLessons;
 export const getLesson = bundled.getLesson;
 /** R22: makes the installed packs' lessons visible (src/state/packs.ts calls it). */

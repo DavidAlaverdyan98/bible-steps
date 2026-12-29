@@ -71,8 +71,6 @@ const ctx = (over: Partial<JudgeContext> = {}): JudgeContext => ({
   timeZone: 'Asia/Yerevan',
   catalog,
   completedLessonIds: new Set<string>(),
-  marks: new Map(),
-  people: [],
   recentAccepted: [],
   ...over,
 });
@@ -139,31 +137,11 @@ describe('judgeResult', () => {
     expect(judge(lesson('sb-1-02'))).toMatchObject({ status: 'rejected', flags: ['locked'] });
   });
 
-  it('D96: a lesson opens when every lesson before it is done; a lesson done ahead opens nothing', () => {
+  it('D16, D41: every lesson up to the one after the highest finished is unlocked', () => {
     const done = new Set(['sb-1-01', 'sb-1-03']);
     expect(judge(lesson('sb-1-02'), ctx({ completedLessonIds: done })).status).toBe('accepted');
-    expect(judge(lesson('sb-1-03'), ctx({ completedLessonIds: done }))).toMatchObject({
-      status: 'accepted',
-      isRepeat: true,
-    });
-    expect(judge(lesson('sb-1-04'), ctx({ completedLessonIds: done }))).toMatchObject({
-      status: 'rejected',
-      flags: ['locked'],
-    });
-  });
-
-  it('D96 (D41 case): every lesson up to the stored mark stays open, also after an insertion', () => {
-    const done = new Set(['sb-1-01', 'sb-1-03']);
-    const marks = new Map([['simple-bible', 'sb-1-04']]);
-    expect(judge(lesson('sb-1-02'), ctx({ completedLessonIds: done, marks })).status).toBe(
-      'accepted',
-    );
-    expect(judge(lesson('sb-1-04'), ctx({ completedLessonIds: done, marks })).status).toBe(
-      'accepted',
-    );
-    expect(judge(lesson('sb-1-05'), ctx({ completedLessonIds: done, marks })).status).toBe(
-      'rejected',
-    );
+    expect(judge(lesson('sb-1-04'), ctx({ completedLessonIds: done })).status).toBe('accepted');
+    expect(judge(lesson('sb-1-05'), ctx({ completedLessonIds: done })).status).toBe('rejected');
   });
 
   it('D16: finishing the last lesson of a level unlocks the first of the next', () => {
@@ -505,78 +483,51 @@ describe('R33: flagged for review, not blocked', () => {
   });
 });
 
-describe('People of the Bible (D96)', () => {
-  // A person whose lessons sit deep in the course, out of course order.
-  const person = { personId: 'david', lessonIds: ['sb-1-09', 'sb-1-11', 'sb-1-10'] };
-  const withDavid = (over: Partial<JudgeContext> = {}) => ctx({ people: [person], ...over });
-
-  it("D96: a person's first lesson is accepted even though the course road has not reached it", () => {
-    expect(judge(lesson('sb-1-09'), withDavid())).toMatchObject({
-      status: 'accepted',
-      minutes: 4,
-      isRepeat: false,
-      countsForChallenge: true,
-    });
-    expect(judge(lesson('sb-1-09'))).toMatchObject({ status: 'rejected', flags: ['locked'] });
+describe('People of the Bible on the server (D98)', () => {
+  /** Two sample people: Adam and Eve (level 1, two lessons) and Noah (level 2, two lessons). */
+  const people: CatalogLesson[] = ['pp-1-01', 'pp-1-02', 'pp-2-01', 'pp-2-02'].map((lessonId) => ({
+    lessonId,
+    courseId: 'bible-people',
+    level: Number(lessonId.split('-')[1]),
+    position: Number(lessonId.split('-')[2]),
+    estMinutes: 4,
+    exerciseCount: 6,
+  }));
+  const withPeople = (done: string[] = []) =>
+    ctx({ catalog: [...catalog, ...people], completedLessonIds: new Set(done) });
+  const pp = (lessonId: string, minutesAgo = 10): ResultToJudge => ({
+    ...lesson(lessonId, minutesAgo),
+    courseId: 'bible-people',
   });
 
-  it("D96: a person's next lesson is refused until the one before it is done", () => {
-    expect(judge(lesson('sb-1-11'), withDavid())).toMatchObject({ flags: ['locked'] });
-    const done = new Set(['sb-1-09']);
-    expect(judge(lesson('sb-1-11'), withDavid({ completedLessonIds: done })).status).toBe(
-      'accepted',
-    );
-    // sb-1-10 comes after sb-1-11 in David's story, not after sb-1-09.
-    expect(judge(lesson('sb-1-10'), withDavid({ completedLessonIds: done })).status).toBe(
+  it("D98: every person's first lesson is accepted, whatever else is done", () => {
+    expect(judge(pp('pp-1-01'), withPeople()).status).toBe('accepted');
+    expect(judge(pp('pp-2-01'), withPeople()).status).toBe('accepted');
+  });
+
+  it('D98: the next lesson waits for the one before it in the same person', () => {
+    expect(judge(pp('pp-2-02'), withPeople())).toMatchObject({
+      status: 'rejected',
+      flags: ['locked'],
+    });
+    expect(judge(pp('pp-2-02'), withPeople(['pp-2-01'])).status).toBe('accepted');
+    // Finishing Adam and Eve opens nothing in Noah.
+    expect(judge(pp('pp-2-02'), withPeople(['pp-1-01', 'pp-1-02'])).status).toBe('rejected');
+  });
+
+  it('D98, D41: People of the Bible lessons open nothing in Simple Bible', () => {
+    expect(judge(lesson('sb-1-02'), withPeople(['pp-1-01', 'pp-1-02', 'pp-2-01'])).status).toBe(
       'rejected',
     );
+    expect(judge(lesson('sb-1-02'), withPeople(['sb-1-01'])).status).toBe('accepted');
   });
 
-  it('D96, D9: a lesson already done is a repeat: minutes count, challenge points do not', () => {
-    const done = new Set(['sb-1-09']);
-    expect(judge(lesson('sb-1-09'), withDavid({ completedLessonIds: done }))).toMatchObject({
-      status: 'accepted',
-      isRepeat: true,
-      countsForChallenge: false,
-    });
-  });
-
-  it('D96, R23: a lesson the catalog lacks is skipped in the chain', () => {
-    const withGap = { personId: 'david', lessonIds: ['sb-1-09', 'sb-9-99', 'sb-1-11'] };
-    const done = new Set(['sb-1-09']);
-    expect(
-      judge(lesson('sb-1-11'), ctx({ people: [withGap], completedLessonIds: done })).status,
-    ).toBe('accepted');
-  });
-
-  it('D96: the batch says whether each lesson was open on its course road', () => {
-    const r = judgeBatch([lesson('sb-1-01', 20), lesson('sb-1-09', 10)], withDavid());
-    if (!r.ok) throw new Error('batch');
-    expect(r.value.map((v) => [v.clientResultId, v.verdict.status, v.openInCourse])).toEqual([
-      ['sb-1-01', 'accepted', true],
-      ['sb-1-09', 'accepted', false],
+  it('D98, D48: an offline chain in one person is judged in the order it was finished', () => {
+    const out = judgeBatch([pp('pp-2-02', 10), pp('pp-2-01', 20)], withPeople());
+    if (!out.ok) throw new Error('invalid context');
+    expect(out.value.map((v) => [v.clientResultId, v.verdict.status])).toEqual([
+      ['pp-2-01', 'accepted'],
+      ['pp-2-02', 'accepted'],
     ]);
-  });
-
-  it('D96, D48: person lessons made offline and sent in reverse order are all accepted', () => {
-    // Finished 09 → 11 → 10 (David's order), sent newest first.
-    const sent = [lesson('sb-1-10', 10), lesson('sb-1-11', 25), lesson('sb-1-09', 40)];
-    const r = judgeBatch(sent, withDavid());
-    if (!r.ok) throw new Error('batch');
-    expect(r.value.map((v) => [v.clientResultId, v.verdict.status])).toEqual([
-      ['sb-1-09', 'accepted'],
-      ['sb-1-11', 'accepted'],
-      ['sb-1-10', 'accepted'],
-    ]);
-  });
-
-  it('D96, D48: a chain split across two syncs is accepted in the second', () => {
-    const first = judgeBatch([lesson('sb-1-09', 40)], withDavid());
-    if (!first.ok) throw new Error('batch');
-    const second = judgeBatch(
-      [lesson('sb-1-11', 10)],
-      withDavid({ completedLessonIds: new Set(['sb-1-09']) }),
-    );
-    expect(second.ok && second.value[0]?.verdict.status).toBe('accepted');
   });
 });

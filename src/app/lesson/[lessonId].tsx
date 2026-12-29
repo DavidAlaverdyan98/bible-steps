@@ -34,6 +34,11 @@ export default function LessonScreen() {
           testMode={entry.value.testMode}
           onExit={exit}
           onFinished={entry.value.testMode ? exit : finished}
+          onOpenPerson={(personId) =>
+            entry.value.testMode || !mustSignUp()
+              ? router.replace({ pathname: '/people/[personId]', params: { personId } })
+              : router.replace('/sign-up')
+          }
         />
       ) : (
         <LessonUnavailable onHome={exit} />

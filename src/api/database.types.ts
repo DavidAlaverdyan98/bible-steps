@@ -314,25 +314,6 @@ export type Database = {
         };
         Relationships: [];
       };
-      people_lessons: {
-        Row: {
-          lesson_id: string;
-          person_id: string;
-          position: number;
-        };
-        ComputedFields: never;
-        Insert: {
-          lesson_id: string;
-          person_id: string;
-          position: number;
-        };
-        Update: {
-          lesson_id?: string;
-          person_id?: string;
-          position?: number;
-        };
-        Relationships: [];
-      };
       profiles: {
         Row: {
           age_confirmed_at: string | null;

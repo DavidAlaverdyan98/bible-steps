@@ -1,7 +1,7 @@
 import { bar, circle, flame } from './artPaths';
 import type { PersonArt } from './personArt';
 
-/* Logos for the prophets and the exile (D96), from Jonah to Job. Objects only, never a face or a
+/* Logos for the prophets and the exile (D98), from Jonah to Job. Objects only, never a face or a
    figure; Daniel's lion is an animal. */
 
 const fish: PersonArt = [

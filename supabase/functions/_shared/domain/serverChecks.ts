@@ -10,9 +10,9 @@ import {
   PRACTICE_MAX_ITEMS,
 } from './config.ts';
 import { minSeconds as leastSeconds } from './pace.ts';
-import { knownPaths, lessonOpenness, type PersonPath } from './people.ts';
 import { err, ok, type Result } from './result.ts';
 import { localDateFor, type LocalDate } from './time.ts';
+import { courseLessonStates } from './unlock.ts';
 
 /* How the server judges a finished lesson or Practice session (R30–R33, D7–D12, D46–D48).
    Everything here is server-side fact: the phone's minutes, exercise count for lessons and
@@ -72,10 +72,6 @@ export type JudgeContext = {
   catalog: readonly CatalogLesson[];
   /** Lessons this user completed (accepted or progress_only), any course. */
   completedLessonIds: ReadonlySet<string>;
-  /** D96: each course's stored "kept open up to" mark (`course_enrollment.current_lesson_id`). */
-  marks: ReadonlyMap<string, string>;
-  /** D96: People of the Bible, each person's lessons in story order (`people_lessons`). */
-  people: readonly PersonPath[];
   /** This user's accepted results, for the hourly limits. */
   recentAccepted: readonly { kind: 'lesson' | 'practice'; finishedAt: string }[];
 };
@@ -97,40 +93,25 @@ const MS_PER_MINUTE = 60_000;
 const MS_PER_HOUR = 3_600_000;
 
 type LessonCheck =
-  | { kind: 'unknown' }
-  | { kind: 'locked' }
-  /** `inCourse`: open on its course road, not only in a person's list (D96). */
-  | { kind: 'unlocked'; lesson: CatalogLesson; inCourse: boolean };
+  { kind: 'unknown' } | { kind: 'locked' } | { kind: 'unlocked'; lesson: CatalogLesson };
 
-/** D96: open on its course road (with the stored mark) or in at least one person's list. */
 function checkLesson(result: ResultToJudge, ctx: JudgeContext): LessonCheck {
   const course = ctx.catalog
     .filter((l) => l.courseId === result.courseId)
     .sort((a, b) => a.level - b.level || a.position - b.position);
   const lesson = course.find((l) => l.lessonId === result.lessonId);
   if (lesson === undefined) return { kind: 'unknown' };
-  // Only lessons the catalog has count in a person's chain (R23: production has approved ones).
-  const known = new Set(ctx.catalog.map((l) => l.lessonId));
-  const people = knownPaths(ctx.people, (id) => known.has(id));
-  const { inCourse, inPerson } = lessonOpenness(
-    lesson.lessonId,
-    { orderedIds: course.map((l) => l.lessonId), mark: ctx.marks.get(result.courseId) ?? null },
-    people,
+  // R4, D41; D98: People of the Bible opens per person.
+  const state = courseLessonStates(
+    result.courseId,
+    course.map((l) => ({ id: l.lessonId, level: l.level })),
     ctx.completedLessonIds,
-  );
-  return inCourse || inPerson ? { kind: 'unlocked', lesson, inCourse } : { kind: 'locked' };
+  ).find((s) => s.id === lesson.lessonId)?.state;
+  return state === 'locked' ? { kind: 'locked' } : { kind: 'unlocked', lesson };
 }
 
 /** Judges one result (D10–D12). Rejections first, then the progress-only checks. */
 export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Verdict, JudgeError> {
-  const judged = judgeOne(result, ctx);
-  return judged.ok ? ok(judged.value.verdict) : judged;
-}
-
-/** A verdict, and whether the lesson was open on its course road (false for Practice, D96). */
-type Judged = { verdict: Verdict; openInCourse: boolean };
-
-function judgeOne(result: ResultToJudge, ctx: JudgeContext): Result<Judged, JudgeError> {
   const now = Date.parse(ctx.now);
   const today = localDateFor(ctx.now, ctx.timeZone);
   if (today === null) return err({ kind: 'invalid_context' });
@@ -141,15 +122,12 @@ function judgeOne(result: ResultToJudge, ctx: JudgeContext): Result<Judged, Judg
   const localDate = finished === null ? null : localDateFor(result.finishedAt, ctx.timeZone);
   if (started === null || finished === null || localDate === null) {
     return ok({
-      verdict: {
-        status: 'rejected',
-        flags: ['invalid_time'],
-        localDate: today,
-        minutes: 0,
-        isRepeat: false,
-        countsForChallenge: false,
-      },
-      openInCourse: false,
+      status: 'rejected',
+      flags: ['invalid_time'],
+      localDate: today,
+      minutes: 0,
+      isRepeat: false,
+      countsForChallenge: false,
     });
   }
 
@@ -157,17 +135,13 @@ function judgeOne(result: ResultToJudge, ctx: JudgeContext): Result<Judged, Judg
   const lessonCheck: LessonCheck | null = isLesson ? checkLesson(result, ctx) : null;
   const isRepeat =
     isLesson && result.lessonId !== null && ctx.completedLessonIds.has(result.lessonId);
-  const openInCourse = lessonCheck?.kind === 'unlocked' && lessonCheck.inCourse;
-  const verdict = (status: Verdict['status'], flags: Flag[], minutes: number): Judged => ({
-    verdict: {
-      status,
-      flags,
-      localDate,
-      minutes,
-      isRepeat,
-      countsForChallenge: status === 'accepted' && !isRepeat,
-    },
-    openInCourse,
+  const verdict = (status: Verdict['status'], flags: Flag[], minutes: number): Verdict => ({
+    status,
+    flags,
+    localDate,
+    minutes,
+    isRepeat,
+    countsForChallenge: status === 'accepted' && !isRepeat,
   });
 
   // Rejected: nothing counts (D11, D46).
@@ -206,20 +180,15 @@ function judgeOne(result: ResultToJudge, ctx: JudgeContext): Result<Judged, Judg
   return ok(verdict('accepted', [], minutes));
 }
 
-/** One judged result of a batch. `openInCourse`: the lesson was open on its course road (D96). */
-export type BatchVerdict = { clientResultId: string; verdict: Verdict; openInCourse: boolean };
-
 /**
  * Judges a batch oldest first (D48). A lesson judged accepted or progress_only is completed, and
- * opens the next (on its course road and in every person's list, D96), before the next result is
- * judged; accepted results count toward the hourly limits of later ones. So results made offline
- * and sent in any order are judged in the order they were finished. The same `clientResultId`
- * twice is judged once (D13).
+ * unlocks the next, before the next result is judged; accepted results count toward the hourly
+ * limits of later ones. The same `clientResultId` twice is judged once (D13).
  */
 export function judgeBatch(
   results: readonly ResultToJudge[],
   ctx: JudgeContext,
-): Result<BatchVerdict[], JudgeError> {
+): Result<{ clientResultId: string; verdict: Verdict }[], JudgeError> {
   // Array.prototype.sort is stable: equal finish times keep the order they were sent in.
   // Unreadable finish times go last; they are rejected on their own (D52).
   const key = (r: ResultToJudge) => readableTime(r.finishedAt) ?? Infinity;
@@ -227,25 +196,25 @@ export function judgeBatch(
   const completed = new Set(ctx.completedLessonIds);
   const recent = [...ctx.recentAccepted];
   const seen = new Set<string>();
-  const out: BatchVerdict[] = [];
+  const out: { clientResultId: string; verdict: Verdict }[] = [];
 
   for (const result of ordered) {
     if (seen.has(result.clientResultId)) continue;
     seen.add(result.clientResultId);
-    const judged = judgeOne(result, {
+    const judged = judgeResult(result, {
       ...ctx,
       completedLessonIds: completed,
       recentAccepted: recent,
     });
     if (!judged.ok) return judged;
-    const { verdict, openInCourse } = judged.value;
+    const verdict = judged.value;
     if (result.kind === 'lesson' && result.lessonId !== null && verdict.status !== 'rejected') {
       completed.add(result.lessonId);
     }
     if (verdict.status === 'accepted') {
       recent.push({ kind: result.kind, finishedAt: result.finishedAt });
     }
-    out.push({ clientResultId: result.clientResultId, verdict, openInCourse });
+    out.push({ clientResultId: result.clientResultId, verdict });
   }
   return ok(out);
 }

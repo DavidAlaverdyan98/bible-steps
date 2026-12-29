@@ -17,7 +17,7 @@ import { spacing } from '@/ui/tokens';
 import { CourseCard } from './CourseCard';
 import { useCourseActions } from './useCourseActions';
 
-/** R2–R7: all courses stay open, with one shared goal. D96: People of the Bible below them. */
+/** R2–R7: all courses stay open, with one shared goal. D98: People of the Bible below them. */
 export function CoursesScreen({
   onOpenCourse,
   onOpenPeople,
@@ -68,7 +68,7 @@ export function CoursesScreen({
           </View>
         ) : null;
       })}
-      {/* D96: hidden when this build shows nobody (production: no approved lessons yet, R23). */}
+      {/* D98: hidden when this build shows nobody (production: no approved lessons yet, R23). */}
       {people.length > 0 ? (
         <PeopleFolderCard
           count={people.length}

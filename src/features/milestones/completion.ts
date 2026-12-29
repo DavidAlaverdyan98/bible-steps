@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { env } from '@/config/env';
-import { getCourses, getLessons } from '@/content/loader';
+import { getCourse, getLessons } from '@/content/loader';
 import type { ContentLanguage, Course } from '@/content/schema';
 import { completionAfter, type Completion } from '@/domain/completion.ts';
 import { visibleTo } from '@/domain/ownership.ts';
@@ -18,8 +18,7 @@ function courseLevels(course: Course | undefined, courseId: string): number[] {
 }
 
 function findCourse(courseId: string): Course | undefined {
-  const courses = getCourses();
-  return courses.ok ? courses.value.find((c) => c.id === courseId) : undefined;
+  return getCourse(courseId);
 }
 
 /**
@@ -35,6 +34,7 @@ export function completionFor(lesson: {
   if (!lessons.ok) return null;
   const results = visibleTo(useProgress.getState().results, useAccount.getState().userId);
   return completionAfter({
+    courseId: lesson.course,
     lessonId: lesson.id,
     lessons: lessons.value.map((e) => ({ id: e.lesson.id, level: e.lesson.level })),
     courseLevels: courseLevels(findCourse(lesson.course), lesson.course),
