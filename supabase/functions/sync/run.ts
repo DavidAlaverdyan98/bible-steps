@@ -18,7 +18,7 @@ import { computeStreak, type DayRecord } from '../_shared/domain/streak.ts';
 import { addDays, localDate, localDateFor, type LocalDate } from '../_shared/domain/time.ts';
 import { applyTimeZoneReport } from '../_shared/domain/timeZone.ts';
 import { lifetimeTotals } from '../_shared/domain/totals.ts';
-import { highestUnlockedId } from '../_shared/domain/unlock.ts';
+import { nextMark } from '../_shared/domain/unlock.ts';
 import type { SyncRequest, SyncResponse, VerdictOut } from './schema.ts';
 import * as store from '../_shared/store.ts';
 import {
@@ -98,6 +98,10 @@ export async function runSync(
   // 3. Judge the new ones, oldest first (D48), against the server's own facts.
   const catalog = await store.readCatalog(tx);
   const completed = await store.readCompleted(tx, userId);
+  // D96: each course's "kept open up to" mark, as stored before this sync.
+  const marks = new Map(
+    (await store.readEnrollments(tx, userId)).map((e) => [e.courseId, e.currentLessonId]),
+  );
   // Only times the database can store (D52); an unreadable one is judged invalid_time anyway.
   const finishTimes = fresh.flatMap((r) => readableTime(r.finishedAt) ?? []);
   const since = new Date(Math.min(Date.parse(now), ...finishTimes) - MS_PER_HOUR).toISOString();
@@ -115,6 +119,8 @@ export async function runSync(
     timeZone,
     catalog,
     completedLessonIds: new Set(completed.map((c) => c.lessonId)),
+    marks,
+    people: [],
     recentAccepted: await store.readRecentAccepted(tx, userId, since),
   });
   if (!judged.ok) {
@@ -191,14 +197,14 @@ export async function runSync(
   queue = queue.filter((i) => !removed.has(i.exerciseId));
   const review = await saveReview(tx, userId, before, queue, removed, now, request.reviewCursor);
 
-  // 6. Enrollment points at the highest unlocked lesson (D16, D41).
+  // 6. The enrollment's mark moves forward only past done lessons, never back (D16, D96).
   for (const courseId of touchedCourses) {
     const ordered = catalog
       .filter((l) => l.courseId === courseId)
       .sort((a, b) => a.level - b.level || a.position - b.position)
       .map((l) => l.lessonId);
     const done = completedNow.filter((c) => c.courseId === courseId).map((c) => c.lessonId);
-    const current = highestUnlockedId(ordered, done);
+    const current = nextMark(ordered, done, marks.get(courseId) ?? null);
     if (current) await store.saveEnrollment(tx, userId, courseId, current, now);
   }
 

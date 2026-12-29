@@ -109,8 +109,21 @@ describe('Home', () => {
     expect(screen.getByTestId('hero-sleepy', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
-  it('D41: one Start and hero mark the first gap, and a later unlocked lesson can open', async () => {
+  it('D96 (D41 case): one Start and hero mark the first gap; lessons up to the mark open', async () => {
     useProgress.setState({ results: [fakeResult({ lessonId: lessons[1]?.id ?? '' })] });
+    // The server's mark: lesson 3 was open before lesson 1 was added in the middle.
+    useServer.setState({
+      snapshot: fakeServerState({
+        courses: [
+          {
+            courseId: 'simple-bible',
+            active: true,
+            currentLessonId: lessons[2]?.id ?? '',
+            completedLessonIds: [],
+          },
+        ],
+      }),
+    });
     const open = await home();
     expect(
       screen.getByRole('button', { name: `Lesson 1, ${title(0)}, current lesson` }),
@@ -126,6 +139,22 @@ describe('Home', () => {
     await fireEvent.press(screen.getByRole('button', { name: `Lesson 3, ${title(2)}, unlocked` }));
     await fireEvent.press(screen.getByRole('button', { name: 'Start' }));
     expect(open).toHaveBeenCalledWith(lessons[2]?.id);
+  });
+
+  it('D96: a lesson done further ahead shows as done, and the road goes on from the first gap', async () => {
+    // Lesson 3 was finished from a person's page; lessons 1 and 2 are not done.
+    useProgress.setState({ results: [fakeResult({ lessonId: lessons[2]?.id ?? '' })] });
+    await home();
+    expect(
+      screen.getByRole('button', { name: `Lesson 1, ${title(0)}, current lesson` }),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: `Lesson 2, ${title(1)}, not yet open` }),
+    ).toBeDisabled();
+    expect(screen.getByRole('button', { name: `Lesson 3, ${title(2)}, done` })).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: `Lesson 4, ${title(3)}, not yet open` }),
+    ).toBeDisabled();
   });
 
   it('S05: Start and the hero both open the same lesson as Continue', async () => {

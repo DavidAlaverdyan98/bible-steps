@@ -1,6 +1,6 @@
 import type { TransactionSql } from "../_shared/deps.ts";
 import { z } from "../_shared/deps.ts";
-import { highestUnlockedId } from "../_shared/domain/unlock.ts";
+import { nextMark } from "../_shared/domain/unlock.ts";
 import type { Outcome } from "../_shared/endpoint.ts";
 import * as store from "../_shared/store.ts";
 import type { SyncResponse } from "../sync/schema.ts";
@@ -56,11 +56,12 @@ export async function runEnrollment(
         message: "No such course.",
       };
     }
-    // D16, D41: a course added again starts where its progress left off.
+    // D16, D96: a new course starts at its first lesson not done; a course added again keeps
+    // its stored mark (addEnrollment leaves it).
     const done = completed.filter((c) => c.courseId === input.courseId).map((
       c,
     ) => c.lessonId);
-    const current = highestUnlockedId(ordered, done) ?? ordered[0] ?? "";
+    const current = nextMark(ordered, done) ?? ordered[0] ?? "";
     await store.addEnrollment(tx, userId, input.courseId, current, now);
   } else {
     await store.removeEnrollment(tx, userId, input.courseId);
