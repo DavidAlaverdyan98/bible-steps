@@ -78,6 +78,36 @@ export function checkPeople(data: unknown, lessons: LessonLanguages): string[] {
   return errors;
 }
 
+/**
+ * D96 warnings: a person whose list starts with a course's first lesson. A brand-new user whose
+ * very first lesson is that one, played from the person's page, gets that course added by sync
+ * (D47), because the server can't tell where a lesson was played. Accepted for now; listed so it
+ * is a choice. Only for a file `checkPeople` accepts.
+ */
+export function peopleWarnings(data: unknown, firstLessonIds: ReadonlySet<string>): string[] {
+  const parsed = PeopleFileSchema.safeParse(data);
+  if (!parsed.success) return [];
+  return parsed.data.people.flatMap((p) => {
+    const first = p.lessons[0];
+    return first !== undefined && firstLessonIds.has(first)
+      ? [
+          `${PEOPLE_PATH} › ${p.id}.lessons: starts with ${first}, the first lesson of its course; a new user who starts here gets that course added (D47, D96)`,
+        ]
+      : [];
+  });
+}
+
+/** The first lesson (level 1, position 1) of each course in `files`. */
+export function firstLessonIds(files: readonly { path: string; data: unknown }[]): Set<string> {
+  const out = new Set<string>();
+  for (const f of files) {
+    if (f.path.endsWith('/course.json') || typeof f.data !== 'object' || f.data === null) continue;
+    const { id, level, position } = f.data as { id?: unknown; level?: unknown; position?: unknown };
+    if (typeof id === 'string' && level === 1 && position === 1) out.add(id);
+  }
+  return out;
+}
+
 /** The lesson IDs of `files` (lesson files only) with the languages each exists in. */
 export function lessonLanguages(
   files: readonly { path: string; data: unknown }[],

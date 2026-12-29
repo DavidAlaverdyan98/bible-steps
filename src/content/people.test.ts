@@ -2,7 +2,14 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { jsonPaths, readJsonFiles } from '../../scripts/content-files';
-import { checkPeople, lessonLanguages, PEOPLE_PATH, type PeopleFile } from './people';
+import {
+  checkPeople,
+  firstLessonIds,
+  lessonLanguages,
+  peopleWarnings,
+  PEOPLE_PATH,
+  type PeopleFile,
+} from './people';
 
 const both = new Set(['en', 'hy']);
 const lessons = new Map([
@@ -81,6 +88,25 @@ describe('people.json checks', () => {
   it('D96: a file of the wrong shape is refused', () => {
     expect(checkPeople({ version: 2, people: [] }, lessons).length).toBeGreaterThan(0);
     expect(checkPeople(file({ ...person(), extra: true }), lessons).length).toBeGreaterThan(0);
+  });
+
+  it("D96: a warning when a person starts with a course's first lesson", () => {
+    const firsts = new Set(['sb-1-01', 'db-1-01']);
+    expect(peopleWarnings(file(person()), firsts)).toEqual([
+      `${PEOPLE_PATH} › noah.lessons: starts with sb-1-01, the first lesson of its course; a new user who starts here gets that course added (D47, D96)`,
+    ]);
+    expect(peopleWarnings(file(person({ lessons: ['sb-1-02', 'sb-1-01'] })), firsts)).toEqual([]);
+    expect(peopleWarnings({ version: 2 }, firsts)).toEqual([]);
+  });
+
+  it('D96: the first lesson of each course is level 1, position 1', () => {
+    const lesson = (id: string, level: number, position: number) => ({
+      path: `content/courses/x/en/${id}.json`,
+      data: { id, level, position },
+    });
+    expect(
+      firstLessonIds([lesson('sb-1-01', 1, 1), lesson('sb-1-02', 1, 2), lesson('db-2-01', 2, 1)]),
+    ).toEqual(new Set(['sb-1-01']));
   });
 
   it('D96: the real content/people.json matches the lessons in content/courses', () => {

@@ -3,7 +3,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { filesForChannel } from '../src/content/devOnly';
-import { checkPeople, lessonLanguages, PEOPLE_PATH } from '../src/content/people';
+import {
+  checkPeople,
+  firstLessonIds,
+  lessonLanguages,
+  peopleWarnings,
+  PEOPLE_PATH,
+} from '../src/content/people';
 import { formatIssue, validateContent } from '../src/content/rules';
 import { BUNDLE_PATH, jsonPaths, parseJsonText, readJsonFiles, ROOT } from './content-files';
 import { bundlesTestCourse } from './metro-dev-content';
@@ -27,10 +33,8 @@ const issues = validateContent({ files: content.files, locales: locales.files, c
 
 // D96: People of the Bible names only lessons that exist, in hy and en (any status: the app hides
 // unapproved ones in production, R23).
-const people = checkPeople(
-  parseJsonText(readFileSync(join(ROOT, PEOPLE_PATH), 'utf8')),
-  lessonLanguages(read.files),
-);
+const peopleData = parseJsonText(readFileSync(join(ROOT, PEOPLE_PATH), 'utf8'));
+const people = checkPeople(peopleData, lessonLanguages(read.files));
 
 const errors = [
   ...content.errors,
@@ -39,7 +43,10 @@ const errors = [
   ...locales.errors,
   ...issues.filter((i) => i.level === 'error').map(formatIssue),
 ];
-const warnings = issues.filter((i) => i.level === 'warning').map(formatIssue);
+const warnings = [
+  ...issues.filter((i) => i.level === 'warning').map(formatIssue),
+  ...peopleWarnings(peopleData, firstLessonIds(read.files)).map((w) => `warning: ${w}`),
+];
 
 for (const line of warnings) process.stdout.write(`${line}\n`);
 for (const line of errors) process.stderr.write(`${line}\n`);
