@@ -28,14 +28,14 @@ R22), then `npm run validate:content`. Levels 2 and up reach phones as packs:
 {
   "id": "simple-bible",
   "code": "sb",
-  "title": { "hy": "Պարզ Աստվածաշունչ", "en": "Simple Bible" },
-  "description": { "hy": "…", "en": "Short lessons on the best-known stories of the Bible, for anyone starting out." },
+  "title": { "hy": "Պարզ Աստվածաշունչ", "en": "Simple Bible", "ru": "…" },
+  "description": { "hy": "…", "en": "Short lessons on the best-known stories of the Bible, for anyone starting out.", "ru": "…" },
   "order": 1,
-  "levels": [{ "level": 1, "title": { "hy": "Հիսուսի կյանքը", "en": "The life of Jesus" } }]
+  "levels": [{ "level": 1, "title": { "hy": "Հիսուսի կյանքը", "en": "The life of Jesus", "ru": "…" } }]
 }
 ```
 
-Each level may also have `about`: one sentence in `hy` and `en` on what the level is about, shown
+Each level may also have `about`: one sentence in `hy`, `en` and `ru` on what the level is about, shown
 when the level before it ends (S16, D67), e.g. `"about": { "hy": "…", "en": "How the first churches grew." }`.
 It is checked like any other text (no chapter and verse numbers) and travels in the pack manifest.
 
@@ -43,9 +43,9 @@ It is checked like any other text (no chapter and verse numbers) and travels in 
 |---|---|
 | `id` | equals the folder name **(rule)** |
 | `code` | 2–3 lowercase letters, the lesson ID prefix, unique across courses **(rule)** |
-| `title`, `description` | both `hy` and `en`, text rules below **(rule)** |
+| `title`, `description` | every app language (`hy`, `en`, `ru`, D99), text rules below **(rule)** |
 | `order` | position in the catalog |
-| `levels` | numbered 1, 2, 3… without gaps, each with a title in both languages **(rule)** |
+| `levels` | numbered 1, 2, 3… without gaps, each with a title in every app language **(rule)** |
 
 ## Lesson
 
@@ -73,7 +73,7 @@ It is checked like any other text (no chapter and verse numbers) and travels in 
 |---|---|
 | `id` | `<courseCode>-<level>-<nn>`, unique across all courses, the same in every language **(rule)** |
 | `course` | matches the folder and an existing `course.json` **(rule)** |
-| `lang` | `hy` or `en` (later `ru`, and `hyw` for Western Armenian) **(rule)** |
+| `lang` | `hy`, `en` or `ru` (D99; later perhaps `hyw` for Western Armenian) **(rule)** |
 | `level`, `position` | match the folder; positions run 1, 2, 3… without gaps within a level **(rule)** |
 | `version` | whole number, goes up on every change to the lesson (checked against the published manifest from Step 3) |
 | `status` | `draft` → `in_review` → `approved`; `approved` needs `meta.reviewedBy` (at least one name) and `meta.approvedAt` **(rule)** |
@@ -133,10 +133,11 @@ Example of each:
    an error; shorter quotations print a warning for the reviewer.
 3. **No other app's name** (for example "Duolingo") in any string.
 4. Every user-visible string is non-empty, trimmed, and has no double spaces.
-5. `hy` and `en` versions of a lesson have the same exercise IDs and types in the same order.
-6. Production builds include only `approved` lessons (R23), and every approved lesson exists in both
-   languages (D32).
-7. No `TODO-HY` placeholder on the production channel (D30).
+5. Every language version of a lesson has the same exercise IDs and types, in the same order, as
+   the `en` version.
+6. Production builds include only `approved` lessons (R23), and every approved lesson exists, approved,
+   in every app language (D32, D39, D99).
+7. No `TODO-HY` or `TODO-RU` placeholder on the production channel (D30, D99).
 8. `passageLabel` has no digits; `summary` has 2–3 sentences (in Armenian, `։` ends a sentence).
 9. The made-up test course (`content/courses/test-course/`) exists on the development channel only
    (D69): a preview or production run fails if it would reach that channel.

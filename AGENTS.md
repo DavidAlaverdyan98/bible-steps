@@ -3,7 +3,7 @@
 You are helping David build **Bible Steps**, a phone app for iPhone and Android that teaches the Bible
 in short daily lessons, the way language apps teach languages. People pick courses (Simple Bible,
 Deeper Bible, Apologetics…), set a daily goal, keep a streak, review their mistakes in Practice, and
-learn with friends in weekly group challenges. First market: Armenia (Eastern Armenian + English).
+learn with friends in weekly group challenges. First market: Armenia (Eastern Armenian + English + Russian).
 
 David is an experienced developer but new to mobile. He works alone, about 10 hours a week, on
 Windows. Explain what you did in plain words.
@@ -46,7 +46,7 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
 7. **No scope creep.** No feed, chat, posts, comments, public leaderboards, payments or ads (see
    "v1 non-goals" in `docs/product.md`); the one exception is optional support as D92 describes.
    Build what the task asks, nothing more.
-8. **Every user-facing string is translated** (`hy` and `en`) and every screen is accessible:
+8. **Every user-facing string is translated** (`hy`, `en` and `ru`, D99) and every screen is accessible:
    screen-reader labels and roles, text up to 200%, contrast at least 4.5:1, reduced motion respected.
 9. **Playful, never guilt.** A bright, game-like design with the hero and celebrations, but a
    forgiving tone, gentle reminders, cooperative challenges and no guilt. The hero is an original
@@ -128,9 +128,10 @@ guessing from memory.
 | `npm run verify:quick` | Daily check of what changed: incremental typecheck, lint and related tests of the changed files, the other checks only if their files changed (`-- --since=<ref>` for committed work) |
 | `npm test -- <pattern>` | Run matching tests |
 | `npm run validate:content` | Check lessons against docs/content-format.md |
-| `npm run check:strings` | Check the hy and en UI strings (missing, TODO-HY, plurals, number formats) |
+| `npm run check:strings` | Check the hy, en and ru UI strings (missing, TODO-HY/TODO-RU, plurals, number formats, Russian style) |
+| `npm run check:release` | Production gate (D99): production content plus every app text in every language; EAS runs it on production builds |
 | `npm run check:release-bundle` | Export the preview and production bundles and check the test course isn't in them (D69) |
-| `npm run strings:report` | Rewrite docs/progress/hy-review.md: Armenian strings to check, by screen |
+| `npm run strings:report` | Rewrite docs/progress/hy-review.md and ru-review.md: Armenian and Russian texts to check, by screen |
 | `npm run bundle:content` | Regenerate the bundled-lesson index after adding or moving lessons |
 
 | `npm run db:reset` / `db:test` / `db:types` | Rebuild the local database, run the pgTAP tests, regenerate `src/api/database.types.ts` |

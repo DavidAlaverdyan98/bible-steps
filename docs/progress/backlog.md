@@ -6,6 +6,16 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **A Status note with a `|` gains a backslash on every Armenian report** (`scripts/strings.ts:212`,
+  `earlierStatuses`). The status cell is read without unescaping, then escaped again, so
+  `a \\| b` grows each time `npm run strings:report` runs. The Russian report had the same bug and
+  is fixed (`scripts/ruReview.ts`, tested). *Fix:* `status: unescapeCell(status)`, plus a test.
+  *(Russian, Dec 30, 2026)*
+- [ ] **Production gate passes today only because no lesson is approved** (`npm run check:release`).
+  All 1,004 lessons are drafts, so there is nothing to compare; the first lesson approved in hy and
+  en without an approved ru version turns it red (D99). Nothing to fix: a reminder that Russian
+  lessons must be translated and approved with the others before the store build.
+  *(Russian, Dec 30, 2026)*
 - [ ] **In Expo Go, sign-up (S11) has no button to press** (`src/features/account/SignUpScreen.tsx`).
   D95 hides Google and Apple there, so after the first lesson (D34) Expo Go shows a sign-up screen
   with only the boxes, unless the local test accounts (D81) show. *Fix:* when neither button is
@@ -174,6 +184,21 @@ mark an item `[x]` with its commit hash once fixed.
   with a `support` kind, e.g. 30 calls an hour.
 
 ## Improvements & nits
+
+- [ ] **A text field mixing Armenian and Cyrillic draws one of them in the system font**
+  (`src/ui/tokens.ts` `fontFamilyFor`, used by the TextInputs in AddFriendScreen, SafetySheets
+  and ProfileEditScreen). A TextInput has one font; Noto Sans Armenian has no Cyrillic and the
+  Noto Sans cut has no Armenian. Rare (usernames are Latin; report notes are free text). *Fix:* if
+  it matters, one subset font with Armenian, Latin and Cyrillic (about 40 KB more per weight).
+  *(Russian, Dec 30, 2026)*
+- [ ] **The Synodal map has a bible.com exception only for Daniel 3–4** (`scripts/synodal-map.ts`
+  `BIBLE_COM`). Other books where bible.com's Synodal text differs from the standard rsc map may
+  exist outside the chapters our lessons use. *Fix:* when a new lesson uses a chapter not in
+  `docs/progress/ru-reader-links.md`, open its Russian link once and add it to `reader.test.ts`.
+  *(Russian, Dec 30, 2026)*
+- [ ] **Jonah 2:1 in Russian is in neither Jonah lesson's link** (sb-34-01 opens JON.1.1-16,
+  sb-34-02 opens JON.2.2-11). bible.com can't link across chapters. *Fix, if wanted:* make the
+  Russian sb-34-02 link start at 2:1 (JON.2.1-11), a one-line rule in `src/config/reader.ts`. *(Russian, Dec 30, 2026)*
 
 - [ ] **A lamp choice stays after the account is deleted on another phone** (Dec 22, 2026, My lamps
   review). `src/features/account/accountFlow.ts:246` (`endAccountHere`, D63) can't tell a deleted

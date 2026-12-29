@@ -145,17 +145,18 @@ answers; `exerciseCount` = distinct exercises.
 **D32 — Lesson language** · `DEFAULT`
 Lessons appear in the app language. If a lesson has no version in that language yet, development and
 preview builds show the other language with a "Not translated yet" badge. In the production channel
-every approved lesson must exist in both `hy` and `en`; the validator fails otherwise.
+every approved lesson must exist in every app language (`hy`, `en` and `ru`, D99); the validator
+fails otherwise.
 
 **D33 — Order of answer options** · `DEFAULT`
 Multiple-choice and fill-the-gap options are shuffled each time the exercise is shown (the random
 function is passed in, so tests are repeatable). True/false always shows True, then False. Grading
 always uses the index in the lesson file.
 
-**D39 — Approved in both languages** · `CONFIRMED` (Dec 8, 2026)
+**D39 — Approved in every language** · `CONFIRMED` (Dec 8, 2026; every language since D99)
 Reading of D32 and validator rule 6. In the production channel, a lesson that is `approved` in one
-language needs an `approved` version in the other language too; a draft or missing version there is
-a validator error. So Armenian and English users always see the same path.
+language needs an `approved` version in every other app language too; a draft or missing version
+there is a validator error. So Armenian, English and Russian users always see the same path.
 
 **D40 — The goal before the first goal choice** · `CONFIRMED` (Dec 8, 2026)
 For a day before the earliest entry in the goal history, the earliest goal applies; with no history at
@@ -655,8 +656,9 @@ policy.
 **D25 — The Bible reader link** · `DEFAULT`
 "Read the passage" opens `https://www.bible.com/bible/{versionId}/{BOOK}.{chapter}.{verses}` in the
 in-app browser (expo-web-browser), so returning to the lesson is one tap. Version IDs live in
-`src/config/reader.ts`: English 111 (NIV), Armenian 2860 (New Etchmiadzin, Eastern Armenian). The
-reference itself is never shown as text (R14). See O4.
+`src/config/reader.ts`: English 111 (NIV), Armenian 2860 (New Etchmiadzin, Eastern Armenian),
+Russian 400 (Synodal; its numbering is converted, D99). The reference itself is never shown as text
+(R14). See O4.
 
 **D27 — Content channel (R23)** · `CONFIRMED` (Dec 3, 2026)
 `EXPO_PUBLIC_CONTENT_CHANNEL` is `development`, `preview` or `production`.
@@ -668,8 +670,8 @@ reference itself is never shown as text (R14). See O4.
 **D28 — One font for all text** · `CHANGED` (Dec 8, 2026; first confirmed Dec 6)
 All text uses Noto Sans Armenian, weights 400, 600, 700, 800 and 900; the heavy weights give the game
 look. It also contains Latin letters, digits and « » – — …, so mixed Armenian and Latin text never
-switches fonts mid-line. When a Russian UI is added,
-check its Cyrillic coverage and add Noto Sans for Cyrillic if needed.
+switches fonts mid-line. It has no Cyrillic, so Russian text uses Noto Sans, the same design, picked
+by the letters in the text (D99).
 
 **D29 — Colours: bright and game-like** · `CHANGED` (Dec 8, 2026; replaces the muted indigo of Dec 6)
 A bright palette: blue primary buttons (`#1C7ED6`), green, red and gold for results and
@@ -679,7 +681,7 @@ Bible green, Deeper Bible blue, Apologetics purple). Fills carry only large bold
 colour lives in `src/ui/tokens.ts`. Full palette: `docs/design.md`.
 
 **D30 — No placeholder text in a store build** · `CONFIRMED` (Dec 6, 2026)
-`npm run validate:content` fails on any string containing `TODO-HY` in `content/` or
+`npm run validate:content` fails on any string containing `TODO-HY` or `TODO-RU` (D99) in `content/` or
 `src/i18n/locales/` when the channel is `production` (also when the variable is unset). Other
 channels allow placeholders. `npm run verify` runs the validator as `development`.
 
@@ -978,6 +980,63 @@ In development and store builds nothing changes. If the Google module is missing
 is hidden and the app logs a clear error naming the missing module. Expo Go is detected with
 `inExpoGo()` in `src/lib/expoGo.ts`; Jest runs as a development build unless a test says otherwise.
 
+**D99 — Russian, the third app language (R1, R14, D25, D28, D30, D32, D39, D68)** · `CONFIRMED` (Dec 30, 2026, David)
+The app speaks Armenian, English and Russian. How it works:
+- **One list.** `src/domain/languages.ts` lists the app languages (`hy`, `en`, `ru`, in the order
+  the language choice shows them) with each one's own name, locale, clock, plural forms and
+  letters. Types, settings, schemas, the strings and content checks, the review reports, push
+  texts, the Edge Functions (through `_shared/domain`) and the database check all follow it.
+  Adding a language means adding it there; the type checker and the checks then name every place
+  that still lacks it.
+- **Choosing.** Onboarding and Settings show Հայերեն, English, Русский, each in its own language.
+  A phone set to Russian starts the app in Russian. Changing the language keeps all progress, and
+  texts and lessons change at once.
+- **Russian texts.** Simple, natural Russian with polite «вы» (small letter); always «ё»; He and
+  His for God and Jesus with a capital (Он, Его); names as in the Synodal Bible; «поддержать»,
+  never «пожертвование» (D92). Plurals use `_one`, `_few`, `_many`, `_other`. Dates use `ru-RU` and
+  a 24-hour clock. `npm run check:strings` checks all of this; `npm run strings:report` writes
+  `docs/progress/ru-review.md`, every Russian text next to the English and Armenian, for a Russian
+  speaker to check. Course, level and lamp names come from `courses-ru.json` and `glossary.md`.
+- **Font by letters (D28).** Noto Sans Armenian has no Cyrillic, so Cyrillic is drawn in Noto Sans
+  (`assets/fonts/noto-sans/`, cut to Latin, Cyrillic and our signs: 5 weights, 171,696 bytes, OFL
+  licence beside them). `<Text>` picks the font by the letters in the text, not by the app
+  language, so «Русский» looks right in the Armenian app and «Հայերեն» in the Russian one; mixed
+  text is drawn in runs. Text fields pick by their text too (a field mixing Armenian and Cyrillic
+  falls back to the system font for one of them: rare, noted in the backlog). Tab labels stay on
+  one line (D94); `tabFit.test.ts` measures the Russian labels in the real font.
+- **Read the passage (D25).** Russian opens the Synodal translation on bible.com (400). It numbers
+  the Psalms and a few chapters differently, so `passageRef` stays the same in every language and
+  `readerUrl` converts it for Russian only (`src/config/synodalRules.ts`, generated by
+  `npm run synodal:map` from the standard eng and rsc versification maps, plus the bible.com
+  numbering of Daniel 3). A passage that Synodal splits over two chapters opens the chapter holding
+  most of it (bible.com links can't cross chapters). Every psalm lesson and every other changed link
+  was checked on bible.com (`docs/progress/ru-reader-links.md`, tested in `reader.test.ts`).
+- **Lessons.** Russian lessons are files in `ru/` with the same IDs, exercise IDs and types as `en`.
+  Lessons aren't translated by us. In development and preview, a course with no Russian lesson at
+  all shows "Уроки этого курса на русском языке ещё не готовы." (never English lessons and never
+  an empty screen); once a course has some Russian lessons, a missing one shows in English with the
+  "Not translated yet" badge (D32).
+- **Production needs every language (D30, D39).** In production an approved lesson needs an
+  approved version in every app language, and every app text must exist in every language with no
+  `TODO-HY` or `TODO-RU`. `npm run check:release` checks both and lists approved lessons per course
+  and language. EAS runs it after installing packages (`eas-build-post-install`) and fails a
+  production build; development and preview builds skip it. EAS Update runs no hook, so run
+  `npm run check:release` before a production update. So production builds fail until the Russian
+  lessons are approved. There is no switch to turn this off.
+- **Server.** A profile may save `ru` (migration `20261230120000_russian_ui_language.sql`); `sync`
+  and `update-profile` accept `ru`; challenge notifications go out in the saved language.
+- **Lesson packs.** The manifest's level titles carry every language. An app build from before
+  Russian reads the manifest strictly and refuses a `ru` field, so publish the app update
+  (with Russian) before or together with `npm run packs:upload`.
+- **Usernames.** Usernames are Latin letters only (D74). The offensive-word list already has
+  Russian words in Cyrillic and in Latin spelling (D19), so nothing changes.
+- **Branches merged after this one** (`feature/people`, `feature/support-payments`) must add, for
+  Russian: `ru` in every course's `course.json` (title, description, level titles and abouts),
+  `ru` names in `people.json` for People of the Bible, a Russian string for every new key in
+  `ru.json` (with `_few` and `_many` plural forms), Russian push texts if they add any, `ru` in any
+  new language enum, and Russian lessons with the same IDs. `npm run verify` (types, strings,
+  content schema) names what is missing; `npm run check:release` names missing Russian lessons.
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then
@@ -988,7 +1047,7 @@ update the entry above.
 | O1 | App name in English and Armenian, and the icon | "Bible Steps"; Armenian name to choose | Step 5 (store listing) |
 | O2 | Bundle ID / package name (permanent after the first store upload) | `am.david.biblesteps` | Task 1.9 (iOS) or Step 2 |
 | O3 | Armenian form of address in the app | polite «Դուք» | Task 1.2 |
-| O4 | Bible versions for "Read the passage" | English NIV (111), Armenian New Etchmiadzin (2860) | Task 1.3 |
+| O4 | Bible versions for "Read the passage" | English NIV (111), Armenian New Etchmiadzin (2860), Russian Synodal (400, D99) | Task 1.3 |
 | O5 | Show the right answer on the first wrong answer (D26) | yes | Task 1.4 |
 | O6 | Sign-up after the first lesson required, or allow "Not now" (D34) | decided Dec 9, 2026: required | Step 2 |
 | O7 | Legal check in Armenia: consent text, minimum age (D22), notifying the data-protection agency, privacy policy | to do with a lawyer | before Step 2 reaches testers |
