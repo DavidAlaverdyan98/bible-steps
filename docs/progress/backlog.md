@@ -6,7 +6,7 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
-- [ ] **A Status note with a `|` gains a backslash on every Armenian report** (`scripts/strings.ts:212`,
+- [x] **A Status note with a `|` gains a backslash on every Armenian report** (fixed in d16f498) (`scripts/strings.ts:212`,
   `earlierStatuses`). The status cell is read without unescaping, then escaped again, so
   `a \\| b` grows each time `npm run strings:report` runs. The Russian report had the same bug and
   is fixed (`scripts/ruReview.ts`, tested). *Fix:* `status: unescapeCell(status)`, plus a test.

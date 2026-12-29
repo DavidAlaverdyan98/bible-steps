@@ -996,7 +996,7 @@ The app speaks Armenian, English and Russian. How it works:
   never «пожертвование» (D92). Plurals use `_one`, `_few`, `_many`, `_other`. Dates use `ru-RU` and
   a 24-hour clock. `npm run check:strings` checks all of this; `npm run strings:report` writes
   `docs/progress/ru-review.md`, every Russian text next to the English and Armenian, for a Russian
-  speaker to check. Course, level and lamp names come from `courses-ru.json` and `glossary.md`.
+  speaker to check. Names and key words follow `content/glossary-ru.md` (as D89 does for Armenian).
 - **Font by letters (D28).** Noto Sans Armenian has no Cyrillic, so Cyrillic is drawn in Noto Sans
   (`assets/fonts/noto-sans/`, cut to Latin, Cyrillic and our signs: 5 weights, 171,696 bytes, OFL
   licence beside them). `<Text>` picks the font by the letters in the text, not by the app
@@ -1012,7 +1012,8 @@ The app speaks Armenian, English and Russian. How it works:
   most of it (bible.com links can't cross chapters). Every psalm lesson and every other changed link
   was checked on bible.com (`docs/progress/ru-reader-links.md`, tested in `reader.test.ts`).
 - **Lessons.** Russian lessons are files in `ru/` with the same IDs, exercise IDs and types as `en`.
-  Lessons aren't translated by us. In development and preview, a course with no Russian lesson at
+  The 500 Russian lessons for Simple Bible and Deeper Bible were imported on Dec 30, 2026 as drafts
+  (written with AI; a native Russian reader still has to check them). We don't edit their text. In development and preview, a course with no Russian lesson at
   all shows "Уроки этого курса на русском языке ещё не готовы." (never English lessons and never
   an empty screen); once a course has some Russian lessons, a missing one shows in English with the
   "Not translated yet" badge (D32).
