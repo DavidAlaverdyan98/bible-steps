@@ -1,0 +1,936 @@
+{
+  "version": 1,
+  "people": [
+    {
+      "id": "adam-and-eve",
+      "order": 1,
+      "name": {
+        "en": "Adam and Eve",
+        "hy": "Ադամ և Եվա"
+      },
+      "subtitle": {
+        "en": "The first people",
+        "hy": "Առաջին մարդիկ"
+      },
+      "icon": "leaf",
+      "lessons": [
+        "sb-1-02",
+        "sb-1-03",
+        "db-3-02",
+        "sb-2-01",
+        "db-4-01",
+        "sb-2-02",
+        "db-4-02",
+        "sb-2-03",
+        "db-4-03",
+        "db-4-05"
+      ],
+      "related": [
+        "noah"
+      ]
+    },
+    {
+      "id": "noah",
+      "order": 2,
+      "name": {
+        "en": "Noah",
+        "hy": "Նոյ"
+      },
+      "subtitle": {
+        "en": "He built the ark",
+        "hy": "Նա կառուցեց տապանը"
+      },
+      "icon": "ark",
+      "lessons": [
+        "sb-3-01",
+        "db-5-01",
+        "sb-3-02",
+        "sb-3-03",
+        "sb-3-04",
+        "db-5-02",
+        "db-5-04"
+      ],
+      "related": [
+        "adam-and-eve",
+        "abraham"
+      ]
+    },
+    {
+      "id": "abraham",
+      "order": 3,
+      "name": {
+        "en": "Abraham and Sarah",
+        "hy": "Աբրահամ և Սառա"
+      },
+      "subtitle": {
+        "en": "They trusted God's promise",
+        "hy": "Նրանք վստահեցին Աստծո խոստմանը"
+      },
+      "icon": "stars",
+      "lessons": [
+        "sb-4-02",
+        "db-6-01",
+        "sb-4-03",
+        "sb-5-01",
+        "db-6-02",
+        "db-6-03",
+        "sb-5-02",
+        "sb-5-03",
+        "sb-6-01",
+        "db-7-01",
+        "db-6-04",
+        "db-6-05",
+        "db-7-04"
+      ],
+      "related": [
+        "isaac-and-rebekah",
+        "noah"
+      ]
+    },
+    {
+      "id": "isaac-and-rebekah",
+      "order": 4,
+      "name": {
+        "en": "Isaac and Rebekah",
+        "hy": "Իսահակ և Ռեբեկա"
+      },
+      "subtitle": {
+        "en": "The family of the promise",
+        "hy": "Խոստման ընտանիքը"
+      },
+      "icon": "well",
+      "lessons": [
+        "sb-5-03",
+        "sb-6-01",
+        "sb-6-02",
+        "sb-7-01",
+        "sb-7-02"
+      ],
+      "related": [
+        "abraham",
+        "jacob"
+      ]
+    },
+    {
+      "id": "jacob",
+      "order": 5,
+      "name": {
+        "en": "Jacob",
+        "hy": "Հակոբ"
+      },
+      "subtitle": {
+        "en": "God gave him a new name",
+        "hy": "Աստված նրան նոր անուն տվեց"
+      },
+      "icon": "ladder",
+      "lessons": [
+        "sb-7-01",
+        "sb-7-02",
+        "sb-7-03",
+        "sb-8-01",
+        "sb-8-02",
+        "db-7-02",
+        "sb-8-03"
+      ],
+      "related": [
+        "isaac-and-rebekah",
+        "joseph"
+      ]
+    },
+    {
+      "id": "joseph",
+      "order": 6,
+      "name": {
+        "en": "Joseph",
+        "hy": "Հովսեփ"
+      },
+      "subtitle": {
+        "en": "From prison to the palace",
+        "hy": "Բանտից մինչև պալատ"
+      },
+      "icon": "coat",
+      "lessons": [
+        "sb-9-01",
+        "sb-9-02",
+        "sb-9-03",
+        "sb-9-04",
+        "sb-10-01",
+        "sb-10-02",
+        "sb-10-03",
+        "db-7-03"
+      ],
+      "related": [
+        "jacob",
+        "moses"
+      ]
+    },
+    {
+      "id": "moses",
+      "order": 7,
+      "name": {
+        "en": "Moses",
+        "hy": "Մովսես"
+      },
+      "subtitle": {
+        "en": "He led the people out of Egypt",
+        "hy": "Նա ժողովրդին դուրս բերեց Եգիպտոսից"
+      },
+      "icon": "tablets",
+      "lessons": [
+        "sb-11-02",
+        "sb-11-03",
+        "sb-12-01",
+        "db-8-01",
+        "sb-12-02",
+        "sb-12-03",
+        "db-9-01",
+        "sb-13-01",
+        "sb-13-02",
+        "db-9-02",
+        "sb-13-03",
+        "db-9-03",
+        "sb-14-01",
+        "sb-14-02",
+        "db-10-01",
+        "sb-15-01",
+        "db-10-02",
+        "sb-15-02",
+        "sb-15-03",
+        "db-8-02",
+        "db-12-01",
+        "sb-16-02",
+        "db-42-01",
+        "db-15-01",
+        "sb-17-03",
+        "db-34-01"
+      ],
+      "related": [
+        "joseph",
+        "joshua",
+        "elijah"
+      ]
+    },
+    {
+      "id": "joshua",
+      "order": 8,
+      "name": {
+        "en": "Joshua",
+        "hy": "Հեսու"
+      },
+      "subtitle": {
+        "en": "He led the people into the land",
+        "hy": "Նա ժողովրդին տարավ խոստացված երկիր"
+      },
+      "icon": "horn",
+      "lessons": [
+        "sb-17-02",
+        "sb-18-01",
+        "sb-18-02",
+        "sb-18-03",
+        "sb-19-01",
+        "sb-19-02",
+        "sb-19-03",
+        "db-16-02"
+      ],
+      "related": [
+        "moses",
+        "gideon"
+      ]
+    },
+    {
+      "id": "gideon",
+      "order": 9,
+      "name": {
+        "en": "Gideon",
+        "hy": "Գեդեոն"
+      },
+      "subtitle": {
+        "en": "Strong with only three hundred",
+        "hy": "Ուժեղ՝ միայն երեք հարյուր մարդով"
+      },
+      "icon": "torch-in-jar",
+      "lessons": [
+        "db-17-02",
+        "sb-20-02",
+        "sb-20-03"
+      ],
+      "related": [
+        "joshua",
+        "samson"
+      ]
+    },
+    {
+      "id": "samson",
+      "order": 10,
+      "name": {
+        "en": "Samson",
+        "hy": "Սամսոն"
+      },
+      "subtitle": {
+        "en": "A strong man with a weak spot",
+        "hy": "Ուժեղ մարդ, որ թույլ կողմ ուներ"
+      },
+      "icon": "pillars",
+      "lessons": [
+        "sb-21-01",
+        "sb-21-02",
+        "sb-21-03"
+      ],
+      "related": [
+        "gideon"
+      ]
+    },
+    {
+      "id": "ruth",
+      "order": 11,
+      "name": {
+        "en": "Ruth",
+        "hy": "Հռութ"
+      },
+      "subtitle": {
+        "en": "She did not leave Naomi",
+        "hy": "Նա չլքեց Նոեմիին"
+      },
+      "icon": "wheat",
+      "lessons": [
+        "sb-22-01",
+        "sb-22-02",
+        "sb-22-03",
+        "db-17-03",
+        "db-17-04"
+      ],
+      "related": [
+        "david"
+      ]
+    },
+    {
+      "id": "samuel",
+      "order": 12,
+      "name": {
+        "en": "Hannah and Samuel",
+        "hy": "Աննա և Սամուել"
+      },
+      "subtitle": {
+        "en": "A mother's prayer and a boy who listened",
+        "hy": "Մոր աղոթքը և լսող տղան"
+      },
+      "icon": "oil-lamp",
+      "lessons": [
+        "sb-23-01",
+        "sb-23-02",
+        "sb-23-03",
+        "sb-24-01",
+        "db-18-01",
+        "sb-24-02",
+        "sb-24-03",
+        "sb-25-01"
+      ],
+      "related": [
+        "king-saul",
+        "david"
+      ]
+    },
+    {
+      "id": "king-saul",
+      "order": 13,
+      "name": {
+        "en": "King Saul",
+        "hy": "Սավուղ թագավոր"
+      },
+      "subtitle": {
+        "en": "The first king of Israel",
+        "hy": "Իսրայելի առաջին թագավորը"
+      },
+      "icon": "spear",
+      "lessons": [
+        "sb-24-02",
+        "sb-24-03",
+        "sb-25-02",
+        "sb-26-01",
+        "sb-26-02",
+        "sb-26-03"
+      ],
+      "related": [
+        "samuel",
+        "david",
+        "jonathan"
+      ]
+    },
+    {
+      "id": "jonathan",
+      "order": 14,
+      "name": {
+        "en": "Jonathan",
+        "hy": "Հովնաթան"
+      },
+      "subtitle": {
+        "en": "A loyal friend",
+        "hy": "Հավատարիմ ընկեր"
+      },
+      "icon": "bow",
+      "lessons": [
+        "sb-26-01",
+        "sb-26-02",
+        "sb-27-02"
+      ],
+      "related": [
+        "david",
+        "king-saul"
+      ]
+    },
+    {
+      "id": "david",
+      "order": 15,
+      "name": {
+        "en": "David",
+        "hy": "Դավիթ"
+      },
+      "subtitle": {
+        "en": "From shepherd to king",
+        "hy": "Հովվից մինչև թագավոր"
+      },
+      "icon": "harp",
+      "lessons": [
+        "sb-25-01",
+        "sb-25-02",
+        "sb-25-03",
+        "sb-26-01",
+        "sb-26-02",
+        "sb-26-03",
+        "sb-27-01",
+        "db-18-02",
+        "sb-27-02",
+        "sb-28-01",
+        "sb-28-02",
+        "db-19-01",
+        "sb-28-03",
+        "db-19-03",
+        "db-19-02",
+        "sb-27-03"
+      ],
+      "related": [
+        "samuel",
+        "king-saul",
+        "jonathan",
+        "solomon",
+        "ruth"
+      ]
+    },
+    {
+      "id": "solomon",
+      "order": 16,
+      "name": {
+        "en": "Solomon",
+        "hy": "Սողոմոն"
+      },
+      "subtitle": {
+        "en": "He asked for wisdom",
+        "hy": "Նա իմաստություն խնդրեց"
+      },
+      "icon": "crown",
+      "lessons": [
+        "sb-29-01",
+        "sb-29-02",
+        "sb-29-03",
+        "sb-30-01",
+        "sb-30-02",
+        "db-12-03",
+        "db-20-01"
+      ],
+      "related": [
+        "david"
+      ]
+    },
+    {
+      "id": "elijah",
+      "order": 17,
+      "name": {
+        "en": "Elijah",
+        "hy": "Եղիա"
+      },
+      "subtitle": {
+        "en": "A prophet in a time of drought",
+        "hy": "Մարգարե՝ երաշտի օրերին"
+      },
+      "icon": "fire",
+      "lessons": [
+        "sb-31-02",
+        "sb-31-03",
+        "sb-32-01",
+        "db-27-01",
+        "sb-32-02",
+        "sb-32-03",
+        "sb-33-01",
+        "sb-32-04",
+        "db-34-05"
+      ],
+      "related": [
+        "elisha",
+        "moses"
+      ]
+    },
+    {
+      "id": "elisha",
+      "order": 18,
+      "name": {
+        "en": "Elisha",
+        "hy": "Եղիսե"
+      },
+      "subtitle": {
+        "en": "He took up Elijah's cloak",
+        "hy": "Նա վերցրեց Եղիայի թիկնոցը"
+      },
+      "icon": "oil-jar",
+      "lessons": [
+        "sb-33-01",
+        "sb-33-02",
+        "sb-33-03",
+        "db-44-02"
+      ],
+      "related": [
+        "elijah"
+      ]
+    },
+    {
+      "id": "jonah",
+      "order": 19,
+      "name": {
+        "en": "Jonah",
+        "hy": "Հովնան"
+      },
+      "subtitle": {
+        "en": "The prophet who ran away",
+        "hy": "Մարգարեն, որ փախավ"
+      },
+      "icon": "fish",
+      "lessons": [
+        "sb-34-01",
+        "sb-34-02",
+        "sb-34-03",
+        "sb-34-04",
+        "sb-34-05"
+      ],
+      "related": [
+        "elijah"
+      ]
+    },
+    {
+      "id": "isaiah",
+      "order": 20,
+      "name": {
+        "en": "Isaiah",
+        "hy": "Եսայի"
+      },
+      "subtitle": {
+        "en": "He spoke of the coming Saviour",
+        "hy": "Նա խոսեց գալիք Փրկչի մասին"
+      },
+      "icon": "scroll",
+      "lessons": [
+        "sb-35-01",
+        "db-24-01",
+        "db-33-01",
+        "sb-35-02",
+        "sb-35-04",
+        "sb-43-01",
+        "sb-44-01",
+        "db-30-02"
+      ],
+      "related": [
+        "jeremiah"
+      ]
+    },
+    {
+      "id": "jeremiah",
+      "order": 21,
+      "name": {
+        "en": "Jeremiah",
+        "hy": "Երեմիա"
+      },
+      "subtitle": {
+        "en": "Hope for a broken city",
+        "hy": "Հույս՝ ավերված քաղաքի համար"
+      },
+      "icon": "clay-pot",
+      "lessons": [
+        "db-24-02",
+        "sb-36-02",
+        "db-27-03",
+        "sb-36-03",
+        "sb-37-03",
+        "db-29-01"
+      ],
+      "related": [
+        "isaiah",
+        "ezekiel"
+      ]
+    },
+    {
+      "id": "ezekiel",
+      "order": 22,
+      "name": {
+        "en": "Ezekiel",
+        "hy": "Եզեկիել"
+      },
+      "subtitle": {
+        "en": "He saw dry bones live",
+        "hy": "Նա տեսավ, թե ինչպես են կենդանանում չոր ոսկորները"
+      },
+      "icon": "wheel",
+      "lessons": [
+        "db-24-03",
+        "db-35-01",
+        "db-29-02",
+        "db-29-03",
+        "db-50-02"
+      ],
+      "related": [
+        "jeremiah",
+        "daniel"
+      ]
+    },
+    {
+      "id": "daniel",
+      "order": 23,
+      "name": {
+        "en": "Daniel",
+        "hy": "Դանիել"
+      },
+      "subtitle": {
+        "en": "Faithful in Babylon",
+        "hy": "Հավատարիմ՝ Բաբելոնում"
+      },
+      "icon": "lion",
+      "lessons": [
+        "sb-38-01",
+        "db-31-01",
+        "sb-39-01",
+        "sb-39-02",
+        "sb-39-03",
+        "db-31-02",
+        "db-41-02"
+      ],
+      "related": [
+        "three-friends",
+        "ezekiel"
+      ]
+    },
+    {
+      "id": "three-friends",
+      "order": 24,
+      "name": {
+        "en": "Daniel's three friends",
+        "hy": "Դանիելի երեք ընկերները"
+      },
+      "subtitle": {
+        "en": "They did not bow",
+        "hy": "Նրանք չխոնարհվեցին"
+      },
+      "icon": "flames",
+      "lessons": [
+        "sb-38-01",
+        "sb-38-02",
+        "sb-38-03",
+        "db-48-02"
+      ],
+      "related": [
+        "daniel"
+      ]
+    },
+    {
+      "id": "esther",
+      "order": 25,
+      "name": {
+        "en": "Esther",
+        "hy": "Եսթեր"
+      },
+      "subtitle": {
+        "en": "A brave queen",
+        "hy": "Քաջ թագուհի"
+      },
+      "icon": "royal-ring",
+      "lessons": [
+        "sb-40-01",
+        "sb-40-02",
+        "sb-40-03"
+      ],
+      "related": [
+        "nehemiah"
+      ]
+    },
+    {
+      "id": "nehemiah",
+      "order": 26,
+      "name": {
+        "en": "Nehemiah",
+        "hy": "Նեեմիա"
+      },
+      "subtitle": {
+        "en": "He rebuilt the wall",
+        "hy": "Նա վերակառուցեց պարիսպը"
+      },
+      "icon": "wall",
+      "lessons": [
+        "sb-41-02",
+        "sb-41-03",
+        "sb-41-04",
+        "db-32-03"
+      ],
+      "related": [
+        "esther"
+      ]
+    },
+    {
+      "id": "job",
+      "order": 27,
+      "name": {
+        "en": "Job",
+        "hy": "Հոբ"
+      },
+      "subtitle": {
+        "en": "Questions in suffering",
+        "hy": "Հարցեր՝ տառապանքի մեջ"
+      },
+      "icon": "storm-cloud",
+      "lessons": [
+        "db-21-01",
+        "db-41-01",
+        "db-21-02",
+        "db-21-03"
+      ],
+      "related": [
+        "abraham"
+      ]
+    },
+    {
+      "id": "john-the-baptist",
+      "order": 28,
+      "name": {
+        "en": "John the Baptist",
+        "hy": "Հովհաննես Մկրտիչ"
+      },
+      "subtitle": {
+        "en": "He prepared the way",
+        "hy": "Նա պատրաստեց ճանապարհը"
+      },
+      "icon": "river",
+      "lessons": [
+        "sb-5-04",
+        "sb-5-05",
+        "db-32-05",
+        "sb-35-05",
+        "sb-18-04",
+        "sb-18-05",
+        "sb-13-05"
+      ],
+      "related": [
+        "mary",
+        "elijah"
+      ]
+    },
+    {
+      "id": "mary",
+      "order": 29,
+      "name": {
+        "en": "Mary, the mother of Jesus",
+        "hy": "Մարիամ՝ Հիսուսի մայրը"
+      },
+      "subtitle": {
+        "en": "She said yes to God",
+        "hy": "Նա «այո» ասաց Աստծուն"
+      },
+      "icon": "lily",
+      "lessons": [
+        "sb-6-03",
+        "db-18-04",
+        "sb-6-05",
+        "db-33-04",
+        "sb-16-03",
+        "sb-11-05",
+        "sb-16-04",
+        "sb-33-05"
+      ],
+      "related": [
+        "joseph-of-nazareth",
+        "john-the-baptist"
+      ]
+    },
+    {
+      "id": "joseph-of-nazareth",
+      "order": 30,
+      "name": {
+        "en": "Joseph of Nazareth",
+        "hy": "Հովսեփ Նազարեթցի"
+      },
+      "subtitle": {
+        "en": "He trusted and cared for his family",
+        "hy": "Նա վստահեց և հոգ տարավ իր ընտանիքի մասին"
+      },
+      "icon": "carpenter-tools",
+      "lessons": [
+        "sb-6-04",
+        "db-33-03",
+        "sb-6-05",
+        "sb-16-03",
+        "sb-11-05",
+        "sb-16-04"
+      ],
+      "related": [
+        "mary"
+      ]
+    },
+    {
+      "id": "peter",
+      "order": 31,
+      "name": {
+        "en": "Peter",
+        "hy": "Պետրոս"
+      },
+      "subtitle": {
+        "en": "From fisherman to apostle",
+        "hy": "Ձկնորսից՝ առաքյալ"
+      },
+      "icon": "keys",
+      "lessons": [
+        "sb-4-04",
+        "sb-12-04",
+        "sb-17-05",
+        "db-34-04",
+        "sb-32-04",
+        "sb-43-02",
+        "sb-44-02",
+        "sb-46-02",
+        "sb-46-03",
+        "db-18-05",
+        "sb-47-03",
+        "sb-27-05",
+        "sb-38-05",
+        "sb-48-04",
+        "sb-48-05",
+        "sb-39-04"
+      ],
+      "related": [
+        "john-the-apostle",
+        "paul"
+      ]
+    },
+    {
+      "id": "john-the-apostle",
+      "order": 32,
+      "name": {
+        "en": "John the apostle",
+        "hy": "Հովհաննես առաքյալ"
+      },
+      "subtitle": {
+        "en": "He left his nets and followed",
+        "hy": "Նա թողեց ցանցերը և գնաց Հիսուսի հետևից"
+      },
+      "icon": "boat",
+      "lessons": [
+        "sb-4-04",
+        "sb-12-04",
+        "sb-24-05",
+        "sb-32-04",
+        "sb-27-05",
+        "db-49-04"
+      ],
+      "related": [
+        "peter"
+      ]
+    },
+    {
+      "id": "martha-and-mary",
+      "order": 33,
+      "name": {
+        "en": "Martha, Mary and Lazarus",
+        "hy": "Մարթա, Մարիամ և Ղազարոս"
+      },
+      "subtitle": {
+        "en": "Friends of Jesus in Bethany",
+        "hy": "Հիսուսի ընկերները Բեթանիայում"
+      },
+      "icon": "house",
+      "lessons": [
+        "sb-7-05",
+        "sb-42-01",
+        "db-35-05",
+        "sb-42-02"
+      ],
+      "related": [
+        "mary-magdalene"
+      ]
+    },
+    {
+      "id": "nicodemus",
+      "order": 34,
+      "name": {
+        "en": "Nicodemus",
+        "hy": "Նիկոդեմոս"
+      },
+      "subtitle": {
+        "en": "He came to Jesus at night",
+        "hy": "Նա գիշերով եկավ Հիսուսի մոտ"
+      },
+      "icon": "moon",
+      "lessons": [
+        "sb-17-04",
+        "db-29-04",
+        "db-40-02",
+        "sb-44-05"
+      ],
+      "related": [
+        "peter"
+      ]
+    },
+    {
+      "id": "mary-magdalene",
+      "order": 35,
+      "name": {
+        "en": "Mary Magdalene",
+        "hy": "Մարիամ Մագդաղենացի"
+      },
+      "subtitle": {
+        "en": "She saw the risen Jesus",
+        "hy": "Նա տեսավ հարություն առած Հիսուսին"
+      },
+      "icon": "empty-tomb",
+      "lessons": [
+        "sb-45-02",
+        "db-41-03",
+        "sb-45-03"
+      ],
+      "related": [
+        "martha-and-mary",
+        "peter"
+      ]
+    },
+    {
+      "id": "paul",
+      "order": 36,
+      "name": {
+        "en": "Paul",
+        "hy": "Պողոս"
+      },
+      "subtitle": {
+        "en": "From enemy to messenger",
+        "hy": "Թշնամուց՝ ավետաբեր"
+      },
+      "icon": "letter",
+      "lessons": [
+        "sb-48-02",
+        "sb-48-03",
+        "db-24-05",
+        "db-45-03",
+        "sb-49-01",
+        "sb-9-05",
+        "sb-49-02",
+        "sb-49-04",
+        "sb-49-05",
+        "db-45-05"
+      ],
+      "related": [
+        "peter"
+      ]
+    }
+  ]
+}
