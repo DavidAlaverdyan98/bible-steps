@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { Lang } from '@/domain/types.ts';
+import { toLang } from '@/domain/languages.ts';
 import { Button } from '@/ui/Button';
 import { useSettings } from '@/state/settings';
 import { Hero } from '@/ui/hero/Hero';
@@ -24,7 +25,7 @@ export function LanguageStep({
 }) {
   const { t, i18n } = useTranslation();
   // Before a choice, i18n follows the phone's language: that button is the highlighted one.
-  const current: Lang = i18n.language === 'hy' ? 'hy' : 'en';
+  const current: Lang = toLang(i18n.language);
   const choose = (language: Lang) => {
     useSettings.getState().setUiLanguage(language);
     onDone();

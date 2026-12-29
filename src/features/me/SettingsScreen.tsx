@@ -5,6 +5,7 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet, View } from 'react-native';
 
+import { LANGUAGE_INFO } from '@/domain/languages.ts';
 import { env } from '@/config/env';
 import { SUPPORT_EMAIL, supportMailto } from '@/config/support';
 import type { Lang } from '@/domain/types.ts';
@@ -137,7 +138,7 @@ export function SettingsScreen({
           ) : null}
           <ListItem
             title={t('me.language')}
-            subtitle={t(`common.languageName.${lang}`)}
+            subtitle={LANGUAGE_INFO[lang].nativeName}
             onPress={() => setOpen('language')}
           />
           <ListItem

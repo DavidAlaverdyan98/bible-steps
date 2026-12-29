@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { toLang } from '@/domain/languages.ts';
 import { formatNumber } from '@/i18n/format';
 import { Hero, type HeroMood } from '@/ui/hero/Hero';
 import { Pressable3D } from '@/ui/Pressable3D';
@@ -106,7 +107,7 @@ export function RoadLamp({
             style={[styles.number, { backgroundColor: c.sky }]}
           >
             {state === 'unlocked' && <Ionicons name="play" size={spacing.m} color={c.gold} />}
-            {formatNumber(number, i18n.language === 'hy' ? 'hy' : 'en')}
+            {formatNumber(number, toLang(i18n.language))}
           </Text>
         )}
       </Pressable>

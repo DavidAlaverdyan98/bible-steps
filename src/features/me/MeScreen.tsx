@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { LANGUAGE_INFO } from '@/domain/languages.ts';
 import type { AvatarId } from '@/domain/avatars.ts';
 import { isActiveSupporter, showsSupportRow } from '@/domain/support.ts';
 import { formatTime } from '@/i18n/format';
@@ -117,7 +118,7 @@ export function MeScreen({
           />
           <ListItem
             title={t('me.language')}
-            value={t(`common.languageName.${lang}`)}
+            value={LANGUAGE_INFO[lang].nativeName}
             onPress={() => setOpen('language')}
           />
           <ListItem title={t('me.allSettings')} onPress={onOpenSettings} />

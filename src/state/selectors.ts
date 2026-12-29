@@ -18,6 +18,7 @@ import {
 import type { LocalDate } from '@/domain/time.ts';
 import { lessonStates, type LessonState } from '@/domain/unlock.ts';
 import type { Lang, SessionResult } from '@/domain/types.ts';
+import { toLang } from '@/domain/languages.ts';
 import { useToday } from '@/lib/clock';
 import { log } from '@/lib/log';
 
@@ -120,7 +121,7 @@ export function useStreak(): StreakState {
 /** The language lessons are shown in: the app's language (R1). */
 export function useContentLanguage(): Lang {
   const { i18n } = useTranslation();
-  return i18n.language === 'hy' ? 'hy' : 'en';
+  return toLang(i18n.language);
 }
 
 export type LessonWithState = { entry: LessonEntry; state: LessonState };

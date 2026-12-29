@@ -2,6 +2,7 @@ import type { ApiError, Backend, IdToken, Provider, User } from '@/api/backend';
 import type { SignInError } from '@/api/nativeSignIn';
 import type { SyncEngine, SyncOutcome } from '@/data/sync';
 import { TERMS_VERSION } from '@/domain/config.ts';
+import type { Lang } from '@/domain/languages.ts';
 import { consentNeeded } from '@/domain/consent.ts';
 import { fromOtherAccounts } from '@/domain/ownership.ts';
 import { isUnsent } from '@/domain/preview.ts';
@@ -158,7 +159,7 @@ export async function cancelConsent(deps: AccountDeps): Promise<Result<true, Api
 
 async function afterConsent(
   deps: AccountDeps,
-  profile: { dailyGoal: 5 | 10 | 15 | 20; uiLanguage: 'hy' | 'en' | null },
+  profile: { dailyGoal: 5 | 10 | 15 | 20; uiLanguage: Lang | null },
 ): Promise<void> {
   const { settings } = deps.stores;
   const restoring = !settings.getState().onboardingDone;

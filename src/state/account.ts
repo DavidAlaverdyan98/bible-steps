@@ -5,6 +5,7 @@ import { persist } from 'zustand/middleware';
 import { AVATAR_IDS, type AvatarId } from '@/domain/avatars.ts';
 import { GOAL_OPTIONS, TERMS_VERSION, type GoalMinutes } from '@/domain/config.ts';
 import type { ConsentNeed } from '@/domain/consent.ts';
+import { LANGUAGES } from '@/domain/languages.ts';
 import type { Lang } from '@/domain/types.ts';
 import type { KeyValue } from '@/data/keyValue';
 import { deviceKeyValue, jsonStorage } from '@/data/storage';
@@ -105,7 +106,7 @@ const AccountDataSchema = z.object({
         .number()
         .refine((n): n is GoalMinutes => (GOAL_OPTIONS as readonly number[]).includes(n))
         .optional(),
-      uiLanguage: z.enum(['hy', 'en']).optional(),
+      uiLanguage: z.enum(LANGUAGES).optional(),
     })
     .nullable(),
   // Missing in accounts saved before Step 3.

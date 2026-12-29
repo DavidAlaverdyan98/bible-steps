@@ -4,6 +4,8 @@
 /* Challenge push notifications (R40, D79): who gets which notice, its words, and which tokens the
    Expo receipts mark as dead. Pure: the Edge Functions send; the phone only shows them. */
 
+import type { Lang } from './languages.ts';
+
 export type PushKind = 'friend_joined' | 'target_reached';
 
 export type PushMember = {
@@ -45,8 +47,8 @@ export function targetNoticeRecipients(members: readonly PushMember[]): string[]
 type Message = { title: string; body: string };
 
 /* D79: generic words, never a username: the text passes through Expo and Google. The Armenian lines
-   are listed for review in docs/progress/hy-review.md. */
-const MESSAGES: Record<'hy' | 'en', Record<PushKind, Message>> = {
+   and Russian lines are listed for review in docs/progress/hy-review.md and ru-review.md. */
+const MESSAGES: Record<Lang, Record<PushKind, Message>> = {
   en: {
     friend_joined: {
       title: 'Your challenge is growing',
@@ -67,9 +69,19 @@ const MESSAGES: Record<'hy' | 'en', Record<PushKind, Message>> = {
       body: 'Ձեր խումբը հասավ այս շաբաթվա նպատակին։ Շնորհակալություն միասին սովորելու համար։',
     },
   },
+  ru: {
+    friend_joined: {
+      title: 'Ваш челлендж растёт',
+      body: 'К вашему челленджу присоединился друг. Учитесь вместе на этой неделе!',
+    },
+    target_reached: {
+      title: 'Вместе у вас получилось!',
+      body: 'Ваша группа достигла цели этой недели. Спасибо, что учитесь вместе.',
+    },
+  },
 };
 
-export function pushMessage(kind: PushKind, language: 'hy' | 'en'): Message {
+export function pushMessage(kind: PushKind, language: Lang): Message {
   return MESSAGES[language][kind];
 }
 

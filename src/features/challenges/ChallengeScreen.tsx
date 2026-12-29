@@ -7,6 +7,7 @@ import type { Friend } from '@/api/friendsApi';
 import { challengeProgress, timeLeft } from '@/domain/challenge.ts';
 import { CHALLENGE_MAX_MEMBERS } from '@/domain/config.ts';
 import type { Lang } from '@/domain/types.ts';
+import { toLang } from '@/domain/languages.ts';
 import type { FriendsDeps } from '@/features/friends/friendsFlow';
 import { PersonRow } from '@/features/friends/PersonRow';
 import { formatTime } from '@/i18n/format';
@@ -50,7 +51,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 /** "3 days left", "Ends today at 18:40" (in this phone's time), or "The week is over" (D78). */
 export function useTimeLeftText(): (c: ChallengeSummary, now: string) => string {
   const { t, i18n } = useTranslation();
-  const lang: Lang = i18n.language === 'hy' ? 'hy' : 'en';
+  const lang: Lang = toLang(i18n.language);
   return (c, now) => {
     const left = timeLeft(c, now);
     if (left.kind === 'ended') return t('challenges.ended');

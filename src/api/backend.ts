@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { AVATAR_IDS, type AvatarId } from '@/domain/avatars.ts';
 import type { ConsentRecord } from '@/domain/consent.ts';
 import type { GoalMinutes } from '@/domain/config.ts';
+import { LANGUAGES } from '@/domain/languages.ts';
 import type { Lang, SessionResult } from '@/domain/types.ts';
 import type { Result } from '@/lib/result';
 import { ReviewDeltaSchema, ServerStateSchema } from '@/state/schemas';
@@ -27,7 +28,7 @@ export type User = { userId: string; email: string | null };
 
 export const ProfileSchema = z.object({
   dailyGoal: z.union([z.literal(5), z.literal(10), z.literal(15), z.literal(20)]),
-  uiLanguage: z.enum(['hy', 'en']).nullable(),
+  uiLanguage: z.enum(LANGUAGES).nullable(),
   username: z.string().nullable().default(null),
   avatarId: z.enum(AVATAR_IDS).nullable().default(null),
   challengePushMuted: z.boolean().default(false),
