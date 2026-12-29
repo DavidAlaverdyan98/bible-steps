@@ -179,7 +179,7 @@ export const courseColors: Record<ColorScheme, Record<CourseColorId, CourseColor
   },
 };
 
-/** Noto Sans Armenian, one family name per weight (Android ignores fontWeight on custom fonts). */
+/** Noto Sans Armenian (D28), one family name per weight (Android ignores fontWeight on custom fonts). */
 export const fontFamily = {
   400: 'NotoSansArmenian_400Regular',
   600: 'NotoSansArmenian_600SemiBold',
@@ -188,6 +188,23 @@ export const fontFamily = {
   900: 'NotoSansArmenian_900Black',
 } as const;
 export type FontWeight = keyof typeof fontFamily;
+
+/**
+ * D99: Noto Sans for Cyrillic letters, cut to Latin and Cyrillic (assets/fonts/noto-sans, OFL), one
+ * family per weight. src/ui/Text picks it by the letters in the text (src/ui/scriptRuns.ts).
+ */
+export const cyrillicFontFamily: Record<FontWeight, string> = {
+  400: 'NotoSansCyr_400Regular',
+  600: 'NotoSansCyr_600SemiBold',
+  700: 'NotoSansCyr_700Bold',
+  800: 'NotoSansCyr_800ExtraBold',
+  900: 'NotoSansCyr_900Black',
+};
+
+/** The font family for a text: Noto Sans when it has Cyrillic letters, else Noto Sans Armenian. */
+export function fontFamilyFor(text: string, weight: FontWeight): string {
+  return /[\u0400-\u04FF]/.test(text) ? cyrillicFontFamily[weight] : fontFamily[weight];
+}
 
 export type TextVariant =
   'display' | 'title' | 'heading' | 'prompt' | 'button' | 'body' | 'label' | 'caption';

@@ -7,7 +7,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Text } from './Text';
 import { useRoadColors } from './theme';
 import { fitTabs } from './tabFit';
-import { fontFamily, roadSizes, sizes, spacing, typography } from './tokens';
+import { roadSizes, sizes, spacing, typography } from './tokens';
 
 function TabIcon({ name, color }: { name: string; color: string }) {
   if (name === 'index')
@@ -89,7 +89,7 @@ export function RoadTabBar({
             testID="tab-label-measure"
             variant="caption"
             maxFontSizeMultiplier={maxScale}
-            style={styles.selected}
+            weight={800}
             onLayout={(e) => {
               const width = e.nativeEvent.layout.width;
               setMeasured((m) => (m[label] === width ? m : { ...m, [label]: width }));
@@ -137,12 +137,12 @@ export function RoadTabBar({
                 align="center"
                 color={{ value: color }}
                 maxFontSizeMultiplier={maxScale}
+                weight={selected ? 800 : undefined}
                 style={[
                   {
                     fontSize: caption.fontSize * fit.scale,
                     lineHeight: caption.lineHeight * fit.scale,
                   },
-                  selected && styles.selected,
                   !ready && styles.hidden,
                 ]}
               >
@@ -187,7 +187,6 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     opacity: 0,
   },
-  selected: { fontFamily: fontFamily[800] },
   // The selected icon sits on a rounded pill (gold glow at night, light amber by day). Fixed size,
   // never shrunk, radius half its height: the same pill on every tab.
   pill: {

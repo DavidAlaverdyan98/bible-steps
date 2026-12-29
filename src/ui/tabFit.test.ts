@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 import en from '@/i18n/locales/en.json';
 import hy from '@/i18n/locales/hy.json';
+import ru from '@/i18n/locales/ru.json';
 
 import { fitTabs } from './tabFit';
 import { roadSizes, sizes, spacing, typography } from './tokens';
@@ -12,7 +13,7 @@ import { roadSizes, sizes, spacing, typography } from './tokens';
  * Latin letters): each letter's advance width from the font's cmap and hmtx tables.
  */
 function fontWidths(file: string) {
-  const font = readFileSync(join(process.cwd(), 'node_modules/@expo-google-fonts', file));
+  const font = readFileSync(join(process.cwd(), file));
   const tables: Record<string, number> = {};
   for (let i = 0; i < font.readUInt16BE(4); i += 1) {
     const at = 12 + 16 * i;
@@ -62,15 +63,22 @@ function fontWidths(file: string) {
   };
 }
 
-const width = fontWidths('noto-sans-armenian/800ExtraBold/NotoSansArmenian_800ExtraBold.ttf');
+const armenianFont = fontWidths(
+  'node_modules/@expo-google-fonts/noto-sans-armenian/800ExtraBold/NotoSansArmenian_800ExtraBold.ttf',
+);
+// D99: Cyrillic letters are drawn in Noto Sans (assets/fonts/noto-sans), picked by src/ui/Text.
+const cyrillicFont = fontWidths('assets/fonts/noto-sans/NotoSansCyr_800.ttf');
+const width = (text: string, fontSize: number) =>
+  (/[\u0400-\u04FF]/.test(text) ? cyrillicFont : armenianFont)(text, fontSize);
 const tabs = (t: typeof en.tabs) => [t.home, t.courses, t.friends, t.me];
 const labelSets = {
   hy: tabs(hy.tabs),
   en: tabs(en.tabs),
+  ru: tabs(ru.tabs),
   // A made-up long label, as a future language might have.
   long: ['Lernen', 'Kursübersichten', 'Freundeskreise', 'Ich'],
 };
-const cases = (['hy', 'en', 'long'] as const).flatMap((set) =>
+const cases = (['hy', 'en', 'ru', 'long'] as const).flatMap((set) =>
   [320, 360, 412, 600].flatMap((bar) => [1, 1.3, 2].map((text) => [set, bar, text] as const)),
 );
 
@@ -132,6 +140,13 @@ it('D94: hy and en keep full size on common phones at 100% text; text over 130% 
   expect(width(hy.tabs.courses, typography.caption.fontSize)).toBeGreaterThan(
     360 / 4 - 2 * spacing.xs,
   );
+});
+
+it('D94, D99: Russian tab labels keep full size on one line from 320 dp at 100% text', () => {
+  for (const bar of [320, 360, 412, 600]) expect(fitFor(labelSets.ru, bar, 1).fit.scale).toBe(1);
+  expect(fitFor(labelSets.ru, 360, 2).fit).toEqual(fitFor(labelSets.ru, 360, 1.3).fit);
+  // At the 130% cap on the narrowest phone they still fit, shrinking at most a little.
+  expect(fitFor(labelSets.ru, 320, 2).fit.scale).toBeGreaterThan(0.9);
 });
 
 it('D94: labels shrink together when they do not fit, and tabs never go below the pill', () => {

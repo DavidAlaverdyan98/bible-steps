@@ -17,7 +17,7 @@ import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import {
   borderWidth,
-  fontFamily,
+  fontFamilyFor,
   maxFontSizeMultiplier,
   radius,
   sizes,
@@ -217,6 +217,7 @@ export function ProfileEditScreen({
           })}
           style={[
             styles.input,
+            { fontFamily: fontFamilyFor(username || t('profile.usernamePlaceholder'), 700) },
             {
               backgroundColor: colors.surface,
               borderColor,
@@ -303,7 +304,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.m,
     paddingHorizontal: spacing.l,
     paddingVertical: spacing.m,
-    fontFamily: fontFamily[700],
     fontSize: typography.body.fontSize,
     lineHeight: typography.body.lineHeight,
   },

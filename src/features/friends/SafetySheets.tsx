@@ -8,7 +8,7 @@ import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import {
   borderWidth,
-  fontFamily,
+  fontFamilyFor,
   maxFontSizeMultiplier,
   radius,
   sizes,
@@ -162,6 +162,7 @@ export function ReportSheet({ visible, person, deps, onClose, onDone }: SheetPro
         style={[
           styles.input,
           { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text },
+          { fontFamily: fontFamilyFor(note || t('friends.profile.noteLabel'), 700) },
         ]}
       />
       <Text variant="caption" color="textMuted" align="right">
@@ -187,7 +188,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.m,
     paddingHorizontal: spacing.l,
     paddingVertical: spacing.m,
-    fontFamily: fontFamily[700],
     fontSize: typography.body.fontSize,
     lineHeight: typography.body.lineHeight,
     textAlignVertical: 'top',

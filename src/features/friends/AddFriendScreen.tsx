@@ -15,7 +15,7 @@ import { useTheme } from '@/ui/theme';
 import {
   borderWidth,
   colors as palettes,
-  fontFamily,
+  fontFamilyFor,
   maxFontSizeMultiplier,
   radius,
   sizes,
@@ -223,6 +223,7 @@ export function AddFriendScreen({ deps, domain, onBack }: AddFriendScreenProps) 
             style={[
               styles.input,
               { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text },
+              { fontFamily: fontFamilyFor(username || t('profile.usernamePlaceholder'), 700) },
             ]}
           />
           <Button
@@ -276,7 +277,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.m,
     paddingHorizontal: spacing.l,
     paddingVertical: spacing.m,
-    fontFamily: fontFamily[700],
     fontSize: typography.body.fontSize,
     lineHeight: typography.body.lineHeight,
   },
