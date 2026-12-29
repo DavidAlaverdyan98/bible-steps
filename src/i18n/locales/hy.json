@@ -812,5 +812,30 @@
     "thanksPlanNextPayment": "Ձեր նոր գումարը՝ ամսական {{price}}, կգործի հաջորդ վճարումից։",
     "thanksPlanNextRenewal": "Ձեր պլանը կդառնա ամսական {{price}} հաջորդ երկարաձգման ժամանակ։",
     "manageFailed": "Բաժանորդագրությունների էջը չհաջողվեց բացել։ Խնդրում ենք կրկին փորձել։"
+  },
+  "people": {
+    "title": "Աստվածաշնչի մարդիկ",
+    "folderSubtitle": "Հետևեք մեկ մարդու պատմությանը՝ դաս առ դաս։",
+    "count_one": "{{count, number}} մարդ",
+    "count_other": "{{count, number}} մարդ",
+    "openLabel": "Բացել Աստվածաշնչի մարդկանց ցանկը",
+    "open": "Բացել",
+    "progress_one": "{{total, number}}-ից {{count, number}}-ը",
+    "progress_other": "{{total, number}}-ից {{count, number}}-ը",
+    "progressLabel_one": "Անցած է {{total, number}} դասից {{count, number}}-ը",
+    "progressLabel_other": "Անցած է {{total, number}} դասից {{count, number}}-ը",
+    "lessons": "Դասեր",
+    "related": "Կապված մարդիկ",
+    "relatedLabel": "Բացել՝ {{name}}",
+    "lessonDone": "{{title}}, {{course}}, անցած է",
+    "lessonOpen": "{{title}}, {{course}}, բաց է",
+    "lessonLocked": "{{title}}, {{course}}, դեռ բաց չէ",
+    "lessonComing": "{{course}}, դասը դեռ ներբեռնված չէ",
+    "upNext": "Հաջորդը",
+    "lockedHint": "Կբացվի, երբ ավարտեք նախորդ դասը։",
+    "read": "Կարդալ Աստվածաշնչում",
+    "readLabel": "Կարդալ Աստվածաշնչում՝ {{passage}}",
+    "notDownloaded": "Այս դասը կներբեռնվի, երբ առցանց լինեք։",
+    "notFound": "Այս անձը հասանելի չէ։"
   }
 }

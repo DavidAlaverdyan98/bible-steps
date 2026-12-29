@@ -337,6 +337,11 @@ wherever it is played.
   `sync` creates a course's row only for a user's very first lesson played on its road (D47). The
   sync reply's new `state.completedLessonIds` lists every lesson done in any course, so the phone
   keeps them after pruning (D60); older apps ignore it.
+- **Screens (S26, S27).** A folder on the Courses tab opens the people list; a person's page shows
+  their lessons as the list rule says, plus a lesson its course road already opens. The lesson
+  screen plays a lesson its road or any person's list opens. A lesson in a level not downloaded
+  yet keeps its place in the chain and says it downloads when online, so the phone waits for it
+  as the server does. Logos are objects drawn in code, one per person, never a face.
 - **Server data.** `people_lessons` (`person_id`, `position`, `lesson_id`), written only by
   `catalog:publish` after the lessons, with only the lessons published to that target. No client
   can read or write it. `validate:content` checks people.json: every lesson exists in hy and en,

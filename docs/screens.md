@@ -31,6 +31,9 @@ flowchart TD
   S04 --> S15["S15 Practice (Step 3)"]
   S15 --> S07
   S14 --> S05["S05 Course path"]
+  S14 --> S26["S26 People of the Bible (D96)"]
+  S26 --> S27["S27 Person"]
+  S27 --> S06
   S05 --> S06
   S10 --> SET["Settings (D87)"]
   SET --> S13["S13 Account (Step 2)"]
@@ -103,6 +106,8 @@ one of these screens, open its picture.
 | S23 | Challenge | `challenge/[id]` | 4 |
 | S24 | New challenge | `challenge/new` | 4 |
 | S25 | Component gallery (development only) | `dev/components` | 1 |
+| S26 | People of the Bible | `people/index` (from S14) | after 5 (D96) |
+| S27 | Person | `people/[personId]` | after 5 (D96) |
 
 ## Onboarding
 
@@ -232,6 +237,18 @@ sign-in mode (from S01) the checkboxes are skipped for existing accounts that al
 progress if added. Buttons: Add / Continue / Remove from my courses (keeps progress, R5).
 Courses are unlimited and share one daily goal (R6, R7).
 “Learning now” marks the course shown on Home (R9).
+
+**S26 People of the Bible (D96).** A folder card at the end of S14 (hidden when the build shows
+nobody, as production does until lessons are approved) opens the list: each person's logo, name,
+subtitle and "3 of 16" with a progress bar.
+
+**S27 Person (D96, R14).** Logo, name, subtitle and progress; the person's lessons in story order,
+each done, open or locked, with the course it comes from (Simple Bible or Deeper Bible), the
+passage in words and "Read in the Bible" (the reader link, never a reference). The first open
+lesson not done is "Up next"; a locked one says it opens after the one before it; a lesson in a
+level not downloaded yet says it downloads when online. Related people are links at the end.
+Opening a lesson here never adds its course. Logos: one object per person, drawn in code
+(`src/features/people/personArt*.ts`), day and night, never a face.
 
 **S15 Practice (R17–R20, D8).** Header "Practice · 12 due today"; the hero (`thinking`) says a short
 line at the start. Exercises of any type from any

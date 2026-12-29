@@ -812,5 +812,30 @@
     "thanksPlanNextPayment": "Your new amount, {{price}} a month, starts at your next payment.",
     "thanksPlanNextRenewal": "Your plan changes to {{price}} a month when it renews.",
     "manageFailed": "The subscriptions page couldn’t open. Please try again."
+  },
+  "people": {
+    "title": "People of the Bible",
+    "folderSubtitle": "Follow one person's story, lesson by lesson.",
+    "count_one": "{{count, number}} person",
+    "count_other": "{{count, number}} people",
+    "openLabel": "Open People of the Bible",
+    "open": "Open",
+    "progress_one": "{{count, number}} of {{total, number}}",
+    "progress_other": "{{count, number}} of {{total, number}}",
+    "progressLabel_one": "{{count, number}} of {{total, number}} lessons done",
+    "progressLabel_other": "{{count, number}} of {{total, number}} lessons done",
+    "lessons": "Lessons",
+    "related": "Related people",
+    "relatedLabel": "Open {{name}}",
+    "lessonDone": "{{title}}, {{course}}, done",
+    "lessonOpen": "{{title}}, {{course}}, open",
+    "lessonLocked": "{{title}}, {{course}}, not yet open",
+    "lessonComing": "{{course}} lesson, not downloaded yet",
+    "upNext": "Up next",
+    "lockedHint": "Opens when you finish the lesson before it.",
+    "read": "Read in the Bible",
+    "readLabel": "Read in the Bible: {{passage}}",
+    "notDownloaded": "This lesson downloads when you're online.",
+    "notFound": "This person isn't available."
   }
 }

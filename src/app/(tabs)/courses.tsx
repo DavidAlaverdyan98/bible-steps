@@ -8,6 +8,7 @@ export default function CoursesTab() {
       onOpenCourse={(courseId) =>
         router.push({ pathname: '/course/[courseId]', params: { courseId } })
       }
+      onOpenPeople={() => router.push('/people')}
     />
   );
 }

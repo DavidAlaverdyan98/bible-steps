@@ -4,7 +4,9 @@ import { StyleSheet, View } from 'react-native';
 import { env } from '@/config/env';
 import { getCourses, getLessons } from '@/content/loader';
 import type { Course } from '@/content/schema';
+import { PeopleFolderCard } from '@/features/people/PeopleFolderCard';
 import { useCurrentCourseId } from '@/state/course';
+import { usePeople } from '@/state/people';
 import { useContentLanguage, useLessonStates } from '@/state/selectors';
 import { useSettings } from '@/state/settings';
 import { Screen } from '@/ui/Screen';
@@ -15,13 +17,20 @@ import { spacing } from '@/ui/tokens';
 import { CourseCard } from './CourseCard';
 import { useCourseActions } from './useCourseActions';
 
-/** R2–R7: all courses stay open, with one shared goal. */
-export function CoursesScreen({ onOpenCourse }: { onOpenCourse: (courseId: string) => void }) {
+/** R2–R7: all courses stay open, with one shared goal. D96: People of the Bible below them. */
+export function CoursesScreen({
+  onOpenCourse,
+  onOpenPeople,
+}: {
+  onOpenCourse: (courseId: string) => void;
+  onOpenPeople: () => void;
+}) {
   const { t } = useTranslation();
   const road = useRoadColors();
   const current = useCurrentCourseId();
   const enrolled = useSettings((s) => s.activeCourses);
   const courses = getCourses();
+  const people = usePeople();
   const rows = (courses.ok ? courses.value : []).map((course) => ({
     course,
     enrollment: enrolled.find((c) => c.courseId === course.id),
@@ -59,6 +68,14 @@ export function CoursesScreen({ onOpenCourse }: { onOpenCourse: (courseId: strin
           </View>
         ) : null;
       })}
+      {/* D96: hidden when this build shows nobody (production: no approved lessons yet, R23). */}
+      {people.length > 0 ? (
+        <PeopleFolderCard
+          count={people.length}
+          icons={people.map((p) => p.person.icon)}
+          onOpen={onOpenPeople}
+        />
+      ) : null}
     </Screen>
   );
 }

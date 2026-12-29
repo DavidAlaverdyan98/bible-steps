@@ -79,7 +79,7 @@ beforeEach(() => {
 
 describe('Courses (S14)', () => {
   it('R2, R3, R6: every course can be added, as many as you like', async () => {
-    await render(<CoursesScreen onOpenCourse={() => {}} />);
+    await render(<CoursesScreen onOpenCourse={() => {}} onOpenPeople={() => undefined} />);
     expect(screen.getByText('Books and background.')).toBeOnTheScreen();
     await press('Add Simple Bible');
     await press('Add Deeper Bible');
@@ -95,7 +95,7 @@ describe('Courses (S14)', () => {
     useSettings.getState().addCourse('simple-bible', T1);
     useSettings.getState().addCourse('deeper-bible', '2027-01-02T10:00:00Z');
     useCourseChoice.getState().choose('simple-bible');
-    await render(<CoursesScreen onOpenCourse={jest.fn()} />);
+    await render(<CoursesScreen onOpenCourse={jest.fn()} onOpenPeople={() => undefined} />);
     expect(
       screen.getByText('Learn as many courses as you like. Your daily goal is shared.'),
     ).toBeOnTheScreen();
@@ -115,7 +115,7 @@ describe('Courses (S14)', () => {
       results: [fakeResult({ courseId: 'simple-bible', lessonId: 'sb-1-01' })],
     });
     const onOpenCourse = jest.fn();
-    await render(<CoursesScreen onOpenCourse={onOpenCourse} />);
+    await render(<CoursesScreen onOpenCourse={onOpenCourse} onOpenPeople={() => undefined} />);
     expect(screen.getByText('1 of 2 lamps lit')).toBeOnTheScreen();
     await press('Continue Simple Bible');
     expect(onOpenCourse).toHaveBeenCalledWith('simple-bible');
