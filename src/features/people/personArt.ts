@@ -1,9 +1,12 @@
+import { NEW_TESTAMENT_ART } from './personArtNew';
+import { OLD_TESTAMENT_ART } from './personArtOld';
+
 /* People of the Bible logos (D96): one simple symbol per person, drawn on a 48 × 48 grid. Never a
    face or a figure (AGENTS.md 9), only an object from the person's story. Pure data, so the app
    (PersonIcon) and the preview page (scripts/people-icons-preview.ts) draw the same thing. */
 
 /** The few colours a logo uses; each theme gives its own (personIconColors in src/ui/tokens.ts). */
-export type ArtTone = 'ink' | 'paper' | 'accent' | 'water' | 'leaf';
+export type ArtTone = 'ink' | 'paper' | 'accent' | 'water' | 'leaf' | 'flame' | 'shadow';
 
 /** One path: filled, outlined, or both. Strokes are round-capped and round-joined. */
 export type ArtShape = { d: string; fill?: ArtTone; stroke?: ArtTone; width?: number };
@@ -57,5 +60,12 @@ const lily: PersonArt = [
   },
 ];
 
-/** Logos by the `icon` name in content/people.json. A name not drawn yet has none. */
-export const PERSON_ART: Readonly<Record<string, PersonArt>> = { harp, ark, tablets, lily };
+/** Logos by the `icon` name in content/people.json. A name not drawn has none. */
+export const PERSON_ART: Readonly<Record<string, PersonArt>> = {
+  ...OLD_TESTAMENT_ART,
+  ...NEW_TESTAMENT_ART,
+  harp,
+  ark,
+  tablets,
+  lily,
+};

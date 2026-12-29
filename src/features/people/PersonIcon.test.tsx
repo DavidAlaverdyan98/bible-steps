@@ -23,12 +23,17 @@ describe('PersonIcon (D96)', () => {
     },
   );
 
-  it('D96: every drawn logo is an icon named in content/people.json, once', () => {
+  it('D96: every person in content/people.json has a logo, and every logo has a person', () => {
     const file = JSON.parse(
       readFileSync(join(__dirname, '..', '..', '..', 'content', 'people.json'), 'utf8'),
     ) as { people: { icon: string }[] };
-    const named = new Set(file.people.map((p) => p.icon));
-    for (const icon of Object.keys(PERSON_ART)) expect(named.has(icon)).toBe(true);
+    const named = file.people.map((p) => p.icon).sort();
+    expect(Object.keys(PERSON_ART).sort()).toEqual(named);
+  });
+
+  it('D96: no two logos are the same drawing', () => {
+    const drawings = Object.values(PERSON_ART).map((art) => art.map((s) => s.d).join('|'));
+    expect(new Set(drawings).size).toBe(drawings.length);
   });
 
   it('AGENTS 9, R14: logos are drawings only, no text or numbers', () => {

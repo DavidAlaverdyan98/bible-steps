@@ -41,7 +41,7 @@ writeFileSync(
   out,
   `<!DOCTYPE html><html><head><meta charset="utf-8"><title>People of the Bible logos</title><style>
 body{margin:0;font-family:system-ui,sans-serif}section{padding:24px}h2{margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.cell{display:flex;flex-direction:column;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:24px}.cell{display:flex;flex-direction:column;align-items:center;gap:10px}
 .tile{border-radius:16px;display:flex;align-items:center;justify-content:center}span{font-size:14px}
 </style></head><body>${panel('light')}${panel('dark')}</body></html>`,
 );

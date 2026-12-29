@@ -132,6 +132,8 @@ export const personIconColors = {
     accent: '#E8A13A',
     water: '#339AF0',
     leaf: '#2F9E44',
+    flame: '#E8590C',
+    shadow: '#5B3A1A',
   },
   dark: {
     tile: '#26304A',
@@ -140,6 +142,8 @@ export const personIconColors = {
     accent: '#FFA94D',
     water: '#74C0FC',
     leaf: '#69DB7C',
+    flame: '#FF6B6B',
+    shadow: '#0F1420',
   },
 } as const;
 
@@ -251,6 +255,8 @@ export const sizes = {
   icon: 24,
   iconLarge: 32,
   courseTile: 64,
+  /** D96: a person's logo in the people list, on the person's page, and as a related link. */
+  personTile: { list: 56, header: 96, related: 40 },
   courseTextMin: 160,
   courseBadge: 11,
   iconMilestone: 40,
