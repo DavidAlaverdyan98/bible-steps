@@ -2,6 +2,8 @@ import type { z } from 'zod';
 
 import type { ContentChannel } from '@/config/parseEnv';
 
+import { LANGUAGES } from '@/domain/languages.ts';
+
 import { isTestCourseFile, showsTestCourse } from './devOnly';
 import { CourseSchema, LessonSchema, type Course, type Lesson } from './schema';
 import { userTexts, type FieldText } from './texts';
@@ -16,7 +18,7 @@ export type Issue = { level: 'error' | 'warning'; path: string; field: string; m
 export type ValidateInput = {
   /** Every JSON file under content/courses/. */
   files: ContentFile[];
-  /** src/i18n/locales/*.json, checked for TODO-HY (D30) and app names. */
+  /** src/i18n/locales/*.json, checked for TODO-HY and TODO-RU (D30) and app names. */
   locales: ContentFile[];
   channel: ContentChannel;
 };
@@ -31,7 +33,8 @@ const APP_NAME = new RegExp(
   `(?<![\\p{L}\\p{N}])(${OTHER_APP_NAMES.join('|')})(?![\\p{L}\\p{N}])`,
   'iu',
 );
-const PLACEHOLDER = 'TODO-HY';
+/** D30, D99: a translation still to do, TODO-HY, TODO-RU… (English is the source). */
+const PLACEHOLDER = new RegExp(`TODO-(${LANGUAGES.filter((l) => l !== 'en').map((l) => l.toUpperCase()).join('|')})\\b`);
 const COURSE_PATH = /^content\/courses\/([^/]+)\/course\.json$/;
 const LESSON_PATH = /^content\/courses\/([^/]+)\/([^/]+)\/level-(\d+)\/([^/]+)\.json$/;
 
@@ -127,9 +130,10 @@ export function validateContent({ files, locales, channel }: ValidateInput): Iss
   // Rule 7 (D30): placeholders block production only.
   for (const file of [...files, ...locales]) {
     for (const { field, value } of allStrings(file.data)) {
-      if (!value.includes(PLACEHOLDER)) continue;
-      if (channel === 'production') error(file.path, field, `${PLACEHOLDER} placeholder is not allowed in production (D30)`);
-      else warn(file.path, field, `${PLACEHOLDER} placeholder: translate before a store build`);
+      const todo = PLACEHOLDER.exec(value)?.[0];
+      if (!todo) continue;
+      if (channel === 'production') error(file.path, field, `${todo} placeholder is not allowed in production (D30)`);
+      else warn(file.path, field, `${todo} placeholder: translate before a store build`);
     }
   }
   // Rule 3 covers every string, meta included.
@@ -192,28 +196,32 @@ function checkPositions(lessons: ParsedLesson[], error: (path: string, field: st
   }
 }
 
-/** Rule 5 always; rule 6 and D39 in production. */
+/**
+ * Rule 5 always: every language has the English version's exercise ids and types, in order.
+ * Rule 6, D39 and D99 in production: an approved lesson is approved in every app language.
+ */
 function checkLanguages(
   byLangAndId: Map<string, ParsedLesson>,
   channel: ContentChannel,
   error: (path: string, field: string, message: string) => void,
 ) {
+  const shape = (l: Lesson) => l.exercises.map((e) => `${e.id}:${e.type}`).join(' ');
   for (const { path, lesson } of byLangAndId.values()) {
-    const otherLang = lesson.lang === 'hy' ? 'en' : 'hy';
-    const other = byLangAndId.get(`${otherLang}/${lesson.id}`)?.lesson;
-    if (other && lesson.lang === 'en') {
-      const shape = (l: Lesson) => l.exercises.map((e) => `${e.id}:${e.type}`).join(' ');
-      if (shape(lesson) !== shape(other)) {
-        error(path, 'exercises', `must have the same exercise ids and types, in the same order, as the ${otherLang} version`);
-      }
+    const english = byLangAndId.get(`en/${lesson.id}`)?.lesson;
+    if (english && lesson.lang !== 'en' && shape(lesson) !== shape(english)) {
+      error(path, 'exercises', 'must have the same exercise ids and types, in the same order, as the en version');
     }
-    if (channel === 'production' && lesson.status === 'approved' && other?.status !== 'approved') {
-      error(path, 'status', `approved here but ${other ? `"${other.status}"` : 'missing'} in ${otherLang}; production needs both approved (D32, D39)`);
+    if (channel !== 'production' || lesson.status !== 'approved') continue;
+    for (const otherLang of LANGUAGES.filter((l) => l !== lesson.lang)) {
+      const other = byLangAndId.get(`${otherLang}/${lesson.id}`)?.lesson;
+      if (other?.status !== 'approved') {
+        error(path, 'status', `approved here but ${other ? `"${other.status}"` : 'missing'} in ${otherLang}; production needs every language approved (D39, D99)`);
+      }
     }
   }
 }
 
-/** Every string anywhere in a JSON value, with its field path (for TODO-HY). */
+/** Every string anywhere in a JSON value, with its field path (for TODO-HY, TODO-RU). */
 function allStrings(value: unknown, field = ''): FieldText[] {
   if (typeof value === 'string') return [{ field, value }];
   if (Array.isArray(value)) return value.flatMap((v, i) => allStrings(v, field ? `${field}.${i}` : String(i)));

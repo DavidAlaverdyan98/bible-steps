@@ -65,8 +65,12 @@ const level2: ManifestEntry = {
   path: 'packs/test-course/en/level-2-aaaaaaaaaaaaaaaa.json',
   lessons: 1,
   bytes: 100,
-  title: { hy: 'Երկրորդ մակարդակ', en: 'A made-up second level' },
-  about: { hy: 'Մի կեղծ նախադասություն։', en: 'A made-up sentence about level two.' },
+  title: { hy: 'Երկրորդ մակարդակ', en: 'A made-up second level', ru: 'Придуманный второй уровень' },
+  about: {
+    hy: 'Մի կեղծ նախադասություն։',
+    en: 'A made-up sentence about level two.',
+    ru: 'Придуманное предложение о втором уровне.',
+  },
 };
 
 async function finishLast(onExit = jest.fn()) {

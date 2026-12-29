@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { CONTENT_LANGUAGES, COURSE_ID, LessonSchema } from './schema';
+import { CONTENT_LANGUAGES, COURSE_ID, LessonSchema, localized } from './schema';
 
 /* Lesson packs (R22, R24; docs/architecture.md, "Content pipeline"): levels 2 and up of a course,
    one file per course, language and level, listed in a manifest with each file's sha256. The
@@ -35,9 +35,9 @@ export const ManifestEntrySchema = z.strictObject({
   lessons: z.int().positive(),
   bytes: z.int().positive(),
   /** The level's title from course.json, which ships inside the app: a new level needs it here. */
-  title: z.strictObject({ hy: z.string().min(1), en: z.string().min(1) }),
+  title: localized,
   /** The level's "about" sentence from course.json, when it has one (S16, D67). */
-  about: z.strictObject({ hy: z.string().min(1), en: z.string().min(1) }).optional(),
+  about: localized.optional(),
 });
 export type ManifestEntry = z.infer<typeof ManifestEntrySchema>;
 

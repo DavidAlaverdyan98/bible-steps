@@ -98,7 +98,7 @@ describe('CourseSchema', () => {
   it.each<[string, Record<string, unknown>, string]>([
     ['a long code', { code: 'abcd' }, 'code: must be 2–3 lowercase letters'],
     ['a missing translation', { title: { en: 'Only English' } }, 'title.hy'],
-    ['levels with a gap', { levels: [{ level: 1, title: { hy: 'Ա', en: 'A' } }, { level: 3, title: { hy: 'Գ', en: 'C' } }] }, 'levels: must be numbered 1, 2, 3… without gaps'],
+    ['levels with a gap', { levels: [{ level: 1, title: { hy: 'Ա', en: 'A', ru: 'А' } }, { level: 3, title: { hy: 'Գ', en: 'C', ru: 'В' } }] }, 'levels: must be numbered 1, 2, 3… without gaps'],
   ])('rejects %s', (_name, overrides, expected) => {
     expect(messages(CourseSchema.safeParse(fakeCourse(overrides))).join('\n')).toContain(expected);
   });

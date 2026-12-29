@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { getCourses } from '@/content/loader';
+import { env } from '@/config/env';
+import { emptyCourseMessage, getCourses } from '@/content/loader';
 import { useContentLanguage, useLessonStates, type LessonWithState } from '@/state/selectors';
 import { useSettings } from '@/state/settings';
 import { Button } from '@/ui/Button';
@@ -85,7 +86,11 @@ export function CourseScreen({ courseId, onOpenLesson, onBack }: CourseScreenPro
               ) : (
                 <Card>
                   <Text align="center">
-                    {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
+                    {t(
+                      lessons.length === 0
+                        ? emptyCourseMessage(courseId, lang, env.contentChannel)
+                        : 'home.allDone',
+                    )}
                   </Text>
                 </Card>
               )}

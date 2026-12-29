@@ -70,12 +70,12 @@ describe('D95: "Show all levels" (development builds)', () => {
   });
 });
 
-it('R22: manifest-only levels have one waiting banner even with two languages', () => {
+it('R22: manifest-only levels have one waiting banner even with several languages', () => {
   const pack = {
     course: course.id,
     level: 2,
     version: 1,
-    title: { en: 'Two', hy: 'Երկու' },
+    title: { en: 'Two', hy: 'Երկու', ru: 'Два' },
     path: '',
     lessons: 5,
     bytes: 1,
@@ -88,6 +88,7 @@ it('R22: manifest-only levels have one waiting banner even with two languages', 
     [
       { ...pack, lang: 'en' },
       { ...pack, lang: 'hy' },
+      { ...pack, lang: 'ru' },
     ],
     320,
     88,

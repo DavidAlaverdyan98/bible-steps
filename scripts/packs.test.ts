@@ -17,8 +17,8 @@ const course = CourseSchema.parse(
   fakeCourse({
     levels: [1, 2, 3].map((level) => ({
       level,
-      title: { hy: `Մակարդակ ${level}`, en: `Level ${level}` },
-      ...(level === 2 ? { about: { hy: 'Մի նախադասություն։', en: 'What level two is about.' } } : {}),
+      title: { hy: `Մակարդակ ${level}`, en: `Level ${level}`, ru: `Уровень ${level}` },
+      ...(level === 2 ? { about: { hy: 'Մի նախադասություն։', en: 'What level two is about.', ru: 'О чём второй уровень.' } } : {}),
     })),
   }),
 );
@@ -45,7 +45,7 @@ describe('buildPacks', () => {
     expect(en2.lessons.map((l) => l.id)).toEqual(['fc-2-01', 'fc-2-02']);
     expect(manifest.path).toBe('packs/manifest.json');
     // The level's title travels with the pack: course.json ships inside the app.
-    expect(parsed.packs[0]?.title).toEqual({ hy: 'Մակարդակ 2', en: 'Level 2' });
+    expect(parsed.packs[0]?.title).toEqual({ hy: 'Մակարդակ 2', en: 'Level 2', ru: 'Уровень 2' });
     // D67: and its "about" sentence, when course.json has one.
     expect(parsed.packs[0]?.about?.en).toBe('What level two is about.');
     expect(parsed.packs[1]?.about).toBeUndefined();
