@@ -4,11 +4,7 @@
     "check": "Ստուգել",
     "close": "Փակել",
     "cancel": "Չեղարկել",
-    "loading": "Բեռնվում է",
-    "languageName": {
-      "hy": "Հայերեն",
-      "en": "English"
-    }
+    "loading": "Բեռնվում է"
   },
   "ui": {
     "option": "{{text}}, տարբերակ {{position, number}}, ընդամենը {{total, number}}",
@@ -79,6 +75,7 @@
     "continue": "Շարունակել՝ {{title}}",
     "allDone": "Դուք ավարտել եք բոլոր դասերը։ Նորերը շուտով կլինեն։",
     "noLessons": "Այս դասընթացի առաջին դասերը շուտով կլինեն։",
+    "notInLanguage": "Այս դասընթացի դասերը հայերենով դեռ պատրաստ չեն։",
     "start": "Սկսել",
     "repeat": "Կրկնել",
     "switchCourse": "{{course}}։ Փոխել դասընթացը",
@@ -107,7 +104,7 @@
     "openErrorSheet": "Սխալ պատասխանի պատուհան",
     "confetti": "Կոնֆետի",
     "sampleTitle": "Օրինակ վերնագիր",
-    "sampleMixed": "Հայերեն և լատիներեն մեկ տողում՝ Բարև, Bible Steps!",
+    "sampleMixed": "Երեք այբուբեն մեկ տողում՝ Բարև, Привет, Bible Steps!",
     "sampleLesson": "Հիսուսի ծնունդը",
     "sampleLevel": "Հիսուսի կյանքը",
     "sampleOption1": "Բեթղեհեմ",
@@ -250,7 +247,7 @@
   },
   "onboarding": {
     "hello": "Բարև։ Եկե՛ք միասին սովորենք Աստվածաշունչը՝ օրական մի քանի րոպե։",
-    "chooseLanguage": "Choose your language · Ընտրեք լեզուն",
+    "chooseLanguage": "Ընտրեք լեզուն · Choose your language · Выберите язык",
     "back": "Հետ",
     "courseTitle": "Ի՞նչ կցանկանայիք սովորել նախ։",
     "lessonCount_one": "{{count, number}} դաս",
@@ -461,7 +458,7 @@
     "addCourse": "Ավելացնել",
     "learning": "Այժմ սովորում եք",
     "learningLabel": "Այժմ սովորում եք «{{course}}» դասընթացը",
-    "languages": "Հայերեն և անգլերեն"
+    "languages": "Հայերեն, անգլերեն և ռուսերեն"
   },
   "practice": {
     "header_one": "Վարժանք · այսօր՝ {{count, number}}",

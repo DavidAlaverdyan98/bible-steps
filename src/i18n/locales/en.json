@@ -4,11 +4,7 @@
     "check": "Check",
     "close": "Close",
     "cancel": "Cancel",
-    "loading": "Loading",
-    "languageName": {
-      "hy": "Հայերեն",
-      "en": "English"
-    }
+    "loading": "Loading"
   },
   "ui": {
     "option": "{{text}}, option {{position, number}} of {{total, number}}",
@@ -79,6 +75,7 @@
     "continue": "Continue: {{title}}",
     "allDone": "You've finished every lesson for now. New ones are coming.",
     "noLessons": "The first lessons of this course are on their way.",
+    "notInLanguage": "This course’s lessons aren’t ready in English yet.",
     "start": "Start",
     "repeat": "Repeat",
     "switchCourse": "{{course}}. Switch course",
@@ -107,7 +104,7 @@
     "openErrorSheet": "Wrong answer sheet",
     "confetti": "Confetti",
     "sampleTitle": "A sample title",
-    "sampleMixed": "Armenian and Latin in one line: Բարև, Bible Steps!",
+    "sampleMixed": "Three alphabets in one line: Բարև, Привет, Bible Steps!",
     "sampleLesson": "The birth of Jesus",
     "sampleLevel": "The life of Jesus",
     "sampleOption1": "Bethlehem",
@@ -250,7 +247,7 @@
   },
   "onboarding": {
     "hello": "Hi! Let's learn the Bible together, a few minutes a day.",
-    "chooseLanguage": "Choose your language · Ընտրեք լեզուն",
+    "chooseLanguage": "Choose your language · Ընտրեք լեզուն · Выберите язык",
     "back": "Back",
     "courseTitle": "What would you like to learn first?",
     "lessonCount_one": "{{count, number}} lesson",
@@ -461,7 +458,7 @@
     "addCourse": "Add course",
     "learning": "Learning now",
     "learningLabel": "{{course}}, learning now",
-    "languages": "Armenian and English"
+    "languages": "Armenian, English and Russian"
   },
   "practice": {
     "header_one": "Practice · {{count, number}} due today",
