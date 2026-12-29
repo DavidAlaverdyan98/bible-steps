@@ -18,8 +18,9 @@ import { CoursesScreen } from '../courses/CoursesScreen';
 import { PeopleScreen } from './PeopleScreen';
 
 /* D98 with the real content/people.json and the real People of the Bible lessons, whatever the
-   latest import holds: people without lessons (Adam and Eve, for now) are hidden everywhere,
-   and nothing here changes when a person gets lessons. */
+   latest import holds: people without lessons (if any) are hidden everywhere, and nothing here
+   changes when a person gets lessons. That a person with no lessons is hidden is tested with the
+   sample people in people.test.tsx, so these tests hold whether or not anyone is still empty. */
 
 jest.mock('@/config/env', () => ({
   ...jest.requireActual<typeof import('@/config/env')>('@/config/env'),
@@ -63,9 +64,8 @@ describe('People of the Bible with the real content (D98)', () => {
   });
   afterAll(() => setDownloadedLessons([]));
 
-  it('D98: people.json passes and some people have no lessons yet', () => {
+  it('D98: people.json passes its check and lists all 36 people', () => {
     expect(PEOPLE).toHaveLength(36);
-    expect(without.length).toBeGreaterThan(0);
   });
 
   it('D98: with no pack on the phone and none listed, nobody shows and the folder is hidden', async () => {

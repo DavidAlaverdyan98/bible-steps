@@ -79,8 +79,21 @@ function sampleLessons(level: number, position: number): unknown[] {
   }));
 }
 
-/** The app's bundle plus the sample people's lessons (Abraham's level stays off the phone). */
+/** True for the real People of the Bible course or its lessons, whatever the latest import holds. */
+function isRealPeople(item: unknown, key: 'id' | 'course'): boolean {
+  return typeof item === 'object' && item !== null && key in item &&
+    (item as Record<string, unknown>)[key] === sampleCourse.id;
+}
+
+/**
+ * The app's bundle without the real People of the Bible, plus the sample people's lessons
+ * (Abraham's level stays off the phone). The real lessons share the sample ids (`pp-1-01`…), so
+ * they are left out: these tests must not change when real lessons are added or changed.
+ */
 export const SAMPLE_BUNDLE = {
-  courses: [...bundledCourses, sampleCourse],
-  lessons: [...bundledLessons, ...[1, 2].flatMap((level) => [1, 2].flatMap((p) => sampleLessons(level, p)))],
+  courses: [...bundledCourses.filter((c) => !isRealPeople(c, 'id')), sampleCourse],
+  lessons: [
+    ...bundledLessons.filter((l) => !isRealPeople(l, 'course')),
+    ...[1, 2].flatMap((level) => [1, 2].flatMap((p) => sampleLessons(level, p))),
+  ],
 };
