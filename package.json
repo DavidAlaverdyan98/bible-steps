@@ -79,6 +79,7 @@
     "format": "prettier --write .",
     "test": "jest",
     "validate:content": "tsx scripts/validate-content.ts",
+    "people:icons-preview": "tsx scripts/people-icons-preview.ts",
     "check:strings": "tsx scripts/check-strings.ts",
     "check:release-bundle": "tsx scripts/check-release-bundle.ts",
     "strings:report": "tsx scripts/strings-report.ts",

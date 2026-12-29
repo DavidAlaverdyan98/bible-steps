@@ -120,6 +120,29 @@ export const avatarColors = {
   mist: '#BDEBFF',
 } as const;
 
+/**
+ * D96: People of the Bible logos. Day: warm brown ink on cream; night: lamp-gold ink on navy.
+ * Fixed artwork colours per theme; `ink` on `tile` is above 3:1 in both (meaningful graphics).
+ */
+export const personIconColors = {
+  light: {
+    tile: '#FFF4DB',
+    ink: '#5B3A1A',
+    paper: '#FFFFFF',
+    accent: '#E8A13A',
+    water: '#339AF0',
+    leaf: '#2F9E44',
+  },
+  dark: {
+    tile: '#26304A',
+    ink: '#FFE3A1',
+    paper: '#34405F',
+    accent: '#FFA94D',
+    water: '#74C0FC',
+    leaf: '#69DB7C',
+  },
+} as const;
+
 /** One colour per course: stones, banner, catalog card. A new course adds a row first. */
 export type CourseColor = {
   fill: string;
