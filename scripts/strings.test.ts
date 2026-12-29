@@ -218,6 +218,17 @@ describe('Armenian review report (Task 3.8)', () => {
     expect(earlierStatuses(text).get('ui.x')).toEqual({ hy: 'Ա | Բ', status: 'to check' });
   });
 
+  it('keeps a "|" in a Status note the same however often the report is rebuilt', () => {
+    const rows = [{ key: 'ui.x', hy: 'Ա', en: 'A', change: 'new' as const }];
+    let text = reportMarkdown(rows, new Map(), 'base').replace(
+      '| new | to check |',
+      '| new | Better: Ա \\| Բ |',
+    );
+    expect(earlierStatuses(text).get('ui.x')).toEqual({ hy: 'Ա', status: 'Better: Ա | Բ' });
+    for (let i = 0; i < 3; i += 1) text = reportMarkdown(rows, earlierStatuses(text), 'base');
+    expect(text).toContain('| `ui.x` | Ա | A | new | Better: Ա \\| Բ |');
+  });
+
   it('includes server push notification texts in its own review section', () => {
     const rows = changedSince({}, pushStrings('hy'), pushStrings('en'));
     expect(rows.map((r) => r.key)).toEqual([

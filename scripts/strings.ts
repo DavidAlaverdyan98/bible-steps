@@ -209,7 +209,7 @@ export function earlierStatuses(markdown: string): Map<string, { hy: string; sta
     const key = /^`([^`]+)`$/.exec(cells[1] ?? '')?.[1];
     const status = cells.at(-2);
     if (key && cells.length >= 5 && status !== undefined) {
-      rows.set(key, { hy: unescapeCell(cells[2] ?? ''), status });
+      rows.set(key, { hy: unescapeCell(cells[2] ?? ''), status: unescapeCell(status) });
     }
   }
   return rows;
