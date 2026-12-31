@@ -1,4 +1,7 @@
 const {
+  APP_BUNDLE,
+  APPROVED_BUNDLE,
+  bundlesDrafts,
   DEV_BUNDLE,
   DEV_BUNDLE_EMPTY,
   LOCAL_AUTH,
@@ -108,5 +111,27 @@ describe('D69, D81: dev-only modules in Metro bundles', () => {
     } finally {
       if (orig) Object.defineProperty(process, 'platform', orig);
     }
+  });
+});
+
+describe('audit issue 12: no draft text in a store bundle', () => {
+  const resolveIndex = (channel) =>
+    guardTestCourse(() => channel)(
+      { resolveRequest: () => ({ type: 'sourceFile', filePath: APP_BUNDLE }) },
+      './generated/bundled',
+      'android',
+    );
+
+  it.each(['production', undefined, '', 'Preview'])(
+    'R23: channel %p bundles the approved-only lesson index',
+    (channel) => {
+      expect(bundlesDrafts(channel)).toBe(false);
+      expect(resolveIndex(channel)).toEqual({ type: 'sourceFile', filePath: APPROVED_BUNDLE });
+    },
+  );
+
+  it.each(['development', 'preview'])('D27: channel %p keeps every lesson', (channel) => {
+    expect(bundlesDrafts(channel)).toBe(true);
+    expect(resolveIndex(channel)).toEqual({ type: 'sourceFile', filePath: APP_BUNDLE });
   });
 });

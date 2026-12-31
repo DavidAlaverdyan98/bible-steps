@@ -678,6 +678,10 @@ Russian 400 (Synodal; its numbering is converted, D99). The reference itself is 
 - Any other value → a startup error from `src/config/env.ts` that names the variable.
 - Developers set `development` in `.env.local`. Build profiles set it explicitly: `preview` builds →
   `preview`, store builds → `production`.
+- The production channel's bundle holds only approved lessons (Dec 31, 2026, audit issue 12):
+  Metro bundles `src/content/generated/bundledApproved.ts` instead of `bundled.ts`, so no draft text
+  ships inside a store build; `npm run check:release-bundle` fails if an unapproved lesson's title
+  is in it.
 
 **D28 — One font for all text** · `CHANGED` (Dec 8, 2026; first confirmed Dec 6)
 All text uses Noto Sans Armenian, weights 400, 600, 700, 800 and 900; the heavy weights give the game
