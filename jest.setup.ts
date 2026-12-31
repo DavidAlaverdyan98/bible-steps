@@ -31,11 +31,33 @@ jest.mock('@react-native-google-signin/google-signin', () => ({
   isSuccessResponse: () => false,
   statusCodes: {},
 }));
-jest.mock('expo-apple-authentication', () => ({
-  isAvailableAsync: () => Promise.resolve(false),
-  signInAsync: jest.fn(),
-  AppleAuthenticationScope: { FULL_NAME: 0, EMAIL: 1 },
-}));
+jest.mock('expo-apple-authentication', () => {
+  // The native button, as a plain pressable with the props a screen reader gets.
+  const { createElement } = jest.requireActual<typeof import('react')>('react');
+  const { Pressable } = jest.requireActual<typeof import('react-native')>('react-native');
+  return {
+    isAvailableAsync: () => Promise.resolve(false),
+    signInAsync: jest.fn(),
+    AppleAuthenticationScope: { FULL_NAME: 0, EMAIL: 1 },
+    AppleAuthenticationButtonType: { SIGN_IN: 0, CONTINUE: 1, SIGN_UP: 2 },
+    AppleAuthenticationButtonStyle: { WHITE: 0, WHITE_OUTLINE: 1, BLACK: 2 },
+    AppleAuthenticationButton: (props: {
+      onPress: () => void;
+      accessibilityLabel?: string;
+      accessibilityState?: { disabled?: boolean };
+      buttonType: number;
+      buttonStyle: number;
+    }) =>
+      createElement(Pressable, {
+        accessibilityRole: 'button',
+        accessibilityLabel: props.accessibilityLabel,
+        accessibilityState: props.accessibilityState,
+        disabled: props.accessibilityState?.disabled,
+        onPress: props.onPress,
+        testID: `apple-button-${props.buttonType}-${props.buttonStyle}`,
+      }),
+  };
+});
 jest.mock('expo-audio', () => ({
   setAudioModeAsync: jest.fn(() => Promise.resolve()),
   createAudioPlayer: jest.fn(() => ({
