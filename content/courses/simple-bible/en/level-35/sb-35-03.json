@@ -1,0 +1,93 @@
+{
+  "id": "sb-35-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 35,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Little Bethlehem",
+  "passageLabel": "Micah's promise about Bethlehem",
+  "passageRef": {
+    "book": "MIC",
+    "chapter": 5,
+    "verses": "2-5"
+  },
+  "estMinutes": 3,
+  "summary": "The prophet Micah speaks to Bethlehem, a town so small that it hardly counts. From there will come a ruler for Israel. He will care for his flock like a shepherd, and he himself will be peace.",
+  "exercises": [
+    {
+      "id": "sb-35-03-e21",
+      "type": "true_false",
+      "statement": "Micah said that the ruler would come from the largest city.",
+      "answer": false,
+      "explain": "He named Bethlehem, a small town among the clans of Judah."
+    },
+    {
+      "id": "sb-35-03-e22",
+      "type": "multiple_choice",
+      "prompt": "To what does Micah compare the coming ruler?",
+      "options": [
+        "To a builder",
+        "To a shepherd",
+        "To a trader",
+        "To a lion hunter"
+      ],
+      "answer": 1,
+      "explain": "He will use his strength to care for his flock."
+    },
+    {
+      "id": "sb-35-03-e23",
+      "type": "fill_gap",
+      "text": "Micah says that he will be our ___.",
+      "options": [
+        "peace",
+        "guest",
+        "enemy"
+      ],
+      "answer": 0,
+      "explain": "Peace here is not only quiet. It is a person."
+    },
+    {
+      "id": "sb-35-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bethlehem",
+          "right": "A small town"
+        },
+        {
+          "left": "The ruler",
+          "right": "Comes from old times"
+        },
+        {
+          "left": "The flock",
+          "right": "God's people"
+        },
+        {
+          "left": "The ends of the earth",
+          "right": "Will know his greatness"
+        }
+      ],
+      "explain": "King David came from the same town."
+    },
+    {
+      "id": "sb-35-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Bethlehem is small",
+        "A ruler comes from it",
+        "He cares for his flock",
+        "He is our peace"
+      ],
+      "explain": "When the wise men asked for the newborn king, scholars remembered these words."
+    }
+  ],
+  "reflection": "What small place or person has God used in your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

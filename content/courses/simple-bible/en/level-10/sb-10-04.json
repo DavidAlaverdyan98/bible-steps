@@ -1,0 +1,93 @@
+{
+  "id": "sb-10-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 10,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The servant who would not forgive",
+  "passageLabel": "The parable of the unforgiving servant in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 18,
+    "verses": "21-35"
+  },
+  "estMinutes": 3,
+  "summary": "Peter asks how many times he must forgive. Jesus tells of a servant whose king cancels a huge debt. The same servant will not forgive a small debt to another man, and the king is angry with him.",
+  "exercises": [
+    {
+      "id": "sb-10-04-e21",
+      "type": "true_false",
+      "statement": "The first servant's debt was far bigger than the second one's.",
+      "answer": true,
+      "explain": "He was forgiven a debt he could never repay, yet he would not forgive a small sum."
+    },
+    {
+      "id": "sb-10-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the king do when the servant begged him?",
+      "options": [
+        "He cancelled the whole debt",
+        "He laughed at him",
+        "He gave him one more day",
+        "He sold his house"
+      ],
+      "answer": 0,
+      "explain": "The king had pity on him and let him go free."
+    },
+    {
+      "id": "sb-10-04-e23",
+      "type": "fill_gap",
+      "text": "Peter asked whether it was enough to forgive ___ times.",
+      "options": [
+        "a hundred",
+        "two",
+        "seven"
+      ],
+      "answer": 2,
+      "explain": "Jesus gave a much bigger number, to say: do not keep count."
+    },
+    {
+      "id": "sb-10-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter",
+          "right": "Asked the question"
+        },
+        {
+          "left": "The king",
+          "right": "Forgave a huge debt"
+        },
+        {
+          "left": "The first servant",
+          "right": "Showed no mercy"
+        },
+        {
+          "left": "The other servant",
+          "right": "Owed a small amount"
+        }
+      ],
+      "explain": "The story says that people who are forgiven should also forgive."
+    },
+    {
+      "id": "sb-10-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king cancels the debt",
+        "The servant meets his fellow servant",
+        "He has him put in prison",
+        "The king hears about it"
+      ],
+      "explain": "Joseph, who had suffered much, forgave. This servant, who had received much, did not."
+    }
+  ],
+  "reflection": "Whom do you need to forgive from the heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-21-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 21,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Samson tells his secret",
+  "passageLabel": "Samson and Delilah in Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 16,
+    "verses": "4-22"
+  },
+  "estMinutes": 3,
+  "summary": "Samson is the strongest man anyone knows, and he loves Delilah. The Philistines offer her silver to find out the secret of his strength. She asks him day after day until he tells her, and while he sleeps his hair is cut.",
+  "exercises": [
+    {
+      "id": "sb-21-02-e21",
+      "type": "true_false",
+      "statement": "Samson told Delilah the truth the first time she asked.",
+      "answer": false,
+      "explain": "Three times he gave her a false answer, and then he grew tired and told her everything."
+    },
+    {
+      "id": "sb-21-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What was Delilah promised for the secret?",
+      "options": [
+        "Horses",
+        "A house",
+        "A crown",
+        "Silver"
+      ],
+      "answer": 3,
+      "explain": "She chose money over the man who trusted her."
+    },
+    {
+      "id": "sb-21-02-e23",
+      "type": "fill_gap",
+      "text": "Samson did not know that the ___ had left him.",
+      "options": [
+        "king",
+        "sun",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "His strength had never been only in his hair. It came from God."
+    },
+    {
+      "id": "sb-21-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Samson",
+          "right": "Was very strong"
+        },
+        {
+          "left": "Delilah",
+          "right": "Asked for his secret"
+        },
+        {
+          "left": "The Philistines",
+          "right": "Put out his eyes"
+        },
+        {
+          "left": "The hair",
+          "right": "Began to grow again"
+        }
+      ],
+      "explain": "The last small detail gives hope: his hair began to grow."
+    },
+    {
+      "id": "sb-21-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Delilah asks about his strength",
+        "Samson tells the truth",
+        "His hair is cut",
+        "He is taken prisoner"
+      ],
+      "explain": "He had played with danger until it was too late."
+    }
+  ],
+  "reflection": "Which weakness should a strong person watch?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

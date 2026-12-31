@@ -1,0 +1,93 @@
+{
+  "id": "db-12-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 12,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The Word became flesh",
+  "passageLabel": "The beginning of John's Gospel",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 1,
+    "verses": "14-18"
+  },
+  "estMinutes": 4,
+  "summary": "John writes that the Word became flesh and lived among us. In Greek it says that he pitched his tent among us, and this recalls the tent in the desert. In him people saw God's glory, full of grace and truth, and he has made known the God whom no one has seen.",
+  "exercises": [
+    {
+      "id": "db-12-04-e21",
+      "type": "true_false",
+      "statement": "John says that many people saw God with their eyes before Jesus came.",
+      "answer": false,
+      "explain": "No one has ever seen God, but the Son has made him known."
+    },
+    {
+      "id": "db-12-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Of what does the word lived among us remind the reader in Greek?",
+      "options": [
+        "The well of Jacob",
+        "The ark of Noah",
+        "The tent in the desert",
+        "The palace of David"
+      ],
+      "answer": 2,
+      "explain": "God once lived in a tent of cloth, and now in a human life."
+    },
+    {
+      "id": "db-12-04-e23",
+      "type": "fill_gap",
+      "text": "We have seen his ___.",
+      "options": [
+        "glory",
+        "throne",
+        "army"
+      ],
+      "answer": 0,
+      "explain": "It is the same word that Exodus uses for the light filling the tent."
+    },
+    {
+      "id": "db-12-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Word",
+          "right": "Was with God from the beginning"
+        },
+        {
+          "left": "Flesh",
+          "right": "A real human life"
+        },
+        {
+          "left": "Grace and truth",
+          "right": "God's character in Jesus"
+        },
+        {
+          "left": "Moses",
+          "right": "Through him the law was given"
+        }
+      ],
+      "explain": "Grace and truth recall the name God proclaimed to Moses: love and faithfulness."
+    },
+    {
+      "id": "db-12-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The Word became flesh",
+        "We saw his glory",
+        "We received grace upon grace",
+        "He has made God known"
+      ],
+      "explain": "Solomon asked if God would dwell on earth. John answers: yes, he did."
+    }
+  ],
+  "reflection": "In which moment from Jesus' life do you see God most clearly?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

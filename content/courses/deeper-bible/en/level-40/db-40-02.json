@@ -1,0 +1,93 @@
+{
+  "id": "db-40-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 40,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "So must the Son of Man be lifted up",
+  "passageLabel": "Jesus speaks further with Nicodemus",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 3,
+    "verses": "14-17"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus reminds Nicodemus of the serpent in the desert: so must the Son of Man be lifted up. Then comes perhaps the best-known sentence of the Bible: God so loved the world that he gave his only Son. He did not send him to judge the world but to save it.",
+  "exercises": [
+    {
+      "id": "db-40-02-e21",
+      "type": "true_false",
+      "statement": "God sent his Son in order to save the world and not to condemn it.",
+      "answer": true,
+      "explain": "The cross shows what God's heart is like."
+    },
+    {
+      "id": "db-40-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What moved God to give his Son?",
+      "options": [
+        "Anger at Rome",
+        "The request of Nicodemus",
+        "Love for the world",
+        "The merits of people"
+      ],
+      "answer": 2,
+      "explain": "The cross does not change God's mind. It shows what his heart is like."
+    },
+    {
+      "id": "db-40-02-e23",
+      "type": "fill_gap",
+      "text": "Whoever believes in him should not perish but have eternal ___.",
+      "options": [
+        "fame",
+        "life",
+        "peace only"
+      ],
+      "answer": 1,
+      "explain": "To believe is like the look of those who were bitten: they trust and live."
+    },
+    {
+      "id": "db-40-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The serpent on the pole",
+          "right": "A picture from the desert"
+        },
+        {
+          "left": "Lifted up",
+          "right": "On the cross and in glory"
+        },
+        {
+          "left": "The world",
+          "right": "Is loved by God"
+        },
+        {
+          "left": "Believing",
+          "right": "Looking to the Son with trust"
+        }
+      ],
+      "explain": "In John lifted up has two meanings: to die and to be glorified."
+    },
+    {
+      "id": "db-40-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Moses lifted up the serpent",
+        "The Son of Man must be lifted up",
+        "God so loved the world",
+        "God did not send his Son to condemn"
+      ],
+      "explain": "Nicodemus came in the dark. After the death of Jesus he will come openly to bury him."
+    }
+  ],
+  "reflection": "What does it mean for you that God loves the world, and you in it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -3,11 +3,11 @@ import Constants from 'expo-constants';
 import type { ChallengesApi } from '@/api/challengesApi';
 import type { SupportApi } from '@/api/supportApi';
 import type { FriendsApi } from '@/api/friendsApi';
-import { appleAvailable, nativeIdToken, nativeSignOut } from '@/api/nativeSignIn';
+import { appleAvailable, googleAvailable, nativeIdToken, nativeSignOut } from '@/api/nativeSignIn';
 import { supabaseBackend } from '@/api/supabaseBackend';
 import { env } from '@/config/env';
 import { createSyncEngine } from '@/data/sync';
-import { appSyncSources } from '@/data/syncSources';
+import { appSyncSources, isOnline } from '@/data/syncSources';
 import { followSyncTriggers } from '@/data/syncTriggers';
 import { useChallenges } from '@/features/challenges/challengesFlow';
 import { deviceTimeZone, now, today } from '@/lib/clock';
@@ -66,6 +66,8 @@ export function accountDeps(): AccountDeps | null {
         // than a local leave/join/create so a stale sync never brings back a left challenge.
         challengesRevision: () => useChallenges.getState().revision,
         onChallenges: (list, rev) => useChallenges.getState().loaded(list, rev),
+        // D100: a sync that got no answer tells "no network" from "server out of reach".
+        isOnline,
       }),
       now,
       today,
@@ -102,4 +104,4 @@ export function startSyncTriggers(account: AccountDeps): () => void {
   return followSyncTriggers(engine, account.stores.progress, appSyncSources);
 }
 
-export { appleAvailable, syncAccount };
+export { appleAvailable, googleAvailable, syncAccount };

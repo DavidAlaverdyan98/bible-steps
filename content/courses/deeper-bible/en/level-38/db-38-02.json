@@ -1,0 +1,93 @@
+{
+  "id": "db-38-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 38,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Even the wind and the sea",
+  "passageLabel": "Jesus calms the storm in Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 4,
+    "verses": "35-41"
+  },
+  "estMinutes": 4,
+  "summary": "In a small boat the disciples fight against the waves while Jesus sleeps on a cushion. They wake him with a reproach: do you not care that we are dying? He speaks to the wind and the sea as to living beings, and it becomes still, and now they fear in another way: who is this?",
+  "exercises": [
+    {
+      "id": "db-38-02-e21",
+      "type": "true_false",
+      "statement": "Jesus calmed the storm by means of a long prayer.",
+      "answer": false,
+      "explain": "He gave the wind and the sea a short command."
+    },
+    {
+      "id": "db-38-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus ask the disciples afterwards?",
+      "options": [
+        "Who steered the boat?",
+        "Why are you afraid?",
+        "Are you hungry?",
+        "Where is the shore?"
+      ],
+      "answer": 1,
+      "explain": "He asks about their trust and not about their seamanship."
+    },
+    {
+      "id": "db-38-02-e23",
+      "type": "fill_gap",
+      "text": "Who is this, that even the wind and the ___ obey him?",
+      "options": [
+        "boat",
+        "sea",
+        "birds"
+      ],
+      "answer": 1,
+      "explain": "In the Psalms it is God who stills the waves."
+    },
+    {
+      "id": "db-38-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The storm",
+          "right": "Fills the boat"
+        },
+        {
+          "left": "Jesus",
+          "right": "Sleeps in trust"
+        },
+        {
+          "left": "The disciples",
+          "right": "Think they are perishing"
+        },
+        {
+          "left": "The great calm",
+          "right": "Raises the greatest question"
+        }
+      ],
+      "explain": "Creation knows the voice of the one through whom it was made."
+    },
+    {
+      "id": "db-38-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They cross the lake in the evening",
+        "A storm comes up",
+        "They wake Jesus",
+        "It becomes quite calm"
+      ],
+      "explain": "Isaiah saw a changed creation. Here it begins on a lake at night."
+    }
+  ],
+  "reflection": "In which storm do you have the feeling that Jesus is asleep?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

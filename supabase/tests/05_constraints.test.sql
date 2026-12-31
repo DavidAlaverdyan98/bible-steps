@@ -5,7 +5,7 @@ create extension if not exists pgtap with schema extensions;
 -- Start from an empty catalog (catalog:publish may have filled it); rolled back at the end.
 delete from public.lessons_catalog;
 
-select plan(11);
+select plan(12);
 
 insert into auth.users (id, aud, role, email)
 values ('11111111-1111-1111-1111-111111111111', 'authenticated', 'authenticated', 'a@test.local');
@@ -23,7 +23,12 @@ select lives_ok(
 select throws_ok(
   $$update public.profiles set ui_language = 'fr'
      where user_id = '11111111-1111-1111-1111-111111111111'$$,
-  '23514', null, 'R26: only hy and en are app languages');
+  '23514', null, 'R26, D99: only hy, en and ru are app languages');
+
+select lives_ok(
+  $$update public.profiles set ui_language = 'ru'
+     where user_id = '11111111-1111-1111-1111-111111111111'$$,
+  'D99: Russian can be saved as the app language');
 
 select throws_ok(
   $$insert into public.daily_activity (user_id, local_date, minutes, goal_minutes)

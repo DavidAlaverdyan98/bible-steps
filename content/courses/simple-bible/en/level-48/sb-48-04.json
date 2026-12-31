@@ -1,0 +1,93 @@
+{
+  "id": "sb-48-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 48,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Peter and the Roman officer",
+  "passageLabel": "Cornelius and Peter's vision",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 10,
+    "verses": "1-33"
+  },
+  "estMinutes": 3,
+  "summary": "Cornelius, a Roman officer, prays and gives to the poor. An angel tells him to send for Peter. Meanwhile Peter sees a large sheet with all kinds of animals coming down from heaven and hears that he should not call unclean what God has made clean.",
+  "exercises": [
+    {
+      "id": "sb-48-04-e21",
+      "type": "true_false",
+      "statement": "Peter understood the vision at once.",
+      "answer": false,
+      "explain": "At first he was puzzled, until the messengers of Cornelius arrived."
+    },
+    {
+      "id": "sb-48-04-e22",
+      "type": "multiple_choice",
+      "prompt": "How many times did Peter see the vision?",
+      "options": [
+        "Once",
+        "Three times",
+        "Seven times",
+        "Twelve times"
+      ],
+      "answer": 1,
+      "explain": "God patiently repeated what was hard to learn."
+    },
+    {
+      "id": "sb-48-04-e23",
+      "type": "fill_gap",
+      "text": "Peter was on the ___ to pray.",
+      "options": [
+        "roof",
+        "mountain",
+        "ship"
+      ],
+      "answer": 0,
+      "explain": "While he prayed, God was changing his thinking."
+    },
+    {
+      "id": "sb-48-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cornelius",
+          "right": "A Roman officer who prayed"
+        },
+        {
+          "left": "The angel",
+          "right": "Told him to send for Peter"
+        },
+        {
+          "left": "The sheet",
+          "right": "Came down from heaven"
+        },
+        {
+          "left": "Joppa",
+          "right": "Where Peter was staying"
+        }
+      ],
+      "explain": "God was preparing both men at the same time."
+    },
+    {
+      "id": "sb-48-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Cornelius sees an angel",
+        "Peter sees the sheet",
+        "The messengers arrive",
+        "Peter enters the house of Cornelius"
+      ],
+      "explain": "Jonah had once sailed from Joppa to run from foreigners. Peter went from Joppa to visit one."
+    }
+  ],
+  "reflection": "Of which people do you think too quickly that they are different from you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

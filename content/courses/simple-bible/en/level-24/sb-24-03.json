@@ -1,0 +1,94 @@
+{
+  "id": "sb-24-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 24,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Saul stops listening",
+  "passageLabel": "Saul disobeys in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 15,
+    "verses": "10-26"
+  },
+  "estMinutes": 3,
+  "summary": "Saul wins a battle, but he does not do all that God commanded. He keeps the best animals and says they are for a sacrifice. Samuel answers that listening to God is better than any offering, and tells Saul that he will lose the kingdom.",
+  "exercises": [
+    {
+      "id": "sb-24-03-e21",
+      "type": "true_false",
+      "statement": "Saul admitted his fault at once.",
+      "answer": false,
+      "explain": "First he said he had obeyed, and then he blamed the soldiers."
+    },
+    {
+      "id": "sb-24-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Samuel say is better than sacrifice?",
+      "options": [
+        "To be rich",
+        "To win",
+        "To be tall",
+        "To obey"
+      ],
+      "answer": 3,
+      "explain": "God does not want gifts in place of an honest heart."
+    },
+    {
+      "id": "sb-24-03-e23",
+      "type": "fill_gap",
+      "text": "Samuel heard the sound of ___ and knew that Saul had not obeyed.",
+      "options": [
+        "water",
+        "sheep",
+        "trumpets"
+      ],
+      "answer": 1,
+      "explain": "The animals gave away what Saul was hiding."
+    },
+    {
+      "id": "sb-24-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Saul",
+          "right": "Was afraid of the people"
+        },
+        {
+          "left": "Samuel",
+          "right": "Told the truth"
+        },
+        {
+          "left": "The animals",
+          "right": "Had been kept alive"
+        },
+        {
+          "left": "The kingdom",
+          "right": "Would be given to another"
+        }
+      ],
+      "explain": "The man who once hid from honour now held on to it."
+    },
+    {
+      "id": "sb-24-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God gives a command",
+        "Saul keeps the best animals",
+        "Samuel comes to him",
+        "Saul says: I have sinned"
+      ],
+      "explain": "His admission came late, after many excuses."
+    }
+  ],
+  "reflection": "When do you explain yourself instead of admitting a mistake?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The wider chapter includes God's command to destroy Amalek, which is hard for readers. The lesson speaks only of Saul's obedience. Please check whether that is enough."
+  }
+}

@@ -2,9 +2,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Hero } from '@/ui/hero/Hero';
-import { DEFAULT_LAMP_STYLE } from '@/ui/hero/lampStyles';
 import { SceneCard } from '@/ui/SceneCard';
+import { SupporterBadge } from '@/ui/SupporterBadge';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { edgeDepth, radius, sizes, spacing } from '@/ui/tokens';
@@ -13,7 +12,8 @@ export type SupportCardProps = { onPress: () => void };
 
 /**
  * D92: the way into Support on Me, for someone who isn't (or no longer is) a supporter. The
- * original lamp, happy and still (no repeating motion), a title, one sentence and a gold button.
+ * supporter badge (still; the streak card above already shows the lamp), a title, one sentence and
+ * a gold button.
  * The whole card is one button for screen readers; pressing anywhere opens Support.
  */
 export function SupportCard({ onPress }: SupportCardProps) {
@@ -32,8 +32,12 @@ export function SupportCard({ onPress }: SupportCardProps) {
       {({ pressed }) => (
         <SceneCard>
           <View style={styles.top}>
-            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-              <Hero mood="happy" size="s" roadMotion="still" lampStyle={DEFAULT_LAMP_STYLE} />
+            <View
+              testID="support-card-badge"
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            >
+              <SupporterBadge size="m" />
             </View>
             <View style={styles.words} testID="support-card-words">
               <Text variant="heading">{title}</Text>

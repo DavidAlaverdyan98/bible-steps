@@ -179,7 +179,7 @@ export const courseColors: Record<ColorScheme, Record<CourseColorId, CourseColor
   },
 };
 
-/** Noto Sans Armenian, one family name per weight (Android ignores fontWeight on custom fonts). */
+/** Noto Sans Armenian (D28), one family name per weight (Android ignores fontWeight on custom fonts). */
 export const fontFamily = {
   400: 'NotoSansArmenian_400Regular',
   600: 'NotoSansArmenian_600SemiBold',
@@ -188,6 +188,23 @@ export const fontFamily = {
   900: 'NotoSansArmenian_900Black',
 } as const;
 export type FontWeight = keyof typeof fontFamily;
+
+/**
+ * D99: Noto Sans for Cyrillic letters, cut to Latin and Cyrillic (assets/fonts/noto-sans, OFL), one
+ * family per weight. src/ui/Text picks it by the letters in the text (src/ui/scriptRuns.ts).
+ */
+export const cyrillicFontFamily: Record<FontWeight, string> = {
+  400: 'NotoSansCyr_400Regular',
+  600: 'NotoSansCyr_600SemiBold',
+  700: 'NotoSansCyr_700Bold',
+  800: 'NotoSansCyr_800ExtraBold',
+  900: 'NotoSansCyr_900Black',
+};
+
+/** The font family for a text: Noto Sans when it has Cyrillic letters, else Noto Sans Armenian. */
+export function fontFamilyFor(text: string, weight: FontWeight): string {
+  return /[\u0400-\u04FF]/.test(text) ? cyrillicFontFamily[weight] : fontFamily[weight];
+}
 
 export type TextVariant =
   'display' | 'title' | 'heading' | 'prompt' | 'button' | 'body' | 'label' | 'caption';
@@ -236,7 +253,16 @@ export const sizes = {
   screenPaddingTablet: 24,
   tabletMinWidth: 600,
   /** Hero sizes (docs/design.md, "The hero"). */
-  hero: { s: 48, road: 64, m: 96, l: 160 },
+  hero: {
+    s: 48,
+    road: 64,
+    /** The current lesson's lamp on the road (S05). Its height must fit in `roadSizes.row`. */
+    roadCurrent: 84,
+    /** The lamp on Me's streak card (S10). In the layout it still takes only a `road` box. */
+    streak: 90,
+    m: 96,
+    l: 160,
+  },
   /** Below this, the hero leaves out its extras (dots, zzz, sparkles, wave lines). */
   heroExtrasMin: 64,
   feedbackTextMin: 160,
@@ -509,7 +535,8 @@ const dayRoad: RoadColors = {
   clay: '#C47A3F',
   base: '#8A4A26',
   lip: '#FFE0A6',
-  cold: '#D9CCB6',
+  /** Unlit lamps: a shade darker than the road, so they stand out, but pale beside lit clay. */
+  cold: '#C9B897',
   coldBase: '#8A7656',
   coldLip: '#F6EEE0',
   shadow: '#6A5641',
@@ -529,7 +556,8 @@ export const roadSizes = {
   row: 88,
   lamp: 64,
   glow: 120,
-  heroGlow: 184,
+  /** The halo around the current lamp: 184 around a 64 lamp, so it grows with the lamp. */
+  heroGlow: Math.round((sizes.hero.roadCurrent * 184) / 64),
   sunrise: 92,
   track: 40,
   rim: 4,
@@ -540,6 +568,10 @@ export const roadSizes = {
   /** The pill behind the selected tab's icon. */
   tabPillWidth: 56,
   tabPillHeight: 32,
+  /** Tab labels grow with the phone's text setting up to 130%, not 200%: the bar is narrow (D94). */
+  tabLabelMaxFontScale: 1.3,
+  /** Room added to each measured label, for rounding and kerning, so it never wraps (D94). */
+  tabLabelSlack: 2,
   /** Me's week row: one small lamp a day. */
   weekLamp: 40,
 } as const;

@@ -16,6 +16,7 @@ import {
   useStreak,
   useSyncSummary,
   useTodayMinutes,
+  saveStateOf,
 } from './selectors';
 import { useServer } from './server';
 import { DEFAULT_SETTINGS, useSettings } from './settings';
@@ -48,6 +49,21 @@ function home() {
     streak: useStreak(),
   }));
 }
+
+describe('D61, D100: the save note on Complete', () => {
+  it('D100: it says only what is true for the result and the last sync', () => {
+    expect(saveStateOf(undefined, 'idle', null)).toBeNull();
+    expect(saveStateOf('accepted', 'waiting', 'offline')).toBe('saved');
+    expect(saveStateOf('progress_only', 'idle', null)).toBe('saved');
+    expect(saveStateOf('pending', 'syncing', 'offline')).toBe('saving');
+    expect(saveStateOf('local', 'idle', null)).toBe('saving');
+    expect(saveStateOf('pending', 'waiting', 'offline')).toBe('later');
+    expect(saveStateOf('pending', 'waiting', 'unreachable')).toBe('retry');
+    expect(saveStateOf('pending', 'waiting', 'server')).toBe('retry');
+    expect(saveStateOf('pending', 'idle', 'refused')).toBe('onPhone');
+    expect(saveStateOf('pending', 'idle', 'signed_out')).toBe('onPhone');
+  });
+});
 
 describe('selectors', () => {
   beforeEach(() => {
@@ -284,7 +300,7 @@ describe('selectors', () => {
     });
   });
 
-  it('D61: Complete says saving, saved, or later; nothing when not signed in', async () => {
+  it('D61, D100: Complete says saving, saved, or later; nothing when not signed in', async () => {
     const r = finished('2027-01-11T19:00:00Z', '2027-01-11');
     useProgress.setState({ results: [{ ...r, sync: 'pending' }] });
     const { result } = await renderHook(() => useSaveState(r.clientResultId));
@@ -294,7 +310,7 @@ describe('selectors', () => {
       useServer.getState().setStatus('syncing');
     });
     expect(result.current).toBe('saving');
-    await act(async () => useServer.getState().setStatus('waiting'));
+    await act(async () => useServer.getState().setStatus('waiting', 'offline'));
     expect(result.current).toBe('later');
     await act(async () =>
       useProgress

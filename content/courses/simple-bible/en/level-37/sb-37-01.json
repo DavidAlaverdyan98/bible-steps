@@ -1,0 +1,93 @@
+{
+  "id": "sb-37-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 37,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Jerusalem falls",
+  "passageLabel": "The fall of Jerusalem in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 25,
+    "verses": "1-12"
+  },
+  "estMinutes": 3,
+  "summary": "King Nebuchadnezzar of Babylon surrounds Jerusalem for a long time, and the people have no bread. The walls are broken, the temple is burned, and many are taken away to Babylon. Only some of the poorest stay to work the land.",
+  "exercises": [
+    {
+      "id": "sb-37-01-e21",
+      "type": "true_false",
+      "statement": "The temple stayed safe while the city burned.",
+      "answer": false,
+      "explain": "The temple, the palace and the houses were all burned."
+    },
+    {
+      "id": "sb-37-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Where were the people taken?",
+      "options": [
+        "To Nineveh",
+        "To Rome",
+        "To Babylon",
+        "To Egypt"
+      ],
+      "answer": 2,
+      "explain": "They had to live far from everything they knew."
+    },
+    {
+      "id": "sb-37-01-e23",
+      "type": "fill_gap",
+      "text": "There was no ___ left in the city for the people to eat.",
+      "options": [
+        "bread",
+        "wood",
+        "gold"
+      ],
+      "answer": 0,
+      "explain": "Hunger made the long siege even harder."
+    },
+    {
+      "id": "sb-37-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nebuchadnezzar",
+          "right": "King of Babylon"
+        },
+        {
+          "left": "Zedekiah",
+          "right": "Last king of Judah"
+        },
+        {
+          "left": "The walls",
+          "right": "Were pulled down"
+        },
+        {
+          "left": "The poorest",
+          "right": "Stayed to work the fields"
+        }
+      ],
+      "explain": "The prophets had warned the people for many years."
+    },
+    {
+      "id": "sb-37-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The army surrounds the city",
+        "The wall is broken through",
+        "The temple is burned",
+        "The people are led away"
+      ],
+      "explain": "It was the darkest day in Israel's story, but not the last."
+    }
+  ],
+  "reflection": "What helps you when you lose something precious?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

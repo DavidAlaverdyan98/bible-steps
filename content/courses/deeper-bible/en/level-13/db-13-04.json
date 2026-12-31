@@ -1,0 +1,93 @@
+{
+  "id": "db-13-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 13,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Once for all",
+  "passageLabel": "Christ as high priest in Hebrews",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 9,
+    "verses": "11-14"
+  },
+  "estMinutes": 4,
+  "summary": "The letter to the Hebrews looks back at the Day of Atonement and sees more in it. Christ entered not a tent made by hands but the presence of God, and not with the blood of animals but with his own. He did it once for all, and it cleanses even the conscience.",
+  "exercises": [
+    {
+      "id": "db-13-04-e21",
+      "type": "true_false",
+      "statement": "Christ has to repeat his offering every year.",
+      "answer": false,
+      "explain": "He entered once for all and obtained an eternal redemption."
+    },
+    {
+      "id": "db-13-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the blood of Christ cleanse, according to this passage?",
+      "options": [
+        "The altar",
+        "The city walls",
+        "The conscience",
+        "Only the clothes"
+      ],
+      "answer": 2,
+      "explain": "The offering of animals reached the outside. This one reaches the inside."
+    },
+    {
+      "id": "db-13-04-e23",
+      "type": "fill_gap",
+      "text": "He entered once for ___.",
+      "options": [
+        "gold",
+        "rest",
+        "all"
+      ],
+      "answer": 2,
+      "explain": "These little words are among the most important in the letter."
+    },
+    {
+      "id": "db-13-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The tent made by hands",
+          "right": "The old holy place"
+        },
+        {
+          "left": "The greater tent",
+          "right": "Not of this creation"
+        },
+        {
+          "left": "The blood of animals",
+          "right": "A sign for a time"
+        },
+        {
+          "left": "His own blood",
+          "right": "Eternal redemption"
+        }
+      ],
+      "explain": "The old signs were not false. They pointed forward."
+    },
+    {
+      "id": "db-13-04-e25",
+      "type": "order_events",
+      "prompt": "Follow the steps through this level.",
+      "items": [
+        "The burnt offering",
+        "The Day of Atonement",
+        "Christ's offering once for all",
+        "We come near to God"
+      ],
+      "explain": "Here the high priest and the offering are one and the same person."
+    }
+  ],
+  "reflection": "What burdens your conscience that you could bring to Christ?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

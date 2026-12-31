@@ -1,0 +1,93 @@
+{
+  "id": "sb-6-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 6,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Mary says yes",
+  "passageLabel": "The angel's visit to Mary in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 1,
+    "verses": "26-38"
+  },
+  "estMinutes": 3,
+  "summary": "The angel Gabriel comes to Mary, a young woman in Nazareth. He tells her that she will have a son, Jesus, by the power of the Holy Spirit. Mary is troubled and asks a question, and then she trusts God's word.",
+  "exercises": [
+    {
+      "id": "sb-6-03-e21",
+      "type": "true_false",
+      "statement": "Mary asked no questions at all.",
+      "answer": false,
+      "explain": "She asked how this could happen, and the angel explained that it was the work of the Holy Spirit."
+    },
+    {
+      "id": "sb-6-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What name was the child to receive?",
+      "options": [
+        "Isaac",
+        "Jesus",
+        "David",
+        "John"
+      ],
+      "answer": 1,
+      "explain": "The name Jesus means \"the Lord saves\"."
+    },
+    {
+      "id": "sb-6-03-e23",
+      "type": "fill_gap",
+      "text": "The angel said that nothing is ___ for God.",
+      "options": [
+        "new",
+        "easy",
+        "impossible"
+      ],
+      "answer": 2,
+      "explain": "Sarah once heard almost the same words. Now Elizabeth's child was another sign."
+    },
+    {
+      "id": "sb-6-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary",
+          "right": "Said yes to God"
+        },
+        {
+          "left": "Gabriel",
+          "right": "Brought the message"
+        },
+        {
+          "left": "Nazareth",
+          "right": "Mary's town"
+        },
+        {
+          "left": "Elizabeth",
+          "right": "Was also expecting a child"
+        }
+      ],
+      "explain": "God's great work began in a small town."
+    },
+    {
+      "id": "sb-6-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gabriel greets Mary",
+        "He tells her about a son",
+        "Mary asks how it can be",
+        "Mary accepts God's word"
+      ],
+      "explain": "Trust and questions can go together."
+    }
+  ],
+  "reflection": "What would you find hard to say yes to?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

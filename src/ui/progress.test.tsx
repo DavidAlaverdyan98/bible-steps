@@ -4,7 +4,15 @@ import * as RN from 'react-native';
 import { RoadLamp } from '@/features/home/RoadLamp';
 import { roadStops } from '@/features/home/roadGeometry';
 import { ProgressBar } from './ProgressBar';
-import { ProgressRing } from './ProgressRing';
+import {
+  ProgressRing,
+  RING_HOLE,
+  RING_MAX_FONT_SCALE,
+  RING_TEXT_CLEARANCE,
+  RING_TEXT_HEIGHT,
+  RING_TEXT_WIDTH,
+  ringCaption,
+} from './ProgressRing';
 
 describe('ProgressBar', () => {
   it('announces "3 of 7" with its value', async () => {
@@ -101,5 +109,60 @@ describe('RoadLamp', () => {
     expect(
       screen.getByLabelText('Lesson 4, Level 1, not yet open, end of level'),
     ).toBeOnTheScreen();
+  });
+});
+
+describe('ProgressRing text', () => {
+  // The ring is one image for screen readers; its inner text is hidden from them.
+  const hidden = { includeHiddenElements: true };
+  it('R10: under and at the goal reads "of 10 min", over the goal just "36 min"', async () => {
+    const view = await render(<ProgressRing minutes={6} goal={10} />);
+    expect(screen.getByText('6', hidden)).toBeOnTheScreen();
+    expect(screen.getByText('of 10 min', hidden)).toBeOnTheScreen();
+    await view.rerender(<ProgressRing minutes={10} goal={10} />);
+    expect(screen.getByText('of 10 min', hidden)).toBeOnTheScreen();
+    await view.rerender(<ProgressRing minutes={36} goal={10} />);
+    expect(screen.getByText('36', hidden)).toBeOnTheScreen();
+    expect(screen.getByText('min', hidden)).toBeOnTheScreen();
+    expect(screen.queryByText(/of 10/, hidden)).toBeNull();
+    // The screen reader still hears the whole sentence.
+    expect(screen.getByLabelText('36 of 10 min today. Goal met')).toBeOnTheScreen();
+    expect(ringCaption(36, 10)).toEqual({ key: 'ui.ringUnit' });
+    expect(ringCaption(10, 10)).toEqual({ key: 'ui.ringOf', goal: 10 });
+    expect(ringCaption(0, 0)).toEqual({ key: 'ui.ringOf', goal: 0 });
+  });
+
+  it('AGENTS #8: the text box fits inside the ring with clear space, even at the largest text', async () => {
+    // Its corners stay inside the hole, less the clearance, at the largest allowed text.
+    const corner = Math.hypot(RING_TEXT_WIDTH / 2, RING_TEXT_HEIGHT / 2);
+    expect(corner).toBeLessThanOrEqual(RING_HOLE / 2 - RING_TEXT_CLEARANCE);
+    const spy = jest.spyOn(RN, 'useWindowDimensions').mockReturnValue({
+      width: 320,
+      height: 640,
+      scale: 2,
+      fontScale: 2,
+    });
+    try {
+      for (const [minutes, goal] of [
+        [999, 120],
+        [5, 120],
+      ] as const) {
+        const view = await render(<ProgressRing minutes={minutes} goal={goal} />);
+        for (const line of screen.getAllByText(/./, { includeHiddenElements: true })) {
+          // Long lines shrink to fit on one line; none grows past the ring's cap.
+          expect(line.props.numberOfLines).toBe(1);
+          expect(line.props.adjustsFontSizeToFit).toBe(true);
+          expect(line.props.maxFontSizeMultiplier).toBe(RING_MAX_FONT_SCALE);
+        }
+        expect(
+          screen.getByTestId('progress-ring-text', { includeHiddenElements: true }),
+        ).toHaveStyle({
+          width: RING_TEXT_WIDTH,
+        });
+        await view.unmount();
+      }
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

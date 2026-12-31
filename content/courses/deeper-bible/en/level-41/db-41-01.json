@@ -1,0 +1,94 @@
+{
+  "id": "db-41-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 41,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "I know that my Redeemer lives",
+  "passageLabel": "Job speaks out of his deepest pain",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 19,
+    "verses": "23-27"
+  },
+  "estMinutes": 4,
+  "summary": "Job has lost everything, and his friends accuse him. He wishes that his words were cut into rock, and then he says something greater than he can explain: I know that my Redeemer lives. Beyond his ruined body he hopes to see God with his own eyes.",
+  "exercises": [
+    {
+      "id": "db-41-01-e21",
+      "type": "true_false",
+      "statement": "Job says these words while he is still suffering.",
+      "answer": true,
+      "explain": "His hope is not the result of a happy ending. It is spoken in the night."
+    },
+    {
+      "id": "db-41-01-e22",
+      "type": "multiple_choice",
+      "prompt": "On what does Job wish that his words were written?",
+      "options": [
+        "On rock",
+        "On water",
+        "On a robe",
+        "On a door"
+      ],
+      "answer": 0,
+      "explain": "He wants something of his cry to remain."
+    },
+    {
+      "id": "db-41-01-e23",
+      "type": "fill_gap",
+      "text": "I know that my ___ lives.",
+      "options": [
+        "friend",
+        "servant",
+        "Redeemer"
+      ],
+      "answer": 2,
+      "explain": "A redeemer was a relative who stood up for someone in need, as Boaz did for Ruth."
+    },
+    {
+      "id": "db-41-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The rock",
+          "right": "Lasts for ever"
+        },
+        {
+          "left": "The Redeemer",
+          "right": "Stands up for Job"
+        },
+        {
+          "left": "The friends",
+          "right": "Accuse him"
+        },
+        {
+          "left": "His own eyes",
+          "right": "Will see God"
+        }
+      ],
+      "explain": "Job sees only from afar what the New Testament says openly."
+    },
+    {
+      "id": "db-41-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "If only my words were written",
+        "My Redeemer lives",
+        "He will stand upon the earth",
+        "I will see God"
+      ],
+      "explain": "Sometimes hope says more than the one who hopes can understand."
+    }
+  ],
+  "reflection": "What do you hold on to when you have no answers?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The Hebrew text of this passage is difficult, and it is debated how clearly Job speaks of life after death."
+  }
+}

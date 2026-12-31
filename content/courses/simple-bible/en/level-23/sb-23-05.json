@@ -1,0 +1,93 @@
+{
+  "id": "sb-23-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 23,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Let the children come",
+  "passageLabel": "Jesus blesses the children in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 10,
+    "verses": "13-16"
+  },
+  "estMinutes": 3,
+  "summary": "People bring children to Jesus so that he may touch them. The disciples send them away, but Jesus is displeased and says: let the children come to me. He hugs them, lays his hands on them and blesses them.",
+  "exercises": [
+    {
+      "id": "sb-23-05-e21",
+      "type": "true_false",
+      "statement": "Jesus was displeased with his disciples.",
+      "answer": true,
+      "explain": "They thought children were not important enough, and Jesus did not agree."
+    },
+    {
+      "id": "sb-23-05-e22",
+      "type": "multiple_choice",
+      "prompt": "To whom does the kingdom of God belong, according to Jesus?",
+      "options": [
+        "To the richest",
+        "To people who are like these children",
+        "To the oldest",
+        "To the strongest"
+      ],
+      "answer": 1,
+      "explain": "A child receives a gift simply and with trust."
+    },
+    {
+      "id": "sb-23-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus took the children in his ___ and blessed them.",
+      "options": [
+        "house",
+        "arms",
+        "boat"
+      ],
+      "answer": 1,
+      "explain": "He did not only speak about them, he held them."
+    },
+    {
+      "id": "sb-23-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The people",
+          "right": "Brought the children"
+        },
+        {
+          "left": "The disciples",
+          "right": "Tried to stop them"
+        },
+        {
+          "left": "Jesus",
+          "right": "Welcomed the children"
+        },
+        {
+          "left": "The kingdom of God",
+          "right": "Is received like a child"
+        }
+      ],
+      "explain": "Eli once listened to a boy, and Jesus gives time to every child."
+    },
+    {
+      "id": "sb-23-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "People bring children",
+        "The disciples send them away",
+        "Jesus says: let them come",
+        "He blesses them"
+      ],
+      "explain": "The youngest were given a place close to Jesus."
+    }
+  ],
+  "reflection": "How can you make room for a child this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

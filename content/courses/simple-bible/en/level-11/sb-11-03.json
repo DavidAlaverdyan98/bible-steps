@@ -1,0 +1,93 @@
+{
+  "id": "sb-11-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 11,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Moses runs away",
+  "passageLabel": "Moses flees to Midian, in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 2,
+    "verses": "11-25"
+  },
+  "estMinutes": 3,
+  "summary": "Moses grows up and sees an Egyptian beating a Hebrew. In anger he kills the Egyptian and must run for his life. In the land of Midian he helps some shepherd girls at a well and finds a new home, while God hears the cries of his people.",
+  "exercises": [
+    {
+      "id": "sb-11-03-e21",
+      "type": "true_false",
+      "statement": "Pharaoh thanked Moses for what he had done.",
+      "answer": false,
+      "explain": "Pharaoh tried to kill him, and so Moses fled."
+    },
+    {
+      "id": "sb-11-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Whom did Moses help at the well?",
+      "options": [
+        "A group of soldiers",
+        "The daughters of a priest",
+        "His brother",
+        "An old king"
+      ],
+      "answer": 1,
+      "explain": "Other shepherds were driving them away, and Moses stood up for them."
+    },
+    {
+      "id": "sb-11-03-e23",
+      "type": "fill_gap",
+      "text": "Moses married ___ and lived in Midian.",
+      "options": [
+        "Zipporah",
+        "Rebekah",
+        "Hannah"
+      ],
+      "answer": 0,
+      "explain": "They had a son, and Moses became a shepherd far from Egypt."
+    },
+    {
+      "id": "sb-11-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Egyptian",
+          "right": "Was beating a Hebrew"
+        },
+        {
+          "left": "Moses",
+          "right": "Fled to Midian"
+        },
+        {
+          "left": "The priest of Midian",
+          "right": "Welcomed Moses"
+        },
+        {
+          "left": "God",
+          "right": "Heard the people's cry"
+        }
+      ],
+      "explain": "Moses wanted justice, but his violence did not set anyone free."
+    },
+    {
+      "id": "sb-11-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses kills the Egyptian",
+        "He flees to Midian",
+        "He helps the girls at the well",
+        "God hears the people in Egypt"
+      ],
+      "explain": "Many years passed, but God had not forgotten his promise to Abraham, Isaac and Jacob."
+    }
+  ],
+  "reflection": "How can you stand up for someone without doing harm?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

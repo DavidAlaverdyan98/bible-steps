@@ -4,7 +4,7 @@ import { log } from '@/lib/log';
 import { err, type Result } from '@/lib/result';
 import type { createAccountStore } from '@/state/account';
 import type { createProgressStore } from '@/state/progress';
-import type { createServerStore } from '@/state/server';
+import type { createServerStore, SyncProblem } from '@/state/server';
 
 /* The phone's sync engine (docs/architecture.md, "The phone's sync engine"; R29, R31, D11–D13).
    One sync at a time; batches of 50, oldest first; after a network or server error it tries again
@@ -27,6 +27,8 @@ export type SyncDeps = {
   challengesRevision?: () => number;
   /** D78: the challenge summaries of each reply, kept in memory only (never in the snapshot). */
   onChallenges?: (challenges: ChallengeSummary[], startedAtRevision?: number) => void;
+  /** D100: whether the phone has a network that reaches the internet. Without it, offline is offline. */
+  isOnline?: () => Promise<boolean>;
 };
 
 export type SyncOutcome = Result<SyncReply, ApiError>;
@@ -62,6 +64,35 @@ function retryable(error: ApiError): boolean {
   if (error.kind === 'offline') return true;
   if (error.kind !== 'server') return false;
   return error.status === undefined || error.status >= 500 || error.status === 429;
+}
+
+/**
+ * D100: why a sync didn't finish, for S09's note. A call that never got an answer is `offline` only
+ * when the phone itself has no network; otherwise the server is out of reach.
+ */
+export async function problemOf(
+  error: ApiError,
+  isOnline?: () => Promise<boolean>,
+): Promise<SyncProblem> {
+  switch (error.kind) {
+    case 'offline': {
+      if (!isOnline) return 'offline';
+      const online = await isOnline().catch(() => false);
+      return online ? 'unreachable' : 'offline';
+    }
+    case 'unauthorized':
+      return 'signed_out';
+    case 'server':
+      return retryable(error) ? 'server' : 'refused';
+    default:
+      return 'refused';
+  }
+}
+
+/** For the development log: the kind of failure, never any data. */
+function describe(error: ApiError): string {
+  if (error.kind !== 'server') return error.kind;
+  return ['server', error.status, error.code].filter((part) => part !== undefined).join(' ');
 }
 
 export function createSyncEngine(deps: SyncDeps): SyncEngine {
@@ -155,17 +186,21 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
     }, delay);
   }
 
-  function finished(outcome: SyncOutcome) {
+  function finished(outcome: SyncOutcome, problem: SyncProblem | null) {
     if (outcome.ok) {
       attempt = 0;
       if (timer !== null) deps.timers.clear(timer);
       timer = null;
-      server.getState().setStatus('idle');
-    } else if (retryable(outcome.error)) {
+      server.getState().setStatus('idle', null);
+      return;
+    }
+    // D100: the results stay on the phone, waiting for the next sync that works.
+    log.warn(`Sync stopped (${problem ?? 'unknown'}): ${describe(outcome.error)}`);
+    if (retryable(outcome.error)) {
       scheduleRetry();
-      server.getState().setStatus('waiting');
+      server.getState().setStatus('waiting', problem);
     } else {
-      server.getState().setStatus('idle');
+      server.getState().setStatus('idle', problem);
     }
   }
 
@@ -183,9 +218,10 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
         log.warn(`Sync failed unexpectedly: ${e instanceof Error ? e.name : 'unknown'}`);
         return err<ApiError>({ kind: 'server' });
       })
-      .then((outcome) => {
+      .then(async (outcome) => {
+        const problem = outcome.ok ? null : await problemOf(outcome.error, deps.isOnline);
         running = null;
-        finished(outcome);
+        finished(outcome, problem);
         return outcome;
       });
     return running;
@@ -198,7 +234,7 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
       if (timer !== null) deps.timers.clear(timer);
       timer = null;
       attempt = 0;
-      server.getState().setStatus('idle');
+      server.getState().setStatus('idle', null);
     },
   };
 }

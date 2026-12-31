@@ -1,0 +1,93 @@
+{
+  "id": "db-20-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 20,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The foolishness of the cross",
+  "passageLabel": "Paul writes to Corinth about wisdom",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 1,
+    "verses": "18-25"
+  },
+  "estMinutes": 4,
+  "summary": "In Corinth people admired clever speech and power. Paul answers with the cross, which seemed foolish to some and shameful to others. Yet right there God shows his wisdom and strength, because he saves not from above but from below.",
+  "exercises": [
+    {
+      "id": "db-20-04-e21",
+      "type": "true_false",
+      "statement": "Paul says that the message of the cross seemed foolish to many people.",
+      "answer": true,
+      "explain": "A crucified saviour was the last thing anyone expected."
+    },
+    {
+      "id": "db-20-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What is Christ for those who are called, according to Paul?",
+      "options": [
+        "A riddle",
+        "God's power and God's wisdom",
+        "A good memory only",
+        "A lost cause"
+      ],
+      "answer": 1,
+      "explain": "Wisdom has a face now, and it bears the marks of the cross."
+    },
+    {
+      "id": "db-20-04-e23",
+      "type": "fill_gap",
+      "text": "The foolishness of God is ___ than human wisdom.",
+      "options": [
+        "older",
+        "wiser",
+        "weaker"
+      ],
+      "answer": 1,
+      "explain": "Paul turns the usual measures upside down."
+    },
+    {
+      "id": "db-20-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Some ask for signs",
+          "right": "They want proof of power"
+        },
+        {
+          "left": "Others seek wisdom",
+          "right": "They want clever arguments"
+        },
+        {
+          "left": "Paul preaches",
+          "right": "Christ crucified"
+        },
+        {
+          "left": "Those who are called",
+          "right": "Discover power and wisdom there"
+        }
+      ],
+      "explain": "The cross does not flatter us, and so it can save us."
+    },
+    {
+      "id": "db-20-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The cross seems foolish to some",
+        "God makes human wisdom foolish",
+        "Paul preaches Christ crucified",
+        "God's weakness is stronger than people"
+      ],
+      "explain": "Proverbs said that wisdom begins with respect for God. Paul shows how surprising this God is."
+    }
+  ],
+  "reflection": "Where has weakness taught you more than strength?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

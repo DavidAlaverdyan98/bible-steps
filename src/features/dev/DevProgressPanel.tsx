@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { toLang } from '@/domain/languages.ts';
 import { deviceTimeZone, now, today } from '@/lib/clock';
 import { newId } from '@/lib/ids';
 import { useProgress } from '@/state/progress';
@@ -30,7 +31,7 @@ export function DevProgressPanel() {
       kind: 'lesson',
       courseId: 'simple-bible',
       lessonId: next?.lesson.id ?? 'sb-1-01',
-      lang: i18n.language === 'hy' ? 'hy' : 'en',
+      lang: toLang(i18n.language),
       startedAt: new Date(finishedAt.getTime() - TEST_MINUTES * 60_000).toISOString(),
       finishedAt: finishedAt.toISOString(),
       timeZone: deviceTimeZone(),

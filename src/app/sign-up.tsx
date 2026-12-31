@@ -12,7 +12,7 @@ import {
   unsavedBeforeCancel,
   unsavedFromOtherAccounts,
 } from '@/features/account/accountFlow';
-import { accountDeps, appleAvailable } from '@/features/account/appAccount';
+import { accountDeps, appleAvailable, googleAvailable } from '@/features/account/appAccount';
 import {
   LOCAL_TEST_ACCOUNTS,
   localTestCredentials,
@@ -44,8 +44,10 @@ export default function SignUpRoute() {
   const params = useLocalSearchParams<{ mode?: string }>();
   const mode = MODES.find((m) => m === params.mode) ?? 'sign_up';
   const [apple, setApple] = useState(false);
+  const [google, setGoogle] = useState(false);
   useEffect(() => {
     void appleAvailable().then(setApple);
+    void googleAvailable().then(setGoogle);
   }, []);
   // D77: leaving sign-up with Back forgets the remembered invite so a later sign-up won't reuse it.
   useEffect(() => () => void takePendingInvite(), []);
@@ -59,6 +61,7 @@ export default function SignUpRoute() {
       <SignUpScreen
         mode={mode}
         appleShown={apple}
+        googleShown={google}
         privacyUrl={env.privacyUrl}
         termsUrl={env.termsUrl}
         onProvider={(provider) =>

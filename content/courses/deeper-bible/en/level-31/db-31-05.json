@@ -1,0 +1,93 @@
+{
+  "id": "db-31-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 31,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A king before Pilate",
+  "passageLabel": "Jesus and Pilate in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 18,
+    "verses": "33-37"
+  },
+  "estMinutes": 4,
+  "summary": "The representative of the empire asks a bound prisoner: are you a king? Jesus answers that his kingdom is not from this world, or else his servants would fight. He is a king who bears witness to the truth, and Pilate, who holds all the power, can only ask: what is truth?",
+  "exercises": [
+    {
+      "id": "db-31-05-e21",
+      "type": "true_false",
+      "statement": "Jesus told Pilate that he was not a king at all.",
+      "answer": false,
+      "explain": "He did not deny it, but his kingship has another source and other means."
+    },
+    {
+      "id": "db-31-05-e22",
+      "type": "multiple_choice",
+      "prompt": "By what does one see that his kingdom is different, according to Jesus?",
+      "options": [
+        "It lies far away",
+        "He has more gold",
+        "His servants do not fight for him",
+        "It has a larger army"
+      ],
+      "answer": 2,
+      "explain": "A kingdom without swords puzzled the Roman governor."
+    },
+    {
+      "id": "db-31-05-e23",
+      "type": "fill_gap",
+      "text": "Everyone who belongs to the ___ listens to my voice.",
+      "options": [
+        "truth",
+        "empire",
+        "night"
+      ],
+      "answer": 0,
+      "explain": "The good shepherd too said that his sheep hear his voice."
+    },
+    {
+      "id": "db-31-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pilate",
+          "right": "Has power but no answer"
+        },
+        {
+          "left": "Jesus",
+          "right": "Is bound and yet free"
+        },
+        {
+          "left": "The sword",
+          "right": "Is not his way"
+        },
+        {
+          "left": "The truth",
+          "right": "To this he bears witness"
+        }
+      ],
+      "explain": "Beasts and a human figure stand opposite each other once more."
+    },
+    {
+      "id": "db-31-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the kingdom through this level.",
+      "items": [
+        "A stone strikes the statue",
+        "The Son of Man receives the kingdom",
+        "The kingdom of God is near",
+        "A king stands before Pilate"
+      ],
+      "explain": "God's kingdom comes through a king who gives his life."
+    }
+  ],
+  "reflection": "What does it mean for you to belong to a kingdom that is not from this world?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

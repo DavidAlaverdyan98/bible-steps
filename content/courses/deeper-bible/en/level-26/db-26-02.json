@@ -1,0 +1,93 @@
+{
+  "id": "db-26-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 26,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "I taught him to walk",
+  "passageLabel": "God remembers Israel's childhood in Hosea",
+  "passageRef": {
+    "book": "HOS",
+    "chapter": 11,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "God speaks like a father or mother: I called my son out of Egypt, I taught him to walk, I lifted him to my cheek. The child has turned away, and judgment would be just. But God's heart turns within him, for he is God and not a human being, and he will not destroy.",
+  "exercises": [
+    {
+      "id": "db-26-02-e21",
+      "type": "true_false",
+      "statement": "God is moved by compassion for the people who have turned away from him.",
+      "answer": true,
+      "explain": "His heart turns within him, and his compassion grows warm."
+    },
+    {
+      "id": "db-26-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Why does God not carry out his fierce anger?",
+      "options": [
+        "The prophet forbade it",
+        "He is God and not a human being",
+        "He forgot what happened",
+        "The people were too strong"
+      ],
+      "answer": 1,
+      "explain": "God's holiness is seen here in his mercy."
+    },
+    {
+      "id": "db-26-02-e23",
+      "type": "fill_gap",
+      "text": "How can I give you up, ___?",
+      "options": [
+        "Babylon",
+        "Egypt",
+        "Ephraim"
+      ],
+      "answer": 2,
+      "explain": "Ephraim is another name for the northern kingdom."
+    },
+    {
+      "id": "db-26-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Out of Egypt I called my son",
+          "right": "The exodus"
+        },
+        {
+          "left": "Teaching to walk",
+          "right": "Patient care"
+        },
+        {
+          "left": "Cords of kindness",
+          "right": "How God draws people"
+        },
+        {
+          "left": "A heart that turns",
+          "right": "Mercy wins over anger"
+        }
+      ],
+      "explain": "Matthew later uses the first line for the child Jesus coming back from Egypt."
+    },
+    {
+      "id": "db-26-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "I loved Israel as a child",
+        "They did not know that I healed them",
+        "How can I give you up",
+        "I am God and not a human being"
+      ],
+      "explain": "First God was a wounded husband, and now he is a wounded parent."
+    }
+  ],
+  "reflection": "How does this picture of God change the way you see him?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-34-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 34,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A prophet like Moses",
+  "passageLabel": "Moses promises another prophet",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 18,
+    "verses": "15-19"
+  },
+  "estMinutes": 4,
+  "summary": "At Sinai the people were so afraid of God's voice that they asked for someone to speak in between. God agreed and promised: I will raise up a prophet like you from among their own people. He will put his words into his mouth, and the people should listen to him.",
+  "exercises": [
+    {
+      "id": "db-34-01-e21",
+      "type": "true_false",
+      "statement": "God said that the people were right to ask for someone to speak in between.",
+      "answer": true,
+      "explain": "He did not reject their fear but gave them a promise."
+    },
+    {
+      "id": "db-34-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What will be special about this prophet?",
+      "options": [
+        "God's words will be in his mouth",
+        "He will never speak",
+        "He will be very rich",
+        "He will come from Egypt"
+      ],
+      "answer": 0,
+      "explain": "Like Moses, he stands between God and people."
+    },
+    {
+      "id": "db-34-01-e23",
+      "type": "fill_gap",
+      "text": "To him you shall ___.",
+      "options": [
+        "sing",
+        "pay",
+        "listen"
+      ],
+      "answer": 2,
+      "explain": "On the mountain of light the disciples will hear this very word."
+    },
+    {
+      "id": "db-34-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Spoke with God face to face"
+        },
+        {
+          "left": "The people",
+          "right": "Were afraid of the voice"
+        },
+        {
+          "left": "The new prophet",
+          "right": "Comes from among them"
+        },
+        {
+          "left": "God's words",
+          "right": "In his mouth"
+        }
+      ],
+      "explain": "In the time of Jesus many asked: are you the prophet?"
+    },
+    {
+      "id": "db-34-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "A prophet like me will come",
+        "At Sinai you were afraid",
+        "God says that they are right",
+        "I will put my words in his mouth"
+      ],
+      "explain": "The question who is Jesus begins here, long before his birth."
+    }
+  ],
+  "reflection": "Through whom does God speak to you in a way you can bear?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

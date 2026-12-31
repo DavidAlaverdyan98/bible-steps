@@ -1,0 +1,93 @@
+{
+  "id": "sb-8-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 8,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The brother outside",
+  "passageLabel": "The older brother in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 15,
+    "verses": "25-32"
+  },
+  "estMinutes": 3,
+  "summary": "The older brother comes from the field and hears music. When he learns that the feast is for his brother, he is angry and will not go in. The father goes out to him too and invites him to share the joy.",
+  "exercises": [
+    {
+      "id": "sb-8-05-e21",
+      "type": "true_false",
+      "statement": "The father went out to speak to the older son too.",
+      "answer": true,
+      "explain": "He went out to both sons. One was lost far away, and the other was lost close to home."
+    },
+    {
+      "id": "sb-8-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why was the older brother angry?",
+      "options": [
+        "He did not like music",
+        "He was hungry",
+        "He thought it was not fair",
+        "He had lost his sheep"
+      ],
+      "answer": 2,
+      "explain": "He had worked for years and felt that nobody had noticed."
+    },
+    {
+      "id": "sb-8-05-e23",
+      "type": "fill_gap",
+      "text": "The older son said he had never received even a young ___ for a feast with friends.",
+      "options": [
+        "calf",
+        "goat",
+        "lamb"
+      ],
+      "answer": 1,
+      "explain": "He counted what he had not received and forgot what he had."
+    },
+    {
+      "id": "sb-8-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The older son",
+          "right": "Stayed outside"
+        },
+        {
+          "left": "The servant",
+          "right": "Told him the news"
+        },
+        {
+          "left": "The father",
+          "right": "Went out to him"
+        },
+        {
+          "left": "The younger son",
+          "right": "Was inside at the feast"
+        }
+      ],
+      "explain": "Jesus does not tell us whether the older brother went in. The question stays open for us."
+    },
+    {
+      "id": "sb-8-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The older son hears music",
+        "A servant explains it",
+        "He refuses to go in",
+        "The father comes out to him"
+      ],
+      "explain": "The father answered anger with an invitation."
+    }
+  ],
+  "reflection": "For whose return is it hard for you to be glad?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-22-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 22,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A new family",
+  "passageLabel": "Boaz marries Ruth in the book of Ruth",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 4,
+    "verses": "1-17"
+  },
+  "estMinutes": 3,
+  "summary": "At the town gate Boaz agrees before witnesses to care for Naomi's family and to marry Ruth. They have a son called Obed. Naomi holds the child in her arms, and he will be the grandfather of King David.",
+  "exercises": [
+    {
+      "id": "sb-22-03-e21",
+      "type": "true_false",
+      "statement": "Obed became the grandfather of David.",
+      "answer": true,
+      "explain": "A foreign widow became part of the family of Israel's greatest king."
+    },
+    {
+      "id": "sb-22-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Where did Boaz settle the matter?",
+      "options": [
+        "On a ship",
+        "In the field",
+        "At the town gate",
+        "In the temple"
+      ],
+      "answer": 2,
+      "explain": "The gate was the place where people made agreements before witnesses."
+    },
+    {
+      "id": "sb-22-03-e23",
+      "type": "fill_gap",
+      "text": "To seal the agreement a man took off his ___.",
+      "options": [
+        "ring",
+        "hat",
+        "sandal"
+      ],
+      "answer": 2,
+      "explain": "This was an old custom in Israel."
+    },
+    {
+      "id": "sb-22-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Boaz",
+          "right": "Married Ruth"
+        },
+        {
+          "left": "Obed",
+          "right": "Was their son"
+        },
+        {
+          "left": "Naomi",
+          "right": "Held the child in her arms"
+        },
+        {
+          "left": "The other relative",
+          "right": "Gave up his right"
+        }
+      ],
+      "explain": "The story began with three graves and ends with a birth."
+    },
+    {
+      "id": "sb-22-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Boaz goes to the gate",
+        "The elders are witnesses",
+        "Boaz marries Ruth",
+        "Obed is born"
+      ],
+      "explain": "God worked through ordinary faithfulness, without any great miracle."
+    }
+  ],
+  "reflection": "Where has kindness given someone a new beginning?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

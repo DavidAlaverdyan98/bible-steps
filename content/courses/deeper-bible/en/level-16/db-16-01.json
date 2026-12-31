@@ -1,0 +1,93 @@
+{
+  "id": "db-16-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 16,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Choose life",
+  "passageLabel": "Moses speaks of the choice in Deuteronomy",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 30,
+    "verses": "11-20"
+  },
+  "estMinutes": 4,
+  "summary": "At the end of his life Moses sets two ways before the people: life and death, blessing and curse. God's word is not far away in heaven or beyond the sea but very near, in the mouth and in the heart. Moses does not only explain the choice, he pleads: choose life.",
+  "exercises": [
+    {
+      "id": "db-16-01-e21",
+      "type": "true_false",
+      "statement": "Moses says that God's word is too high and distant for ordinary people.",
+      "answer": false,
+      "explain": "It is near, in the mouth and in the heart."
+    },
+    {
+      "id": "db-16-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What does choosing life mean, according to Moses?",
+      "options": [
+        "To love God and hold fast to him",
+        "To avoid every danger",
+        "To leave the land",
+        "To grow very old"
+      ],
+      "answer": 0,
+      "explain": "Life here is not only long years but a relationship."
+    },
+    {
+      "id": "db-16-01-e23",
+      "type": "fill_gap",
+      "text": "Choose ___, so that you and your children may live.",
+      "options": [
+        "life",
+        "war",
+        "gold"
+      ],
+      "answer": 0,
+      "explain": "The choice of one generation touches the next one."
+    },
+    {
+      "id": "db-16-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Heaven",
+          "right": "You need not go up to fetch the word"
+        },
+        {
+          "left": "The sea",
+          "right": "You need not cross it"
+        },
+        {
+          "left": "The mouth and the heart",
+          "right": "There the word is near"
+        },
+        {
+          "left": "Heaven and earth",
+          "right": "Are called as witnesses"
+        }
+      ],
+      "explain": "Paul later uses these words to speak about faith in Christ."
+    },
+    {
+      "id": "db-16-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "The word is very near you",
+        "I set before you life and death",
+        "Heaven and earth are witnesses",
+        "Choose life"
+      ],
+      "explain": "God respects human freedom, and still his heart is not neutral."
+    }
+  ],
+  "reflection": "What does choosing life mean for you today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

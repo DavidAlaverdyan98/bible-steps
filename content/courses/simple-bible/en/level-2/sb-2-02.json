@@ -6,85 +6,88 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Calm after the storm",
-  "passageLabel": "Jesus calms the storm, in the Gospel of Mark",
+  "title": "Leaving the garden",
+  "passageLabel": "Adam and Eve leave Eden, in Genesis",
   "passageRef": {
-    "book": "MRK",
-    "chapter": 4,
-    "verses": "35-41"
+    "book": "GEN",
+    "chapter": 3,
+    "verses": "14-24"
   },
-  "estMinutes": 4,
-  "summary": "One evening Jesus and his disciples cross the lake by boat, and a fierce storm blows up while Jesus is asleep. The frightened disciples wake him, and he calms the wind and the waves with a word. Then he asks them why they are so afraid, and they wonder who he can be.",
+  "estMinutes": 3,
+  "summary": "God tells the snake, the woman and the man what will follow from their choice: pain, hard work and death. Even so, he makes clothes for them. Then they leave the garden, and the way to the tree of life is guarded.",
   "exercises": [
     {
-      "id": "sb-2-02-e1",
-      "type": "multiple_choice",
-      "prompt": "What was Jesus doing when the storm hit?",
-      "options": [
-        "Sleeping on a cushion at the back of the boat",
-        "Rowing with the disciples",
-        "Praying on the shore",
-        "Fishing with a net"
-      ],
-      "answer": 0,
-      "explain": "Mark says Jesus was asleep at the back of the boat with his head on a cushion, while the waves broke over the boat."
-    },
-    {
-      "id": "sb-2-02-e2",
+      "id": "sb-2-02-e21",
       "type": "true_false",
-      "statement": "Jesus was alone in the boat when the storm began.",
+      "statement": "God sent Adam and Eve away without any care for them.",
       "answer": false,
-      "explain": "The disciples were in the boat with him, and other boats were with them too."
+      "explain": "Before they left, God made clothes of skin for them. He was still caring for them."
     },
     {
-      "id": "sb-2-02-e3",
+      "id": "sb-2-02-e22",
       "type": "multiple_choice",
-      "prompt": "What did the disciples ask when they woke Jesus?",
+      "prompt": "What did the man call his wife?",
       "options": [
-        "Whether he cared that they were about to drown",
-        "Whether they should turn back",
-        "Where they should bring the boat ashore",
-        "Whether he was hungry"
+        "Ruth",
+        "Eve",
+        "Mary",
+        "Sarah"
       ],
-      "answer": 0,
-      "explain": "In their fear they asked Jesus whether he did not care that they were perishing."
+      "answer": 1,
+      "explain": "The name Eve is linked with life, because she became the mother of all the living."
     },
     {
-      "id": "sb-2-02-e4",
+      "id": "sb-2-02-e23",
       "type": "fill_gap",
-      "text": "Jesus spoke to the wind and the waves, and there was a great ___.",
+      "text": "God said the man would now work hard and eat bread by the ___ of his face.",
       "options": [
-        "calm",
-        "flood",
-        "noise"
+        "tears",
+        "sweat",
+        "light"
       ],
-      "answer": 0,
-      "explain": "At his word the wind died down and the lake became completely calm."
+      "answer": 1,
+      "explain": "Work was already part of life in the garden, but now it became heavy."
     },
     {
-      "id": "sb-2-02-e5",
-      "type": "multiple_choice",
-      "prompt": "What did Jesus ask the disciples after the storm?",
-      "options": [
-        "Why they were so afraid and still had no faith",
-        "Why they had not rowed harder",
-        "Why they had woken him up",
-        "Why they had brought so few boats"
+      "id": "sb-2-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The snake",
+          "right": "Would crawl on the ground"
+        },
+        {
+          "left": "The ground",
+          "right": "Would grow thorns"
+        },
+        {
+          "left": "The clothes",
+          "right": "Were made by God"
+        },
+        {
+          "left": "The way to the tree of life",
+          "right": "Was guarded"
+        }
       ],
-      "answer": 0,
-      "explain": "Jesus asked why they were so afraid, and whether they still had no faith."
+      "explain": "Wrong choices have real results, and God does not stop caring."
     },
     {
-      "id": "sb-2-02-e6",
-      "type": "true_false",
-      "statement": "After the storm, the disciples were filled with awe and asked each other who Jesus could be.",
-      "answer": true,
-      "explain": "Mark says they were terrified and asked one another who this was, that even the wind and the sea obeyed him."
+      "id": "sb-2-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks to the snake",
+        "God speaks to the man",
+        "God makes clothes for them",
+        "They leave the garden"
+      ],
+      "explain": "The story ends outside the garden, but not outside God's care."
     }
   ],
-  "reflection": "The disciples were afraid even with Jesus in the boat. What storm in your life would you like to bring to him today?",
+  "reflection": "When did someone care for you even though you had done wrong?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
+    "author": "AI draft, to be checked by David",
     "reviewedBy": []
   }
 }

@@ -1,5 +1,6 @@
 import type { ChallengeSummary } from '../_shared/challenges.ts';
 import { z } from '../_shared/deps.ts';
+import { LANGUAGES } from '../_shared/domain/languages.ts';
 
 /* The sync request (docs/architecture.md, "Sync API"). Unknown fields are refused. Times are any
    short string: an unreadable one is judged and rejected on its own (D52), not refused. */
@@ -23,7 +24,7 @@ export const ResultPayloadSchema = z
     kind: z.enum(['lesson', 'practice']),
     courseId: id,
     lessonId: id.nullable(),
-    lang: z.enum(['hy', 'en']),
+    lang: z.enum(LANGUAGES),
     startedAt: z.string().max(40),
     finishedAt: z.string().max(40),
     timeZone: z.string().max(64),

@@ -1,0 +1,93 @@
+{
+  "id": "sb-39-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 39,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Three times a day",
+  "passageLabel": "Daniel keeps on praying",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 6,
+    "verses": "1-15"
+  },
+  "estMinutes": 3,
+  "summary": "King Darius trusts Daniel, and other officials grow jealous. They find no fault in him, so they make a law: for thirty days no one may pray to anyone but the king. Daniel goes home and prays to God three times a day with open windows, as always.",
+  "exercises": [
+    {
+      "id": "sb-39-02-e21",
+      "type": "true_false",
+      "statement": "Daniel closed his windows so that nobody would see him pray.",
+      "answer": false,
+      "explain": "His windows stood open towards Jerusalem, as before."
+    },
+    {
+      "id": "sb-39-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did the officials choose a law about prayer?",
+      "options": [
+        "They could find no other fault in Daniel",
+        "Daniel had asked for it",
+        "They loved the king",
+        "They wanted to pray more"
+      ],
+      "answer": 0,
+      "explain": "Everyone knew how faithfully he prayed."
+    },
+    {
+      "id": "sb-39-02-e23",
+      "type": "fill_gap",
+      "text": "The king was very ___ when he understood the trap.",
+      "options": [
+        "happy",
+        "proud",
+        "sad"
+      ],
+      "answer": 2,
+      "explain": "He tried until sunset to save Daniel but could not change the law."
+    },
+    {
+      "id": "sb-39-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Darius",
+          "right": "Signed the law"
+        },
+        {
+          "left": "The officials",
+          "right": "Were jealous"
+        },
+        {
+          "left": "Daniel",
+          "right": "Prayed as before"
+        },
+        {
+          "left": "The law",
+          "right": "Could not be changed"
+        }
+      ],
+      "explain": "Daniel's prayer was not a protest. It was his daily habit."
+    },
+    {
+      "id": "sb-39-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The officials make a plan",
+        "The king signs the law",
+        "Daniel prays",
+        "The officials accuse him"
+      ],
+      "explain": "A long habit of prayer held him on the hard day."
+    }
+  ],
+  "reflection": "Which good habit would hold you in a difficult time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

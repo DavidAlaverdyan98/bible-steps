@@ -1,0 +1,93 @@
+{
+  "id": "sb-23-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 23,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Hannah prays in tears",
+  "passageLabel": "Hannah's prayer for a child in the first book of Samuel",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 1,
+    "verses": "1-20"
+  },
+  "estMinutes": 3,
+  "summary": "Hannah has no children, and another woman mocks her. In the house of God she weeps and prays silently, and only her lips move. The priest Eli thinks she is drunk, but then he understands and blesses her, and God gives her a son, Samuel.",
+  "exercises": [
+    {
+      "id": "sb-23-01-e21",
+      "type": "true_false",
+      "statement": "Hannah prayed without a sound.",
+      "answer": true,
+      "explain": "She spoke in her heart, and God heard what no one else could hear."
+    },
+    {
+      "id": "sb-23-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Eli first think about Hannah?",
+      "options": [
+        "That she was drunk",
+        "That she was a queen",
+        "That she was a prophet",
+        "That she was asleep"
+      ],
+      "answer": 0,
+      "explain": "He judged too quickly, but he listened when she explained."
+    },
+    {
+      "id": "sb-23-01-e23",
+      "type": "fill_gap",
+      "text": "Hannah promised to give her son to the ___.",
+      "options": [
+        "king",
+        "army",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "She did not want to keep the gift only for herself."
+    },
+    {
+      "id": "sb-23-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hannah",
+          "right": "Poured out her heart to God"
+        },
+        {
+          "left": "Peninnah",
+          "right": "Mocked her"
+        },
+        {
+          "left": "Elkanah",
+          "right": "Her husband, who loved her"
+        },
+        {
+          "left": "Eli",
+          "right": "The priest who blessed her"
+        }
+      ],
+      "explain": "She brought her pain to God and not to her enemy."
+    },
+    {
+      "id": "sb-23-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hannah weeps",
+        "She prays in God's house",
+        "Eli blesses her",
+        "Samuel is born"
+      ],
+      "explain": "Even before the answer came, her face was no longer sad."
+    }
+  ],
+  "reflection": "What is in your heart that no one else can hear?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -2,12 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { WeekLamp } from '@/domain/week.ts';
-import { Hero } from '@/ui/hero/Hero';
+import { Hero, HERO_ASPECT } from '@/ui/hero/Hero';
 import { SceneCard } from '@/ui/SceneCard';
 import { ClayLamp } from '@/ui/StoneArtwork';
 import { Text } from '@/ui/Text';
 import { useRoadColors } from '@/ui/theme';
-import { borderWidth, radius, roadSizes, spacing } from '@/ui/tokens';
+import { borderWidth, radius, roadSizes, sizes, spacing } from '@/ui/tokens';
 
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 
@@ -32,7 +32,11 @@ export function StreakWeekCard({ streak, week }: StreakWeekCardProps) {
   return (
     <SceneCard>
       <View style={styles.top}>
-        <Hero mood={doneToday ? 'happy' : 'idle'} size="road" />
+        <View style={styles.hero} testID="streak-hero">
+          <View style={styles.heroDrawing} testID="streak-hero-drawing">
+            <Hero mood={doneToday ? 'happy' : 'idle'} size="streak" />
+          </View>
+        </View>
         <View
           accessible
           accessibilityRole="text"
@@ -86,6 +90,16 @@ export function StreakWeekCard({ streak, week }: StreakWeekCardProps) {
 
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.m },
+  // The lamp is drawn bigger than the box it takes in the row: it spreads, centred, into its own
+  // empty edges and the card's padding, so the words keep their width and the card its height.
+  hero: { width: sizes.hero.road, height: sizes.hero.road * HERO_ASPECT },
+  heroDrawing: {
+    position: 'absolute',
+    left: (sizes.hero.road - sizes.hero.streak) / 2,
+    top: ((sizes.hero.road - sizes.hero.streak) * HERO_ASPECT) / 2,
+    width: sizes.hero.streak,
+    height: sizes.hero.streak * HERO_ASPECT,
+  },
   words: { flex: 1, gap: spacing.xs },
   week: { flexDirection: 'row', flexWrap: 'nowrap' },
   day: { flex: 1, minWidth: 0, alignItems: 'center', gap: spacing.xs },

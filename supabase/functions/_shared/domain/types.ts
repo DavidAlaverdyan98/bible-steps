@@ -1,12 +1,13 @@
 // GENERATED – do not edit. Copied from src/domain/types.ts by `npm run sync:domain` (D23).
 // Change the source file, then run `npm run sync:domain`.
 
+import type { Lang } from './languages.ts';
 import type { LocalDate } from './time.ts';
 
 /* The domain's own view of lessons and results. src/domain may not import src/content; a type
    test there checks that a parsed lesson fits these shapes. */
 
-export type Lang = 'hy' | 'en';
+export type { Lang } from './languages.ts';
 
 type ExerciseBase = { readonly id: string; readonly explain: string };
 

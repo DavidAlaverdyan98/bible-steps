@@ -1,0 +1,93 @@
+{
+  "id": "sb-42-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 42,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A king on a donkey",
+  "passageLabel": "The promise of the coming king in Zechariah",
+  "passageRef": {
+    "book": "ZEC",
+    "chapter": 9,
+    "verses": "9-10"
+  },
+  "estMinutes": 3,
+  "summary": "Long before Jesus the prophet Zechariah calls Jerusalem to rejoice. Her king is coming, just and gentle, and he rides on a donkey. He will take away the weapons of war and speak peace to the nations.",
+  "exercises": [
+    {
+      "id": "sb-42-03-e21",
+      "type": "true_false",
+      "statement": "The promised king comes on a war horse.",
+      "answer": false,
+      "explain": "He comes on a donkey, as a king of peace."
+    },
+    {
+      "id": "sb-42-03-e22",
+      "type": "multiple_choice",
+      "prompt": "How does Zechariah describe the king?",
+      "options": [
+        "Hidden and silent",
+        "Rich and proud",
+        "Just and humble",
+        "Young and angry"
+      ],
+      "answer": 2,
+      "explain": "He is unlike the kings people usually feared."
+    },
+    {
+      "id": "sb-42-03-e23",
+      "type": "fill_gap",
+      "text": "The king will speak ___ to the nations.",
+      "options": [
+        "riddles",
+        "war",
+        "peace"
+      ],
+      "answer": 2,
+      "explain": "His message is for all peoples and not for one city alone."
+    },
+    {
+      "id": "sb-42-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Daughter of Zion",
+          "right": "Is called to rejoice"
+        },
+        {
+          "left": "The king",
+          "right": "Comes just and humble"
+        },
+        {
+          "left": "The donkey",
+          "right": "Shows gentleness"
+        },
+        {
+          "left": "The weapons",
+          "right": "Will be taken away"
+        }
+      ],
+      "explain": "The people had waited long for such a king."
+    },
+    {
+      "id": "sb-42-03-e25",
+      "type": "order_events",
+      "prompt": "Put the lines in the order of the prophecy.",
+      "items": [
+        "Rejoice, Jerusalem",
+        "Your king is coming",
+        "He rides on a donkey",
+        "He will bring peace to the nations"
+      ],
+      "explain": "The promise begins with one city and ends with the whole earth."
+    }
+  ],
+  "reflection": "Where do you long for peace?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

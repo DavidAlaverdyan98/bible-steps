@@ -1,0 +1,93 @@
+{
+  "id": "db-44-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 44,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "God shows no favouritism",
+  "passageLabel": "Peter in the house of Cornelius",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 10,
+    "verses": "34-48"
+  },
+  "estMinutes": 4,
+  "summary": "Peter stands in the house of a Roman officer, a place he would never have entered before. He begins with a sentence that he himself has only just understood: God shows no favouritism. While he is still speaking of Jesus, the Holy Spirit comes on all who are listening, and nobody can refuse them baptism.",
+  "exercises": [
+    {
+      "id": "db-44-04-e21",
+      "type": "true_false",
+      "statement": "The Holy Spirit came upon the guests only after Peter had finished everything.",
+      "answer": false,
+      "explain": "He was still speaking. God was faster than his sermon."
+    },
+    {
+      "id": "db-44-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Why were Peter's companions astonished?",
+      "options": [
+        "The Spirit was given to people of other nations too",
+        "The house was very large",
+        "Cornelius was poor",
+        "Peter spoke Latin"
+      ],
+      "answer": 0,
+      "explain": "What had happened to them at Pentecost was happening here."
+    },
+    {
+      "id": "db-44-04-e23",
+      "type": "fill_gap",
+      "text": "In every nation whoever ___ God and does what is right is acceptable to him.",
+      "options": [
+        "fears",
+        "fights",
+        "sells"
+      ],
+      "answer": 0,
+      "explain": "Peter says this in the house of an officer of the occupying army."
+    },
+    {
+      "id": "db-44-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter",
+          "right": "Learns while he is speaking"
+        },
+        {
+          "left": "Cornelius",
+          "right": "Has gathered friends and relatives"
+        },
+        {
+          "left": "The Spirit",
+          "right": "Falls on all who listen"
+        },
+        {
+          "left": "Water",
+          "right": "Nobody can refuse it"
+        }
+      ],
+      "explain": "Two people were changed that day: Cornelius and Peter."
+    },
+    {
+      "id": "db-44-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter says that God shows no favouritism",
+        "He tells of Jesus",
+        "The Spirit comes upon the listeners",
+        "They are baptised"
+      ],
+      "explain": "It took a vision, a journey and an open door. Then Peter understood Isaiah."
+    }
+  ],
+  "reflection": "Which door would God have to open for you so that you go in?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

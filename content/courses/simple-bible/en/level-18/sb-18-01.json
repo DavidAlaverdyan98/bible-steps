@@ -1,0 +1,93 @@
+{
+  "id": "sb-18-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 18,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Joshua, be strong",
+  "passageLabel": "God speaks to Joshua after Moses' death",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 1,
+    "verses": "1-9"
+  },
+  "estMinutes": 3,
+  "summary": "Moses has died, and Joshua must lead the people into the promised land. God tells him to be strong and brave, and not to forget the law day or night. He promises to be with Joshua as he was with Moses.",
+  "exercises": [
+    {
+      "id": "sb-18-01-e21",
+      "type": "true_false",
+      "statement": "God promised Joshua that he would never leave him.",
+      "answer": true,
+      "explain": "Joshua's courage was not to come from himself but from God's presence."
+    },
+    {
+      "id": "sb-18-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What was Joshua to think about day and night?",
+      "options": [
+        "His weapons",
+        "His enemies",
+        "The weather",
+        "The book of the law"
+      ],
+      "answer": 3,
+      "explain": "God's word would show him how to live and lead."
+    },
+    {
+      "id": "sb-18-01-e23",
+      "type": "fill_gap",
+      "text": "God told Joshua to be strong and ___.",
+      "options": [
+        "brave",
+        "silent",
+        "rich"
+      ],
+      "answer": 0,
+      "explain": "God said it more than once, for the task was great."
+    },
+    {
+      "id": "sb-18-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Had led the people before"
+        },
+        {
+          "left": "Joshua",
+          "right": "Became the new leader"
+        },
+        {
+          "left": "The Jordan",
+          "right": "The river they had to cross"
+        },
+        {
+          "left": "God",
+          "right": "Would go with him"
+        }
+      ],
+      "explain": "Leaders change, but God stays the same."
+    },
+    {
+      "id": "sb-18-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses dies",
+        "God speaks to Joshua",
+        "God promises to be with him",
+        "God tells him to keep the law"
+      ],
+      "explain": "First comes God's promise, and then the way to walk in it."
+    }
+  ],
+  "reflection": "Where do you need courage this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

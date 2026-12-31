@@ -1,0 +1,93 @@
+{
+  "id": "sb-22-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 22,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Ruth stays with Naomi",
+  "passageLabel": "Ruth and Naomi in the book of Ruth",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 1,
+    "verses": "1-22"
+  },
+  "estMinutes": 3,
+  "summary": "Naomi has lost her husband and her two sons in the land of Moab. She goes back to Bethlehem and tells her daughters-in-law to stay behind. Orpah goes home in tears, but Ruth promises that Naomi's people and Naomi's God will be hers.",
+  "exercises": [
+    {
+      "id": "sb-22-01-e21",
+      "type": "true_false",
+      "statement": "Naomi told Ruth to go back to her own mother's house.",
+      "answer": true,
+      "explain": "She wanted a better life for her, but Ruth chose to stay with her."
+    },
+    {
+      "id": "sb-22-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Why had Naomi's family gone to Moab?",
+      "options": [
+        "They were traders",
+        "They were lost",
+        "A king sent them",
+        "There was a famine in Bethlehem"
+      ],
+      "answer": 3,
+      "explain": "Bethlehem means \"house of bread\", but at that time there was no bread there."
+    },
+    {
+      "id": "sb-22-01-e23",
+      "type": "fill_gap",
+      "text": "Ruth said: your God will be my ___.",
+      "options": [
+        "king",
+        "God",
+        "friend"
+      ],
+      "answer": 1,
+      "explain": "A foreign woman chose to trust the God of Israel."
+    },
+    {
+      "id": "sb-22-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Naomi",
+          "right": "Lost her husband and sons"
+        },
+        {
+          "left": "Orpah",
+          "right": "Went back home"
+        },
+        {
+          "left": "Ruth",
+          "right": "Stayed with Naomi"
+        },
+        {
+          "left": "Bethlehem",
+          "right": "Naomi's home town"
+        }
+      ],
+      "explain": "Ruth had no duty to go. She went out of love."
+    },
+    {
+      "id": "sb-22-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The family moves to Moab",
+        "The men of the family die",
+        "Ruth refuses to leave Naomi",
+        "They come to Bethlehem"
+      ],
+      "explain": "They arrived poor, but they arrived together, at the start of the harvest."
+    }
+  ],
+  "reflection": "To whom could you say: you are not alone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

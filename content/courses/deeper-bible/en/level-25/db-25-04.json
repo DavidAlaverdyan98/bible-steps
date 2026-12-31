@@ -1,0 +1,94 @@
+{
+  "id": "db-25-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 25,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "You did it to me",
+  "passageLabel": "The Son of Man judges the nations in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 25,
+    "verses": "31-46"
+  },
+  "estMinutes": 4,
+  "summary": "The Son of Man comes in glory and separates people as a shepherd separates sheep from goats. The measure is surprising: food, water, welcome, clothes, visits. Both groups ask when did we see you, because neither had recognised him in the least of his brothers and sisters.",
+  "exercises": [
+    {
+      "id": "db-25-04-e21",
+      "type": "true_false",
+      "statement": "The righteous were surprised to hear that they had served the king.",
+      "answer": true,
+      "explain": "They had not helped in order to earn something."
+    },
+    {
+      "id": "db-25-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Where does the king meet people, according to his own words?",
+      "options": [
+        "In the houses of the rich",
+        "In the least of his brothers and sisters",
+        "Only in great deeds",
+        "Only in the temple"
+      ],
+      "answer": 1,
+      "explain": "Whoever serves a person in need stands before Christ without knowing it."
+    },
+    {
+      "id": "db-25-04-e23",
+      "type": "fill_gap",
+      "text": "I was a ___, and you welcomed me.",
+      "options": [
+        "teacher",
+        "king",
+        "stranger"
+      ],
+      "answer": 2,
+      "explain": "Moses too had told Israel to love the stranger."
+    },
+    {
+      "id": "db-25-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hungry",
+          "right": "You gave me food"
+        },
+        {
+          "left": "Thirsty",
+          "right": "You gave me drink"
+        },
+        {
+          "left": "In prison",
+          "right": "You came to me"
+        },
+        {
+          "left": "Ill",
+          "right": "You cared for me"
+        }
+      ],
+      "explain": "These are works that almost everyone can do."
+    },
+    {
+      "id": "db-25-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Son of Man comes in glory",
+        "He separates the people",
+        "He speaks to the righteous",
+        "They ask: when did we see you"
+      ],
+      "explain": "The justice of the prophets receives a face here."
+    }
+  ],
+  "reflection": "In whom could Christ meet you this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Readers differ on whether the least of my brothers and sisters means all people in need or especially Christ's messengers. The call to mercy is clear in both readings."
+  }
+}

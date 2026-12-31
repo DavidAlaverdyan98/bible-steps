@@ -1,0 +1,93 @@
+{
+  "id": "sb-7-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 7,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "The stolen blessing",
+  "passageLabel": "Jacob takes Esau's blessing, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 27,
+    "verses": "1-29"
+  },
+  "estMinutes": 3,
+  "summary": "Isaac is old and cannot see. He wants to bless Esau, but Rebekah helps Jacob to pretend that he is his brother. Isaac is unsure, yet he gives Jacob the blessing.",
+  "exercises": [
+    {
+      "id": "sb-7-02-e21",
+      "type": "true_false",
+      "statement": "Isaac said that the voice was Jacob's voice.",
+      "answer": true,
+      "explain": "He felt goat skin on the hands and thought it was Esau, though the voice sounded like Jacob."
+    },
+    {
+      "id": "sb-7-02-e22",
+      "type": "multiple_choice",
+      "prompt": "How did Jacob make his hands feel like Esau's?",
+      "options": [
+        "With goat skins",
+        "With wool gloves from a shop",
+        "With oil",
+        "With mud"
+      ],
+      "answer": 0,
+      "explain": "Esau was hairy and Jacob was smooth, so they used skins to trick Isaac."
+    },
+    {
+      "id": "sb-7-02-e23",
+      "type": "fill_gap",
+      "text": "Rebekah cooked ___ for Isaac while Esau was away hunting.",
+      "options": [
+        "birds",
+        "young goats",
+        "fish"
+      ],
+      "answer": 1,
+      "explain": "She prepared the meal the way Isaac liked it."
+    },
+    {
+      "id": "sb-7-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Isaac",
+          "right": "Could no longer see"
+        },
+        {
+          "left": "Rebekah",
+          "right": "Made the plan"
+        },
+        {
+          "left": "Jacob",
+          "right": "Wore his brother's clothes"
+        },
+        {
+          "left": "Esau",
+          "right": "Went out to hunt"
+        }
+      ],
+      "explain": "Nobody in the family spoke the truth openly, and all of them suffered."
+    },
+    {
+      "id": "sb-7-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaac sends Esau to hunt",
+        "Rebekah tells Jacob her plan",
+        "Jacob brings the food",
+        "Isaac blesses Jacob"
+      ],
+      "explain": "The trick worked, but it broke the peace between the brothers."
+    }
+  ],
+  "reflection": "What happens to trust when we get something by a lie?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

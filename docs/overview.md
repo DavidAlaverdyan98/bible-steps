@@ -88,7 +88,7 @@ The app is one Expo (React Native) codebase for Android and iPhone; Supabase is 
 | --- | --- | --- |
 | App | Expo SDK 58, React Native 0.88, React 19, TypeScript (strict), Expo Router | Screens in `src/app`, business rules in `src/domain` (copied to the server, D23) |
 | State on the phone | Zustand, expo-sqlite key-value store, Zod | Progress is saved on the phone first, then synced |
-| Look and feel | react-native-svg, Reanimated 4, expo-haptics, expo-audio, Noto Sans Armenian | Hero and road drawn in code |
+| Look and feel | react-native-svg, Reanimated 4, expo-haptics, expo-audio, Noto Sans Armenian (+ Noto Sans for Cyrillic, D99) | Hero and road drawn in code |
 | Phone features | expo-notifications, expo-sharing + react-native-view-shot, expo-network, Google Sign-In | Apple sign-in prepared |
 | Server | Supabase: Postgres with Row Level Security, Auth, Storage, Edge Functions in Deno | Functions: sync, enrollment, update-profile, delete-account, friends, challenges |
 | Push | Expo Push Service + Firebase Cloud Messaging (FCM V1) | Android only until the Apple account (APNs) |

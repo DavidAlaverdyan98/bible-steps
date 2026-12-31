@@ -1,0 +1,93 @@
+{
+  "id": "sb-14-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 14,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The bread of life",
+  "passageLabel": "Jesus speaks about bread in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 6,
+    "verses": "25-40"
+  },
+  "estMinutes": 3,
+  "summary": "The people look for Jesus because he gave them bread. He tells them to look for food that lasts for eternal life. They speak of the manna in the desert, and Jesus says: I am the bread of life.",
+  "exercises": [
+    {
+      "id": "sb-14-04-e21",
+      "type": "true_false",
+      "statement": "Jesus said that Moses himself made the bread from heaven.",
+      "answer": false,
+      "explain": "He said that the bread came from his Father, who now gives the true bread."
+    },
+    {
+      "id": "sb-14-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Why were the people looking for Jesus?",
+      "options": [
+        "They wanted to go fishing",
+        "They wanted a new law",
+        "They had lost their way",
+        "They had eaten bread and were full"
+      ],
+      "answer": 3,
+      "explain": "Jesus invited them to want more than one full meal."
+    },
+    {
+      "id": "sb-14-04-e23",
+      "type": "fill_gap",
+      "text": "Jesus said: I am the ___ of life.",
+      "options": [
+        "bread",
+        "word",
+        "river"
+      ],
+      "answer": 0,
+      "explain": "Bread keeps us alive each day, and Jesus gives life that lasts."
+    },
+    {
+      "id": "sb-14-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Manna",
+          "right": "Bread in the desert"
+        },
+        {
+          "left": "Food that spoils",
+          "right": "Helps for one day"
+        },
+        {
+          "left": "The bread of life",
+          "right": "Jesus"
+        },
+        {
+          "left": "The Father's will",
+          "right": "That those who believe have eternal life"
+        }
+      ],
+      "explain": "Jesus moves from ordinary bread to a deeper hunger."
+    },
+    {
+      "id": "sb-14-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The crowd finds Jesus",
+        "Jesus speaks of food that lasts",
+        "They remember the manna",
+        "He says he is the bread of life"
+      ],
+      "explain": "One meal opened the way to a much bigger question."
+    }
+  ],
+  "reflection": "What are you hungry for deep inside?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

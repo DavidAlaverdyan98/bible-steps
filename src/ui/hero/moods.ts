@@ -11,4 +11,4 @@ export const HERO_MOODS = [
 ] as const;
 
 export type HeroMood = (typeof HERO_MOODS)[number];
-export type HeroSize = 's' | 'road' | 'm' | 'l';
+export type HeroSize = 's' | 'road' | 'roadCurrent' | 'streak' | 'm' | 'l';

@@ -1,0 +1,93 @@
+{
+  "id": "db-33-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 33,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "When the time had fully come",
+  "passageLabel": "Paul on the sending of the Son",
+  "passageRef": {
+    "book": "GAL",
+    "chapter": 4,
+    "verses": "4-7"
+  },
+  "estMinutes": 4,
+  "summary": "Paul tells the story of Christmas in one long sentence. When the time had fully come, God sent his Son, born of a woman, born under the law, to set us free and make us his children. Now the Spirit in our hearts calls out Abba, the word with which children spoke to their father.",
+  "exercises": [
+    {
+      "id": "db-33-05-e21",
+      "type": "true_false",
+      "statement": "Paul says that we are now better paid servants of God.",
+      "answer": false,
+      "explain": "We are no longer slaves but children and heirs."
+    },
+    {
+      "id": "db-33-05-e22",
+      "type": "multiple_choice",
+      "prompt": "For what purpose did God send his Son?",
+      "options": [
+        "So that we fear the law",
+        "So that we might become his children",
+        "So that we travel to Bethlehem",
+        "So that angels may sing"
+      ],
+      "answer": 1,
+      "explain": "Paul looks at the result and not only at the event."
+    },
+    {
+      "id": "db-33-05-e23",
+      "type": "fill_gap",
+      "text": "God sent the ___ of his Son into our hearts.",
+      "options": [
+        "Spirit",
+        "star",
+        "letter"
+      ],
+      "answer": 0,
+      "explain": "First God sent his Son, and then the Spirit of his Son."
+    },
+    {
+      "id": "db-33-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Born of a woman",
+          "right": "Truly human"
+        },
+        {
+          "left": "Born under the law",
+          "right": "A member of Israel"
+        },
+        {
+          "left": "Set free",
+          "right": "No longer slaves"
+        },
+        {
+          "left": "Abba",
+          "right": "Father, in the language of Jesus"
+        }
+      ],
+      "explain": "Jesus himself prayed Abba in Gethsemane."
+    },
+    {
+      "id": "db-33-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the promise through this level.",
+      "items": [
+        "Isaiah promises Immanuel",
+        "Micah names Bethlehem",
+        "The child is born",
+        "We become God's children"
+      ],
+      "explain": "Whoever calls God Father has understood what Christmas is about."
+    }
+  ],
+  "reflection": "What does it change to be a child and not a servant before God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

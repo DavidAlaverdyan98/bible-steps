@@ -1,0 +1,93 @@
+{
+  "id": "sb-34-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 34,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The sign of Jonah",
+  "passageLabel": "Jesus speaks about Jonah in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 12,
+    "verses": "38-41"
+  },
+  "estMinutes": 3,
+  "summary": "Some teachers ask Jesus for a sign. He says that they will receive only the sign of Jonah: as Jonah was three days in the fish, so the Son of Man will be in the earth. Nineveh listened to Jonah, and now someone greater than Jonah is here.",
+  "exercises": [
+    {
+      "id": "sb-34-05-e21",
+      "type": "true_false",
+      "statement": "Jesus said that the people of Nineveh had not listened to Jonah.",
+      "answer": false,
+      "explain": "He praised them, for they changed when they heard the message."
+    },
+    {
+      "id": "sb-34-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the teachers want from Jesus?",
+      "options": [
+        "Money",
+        "A sign",
+        "Bread",
+        "A new law"
+      ],
+      "answer": 1,
+      "explain": "They had already seen much and still asked for more proof."
+    },
+    {
+      "id": "sb-34-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus said: someone greater than ___ is here.",
+      "options": [
+        "Jonah",
+        "Caesar",
+        "Pharaoh"
+      ],
+      "answer": 0,
+      "explain": "He invites his listeners to look at who he is."
+    },
+    {
+      "id": "sb-34-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Three days in the fish",
+          "right": "Points to the burial of Jesus"
+        },
+        {
+          "left": "Nineveh",
+          "right": "Turned back to God"
+        },
+        {
+          "left": "The teachers",
+          "right": "Asked for a sign"
+        },
+        {
+          "left": "The Son of Man",
+          "right": "Jesus' name for himself"
+        }
+      ],
+      "explain": "An old story became a sign of the resurrection."
+    },
+    {
+      "id": "sb-34-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The teachers ask for a sign",
+        "Jesus names Jonah",
+        "He speaks of three days",
+        "He praises Nineveh"
+      ],
+      "explain": "Jonah came out alive from the deep, and Jesus rose from the grave."
+    }
+  ],
+  "reflection": "Do you wait for proof, or do you act on what you have already heard?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

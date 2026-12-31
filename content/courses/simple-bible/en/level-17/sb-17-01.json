@@ -1,0 +1,93 @@
+{
+  "id": "sb-17-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 17,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Twelve go to look",
+  "passageLabel": "The twelve spies in Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 13,
+    "verses": "17-33"
+  },
+  "estMinutes": 3,
+  "summary": "Moses sends twelve men to look at the land God has promised. They come back with a huge bunch of grapes and say the land is good. But ten of them are afraid of its strong people, and only Caleb says: let us go up.",
+  "exercises": [
+    {
+      "id": "sb-17-01-e21",
+      "type": "true_false",
+      "statement": "All twelve men said the land was bad.",
+      "answer": false,
+      "explain": "They agreed that the land was good. They disagreed about whether they could enter it."
+    },
+    {
+      "id": "sb-17-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did two of the men carry on a pole?",
+      "options": [
+        "A bunch of grapes",
+        "A lion",
+        "A treasure chest",
+        "A tent"
+      ],
+      "answer": 0,
+      "explain": "The grapes showed how rich the land was."
+    },
+    {
+      "id": "sb-17-01-e23",
+      "type": "fill_gap",
+      "text": "The spies felt as small as ___ next to the people of the land.",
+      "options": [
+        "sheep",
+        "birds",
+        "grasshoppers"
+      ],
+      "answer": 2,
+      "explain": "Fear made them see themselves as tiny and helpless."
+    },
+    {
+      "id": "sb-17-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Sent the men"
+        },
+        {
+          "left": "Caleb",
+          "right": "Said: we can do it"
+        },
+        {
+          "left": "Ten men",
+          "right": "Spread fear"
+        },
+        {
+          "left": "The land",
+          "right": "Flowed with milk and honey"
+        }
+      ],
+      "explain": "All of them saw the same land, but not all saw it with trust."
+    },
+    {
+      "id": "sb-17-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses sends the men",
+        "They look at the land",
+        "They bring back fruit",
+        "Ten of them frighten the people"
+      ],
+      "explain": "Good news turned into bad news on their lips."
+    }
+  ],
+  "reflection": "What looks like a giant to you right now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

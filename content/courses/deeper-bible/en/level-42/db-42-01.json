@@ -1,0 +1,93 @@
+{
+  "id": "db-42-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 42,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "If only all were prophets",
+  "passageLabel": "The Spirit on the seventy elders in Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 11,
+    "verses": "16-29"
+  },
+  "estMinutes": 4,
+  "summary": "Moses can no longer bear the burden of the people alone. God takes of the Spirit that is on him and puts it on seventy elders, and even on two who had stayed in the camp. Joshua wants to stop them, but Moses answers with a wish that points far ahead: if only all the Lord's people were prophets.",
+  "exercises": [
+    {
+      "id": "db-42-01-e21",
+      "type": "true_false",
+      "statement": "Moses was glad that others too received the Spirit.",
+      "answer": true,
+      "explain": "He did not guard his own place jealously."
+    },
+    {
+      "id": "db-42-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What were the names of the two in the camp?",
+      "options": [
+        "Eldad and Medad",
+        "Nadab and Abihu",
+        "Caleb and Nun",
+        "Aaron and Hur"
+      ],
+      "answer": 0,
+      "explain": "They had not come to the tent, and still the Spirit found them."
+    },
+    {
+      "id": "db-42-01-e23",
+      "type": "fill_gap",
+      "text": "Are you ___ for my sake? asked Moses.",
+      "options": [
+        "sad",
+        "hungry",
+        "jealous"
+      ],
+      "answer": 2,
+      "explain": "True leaders rejoice when others grow."
+    },
+    {
+      "id": "db-42-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Carries too much alone"
+        },
+        {
+          "left": "The seventy",
+          "right": "Help to carry the people"
+        },
+        {
+          "left": "Joshua",
+          "right": "Wants to stop the two"
+        },
+        {
+          "left": "The Spirit",
+          "right": "Is not bound to the tent"
+        }
+      ],
+      "explain": "In this passage the Spirit comes on some. The wish of Moses reaches further."
+    },
+    {
+      "id": "db-42-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses is to gather seventy elders",
+        "The Spirit rests on them",
+        "Two prophesy in the camp",
+        "Moses rejoices"
+      ],
+      "explain": "Centuries later the prophet Joel will hear God's answer to this wish."
+    }
+  ],
+  "reflection": "Can you be glad when God uses someone else?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

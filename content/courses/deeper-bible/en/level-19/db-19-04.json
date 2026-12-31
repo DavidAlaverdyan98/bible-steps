@@ -1,0 +1,93 @@
+{
+  "id": "db-19-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 19,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Two lost sons",
+  "passageLabel": "The parable of the father and his sons in Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 15,
+    "verses": "11-32"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus tells this parable to people who complain that he eats with sinners. The younger son is lost far from home, and the elder is lost at home, because he works like a servant and does not know his father's heart. The father goes out to both of them.",
+  "exercises": [
+    {
+      "id": "db-19-04-e21",
+      "type": "true_false",
+      "statement": "The father went out to the elder son too.",
+      "answer": true,
+      "explain": "He did not want only one of them at the table."
+    },
+    {
+      "id": "db-19-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the younger son plan to say, but the father did not let him finish?",
+      "options": [
+        "Give me more money",
+        "Make me one of your hired workers",
+        "Punish my brother",
+        "Let me go again"
+      ],
+      "answer": 1,
+      "explain": "The father has already called for the robe and the ring."
+    },
+    {
+      "id": "db-19-04-e23",
+      "type": "fill_gap",
+      "text": "This son of mine was dead and is ___ again.",
+      "options": [
+        "rich",
+        "alive",
+        "angry"
+      ],
+      "answer": 1,
+      "explain": "With these words the father explains the feast."
+    },
+    {
+      "id": "db-19-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The far country",
+          "right": "Life without the father"
+        },
+        {
+          "left": "The robe and the ring",
+          "right": "He is a son again"
+        },
+        {
+          "left": "The elder brother",
+          "right": "Refuses to join the feast"
+        },
+        {
+          "left": "The open ending",
+          "right": "The listener has to answer"
+        }
+      ],
+      "explain": "We never learn whether the elder brother went in."
+    },
+    {
+      "id": "db-19-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The younger son leaves",
+        "He comes to himself",
+        "The father runs to meet him",
+        "The elder brother is angry"
+      ],
+      "explain": "Nathan's story ended with you are the man. This one asks: which son are you?"
+    }
+  ],
+  "reflection": "In which of the two sons do you recognise yourself today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

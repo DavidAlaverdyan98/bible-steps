@@ -1,0 +1,93 @@
+{
+  "id": "sb-34-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 34,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Nineveh changes",
+  "passageLabel": "Jonah preaches in Nineveh",
+  "passageRef": {
+    "book": "JON",
+    "chapter": 3,
+    "verses": "1-10"
+  },
+  "estMinutes": 3,
+  "summary": "God sends Jonah a second time, and now he goes. He tells the people that in forty days their city will be destroyed. Everyone from the king down turns away from evil, and God has mercy on them.",
+  "exercises": [
+    {
+      "id": "sb-34-03-e21",
+      "type": "true_false",
+      "statement": "Only the poor people of the city listened to Jonah.",
+      "answer": false,
+      "explain": "Even the king left his throne and sat in ashes."
+    },
+    {
+      "id": "sb-34-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the king order?",
+      "options": [
+        "To fast and stop doing evil",
+        "To catch Jonah",
+        "To build a wall",
+        "To leave the city"
+      ],
+      "answer": 0,
+      "explain": "He hoped that God might be merciful."
+    },
+    {
+      "id": "sb-34-03-e23",
+      "type": "fill_gap",
+      "text": "Nineveh was so large that it took ___ days to walk through it.",
+      "options": [
+        "twenty",
+        "ten",
+        "three"
+      ],
+      "answer": 2,
+      "explain": "Jonah had only just begun when people believed his message."
+    },
+    {
+      "id": "sb-34-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jonah",
+          "right": "Obeyed the second time"
+        },
+        {
+          "left": "The king",
+          "right": "Put on sackcloth"
+        },
+        {
+          "left": "The people",
+          "right": "Turned from evil"
+        },
+        {
+          "left": "God",
+          "right": "Had mercy on the city"
+        }
+      ],
+      "explain": "God gave a second chance to Jonah and also to Nineveh."
+    },
+    {
+      "id": "sb-34-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God calls Jonah again",
+        "Jonah warns the city",
+        "The people fast",
+        "God spares the city"
+      ],
+      "explain": "The warning was meant to save and not to destroy."
+    }
+  ],
+  "reflection": "Where do you need a second chance?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

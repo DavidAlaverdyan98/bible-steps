@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { toLang } from '@/domain/languages.ts';
 import { formatNumber } from '@/i18n/format';
 import { Hero, type HeroMood } from '@/ui/hero/Hero';
 import { Pressable3D } from '@/ui/Pressable3D';
@@ -18,6 +19,8 @@ export type LampState = 'done' | 'current' | 'unlocked' | 'locked';
 export type RoadLampProps = {
   state: LampState;
   title: string;
+  /** The lesson's level (1 when left out), so its tree keeps its place. */
+  level?: number;
   number: number;
   last: boolean;
   width: number;
@@ -30,9 +33,24 @@ export type RoadLampProps = {
   onPress: () => void;
 };
 
+/**
+ * Where a lamp sits in its row, centred on its stop: the current lamp is the bigger hero, and its
+ * tap area grows with it. Its start button takes the free side of the row, a little away from it.
+ */
+export function lampPlace(stopX: number, width: number, current: boolean) {
+  const lampWidth = current ? sizes.hero.roadCurrent : roadSizes.lamp;
+  const left = stopX - lampWidth / 2;
+  const actionSpace =
+    stopX >= width / 2
+      ? { right: width - left + spacing.xs, left: spacing.xs }
+      : { left: left + lampWidth + spacing.xs, right: spacing.xs };
+  return { left, lampWidth, actionSpace };
+}
+
 export function RoadLamp({
   state,
   title,
+  level = 1,
   number,
   last,
   width,
@@ -50,17 +68,14 @@ export function RoadLamp({
   const done = state === 'done';
   const disabled = state === 'locked';
   const label = t(`path.${state}`, { number, title });
-  const left = stop.x - roadSizes.lamp / 2;
-  const actionSpace =
-    stop.x >= width / 2
-      ? { right: width - left + spacing.xs, left: spacing.xs }
-      : { left: left + roadSizes.lamp + spacing.xs, right: spacing.xs };
+  const { left, lampWidth, actionSpace } = lampPlace(stop.x, width, current);
   return (
     <View style={[styles.row, { height, width, backgroundColor: c.sky }]}>
       <RoadSegment
         width={width}
         height={height}
         stop={stop}
+        level={level}
         number={number}
         last={last}
         behind={behind}
@@ -73,10 +88,14 @@ export function RoadLamp({
         disabled={disabled}
         accessibilityState={{ disabled }}
         onPress={onPress}
-        style={({ pressed }) => [styles.target, { left }, pressed && styles.pressed]}
+        style={({ pressed }) => [
+          styles.target,
+          { left, width: lampWidth },
+          pressed && styles.pressed,
+        ]}
       >
         {current ? (
-          <Hero mood={mood} size="road" roadMotion={visible ? 'flame' : 'still'} />
+          <Hero mood={mood} size="roadCurrent" roadMotion={visible ? 'flame' : 'still'} />
         ) : (
           <ClayLamp lit={done} />
         )}
@@ -88,12 +107,12 @@ export function RoadLamp({
             style={[styles.number, { backgroundColor: c.sky }]}
           >
             {state === 'unlocked' && <Ionicons name="play" size={spacing.m} color={c.gold} />}
-            {formatNumber(number, i18n.language === 'hy' ? 'hy' : 'en')}
+            {formatNumber(number, toLang(i18n.language))}
           </Text>
         )}
       </Pressable>
       {current && (
-        <View style={[styles.action, actionSpace]}>
+        <View style={[styles.action, actionSpace]} testID="road-start">
           <Pressable3D
             accessibilityRole="button"
             accessibilityLabel={t('path.start', { number })}
@@ -117,7 +136,6 @@ const styles = StyleSheet.create({
   row: { justifyContent: 'center', overflow: 'hidden' },
   target: {
     position: 'absolute',
-    width: roadSizes.lamp,
     minHeight: roadSizes.lamp,
     alignItems: 'center',
     justifyContent: 'center',

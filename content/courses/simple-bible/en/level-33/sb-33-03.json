@@ -1,0 +1,93 @@
+{
+  "id": "sb-33-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 33,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Seven times in the river",
+  "passageLabel": "Naaman is healed in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 5,
+    "verses": "1-15"
+  },
+  "estMinutes": 3,
+  "summary": "Naaman is a great commander, but he has a skin disease. A captive Israelite girl says that the prophet in Israel can help him. Elisha tells him to wash seven times in the Jordan, and after some anger Naaman does it and is healed.",
+  "exercises": [
+    {
+      "id": "sb-33-03-e21",
+      "type": "true_false",
+      "statement": "Naaman was glad about the simple advice at once.",
+      "answer": false,
+      "explain": "He was angry, for he had expected something more impressive."
+    },
+    {
+      "id": "sb-33-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Who first told of the prophet in Israel?",
+      "options": [
+        "The king",
+        "A merchant",
+        "A captive servant girl",
+        "A soldier"
+      ],
+      "answer": 2,
+      "explain": "She wished good for the man in whose house she served."
+    },
+    {
+      "id": "sb-33-03-e23",
+      "type": "fill_gap",
+      "text": "Naaman's ___ talked him into trying the simple advice.",
+      "options": [
+        "sons",
+        "brothers",
+        "servants"
+      ],
+      "answer": 2,
+      "explain": "They said that he would surely have done something difficult."
+    },
+    {
+      "id": "sb-33-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Naaman",
+          "right": "A commander from Syria"
+        },
+        {
+          "left": "The girl",
+          "right": "Knew of God's prophet"
+        },
+        {
+          "left": "Elisha",
+          "right": "Sent a messenger to the door"
+        },
+        {
+          "left": "The Jordan",
+          "right": "Where Naaman washed"
+        }
+      ],
+      "explain": "Several people without power led a powerful man to healing."
+    },
+    {
+      "id": "sb-33-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The girl speaks of the prophet",
+        "Naaman travels to Israel",
+        "He is angry at the advice",
+        "He washes and is healed"
+      ],
+      "explain": "Naaman came back and said that there is no God except in Israel."
+    }
+  ],
+  "reflection": "What simple advice is hard for you to accept?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

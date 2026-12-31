@@ -14,7 +14,7 @@ import { MilestoneStone } from './PathStone';
 import { PopIn } from './PopIn';
 import { Sheet } from './Sheet';
 import { StreakChip } from './StreakChip';
-import { roadSizes } from './tokens';
+import { roadSizes, sizes } from './tokens';
 
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
@@ -45,7 +45,7 @@ it('D37: reduced motion keeps the current lamp readable and pressable at full si
     />,
   );
   const lamp = screen.getByRole('button', { name: 'Lesson 1, Next, current lesson' });
-  expect(lamp).toHaveStyle({ width: roadSizes.lamp, minHeight: roadSizes.lamp });
+  expect(lamp).toHaveStyle({ width: sizes.hero.roadCurrent, minHeight: roadSizes.lamp });
   await userEvent.press(lamp);
   expect(onPress).toHaveBeenCalledTimes(1);
 });

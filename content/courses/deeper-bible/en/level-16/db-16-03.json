@@ -1,0 +1,93 @@
+{
+  "id": "db-16-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 16,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Like a tree by the water",
+  "passageLabel": "The first psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 1,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "The book of Psalms opens with a picture of two lives. The one who delights in God's teaching is like a tree planted by streams of water, bearing fruit in its season. The wicked are like chaff blown away by the wind, because they have no roots.",
+  "exercises": [
+    {
+      "id": "db-16-03-e21",
+      "type": "true_false",
+      "statement": "The psalm promises that the tree bears fruit at every moment.",
+      "answer": false,
+      "explain": "It bears fruit in its season, so there are also times of quiet growth."
+    },
+    {
+      "id": "db-16-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the happy person do day and night?",
+      "options": [
+        "Works without rest",
+        "Meditates on God's teaching",
+        "Counts money",
+        "Argues with mockers"
+      ],
+      "answer": 1,
+      "explain": "The Hebrew word suggests reading in a low voice, over and over."
+    },
+    {
+      "id": "db-16-03-e23",
+      "type": "fill_gap",
+      "text": "They are like chaff that the ___ blows away.",
+      "options": [
+        "water",
+        "wind",
+        "king"
+      ],
+      "answer": 1,
+      "explain": "What has no roots has no weight."
+    },
+    {
+      "id": "db-16-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The tree",
+          "right": "A rooted life"
+        },
+        {
+          "left": "The streams of water",
+          "right": "God's teaching"
+        },
+        {
+          "left": "The fruit",
+          "right": "What grows with time"
+        },
+        {
+          "left": "The chaff",
+          "right": "A life without weight"
+        }
+      ],
+      "explain": "The tree does not make its own water. It stands where water flows."
+    },
+    {
+      "id": "db-16-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "The happy person avoids the way of the wicked",
+        "They delight in God's teaching",
+        "They are like a tree by the water",
+        "The wicked are like chaff"
+      ],
+      "explain": "The choice of Moses and Joshua becomes a picture here."
+    }
+  ],
+  "reflection": "Where are your roots, and what flows there?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

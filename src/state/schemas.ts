@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
 import { GOAL_OPTIONS } from '@/domain/config.ts';
+import { LANGUAGES } from '@/domain/languages.ts';
 import { parseLocalDate, type LocalDate } from '@/domain/time.ts';
 import type { ReviewDelta, ReviewItem, ReviewQueue } from '@/domain/review.ts';
 import type { SessionResult } from '@/domain/types.ts';
 
 /* What a saved store may contain. Saved data is checked with these when the app starts (D43). */
 
-const LANGS = ['hy', 'en'] as const;
 
 export const LocalDateSchema = z.custom<LocalDate>(
   (v) => typeof v === 'string' && parseLocalDate(v) !== null,
@@ -19,7 +19,7 @@ export const SessionResultSchema: z.ZodType<SessionResult> = z.object({
   kind: z.enum(['lesson', 'practice']),
   courseId: z.string().min(1),
   lessonId: z.string().min(1).nullable(),
-  lang: z.enum(LANGS),
+  lang: z.enum(LANGUAGES),
   startedAt: z.iso.datetime(),
   finishedAt: z.iso.datetime(),
   timeZone: z.string().min(1),
@@ -36,7 +36,7 @@ export const SessionResultSchema: z.ZodType<SessionResult> = z.object({
 });
 
 export const SettingsDataSchema = z.object({
-  uiLanguage: z.enum(LANGS).nullable(),
+  uiLanguage: z.enum(LANGUAGES).nullable(),
   dailyGoal: z.literal(GOAL_OPTIONS),
   goalHistory: z.array(z.object({ from: LocalDateSchema, minutes: z.literal(GOAL_OPTIONS) })),
   onboardingDone: z.boolean(),

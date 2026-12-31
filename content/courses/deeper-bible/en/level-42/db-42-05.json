@@ -1,0 +1,93 @@
+{
+  "id": "db-42-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 42,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The fruit of the Spirit",
+  "passageLabel": "Paul on life in the Spirit in Galatians",
+  "passageRef": {
+    "book": "GAL",
+    "chapter": 5,
+    "verses": "16-25"
+  },
+  "estMinutes": 4,
+  "summary": "Paul describes a struggle that every Christian knows: the old self pulls one way and the Spirit another. He speaks of works of the flesh, in the plural, but of the fruit of the Spirit, in the singular. It grows as one whole: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control.",
+  "exercises": [
+    {
+      "id": "db-42-05-e21",
+      "type": "true_false",
+      "statement": "Paul says fruit of the Spirit and not fruits.",
+      "answer": true,
+      "explain": "The nine belong together, like grapes on one cluster."
+    },
+    {
+      "id": "db-42-05-e22",
+      "type": "multiple_choice",
+      "prompt": "With what does Paul's list of the fruit begin?",
+      "options": [
+        "Knowledge",
+        "Success",
+        "Love",
+        "Courage"
+      ],
+      "answer": 2,
+      "explain": "Everything that follows can be read as love in different situations."
+    },
+    {
+      "id": "db-42-05-e23",
+      "type": "fill_gap",
+      "text": "If we live by the Spirit, let us also ___ by the Spirit.",
+      "options": [
+        "sleep",
+        "walk",
+        "trade"
+      ],
+      "answer": 1,
+      "explain": "Paul thinks of steps, one after another, in the same rhythm."
+    },
+    {
+      "id": "db-42-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Patience",
+          "right": "Love that can wait"
+        },
+        {
+          "left": "Gentleness",
+          "right": "Love that does not hurt"
+        },
+        {
+          "left": "Faithfulness",
+          "right": "Love that stays"
+        },
+        {
+          "left": "Self-control",
+          "right": "Love that can say no"
+        }
+      ],
+      "explain": "A tree does not strain to bear fruit. It needs good roots and time."
+    },
+    {
+      "id": "db-42-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the Spirit through this level.",
+      "items": [
+        "The Spirit rests on seventy elders",
+        "Joel promises the Spirit for all",
+        "The Spirit comes at Pentecost",
+        "The fruit of the Spirit grows"
+      ],
+      "explain": "The loudest sign of the Spirit is not wind or fire but a changed life."
+    }
+  ],
+  "reflection": "Which part of this fruit would the people around you like to see more of in you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

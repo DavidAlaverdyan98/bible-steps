@@ -1,0 +1,93 @@
+{
+  "id": "sb-14-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 14,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Bread from heaven",
+  "passageLabel": "The manna in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 16,
+    "verses": "1-21"
+  },
+  "estMinutes": 3,
+  "summary": "In the desert the people are hungry and wish they were back in Egypt. God sends them bread from heaven every morning, and they call it manna. They gather enough for one day at a time, and twice as much before the day of rest.",
+  "exercises": [
+    {
+      "id": "sb-14-01-e21",
+      "type": "true_false",
+      "statement": "The manna kept fresh for a week if people stored it.",
+      "answer": false,
+      "explain": "When some kept it until morning, it went bad. They had to trust God for each new day."
+    },
+    {
+      "id": "sb-14-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the people ask when they first saw it?",
+      "options": [
+        "Who paid for it?",
+        "What is it?",
+        "Is it snow?",
+        "Where is the meat?"
+      ],
+      "answer": 1,
+      "explain": "The name manna sounds like this question in their language."
+    },
+    {
+      "id": "sb-14-01-e23",
+      "type": "fill_gap",
+      "text": "On the ___ day they gathered twice as much.",
+      "options": [
+        "sixth",
+        "third",
+        "first"
+      ],
+      "answer": 0,
+      "explain": "The seventh day was for rest, and on that day no manna fell."
+    },
+    {
+      "id": "sb-14-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Morning",
+          "right": "Bread on the ground"
+        },
+        {
+          "left": "Evening",
+          "right": "Quails came"
+        },
+        {
+          "left": "The sixth day",
+          "right": "A double portion"
+        },
+        {
+          "left": "The seventh day",
+          "right": "Rest"
+        }
+      ],
+      "explain": "God cared for their food and also for their rest."
+    },
+    {
+      "id": "sb-14-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people complain",
+        "God promises bread",
+        "Manna covers the ground",
+        "Each family gathers what it needs"
+      ],
+      "explain": "God answered complaints with care."
+    }
+  ],
+  "reflection": "What do you need for today, not for the whole year?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-8-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 8,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Before Abraham was",
+  "passageLabel": "A dispute with Jesus in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 8,
+    "verses": "48-59"
+  },
+  "estMinutes": 4,
+  "summary": "In a sharp dispute Jesus says that whoever keeps his word will never see death. His opponents ask if he is greater than Abraham. Jesus answers: before Abraham was, I am; they understand how great this claim is and pick up stones.",
+  "exercises": [
+    {
+      "id": "db-8-04-e21",
+      "type": "true_false",
+      "statement": "Jesus says I am and not I was.",
+      "answer": true,
+      "explain": "His words recall the name that God told Moses at the bush."
+    },
+    {
+      "id": "db-8-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say about Abraham?",
+      "options": [
+        "He rejoiced to see my day",
+        "He knew nothing",
+        "He was only a legend",
+        "He was mistaken"
+      ],
+      "answer": 0,
+      "explain": "Jesus sees himself as the goal of the promise to Abraham."
+    },
+    {
+      "id": "db-8-04-e23",
+      "type": "fill_gap",
+      "text": "Before Abraham was, I ___.",
+      "options": [
+        "am",
+        "knew",
+        "came"
+      ],
+      "answer": 0,
+      "explain": "Two short words carry the weight of the whole passage."
+    },
+    {
+      "id": "db-8-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abraham",
+          "right": "Rejoiced to see Jesus' day"
+        },
+        {
+          "left": "The opponents",
+          "right": "Asked: who do you think you are?"
+        },
+        {
+          "left": "The stones",
+          "right": "Their answer to his claim"
+        },
+        {
+          "left": "The Father",
+          "right": "Gives honour to the Son"
+        }
+      ],
+      "explain": "For John this is one of the clearest words about who Jesus is."
+    },
+    {
+      "id": "db-8-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They insult Jesus",
+        "He speaks of life without death",
+        "He says I am",
+        "They pick up stones"
+      ],
+      "explain": "The name from the burning bush is heard now in the temple."
+    }
+  ],
+  "reflection": "Who is Jesus for you when you hear these words?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

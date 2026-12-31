@@ -1,0 +1,93 @@
+{
+  "id": "db-31-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 31,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Small, hidden and precious",
+  "passageLabel": "Parables of the kingdom in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 13,
+    "verses": "31-46"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus does not define the kingdom, he tells pictures. It is like a mustard seed and like yeast: small, hidden, and yet it changes everything. It is like a treasure in a field and a fine pearl, and whoever finds it sells everything with joy.",
+  "exercises": [
+    {
+      "id": "db-31-04-e21",
+      "type": "true_false",
+      "statement": "The man who found the treasure sold everything with joy.",
+      "answer": true,
+      "explain": "He gave up much because he had found something greater."
+    },
+    {
+      "id": "db-31-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What do the mustard seed and the yeast have in common?",
+      "options": [
+        "A golden colour",
+        "A high price",
+        "A small beginning and a great effect",
+        "A sweet taste"
+      ],
+      "answer": 2,
+      "explain": "Do not judge God's kingdom by its beginning."
+    },
+    {
+      "id": "db-31-04-e23",
+      "type": "fill_gap",
+      "text": "In his ___ he goes and sells all that he has.",
+      "options": [
+        "joy",
+        "anger",
+        "fear"
+      ],
+      "answer": 0,
+      "explain": "Joy is the reason, and the sacrifice follows by itself."
+    },
+    {
+      "id": "db-31-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The mustard seed",
+          "right": "Grows into a large plant"
+        },
+        {
+          "left": "The yeast",
+          "right": "Works in secret"
+        },
+        {
+          "left": "The treasure",
+          "right": "Found by surprise"
+        },
+        {
+          "left": "The pearl",
+          "right": "Found after a long search"
+        }
+      ],
+      "explain": "One person stumbles over the kingdom, and another looks for it for years."
+    },
+    {
+      "id": "db-31-04-e25",
+      "type": "order_events",
+      "prompt": "Put the pictures in the order Jesus tells them.",
+      "items": [
+        "The mustard seed",
+        "The yeast",
+        "The treasure in the field",
+        "The pearl"
+      ],
+      "explain": "In Daniel a stone became a mountain. Here a seed becomes a tree."
+    }
+  ],
+  "reflection": "Did you find faith like the treasure or like the pearl?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

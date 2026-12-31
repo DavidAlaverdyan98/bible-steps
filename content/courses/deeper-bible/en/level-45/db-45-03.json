@@ -1,0 +1,93 @@
+{
+  "id": "db-45-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 45,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "No heavier burden",
+  "passageLabel": "The council in Jerusalem",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 15,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "The young church faces its hardest question: do people from other nations have to become Jews first in order to belong to Jesus? There is much discussion, and Peter, Paul and Barnabas tell what God has done. James finds the answer in the prophets, and they decide not to make it hard for those who turn to God.",
+  "exercises": [
+    {
+      "id": "db-45-03-e21",
+      "type": "true_false",
+      "statement": "The first Christians always agreed about everything at once.",
+      "answer": false,
+      "explain": "There was a sharp dispute. They came together, listened and searched the Scriptures."
+    },
+    {
+      "id": "db-45-03-e22",
+      "type": "multiple_choice",
+      "prompt": "How are Jews and other nations saved, according to Peter?",
+      "options": [
+        "Through ancestry",
+        "Through the grace of the Lord Jesus",
+        "Through silence",
+        "Through long journeys"
+      ],
+      "answer": 1,
+      "explain": "Peter says it even the other way round: we are saved in the same way as they."
+    },
+    {
+      "id": "db-45-03-e23",
+      "type": "fill_gap",
+      "text": "We should not make it ___ for the nations who turn to God.",
+      "options": [
+        "difficult",
+        "public",
+        "cheap"
+      ],
+      "answer": 0,
+      "explain": "James is thinking of doors that should stay open."
+    },
+    {
+      "id": "db-45-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter",
+          "right": "Tells of the house of Cornelius"
+        },
+        {
+          "left": "Paul and Barnabas",
+          "right": "Tell of signs among the nations"
+        },
+        {
+          "left": "James",
+          "right": "Quotes the prophets"
+        },
+        {
+          "left": "The decision",
+          "right": "No heavy yoke"
+        }
+      ],
+      "explain": "They asked for only a few things, so that all could eat at one table."
+    },
+    {
+      "id": "db-45-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A dispute arises",
+        "The apostles come together",
+        "Peter, Paul and Barnabas speak",
+        "James makes a proposal"
+      ],
+      "explain": "The vision of Isaiah takes shape in a meeting with long speeches."
+    }
+  ],
+  "reflection": "What do we sometimes make unnecessarily hard for people who are looking for God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -18,13 +18,14 @@ import {
 import type { LocalDate } from '@/domain/time.ts';
 import { lessonStates, type LessonState } from '@/domain/unlock.ts';
 import type { Lang, SessionResult } from '@/domain/types.ts';
+import { toLang } from '@/domain/languages.ts';
 import { useToday } from '@/lib/clock';
 import { log } from '@/lib/log';
 
 import { useAccount } from './account';
 import { usePacks } from './packs';
 import { useProgress } from './progress';
-import { useServer } from './server';
+import { useServer, type SyncProblem, type SyncStatus } from './server';
 import { useSettings } from './settings';
 
 /* What Home shows, computed from saved results with the src/domain rules (D31). Each hook reads
@@ -120,7 +121,7 @@ export function useStreak(): StreakState {
 /** The language lessons are shown in: the app's language (R1). */
 export function useContentLanguage(): Lang {
   const { i18n } = useTranslation();
-  return i18n.language === 'hy' ? 'hy' : 'en';
+  return toLang(i18n.language);
 }
 
 export type LessonWithState = { entry: LessonEntry; state: LessonState };
@@ -195,15 +196,38 @@ export function useNotCounted(clientResultId: string): readonly string[] {
 }
 
 /** D61: what Complete says about a result; null when not signed in or the result is gone. */
-export type SaveState = 'saved' | 'saving' | 'later' | null;
+export type SaveState = 'saved' | 'saving' | 'later' | 'retry' | 'onPhone' | null;
+
+/**
+ * D61, D100: S09's quiet note for one result, saying only what is true. "Will save when you're
+ * online" only when the last sync failed because the phone has no network.
+ */
+export function saveStateOf(
+  sync: SessionResult['sync'] | undefined,
+  status: SyncStatus,
+  problem: SyncProblem | null,
+): SaveState {
+  if (sync === undefined) return null;
+  if (sync === 'accepted' || sync === 'progress_only') return 'saved';
+  if (status === 'syncing' || problem === null) return 'saving';
+  switch (problem) {
+    case 'offline':
+      return 'later';
+    case 'unreachable':
+    case 'server':
+      return 'retry';
+    case 'refused':
+    case 'signed_out':
+      return 'onPhone';
+  }
+}
 
 export function useSaveState(clientResultId: string): SaveState {
   const syncing = useSyncing();
   const sync = useProgress((s) => s.results.find((r) => r.clientResultId === clientResultId)?.sync);
   const status = useServer((s) => s.status);
-  if (!syncing || sync === undefined) return null;
-  if (sync === 'accepted' || sync === 'progress_only') return 'saved';
-  return status === 'syncing' ? 'saving' : 'later';
+  const problem = useServer((s) => s.problem);
+  return syncing ? saveStateOf(sync, status, problem) : null;
 }
 
 /** S10, D61: Me's sync status; null when not signed in. */

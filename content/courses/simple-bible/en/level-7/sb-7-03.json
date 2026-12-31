@@ -1,0 +1,93 @@
+{
+  "id": "sb-7-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 7,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A stairway to heaven",
+  "passageLabel": "Jacob's dream at Bethel in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 28,
+    "verses": "10-22"
+  },
+  "estMinutes": 3,
+  "summary": "Jacob runs away from Esau's anger and sleeps outside with a stone under his head. In a dream he sees a stairway between earth and heaven, with angels going up and down. God promises to be with him and to bring him back.",
+  "exercises": [
+    {
+      "id": "sb-7-03-e21",
+      "type": "true_false",
+      "statement": "God told Jacob that he was now alone because of his lie.",
+      "answer": false,
+      "explain": "Jacob had done wrong, yet God promised to be with him wherever he went."
+    },
+    {
+      "id": "sb-7-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jacob say when he woke up?",
+      "options": [
+        "I want to go home",
+        "The Lord is in this place, and I did not know it",
+        "I am hungry",
+        "It was only a dream"
+      ],
+      "answer": 1,
+      "explain": "An ordinary place on the road became a meeting place with God."
+    },
+    {
+      "id": "sb-7-03-e23",
+      "type": "fill_gap",
+      "text": "Jacob called the place Bethel, which means \"___ of God\".",
+      "options": [
+        "garden",
+        "house",
+        "mountain"
+      ],
+      "answer": 1,
+      "explain": "He set up the stone as a sign and poured oil on it."
+    },
+    {
+      "id": "sb-7-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The stone",
+          "right": "Was Jacob's pillow"
+        },
+        {
+          "left": "The stairway",
+          "right": "Joined earth and heaven"
+        },
+        {
+          "left": "The angels",
+          "right": "Went up and down"
+        },
+        {
+          "left": "God's promise",
+          "right": "I am with you"
+        }
+      ],
+      "explain": "Jacob was far from home but not far from God."
+    },
+    {
+      "id": "sb-7-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob stops for the night",
+        "He dreams of a stairway",
+        "God speaks to him",
+        "He sets up the stone"
+      ],
+      "explain": "God spoke first, and then Jacob answered with a promise of his own."
+    }
+  ],
+  "reflection": "Where have you noticed God in an unexpected place?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

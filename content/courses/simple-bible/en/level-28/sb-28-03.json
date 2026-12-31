@@ -1,0 +1,93 @@
+{
+  "id": "sb-28-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 28,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A clean heart",
+  "passageLabel": "David's prayer of repentance in the Psalms",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 51,
+    "verses": "1-17"
+  },
+  "estMinutes": 3,
+  "summary": "After Nathan's visit David prays. He does not make excuses but asks God for mercy, because God's love is great. He asks for a clean heart and a new spirit, and he knows that God does not turn away a broken heart.",
+  "exercises": [
+    {
+      "id": "sb-28-03-e21",
+      "type": "true_false",
+      "statement": "David blamed other people in this prayer.",
+      "answer": false,
+      "explain": "He spoke of his own sin and his own guilt."
+    },
+    {
+      "id": "sb-28-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did David ask God to create in him?",
+      "options": [
+        "A clean heart",
+        "A strong army",
+        "A long life",
+        "A loud voice"
+      ],
+      "answer": 0,
+      "explain": "Only God can make the inside of a person new."
+    },
+    {
+      "id": "sb-28-03-e23",
+      "type": "fill_gap",
+      "text": "David asked God to give him back the ___ of being saved.",
+      "options": [
+        "price",
+        "song",
+        "joy"
+      ],
+      "answer": 2,
+      "explain": "Hidden wrong had taken his joy away."
+    },
+    {
+      "id": "sb-28-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Wash me",
+          "right": "Take away my guilt"
+        },
+        {
+          "left": "Whiter than snow",
+          "right": "Completely clean"
+        },
+        {
+          "left": "A broken heart",
+          "right": "Is precious to God"
+        },
+        {
+          "left": "An open mouth",
+          "right": "Will praise God"
+        }
+      ],
+      "explain": "David uses everyday pictures to speak about forgiveness."
+    },
+    {
+      "id": "sb-28-03-e25",
+      "type": "order_events",
+      "prompt": "Put the steps of the prayer in order.",
+      "items": [
+        "David asks for mercy",
+        "He admits his sin",
+        "He asks for a clean heart",
+        "He promises to teach others"
+      ],
+      "explain": "Someone who has been forgiven can help others to come back."
+    }
+  ],
+  "reflection": "Which words from this prayer could be your own?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

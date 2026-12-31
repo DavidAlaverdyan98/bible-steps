@@ -1,0 +1,93 @@
+{
+  "id": "sb-11-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 11,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Escape to Egypt",
+  "passageLabel": "Joseph takes the family to Egypt, in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 2,
+    "verses": "13-23"
+  },
+  "estMinutes": 3,
+  "summary": "An angel tells Joseph in a dream that Herod wants to kill the child. That same night Joseph takes Mary and Jesus to Egypt. After Herod's death they come back and settle in Nazareth.",
+  "exercises": [
+    {
+      "id": "sb-11-05-e21",
+      "type": "true_false",
+      "statement": "Joseph waited a year before he left.",
+      "answer": false,
+      "explain": "He got up in the night and went at once."
+    },
+    {
+      "id": "sb-11-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Where did the family live after they came back?",
+      "options": [
+        "In Rome",
+        "In Babylon",
+        "In Nazareth",
+        "In Jericho"
+      ],
+      "answer": 2,
+      "explain": "Joseph was afraid of the new ruler in Judea, and so they went to Galilee."
+    },
+    {
+      "id": "sb-11-05-e23",
+      "type": "fill_gap",
+      "text": "Like Moses, Jesus was saved as a baby from a cruel ___.",
+      "options": [
+        "king",
+        "brother",
+        "priest"
+      ],
+      "answer": 0,
+      "explain": "Matthew helps us to hear the old story again in the life of Jesus."
+    },
+    {
+      "id": "sb-11-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joseph",
+          "right": "Obeyed quickly"
+        },
+        {
+          "left": "Herod",
+          "right": "Wanted to harm the child"
+        },
+        {
+          "left": "Egypt",
+          "right": "Became a safe place"
+        },
+        {
+          "left": "Nazareth",
+          "right": "The town where Jesus grew up"
+        }
+      ],
+      "explain": "Jesus' family knew what it is to flee and live in a foreign land."
+    },
+    {
+      "id": "sb-11-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The angel warns Joseph",
+        "The family flees at night",
+        "Herod dies",
+        "They settle in Nazareth"
+      ],
+      "explain": "God led Joseph through dreams, one step at a time."
+    }
+  ],
+  "reflection": "How could you help a family that had to leave its home?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

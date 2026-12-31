@@ -5,6 +5,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { FriendRequest, PersonAction } from '@/api/friendsApi';
 import { getCourses } from '@/content/loader';
 import type { Lang } from '@/domain/types.ts';
+import { toLang } from '@/domain/languages.ts';
 import { moments } from '@/lib/moments';
 import { Button } from '@/ui/Button';
 import { EmptyState } from '@/ui/EmptyState';
@@ -30,7 +31,7 @@ export type FriendsScreenProps = {
 /** Course titles in the app's language, for a friend's active course IDs (R35). */
 export function useCourseNames(): (ids: readonly string[]) => string[] {
   const { i18n } = useTranslation();
-  const lang: Lang = i18n.language === 'hy' ? 'hy' : 'en';
+  const lang: Lang = toLang(i18n.language);
   const courses = getCourses();
   const titles = new Map((courses.ok ? courses.value : []).map((c) => [c.id, c.title[lang]]));
   return (ids) => ids.flatMap((id) => titles.get(id) ?? []);

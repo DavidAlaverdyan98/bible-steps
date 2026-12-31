@@ -1,0 +1,93 @@
+{
+  "id": "sb-50-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 50,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "New heavens and a new earth",
+  "passageLabel": "God's promise in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 65,
+    "verses": "17-25"
+  },
+  "estMinutes": 3,
+  "summary": "God promises to create new heavens and a new earth. There will be no more weeping there, and people will build houses and enjoy the work of their hands. The wolf and the lamb will feed together.",
+  "exercises": [
+    {
+      "id": "sb-50-03-e21",
+      "type": "true_false",
+      "statement": "In the new Jerusalem others will take away what people have built.",
+      "answer": false,
+      "explain": "Those who build houses will live in them."
+    },
+    {
+      "id": "sb-50-03-e22",
+      "type": "multiple_choice",
+      "prompt": "Which animals feed together in this picture?",
+      "options": [
+        "The dog and the cat",
+        "The lion and the bear",
+        "The wolf and the lamb",
+        "The fox and the bird"
+      ],
+      "answer": 2,
+      "explain": "Peace will reach all of creation."
+    },
+    {
+      "id": "sb-50-03-e23",
+      "type": "fill_gap",
+      "text": "Before they call, I will ___.",
+      "options": [
+        "sleep",
+        "leave",
+        "answer"
+      ],
+      "answer": 2,
+      "explain": "God will be very close to his people."
+    },
+    {
+      "id": "sb-50-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Houses",
+          "right": "People will live in them"
+        },
+        {
+          "left": "Vineyards",
+          "right": "They will eat their fruit"
+        },
+        {
+          "left": "Weeping",
+          "right": "Will be heard no more"
+        },
+        {
+          "left": "The wolf",
+          "right": "Will feed with the lamb"
+        }
+      ],
+      "explain": "Everything that was broken since the garden is made whole here."
+    },
+    {
+      "id": "sb-50-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "God creates something new",
+        "Weeping comes to an end",
+        "People enjoy their work",
+        "The animals live in peace"
+      ],
+      "explain": "The hope of Isaiah continues in the last book of the Bible."
+    }
+  ],
+  "reflection": "What in our world do you most want to see made new?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-46-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 46,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Raised and seated with Christ",
+  "passageLabel": "Saved by grace in Ephesians",
+  "passageRef": {
+    "book": "EPH",
+    "chapter": 2,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Paul describes life without God in the darkest colours: you were dead. Then come the two words that change everything: but God. Rich in mercy, he made us alive with Christ, by grace and through faith, and he calls us his work, created for good works that he has prepared.",
+  "exercises": [
+    {
+      "id": "db-46-04-e21",
+      "type": "true_false",
+      "statement": "Good works belong to the new life, but they are not its price.",
+      "answer": true,
+      "explain": "Not by works, but for works: Paul distinguishes carefully."
+    },
+    {
+      "id": "db-46-04-e22",
+      "type": "multiple_choice",
+      "prompt": "How does Paul describe people before God acted?",
+      "options": [
+        "Asleep for a night",
+        "Nearly perfect",
+        "A little tired",
+        "Dead"
+      ],
+      "answer": 3,
+      "explain": "The dead cannot help themselves. This is why everything depends on God."
+    },
+    {
+      "id": "db-46-04-e23",
+      "type": "fill_gap",
+      "text": "By ___ you have been saved, through faith.",
+      "options": [
+        "grace",
+        "birth",
+        "effort"
+      ],
+      "answer": 0,
+      "explain": "Paul adds: it is the gift of God."
+    },
+    {
+      "id": "db-46-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "You were dead",
+          "right": "Life without God"
+        },
+        {
+          "left": "But God",
+          "right": "The turning point"
+        },
+        {
+          "left": "Not by works",
+          "right": "So that no one can boast"
+        },
+        {
+          "left": "We are his work",
+          "right": "Made for good"
+        }
+      ],
+      "explain": "The Greek word for his work is poiema, from which our word poem comes."
+    },
+    {
+      "id": "db-46-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "You were dead",
+        "But God is rich in mercy",
+        "He made us alive with Christ",
+        "We are created for good works"
+      ],
+      "explain": "Grace comes first, and the good that we do comes after it."
+    }
+  ],
+  "reflection": "What good work might God have prepared for you this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

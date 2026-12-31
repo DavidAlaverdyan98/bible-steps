@@ -2,17 +2,30 @@ import { getLocales } from 'expo-localization';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import { DEFAULT_LANG, isLang, LANGUAGES, type Lang } from '@/domain/languages.ts';
+
 import en from './locales/en.json';
 import hy from './locales/hy.json';
+import ru from './locales/ru.json';
 
-export const UI_LANGUAGES = ['hy', 'en'] as const;
-export type UiLanguage = (typeof UI_LANGUAGES)[number];
+/** D99: the app languages come from the one list in src/domain/languages.ts. */
+export const UI_LANGUAGES = LANGUAGES;
+export type UiLanguage = Lang;
 
-export const resources = { en: { translation: en }, hy: { translation: hy } } as const;
+/** One strings file per language: a language without its file is a type error. */
+const LOCALES: Record<Lang, typeof en> = { hy, en, ru };
 
-/** Before the user chooses (R1): Armenian if the phone's language is Armenian, else English. */
+export const resources = Object.fromEntries(
+  LANGUAGES.map((lang) => [lang, { translation: LOCALES[lang] }]),
+) as Record<Lang, { translation: typeof en }>;
+
+/**
+ * Before the user chooses (R1, D99): the first of the phone's languages that the app speaks, so a
+ * phone in Armenian or Russian suggests that language; otherwise English.
+ */
 export function pickInitialLanguage(locales: { languageCode: string | null }[]): UiLanguage {
-  return locales[0]?.languageCode === 'hy' ? 'hy' : 'en';
+  const code = locales.map((l) => l.languageCode?.toLowerCase()).find(isLang);
+  return code ?? DEFAULT_LANG;
 }
 
 /** The app's one i18next instance. */

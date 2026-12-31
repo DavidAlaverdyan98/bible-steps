@@ -1,0 +1,94 @@
+{
+  "id": "db-33-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 33,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "God with us",
+  "passageLabel": "Isaiah's sign for King Ahaz",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 7,
+    "verses": "10-17"
+  },
+  "estMinutes": 4,
+  "summary": "King Ahaz is afraid of his enemies and shakes like a tree in the wind. God offers him a sign, but Ahaz refuses with pious words, because he has already decided to trust in Assyria. Then God himself gives a sign: a child will be born and be called Immanuel, God with us.",
+  "exercises": [
+    {
+      "id": "db-33-01-e21",
+      "type": "true_false",
+      "statement": "Ahaz refused the sign because his trust in God was so great.",
+      "answer": false,
+      "explain": "His pious words covered up his lack of trust."
+    },
+    {
+      "id": "db-33-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the name Immanuel mean?",
+      "options": [
+        "Prince of light",
+        "God with us",
+        "God is far",
+        "Strong king"
+      ],
+      "answer": 1,
+      "explain": "In fear this name is the most important answer."
+    },
+    {
+      "id": "db-33-01-e23",
+      "type": "fill_gap",
+      "text": "The Lord himself will give you a ___.",
+      "options": [
+        "horse",
+        "sign",
+        "sword"
+      ],
+      "answer": 1,
+      "explain": "God does not withdraw when a king refuses."
+    },
+    {
+      "id": "db-33-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ahaz",
+          "right": "Is afraid and refuses the sign"
+        },
+        {
+          "left": "Isaiah",
+          "right": "Calls him to trust"
+        },
+        {
+          "left": "Immanuel",
+          "right": "God with us"
+        },
+        {
+          "left": "Assyria",
+          "right": "The false hope of the king"
+        }
+      ],
+      "explain": "The sign first spoke to that dangerous time, and Matthew hears it again at the birth of Jesus."
+    },
+    {
+      "id": "db-33-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God offers a sign",
+        "Ahaz refuses",
+        "Isaiah rebukes the house of David",
+        "The child Immanuel is announced"
+      ],
+      "explain": "Kings look for allies, and God gives a child."
+    }
+  ],
+  "reflection": "On what do you rely when you are afraid?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The Hebrew text speaks of a young woman, and the old Greek translation, which Matthew quotes, of a virgin. Interpreters discuss how the sign relates to Isaiah's own time."
+  }
+}

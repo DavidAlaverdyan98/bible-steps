@@ -6,89 +6,88 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Who is my neighbour?",
-  "passageLabel": "The parable of the Good Samaritan in the Gospel of Luke",
+  "title": "The Word was there",
+  "passageLabel": "The opening of the Gospel of John",
   "passageRef": {
-    "book": "LUK",
-    "chapter": 10,
-    "verses": "25-37"
+    "book": "JHN",
+    "chapter": 1,
+    "verses": "1-14"
   },
-  "estMinutes": 5,
-  "summary": "An expert in the law asks Jesus who counts as his neighbour, and Jesus answers with a story. A man is robbed and left hurt beside the road; a priest and a Levite pass by, but a Samaritan stops, cares for him and pays for his recovery.",
+  "estMinutes": 3,
+  "summary": "John begins his Gospel like Genesis, with the words \"in the beginning\". He says that the Word was with God, that the Word was God, and that everything was made through him. Then the Word became a man and lived among people: this is Jesus.",
   "exercises": [
     {
-      "id": "sb-1-04-e1",
-      "type": "multiple_choice",
-      "prompt": "Which question from an expert in the law led Jesus to tell this story?",
-      "options": [
-        "How should we pray?",
-        "Who is my neighbour?",
-        "Who is the greatest in heaven?",
-        "When will the end come?"
-      ],
-      "answer": 1,
-      "explain": "The expert knew he should love his neighbour as himself, but he wanted to know who counts as a neighbour. Jesus answered with this story."
-    },
-    {
-      "id": "sb-1-04-e2",
-      "type": "multiple_choice",
-      "prompt": "On which road was the man travelling when robbers attacked him?",
-      "options": [
-        "From Nazareth to Bethlehem",
-        "From Jerusalem down to Jericho",
-        "From Rome to Athens",
-        "From Egypt to Canaan"
-      ],
-      "answer": 1,
-      "explain": "The man was going down from Jerusalem to Jericho when robbers stripped him, beat him and left him half dead."
-    },
-    {
-      "id": "sb-1-04-e3",
+      "id": "sb-1-04-e21",
       "type": "true_false",
-      "statement": "The priest and the Levite both stopped to help the injured man.",
-      "answer": false,
-      "explain": "Both of them saw the man lying there, yet each kept his distance and walked on without helping."
+      "statement": "John says that everything was made through the Word.",
+      "answer": true,
+      "explain": "For John, Jesus did not begin in Bethlehem. He was there before the world was made."
     },
     {
-      "id": "sb-1-04-e4",
+      "id": "sb-1-04-e22",
       "type": "multiple_choice",
-      "prompt": "What did the Samaritan do when he saw the man?",
+      "prompt": "Who came to tell people about the light?",
       "options": [
-        "Gave him a coin and walked on",
-        "Went to find a priest",
-        "Bandaged his wounds and took him to an inn to be cared for",
-        "Took him to the temple"
+        "Peter",
+        "Noah",
+        "Moses",
+        "John the Baptist"
+      ],
+      "answer": 3,
+      "explain": "John the Baptist was not the light himself. He came to point to it."
+    },
+    {
+      "id": "sb-1-04-e23",
+      "type": "fill_gap",
+      "text": "The light shines in the ___, and the darkness has not overcome it.",
+      "options": [
+        "garden",
+        "morning",
+        "darkness"
       ],
       "answer": 2,
-      "explain": "The Samaritan felt deep compassion. He treated and bandaged the wounds, put the man on his own animal, took him to an inn and looked after him."
+      "explain": "As in Genesis, light comes where it was dark."
     },
     {
-      "id": "sb-1-04-e5",
-      "type": "true_false",
-      "statement": "The Samaritan promised the innkeeper he would pay any extra costs when he came back.",
-      "answer": true,
-      "explain": "He paid the innkeeper and promised to cover anything more on his way back."
+      "id": "sb-1-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Word",
+          "right": "Was with God in the beginning"
+        },
+        {
+          "left": "The light",
+          "right": "Shines in the darkness"
+        },
+        {
+          "left": "John the Baptist",
+          "right": "A witness to the light"
+        },
+        {
+          "left": "Those who receive him",
+          "right": "Become children of God"
+        }
+      ],
+      "explain": "John uses simple pictures to say who Jesus is."
     },
     {
-      "id": "sb-1-04-e6",
-      "type": "multiple_choice",
-      "prompt": "In the end, who did the expert say had been a neighbour to the injured man?",
-      "options": ["The priest", "The Levite", "The innkeeper", "The one who showed him mercy"],
-      "answer": 3,
-      "explain": "The expert answered that the neighbour was the one who showed mercy, and Jesus told him to go and do the same."
-    },
-    {
-      "id": "sb-1-04-e7",
-      "type": "true_false",
-      "statement": "Jesus' listeners would have expected a Samaritan to be the hero of the story.",
-      "answer": false,
-      "explain": "Jews and Samaritans usually kept apart and distrusted each other, so the listeners would not have expected a Samaritan to be the one who helped. That is part of what makes the story so striking."
+      "id": "sb-1-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Word is with God",
+        "The world is made through him",
+        "John the Baptist speaks about the light",
+        "The Word lives among people"
+      ],
+      "explain": "John goes from before creation to the life of Jesus."
     }
   ],
-  "reflection": "Who might be lying beside your road this week, and what would stopping for them look like?",
+  "reflection": "Where would you like more light in your life?",
   "meta": {
-    "author": "Draft by Claude, to be edited by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: the last exercise relies on historical background (relations between Jews and Samaritans), not on the passage itself."
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
   }
 }

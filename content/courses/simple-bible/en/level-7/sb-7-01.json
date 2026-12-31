@@ -1,0 +1,93 @@
+{
+  "id": "sb-7-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 7,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Twins: Esau and Jacob",
+  "passageLabel": "The birth of the twins and the birthright, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 25,
+    "verses": "19-34"
+  },
+  "estMinutes": 3,
+  "summary": "Isaac and Rebekah have twin sons. Esau loves hunting, and Jacob stays near the tents. One day hungry Esau sells Jacob his birthright for a bowl of stew.",
+  "exercises": [
+    {
+      "id": "sb-7-01-e21",
+      "type": "true_false",
+      "statement": "Jacob was the older twin.",
+      "answer": false,
+      "explain": "Esau was born first, and Jacob came out holding his brother's heel."
+    },
+    {
+      "id": "sb-7-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Esau receive for his birthright?",
+      "options": [
+        "Gold coins",
+        "Bread and lentil stew",
+        "A new bow",
+        "A flock of sheep"
+      ],
+      "answer": 1,
+      "explain": "He was hungry for a moment and gave away something that lasted."
+    },
+    {
+      "id": "sb-7-01-e23",
+      "type": "fill_gap",
+      "text": "Isaac loved Esau, but Rebekah loved ___.",
+      "options": [
+        "Joseph",
+        "Jacob",
+        "Lot"
+      ],
+      "answer": 1,
+      "explain": "Favourites in the family brought pain later."
+    },
+    {
+      "id": "sb-7-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Esau",
+          "right": "A hunter"
+        },
+        {
+          "left": "Jacob",
+          "right": "Stayed among the tents"
+        },
+        {
+          "left": "Isaac",
+          "right": "Prayed for his wife"
+        },
+        {
+          "left": "Rebekah",
+          "right": "Asked God about the twins"
+        }
+      ],
+      "explain": "The children came as an answer to Isaac's prayer."
+    },
+    {
+      "id": "sb-7-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaac prays for a child",
+        "The twins are born",
+        "Esau comes home hungry",
+        "Esau sells his birthright"
+      ],
+      "explain": "A small meal changed the life of two brothers."
+    }
+  ],
+  "reflection": "What lasting thing should you not trade for something quick?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

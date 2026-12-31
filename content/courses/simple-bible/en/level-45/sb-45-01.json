@@ -1,0 +1,93 @@
+{
+  "id": "sb-45-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 45,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "You show me the path of life",
+  "passageLabel": "A psalm of trust in God",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 16,
+    "verses": "5-11"
+  },
+  "estMinutes": 3,
+  "summary": "David says that the Lord is his portion and always at his right hand. Therefore he is not shaken, and his heart is glad. He trusts that God will not leave him to death but will show him the path of life.",
+  "exercises": [
+    {
+      "id": "sb-45-01-e21",
+      "type": "true_false",
+      "statement": "David says that he is glad because he is rich and strong.",
+      "answer": false,
+      "explain": "He is glad because the Lord is near him."
+    },
+    {
+      "id": "sb-45-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Where is the fullness of joy, according to David?",
+      "options": [
+        "In God's presence",
+        "In long sleep",
+        "In victory at war",
+        "In a large house"
+      ],
+      "answer": 0,
+      "explain": "His greatest joy is God himself."
+    },
+    {
+      "id": "sb-45-01-e23",
+      "type": "fill_gap",
+      "text": "You show me the path of ___.",
+      "options": [
+        "war",
+        "gold",
+        "life"
+      ],
+      "answer": 2,
+      "explain": "Even when he thinks of death, David speaks of life."
+    },
+    {
+      "id": "sb-45-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Lord",
+          "right": "Is my portion"
+        },
+        {
+          "left": "My right hand",
+          "right": "There God stands"
+        },
+        {
+          "left": "My heart",
+          "right": "Is glad"
+        },
+        {
+          "left": "The path of life",
+          "right": "God shows it to me"
+        }
+      ],
+      "explain": "The apostles later read this psalm as words about the risen Jesus."
+    },
+    {
+      "id": "sb-45-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "The Lord is my portion",
+        "He is at my right hand",
+        "He will not leave me to death",
+        "He shows me the path of life"
+      ],
+      "explain": "This old song prepares us for the news of the next lessons."
+    }
+  ],
+  "reflection": "What gives your heart rest and joy?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

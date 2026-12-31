@@ -1,0 +1,93 @@
+{
+  "id": "sb-45-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 45,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Thomas wants to see",
+  "passageLabel": "Jesus and Thomas in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "24-29"
+  },
+  "estMinutes": 3,
+  "summary": "Thomas was not there when Jesus came to the disciples, and he says that he will believe only when he sees and touches the wounds. Eight days later Jesus comes again and invites him to do so. Thomas answers: my Lord and my God!",
+  "exercises": [
+    {
+      "id": "sb-45-05-e21",
+      "type": "true_false",
+      "statement": "Jesus refused to come because Thomas had doubted.",
+      "answer": false,
+      "explain": "He came again and spoke to Thomas directly."
+    },
+    {
+      "id": "sb-45-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say first when he came?",
+      "options": [
+        "Where is Peter?",
+        "Why did you run?",
+        "Peace be with you",
+        "Open the door"
+      ],
+      "answer": 2,
+      "explain": "The doors were locked, and he brought peace."
+    },
+    {
+      "id": "sb-45-05-e23",
+      "type": "fill_gap",
+      "text": "Blessed are those who have not ___ and yet believe.",
+      "options": [
+        "slept",
+        "spoken",
+        "seen"
+      ],
+      "answer": 2,
+      "explain": "Jesus was thinking of us here too."
+    },
+    {
+      "id": "sb-45-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Thomas",
+          "right": "Wanted to see and touch"
+        },
+        {
+          "left": "The other disciples",
+          "right": "Said: we have seen the Lord"
+        },
+        {
+          "left": "The wounds",
+          "right": "Showed that it was he"
+        },
+        {
+          "left": "Jesus",
+          "right": "Brought peace"
+        }
+      ],
+      "explain": "Honest doubt was not the end but the way to a great confession."
+    },
+    {
+      "id": "sb-45-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The disciples tell Thomas",
+        "Thomas says that he must see",
+        "Jesus comes again",
+        "Thomas says: my Lord and my God"
+      ],
+      "explain": "Jesus met Mary, the two travellers and Thomas each in a different way."
+    }
+  ],
+  "reflection": "What question would you like to put to Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

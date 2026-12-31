@@ -1,0 +1,93 @@
+{
+  "id": "db-9-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 9,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Christ our Passover",
+  "passageLabel": "Paul writes to Corinth about the old yeast",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 5,
+    "verses": "6-8"
+  },
+  "estMinutes": 4,
+  "summary": "At Passover every bit of yeast was removed from the house. Paul uses this to say that a little pride or evil can work through a whole community. Christ, our Passover lamb, has been sacrificed, and therefore we can live as people made new, in sincerity and truth.",
+  "exercises": [
+    {
+      "id": "db-9-04-e21",
+      "type": "true_false",
+      "statement": "Paul tells them to become new so that Christ will die for them.",
+      "answer": false,
+      "explain": "Christ has already been sacrificed, and the new life grows from that."
+    },
+    {
+      "id": "db-9-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the old yeast stand for here?",
+      "options": [
+        "Malice and evil",
+        "Old age",
+        "Poverty",
+        "Hard work"
+      ],
+      "answer": 0,
+      "explain": "Yeast works quietly, but it changes the whole dough."
+    },
+    {
+      "id": "db-9-04-e23",
+      "type": "fill_gap",
+      "text": "A little ___ works through the whole dough.",
+      "options": [
+        "salt",
+        "yeast",
+        "oil"
+      ],
+      "answer": 1,
+      "explain": "Small habits can shape a whole life or church."
+    },
+    {
+      "id": "db-9-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Passover lamb",
+          "right": "Christ"
+        },
+        {
+          "left": "Old yeast",
+          "right": "Evil and malice"
+        },
+        {
+          "left": "New dough",
+          "right": "The renewed community"
+        },
+        {
+          "left": "Bread without yeast",
+          "right": "Sincerity and truth"
+        }
+      ],
+      "explain": "Paul was a Jew who read the feast of his childhood in the light of Christ."
+    },
+    {
+      "id": "db-9-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Your boasting is not good",
+        "A little yeast works through the dough",
+        "Christ our Passover is sacrificed",
+        "Let us celebrate the feast in truth"
+      ],
+      "explain": "The night in Egypt now speaks to life in Corinth."
+    }
+  ],
+  "reflection": "Which small thing would you like to clear out of your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

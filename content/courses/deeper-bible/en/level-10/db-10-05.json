@@ -1,0 +1,93 @@
+{
+  "id": "db-10-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 10,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Two mountains",
+  "passageLabel": "Sinai and Zion in the letter to the Hebrews",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 12,
+    "verses": "18-24"
+  },
+  "estMinutes": 4,
+  "summary": "The letter compares two mountains. At Sinai there was fire, darkness and a voice so terrible that even Moses trembled. But believers have come to Mount Zion, to a joyful gathering of angels and people, and to Jesus, the mediator of a new covenant.",
+  "exercises": [
+    {
+      "id": "db-10-05-e21",
+      "type": "true_false",
+      "statement": "The readers have already come to Zion, says the letter.",
+      "answer": true,
+      "explain": "It is not only a hope for later but also a gift for now."
+    },
+    {
+      "id": "db-10-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the sprinkled blood of Jesus do, according to this passage?",
+      "options": [
+        "It closes the way",
+        "It frightens the angels",
+        "It calls for revenge",
+        "It speaks better than the blood of Abel"
+      ],
+      "answer": 3,
+      "explain": "Abel's blood cried out from the ground. The blood of Jesus speaks of forgiveness."
+    },
+    {
+      "id": "db-10-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus is the ___ of a new covenant.",
+      "options": [
+        "mediator",
+        "enemy",
+        "guest"
+      ],
+      "answer": 0,
+      "explain": "He stands between God and people and joins them."
+    },
+    {
+      "id": "db-10-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sinai",
+          "right": "Fire, darkness and trembling"
+        },
+        {
+          "left": "Zion",
+          "right": "A joyful gathering"
+        },
+        {
+          "left": "Abel's blood",
+          "right": "Cries out from the ground"
+        },
+        {
+          "left": "Jesus' blood",
+          "right": "Speaks of forgiveness"
+        }
+      ],
+      "explain": "The same holy God speaks on both mountains, but now the way to him is open."
+    },
+    {
+      "id": "db-10-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "You have not come to the burning mountain",
+        "Even Moses trembled",
+        "You have come to Mount Zion",
+        "You have come to Jesus"
+      ],
+      "explain": "Both the story of Cain and the covenant of Sinai find an answer here."
+    }
+  ],
+  "reflection": "Do you come to God with trembling or with joy, and why?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

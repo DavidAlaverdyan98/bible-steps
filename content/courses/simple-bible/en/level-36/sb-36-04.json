@@ -1,0 +1,93 @@
+{
+  "id": "sb-36-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 36,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Four kinds of ground",
+  "passageLabel": "The parable of the sower in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 13,
+    "verses": "1-23"
+  },
+  "estMinutes": 3,
+  "summary": "A sower scatters seed. Some falls on the path, some on rocky ground, some among thorns and some on good soil. Jesus explains that the seed is God's word and that the ground shows how people hear it.",
+  "exercises": [
+    {
+      "id": "sb-36-04-e21",
+      "type": "true_false",
+      "statement": "The sower used different seed for each kind of ground.",
+      "answer": false,
+      "explain": "The seed was the same. The difference was in the soil."
+    },
+    {
+      "id": "sb-36-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What happened to the seed on the path?",
+      "options": [
+        "People collected it",
+        "Birds ate it",
+        "It grew tall",
+        "It was watered"
+      ],
+      "answer": 1,
+      "explain": "It stayed on the surface and could not take root."
+    },
+    {
+      "id": "sb-36-04-e23",
+      "type": "fill_gap",
+      "text": "The thorns are a picture of worries and the love of ___.",
+      "options": [
+        "friends",
+        "money",
+        "music"
+      ],
+      "answer": 1,
+      "explain": "They grow up and choke the good plant."
+    },
+    {
+      "id": "sb-36-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The path",
+          "right": "Hears but does not understand"
+        },
+        {
+          "left": "Rocky ground",
+          "right": "Gives up when it becomes hard"
+        },
+        {
+          "left": "Thorns",
+          "right": "Worries choke the word"
+        },
+        {
+          "left": "Good soil",
+          "right": "Hears, understands and bears fruit"
+        }
+      ],
+      "explain": "Josiah's heart was like good soil. Jehoiakim's was like a hard path."
+    },
+    {
+      "id": "sb-36-04-e25",
+      "type": "order_events",
+      "prompt": "Put the places in the order of the parable.",
+      "items": [
+        "The path",
+        "The rocky ground",
+        "The thorns",
+        "The good soil"
+      ],
+      "explain": "The story ends with a rich harvest."
+    }
+  ],
+  "reflection": "Which ground is your heart most like this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

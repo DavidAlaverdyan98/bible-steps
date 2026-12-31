@@ -1,0 +1,93 @@
+{
+  "id": "sb-21-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 21,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "She stood up straight",
+  "passageLabel": "Jesus heals a bent woman in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 13,
+    "verses": "10-17"
+  },
+  "estMinutes": 3,
+  "summary": "On the Sabbath Jesus sees a woman who has been bent over for eighteen years. He calls her, puts his hands on her, and she stands up straight and praises God. The leader of the synagogue is angry, but Jesus says that she had to be set free.",
+  "exercises": [
+    {
+      "id": "sb-21-05-e21",
+      "type": "true_false",
+      "statement": "The woman asked Jesus several times to heal her.",
+      "answer": false,
+      "explain": "Luke tells of no request. Jesus saw her and called her first."
+    },
+    {
+      "id": "sb-21-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why was the leader of the synagogue angry?",
+      "options": [
+        "Jesus healed on the Sabbath",
+        "There was no music",
+        "Jesus sat in his place",
+        "The woman was late"
+      ],
+      "answer": 0,
+      "explain": "Jesus answered that people untie even their animals on that day to give them water."
+    },
+    {
+      "id": "sb-21-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus called the woman a daughter of ___.",
+      "options": [
+        "Abraham",
+        "Rome",
+        "Pharaoh"
+      ],
+      "answer": 0,
+      "explain": "He reminded everyone of her worth."
+    },
+    {
+      "id": "sb-21-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The woman",
+          "right": "Praised God"
+        },
+        {
+          "left": "Jesus",
+          "right": "Saw her need"
+        },
+        {
+          "left": "The leader",
+          "right": "Complained"
+        },
+        {
+          "left": "The crowd",
+          "right": "Was glad"
+        }
+      ],
+      "explain": "God's day of rest is a good day to set someone free."
+    },
+    {
+      "id": "sb-21-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus sees the woman",
+        "He lays his hands on her",
+        "She stands up straight",
+        "The leader complains"
+      ],
+      "explain": "Real strength was in the hands of Jesus, who used it to lift her up."
+    }
+  ],
+  "reflection": "Who near you is carrying a heavy load?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

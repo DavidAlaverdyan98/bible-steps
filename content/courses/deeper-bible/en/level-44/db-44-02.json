@@ -1,0 +1,93 @@
+{
+  "id": "db-44-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 44,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "A general in the Jordan",
+  "passageLabel": "Naaman is healed in the second book of Kings",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 5,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Naaman is a great man, commander of an enemy army, and he has leprosy. A captured girl from Israel, whose name no one records, tells of a prophet who could help. Naaman expects something impressive and is told only to wash seven times in the Jordan, and he almost goes home angry.",
+  "exercises": [
+    {
+      "id": "db-44-02-e21",
+      "type": "true_false",
+      "statement": "The hint that led to the healing came from a captured servant girl.",
+      "answer": true,
+      "explain": "The least important person in the house knew the most important thing."
+    },
+    {
+      "id": "db-44-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Why was Naaman angry at first?",
+      "options": [
+        "The water was too deep",
+        "Elisha was asleep",
+        "The price was too high",
+        "The advice seemed too simple"
+      ],
+      "answer": 3,
+      "explain": "He had expected a great scene for a great man."
+    },
+    {
+      "id": "db-44-02-e23",
+      "type": "fill_gap",
+      "text": "Now I know that there is no ___ in all the earth except in Israel.",
+      "options": [
+        "king",
+        "river",
+        "God"
+      ],
+      "answer": 2,
+      "explain": "The healing reached deeper than his skin."
+    },
+    {
+      "id": "db-44-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The servant girl",
+          "right": "Tells of the prophet"
+        },
+        {
+          "left": "The king of Israel",
+          "right": "Tears his clothes in fear"
+        },
+        {
+          "left": "Elisha",
+          "right": "Sends a messenger"
+        },
+        {
+          "left": "Naaman's servants",
+          "right": "Persuade their master"
+        }
+      ],
+      "explain": "Jesus reminded his home town of Naaman, and they did not like to hear it."
+    },
+    {
+      "id": "db-44-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The girl tells of the prophet",
+        "Naaman travels to Israel",
+        "He washes in the Jordan",
+        "He confesses faith in God"
+      ],
+      "explain": "God's help is free, simple and open even to an enemy."
+    }
+  ],
+  "reflection": "What simple thing do you find too small to try?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

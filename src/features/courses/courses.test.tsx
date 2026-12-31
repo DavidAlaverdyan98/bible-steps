@@ -24,19 +24,19 @@ jest.mock('@/content/generated/bundled', () => {
     jest.requireActual<typeof import('@/content/fixtures')>('@/content/fixtures');
   return {
     bundledCourses: [
-      fakeCourse({ id: 'simple-bible', code: 'sb', title: { hy: 'Պարզ', en: 'Simple Bible' } }),
+      fakeCourse({ id: 'simple-bible', code: 'sb', title: { hy: 'Պարզ', en: 'Simple Bible', ru: 'Библия просто' } }),
       fakeCourse({
         id: 'deeper-bible',
         code: 'db',
         order: 2,
-        title: { hy: 'Խորը', en: 'Deeper Bible' },
-        description: { hy: 'Նկարագրություն։', en: 'Books and background.' },
+        title: { hy: 'Խորը', en: 'Deeper Bible', ru: 'Библия глубже' },
+        description: { hy: 'Նկարագրություն։', en: 'Books and background.', ru: 'Книги и контекст.' },
       }),
       fakeCourse({
         id: 'apologetics',
         code: 'ap',
         order: 3,
-        title: { hy: 'Ապոլոգետիկա', en: 'Apologetics' },
+        title: { hy: 'Ապոլոգետիկա', en: 'Apologetics', ru: 'Апологетика' },
       }),
     ],
     bundledLessons: [

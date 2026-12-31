@@ -32,7 +32,10 @@ export type RoadRow =
       ahead: boolean;
     };
 
-/** Use the existing ordered D16/D41 states. Only Continue's first choice gets the hero. */
+/**
+ * Use the existing ordered D16/D41 states. Only Continue's first choice gets the hero. Levels after
+ * the first unfinished one stay hidden (S05), unless `showAll` (D95: development builds only).
+ */
 export function roadRows(
   course: Course,
   lang: Lang,
@@ -40,6 +43,7 @@ export function roadRows(
   known: ManifestEntry[],
   width: number,
   height: number,
+  showAll = false,
 ) {
   const titles = new Map<number, string>();
   const groups = new Map<number, LessonWithState[]>();
@@ -84,7 +88,7 @@ export function roadRows(
         ahead: reached,
       });
     });
-    hidden = !group.length || lit !== group.length;
+    hidden = !showAll && (!group.length || lit !== group.length);
     rows.push({
       kind: 'level',
       key: 'level:' + level,

@@ -1,0 +1,93 @@
+{
+  "id": "sb-5-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 5,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Count the stars",
+  "passageLabel": "God's promise to Abram under the stars, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 15,
+    "verses": "1-6"
+  },
+  "estMinutes": 3,
+  "summary": "Abram is old and has no child. God takes him outside at night and tells him to count the stars, for his family will be as many. Abram believes God.",
+  "exercises": [
+    {
+      "id": "sb-5-01-e21",
+      "type": "true_false",
+      "statement": "Abram already had many children when God showed him the stars.",
+      "answer": false,
+      "explain": "He had none. He believed God's promise before he could see it."
+    },
+    {
+      "id": "sb-5-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did God ask Abram to count?",
+      "options": [
+        "The stones",
+        "The stars",
+        "The days",
+        "The sheep"
+      ],
+      "answer": 1,
+      "explain": "Nobody can count them all, and that was the point of the promise."
+    },
+    {
+      "id": "sb-5-01-e23",
+      "type": "fill_gap",
+      "text": "Abram ___ God, and God counted it as righteousness.",
+      "options": [
+        "believed",
+        "feared",
+        "questioned"
+      ],
+      "answer": 0,
+      "explain": "Trust in God's promise put Abram right with God."
+    },
+    {
+      "id": "sb-5-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Fear",
+          "right": "God said: do not be afraid"
+        },
+        {
+          "left": "The shield",
+          "right": "God would protect Abram"
+        },
+        {
+          "left": "The stars",
+          "right": "A picture of a huge family"
+        },
+        {
+          "left": "The heir",
+          "right": "Would be Abram's own child"
+        }
+      ],
+      "explain": "God answered Abram's worry with a promise he could look at every night."
+    },
+    {
+      "id": "sb-5-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Abram not to fear",
+        "Abram says he has no child",
+        "God shows him the stars",
+        "Abram believes God"
+      ],
+      "explain": "Abram was honest about his sadness, and God answered him."
+    }
+  ],
+  "reflection": "What are you still waiting for?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

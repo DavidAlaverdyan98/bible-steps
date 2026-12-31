@@ -1,0 +1,93 @@
+{
+  "id": "sb-5-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 5,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Zechariah in the temple",
+  "passageLabel": "The angel's message to Zechariah in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 1,
+    "verses": "5-25"
+  },
+  "estMinutes": 3,
+  "summary": "Zechariah and Elizabeth are old and have no children, like Abraham and Sarah. While Zechariah serves in the temple, the angel Gabriel promises them a son called John. Zechariah doubts, and he cannot speak until the promise comes true.",
+  "exercises": [
+    {
+      "id": "sb-5-04-e21",
+      "type": "true_false",
+      "statement": "Zechariah believed the angel at once.",
+      "answer": false,
+      "explain": "He asked how he could be sure, and he became unable to speak until the child was born."
+    },
+    {
+      "id": "sb-5-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What was Zechariah doing when the angel came?",
+      "options": [
+        "Burning incense in the temple",
+        "Fishing",
+        "Travelling to Egypt",
+        "Sleeping at home"
+      ],
+      "answer": 0,
+      "explain": "He was a priest, and it was his turn to serve while the people prayed outside."
+    },
+    {
+      "id": "sb-5-04-e23",
+      "type": "fill_gap",
+      "text": "The angel said that the child should be called ___.",
+      "options": [
+        "Samuel",
+        "Isaac",
+        "John"
+      ],
+      "answer": 2,
+      "explain": "John would prepare people for the coming of the Lord."
+    },
+    {
+      "id": "sb-5-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Zechariah",
+          "right": "A priest who could not speak"
+        },
+        {
+          "left": "Elizabeth",
+          "right": "Would have a son in old age"
+        },
+        {
+          "left": "Gabriel",
+          "right": "The angel with the message"
+        },
+        {
+          "left": "The people",
+          "right": "Waited and prayed outside"
+        }
+      ],
+      "explain": "God had heard their prayer even after many years."
+    },
+    {
+      "id": "sb-5-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Zechariah goes into the temple",
+        "The angel appears",
+        "Zechariah doubts",
+        "He comes out unable to speak"
+      ],
+      "explain": "The people understood from his signs that he had seen a vision."
+    }
+  ],
+  "reflection": "Which prayer have you almost stopped praying?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

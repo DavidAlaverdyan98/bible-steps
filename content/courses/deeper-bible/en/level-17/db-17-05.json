@@ -1,0 +1,93 @@
+{
+  "id": "db-17-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 17,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "When kindness appeared",
+  "passageLabel": "Paul writes to Titus about God's mercy",
+  "passageRef": {
+    "book": "TIT",
+    "chapter": 3,
+    "verses": "3-7"
+  },
+  "estMinutes": 4,
+  "summary": "Paul does not hide the past: we too were foolish, led astray and full of hatred. But then the kindness and love of God our Saviour appeared. He saved us not because of good works we had done but because of his mercy, through the washing of new birth and the Holy Spirit.",
+  "exercises": [
+    {
+      "id": "db-17-05-e21",
+      "type": "true_false",
+      "statement": "According to Paul, God saved us because we had earned it.",
+      "answer": false,
+      "explain": "The reason was his mercy, and good works follow as its fruit."
+    },
+    {
+      "id": "db-17-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What did God pour out richly?",
+      "options": [
+        "Gold",
+        "The Holy Spirit",
+        "Wine",
+        "Oil"
+      ],
+      "answer": 1,
+      "explain": "Paul uses the picture of abundance, as when water is poured."
+    },
+    {
+      "id": "db-17-05-e23",
+      "type": "fill_gap",
+      "text": "He saved us because of his ___.",
+      "options": [
+        "mercy",
+        "need",
+        "anger"
+      ],
+      "answer": 0,
+      "explain": "All the dark stories of this level lead to this word."
+    },
+    {
+      "id": "db-17-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Once",
+          "right": "We were foolish and lost"
+        },
+        {
+          "left": "But then",
+          "right": "God's kindness appeared"
+        },
+        {
+          "left": "New birth",
+          "right": "A new beginning through the Spirit"
+        },
+        {
+          "left": "Heirs",
+          "right": "We hope for eternal life"
+        }
+      ],
+      "explain": "The words but then are the turning point of the passage."
+    },
+    {
+      "id": "db-17-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Once we too were lost",
+        "God's kindness appeared",
+        "He saved us in his mercy",
+        "We become heirs of eternal life"
+      ],
+      "explain": "The circle of the judges is broken here by grace."
+    }
+  ],
+  "reflection": "What does your own story sound like with the words once and but then?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

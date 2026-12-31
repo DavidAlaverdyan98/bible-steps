@@ -1,0 +1,93 @@
+{
+  "id": "db-36-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 36,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Where your treasure is",
+  "passageLabel": "Jesus on treasure and the eye in Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 6,
+    "verses": "19-24"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus asks where we keep what is most precious to us. Treasures on earth are eaten by moth and rust, and thieves break in. The heart goes after its treasure, and so he says in the end: no one can serve two masters, God and money.",
+  "exercises": [
+    {
+      "id": "db-36-04-e21",
+      "type": "true_false",
+      "statement": "Jesus says that the treasure follows the heart.",
+      "answer": false,
+      "explain": "It is the other way round: where your treasure is, there your heart will be."
+    },
+    {
+      "id": "db-36-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What does Jesus call the lamp of the body?",
+      "options": [
+        "The eye",
+        "The hand",
+        "The mouth",
+        "The foot"
+      ],
+      "answer": 0,
+      "explain": "How we look at people and things decides how light it is in us."
+    },
+    {
+      "id": "db-36-04-e23",
+      "type": "fill_gap",
+      "text": "You cannot serve God and ___.",
+      "options": [
+        "money",
+        "work",
+        "people"
+      ],
+      "answer": 0,
+      "explain": "Jesus speaks of money as of a master who wants to be served."
+    },
+    {
+      "id": "db-36-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The moth",
+          "right": "Eats fine clothes"
+        },
+        {
+          "left": "Rust",
+          "right": "Destroys metal"
+        },
+        {
+          "left": "The thief",
+          "right": "Breaks in"
+        },
+        {
+          "left": "Treasure in heaven",
+          "right": "Cannot be stolen"
+        }
+      ],
+      "explain": "The question is not whether we have things but whether things have us."
+    },
+    {
+      "id": "db-36-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Do not store up treasures on earth",
+        "Where your treasure is, there is your heart",
+        "The eye is the lamp of the body",
+        "No one can serve two masters"
+      ],
+      "explain": "Idols are not only of wood and gold. Some are in the wallet."
+    }
+  ],
+  "reflection": "What does your calendar or your spending say about your treasure?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

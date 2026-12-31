@@ -1,0 +1,93 @@
+{
+  "id": "sb-39-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 39,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Prayer behind a closed door",
+  "passageLabel": "Jesus speaks about secret prayer in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 6,
+    "verses": "5-8"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus says that some people pray in public only to be seen. He tells his friends to go into their room, close the door and speak to the Father, who sees in secret. Many words are not needed, because the Father knows what they need.",
+  "exercises": [
+    {
+      "id": "sb-39-05-e21",
+      "type": "true_false",
+      "statement": "Jesus said that the Father knows what we need before we ask.",
+      "answer": true,
+      "explain": "We do not pray to inform God but to be with him."
+    },
+    {
+      "id": "sb-39-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What had those who prayed to be seen already received?",
+      "options": [
+        "Their punishment",
+        "A blessing from Moses",
+        "Their reward",
+        "A new house"
+      ],
+      "answer": 2,
+      "explain": "They wanted people's admiration, and that is all they got."
+    },
+    {
+      "id": "sb-39-05-e23",
+      "type": "fill_gap",
+      "text": "Go into your room and close the ___.",
+      "options": [
+        "book",
+        "window",
+        "door"
+      ],
+      "answer": 2,
+      "explain": "There is no one there to impress."
+    },
+    {
+      "id": "sb-39-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Praying to be seen",
+          "right": "Looks for praise from people"
+        },
+        {
+          "left": "The closed door",
+          "right": "Quiet with God"
+        },
+        {
+          "left": "Many empty words",
+          "right": "Are not needed"
+        },
+        {
+          "left": "The Father",
+          "right": "Sees in secret"
+        }
+      ],
+      "explain": "Daniel prayed with an open window, but not to be admired. What matters is the heart."
+    },
+    {
+      "id": "sb-39-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order Jesus says them.",
+      "items": [
+        "Do not pray to be seen",
+        "Go into your room",
+        "Do not use many empty words",
+        "Your Father knows what you need"
+      ],
+      "explain": "Jesus frees prayer from pressure and show."
+    }
+  ],
+  "reflection": "Where is your quiet place for prayer?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

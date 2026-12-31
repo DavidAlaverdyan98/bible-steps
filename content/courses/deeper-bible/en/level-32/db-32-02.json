@@ -1,0 +1,93 @@
+{
+  "id": "db-32-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 32,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Consider your ways",
+  "passageLabel": "Haggai and the unfinished temple",
+  "passageRef": {
+    "book": "HAG",
+    "chapter": 1,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "The exiles are home, but the building has stopped for years. The people say that the time has not yet come, and meanwhile they live in panelled houses. Haggai asks them to think about their lives: you sow much and harvest little, you earn wages and put them into a bag with holes.",
+  "exercises": [
+    {
+      "id": "db-32-02-e21",
+      "type": "true_false",
+      "statement": "The people had stopped because they had no houses of their own.",
+      "answer": false,
+      "explain": "They had fine houses, while the house of God lay in ruins."
+    },
+    {
+      "id": "db-32-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Which excuse did the people use?",
+      "options": [
+        "We have no stones",
+        "The king is against us",
+        "We are too few",
+        "The time has not yet come"
+      ],
+      "answer": 3,
+      "explain": "The right time is often an elegant name for never."
+    },
+    {
+      "id": "db-32-02-e23",
+      "type": "fill_gap",
+      "text": "They put their wages into a bag with ___.",
+      "options": [
+        "bread",
+        "holes",
+        "gold"
+      ],
+      "answer": 1,
+      "explain": "Haggai describes a life in which it is never enough."
+    },
+    {
+      "id": "db-32-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Panelled houses",
+          "right": "Their own comfort first"
+        },
+        {
+          "left": "The bag with holes",
+          "right": "Never enough"
+        },
+        {
+          "left": "Haggai",
+          "right": "Calls them to think"
+        },
+        {
+          "left": "Zerubbabel",
+          "right": "Leads the people to work"
+        }
+      ],
+      "explain": "When they begin, God says only: I am with you."
+    },
+    {
+      "id": "db-32-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The building has stopped",
+        "Haggai speaks to the people",
+        "They listen to God",
+        "They begin to work"
+      ],
+      "explain": "Coming home is not enough. One must also ask what stands in the centre."
+    }
+  ],
+  "reflection": "What have you been putting off because the time has not yet come?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

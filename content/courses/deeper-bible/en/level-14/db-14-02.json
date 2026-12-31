@@ -1,0 +1,93 @@
+{
+  "id": "db-14-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 14,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "May his face shine on you",
+  "passageLabel": "The priestly blessing in Numbers",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 6,
+    "verses": "22-27"
+  },
+  "estMinutes": 4,
+  "summary": "God himself gives the words with which the priests are to bless the people. The blessing asks for protection, for the shining face of God, for grace and for peace. The priests speak, but God says: I will bless them.",
+  "exercises": [
+    {
+      "id": "db-14-02-e21",
+      "type": "true_false",
+      "statement": "The priests bless with their own power.",
+      "answer": false,
+      "explain": "They put God's name on the people, and he himself blesses."
+    },
+    {
+      "id": "db-14-02-e22",
+      "type": "multiple_choice",
+      "prompt": "With which gift does the blessing end?",
+      "options": [
+        "Victory",
+        "Peace",
+        "Riches",
+        "Long journeys"
+      ],
+      "answer": 1,
+      "explain": "The Hebrew word shalom means that life is whole."
+    },
+    {
+      "id": "db-14-02-e23",
+      "type": "fill_gap",
+      "text": "The Lord make his ___ shine on you.",
+      "options": [
+        "face",
+        "sword",
+        "crown"
+      ],
+      "answer": 0,
+      "explain": "A shining face belongs to someone who is glad to see you."
+    },
+    {
+      "id": "db-14-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bless and keep",
+          "right": "Protection on the way"
+        },
+        {
+          "left": "The shining face",
+          "right": "God's friendly look"
+        },
+        {
+          "left": "Be gracious",
+          "right": "Kindness without earning"
+        },
+        {
+          "left": "Peace",
+          "right": "A whole life"
+        }
+      ],
+      "explain": "These words have been found on small silver scrolls that are older than most Bible manuscripts."
+    },
+    {
+      "id": "db-14-02-e25",
+      "type": "order_events",
+      "prompt": "Put the parts of the blessing in order.",
+      "items": [
+        "The Lord bless you and keep you",
+        "The Lord make his face shine on you",
+        "The Lord be gracious to you",
+        "The Lord give you peace"
+      ],
+      "explain": "The blessing is still spoken in synagogues and churches today."
+    }
+  ],
+  "reflection": "To whom would you like to speak this blessing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

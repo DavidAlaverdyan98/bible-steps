@@ -1,0 +1,93 @@
+{
+  "id": "db-15-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 15,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Written as a warning for us",
+  "passageLabel": "Paul looks back at the desert",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 10,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "Paul tells the Christians in Corinth about Israel in the desert: all of them passed through the sea, all ate the same food, and yet many fell. These stories were written so that we may learn. No one should feel too safe, but no one needs to despair, because God gives a way out of every temptation.",
+  "exercises": [
+    {
+      "id": "db-15-05-e21",
+      "type": "true_false",
+      "statement": "Paul says that God will not let us be tempted beyond our strength.",
+      "answer": true,
+      "explain": "Together with the temptation he also provides the way out."
+    },
+    {
+      "id": "db-15-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why were these stories written down, according to Paul?",
+      "options": [
+        "To fill a book",
+        "To shame Israel",
+        "As a warning for us",
+        "To entertain us"
+      ],
+      "answer": 2,
+      "explain": "We are to recognise ourselves in them and not to look down on others."
+    },
+    {
+      "id": "db-15-05-e23",
+      "type": "fill_gap",
+      "text": "Whoever thinks that they stand should take care not to ___.",
+      "options": [
+        "sleep",
+        "speak",
+        "fall"
+      ],
+      "answer": 2,
+      "explain": "Self-confidence can be more dangerous than weakness."
+    },
+    {
+      "id": "db-15-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The sea",
+          "right": "Paul compares it with baptism"
+        },
+        {
+          "left": "The spiritual food",
+          "right": "Given to all"
+        },
+        {
+          "left": "The rock",
+          "right": "Paul sees Christ in it"
+        },
+        {
+          "left": "The way out",
+          "right": "God provides it"
+        }
+      ],
+      "explain": "Being near to God's gifts is not yet the same as trusting him."
+    },
+    {
+      "id": "db-15-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "All passed through the sea",
+        "Many fell in the desert",
+        "This was written for us",
+        "God gives a way out"
+      ],
+      "explain": "From the edge of the land to our own day, trust is learned step by step."
+    }
+  ],
+  "reflection": "Where do you need God to show you a way out?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

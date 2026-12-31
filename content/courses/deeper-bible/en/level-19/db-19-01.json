@@ -1,0 +1,93 @@
+{
+  "id": "db-19-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 19,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "You are the man",
+  "passageLabel": "Nathan confronts King David",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 12,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "David has taken Uriah's wife and had Uriah killed, and no one dares to say anything. Nathan tells him a story about a rich man who takes a poor man's only lamb. David is furious, and then he hears: you are the man; he confesses, he is forgiven, and still the consequences remain.",
+  "exercises": [
+    {
+      "id": "db-19-01-e21",
+      "type": "true_false",
+      "statement": "David was forgiven, but what he had done still had painful consequences.",
+      "answer": true,
+      "explain": "Forgiveness heals the relationship, but it does not undo the past."
+    },
+    {
+      "id": "db-19-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did Nathan begin with a story?",
+      "options": [
+        "To entertain him",
+        "So that David would see his own guilt",
+        "Because he was afraid to speak",
+        "To ask for a lamb"
+      ],
+      "answer": 1,
+      "explain": "A story can slip past the defences of the heart."
+    },
+    {
+      "id": "db-19-01-e23",
+      "type": "fill_gap",
+      "text": "I have sinned against the ___.",
+      "options": [
+        "army",
+        "law",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "David does not look for excuses, and this is the beginning of his return."
+    },
+    {
+      "id": "db-19-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The rich man",
+          "right": "A picture of David"
+        },
+        {
+          "left": "The poor man",
+          "right": "A picture of Uriah"
+        },
+        {
+          "left": "The little lamb",
+          "right": "Loved like a daughter"
+        },
+        {
+          "left": "Nathan",
+          "right": "Dares to speak the truth"
+        }
+      ],
+      "explain": "In Israel even the king stands under the word of God."
+    },
+    {
+      "id": "db-19-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nathan tells the story",
+        "David becomes angry",
+        "Nathan says: you are the man",
+        "David confesses his sin"
+      ],
+      "explain": "A true friend sometimes says what no one else says."
+    }
+  ],
+  "reflection": "From whom are you ready to hear the truth about yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

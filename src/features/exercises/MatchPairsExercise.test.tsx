@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { MatchPairs } from '@/domain/types.ts';
 
@@ -38,6 +38,35 @@ describe('MatchPairsExercise', () => {
       // Ignored left tap while wrong pair is flashing must not fire onSelect.
       await fireEvent.press(screen.getByRole('button', { name: /^Elephant,/ }));
       expect(onSelect).toHaveBeenCalledTimes(1);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('S08, D26: after Check a pair whose first try was wrong is marked wrong, the others right', async () => {
+    jest.useFakeTimers();
+    try {
+      const props = {
+        exercise,
+        order: [0, 1],
+        onAnswer: jest.fn(),
+        onSelect: jest.fn(),
+        onMismatch: jest.fn(),
+      };
+      const view = await render(<MatchPairsExercise {...props} checked={false} />);
+      // Ant first tries Big (wrong), then Small; Elephant gets Big at once.
+      await fireEvent.press(screen.getByRole('button', { name: /^Ant,/ }));
+      await fireEvent.press(screen.getByRole('button', { name: /^Big,/ }));
+      await act(() => jest.runOnlyPendingTimers());
+      await fireEvent.press(screen.getByRole('button', { name: /^Ant,/ }));
+      await fireEvent.press(screen.getByRole('button', { name: /^Small,/ }));
+      await fireEvent.press(screen.getByRole('button', { name: /^Elephant,/ }));
+      await fireEvent.press(screen.getByRole('button', { name: /^Big,/ }));
+      await view.rerender(<MatchPairsExercise {...props} checked />);
+      expect(
+        screen.getByRole('button', { name: 'Ant, matched with Small, first try was wrong' }),
+      ).toBeOnTheScreen();
+      expect(screen.getByRole('button', { name: 'Elephant, matched with Big' })).toBeOnTheScreen();
     } finally {
       jest.useRealTimers();
     }

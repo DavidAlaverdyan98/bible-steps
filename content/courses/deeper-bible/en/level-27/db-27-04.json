@@ -1,0 +1,93 @@
+{
+  "id": "db-27-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 27,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Knowledge and love",
+  "passageLabel": "Paul on food offered to idols",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 8,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "In Corinth meat from temple offerings was sold and eaten. Some Christians said: an idol is nothing, so we may eat. Paul agrees that there is one God, the Father, and one Lord, Jesus Christ, but he warns: knowledge puffs up, and love builds up; my freedom must not become a stumbling block for a weaker brother.",
+  "exercises": [
+    {
+      "id": "db-27-04-e21",
+      "type": "true_false",
+      "statement": "For Paul the main thing is that whoever knows more is right.",
+      "answer": false,
+      "explain": "Knowledge without love can destroy someone for whom Christ died."
+    },
+    {
+      "id": "db-27-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What would Paul rather do than make a brother fall?",
+      "options": [
+        "Eat in secret",
+        "Leave the city",
+        "Argue until he wins",
+        "Never eat meat again"
+      ],
+      "answer": 3,
+      "explain": "For him a person is more important than his own right."
+    },
+    {
+      "id": "db-27-04-e23",
+      "type": "fill_gap",
+      "text": "Knowledge puffs up, but ___ builds up.",
+      "options": [
+        "love",
+        "fear",
+        "wine"
+      ],
+      "answer": 0,
+      "explain": "One can be right and still do wrong."
+    },
+    {
+      "id": "db-27-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "An idol",
+          "right": "Is nothing in reality"
+        },
+        {
+          "left": "One God",
+          "right": "The Father, from whom all things come"
+        },
+        {
+          "left": "One Lord",
+          "right": "Jesus Christ"
+        },
+        {
+          "left": "The weak conscience",
+          "right": "Needs consideration"
+        }
+      ],
+      "explain": "Paul puts Jesus into the heart of Israel's confession: the Lord is one."
+    },
+    {
+      "id": "db-27-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Knowledge puffs up",
+        "There is only one God",
+        "Not everyone has this knowledge",
+        "I will not make my brother fall"
+      ],
+      "explain": "Faith in one God is seen in how we treat the brother for whom Christ died."
+    }
+  ],
+  "reflection": "For whose sake could you give up something that you are free to do?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

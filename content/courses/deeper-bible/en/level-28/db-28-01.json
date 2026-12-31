@@ -1,0 +1,93 @@
+{
+  "id": "db-28-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 28,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Why it came to this",
+  "passageLabel": "The fall of the northern kingdom",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 17,
+    "verses": "5-18"
+  },
+  "estMinutes": 4,
+  "summary": "Assyria has conquered the northern kingdom, and the book of Kings stops to ask why. It was not only a stronger army. For generations the people had run after other gods and had not listened, although the Lord warned them again and again through his prophets.",
+  "exercises": [
+    {
+      "id": "db-28-01-e21",
+      "type": "true_false",
+      "statement": "The people fell not only because of a stronger army but because they had left God.",
+      "answer": true,
+      "explain": "For generations they had not listened to the warnings."
+    },
+    {
+      "id": "db-28-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Through whom had God warned the people?",
+      "options": [
+        "Dreams only",
+        "Foreign kings",
+        "Merchants",
+        "Prophets and seers"
+      ],
+      "answer": 3,
+      "explain": "Amos and Hosea were among those who had spoken in vain."
+    },
+    {
+      "id": "db-28-01-e23",
+      "type": "fill_gap",
+      "text": "They followed what was ___ and became worthless themselves.",
+      "options": [
+        "new",
+        "golden",
+        "worthless"
+      ],
+      "answer": 2,
+      "explain": "We become like what we worship."
+    },
+    {
+      "id": "db-28-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Assyria",
+          "right": "Conquered the north"
+        },
+        {
+          "left": "Samaria",
+          "right": "The capital that fell"
+        },
+        {
+          "left": "The prophets",
+          "right": "Warned for a long time"
+        },
+        {
+          "left": "Judah",
+          "right": "Was left alone in the south"
+        }
+      ],
+      "explain": "The passage explains and mourns at the same time."
+    },
+    {
+      "id": "db-28-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Israel sins against the Lord who freed them",
+        "They serve idols",
+        "The prophets warn them",
+        "They are sent away from their land"
+      ],
+      "explain": "God's patience was long, but it was not indifference."
+    }
+  ],
+  "reflection": "Which warning have you heard several times already?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

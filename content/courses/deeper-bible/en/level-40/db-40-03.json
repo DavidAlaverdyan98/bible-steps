@@ -1,0 +1,93 @@
+{
+  "id": "db-40-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 40,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Truly this was the Son of God",
+  "passageLabel": "The crucifixion in Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 15,
+    "verses": "21-39"
+  },
+  "estMinutes": 4,
+  "summary": "Mark tells the death of Jesus soberly and without decoration. The people passing by mock him: he saved others, himself he cannot save. In the darkness Jesus calls out the beginning of a psalm, and when he dies, the temple curtain tears, and a Roman officer says what no one else had said under the cross.",
+  "exercises": [
+    {
+      "id": "db-40-03-e21",
+      "type": "true_false",
+      "statement": "The mockers were completely wrong about everything they said.",
+      "answer": false,
+      "explain": "One sentence was deeper than they knew: to save others he did not save himself."
+    },
+    {
+      "id": "db-40-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What tore when Jesus died?",
+      "options": [
+        "The curtain of the temple",
+        "The scroll of the law",
+        "The sail of a boat",
+        "The robe of Pilate"
+      ],
+      "answer": 0,
+      "explain": "The way into God's presence is open."
+    },
+    {
+      "id": "db-40-03-e23",
+      "type": "fill_gap",
+      "text": "Truly this man was the ___ of God.",
+      "options": [
+        "prophet",
+        "servant",
+        "Son"
+      ],
+      "answer": 2,
+      "explain": "Mark's Gospel began with this title, and now a foreigner speaks it."
+    },
+    {
+      "id": "db-40-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Simon of Cyrene",
+          "right": "Carried the cross"
+        },
+        {
+          "left": "The soldiers",
+          "right": "Cast lots for his clothes"
+        },
+        {
+          "left": "The sign above him",
+          "right": "King of the Jews"
+        },
+        {
+          "left": "The centurion",
+          "right": "Recognised the Son of God"
+        }
+      ],
+      "explain": "The drawing of lots and the first cry of Jesus come from the same psalm."
+    },
+    {
+      "id": "db-40-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Simon carries the cross",
+        "Jesus is crucified",
+        "Darkness covers the land",
+        "The curtain tears from top to bottom"
+      ],
+      "explain": "Torn from top to bottom: as if to say that this is the work of God."
+    }
+  ],
+  "reflection": "Where do you stand in this scene, and what do you see from there?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-18-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 18,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Dry ground in the Jordan",
+  "passageLabel": "Israel crosses the Jordan in Joshua",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 3,
+    "verses": "5-17"
+  },
+  "estMinutes": 3,
+  "summary": "The people come to the river Jordan when it is full of water. The priests carry the ark of the covenant in front. When their feet touch the water, the river stops, and everyone crosses on dry ground.",
+  "exercises": [
+    {
+      "id": "sb-18-03-e21",
+      "type": "true_false",
+      "statement": "The priests stepped into the river before the water stopped.",
+      "answer": true,
+      "explain": "They had to take the first step while the river was still flowing."
+    },
+    {
+      "id": "sb-18-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the priests carry?",
+      "options": [
+        "Stone walls",
+        "Weapons",
+        "Food for a year",
+        "The ark of the covenant"
+      ],
+      "answer": 3,
+      "explain": "The ark was the sign that God was going ahead of them."
+    },
+    {
+      "id": "sb-18-03-e23",
+      "type": "fill_gap",
+      "text": "It was ___ time, and the river was over its banks.",
+      "options": [
+        "winter",
+        "night",
+        "harvest"
+      ],
+      "answer": 2,
+      "explain": "At this season the crossing looked impossible."
+    },
+    {
+      "id": "sb-18-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joshua",
+          "right": "Told the people to prepare"
+        },
+        {
+          "left": "The priests",
+          "right": "Stood in the middle of the river"
+        },
+        {
+          "left": "The people",
+          "right": "Crossed on dry ground"
+        },
+        {
+          "left": "The Jordan",
+          "right": "Stopped flowing"
+        }
+      ],
+      "explain": "As God was with Moses at the sea, he was now with Joshua at the river."
+    },
+    {
+      "id": "sb-18-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people prepare themselves",
+        "The priests step into the water",
+        "The river stops",
+        "The whole people cross"
+      ],
+      "explain": "The children of those who crossed the sea now had their own story to tell."
+    }
+  ],
+  "reflection": "What first step could you take in trust?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

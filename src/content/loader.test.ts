@@ -1,5 +1,5 @@
-import { approvedMeta, fakeCourse, fakeLesson } from './fixtures';
-import { bundleFor, createContentLoader, getCourses, getLessons } from './loader';
+import { approvedMeta, fakeCourse, fakeLesson, fakeRussianLessons } from './fixtures';
+import { bundleFor, createContentLoader, emptyCourseMessage, getCourses, getLessons } from './loader';
 import { LessonSchema } from './schema';
 
 const approved = (overrides: Record<string, unknown>) =>
@@ -47,7 +47,7 @@ describe('content loader', () => {
 
   it('sorts by level, then position', () => {
     const multi = createContentLoader({
-      courses: [fakeCourse({ levels: [{ level: 1, title: { hy: 'Ա', en: 'A' } }, { level: 2, title: { hy: 'Բ', en: 'B' } }] })],
+      courses: [fakeCourse({ levels: [{ level: 1, title: { hy: 'Ա', en: 'A', ru: 'А' } }, { level: 2, title: { hy: 'Բ', en: 'B', ru: 'Б' } }] })],
       lessons: [fakeLesson({ id: 'fc-2-01', level: 2 }), fakeLesson({ id: 'fc-1-02', position: 2 }), fakeLesson()],
     });
     expect(summary(multi.getLessons('fake-course', 'en', 'development'))).toEqual([
@@ -129,6 +129,43 @@ describe('content loader', () => {
     const merged = createContentLoader({ courses: [fakeCourse()], lessons: [] });
     merged.setDownloaded([LessonSchema.parse(fakeLesson({ id: 'fc-2-01', level: 2 }))]);
     expect(summary(merged.getLessons('fake-course', 'en', 'production'))).toEqual([]);
+  });
+});
+
+describe('D99: Russian lessons', () => {
+  it('D99: a course with no Russian lessons shows none, never the English or Armenian ones', () => {
+    for (const channel of ['development', 'preview', 'production'] as const) {
+      expect(summary(loader.getLessons('fake-course', 'ru', channel))).toEqual([]);
+    }
+    expect(loader.languagesOf('fake-course', 'development')).toEqual(['hy', 'en']);
+  });
+
+  it('D99: Russian lessons with the same ids are shown; a missing one falls back to English in development', () => {
+    const [first] = fakeRussianLessons();
+    const withRu = createContentLoader({
+      courses: [fakeCourse()],
+      lessons: [
+        approved({ id: 'fc-1-01', lang: 'hy' }),
+        approved({ id: 'fc-1-01', lang: 'en' }),
+        approved({ id: 'fc-1-02', position: 2, lang: 'hy' }),
+        approved({ id: 'fc-1-02', position: 2, lang: 'en' }),
+        { ...first, status: 'approved', meta: approvedMeta },
+      ],
+    });
+    expect(summary(withRu.getLessons('fake-course', 'ru', 'development'))).toEqual([
+      'fc-1-01/ru',
+      'fc-1-02/en fallback',
+    ]);
+    expect(summary(withRu.getLessons('fake-course', 'ru', 'production'))).toEqual(['fc-1-01/ru']);
+    expect(withRu.languagesOf('fake-course', 'production')).toEqual(['hy', 'en', 'ru']);
+  });
+
+  it('D99: the empty course message says the lessons are not ready in this language yet', () => {
+    const languages = (id: string) => (id === 'fake-course' ? (['hy', 'en'] as const).slice() : []);
+    expect(emptyCourseMessage('fake-course', 'ru', 'development', languages)).toBe('home.notInLanguage');
+    expect(emptyCourseMessage('fake-course', 'en', 'development', languages)).toBe('home.noLessons');
+    // A course with no lessons in any language is simply coming soon.
+    expect(emptyCourseMessage('empty', 'ru', 'development', languages)).toBe('home.noLessons');
   });
 });
 

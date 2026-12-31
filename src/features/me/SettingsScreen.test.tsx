@@ -9,6 +9,7 @@ import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 import { useServer } from '@/state/server';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
+import { followSavedLanguage } from '@/state/language';
 import { fakeResult } from '@/state/testing';
 
 import { SettingsScreen, type SettingsScreenProps } from './SettingsScreen';
@@ -35,6 +36,23 @@ describe('Settings (D87)', () => {
     await fireEvent.press(screen.getByRole('button', { name: /^App language/ }));
     await fireEvent.press(screen.getByRole('button', { name: 'Հայերեն' }));
     expect(useSettings.getState().uiLanguage).toBe('hy');
+    await i18n.changeLanguage('en');
+  });
+
+  it('R1, D99: Русский is offered with the others, each in its own language; switching keeps progress', async () => {
+    const stop = followSavedLanguage();
+    const results = useProgress.getState().results;
+    await render(<MeScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /^App language, English/ }));
+    const names = ['Հայերեն', 'English', 'Русский'];
+    for (const name of names) expect(screen.getByRole('button', { name })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Русский' }));
+    expect(useSettings.getState().uiLanguage).toBe('ru');
+    // Every text changes at once, and nothing learned is lost.
+    expect(i18n.language).toBe('ru');
+    expect(await screen.findByRole('button', { name: /^Язык приложения, Русский/ })).toBeOnTheScreen();
+    expect(useProgress.getState().results).toBe(results);
+    stop();
     await i18n.changeLanguage('en');
   });
 

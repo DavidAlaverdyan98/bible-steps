@@ -1,0 +1,94 @@
+{
+  "id": "sb-22-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 22,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A mother who did not give up",
+  "passageLabel": "The Canaanite woman in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 15,
+    "verses": "21-28"
+  },
+  "estMinutes": 3,
+  "summary": "A foreign woman cries out to Jesus for her sick daughter. The disciples want to send her away, and Jesus at first says that he was sent to Israel. She does not give up, and Jesus praises her great faith and heals her daughter.",
+  "exercises": [
+    {
+      "id": "sb-22-05-e21",
+      "type": "true_false",
+      "statement": "The woman went away when the disciples wanted to be rid of her.",
+      "answer": false,
+      "explain": "She came nearer, knelt down and said: Lord, help me."
+    },
+    {
+      "id": "sb-22-05-e22",
+      "type": "multiple_choice",
+      "prompt": "For whom was she asking?",
+      "options": [
+        "Herself",
+        "Her servant",
+        "Her husband",
+        "Her daughter"
+      ],
+      "answer": 3,
+      "explain": "Love for her child gave her courage to keep on asking."
+    },
+    {
+      "id": "sb-22-05-e23",
+      "type": "fill_gap",
+      "text": "The woman said that even the ___ eat the crumbs from the table.",
+      "options": [
+        "dogs",
+        "birds",
+        "mice"
+      ],
+      "answer": 0,
+      "explain": "With this humble answer she showed how much she trusted his goodness."
+    },
+    {
+      "id": "sb-22-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The woman",
+          "right": "Would not give up"
+        },
+        {
+          "left": "The disciples",
+          "right": "Wanted to send her away"
+        },
+        {
+          "left": "Jesus",
+          "right": "Praised her faith"
+        },
+        {
+          "left": "The daughter",
+          "right": "Was healed at once"
+        }
+      ],
+      "explain": "Like Ruth, a foreigner found a place with the God of Israel."
+    },
+    {
+      "id": "sb-22-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The woman cries for help",
+        "The disciples complain",
+        "She kneels before Jesus",
+        "Her daughter is healed"
+      ],
+      "explain": "Her faith crossed every wall in her way."
+    }
+  ],
+  "reflection": "For whom do you keep praying without giving up?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: The first words of Jesus in this passage can sound hard. Please check that the lesson explains the scene fairly."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-12-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 12,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Nets full of fish",
+  "passageLabel": "The great catch of fish in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 5,
+    "verses": "1-11"
+  },
+  "estMinutes": 3,
+  "summary": "Peter has worked all night and caught nothing. Jesus tells him to let down the nets once more, and they fill with so many fish that they begin to tear. Peter falls to his knees, and Jesus tells him not to be afraid.",
+  "exercises": [
+    {
+      "id": "sb-12-04-e21",
+      "type": "true_false",
+      "statement": "Peter told Jesus that he deserved such a miracle.",
+      "answer": false,
+      "explain": "He said he was a sinful man, and still Jesus called him."
+    },
+    {
+      "id": "sb-12-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Why did Peter let down the nets again?",
+      "options": [
+        "Because Jesus told him to",
+        "Because his friends were laughing",
+        "Because the night had been good",
+        "Because he saw many fish"
+      ],
+      "answer": 0,
+      "explain": "He was tired and unsure, but he trusted the word of Jesus."
+    },
+    {
+      "id": "sb-12-04-e23",
+      "type": "fill_gap",
+      "text": "They caught so many fish that the ___ began to tear.",
+      "options": [
+        "sails",
+        "nets",
+        "clothes"
+      ],
+      "answer": 1,
+      "explain": "Friends in another boat had to come and help."
+    },
+    {
+      "id": "sb-12-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter",
+          "right": "Said he was a sinful man"
+        },
+        {
+          "left": "James and John",
+          "right": "Were his partners"
+        },
+        {
+          "left": "The second boat",
+          "right": "Came to help"
+        },
+        {
+          "left": "Jesus",
+          "right": "Said: do not be afraid"
+        }
+      ],
+      "explain": "Like Moses, Peter felt too small for God's call."
+    },
+    {
+      "id": "sb-12-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They work all night in vain",
+        "Jesus asks them to try again",
+        "The nets fill with fish",
+        "They leave everything and follow"
+      ],
+      "explain": "On the best working day of their lives they left the boats behind."
+    }
+  ],
+  "reflection": "Where might Jesus be asking you to try once more?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

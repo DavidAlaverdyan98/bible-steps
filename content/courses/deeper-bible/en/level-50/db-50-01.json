@@ -1,0 +1,93 @@
+{
+  "id": "db-50-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 50,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Before they call I will answer",
+  "passageLabel": "The new creation in Isaiah",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 65,
+    "verses": "17-25"
+  },
+  "estMinutes": 4,
+  "summary": "God says that he is creating new heavens and a new earth. In this world no weeping is heard any more, people live in the houses that they built themselves, and nobody works in vain. God is so near that he answers before anyone calls, and wolf and lamb graze together.",
+  "exercises": [
+    {
+      "id": "db-50-01-e21",
+      "type": "true_false",
+      "statement": "In this picture people still build houses and plant vineyards.",
+      "answer": true,
+      "explain": "God's new world is not empty but full of good work."
+    },
+    {
+      "id": "db-50-01-e22",
+      "type": "multiple_choice",
+      "prompt": "When does God answer, according to this passage?",
+      "options": [
+        "Before they call",
+        "Never",
+        "After many years",
+        "Only at the temple"
+      ],
+      "answer": 0,
+      "explain": "Conversation with God is no longer a struggle."
+    },
+    {
+      "id": "db-50-01-e23",
+      "type": "fill_gap",
+      "text": "The ___ and the lamb shall graze together.",
+      "options": [
+        "horse",
+        "wolf",
+        "ox"
+      ],
+      "answer": 1,
+      "explain": "Not even nature needs to fear any more."
+    },
+    {
+      "id": "db-50-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Former troubles",
+          "right": "Are forgotten"
+        },
+        {
+          "left": "Houses",
+          "right": "Those who build live in them"
+        },
+        {
+          "left": "Work",
+          "right": "Is no longer in vain"
+        },
+        {
+          "left": "Wolf and lamb",
+          "right": "Graze together"
+        }
+      ],
+      "explain": "Think of exile: others had lived in the houses they had built."
+    },
+    {
+      "id": "db-50-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "I create new heavens and a new earth",
+        "No weeping is heard any more",
+        "They will not work in vain",
+        "Wolf and lamb graze together"
+      ],
+      "explain": "The Bible began with a creation, and it moves towards a new one."
+    }
+  ],
+  "reflection": "What work of yours do you hope is not in vain?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

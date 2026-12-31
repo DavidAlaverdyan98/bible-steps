@@ -181,6 +181,14 @@ lesson's progress won't be saved." with Leave and Stay, in a HeroSheet (D88).
 - Wrong answers show "Not quite", a kind line, the correct answer and its explanation together,
   then an orange "Got it". The hero looks surprised (`oops`). Only questions that will repeat
   say "This one comes back at the end of the lesson."
+- The answers stay visible (right or wrong alike). The sheet takes at most about 40% of the
+  screen; a long explanation scrolls inside it and the action stays visible. It has no dark layer
+  and lets the exercise scroll under it, with room at the bottom as tall as the sheet; the exercise
+  scrolls by itself so the answer chosen and the right one sit above the sheet. The answers are
+  locked, and × waits until the sheet closes. The chosen option is marked wrong (red, ✗) and the
+  right one right (green, ✓); in match pairs each item whose first try was wrong is marked wrong,
+  in put-in-order each misplaced item. When both can't fit above the sheet (small phone, large
+  text), the sheet also says "Your answer" next to the right answer.
 - The hero sits on the top edge. Sounds and haptics follow D37. With reduced motion the panel
   appears instantly and the hero stays still. The screen reader announces the result and the explanation,
   then focus moves to the action.
@@ -188,7 +196,13 @@ lesson's progress won't be saved." with Leave and Stay, in a HeroSheet (D88).
 **S09 Lesson complete (R8, R10).** "+4 minutes"; the today ring moving toward the goal; streak
 preview; confetti, the minutes counting up and the hero celebrating (none of the movement with
 reduce motion); when today's goal is met, the ring turns gold and the flame grows. The lesson's reflection question under "Something to think about" (not graded, no
-text box). From Step 2, a quiet sync note ("Saved" or "Will save when you're online"). "Continue" →
+text box). Layout, the same in every language: the hero in the middle of the top edge, × in the
+top-right corner; the title centred under the hero, at heading size so it stays on one line at
+100% text (when large text wraps it, a short last word stays with the one before it); the hero's
+line centred under it, never repeating the minutes; one row with the ring on the left and, centred
+on its right, "+4 minutes" over the streak; the sync note on its own small centred line; then the
+reflection and "Continue", which stays pinned while the rest scrolls. A lesson finished too quickly
+(D71) shows its note in place of the hero's line and no "+ minutes". From Step 2, a quiet sync note ("Saving…", "Saved", or why it isn't saved yet, D100). "Continue" →
 Home, or → S11 after the very first lesson if not signed in.
 
 **S16 Level and course complete (Step 3, D67).** After the last lesson of a level: "Level 1

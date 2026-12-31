@@ -6,103 +6,88 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "God's promise to Abram",
-  "passageLabel": "God's call and promise to Abram in the book of Genesis",
+  "title": "Two houses in a storm",
+  "passageLabel": "The two builders in the Gospel of Matthew",
   "passageRef": {
-    "book": "GEN",
-    "chapter": 12,
-    "verses": "1-9"
+    "book": "MAT",
+    "chapter": 7,
+    "verses": "24-29"
   },
-  "estMinutes": 4,
-  "summary": "God tells Abram to leave his home and family for a new land, and promises to bless him and to bless all peoples through him. Abram sets out with Sarai and Lot and travels to Canaan. Later, when Abram still has no children, God shows him the stars and promises him as many descendants, and Abram believes God.",
+  "estMinutes": 3,
+  "summary": "Jesus tells about two men who each build a house. One builds on rock, the other on sand, and then rain, rivers and wind come against both. Only the house on the rock stands, like a person who hears Jesus and does what he says.",
   "exercises": [
     {
-      "id": "sb-3-05-e1",
+      "id": "sb-3-05-e21",
+      "type": "true_false",
+      "statement": "The storm came against both houses.",
+      "answer": true,
+      "explain": "The storm was the same for both. The difference was what lay under the house."
+    },
+    {
+      "id": "sb-3-05-e22",
       "type": "multiple_choice",
-      "prompt": "What did God promise Abram when he called him?",
+      "prompt": "Who is like the wise builder?",
       "options": [
-        "To bless him and to bless all peoples through him",
-        "To make him rich in gold",
-        "To give him an easy life with no troubles",
-        "To make him a great builder of cities"
+        "Someone who hears Jesus and does what he says",
+        "Someone who only listens",
+        "Someone with a big house",
+        "Someone who never meets a storm"
       ],
       "answer": 0,
-      "explain": "God promised to make Abram into a great nation and said that all the peoples of the earth would be blessed through him."
+      "explain": "Noah heard God and acted. Jesus asks for the same: to hear and to do."
     },
     {
-      "id": "sb-3-05-e2",
-      "type": "true_false",
-      "statement": "Abram built an altar to the Lord in the land of Canaan.",
-      "answer": true,
-      "explain": "When the Lord appeared to him in Canaan and promised the land to his descendants, Abram built an altar there."
+      "id": "sb-3-05-e23",
+      "type": "fill_gap",
+      "text": "The foolish man built his house on ___.",
+      "options": [
+        "sand",
+        "rock",
+        "wood"
+      ],
+      "answer": 0,
+      "explain": "Sand moves when the water comes, and the house fell with a great crash."
     },
     {
-      "id": "sb-3-05-e3",
+      "id": "sb-3-05-e24",
       "type": "match_pairs",
-      "prompt": "Match each one with who or what it is.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Sarai",
-          "right": "Abram's wife"
+          "left": "The rock",
+          "right": "Hearing and doing"
         },
         {
-          "left": "Lot",
-          "right": "Abram's nephew"
+          "left": "The sand",
+          "right": "Hearing but not doing"
         },
         {
-          "left": "Canaan",
-          "right": "The land God promised"
+          "left": "The storm",
+          "right": "Hard times"
         },
         {
-          "left": "The stars",
-          "right": "A picture of Abram's many descendants"
+          "left": "The crowd",
+          "right": "Was amazed at his teaching"
         }
       ],
-      "explain": "God's promise covered Abram's family, a land and more descendants than anyone could count."
+      "explain": "People noticed that Jesus taught with real authority."
     },
     {
-      "id": "sb-3-05-e4",
-      "type": "fill_gap",
-      "text": "God took Abram outside and told him to count the ___.",
-      "options": [
-        "stars",
-        "sheep",
-        "trees"
-      ],
-      "answer": 0,
-      "explain": "God said Abram's descendants would be like the stars: far too many to count."
-    },
-    {
-      "id": "sb-3-05-e5",
+      "id": "sb-3-05-e25",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God calls Abram to leave his home",
-        "Abram sets out with Sarai and Lot",
-        "Abram arrives in Canaan",
-        "God shows Abram the stars",
-        "Abram believes God's promise"
+        "A man builds on sand",
+        "The rain falls",
+        "The wind beats against the house",
+        "The house falls"
       ],
-      "explain": "God's call came first; time passed, and Abram kept trusting God's promise."
-    },
-    {
-      "id": "sb-3-05-e6",
-      "type": "multiple_choice",
-      "prompt": "What was Abram worried about when God promised to reward him?",
-      "options": [
-        "He still had no children",
-        "He was lost in the desert",
-        "Enemies had taken his tents",
-        "He could not find water"
-      ],
-      "answer": 0,
-      "explain": "Abram feared that a servant would inherit everything he had, but God promised him a son of his own."
+      "explain": "The weak foundation was seen only when the storm came."
     }
   ],
-  "reflection": "Abram trusted God before he could see how the promise would come true. What is one step of trust you could take this week?",
+  "reflection": "Which words of Jesus would you like to practise this week?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
-    "reviewedBy": [],
-    "notes": "Plan passage: GEN 12; 15. passageRef holds one chapter, so it links to the call in GEN 12; the stars and the last exercise come from GEN 15."
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
   }
 }

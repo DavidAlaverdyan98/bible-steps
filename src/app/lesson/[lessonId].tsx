@@ -2,6 +2,7 @@ import { Redirect, router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
 import { mustSignUp } from '@/features/account/signUpGate';
+import { useShowAllLevels } from '@/features/dev/allLevels';
 import { LessonPlayer, LessonUnavailable } from '@/features/lesson/LessonPlayer';
 import { useLessonEntry } from '@/features/lesson/useLessonEntry';
 
@@ -18,7 +19,8 @@ function finished() {
 
 export default function LessonScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
-  const entry = useLessonEntry(lessonId);
+  // D95: with "Show all levels" on (development builds), a locked lesson plays in test mode.
+  const entry = useLessonEntry(lessonId, useShowAllLevels());
   // Decided once, when the lesson opens (R25, D34).
   const [blocked] = useState(mustSignUp);
   if (blocked) return <Redirect href="/sign-up" />;
@@ -27,7 +29,12 @@ export default function LessonScreen() {
       {/* No iOS swipe-back: leaving a lesson always asks first. */}
       <Stack.Screen options={{ gestureEnabled: false }} />
       {entry.ok ? (
-        <LessonPlayer entry={entry.value} onExit={exit} onFinished={finished} />
+        <LessonPlayer
+          entry={entry.value}
+          testMode={entry.value.testMode}
+          onExit={exit}
+          onFinished={entry.value.testMode ? exit : finished}
+        />
       ) : (
         <LessonUnavailable onHome={exit} />
       )}

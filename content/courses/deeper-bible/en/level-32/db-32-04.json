@@ -1,0 +1,93 @@
+{
+  "id": "db-32-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 32,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The messenger before the Lord",
+  "passageLabel": "Malachi promises a messenger",
+  "passageRef": {
+    "book": "MAL",
+    "chapter": 3,
+    "verses": "1-4"
+  },
+  "estMinutes": 4,
+  "summary": "The temple stands again, but the people have grown tired and ask where the God of justice is. Malachi answers with a promise that is also a warning: a messenger will prepare the way, and then the Lord himself will suddenly come to his temple. He comes like a refiner's fire, not to destroy but to purify.",
+  "exercises": [
+    {
+      "id": "db-32-04-e21",
+      "type": "true_false",
+      "statement": "The refiner's fire is meant to destroy the silver.",
+      "answer": false,
+      "explain": "It removes the impurities so that the silver shines."
+    },
+    {
+      "id": "db-32-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What will the messenger do?",
+      "options": [
+        "Build a new palace",
+        "Lead an army",
+        "Collect the taxes",
+        "Prepare the way for the Lord"
+      ],
+      "answer": 3,
+      "explain": "The Gospels see John the Baptist in this messenger."
+    },
+    {
+      "id": "db-32-04-e23",
+      "type": "fill_gap",
+      "text": "He will sit as a refiner and purifier of ___.",
+      "options": [
+        "silver",
+        "wood",
+        "water"
+      ],
+      "answer": 0,
+      "explain": "A refiner sits close by and does not take his eyes off the metal."
+    },
+    {
+      "id": "db-32-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The messenger",
+          "right": "Goes ahead"
+        },
+        {
+          "left": "The Lord",
+          "right": "Comes suddenly to his temple"
+        },
+        {
+          "left": "The fire",
+          "right": "Purifies"
+        },
+        {
+          "left": "The soap",
+          "right": "Washes clean"
+        }
+      ],
+      "explain": "Malachi stands at the end of the Old Testament prophets, and his gaze goes forward."
+    },
+    {
+      "id": "db-32-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "I send my messenger",
+        "The Lord comes to his temple",
+        "Who can stand when he appears",
+        "He purifies like silver"
+      ],
+      "explain": "After Malachi the waiting becomes long, but the last word was a promise."
+    }
+  ],
+  "reflection": "What in you could God purify like silver?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

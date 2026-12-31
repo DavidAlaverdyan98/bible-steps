@@ -42,12 +42,40 @@ it('R4: future roads stay hidden and the light stops at the current lamp', () =>
   ]);
 });
 
-it('R22: manifest-only levels have one waiting banner even with two languages', () => {
+describe('D95: "Show all levels" (development builds)', () => {
+  const lessons = [
+    item(1, 'done'),
+    item(2, 'current'),
+    item(1, 'locked', 2),
+    item(2, 'locked', 2),
+    item(1, 'locked', 3),
+  ];
+
+  it('D95: on, every level shows, and locked lamps stay locked', () => {
+    const rows = roadRows(course, 'en', lessons, [], 320, 88, true);
+    expect(rows.filter((r) => r.kind === 'level').map((r) => r.level)).toEqual([3, 2, 1]);
+    expect(rows.filter((r) => r.kind === 'lamp').map((r) => r.state)).toEqual([
+      'locked',
+      'locked',
+      'locked',
+      'current',
+      'done',
+    ]);
+  });
+
+  it('D95: off, the road is exactly the designed one: later levels hidden', () => {
+    const off = roadRows(course, 'en', lessons, [], 320, 88, false);
+    expect(off).toEqual(roadRows(course, 'en', lessons, [], 320, 88));
+    expect(off.filter((r) => r.kind === 'level').map((r) => r.level)).toEqual([1]);
+  });
+});
+
+it('R22: manifest-only levels have one waiting banner even with several languages', () => {
   const pack = {
     course: course.id,
     level: 2,
     version: 1,
-    title: { en: 'Two', hy: 'Երկու' },
+    title: { en: 'Two', hy: 'Երկու', ru: 'Два' },
     path: '',
     lessons: 5,
     bytes: 1,
@@ -60,6 +88,7 @@ it('R22: manifest-only levels have one waiting banner even with two languages', 
     [
       { ...pack, lang: 'en' },
       { ...pack, lang: 'hy' },
+      { ...pack, lang: 'ru' },
     ],
     320,
     88,
@@ -157,7 +186,8 @@ it('D16: measures the header, banner and content before centring a distant lamp'
 
 it.each([
   [500, 260 + 180 + 5 * 88 + roadEnd - 500],
-  [900, 0],
+  // A screen taller than the whole road: nothing to scroll.
+  [1000, 0],
 ])('S05: on a %i dp screen the first lesson never scrolls past the end of the road', (h, end) => {
   const content = 260 + 180 + 5 * 88 + roadEnd;
   expect(roadOffset(5, h, 88, 260, 180, content)).toBe(end);

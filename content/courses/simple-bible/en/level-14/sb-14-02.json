@@ -1,0 +1,93 @@
+{
+  "id": "sb-14-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 14,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Water from the rock",
+  "passageLabel": "Water at Rephidim in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 17,
+    "verses": "1-7"
+  },
+  "estMinutes": 3,
+  "summary": "The people come to a place with no water and quarrel with Moses. Moses cries out to God. God tells him to strike a rock with his staff, and water comes out for everyone.",
+  "exercises": [
+    {
+      "id": "sb-14-02-e21",
+      "type": "true_false",
+      "statement": "Moses dug a deep well to find the water.",
+      "answer": false,
+      "explain": "He struck the rock, as God had told him, and water came out."
+    },
+    {
+      "id": "sb-14-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the people ask in their doubt?",
+      "options": [
+        "When is the feast?",
+        "Is the Lord among us or not?",
+        "Who made the sea?",
+        "Where is Pharaoh?"
+      ],
+      "answer": 1,
+      "explain": "They had seen many wonders, but thirst made them doubt again."
+    },
+    {
+      "id": "sb-14-02-e23",
+      "type": "fill_gap",
+      "text": "Moses struck the ___ with the same staff he had used at the river.",
+      "options": [
+        "tree",
+        "rock",
+        "ground"
+      ],
+      "answer": 1,
+      "explain": "In Egypt the staff made water undrinkable. Here it brought water for life."
+    },
+    {
+      "id": "sb-14-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The people",
+          "right": "Quarrelled with Moses"
+        },
+        {
+          "left": "Moses",
+          "right": "Cried out to God"
+        },
+        {
+          "left": "The elders",
+          "right": "Saw what happened"
+        },
+        {
+          "left": "The rock",
+          "right": "Gave water"
+        }
+      ],
+      "explain": "Moses brought the people's anger to God in prayer."
+    },
+    {
+      "id": "sb-14-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people find no water",
+        "They complain to Moses",
+        "Moses prays",
+        "Water comes from the rock"
+      ],
+      "explain": "God gave water where nobody expected it."
+    }
+  ],
+  "reflection": "When you are upset, do you complain to people or do you talk to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

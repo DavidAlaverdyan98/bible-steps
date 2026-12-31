@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { toLang } from '@/domain/languages.ts';
 import { Button } from '@/ui/Button';
 import { Hero } from '@/ui/hero/Hero';
 import { LAMP_STYLES } from '@/ui/hero/lampStyles';
@@ -28,7 +29,7 @@ export function LampStylesPreview({ scheme, onSchemeChange }: Props) {
 
 function PreviewContent({ scheme, onSchemeChange }: Props) {
   const { t, i18n } = useTranslation();
-  const lang = i18n.language === 'hy' ? 'hy' : 'en';
+  const lang = toLang(i18n.language);
   return (
     <Screen scroll>
       <Text variant="title">{t('dev.lampStyles')}</Text>

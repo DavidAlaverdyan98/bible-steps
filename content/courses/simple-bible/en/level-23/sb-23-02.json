@@ -1,0 +1,93 @@
+{
+  "id": "sb-23-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 23,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Hannah keeps her promise",
+  "passageLabel": "Hannah brings Samuel to the house of God",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 1,
+    "verses": "21-28"
+  },
+  "estMinutes": 3,
+  "summary": "When Samuel is old enough, Hannah takes him to God's house at Shiloh. She tells Eli that she is the woman who once prayed there. God gave her what she asked, and now she gives the boy to serve the Lord.",
+  "exercises": [
+    {
+      "id": "sb-23-02-e21",
+      "type": "true_false",
+      "statement": "Hannah forgot her promise when the baby was born.",
+      "answer": false,
+      "explain": "She waited until he no longer needed her milk, and then she brought him as she had promised."
+    },
+    {
+      "id": "sb-23-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Hannah tell Eli?",
+      "options": [
+        "I am lost",
+        "I want to leave",
+        "I need money",
+        "I prayed for this child"
+      ],
+      "answer": 3,
+      "explain": "Samuel was an answer she could hold by the hand."
+    },
+    {
+      "id": "sb-23-02-e23",
+      "type": "fill_gap",
+      "text": "The house of God was at ___.",
+      "options": [
+        "Jericho",
+        "Shiloh",
+        "Babel"
+      ],
+      "answer": 1,
+      "explain": "Hannah's family came there every year to worship."
+    },
+    {
+      "id": "sb-23-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hannah",
+          "right": "Kept her word"
+        },
+        {
+          "left": "Samuel",
+          "right": "Was still very young"
+        },
+        {
+          "left": "Eli",
+          "right": "Received the boy"
+        },
+        {
+          "left": "Elkanah",
+          "right": "Agreed with Hannah's plan"
+        }
+      ],
+      "explain": "What had come as a gift was given back with thanks."
+    },
+    {
+      "id": "sb-23-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel is born",
+        "Hannah cares for him at home",
+        "She brings him to Shiloh",
+        "They worship the Lord"
+      ],
+      "explain": "Prayer, gift and thanks belong together in Hannah's story."
+    }
+  ],
+  "reflection": "What promise do you want to keep?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

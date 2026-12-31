@@ -76,6 +76,40 @@ describe('server store', () => {
     const state = (await open(kv)).getState();
     expect([state.snapshot, state.review]).toEqual([fakeServerState(), null]);
   });
+
+  it('D94: a version-1 snapshot moves old completions to the retired ID and drops old Practice items, once', async () => {
+    const course = fakeServerState().courses[0];
+    if (!course) throw new Error('fixture');
+    const saved = fakeServerState({
+      streak: { current: 4, longest: 9 },
+      courses: [{ ...course, completedLessonIds: ['sb-1-01', 'sb-3-05', 'sb-4-01'] }],
+    });
+    const newItem = { ...ITEM, exerciseId: 'sb-1-01-e22' };
+    const kv = memoryKeyValue({
+      server: JSON.stringify({
+        state: { snapshot: saved, lastSyncAt: AT, review: { cursor: 7, items: [ITEM, newItem] } },
+        version: 1,
+      }),
+    });
+    const state = (await open(kv)).getState();
+    expect(state.snapshot?.courses[0]?.completedLessonIds).toEqual([
+      'sb-1-01.old',
+      'sb-3-05.old',
+      'sb-4-01',
+    ]);
+    expect(state.snapshot?.streak).toEqual({ current: 4, longest: 9 });
+    expect(state.review).toEqual({ cursor: 7, items: [newItem] });
+
+    // Saved again as version 2: a later sync's new sb-1-01 is never renamed.
+    state.saveSnapshot(
+      fakeServerState({ courses: [{ ...course, completedLessonIds: ['sb-1-01'] }] }),
+      AT,
+    );
+    await flush();
+    expect((await open(kv)).getState().snapshot?.courses[0]?.completedLessonIds).toEqual([
+      'sb-1-01',
+    ]);
+  });
 });
 
 it('R29: a slow status write cannot replace a later official snapshot after restart', async () => {

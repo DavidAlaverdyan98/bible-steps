@@ -24,7 +24,7 @@ function entry(text: string, level: number, path = `packs/fake-course/en/level-$
     path,
     lessons: 1,
     bytes: text.length,
-    title: { hy: 'Երկրորդ մակարդակ', en: 'Second level' },
+    title: { hy: 'Երկրորդ մակարդակ', en: 'Second level', ru: 'Второй уровень' },
   };
 }
 

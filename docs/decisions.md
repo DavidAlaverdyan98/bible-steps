@@ -145,17 +145,18 @@ answers; `exerciseCount` = distinct exercises.
 **D32 — Lesson language** · `DEFAULT`
 Lessons appear in the app language. If a lesson has no version in that language yet, development and
 preview builds show the other language with a "Not translated yet" badge. In the production channel
-every approved lesson must exist in both `hy` and `en`; the validator fails otherwise.
+every approved lesson must exist in every app language (`hy`, `en` and `ru`, D99); the validator
+fails otherwise.
 
 **D33 — Order of answer options** · `DEFAULT`
 Multiple-choice and fill-the-gap options are shuffled each time the exercise is shown (the random
 function is passed in, so tests are repeatable). True/false always shows True, then False. Grading
 always uses the index in the lesson file.
 
-**D39 — Approved in both languages** · `CONFIRMED` (Dec 8, 2026)
+**D39 — Approved in every language** · `CONFIRMED` (Dec 8, 2026; every language since D99)
 Reading of D32 and validator rule 6. In the production channel, a lesson that is `approved` in one
-language needs an `approved` version in the other language too; a draft or missing version there is
-a validator error. So Armenian and English users always see the same path.
+language needs an `approved` version in every other app language too; a draft or missing version
+there is a validator error. So Armenian, English and Russian users always see the same path.
 
 **D40 — The goal before the first goal choice** · `CONFIRMED` (Dec 8, 2026)
 For a day before the earliest entry in the goal history, the earliest goal applies; with no history at
@@ -258,6 +259,42 @@ reviewer confirms each term once in `content/glossary-hy.md` ("Bible terms to co
 lessons use the confirmed form. Where that translation's word would confuse readers (for example
 Passover and Easter), the reviewer chooses and the glossary notes it.
 
+**D94 — The 500-lesson import replaces the first 50 lessons; their results are retired, not deleted (R4, R29, D16, D64)** · `CONFIRMED` (Dec 26, 2026, David)
+The first 50 draft lessons (25 IDs in hy and en: Simple Bible levels 1–3, Deeper Bible levels 1–2)
+were replaced by 500 new draft lessons (levels 1–50 of both courses, each in hy and en) that reuse
+their IDs. Old progress is cleared without touching streaks, minutes, challenge points, accounts,
+lamps or purchases:
+- **Retired ID.** A lesson result with one of those 25 IDs and 6 or more exercises (every old lesson
+  had 6 or 7, every new one has 5) keeps everything but its lesson ID, which becomes `<id>.old`
+  (`sb-1-01.old`), on the phone and on the server alike, so sync never brings the old ID back or
+  makes a double (results are matched by `clientResultId`, D13). The rule is
+  `src/domain/retiredLessons.ts`.
+- **Effect.** Retired results still count for minutes, streak days, challenge points and the
+  "lessons finished" total on Me, but never mark a new lesson done or unlock one: the new
+  `sb-1-01` starts as not done. Their Practice items go (the exercises no longer exist).
+- **Once only.** The phone does it when it loads data saved by an older build (progress store
+  version 2, server snapshot version 2). The server does it with
+  `supabase/scripts/retire-old-lessons.sql`, which backs up the rows it changes in `admin.d94_*`
+  tables and does nothing on a second run. It is a script, not a migration, so it never reaches
+  production, which never showed the old draft lessons.
+- **Order on a cloud project:** the script, then the new catalog and packs, then the new build.
+  A result of an old lesson that was still unsent when the new build arrived is refused by the
+  server as an unknown lesson (D11): open the old build online and let it sync first.
+
+**D95 — "Show all levels": a development-build switch to check every lesson (R4, S05, D69)** · `CONFIRMED` (Dec 26, 2026, David)
+The road shows only the current level (S05), so checking 500 lessons would mean playing through
+them. Development builds get a switch for that; everyone else keeps the road as designed:
+- **Where.** Me → Settings, with the other development tools (D87). Off at every start, never
+  saved. Only a development build (`__DEV__`) on the development channel shows it.
+- **Never in other builds.** `src/features/dev/allLevels.tsx` is swapped by Metro for an empty
+  twin on every channel but development (as D69, D81), and `check:release-bundle` fails if its
+  marker appears in a preview or production bundle.
+- **On.** Every level of every downloaded course shows on the road, in the app language. Locked
+  lessons open from their stone in **test mode**: a "Test mode" badge on the intro and the Complete
+  screen, and finishing saves no result, so no progress, minutes, streak, Practice items,
+  challenge points, level reveal or sync. Unlocked lessons play and save as normal.
+- **Off.** The road is exactly the designed one.
+
 ## Accounts
 
 **D18 — The first lesson before an account (R25)** · `DEFAULT`
@@ -307,9 +344,9 @@ days it may keep a streak the server then corrects. Finished lessons are the ser
 list plus those on the phone. Synced results older than 60 days are pruned on the phone; unsent ones
 never are.
 
-**D61 — Saving, said quietly** · `CONFIRMED` (Dec 9, 2026)
+**D61 — Saving, said quietly** · `CHANGED` (Dec 31, 2026, by D100; originally Dec 9, 2026)
 Signed in, Complete says "Saving…" while a sync runs, "Saved" once the server judged the result, and
-"Will save when you're online" otherwise; without an account it says nothing. A `rejected` result is
+"Will save when you're online" otherwise (D100: only when the phone has no network); without an account it says nothing. A `rejected` result is
 removed from progress (D11) with a small note (lesson ID, date, flags; the last 20). Only Me → Sync
 status mentions it ("1 lesson couldn't be saved"); Home and Complete say nothing. Sign-out clears the
 notes.
@@ -454,6 +491,11 @@ Practice offline, so `sync` sends them, incrementally:
 - **Dates and times** go through `src/i18n/format.ts`, with the locale `hy-AM` or `en`. English
   shows a 12-hour clock ("7:00 PM"), Armenian a 24-hour clock ("19:00"). Reminder times are still
   stored as `HH:MM`.
+- **Armenian endings** (Dec 26, 2026, David). An ending is joined with a hyphen only after a
+  number, a time, a price or a Latin word ("5-ից", "19:00-ին", "Google Play-ում", "@ani-ին"). After
+  an Armenian word it is part of the word, so the string holds the whole word: "Learning since"
+  takes the month from `me.sinceMonth` ("2026 թ․ դեկտեմբերից", never "դեկտեմբեր-ից"). A test
+  (`src/i18n/armenianEndings.test.ts`) checks every Armenian string.
 - **`npm run check:strings`** (part of `verify`) fails on a key missing in either language, an
   empty string, `TODO-HY`, placeholders that differ, an Armenian string with no Armenian letters
   (except a short list of names and layouts), a `{{count}}` without plural forms, or a number
@@ -511,7 +553,9 @@ and Russian words) and a reserved list (admin, support, official, church names, 
 **D83 — Christian profile symbols (R26, D74, my-list 2)** · `CONFIRMED` (Dec 18, 2026, David)
 The 16 presets are simple symbols drawn in code. Crosses are allowed. No depictions of Jesus,
 saints or people. The original IDs remain stable for stored profiles, including `sunrise` for
-the default dove. The translated labels name the new symbols.
+the default dove. The translated labels name the new symbols. The picture is round and is shown
+without a frame on every screen (Dec 26, 2026, David); with no picture yet, Me shows a round
+frame of the same size.
 
 **D20 — Invites (R34)** · `DEFAULT`
 Invite link `https://<domain>/i/<code>` (universal link and Android app link), with the fallback
@@ -612,8 +656,9 @@ policy.
 **D25 — The Bible reader link** · `DEFAULT`
 "Read the passage" opens `https://www.bible.com/bible/{versionId}/{BOOK}.{chapter}.{verses}` in the
 in-app browser (expo-web-browser), so returning to the lesson is one tap. Version IDs live in
-`src/config/reader.ts`: English 111 (NIV), Armenian 2860 (New Etchmiadzin, Eastern Armenian). The
-reference itself is never shown as text (R14). See O4.
+`src/config/reader.ts`: English 111 (NIV), Armenian 2860 (New Etchmiadzin, Eastern Armenian),
+Russian 400 (Synodal; its numbering is converted, D99). The reference itself is never shown as text
+(R14). See O4.
 
 **D27 — Content channel (R23)** · `CONFIRMED` (Dec 3, 2026)
 `EXPO_PUBLIC_CONTENT_CHANNEL` is `development`, `preview` or `production`.
@@ -625,8 +670,8 @@ reference itself is never shown as text (R14). See O4.
 **D28 — One font for all text** · `CHANGED` (Dec 8, 2026; first confirmed Dec 6)
 All text uses Noto Sans Armenian, weights 400, 600, 700, 800 and 900; the heavy weights give the game
 look. It also contains Latin letters, digits and « » – — …, so mixed Armenian and Latin text never
-switches fonts mid-line. When a Russian UI is added,
-check its Cyrillic coverage and add Noto Sans for Cyrillic if needed.
+switches fonts mid-line. It has no Cyrillic, so Russian text uses Noto Sans, the same design, picked
+by the letters in the text (D99).
 
 **D29 — Colours: bright and game-like** · `CHANGED` (Dec 8, 2026; replaces the muted indigo of Dec 6)
 A bright palette: blue primary buttons (`#1C7ED6`), green, red and gold for results and
@@ -636,7 +681,7 @@ Bible green, Deeper Bible blue, Apologetics purple). Fills carry only large bold
 colour lives in `src/ui/tokens.ts`. Full palette: `docs/design.md`.
 
 **D30 — No placeholder text in a store build** · `CONFIRMED` (Dec 6, 2026)
-`npm run validate:content` fails on any string containing `TODO-HY` in `content/` or
+`npm run validate:content` fails on any string containing `TODO-HY` or `TODO-RU` (D99) in `content/` or
 `src/i18n/locales/` when the channel is `production` (also when the variable is unset). Other
 channels allow placeholders. `npm run verify` runs the validator as `development`.
 
@@ -817,7 +862,8 @@ shop, coins and paid lessons stay ruled out.
   swaps in the real source.
 - The way into Support on Me (Dec 26, 2026, David; `src/features/me/SupportCard.tsx`): a card
   right under the profile and streak card, in place of the old "Support Bible Steps" row. It has
-  the original lamp (happy, still), "Keep the lamp burning", "Every lesson is free. Help keep it
+  the supporter badge (40 dp, still; Dec 26, 2026, David: the streak card above already shows the
+  lamp), "Keep the lamp burning", "Every lesson is free. Help keep it
   that way." and a full-width "Support" button with a heart, in the collar gold
   (`supportAction`, its 3D edge `supportActionEdge`, dark text `onSupportAction`). The whole
   card opens Support. Only someone who isn't, or no longer is, a supporter sees it; an active or
@@ -921,6 +967,105 @@ phone showed a new streak day, then the sync set it back to 0. So:
   "Lesson finished! It was very quick, so it doesn't count for today's streak. Take a little more
   time with the next one." It still counts as finished and unlocks the next lesson (D11).
 
+**D94 — Tab labels on one line (S05, D85)** · `CONFIRMED` (Dec 27, 2026, David)
+Equal tabs wrapped "Դասընթացներ" onto two lines. So:
+- Each tab is as wide as its pill (at least 48 dp) or its label needs; the free space is shared
+  equally. Labels are measured on the phone, in the bold face, never sized for one word or phone
+  (`fitTabs` in `src/ui/tabFit.ts`).
+- A label never wraps, is never cut and never shows "…". If the labels don't all fit, all four
+  shrink by the same factor; never only one.
+- Tab labels grow with the phone's text setting only up to 130% (`roadSizes.tabLabelMaxFontScale`),
+  an exception to the 200% rule, because the bar has little room. Screen readers still get the
+  full name.
+- The label row has a fixed height, so the bar doesn't change height or jump when the tab or the
+  language changes.
+
+**D95 — The app also opens in Expo Go (D35)** · `CONFIRMED` (Dec 27, 2026, David)
+The development build stays the way to run and test the app (D35), but the app must also open in
+Expo Go on iPhone and Android, for a quick look without a build. In Expo Go:
+- The Google sign-in package (`@react-native-google-signin/google-signin`, the only native package
+  Expo Go lacks) is never loaded: `src/api/nativeSignIn.ts` loads it on first use, not at app
+  start, and only outside Expo Go. Only type imports of it at the top of a file.
+- The Google and Apple buttons are hidden: Expo Go has no Google module, and Apple signs Expo Go's
+  app ID there, which our server doesn't accept. So Expo Go can't sign in to a cloud project; the
+  dev-only local test accounts (D81) still work against the local Supabase.
+- No push token is asked for (`expoPushToken` returns null): Android Expo Go has no push, and on
+  iPhone the token would belong to Expo Go. Local reminders still work.
+- Sign-out and account deletion work without the Google package.
+In development and store builds nothing changes. If the Google module is missing there, the button
+is hidden and the app logs a clear error naming the missing module. Expo Go is detected with
+`inExpoGo()` in `src/lib/expoGo.ts`; Jest runs as a development build unless a test says otherwise.
+
+**D99 — Russian, the third app language (R1, R14, D25, D28, D30, D32, D39, D68)** · `CONFIRMED` (Dec 30, 2026, David)
+The app speaks Armenian, English and Russian. How it works:
+- **One list.** `src/domain/languages.ts` lists the app languages (`hy`, `en`, `ru`, in the order
+  the language choice shows them) with each one's own name, locale, clock, plural forms and
+  letters. Types, settings, schemas, the strings and content checks, the review reports, push
+  texts, the Edge Functions (through `_shared/domain`) and the database check all follow it.
+  Adding a language means adding it there; the type checker and the checks then name every place
+  that still lacks it.
+- **Choosing.** Onboarding and Settings show Հայերեն, English, Русский, each in its own language.
+  A phone set to Russian starts the app in Russian. Changing the language keeps all progress, and
+  texts and lessons change at once.
+- **Russian texts.** Simple, natural Russian with polite «вы» (small letter); always «ё»; He and
+  His for God and Jesus with a capital (Он, Его); names as in the Synodal Bible; «поддержать»,
+  never «пожертвование» (D92). Plurals use `_one`, `_few`, `_many`, `_other`. Dates use `ru-RU` and
+  a 24-hour clock. `npm run check:strings` checks all of this; `npm run strings:report` writes
+  `docs/progress/ru-review.md`, every Russian text next to the English and Armenian, for a Russian
+  speaker to check. Names and key words follow `content/glossary-ru.md` (as D89 does for Armenian).
+- **Font by letters (D28).** Noto Sans Armenian has no Cyrillic, so Cyrillic is drawn in Noto Sans
+  (`assets/fonts/noto-sans/`, cut to Latin, Cyrillic and our signs: 5 weights, 171,696 bytes, OFL
+  licence beside them). `<Text>` picks the font by the letters in the text, not by the app
+  language, so «Русский» looks right in the Armenian app and «Հայերեն» in the Russian one; mixed
+  text is drawn in runs. Text fields pick by their text too (a field mixing Armenian and Cyrillic
+  falls back to the system font for one of them: rare, noted in the backlog). Tab labels stay on
+  one line (D94); `tabFit.test.ts` measures the Russian labels in the real font.
+- **Read the passage (D25).** Russian opens the Synodal translation on bible.com (400). It numbers
+  the Psalms and a few chapters differently, so `passageRef` stays the same in every language and
+  `readerUrl` converts it for Russian only (`src/config/synodalRules.ts`, generated by
+  `npm run synodal:map` from the standard eng and rsc versification maps, plus the bible.com
+  numbering of Daniel 3). A passage that Synodal splits over two chapters opens the chapter holding
+  most of it (bible.com links can't cross chapters). Every psalm lesson and every other changed link
+  was checked on bible.com (`docs/progress/ru-reader-links.md`, tested in `reader.test.ts`).
+- **Lessons.** Russian lessons are files in `ru/` with the same IDs, exercise IDs and types as `en`.
+  The 500 Russian lessons for Simple Bible and Deeper Bible were imported on Dec 30, 2026 as drafts
+  (written with AI; a native Russian reader still has to check them). We don't edit their text. In development and preview, a course with no Russian lesson at
+  all shows "Уроки этого курса на русском языке ещё не готовы." (never English lessons and never
+  an empty screen); once a course has some Russian lessons, a missing one shows in English with the
+  "Not translated yet" badge (D32).
+- **Production needs every language (D30, D39).** In production an approved lesson needs an
+  approved version in every app language, and every app text must exist in every language with no
+  `TODO-HY` or `TODO-RU`. `npm run check:release` checks both and lists approved lessons per course
+  and language. EAS runs it after installing packages (`eas-build-post-install`) and fails a
+  production build; development and preview builds skip it. EAS Update runs no hook, so run
+  `npm run check:release` before a production update. So production builds fail until the Russian
+  lessons are approved. There is no switch to turn this off.
+- **Server.** A profile may save `ru` (migration `20261230120000_russian_ui_language.sql`); `sync`
+  and `update-profile` accept `ru`; challenge notifications go out in the saved language.
+- **Lesson packs.** The manifest's level titles carry every language. An app build from before
+  Russian reads the manifest strictly and refuses a `ru` field, so publish the app update
+  (with Russian) before or together with `npm run packs:upload`.
+- **Usernames.** Usernames are Latin letters only (D74). The offensive-word list already has
+  Russian words in Cyrillic and in Latin spelling (D19), so nothing changes.
+- **Branches merged after this one** (`feature/people`, `feature/support-payments`) must add, for
+  Russian: `ru` in every course's `course.json` (title, description, level titles and abouts),
+  `ru` names in `people.json` for People of the Bible, a Russian string for every new key in
+  `ru.json` (with `_few` and `_many` plural forms), Russian push texts if they add any, `ru` in any
+  new language enum, and Russian lessons with the same IDs. `npm run verify` (types, strings,
+  content schema) names what is missing; `npm run check:release` names missing Russian lessons.
+
+**D100 — Complete says why a result isn't saved yet (changes D61)** · `CONFIRMED` (Dec 31, 2026, David)
+"Will save when you're online" appeared on Wi-Fi: D61 showed it after any sync that didn't save the
+result, whatever the reason. Now the note says what is true. While a sync runs, or before the first
+one: "Saving…". Judged by the server: "Saved". The last sync failed and the phone really has no
+network (expo-network): "Will save when you're online". It has a network but the server didn't
+answer, or answered with a passing error (5xx, 429): "Saved on this phone. Trying again soon" (the
+backoff retries). The server refused the call (a 4xx, an unreadable reply) or the session is gone:
+"Saved on this phone". In every case the result stays on the phone, waiting, and is sent by the next
+sync that works; none is dropped. The reason is kept in memory only, and in development the sync
+logs it (kind, HTTP status and error code, never any data). Without an account Complete still says
+nothing (D61).
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then
@@ -931,7 +1076,7 @@ update the entry above.
 | O1 | App name in English and Armenian, and the icon | "Bible Steps"; Armenian name to choose | Step 5 (store listing) |
 | O2 | Bundle ID / package name (permanent after the first store upload) | `am.david.biblesteps` | Task 1.9 (iOS) or Step 2 |
 | O3 | Armenian form of address in the app | polite «Դուք» | Task 1.2 |
-| O4 | Bible versions for "Read the passage" | English NIV (111), Armenian New Etchmiadzin (2860) | Task 1.3 |
+| O4 | Bible versions for "Read the passage" | English NIV (111), Armenian New Etchmiadzin (2860), Russian Synodal (400, D99) | Task 1.3 |
 | O5 | Show the right answer on the first wrong answer (D26) | yes | Task 1.4 |
 | O6 | Sign-up after the first lesson required, or allow "Not now" (D34) | decided Dec 9, 2026: required | Step 2 |
 | O7 | Legal check in Armenia: consent text, minimum age (D22), notifying the data-protection agency, privacy policy | to do with a lawyer | before Step 2 reaches testers |

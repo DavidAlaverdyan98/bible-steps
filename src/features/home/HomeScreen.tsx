@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { getCourses } from '@/content/loader';
+import { env } from '@/config/env';
+import { emptyCourseMessage, getCourses } from '@/content/loader';
 import { now } from '@/lib/clock';
 import { afterPaint, speed } from '@/lib/speed';
 import {
@@ -133,7 +134,11 @@ export function HomeScreen({
                 <Card>
                   {/* No lessons at all (production before any is approved) is not "all done". */}
                   <Text align="center">
-                    {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
+                    {t(
+                      lessons.length === 0
+                        ? emptyCourseMessage(courseId, lang, env.contentChannel)
+                        : 'home.allDone',
+                    )}
                   </Text>
                 </Card>
               )}

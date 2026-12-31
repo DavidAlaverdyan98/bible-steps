@@ -1,0 +1,93 @@
+{
+  "id": "sb-20-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 20,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Deborah leads the way",
+  "passageLabel": "Deborah and Barak in Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 4,
+    "verses": "1-16"
+  },
+  "estMinutes": 3,
+  "summary": "Deborah is a prophet and judge, and people come to her under a palm tree. She tells Barak that God wants him to face Sisera, who has nine hundred iron chariots. Barak will go only if Deborah goes too, and God gives them victory.",
+  "exercises": [
+    {
+      "id": "sb-20-01-e21",
+      "type": "true_false",
+      "statement": "Barak wanted Deborah to go with him.",
+      "answer": true,
+      "explain": "Her presence gave him courage, because she spoke God's word."
+    },
+    {
+      "id": "sb-20-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Sisera have that Israel feared?",
+      "options": [
+        "Nine hundred iron chariots",
+        "A golden calf",
+        "A great ship",
+        "High walls"
+      ],
+      "answer": 0,
+      "explain": "Israel looked weak against such an army."
+    },
+    {
+      "id": "sb-20-01-e23",
+      "type": "fill_gap",
+      "text": "Deborah sat under a ___ tree and judged the people.",
+      "options": [
+        "palm",
+        "cedar",
+        "fig"
+      ],
+      "answer": 0,
+      "explain": "People came to her with their quarrels, and she helped them."
+    },
+    {
+      "id": "sb-20-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Deborah",
+          "right": "Prophet and judge"
+        },
+        {
+          "left": "Barak",
+          "right": "Led the men of Israel"
+        },
+        {
+          "left": "Sisera",
+          "right": "Led the enemy army"
+        },
+        {
+          "left": "Mount Tabor",
+          "right": "Where Israel gathered"
+        }
+      ],
+      "explain": "God used a wise woman and a hesitant man."
+    },
+    {
+      "id": "sb-20-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Israel cries out for help",
+        "Deborah calls Barak",
+        "They gather on Mount Tabor",
+        "Sisera runs away"
+      ],
+      "explain": "Sisera left his chariot and fled on foot."
+    }
+  ],
+  "reflection": "Whose courage makes you braver?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "sb-8-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 8,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Jacob works for Rachel",
+  "passageLabel": "Jacob in Laban's house, in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 29,
+    "verses": "1-30"
+  },
+  "estMinutes": 3,
+  "summary": "Jacob comes to his uncle Laban and falls in love with Rachel. He works seven years to marry her, but Laban tricks him and gives him Leah instead. Jacob receives Rachel too, and promises seven more years of work.",
+  "exercises": [
+    {
+      "id": "sb-8-01-e21",
+      "type": "true_false",
+      "statement": "The seven years felt like only a few days to Jacob.",
+      "answer": true,
+      "explain": "Genesis says this was because he loved Rachel so much."
+    },
+    {
+      "id": "sb-8-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Where did Jacob first meet Rachel?",
+      "options": [
+        "At a wedding",
+        "On a boat",
+        "At a well",
+        "In a city market"
+      ],
+      "answer": 2,
+      "explain": "She came with her father's sheep, and Jacob rolled the stone from the well."
+    },
+    {
+      "id": "sb-8-01-e23",
+      "type": "fill_gap",
+      "text": "Jacob, who had tricked his father, was now tricked by ___.",
+      "options": [
+        "Laban",
+        "Esau",
+        "Rachel"
+      ],
+      "answer": 0,
+      "explain": "Now he felt what it is like to be deceived."
+    },
+    {
+      "id": "sb-8-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Laban",
+          "right": "Rachel's father"
+        },
+        {
+          "left": "Leah",
+          "right": "The older sister"
+        },
+        {
+          "left": "Rachel",
+          "right": "Kept her father's sheep"
+        },
+        {
+          "left": "Jacob",
+          "right": "Rebekah's son"
+        }
+      ],
+      "explain": "Jacob was a guest, a worker and a relative in this house."
+    },
+    {
+      "id": "sb-8-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob meets Rachel at the well",
+        "He works seven years",
+        "He is given Leah",
+        "He marries Rachel too"
+      ],
+      "explain": "Jacob's years far from home taught him patience."
+    }
+  ],
+  "reflection": "What would you gladly work a long time for?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

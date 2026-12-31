@@ -1,0 +1,93 @@
+{
+  "id": "sb-26-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 26,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A friend and a jealous king",
+  "passageLabel": "Jonathan loves David, and Saul envies him",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 18,
+    "verses": "1-16"
+  },
+  "estMinutes": 3,
+  "summary": "After the victory over Goliath, King Saul's son Jonathan becomes David's close friend. He gives David his own robe and weapons. But when women sing that David has done more than Saul, the king grows jealous and throws a spear at him.",
+  "exercises": [
+    {
+      "id": "sb-26-01-e21",
+      "type": "true_false",
+      "statement": "Saul was glad that the people praised David.",
+      "answer": false,
+      "explain": "The song made him angry, and from then on he watched David with suspicion."
+    },
+    {
+      "id": "sb-26-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jonathan give David as a sign of friendship?",
+      "options": [
+        "A flock of sheep",
+        "A house",
+        "A ship",
+        "His robe and weapons"
+      ],
+      "answer": 3,
+      "explain": "The king's son gave up signs of his own honour."
+    },
+    {
+      "id": "sb-26-01-e23",
+      "type": "fill_gap",
+      "text": "While David played ___, Saul threw a spear at him.",
+      "options": [
+        "games",
+        "ball",
+        "music"
+      ],
+      "answer": 2,
+      "explain": "David's playing used to calm Saul, but envy had filled his heart."
+    },
+    {
+      "id": "sb-26-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jonathan",
+          "right": "Loved David as himself"
+        },
+        {
+          "left": "Saul",
+          "right": "Was full of envy"
+        },
+        {
+          "left": "The women",
+          "right": "Sang about David"
+        },
+        {
+          "left": "David",
+          "right": "Escaped from the spear"
+        }
+      ],
+      "explain": "The same success brought joy to one heart and envy to another."
+    },
+    {
+      "id": "sb-26-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jonathan makes friends with David",
+        "The women sing",
+        "Saul grows jealous",
+        "Saul throws his spear"
+      ],
+      "explain": "Envy that is not stopped can turn into violence."
+    }
+  ],
+  "reflection": "How do you react when a friend succeeds more than you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

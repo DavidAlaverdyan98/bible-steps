@@ -1,0 +1,93 @@
+{
+  "id": "db-25-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 25,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "What is good",
+  "passageLabel": "Micah answers the question of worship",
+  "passageRef": {
+    "book": "MIC",
+    "chapter": 6,
+    "verses": "6-8"
+  },
+  "estMinutes": 4,
+  "summary": "Someone asks what they should bring to God, and the offers grow ever larger: calves, thousands of rams, rivers of oil, even their own child. Micah answers calmly that God has already said what is good. Do justice, love mercy, and walk humbly with your God.",
+  "exercises": [
+    {
+      "id": "db-25-02-e21",
+      "type": "true_false",
+      "statement": "Micah says that God expects ever greater sacrifices.",
+      "answer": false,
+      "explain": "He asks for a way of living and not for a larger gift."
+    },
+    {
+      "id": "db-25-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Which three things does God ask for?",
+      "options": [
+        "Justice, mercy and a humble walk with God",
+        "Knowledge, power and fame",
+        "Fasting, silence and long journeys",
+        "Gold, oil and rams"
+      ],
+      "answer": 0,
+      "explain": "The three belong together: with people, in the heart and before God."
+    },
+    {
+      "id": "db-25-02-e23",
+      "type": "fill_gap",
+      "text": "He has told you, O man, what is ___.",
+      "options": [
+        "good",
+        "easy",
+        "hidden"
+      ],
+      "answer": 0,
+      "explain": "The answer was known. What was missing was the doing."
+    },
+    {
+      "id": "db-25-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "To do justice",
+          "right": "To treat people fairly"
+        },
+        {
+          "left": "To love mercy",
+          "right": "To be kind gladly"
+        },
+        {
+          "left": "To walk humbly",
+          "right": "To live close to God"
+        },
+        {
+          "left": "Rivers of oil",
+          "right": "Offers that miss the point"
+        }
+      ],
+      "explain": "These words gather what Amos, Hosea and Isaiah preached."
+    },
+    {
+      "id": "db-25-02-e25",
+      "type": "order_events",
+      "prompt": "Follow the way through the passage.",
+      "items": [
+        "With what shall I come before the Lord",
+        "Shall I bring calves",
+        "Shall I bring rivers of oil",
+        "God has told you what is good"
+      ],
+      "explain": "Moses had asked: what does the Lord ask of you? Micah gives his answer in one line."
+    }
+  ],
+  "reflection": "Which of the three is hardest for you: justice, mercy or humility?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-12-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 12,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Make me a sanctuary",
+  "passageLabel": "God asks for a dwelling in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 25,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "The freed slaves are to build a dwelling for God, not because he needs a house, but because he wants to live in the midst of them. Everyone whose heart is willing may give. God gives the plan, and people give gold, cloth, wood and skill.",
+  "exercises": [
+    {
+      "id": "db-12-01-e21",
+      "type": "true_false",
+      "statement": "Every person was forced to give a fixed amount for the sanctuary.",
+      "answer": false,
+      "explain": "Only those whose heart moved them were to give."
+    },
+    {
+      "id": "db-12-01-e22",
+      "type": "multiple_choice",
+      "prompt": "Why was the sanctuary to be built?",
+      "options": [
+        "So that God had shelter from rain",
+        "So that they could stop travelling",
+        "So that Moses had a palace",
+        "So that God could dwell among them"
+      ],
+      "answer": 3,
+      "explain": "The text says among them and not only in it."
+    },
+    {
+      "id": "db-12-01-e23",
+      "type": "fill_gap",
+      "text": "Let them make me a sanctuary, that I may ___ among them.",
+      "options": [
+        "rest",
+        "dwell",
+        "hide"
+      ],
+      "answer": 1,
+      "explain": "The God of the mountain wants to come into the middle of the camp."
+    },
+    {
+      "id": "db-12-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gold and silver",
+          "right": "Gifts from willing hearts"
+        },
+        {
+          "left": "The pattern",
+          "right": "Shown by God to Moses"
+        },
+        {
+          "left": "The tent",
+          "right": "Travels with the people"
+        },
+        {
+          "left": "Oil",
+          "right": "For the lamps"
+        }
+      ],
+      "explain": "Eden was the first place where God was near. The tent is a new beginning of this nearness."
+    },
+    {
+      "id": "db-12-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "God asks for gifts",
+        "Those with willing hearts give",
+        "They are to build a sanctuary",
+        "God shows the pattern"
+      ],
+      "explain": "God's plan and people's gifts come together."
+    }
+  ],
+  "reflection": "What would you give so that there is room for God in your surroundings?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

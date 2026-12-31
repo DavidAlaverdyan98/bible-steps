@@ -1,0 +1,93 @@
+{
+  "id": "sb-28-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 28,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Tears and perfume",
+  "passageLabel": "A woman anoints the feet of Jesus in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 7,
+    "verses": "36-50"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus eats at the house of Simon, a Pharisee. A woman known as a sinner washes his feet with her tears, dries them with her hair and pours perfume on them. Simon judges her in silence, but Jesus says that her many sins are forgiven and that she has loved much.",
+  "exercises": [
+    {
+      "id": "sb-28-04-e21",
+      "type": "true_false",
+      "statement": "Jesus answered what Simon was only thinking.",
+      "answer": true,
+      "explain": "Simon said nothing aloud, but Jesus told him a story about two debts."
+    },
+    {
+      "id": "sb-28-04-e22",
+      "type": "multiple_choice",
+      "prompt": "With what did the woman dry the feet of Jesus?",
+      "options": [
+        "With her hair",
+        "With a towel",
+        "With leaves",
+        "With her coat"
+      ],
+      "answer": 0,
+      "explain": "She gave him the welcome that the host had forgotten to give."
+    },
+    {
+      "id": "sb-28-04-e23",
+      "type": "fill_gap",
+      "text": "In the story of Jesus, the one who loves more is the one who was ___ more.",
+      "options": [
+        "praised",
+        "paid",
+        "forgiven"
+      ],
+      "answer": 2,
+      "explain": "Love grows out of thankfulness."
+    },
+    {
+      "id": "sb-28-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Simon",
+          "right": "Gave no water for the feet"
+        },
+        {
+          "left": "The woman",
+          "right": "Wept at the feet of Jesus"
+        },
+        {
+          "left": "The two debtors",
+          "right": "Were both forgiven"
+        },
+        {
+          "left": "Jesus",
+          "right": "Said to her: go in peace"
+        }
+      ],
+      "explain": "Simon saw a sinner. Jesus saw a woman who loved much."
+    },
+    {
+      "id": "sb-28-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus sits at the table",
+        "The woman weeps at his feet",
+        "Jesus tells of two debtors",
+        "He says that her sins are forgiven"
+      ],
+      "explain": "Like David, she came with a broken heart and was not turned away."
+    }
+  ],
+  "reflection": "How do you show thanks for forgiveness?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

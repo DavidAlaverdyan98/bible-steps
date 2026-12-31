@@ -1,0 +1,93 @@
+{
+  "id": "db-49-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 49,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "I have the keys",
+  "passageLabel": "John's vision on Patmos",
+  "passageRef": {
+    "book": "REV",
+    "chapter": 1,
+    "verses": "9-18"
+  },
+  "estMinutes": 4,
+  "summary": "John is in exile on the island of Patmos because of his faith. On the Lord's day he hears a voice like a trumpet and sees one like a son of man, with eyes like fire and a face like the sun. John falls down as if dead, and the hand of the Living One touches him: do not be afraid, I hold the keys of death.",
+  "exercises": [
+    {
+      "id": "db-49-04-e21",
+      "type": "true_false",
+      "statement": "John was on the island because of the word of God.",
+      "answer": true,
+      "explain": "Prisoners of Rome received the vision of the true king."
+    },
+    {
+      "id": "db-49-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What does the figure do when John falls down as though dead?",
+      "options": [
+        "He lays his right hand on him",
+        "He leaves the island",
+        "He calls soldiers",
+        "He turns away"
+      ],
+      "answer": 0,
+      "explain": "The one whose face is like the sun touches gently."
+    },
+    {
+      "id": "db-49-04-e23",
+      "type": "fill_gap",
+      "text": "I was dead, and see, I am ___ for ever.",
+      "options": [
+        "hidden",
+        "alive",
+        "asleep"
+      ],
+      "answer": 1,
+      "explain": "Of no emperor could this be said."
+    },
+    {
+      "id": "db-49-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Patmos",
+          "right": "The island of exile"
+        },
+        {
+          "left": "The lampstands",
+          "right": "The seven churches"
+        },
+        {
+          "left": "The first and the last",
+          "right": "Christ himself"
+        },
+        {
+          "left": "The keys",
+          "right": "Authority over death"
+        }
+      ],
+      "explain": "The son of man, whom Daniel saw from afar, stands among small oppressed churches."
+    },
+    {
+      "id": "db-49-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John hears a voice like a trumpet",
+        "He turns and sees the lampstands",
+        "He falls down as though dead",
+        "A hand is laid on him"
+      ],
+      "explain": "Those who hold the keys can open. The grave is no longer locked."
+    }
+  ],
+  "reflection": "Of which door would you like to know that Jesus has the key?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

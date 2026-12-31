@@ -4,7 +4,9 @@ import * as RN from 'react-native';
 import { localDate } from '@/domain/time.ts';
 import { weekLamps } from '@/domain/week.ts';
 import { i18n } from '@/i18n';
+import { HERO_ASPECT } from '@/ui/hero/Hero';
 import { ThemeOverride } from '@/ui/theme';
+import { sizes, spacing } from '@/ui/tokens';
 
 import { StreakWeekCard } from './StreakWeekCard';
 
@@ -53,3 +55,30 @@ it('D87, D68: the lit streak uses Armenian full stops in the card and its spoken
   expect(screen.getByText(line)).toBeOnTheScreen();
   expect(screen.getByLabelText('Անընդմեջ օրեր՝ 1\u0589 ' + line)).toBeOnTheScreen();
 });
+
+it.each([
+  ['idle', false],
+  ['happy', true],
+] as const)(
+  'S10: the %s lamp is drawn bigger, centred in the old box, so the card keeps its size',
+  async (mood, lit) => {
+    const today = localDate('2027-01-13');
+    await render(<StreakWeekCard streak={1} week={weekLamps(today, (d) => lit && d === today)} />);
+    const box = screen.getByTestId('streak-hero', { includeHiddenElements: true });
+    const drawing = screen.getByTestId('streak-hero-drawing', { includeHiddenElements: true });
+    const road = sizes.hero.road;
+    const big = sizes.hero.streak;
+    expect(big).toBeGreaterThan(road);
+    expect(box).toHaveStyle({ width: road, height: road * HERO_ASPECT });
+    expect(drawing).toHaveStyle({
+      position: 'absolute',
+      left: (road - big) / 2,
+      top: ((road - big) * HERO_ASPECT) / 2,
+      width: big,
+      height: big * HERO_ASPECT,
+    });
+    expect(screen.getByTestId(`hero-${mood}`, { includeHiddenElements: true })).toBeOnTheScreen();
+    // It spreads at most into the card's padding on the left, and stays clear of the words.
+    expect((big - road) / 2).toBeLessThan(spacing.l);
+  },
+);

@@ -1,0 +1,93 @@
+{
+  "id": "sb-47-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 47,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "The first church",
+  "passageLabel": "Three thousand people believe",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 2,
+    "verses": "36-47"
+  },
+  "estMinutes": 3,
+  "summary": "Peter's words cut the listeners to the heart, and they ask what they should do. He calls them to turn to God and be baptised. That day about three thousand people are added, and they share meals, prayers and possessions.",
+  "exercises": [
+    {
+      "id": "sb-47-03-e21",
+      "type": "true_false",
+      "statement": "The new believers each kept to themselves.",
+      "answer": false,
+      "explain": "They met every day, ate together and prayed."
+    },
+    {
+      "id": "sb-47-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the people ask Peter?",
+      "options": [
+        "Where is the king?",
+        "What does it cost?",
+        "Who are you?",
+        "What shall we do?"
+      ],
+      "answer": 3,
+      "explain": "Real listening leads to a question like this."
+    },
+    {
+      "id": "sb-47-03-e23",
+      "type": "fill_gap",
+      "text": "They broke ___ in their homes and ate with glad hearts.",
+      "options": [
+        "bread",
+        "swords",
+        "stones"
+      ],
+      "answer": 0,
+      "explain": "Their joy was simple and shared."
+    },
+    {
+      "id": "sb-47-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The apostles' teaching",
+          "right": "They listened to it"
+        },
+        {
+          "left": "The breaking of bread",
+          "right": "They shared it"
+        },
+        {
+          "left": "Prayer",
+          "right": "They continued in it"
+        },
+        {
+          "left": "Possessions",
+          "right": "They shared with those in need"
+        }
+      ],
+      "explain": "Four habits kept the young church alive."
+    },
+    {
+      "id": "sb-47-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter's words touch the people",
+        "They ask what to do",
+        "They are baptised",
+        "They live together as one"
+      ],
+      "explain": "Peter, who had denied Jesus, now spoke openly about him."
+    }
+  ],
+  "reflection": "With whom do you share your faith and your table?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-19-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 19,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Create in me a clean heart",
+  "passageLabel": "David's prayer of repentance",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 51,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "After Nathan's visit David prays with great honesty. He does not point to his merits but to God's steadfast love. He asks not only to be washed but to be made new, and he uses the word of Genesis: create; what God wants is not a show of piety but a broken and humble heart.",
+  "exercises": [
+    {
+      "id": "db-19-03-e21",
+      "type": "true_false",
+      "statement": "David asks for more than forgiveness: he asks for a new heart.",
+      "answer": true,
+      "explain": "Cleaning the outside is not enough for him."
+    },
+    {
+      "id": "db-19-03-e22",
+      "type": "multiple_choice",
+      "prompt": "On what does David rely in his prayer?",
+      "options": [
+        "His crown",
+        "God's steadfast love",
+        "His riches",
+        "His victories"
+      ],
+      "answer": 1,
+      "explain": "He repeats the words that God said about himself to Moses."
+    },
+    {
+      "id": "db-19-03-e23",
+      "type": "fill_gap",
+      "text": "A broken and humble ___, O God, you will not despise.",
+      "options": [
+        "house",
+        "crown",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "What people throw away as broken God receives."
+    },
+    {
+      "id": "db-19-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Wash me",
+          "right": "Take away the guilt"
+        },
+        {
+          "left": "Create in me",
+          "right": "Only God can do this"
+        },
+        {
+          "left": "The joy of salvation",
+          "right": "Should come back"
+        },
+        {
+          "left": "The willing spirit",
+          "right": "Gives new strength"
+        }
+      ],
+      "explain": "David also promises to show others the way back."
+    },
+    {
+      "id": "db-19-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Have mercy on me",
+        "I know my guilt",
+        "Create in me a clean heart",
+        "A humble heart you will not despise"
+      ],
+      "explain": "Generations have prayed with these words when they had none of their own."
+    }
+  ],
+  "reflection": "Which line of this prayer would you like to make your own?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

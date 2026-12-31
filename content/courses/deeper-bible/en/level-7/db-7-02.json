@@ -1,0 +1,93 @@
+{
+  "id": "db-7-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 7,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Jacob wrestles until dawn",
+  "passageLabel": "Jacob at the river Jabbok in Genesis",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 32,
+    "verses": "22-32"
+  },
+  "estMinutes": 4,
+  "summary": "On the night before he meets the brother he once cheated, Jacob is alone. A stranger wrestles with him until dawn, and Jacob will not let go without a blessing. He receives a new name, Israel, and walks away limping and blessed.",
+  "exercises": [
+    {
+      "id": "db-7-02-e21",
+      "type": "true_false",
+      "statement": "Jacob left the fight without any wound.",
+      "answer": false,
+      "explain": "He limped from then on and carried both the wound and the blessing."
+    },
+    {
+      "id": "db-7-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did the stranger ask Jacob before blessing him?",
+      "options": [
+        "Where is your brother?",
+        "How old are you?",
+        "Where are you going?",
+        "What is your name?"
+      ],
+      "answer": 3,
+      "explain": "Once Jacob had taken a blessing under his brother's name. Now he had to say his own."
+    },
+    {
+      "id": "db-7-02-e23",
+      "type": "fill_gap",
+      "text": "I will not let you go unless you ___ me.",
+      "options": [
+        "pay",
+        "follow",
+        "bless"
+      ],
+      "answer": 2,
+      "explain": "Jacob holds on to God with all his strength."
+    },
+    {
+      "id": "db-7-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jacob",
+          "right": "Had once cheated his brother"
+        },
+        {
+          "left": "Israel",
+          "right": "The new name"
+        },
+        {
+          "left": "Peniel",
+          "right": "Means face of God"
+        },
+        {
+          "left": "The hip",
+          "right": "Reminded him of the night"
+        }
+      ],
+      "explain": "The whole people would carry the name of this night of wrestling."
+    },
+    {
+      "id": "db-7-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob is left alone",
+        "A man wrestles with him",
+        "Jacob asks for a blessing",
+        "He names the place Peniel"
+      ],
+      "explain": "Prayer in the Bible may also look like wrestling."
+    }
+  ],
+  "reflection": "When has a struggle brought you closer to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

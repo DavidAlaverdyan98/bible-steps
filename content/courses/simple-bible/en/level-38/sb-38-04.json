@@ -1,0 +1,93 @@
+{
+  "id": "sb-38-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 38,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Two small sparrows",
+  "passageLabel": "Jesus speaks about fear in the Gospel of Matthew",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 10,
+    "verses": "26-31"
+  },
+  "estMinutes": 3,
+  "summary": "Jesus prepares his disciples for hard times. He tells them not to be afraid of people, because people cannot touch the soul. Not one sparrow falls without the Father, and even the hairs of their head are counted.",
+  "exercises": [
+    {
+      "id": "sb-38-04-e21",
+      "type": "true_false",
+      "statement": "Jesus said that God does not notice small birds.",
+      "answer": false,
+      "explain": "He said that not one of them falls to the ground apart from the Father."
+    },
+    {
+      "id": "sb-38-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say is counted?",
+      "options": [
+        "Their coins",
+        "Their steps",
+        "Their mistakes",
+        "The hairs of their head"
+      ],
+      "answer": 3,
+      "explain": "It is a picture of how well God knows us."
+    },
+    {
+      "id": "sb-38-04-e23",
+      "type": "fill_gap",
+      "text": "You are worth more than many ___.",
+      "options": [
+        "sparrows",
+        "kings",
+        "camels"
+      ],
+      "answer": 0,
+      "explain": "Sparrows were sold very cheaply at the market."
+    },
+    {
+      "id": "sb-38-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "What is whispered",
+          "right": "Should be said from the roofs"
+        },
+        {
+          "left": "People",
+          "right": "Cannot touch the soul"
+        },
+        {
+          "left": "Two sparrows",
+          "right": "Cost one small coin"
+        },
+        {
+          "left": "The Father",
+          "right": "Knows every detail"
+        }
+      ],
+      "explain": "Courage grows when we know how precious we are to God."
+    },
+    {
+      "id": "sb-38-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order Jesus says them.",
+      "items": [
+        "Do not be afraid of people",
+        "No sparrow falls without the Father",
+        "Your hairs are counted",
+        "You are worth more than sparrows"
+      ],
+      "explain": "Three times in this passage Jesus says not to be afraid."
+    }
+  ],
+  "reflection": "How does it change your fear to know that you are precious?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

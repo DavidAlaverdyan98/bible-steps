@@ -1,0 +1,93 @@
+{
+  "id": "db-18-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 18,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "God has made him Lord",
+  "passageLabel": "Peter explains the resurrection at Pentecost",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 2,
+    "verses": "22-36"
+  },
+  "estMinutes": 4,
+  "summary": "At Pentecost Peter explains who Jesus is with the help of David's psalms. David died, and his tomb was known to everyone, so he was speaking of someone greater. God raised Jesus from death and seated him at his right hand: this Jesus, whom you crucified, God has made Lord and Messiah.",
+  "exercises": [
+    {
+      "id": "db-18-05-e21",
+      "type": "true_false",
+      "statement": "Peter says that David was speaking only about himself.",
+      "answer": false,
+      "explain": "David's grave could still be visited, so Peter says that he spoke of the Messiah."
+    },
+    {
+      "id": "db-18-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why could death not hold Jesus, according to Peter?",
+      "options": [
+        "He had hidden himself",
+        "His friends helped him",
+        "He had never died",
+        "God raised him up"
+      ],
+      "answer": 3,
+      "explain": "The rescue comes from God, against everything people had done."
+    },
+    {
+      "id": "db-18-05-e23",
+      "type": "fill_gap",
+      "text": "God has made him both Lord and ___.",
+      "options": [
+        "teacher",
+        "judge",
+        "Messiah"
+      ],
+      "answer": 2,
+      "explain": "Everything this level spoke about comes together in one sentence."
+    },
+    {
+      "id": "db-18-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joel's words",
+          "right": "Explain the gift of the Spirit"
+        },
+        {
+          "left": "David's grave",
+          "right": "Shows that he died"
+        },
+        {
+          "left": "The apostles",
+          "right": "Witnesses of the resurrection"
+        },
+        {
+          "left": "The right hand of God",
+          "right": "The throne of the promised king"
+        }
+      ],
+      "explain": "The throne promised to David is higher than anyone had thought."
+    },
+    {
+      "id": "db-18-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the promise of the king.",
+      "items": [
+        "Israel asks for a king",
+        "God promises David a lasting throne",
+        "Gabriel comes to Mary",
+        "Peter proclaims Jesus as Lord"
+      ],
+      "explain": "The people wanted a king like the nations had. God gave a king for the nations."
+    }
+  ],
+  "reflection": "What does it mean in your life that Jesus is Lord?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

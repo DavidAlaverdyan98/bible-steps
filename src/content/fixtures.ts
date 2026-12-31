@@ -6,10 +6,10 @@ export function fakeCourse(overrides: Json = {}): Json {
   return {
     id: 'fake-course',
     code: 'fc',
-    title: { hy: 'Կեղծ դասընթաց', en: 'Fake course' },
-    description: { hy: 'Փորձնական նկարագրություն։', en: 'A test description.' },
+    title: { hy: 'Կեղծ դասընթաց', en: 'Fake course', ru: 'Учебный курс' },
+    description: { hy: 'Փորձնական նկարագրություն։', en: 'A test description.', ru: 'Тестовое описание.' },
     order: 1,
-    levels: [{ level: 1, title: { hy: 'Առաջին մակարդակ', en: 'First level' } }],
+    levels: [{ level: 1, title: { hy: 'Առաջին մակարդակ', en: 'First level', ru: 'Первый уровень' } }],
     ...overrides,
   };
 }
@@ -54,3 +54,23 @@ export function lessonPath(lesson: Json): string {
 }
 
 export const coursePath = (id = 'fake-course') => `content/courses/${id}/course.json`;
+
+/**
+ * D99: two made-up Russian lessons for tests only, with the same ids as `fakeLesson` fc-1-01 and
+ * fc-1-02. The real Russian lessons come from translators; never write lesson content in code.
+ */
+export function fakeRussianLessons(overrides: Json = {}): Json[] {
+  return ['fc-1-01', 'fc-1-02'].map((id, i) =>
+    fakeLesson({
+      id,
+      lang: 'ru',
+      position: i + 1,
+      title: i === 0 ? 'Учебный урок' : 'Второй учебный урок',
+      passageLabel: 'Придуманный отрывок для тестов',
+      summary: 'Это учебное описание. В нём два предложения.',
+      reflection: 'Учебный вопрос?',
+      exercises: fakeExercises(id).map((e) => ({ ...e, explain: 'Учебное объяснение.' })),
+      ...overrides,
+    }),
+  );
+}

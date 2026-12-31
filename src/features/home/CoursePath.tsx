@@ -1,8 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
-import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
+import {
+  FlatList,
+  Platform,
+  RefreshControl,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { Course } from '@/content/schema';
+import { useShowAllLevels } from '@/features/dev/allLevels';
 import type { Lang } from '@/domain/types.ts';
 import { usePacks } from '@/state/packs';
 import type { LessonWithState } from '@/state/selectors';
@@ -13,6 +21,8 @@ import { maxFontSizeMultiplier, motion, roadSizes, sizes, spacing } from '@/ui/t
 
 import { RoadLamp } from './RoadLamp';
 import { RoadLevel } from './RoadLevel';
+import { RoadStart, SkyFade } from './RoadPieces';
+import { roadWidth } from './roadGeometry';
 import { roadRows, type RoadRow } from './roadRows';
 import { useRevealRows } from './useRoadReveal';
 
@@ -47,8 +57,20 @@ export function roadOffset(
   return Math.max(0, Math.min(header + centre - viewport / 2, content - viewport));
 }
 
-/** Below the first lesson: just enough room to clear the tab bar, never a half-screen gap. */
-export const roadEnd = spacing.l;
+/**
+ * Below the first lesson: the road's rounded start and room above the tab bar, never a
+ * half-screen gap.
+ */
+export const roadEnd = spacing.l + roadWidth.edge / 2 + spacing.xl;
+
+/**
+ * Android draws the refresh spinner over the list, 24 to 64 dp from its top. While it spins, the
+ * header moves down by this much, so the spinner covers no text. iOS keeps it above the content.
+ */
+const refreshRoom = Platform.OS === 'android' ? spacing.xxxl + spacing.s : 0;
+
+/** The road fades out under the course and streak pills. */
+const fadeHeight = spacing.xl;
 
 const initialRows = 10;
 const keyOf = (row: RoadRow) => row.key;
@@ -65,14 +87,15 @@ export function CoursePath({
   onOpen,
 }: CoursePathProps) {
   const known = usePacks((s) => s.known);
+  const showAll = useShowAllLevels();
   const roadColors = useRoadColors();
   const { fontScale, width: screenWidth } = useWindowDimensions();
   const [measured, setMeasured] = useState(0);
   const width = measured || Math.min(screenWidth, sizes.contentMaxWidth);
   const height = Math.ceil(roadSizes.row * Math.max(1, Math.min(fontScale, maxFontSizeMultiplier)));
   const allRows = useMemo(
-    () => (course ? roadRows(course, lang, lessons, known, width, height) : []),
-    [course, lang, lessons, known, width, height],
+    () => (course ? roadRows(course, lang, lessons, known, width, height, showAll) : []),
+    [course, lang, lessons, known, width, height, showAll],
   );
   const { rows, rising, revealing, animate } = useRevealRows(course?.id, allRows);
   const list = useRef<FlatList<RoadRow>>(null);
@@ -112,77 +135,105 @@ export function CoursePath({
     last.current = { destination, offset };
     list.current?.scrollToOffset({ offset, animated: animate });
   }, [destination, offset, rising, revealing, animate]);
+  const bottom = rows[rows.length - 1];
+  const spinning = refresh?.refreshing ?? false;
   return (
-    <FlatList
-      ref={list}
-      testID="course-road"
-      data={rows}
-      keyExtractor={keyOf}
-      onLayout={({ nativeEvent: { layout } }) => {
-        setViewport(layout.height);
-        setMeasured(layout.width);
-      }}
-      onContentSizeChange={(_, contentHeight) => setContent(contentHeight)}
-      ListHeaderComponent={
-        <View
-          testID="road-header"
-          onLayout={(e) => setHeaderHeight(e.nativeEvent.layout.height)}
-          style={[styles.header, { minHeight: Math.max(0, padding - top.height) }]}
-        >
-          {header}
-        </View>
-      }
-      ListFooterComponent={
-        rows.length ? (
+    <View style={styles.fill}>
+      <FlatList
+        ref={list}
+        testID="course-road"
+        data={rows}
+        keyExtractor={keyOf}
+        onLayout={({ nativeEvent: { layout } }) => {
+          setViewport(layout.height);
+          setMeasured(layout.width);
+        }}
+        onContentSizeChange={(_, contentHeight) => setContent(contentHeight)}
+        ListHeaderComponent={
           <View
-            testID="road-end"
-            style={{ height: roadEnd, backgroundColor: roadColors.sky }}
-          />
-        ) : undefined
-      }
-      refreshing={refresh?.refreshing ?? false}
-      onRefresh={refresh?.onRefresh}
-      initialNumToRender={initialRows}
-      windowSize={5}
-      maxToRenderPerBatch={8}
-      onViewableItemsChanged={visibility}
-      onScrollBeginDrag={() => {
-        dragged.current = true;
-      }}
-      renderItem={({ item: row, index }) => (
-        <Animated.View
-          testID={index === 0 ? 'road-banner' : undefined}
-          onLayout={
-            index === 0
-              ? (e) => setTop({ key: row.key, height: e.nativeEvent.layout.height })
-              : undefined
-          }
-          entering={animate && index <= target ? fade : undefined}
-        >
-          {row.kind === 'level' ? (
-            <RoadLevel row={row} marker={index === 0} rising={rising} />
-          ) : (
-            <RoadLamp
-              state={row.state}
-              number={row.number}
-              last={row.last}
-              stop={row.stop}
-              behind={row.behind}
-              ahead={row.ahead}
-              title={row.item.entry.lesson.title}
-              height={height}
-              width={width}
-              visible={visible === row.key}
-              mood={heroMood}
-              onPress={() => (row.state === 'current' ? onOpen(row.key) : onStone(row.item))}
+            testID="road-header"
+            onLayout={(e) => setHeaderHeight(e.nativeEvent.layout.height)}
+            style={[
+              styles.header,
+              spinning && { paddingTop: spacing.l + refreshRoom },
+              { minHeight: Math.max(0, padding - top.height) },
+            ]}
+          >
+            {header}
+          </View>
+        }
+        ListFooterComponent={
+          rows.length ? (
+            <View testID="road-end" style={{ height: roadEnd, backgroundColor: roadColors.sky }}>
+              {bottom?.kind === 'lamp' ? (
+                <RoadStart width={width} height={roadEnd} lit={bottom.behind} />
+              ) : null}
+            </View>
+          ) : undefined
+        }
+        refreshing={spinning}
+        onRefresh={refresh?.onRefresh}
+        refreshControl={
+          refresh ? (
+            <RefreshControl
+              refreshing={spinning}
+              onRefresh={refresh.onRefresh}
+              tintColor={roadColors.gold}
+              colors={[roadColors.gold]}
+              progressBackgroundColor={roadColors.panel}
             />
-          )}
-        </Animated.View>
-      )}
-    />
+          ) : undefined
+        }
+        initialNumToRender={initialRows}
+        windowSize={5}
+        maxToRenderPerBatch={8}
+        onViewableItemsChanged={visibility}
+        onScrollBeginDrag={() => {
+          dragged.current = true;
+        }}
+        renderItem={({ item: row, index }) => (
+          <Animated.View
+            testID={index === 0 ? 'road-banner' : undefined}
+            onLayout={
+              index === 0
+                ? (e) => setTop({ key: row.key, height: e.nativeEvent.layout.height })
+                : undefined
+            }
+            entering={animate && index <= target ? fade : undefined}
+          >
+            {row.kind === 'level' ? (
+              <RoadLevel
+                row={row}
+                marker={index === 0}
+                rising={rising}
+                above={rows[index - 1]?.kind === 'lamp'}
+              />
+            ) : (
+              <RoadLamp
+                state={row.state}
+                level={row.item.entry.lesson.level}
+                number={row.number}
+                last={row.last}
+                stop={row.stop}
+                behind={row.behind}
+                ahead={row.ahead}
+                title={row.item.entry.lesson.title}
+                height={height}
+                width={width}
+                visible={visible === row.key}
+                mood={heroMood}
+                onPress={() => (row.state === 'current' ? onOpen(row.key) : onStone(row.item))}
+              />
+            )}
+          </Animated.View>
+        )}
+      />
+      <SkyFade height={fadeHeight} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   header: { gap: spacing.l, padding: spacing.l },
 });

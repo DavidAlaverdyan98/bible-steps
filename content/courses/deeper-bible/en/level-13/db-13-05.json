@@ -1,0 +1,93 @@
+{
+  "id": "db-13-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 13,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A new and living way",
+  "passageLabel": "Drawing near to God in Hebrews",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 10,
+    "verses": "19-25"
+  },
+  "estMinutes": 4,
+  "summary": "Because of Jesus the curtain is open, and people may come near to God with confidence. The letter draws three invitations from this: let us draw near, let us hold on to hope, and let us spur one another on to love. Therefore believers should not give up meeting together.",
+  "exercises": [
+    {
+      "id": "db-13-05-e21",
+      "type": "true_false",
+      "statement": "The passage connects coming near to God with meeting one another.",
+      "answer": true,
+      "explain": "Nearness to God does not make people lonely."
+    },
+    {
+      "id": "db-13-05-e22",
+      "type": "multiple_choice",
+      "prompt": "What became the open way to God?",
+      "options": [
+        "A narrow bridge",
+        "A long ladder",
+        "The curtain that is his body",
+        "A new temple gate"
+      ],
+      "answer": 2,
+      "explain": "At the moment when Jesus died, the curtain of the temple tore."
+    },
+    {
+      "id": "db-13-05-e23",
+      "type": "fill_gap",
+      "text": "Let us hold on to our ___ without wavering.",
+      "options": [
+        "hope",
+        "fear",
+        "gold"
+      ],
+      "answer": 0,
+      "explain": "He who promised is faithful, and that is the reason."
+    },
+    {
+      "id": "db-13-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The curtain",
+          "right": "Once closed the way"
+        },
+        {
+          "left": "The pure heart",
+          "right": "Cleansed by Christ"
+        },
+        {
+          "left": "The hope",
+          "right": "Rests on God's faithfulness"
+        },
+        {
+          "left": "The meetings",
+          "right": "Encourage one another"
+        }
+      ],
+      "explain": "Faith, hope and love stand side by side in this passage too."
+    },
+    {
+      "id": "db-13-05-e25",
+      "type": "order_events",
+      "prompt": "Put the invitations in order.",
+      "items": [
+        "The way is open",
+        "Let us draw near to God",
+        "Let us hold on to hope",
+        "Let us encourage one another"
+      ],
+      "explain": "Leviticus asked how a person can come near. Here is the answer."
+    }
+  ],
+  "reflection": "Whom could you encourage when you next meet together?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

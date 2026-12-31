@@ -4,8 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { AvatarId } from '@/domain/avatars.ts';
 import type { LocalDate } from '@/domain/time.ts';
-import { formatMonthYear } from '@/i18n/format';
-import { useContentLanguage } from '@/state/selectors';
+import { sinceMonth } from '@/i18n/format';
 import { Avatar } from '@/ui/Avatar';
 import { Button } from '@/ui/Button';
 import { SupporterBadge } from '@/ui/SupporterBadge';
@@ -34,27 +33,31 @@ export function ProfileRow({
   supporter = false,
 }: ProfileRowProps) {
   const { t } = useTranslation();
-  const lang = useContentLanguage();
   const c = useRoadColors();
+  const since = firstDay ? sinceMonth(firstDay) : null;
   const name =
     username === undefined ? t('me.onThisPhone') : username ? `@${username}` : t('me.noUsername');
   return (
-    <View style={styles.row}>
-      <View style={[styles.avatar, { backgroundColor: c.panel, borderColor: c.border }]}>
-        {avatarId ? (
-          <Avatar id={avatarId} size="l" />
-        ) : (
+    <View style={styles.row} testID="profile-row">
+      {/* The picture is round and needs no frame, as on every other screen; no picture yet: a round frame. */}
+      {avatarId ? (
+        <Avatar id={avatarId} size="l" />
+      ) : (
+        <View
+          testID="avatar-empty"
+          style={[styles.empty, { backgroundColor: c.panel, borderColor: c.border }]}
+        >
           <Ionicons name="person" size={sizes.iconLarge} color={c.muted} accessible={false} />
-        )}
-      </View>
+        </View>
+      )}
       <View style={styles.text}>
         <View style={styles.name}>
           <Text variant="heading">{name}</Text>
           {supporter ? <SupporterBadge /> : null}
         </View>
-        {firstDay ? (
+        {since ? (
           <Text variant="caption" color="textMuted">
-            {t('me.learningSince', { date: formatMonthYear(firstDay, lang) })}
+            {t('me.learningSince', { month: t(`me.sinceMonth.${since.month}`), year: since.year })}
           </Text>
         ) : null}
       </View>
@@ -72,14 +75,13 @@ export function ProfileRow({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.m, flexWrap: 'wrap' },
-  avatar: {
+  empty: {
     width: sizes.avatar.l,
     height: sizes.avatar.l,
-    borderRadius: radius.m,
+    borderRadius: radius.round,
     borderWidth: borderWidth.thin,
     alignItems: 'center',
     justifyContent: 'center',
-    overflow: 'hidden',
   },
   text: { flex: 1, minWidth: '40%', gap: spacing.xs / 2 },
   name: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },

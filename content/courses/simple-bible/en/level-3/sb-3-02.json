@@ -6,86 +6,88 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "The garden and the first choice",
-  "passageLabel": "The garden of Eden in the book of Genesis",
+  "title": "Inside the ark",
+  "passageLabel": "The flood in Genesis",
   "passageRef": {
     "book": "GEN",
-    "chapter": 2,
-    "verses": "8-25"
+    "chapter": 7,
+    "verses": "1-24"
   },
-  "estMinutes": 4,
-  "summary": "God plants a garden in Eden and gives the first man and woman everything in it, except the fruit of one tree. A serpent tempts them, they eat that fruit, and then they hide from God. God sends them out of the garden, but first he makes clothes for them himself.",
+  "estMinutes": 3,
+  "summary": "Noah's family and the animals go into the ark, and God shuts the door. Rain falls for forty days and nights, and water covers even the mountains. Only those in the ark stay alive.",
   "exercises": [
     {
-      "id": "sb-3-02-e1",
-      "type": "multiple_choice",
-      "prompt": "Which tree did God tell the man not to eat from?",
-      "options": [
-        "The tree of the knowledge of good and evil",
-        "The tree of life",
-        "The fig tree",
-        "The olive tree"
-      ],
-      "answer": 0,
-      "explain": "The man could eat from every other tree in the garden, but not from the tree of the knowledge of good and evil."
-    },
-    {
-      "id": "sb-3-02-e2",
+      "id": "sb-3-02-e21",
       "type": "true_false",
-      "statement": "The Bible says the fruit was an apple.",
+      "statement": "Noah closed the door of the ark himself.",
       "answer": false,
-      "explain": "The story never says what kind of fruit it was; the apple came later, from paintings and retellings."
+      "explain": "Genesis says that the Lord shut him in. God himself kept them safe."
     },
     {
-      "id": "sb-3-02-e3",
+      "id": "sb-3-02-e22",
       "type": "multiple_choice",
-      "prompt": "What did the serpent tell the woman?",
+      "prompt": "For how long did the rain fall?",
       "options": [
-        "That she would not die, but would be like God",
-        "That the fruit was poisonous",
-        "That God would give her another garden",
-        "That the man had already eaten it"
+        "Forty days and nights",
+        "Three years",
+        "One night",
+        "Seven days"
       ],
       "answer": 0,
-      "explain": "The serpent twisted God's warning: it said they would not die, but would know good and evil, like God."
+      "explain": "The rain fell for forty days, and the water stayed on the earth much longer."
     },
     {
-      "id": "sb-3-02-e4",
+      "id": "sb-3-02-e23",
+      "type": "fill_gap",
+      "text": "The water rose until it covered even the ___.",
+      "options": [
+        "clouds",
+        "stars",
+        "mountains"
+      ],
+      "answer": 2,
+      "explain": "No high place on earth was left dry, but the ark floated."
+    },
+    {
+      "id": "sb-3-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Noah's sons",
+          "right": "Shem, Ham and Japheth"
+        },
+        {
+          "left": "The door",
+          "right": "Was shut by God"
+        },
+        {
+          "left": "The rain",
+          "right": "Fell forty days and nights"
+        },
+        {
+          "left": "The ark",
+          "right": "Floated on the water"
+        }
+      ],
+      "explain": "Eight people were in the ark: Noah, his wife, their three sons and the sons' wives."
+    },
+    {
+      "id": "sb-3-02-e25",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God puts the man in the garden",
-        "God makes the woman",
-        "The serpent speaks to the woman",
-        "The man and the woman eat the fruit",
-        "They hide from God among the trees"
+        "The family goes into the ark",
+        "God shuts the door",
+        "The rain falls",
+        "The water covers the mountains"
       ],
-      "explain": "The story moves from God's good gifts, to the temptation, to the shame of hiding."
-    },
-    {
-      "id": "sb-3-02-e5",
-      "type": "fill_gap",
-      "text": "To cover themselves, they sewed together ___ leaves.",
-      "options": [
-        "fig",
-        "palm",
-        "olive"
-      ],
-      "answer": 0,
-      "explain": "Once their eyes were opened, they were ashamed of being naked and made coverings from fig leaves."
-    },
-    {
-      "id": "sb-3-02-e6",
-      "type": "true_false",
-      "statement": "Before sending them out of the garden, God made clothes for the man and the woman.",
-      "answer": true,
-      "explain": "Even after they disobeyed, God still cared for them and clothed them with garments made of skin."
+      "explain": "Safety came first, and then the storm."
     }
   ],
-  "reflection": "The first people hid from God when they had done wrong. What helps you come back to God instead of hiding?",
+  "reflection": "Who or what makes you feel safe in a storm?",
   "meta": {
-    "author": "AI draft (Claude), to be checked by David",
-    "reviewedBy": [],
-    "notes": "Plan passage: GEN 2–3. passageRef holds one chapter, so it starts at the garden in GEN 2; the reader continues into GEN 3."
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
   }
 }

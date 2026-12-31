@@ -1,0 +1,93 @@
+{
+  "id": "db-30-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 30,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Not to be served",
+  "passageLabel": "James and John ask for places of honour",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 10,
+    "verses": "35-45"
+  },
+  "estMinutes": 4,
+  "summary": "James and John want the best seats beside Jesus in his glory. Jesus asks if they can drink his cup, and then he turns the idea of greatness around. Whoever wants to be great must be a servant, for the Son of Man came to serve and to give his life as a ransom for many.",
+  "exercises": [
+    {
+      "id": "db-30-05-e21",
+      "type": "true_false",
+      "statement": "Jesus shows his disciples a different way to be great: serving.",
+      "answer": true,
+      "explain": "He does not mock their wish but turns it around."
+    },
+    {
+      "id": "db-30-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why were the other ten angry?",
+      "options": [
+        "They were hungry",
+        "Two disciples had asked for the best places",
+        "They had lost their way",
+        "Jesus had left them"
+      ],
+      "answer": 1,
+      "explain": "Perhaps they were angry because they wanted those places too."
+    },
+    {
+      "id": "db-30-05-e23",
+      "type": "fill_gap",
+      "text": "The Son of Man came to give his life as a ___ for many.",
+      "options": [
+        "reward",
+        "example only",
+        "ransom"
+      ],
+      "answer": 2,
+      "explain": "A ransom set slaves or prisoners free."
+    },
+    {
+      "id": "db-30-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The rulers of the nations",
+          "right": "Lord it over people"
+        },
+        {
+          "left": "The cup",
+          "right": "The suffering of Jesus"
+        },
+        {
+          "left": "The slave of all",
+          "right": "The first among them"
+        },
+        {
+          "left": "For many",
+          "right": "Takes up Isaiah's song"
+        }
+      ],
+      "explain": "With the words for many Jesus joins his way to the servant in Isaiah."
+    },
+    {
+      "id": "db-30-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "James and John make their request",
+        "Jesus speaks of the cup",
+        "The ten become angry",
+        "Jesus speaks about serving"
+      ],
+      "explain": "When Jesus was lifted up, the places at his right and left were two crosses."
+    }
+  ],
+  "reflection": "Where could you let go of a place of honour this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

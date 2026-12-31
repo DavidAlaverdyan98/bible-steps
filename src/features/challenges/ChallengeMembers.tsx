@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { ChallengeMember } from '@/api/challengesApi';
 import type { Lang } from '@/domain/types.ts';
+import { toLang } from '@/domain/languages.ts';
 import type { FriendsDeps } from '@/features/friends/friendsFlow';
 import { PersonRow } from '@/features/friends/PersonRow';
 import { BlockSheet, ReportSheet, type Person } from '@/features/friends/SafetySheets';
@@ -29,7 +30,7 @@ type Open = { kind: 'menu' | 'block' | 'report'; person: Person } | null;
 /** S23's members: avatar, username and a small number each. No ranks, bars or crowns (D38). */
 export function ChallengeMembers({ members, friendsDeps, onBlocked }: ChallengeMembersProps) {
   const { t, i18n } = useTranslation();
-  const lang: Lang = i18n.language === 'hy' ? 'hy' : 'en';
+  const lang: Lang = toLang(i18n.language);
   const { colors } = useTheme();
   const [open, setOpen] = useState<Open>(null);
   const [reported, setReported] = useState(false);

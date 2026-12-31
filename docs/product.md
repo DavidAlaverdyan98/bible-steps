@@ -104,7 +104,7 @@ the chosen reading. The last column says which step builds it.
 
 | ID | Rule | Step |
 |---|---|---|
-| R1 | The user picks the app language (Armenian or English), one first course, and a daily goal of 5, 10, 15 or 20 minutes (default 10). | 1 |
+| R1 | The user picks the app language (Armenian, English or Russian, D99), one first course, and a daily goal of 5, 10, 15 or 20 minutes (default 10). | 1 |
 | R2 | All other courses stay visible in the catalog and can be added at any time. | 3 |
 
 ### Courses

@@ -4,11 +4,7 @@
     "check": "Check",
     "close": "Close",
     "cancel": "Cancel",
-    "loading": "Loading",
-    "languageName": {
-      "hy": "Հայերեն",
-      "en": "English"
-    }
+    "loading": "Loading"
   },
   "ui": {
     "option": "{{text}}, option {{position, number}} of {{total, number}}",
@@ -20,6 +16,7 @@
     "streak_other": "Streak: {{count, number}} days",
     "ring": "{{minutes, number}} of {{goal, number}} min today",
     "ringOf": "of {{goal, number}} min",
+    "ringUnit": "min",
     "goalMet": "Goal met",
     "level": "Level {{number, number}}",
     "stone": {
@@ -28,7 +25,8 @@
     "badge": {
       "draft": "Draft",
       "notTranslated": "Not translated yet",
-      "locked": "Locked"
+      "locked": "Locked",
+      "testMode": "Test mode"
     }
   },
   "hero": {
@@ -46,10 +44,10 @@
       "2": "Every step counts. Let’s look at it together."
     },
     "lessonComplete": {
-      "1_one": "Great work. {{count, number}} minute well spent.",
-      "1_other": "Great work. {{count, number}} minutes well spent.",
-      "2_one": "Lesson done. Well done!",
-      "2_other": "Lesson done. Well done!"
+      "1_one": "Great work. Time well spent.",
+      "1_other": "Great work. Time well spent.",
+      "2_one": "Well done. Keep it up!",
+      "2_other": "Well done. Keep it up!"
     },
     "goalMet": {
       "1": "Goal met. See you tomorrow!"
@@ -77,6 +75,7 @@
     "continue": "Continue: {{title}}",
     "allDone": "You've finished every lesson for now. New ones are coming.",
     "noLessons": "The first lessons of this course are on their way.",
+    "notInLanguage": "This course’s lessons aren’t ready in English yet.",
     "start": "Start",
     "repeat": "Repeat",
     "switchCourse": "{{course}}. Switch course",
@@ -105,7 +104,7 @@
     "openErrorSheet": "Wrong answer sheet",
     "confetti": "Confetti",
     "sampleTitle": "A sample title",
-    "sampleMixed": "Armenian and Latin in one line: Բարև, Bible Steps!",
+    "sampleMixed": "Three alphabets in one line: Բարև, Привет, Bible Steps!",
     "sampleLesson": "The birth of Jesus",
     "sampleLevel": "The life of Jesus",
     "sampleOption1": "Bethlehem",
@@ -192,7 +191,9 @@
     "supportRestoreNothing": "Nothing",
     "supportRestoreOffline": "Offline",
     "supportRestoreFailed": "Failed",
-    "supportFakeStore": "Use test data instead of the store"
+    "supportFakeStore": "Use test data instead of the store",
+    "showAllLevels": "Show all levels",
+    "showAllLevelsHint": "See every level of every course. Locked lessons open in test mode: finishing one saves nothing."
   },
   "lesson": {
     "completeTitle": "Lesson complete",
@@ -206,6 +207,8 @@
     "correct": "Correct!",
     "notQuite": "Not quite",
     "rightAnswer": "Correct answer",
+    "yourAnswer": "Your answer",
+    "firstTryWrong": "first try was wrong",
     "comesBack": "This one comes back at the end of the lesson.",
     "threeInARow": "Three in a row!",
     "plusMinutes_one": "+{{count, number}} minute",
@@ -222,6 +225,8 @@
     "localSaveFailed": "We couldn’t save on this phone. Try again before closing the app.",
     "retrySave": "Try again",
     "saveLater": "Will save when you're online",
+    "saveRetry": "Saved on this phone. Trying again soon",
+    "saveOnPhone": "Saved on this phone",
     "tooQuick": "Lesson finished! It was very quick, so it doesn't count for today's streak. Take a little more time with the next one.",
     "fillGap": "Fill the gap",
     "gap": "blank",
@@ -242,11 +247,12 @@
     "rightPlace": "right place",
     "wrongPlace": "wrong place",
     "orderEmpty": "Tap the events in the right order.",
-    "gotIt": "Got it"
+    "gotIt": "Got it",
+    "testModeNothingSaved": "Nothing was saved, and nothing counts for today."
   },
   "onboarding": {
     "hello": "Hi! Let's learn the Bible together, a few minutes a day.",
-    "chooseLanguage": "Choose your language · Ընտրեք լեզուն",
+    "chooseLanguage": "Choose your language · Ընտրեք լեզուն · Выберите язык",
     "back": "Back",
     "courseTitle": "What would you like to learn first?",
     "lessonCount_one": "{{count, number}} lesson",
@@ -318,7 +324,21 @@
     "editLabel": "Edit profile",
     "noUsername": "Choose a username",
     "onThisPhone": "Learning on this phone",
-    "learningSince": "Learning since {{date}}",
+    "learningSince": "Learning since {{month}} {{year}}",
+    "sinceMonth": {
+      "jan": "January",
+      "feb": "February",
+      "mar": "March",
+      "apr": "April",
+      "may": "May",
+      "jun": "June",
+      "jul": "July",
+      "aug": "August",
+      "sep": "September",
+      "oct": "October",
+      "nov": "November",
+      "dec": "December"
+    },
     "streakDays_one": "{{count, number}} day",
     "streakDays_other": "{{count, number}} days",
     "streakLabel_one": "Streak: {{count, number}} day. {{line}}",
@@ -443,7 +463,7 @@
     "addCourse": "Add course",
     "learning": "Learning now",
     "learningLabel": "{{course}}, learning now",
-    "languages": "Armenian and English"
+    "languages": "Armenian, English and Russian"
   },
   "practice": {
     "header_one": "Practice · {{count, number}} due today",

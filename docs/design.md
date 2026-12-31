@@ -76,7 +76,8 @@ A new course adds a row here first (same contrast rules).
 
 ## Type (D28)
 
-One family, Noto Sans Armenian, in weights 400, 600, 700, 800 and 900. Bold weights do much of the
+One family, Noto Sans Armenian, in weights 400, 600, 700, 800 and 900; Cyrillic letters use Noto
+Sans, the same design, chosen by the letters in the text (D28, D99). Bold weights do much of the
 playful work. Text scales with the phone's text size up to 200% (`maxFontSizeMultiplier` 2); layouts
 wrap instead of cutting text.
 
@@ -110,8 +111,11 @@ safe area with a thin divider against the scene. Use steps, book, people and per
 selected tab has a rounded pill behind its icon (`tabPill`: a gold glow at night, light amber by
 day), and its icon and bold label use `tabActive` (lamp gold at night, warm brown by day). Muted
 labels and icons, and the selected icon on its pill, meet 4.5:1 in both themes.
-Give each tab at least 48 dp in both directions. Allow the bar to grow for wrapped labels
-at 200% text size. Announce the tab name and selected state.
+Give each tab at least 48 dp in both directions. Every label stays on one line (D94): each tab
+is as wide as its pill or measured label needs, the free space is shared equally, and when the
+labels don't fit, all four shrink by the same factor. Tab labels grow with the text setting only
+to 130%, and the bar keeps its height when the tab or language changes. Announce the full tab
+name and selected state.
 
 ## The lesson path (S05 and Home)
 
@@ -207,7 +211,8 @@ lengths, and `hero-overview.png`).
 - **The flame is the streak:** an ember at 0 days, full from 100 (formula in D36), always at full
   brightness (no grace days, D71). One finished lesson or Practice a day grows it. Moods change it for a moment (cheer flares, oops dips and leans; sleepy
   stays small). Every change springs.
-- **Sizes:** `s` 48, `m` 96, `l` 160. Below 64 px the extras (thought dots, zzz, sparkles, wave
+- **Sizes:** `s` 48, `road` 64, `roadCurrent` 84 (the current lesson's lamp on the road, S05),
+  `streak` 90 (Me's streak card, S10; it takes only a 64 box in the layout), `m` 96, `l` 160. Below 64 px the extras (thought dots, zzz, sparkles, wave
   lines) are left out.
 - **Colours:** its own (`heroColors` in `tokens.ts`), the same in dark mode; only the shadow gets
   lighter.

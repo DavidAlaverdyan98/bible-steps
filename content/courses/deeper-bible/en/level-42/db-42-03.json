@@ -1,0 +1,93 @@
+{
+  "id": "db-42-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 42,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Not as orphans",
+  "passageLabel": "Jesus promises the Helper in John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 14,
+    "verses": "15-27"
+  },
+  "estMinutes": 4,
+  "summary": "On the evening before his death Jesus knows that his friends are afraid of being alone. He promises them another Helper, who will stay with them for ever, the Spirit of truth. I will not leave you as orphans, he says, and he gives them a peace that the world cannot give.",
+  "exercises": [
+    {
+      "id": "db-42-03-e21",
+      "type": "true_false",
+      "statement": "Jesus says that the Spirit will remind the disciples of his words.",
+      "answer": true,
+      "explain": "The Spirit does not bring a different message but makes the words of Jesus alive."
+    },
+    {
+      "id": "db-42-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What does Jesus leave to his disciples?",
+      "options": [
+        "A treasure",
+        "A map",
+        "His peace",
+        "A house"
+      ],
+      "answer": 2,
+      "explain": "It is not the absence of trouble but his nearness in trouble."
+    },
+    {
+      "id": "db-42-03-e23",
+      "type": "fill_gap",
+      "text": "I will not leave you as ___.",
+      "options": [
+        "guests",
+        "orphans",
+        "strangers"
+      ],
+      "answer": 1,
+      "explain": "The word shows how close Jesus and his friends had become."
+    },
+    {
+      "id": "db-42-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Helper",
+          "right": "Stays for ever"
+        },
+        {
+          "left": "The Spirit of truth",
+          "right": "Teaches and reminds"
+        },
+        {
+          "left": "Love",
+          "right": "Is seen in keeping his words"
+        },
+        {
+          "left": "Peace",
+          "right": "Not as the world gives"
+        }
+      ],
+      "explain": "The Greek word for Helper means someone who is called to one's side."
+    },
+    {
+      "id": "db-42-03-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "If you love me, keep my commandments",
+        "The Father will give another Helper",
+        "I will not leave you as orphans",
+        "My peace I give to you"
+      ],
+      "explain": "He says another Helper, because he himself has been the first."
+    }
+  ],
+  "reflection": "Where do you need to hear that you are not alone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

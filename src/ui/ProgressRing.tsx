@@ -12,7 +12,7 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { Text } from './Text';
 import { useTheme } from './theme';
-import { motion, sizes } from './tokens';
+import { borderWidth, motion, sizes, spacing, typography } from './tokens';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -20,9 +20,31 @@ const SIZE = sizes.progressRing;
 const STROKE = sizes.progressRingStroke;
 const R = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * R;
-/** Inner ring diameter is 96 px: cap inner text scale and hide the decorative check at large scales. */
-const RING_MAX_FONT_SCALE = 1.35;
 const HIDE_CHECK_AT_FONT_SCALE = 1.3;
+
+/**
+ * The text sits in a fixed box that fits inside the ring with clear space all round: its corners
+ * stay inside a circle `RING_TEXT_CLEARANCE` smaller than the ring's hole. Lines that are still too
+ * wide (3-digit minutes, Armenian) shrink to fit, and the text grows at most to RING_MAX_FONT_SCALE.
+ */
+export const RING_TEXT_CLEARANCE = spacing.s;
+export const RING_TEXT_WIDTH = 56;
+export const RING_MAX_FONT_SCALE = 1.2;
+/** The two lines (minutes, caption) at the largest text. */
+export const RING_TEXT_HEIGHT =
+  (typography.heading.lineHeight + typography.caption.lineHeight) * RING_MAX_FONT_SCALE;
+export const RING_HOLE = SIZE - 2 * STROKE;
+
+/** The caption under the minutes: "of 10 min", or just "min" once the goal is passed. */
+export function ringCaption(minutes: number, goal: number) {
+  return goal > 0 && minutes > goal
+    ? ({ key: 'ui.ringUnit' } as const)
+    : ({ key: 'ui.ringOf', goal } as const);
+}
+
+/** The check sits on the ring itself, top right, so it never crowds the text. */
+const BADGE = sizes.icon;
+const badgeAt = SIZE / 2 + R * Math.SQRT1_2 - BADGE / 2;
 
 export type ProgressRingProps = {
   minutes: number;
@@ -39,6 +61,7 @@ export function ProgressRing({ minutes, goal, fromMinutes }: ProgressRingProps) 
   const reduceMotion = useReducedMotion();
   const met = goal > 0 && minutes >= goal;
   const showCheck = met && fontScale <= HIDE_CHECK_AT_FONT_SCALE;
+  const caption = ringCaption(minutes, goal);
   const fraction = goal > 0 ? Math.min(1, minutes / goal) : 0;
   const start =
     fromMinutes !== undefined && goal > 0 ? Math.min(1, Math.max(0, fromMinutes / goal)) : fraction;
@@ -83,26 +106,43 @@ export function ProgressRing({ minutes, goal, fromMinutes }: ProgressRingProps) 
         />
       </Svg>
       <View style={styles.center} importantForAccessibility="no-hide-descendants">
-        {showCheck ? (
+        <View testID="progress-ring-text" style={styles.text}>
+          <Text
+            variant="heading"
+            align="center"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.5}
+            maxFontSizeMultiplier={RING_MAX_FONT_SCALE}
+          >
+            {minutes}
+          </Text>
+          <Text
+            variant="caption"
+            color="textMuted"
+            align="center"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.5}
+            maxFontSizeMultiplier={RING_MAX_FONT_SCALE}
+          >
+            {caption.key === 'ui.ringUnit' ? t(caption.key) : t(caption.key, { goal })}
+          </Text>
+        </View>
+      </View>
+      {showCheck ? (
+        <View
+          style={[styles.badge, { backgroundColor: colors.gold, borderColor: colors.background }]}
+          importantForAccessibility="no-hide-descendants"
+        >
           <Ionicons
             testID="progress-ring-check"
             name="checkmark"
-            size={sizes.iconLarge}
-            color={colors.successText}
+            size={BADGE - 2 * borderWidth.thin - spacing.xs}
+            color={colors.onGold}
           />
-        ) : null}
-        <Text variant="heading" align="center" maxFontSizeMultiplier={RING_MAX_FONT_SCALE}>
-          {minutes}
-        </Text>
-        <Text
-          variant="caption"
-          color="textMuted"
-          align="center"
-          maxFontSizeMultiplier={RING_MAX_FONT_SCALE}
-        >
-          {t('ui.ringOf', { goal })}
-        </Text>
-      </View>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -110,4 +150,16 @@ export function ProgressRing({ minutes, goal, fromMinutes }: ProgressRingProps) 
 const styles = StyleSheet.create({
   wrap: { width: SIZE, height: SIZE },
   center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  text: { width: RING_TEXT_WIDTH, maxHeight: RING_TEXT_HEIGHT, alignItems: 'center' },
+  badge: {
+    position: 'absolute',
+    left: badgeAt,
+    top: SIZE - badgeAt - BADGE,
+    width: BADGE,
+    height: BADGE,
+    borderRadius: BADGE / 2,
+    borderWidth: borderWidth.thin,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

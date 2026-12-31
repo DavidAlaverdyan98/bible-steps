@@ -1,0 +1,93 @@
+{
+  "id": "sb-39-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 39,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A night with lions",
+  "passageLabel": "Daniel in the lions' den",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 6,
+    "verses": "16-28"
+  },
+  "estMinutes": 3,
+  "summary": "Daniel is thrown into a den of lions, and a stone closes the opening. The king cannot eat or sleep that night. At dawn he runs to the den and calls out, and Daniel answers that God's angel has shut the lions' mouths.",
+  "exercises": [
+    {
+      "id": "sb-39-03-e21",
+      "type": "true_false",
+      "statement": "The king spent the night without food and sleep.",
+      "answer": true,
+      "explain": "He cared about Daniel and hoped that God would save him."
+    },
+    {
+      "id": "sb-39-03-e22",
+      "type": "multiple_choice",
+      "prompt": "When did the king run to the den?",
+      "options": [
+        "At noon",
+        "At midnight",
+        "At first light",
+        "After a week"
+      ],
+      "answer": 2,
+      "explain": "He could not wait any longer to know the truth."
+    },
+    {
+      "id": "sb-39-03-e23",
+      "type": "fill_gap",
+      "text": "Daniel said that God had sent his ___ to shut the lions' mouths.",
+      "options": [
+        "angel",
+        "king",
+        "soldier"
+      ],
+      "answer": 0,
+      "explain": "He was not hurt, because he had trusted God."
+    },
+    {
+      "id": "sb-39-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The stone",
+          "right": "Closed the den"
+        },
+        {
+          "left": "The king",
+          "right": "Called with a sad voice"
+        },
+        {
+          "left": "The angel",
+          "right": "Shut the lions' mouths"
+        },
+        {
+          "left": "Daniel",
+          "right": "Was not hurt"
+        }
+      ],
+      "explain": "Afterwards the king wrote to all peoples about Daniel's God."
+    },
+    {
+      "id": "sb-39-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel is put in the den",
+        "The king cannot sleep",
+        "The king calls at dawn",
+        "Daniel is lifted out"
+      ],
+      "explain": "The night was long, but the morning brought good news."
+    }
+  ],
+  "reflection": "What night of worry ended better than you had feared?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

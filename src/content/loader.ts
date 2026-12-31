@@ -5,6 +5,7 @@ import { showsTestCourse } from './devOnly';
 import { bundledCourses, bundledLessons } from './generated/bundled';
 import * as testCourse from './generated/devBundled';
 import {
+  CONTENT_LANGUAGES,
   CourseSchema,
   LessonSchema,
   type ContentLanguage,
@@ -79,7 +80,9 @@ export function createContentLoader(bundle: Bundle) {
     /**
      * The lessons of a course for one language, sorted by level and position. Production keeps
      * approved lessons only and never falls back (R23, D27, D39). Development and preview show
-     * drafts, and the other language when a lesson has no version in this one (D32).
+     * drafts, and the other language when a lesson has no version in this one (D32), but only in a
+     * course that has lessons in this language: a course with none shows none (D99), never a
+     * whole course in another language.
      */
     getLessons(
       courseId: string,
@@ -96,15 +99,32 @@ export function createContentLoader(bundle: Bundle) {
         (l) => l.course === courseId && visible(l),
       );
       const entries: LessonEntry[] = [];
+      if (!ofCourse.some((l) => l.lang === lang)) return ok(entries);
       for (const id of new Set(ofCourse.map((l) => l.id))) {
         const own = ofCourse.find((l) => l.id === id && l.lang === lang);
-        const other = ofCourse.find((l) => l.id === id && l.lang !== lang);
+        // D32: English first, as the source of every translation.
+        const other =
+          ofCourse.find((l) => l.id === id && l.lang === 'en') ??
+          ofCourse.find((l) => l.id === id && l.lang !== lang);
         const lesson = own ?? (channel === 'production' ? undefined : other);
         if (!lesson) continue;
         entries.push({ lesson, isDraft: lesson.status !== 'approved', isFallbackLanguage: !own });
       }
       entries.sort((a, b) => a.lesson.level - b.lesson.level || a.lesson.position - b.lesson.position);
       return ok(entries);
+    },
+
+    /**
+     * D99: the languages a course has visible lessons in. A course with lessons, but none in the
+     * app language, shows "not ready in this language" instead of "coming soon".
+     */
+    languagesOf(courseId: string, channel: ContentChannel): ContentLanguage[] {
+      const all = load();
+      if (!all.ok) return [];
+      const visible = allLessons(all.value.lessons).filter(
+        (l) => l.course === courseId && (channel !== 'production' || l.status === 'approved'),
+      );
+      return CONTENT_LANGUAGES.filter((lang) => visible.some((l) => l.lang === lang));
     },
 
     /** One lesson by id, as `getLessons` would show it; an error if it isn't visible here. */
@@ -144,5 +164,17 @@ const bundled = createContentLoader(bundleFor(env.contentChannel));
 export const getCourses = bundled.getCourses;
 export const getLessons = bundled.getLessons;
 export const getLesson = bundled.getLesson;
+export const languagesOf = bundled.languagesOf;
+
+/** The message for a course path with no lessons (D99): not in this language yet, or coming soon. */
+export function emptyCourseMessage(
+  courseId: string,
+  lang: ContentLanguage,
+  channel: ContentChannel,
+  languages: (id: string, c: ContentChannel) => ContentLanguage[] = languagesOf,
+): 'home.notInLanguage' | 'home.noLessons' {
+  const has = languages(courseId, channel);
+  return has.length > 0 && !has.includes(lang) ? 'home.notInLanguage' : 'home.noLessons';
+}
 /** R22: makes the installed packs' lessons visible (src/state/packs.ts calls it). */
 export const setDownloadedLessons = bundled.setDownloaded;

@@ -1,0 +1,93 @@
+{
+  "id": "db-34-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 34,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "Who do you say I am?",
+  "passageLabel": "Peter's confession in Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 8,
+    "verses": "27-35"
+  },
+  "estMinutes": 4,
+  "summary": "On the road Jesus first asks what others think, and the answers are polite: a prophet, Elijah, John. Then he asks: and you, who do you say I am? Peter says: you are the Messiah; but when Jesus speaks of suffering and death, Peter protests, because he has the right word but not yet the right picture.",
+  "exercises": [
+    {
+      "id": "db-34-04-e21",
+      "type": "true_false",
+      "statement": "Peter understood at once what kind of Messiah Jesus was.",
+      "answer": false,
+      "explain": "He had the right title, but the idea of a suffering Messiah was unbearable to him."
+    },
+    {
+      "id": "db-34-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say about himself after Peter's confession?",
+      "options": [
+        "He will leave the country",
+        "He must suffer, be killed and rise again",
+        "He will build a palace",
+        "He will soon be crowned"
+      ],
+      "answer": 1,
+      "explain": "He explains the title with Isaiah's servant in mind."
+    },
+    {
+      "id": "db-34-04-e23",
+      "type": "fill_gap",
+      "text": "Whoever wants to follow me must take up the ___.",
+      "options": [
+        "cross",
+        "crown",
+        "sword"
+      ],
+      "answer": 0,
+      "explain": "In Roman times everyone knew where a person carrying a cross was going."
+    },
+    {
+      "id": "db-34-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Some people",
+          "right": "Say that he is Elijah"
+        },
+        {
+          "left": "Peter",
+          "right": "Says that he is the Messiah"
+        },
+        {
+          "left": "Jesus",
+          "right": "Speaks openly of suffering"
+        },
+        {
+          "left": "The disciple",
+          "right": "Takes up the cross and follows"
+        }
+      ],
+      "explain": "This conversation stands exactly in the middle of Mark's Gospel."
+    },
+    {
+      "id": "db-34-04-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus asks what people say",
+        "Peter calls him the Messiah",
+        "Jesus speaks of his suffering",
+        "Peter begins to rebuke him"
+      ],
+      "explain": "From here on the road leads to Jerusalem."
+    }
+  ],
+  "reflection": "Who do you say that Jesus is, in your own words?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

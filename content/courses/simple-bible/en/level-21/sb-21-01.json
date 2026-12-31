@@ -1,0 +1,93 @@
+{
+  "id": "sb-21-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 21,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "A son is promised",
+  "passageLabel": "The birth of Samson in Judges",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 13,
+    "verses": "1-24"
+  },
+  "estMinutes": 3,
+  "summary": "An angel tells a woman who has no children that she will have a son. He will belong to God in a special way, and his hair must never be cut. Her husband Manoah asks God to teach them how to raise the boy, and Samson is born.",
+  "exercises": [
+    {
+      "id": "sb-21-01-e21",
+      "type": "true_false",
+      "statement": "Manoah prayed to learn how they should raise the child.",
+      "answer": true,
+      "explain": "He did not ask for riches for his son but for God's guidance."
+    },
+    {
+      "id": "sb-21-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What was the sign that Samson belonged to God?",
+      "options": [
+        "He wore a gold ring",
+        "He carried a staff",
+        "His hair was never to be cut",
+        "He lived in the temple"
+      ],
+      "answer": 2,
+      "explain": "His long hair reminded people of the promise made to God."
+    },
+    {
+      "id": "sb-21-01-e23",
+      "type": "fill_gap",
+      "text": "Samson would begin to save Israel from the ___.",
+      "options": [
+        "Egyptians",
+        "Romans",
+        "Philistines"
+      ],
+      "answer": 2,
+      "explain": "At that time the Philistines ruled over Israel."
+    },
+    {
+      "id": "sb-21-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The woman",
+          "right": "Heard the promise first"
+        },
+        {
+          "left": "Manoah",
+          "right": "Asked for guidance"
+        },
+        {
+          "left": "The angel",
+          "right": "Went up in the flame of the altar"
+        },
+        {
+          "left": "Samson",
+          "right": "Grew, and God blessed him"
+        }
+      ],
+      "explain": "Like Sarah, this woman received a child when nobody expected it."
+    },
+    {
+      "id": "sb-21-01-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The angel speaks to the woman",
+        "Manoah prays",
+        "The angel comes again",
+        "Samson is born"
+      ],
+      "explain": "God answered the parents before the child was born."
+    }
+  ],
+  "reflection": "Whom would you ask for wisdom in raising a child?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

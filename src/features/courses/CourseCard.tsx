@@ -17,7 +17,10 @@ export type CourseCardProps = {
   description: string;
   levels: number;
   total: number;
-  bilingual: boolean;
+  /** Every lesson exists in every app language (D99): the card says so. */
+  allLanguages: boolean;
+  /** With no lessons: "not ready in this language" or "coming soon" (D99). */
+  emptyMessage?: 'home.notInLanguage' | 'home.noLessons';
   /** R5: still present after removal. */
   progress?: { level: number; done: number };
   learning: boolean;
@@ -32,7 +35,8 @@ export function CourseCard({
   description,
   levels,
   total,
-  bilingual,
+  allLanguages,
+  emptyMessage = 'home.noLessons',
   progress,
   learning,
   onAction,
@@ -99,8 +103,8 @@ export function CourseCard({
         <Text variant="caption" color={muted}>
           {[
             t('courses.levels', { count: levels }),
-            total ? t('onboarding.lessonCount', { count: total }) : t('home.noLessons'),
-            total && bilingual ? t('courses.languages') : '',
+            total ? t('onboarding.lessonCount', { count: total }) : t(emptyMessage),
+            total && allLanguages ? t('courses.languages') : '',
           ]
             .filter(Boolean)
             .join(' · ')}

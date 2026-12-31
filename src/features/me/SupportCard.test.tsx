@@ -1,10 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import * as RN from 'react-native';
 
 import { i18n } from '@/i18n';
 import { lampStyle } from '@/ui/hero/lampStyles';
 import { ThemeOverride } from '@/ui/theme';
-import { colors, type ColorScheme } from '@/ui/tokens';
+import { colors, sizes, type ColorScheme } from '@/ui/tokens';
 
 import { SupportCard } from './SupportCard';
 
@@ -52,9 +52,16 @@ describe('the Support card on Me (D92)', () => {
     }
   });
 
-  it('D92: the lamp is the original, happy, and holds still (no repeating motion)', async () => {
+  it('D92: shows the supporter badge (not the lamp), hidden from screen readers', async () => {
     await render(<SupportCard onPress={jest.fn()} />);
-    expect(screen.getByTestId('hero-happy', { includeHiddenElements: true })).toBeOnTheScreen();
+    const badge = screen.getByTestId('support-card-badge', { includeHiddenElements: true });
+    expect(badge).toHaveProp('accessibilityElementsHidden', true);
+    expect(
+      within(badge).getByRole('image', { name: 'Supporter', includeHiddenElements: true }),
+    ).toHaveStyle({ width: sizes.supporterBadge.m, height: sizes.supporterBadge.m });
+    expect(screen.queryByTestId(/^hero-/, { includeHiddenElements: true })).toBeNull();
+    // Only the card's own name is read: the badge's "Supporter" is not.
+    expect(screen.queryByLabelText('Supporter')).toBeNull();
   });
 
   it.each<[number, ColorScheme]>([

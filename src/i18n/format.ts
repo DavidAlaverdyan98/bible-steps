@@ -1,13 +1,13 @@
 import type { LocalDate } from '@/domain/time.ts';
-import type { Lang } from '@/domain/types.ts';
+import { LANGUAGE_INFO, type Lang } from '@/domain/languages.ts';
 
-/** D68: the Intl locale for each app language. */
+/** D68, D99: the Intl locale for each app language. */
 export function localeFor(lang: Lang): string {
-  return lang === 'hy' ? 'hy-AM' : 'en';
+  return LANGUAGE_INFO[lang].locale;
 }
 
-/** D68: 12-hour clock in English, 24-hour in Armenian. */
-const HOUR12: Record<Lang, boolean> = { en: true, hy: false };
+/** D68: 12-hour clock in English, 24-hour in Armenian and Russian. */
+const hour12 = (lang: Lang) => LANGUAGE_INFO[lang].hour12;
 
 /** A calendar date written out for people, e.g. "January 11, 2027" (S16). */
 export function formatLongDate(date: LocalDate, lang: Lang): string {
@@ -18,15 +18,32 @@ export function formatLongDate(date: LocalDate, lang: Lang): string {
   );
 }
 
-/** A month and year, e.g. "December 2026" (Me, "Learning since", D86). */
-export function formatMonthYear(date: LocalDate, lang: Lang): string {
-  const [y, m] = date.split('-').map(Number);
-  const utc = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, 1));
-  return new Intl.DateTimeFormat(localeFor(lang), {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(utc);
+/** The month keys of `me.sinceMonth`, January first. */
+export const SINCE_MONTHS = [
+  'jan',
+  'feb',
+  'mar',
+  'apr',
+  'may',
+  'jun',
+  'jul',
+  'aug',
+  'sep',
+  'oct',
+  'nov',
+  'dec',
+] as const;
+
+/**
+ * Me, "Learning since" (D86): the month's key and the year. The month's words come from the strings,
+ * because Armenian joins "from" to the month itself ("դեկտեմբերից"), which a date formatter can't do.
+ */
+export function sinceMonth(date: LocalDate): {
+  month: (typeof SINCE_MONTHS)[number];
+  year: string;
+} {
+  const [y, m] = date.split('-');
+  return { month: SINCE_MONTHS[Number(m) - 1] ?? 'jan', year: y ?? '' };
 }
 
 /** A time of day given as HH:MM, e.g. "7:00 PM" or "19:00" (reminders). */
@@ -37,11 +54,11 @@ export function formatTime(time: string, lang: Lang): string {
   return new Intl.DateTimeFormat(localeFor(lang), {
     hour: 'numeric',
     minute: '2-digit',
-    hour12: HOUR12[lang],
+    hour12: hour12(lang),
     timeZone: 'UTC',
   })
     .format(at)
-    .replace(/^(\d):/, lang === 'hy' ? '0$1:' : '$1:');
+    .replace(/^(\d):/, hour12(lang) ? '$1:' : '0$1:');
 }
 
 /** A moment (ISO string) with its date and time, in the phone's time zone unless one is given. */
@@ -49,7 +66,7 @@ export function formatDateTime(iso: string, lang: Lang, timeZone?: string): stri
   return new Intl.DateTimeFormat(localeFor(lang), {
     dateStyle: 'medium',
     timeStyle: 'short',
-    hour12: HOUR12[lang],
+    hour12: hour12(lang),
     ...(timeZone ? { timeZone } : {}),
   }).format(new Date(iso));
 }

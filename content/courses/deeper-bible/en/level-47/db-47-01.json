@@ -1,0 +1,93 @@
+{
+  "id": "db-47-01",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 47,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "The forgotten sheaf",
+  "passageLabel": "Laws for the poor in Deuteronomy",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 24,
+    "verses": "17-22"
+  },
+  "estMinutes": 4,
+  "summary": "Moses protects the foreigner, the orphan and the widow. Whoever forgets a sheaf in the field is not to go back for it, and at the olive and grape harvest something is to be left. The reason is not pity but memory: you yourselves were slaves in Egypt.",
+  "exercises": [
+    {
+      "id": "db-47-01-e21",
+      "type": "true_false",
+      "statement": "The law reminds the farmers of their own time as slaves.",
+      "answer": true,
+      "explain": "Whoever remembers how it was treats others differently."
+    },
+    {
+      "id": "db-47-01-e22",
+      "type": "multiple_choice",
+      "prompt": "For whom should something be left at the harvest?",
+      "options": [
+        "The king and his court",
+        "The foreigner, the orphan and the widow",
+        "The merchants",
+        "The soldiers"
+      ],
+      "answer": 1,
+      "explain": "These three had no land and no one to speak for them."
+    },
+    {
+      "id": "db-47-01-e23",
+      "type": "fill_gap",
+      "text": "Do not take a widow's ___ as a pledge.",
+      "options": [
+        "garment",
+        "house",
+        "name"
+      ],
+      "answer": 0,
+      "explain": "The poor should not lose what they need for the night."
+    },
+    {
+      "id": "db-47-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The forgotten sheaf",
+          "right": "Stays for the poor"
+        },
+        {
+          "left": "The olive tree",
+          "right": "Is not beaten twice"
+        },
+        {
+          "left": "The vineyard",
+          "right": "Is not picked again"
+        },
+        {
+          "left": "The memory of Egypt",
+          "right": "Is the reason"
+        }
+      ],
+      "explain": "From such a field Ruth gathered the grain that saved her life."
+    },
+    {
+      "id": "db-47-01-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Do not twist the rights of the foreigner",
+        "Leave the forgotten sheaf",
+        "Leave some olives and grapes",
+        "Remember that you were slaves"
+      ],
+      "explain": "Generosity here is built into the harvest and not left to chance."
+    }
+  ],
+  "reflection": "What could you leave on purpose for someone who needs it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

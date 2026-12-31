@@ -1,0 +1,94 @@
+{
+  "id": "db-45-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 45,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "No longer as a slave",
+  "passageLabel": "Paul writes to Philemon",
+  "passageRef": {
+    "book": "PHM",
+    "chapter": 1,
+    "verses": "8-21"
+  },
+  "estMinutes": 4,
+  "summary": "Onesimus, a slave, has left his master Philemon and has met Paul in prison and come to faith. Paul sends him back with a letter that asks for something unheard of: receive him no longer as a slave but as a beloved brother. If he owes you anything, writes Paul, put it on my account.",
+  "exercises": [
+    {
+      "id": "db-45-05-e21",
+      "type": "true_false",
+      "statement": "Paul could have commanded, but he preferred to ask out of love.",
+      "answer": true,
+      "explain": "Something good should be done freely and not under pressure."
+    },
+    {
+      "id": "db-45-05-e22",
+      "type": "multiple_choice",
+      "prompt": "As what should Philemon receive Onesimus?",
+      "options": [
+        "As a debtor",
+        "As a beloved brother",
+        "As a prisoner",
+        "As a stranger"
+      ],
+      "answer": 1,
+      "explain": "Where people eat as brothers at one table, slavery cannot remain what it was."
+    },
+    {
+      "id": "db-45-05-e23",
+      "type": "fill_gap",
+      "text": "If he owes you anything, put it on my ___.",
+      "options": [
+        "back",
+        "house",
+        "account"
+      ],
+      "answer": 2,
+      "explain": "Paul does for Onesimus what Christ has done for all."
+    },
+    {
+      "id": "db-45-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Paul",
+          "right": "Writes in chains and asks"
+        },
+        {
+          "left": "Philemon",
+          "right": "The master who is to receive him"
+        },
+        {
+          "left": "Onesimus",
+          "right": "His name means useful"
+        },
+        {
+          "left": "The letter",
+          "right": "Asks for a brother"
+        }
+      ],
+      "explain": "Paul plays with the name: once useless, now useful to you and to me."
+    },
+    {
+      "id": "db-45-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the peace through this level.",
+      "items": [
+        "Swords become ploughshares",
+        "Former enemies worship together",
+        "The council opens the door",
+        "A slave comes back as a brother"
+      ],
+      "explain": "The great peace of the prophets begins at one front door."
+    }
+  ],
+  "reflection": "Whose debt could you put on your account?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": [],
+    "notes": "REVIEWER CHECK: Paul does not openly demand the end of slavery here, and this has been much discussed. The lesson shows how the letter changes the relationship from inside."
+  }
+}

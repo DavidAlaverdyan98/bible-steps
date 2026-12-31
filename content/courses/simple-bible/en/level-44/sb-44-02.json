@@ -1,0 +1,93 @@
+{
+  "id": "sb-44-02",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 44,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "Before the cock crows",
+  "passageLabel": "Peter's denial in the Gospel of Luke",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 22,
+    "verses": "54-62"
+  },
+  "estMinutes": 3,
+  "summary": "Peter follows the arrested Jesus from a distance and sits by the fire in the courtyard. Three times he is asked, and three times he says that he does not know Jesus. The cock crows, Jesus turns and looks at him, and Peter goes out and weeps bitterly.",
+  "exercises": [
+    {
+      "id": "sb-44-02-e21",
+      "type": "true_false",
+      "statement": "Jesus had told Peter beforehand what would happen.",
+      "answer": true,
+      "explain": "Peter remembered these words when the cock crowed."
+    },
+    {
+      "id": "sb-44-02-e22",
+      "type": "multiple_choice",
+      "prompt": "Who first recognised Peter by the fire?",
+      "options": [
+        "A servant girl",
+        "Judas",
+        "A soldier",
+        "The high priest"
+      ],
+      "answer": 0,
+      "explain": "One question was enough to frighten him."
+    },
+    {
+      "id": "sb-44-02-e23",
+      "type": "fill_gap",
+      "text": "The Lord turned and ___ at Peter.",
+      "options": [
+        "laughed",
+        "shouted",
+        "looked"
+      ],
+      "answer": 2,
+      "explain": "That look brought him to himself."
+    },
+    {
+      "id": "sb-44-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The courtyard",
+          "right": "Where Peter sat"
+        },
+        {
+          "left": "The servant girl",
+          "right": "Recognised him"
+        },
+        {
+          "left": "The cock",
+          "right": "Crowed"
+        },
+        {
+          "left": "Peter",
+          "right": "Wept bitterly"
+        }
+      ],
+      "explain": "Peter had promised to go even to death with Jesus."
+    },
+    {
+      "id": "sb-44-02-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter sits by the fire",
+        "He says that he does not know Jesus",
+        "The cock crows",
+        "Peter goes out and weeps"
+      ],
+      "explain": "Peter's tears were not the end of his story, as we shall soon see."
+    }
+  ],
+  "reflection": "When have you been sorry for words you said out of fear?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

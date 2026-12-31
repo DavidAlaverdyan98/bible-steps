@@ -1,0 +1,93 @@
+{
+  "id": "sb-12-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 12,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Pharaoh says no",
+  "passageLabel": "Moses and Aaron before Pharaoh, in Exodus",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 5,
+    "verses": "1-21"
+  },
+  "estMinutes": 3,
+  "summary": "Moses and Aaron ask Pharaoh to let the people go to worship God. Pharaoh answers that he does not know the Lord, and he makes the work even harder. The people blame Moses and Aaron.",
+  "exercises": [
+    {
+      "id": "sb-12-03-e21",
+      "type": "true_false",
+      "statement": "Pharaoh gave the people a day of rest.",
+      "answer": false,
+      "explain": "He made their work harder and called them lazy."
+    },
+    {
+      "id": "sb-12-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Pharaoh stop giving to the workers?",
+      "options": [
+        "Tools of iron",
+        "Straw for the bricks",
+        "Water",
+        "Bread"
+      ],
+      "answer": 1,
+      "explain": "They had to find straw themselves and still make the same number of bricks."
+    },
+    {
+      "id": "sb-12-03-e23",
+      "type": "fill_gap",
+      "text": "Pharaoh said that he did not know the ___.",
+      "options": [
+        "way",
+        "law",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "His answer became the question of the whole story: who is the Lord?"
+    },
+    {
+      "id": "sb-12-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses and Aaron",
+          "right": "Asked for freedom"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "Refused"
+        },
+        {
+          "left": "The slave drivers",
+          "right": "Demanded the same number of bricks"
+        },
+        {
+          "left": "The people",
+          "right": "Were angry with Moses"
+        }
+      ],
+      "explain": "Doing what God asked first made things harder."
+    },
+    {
+      "id": "sb-12-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses speaks to Pharaoh",
+        "Pharaoh refuses",
+        "The work becomes harder",
+        "The people blame Moses"
+      ],
+      "explain": "The road to freedom began with disappointment."
+    }
+  ],
+  "reflection": "What helps you to go on when things get worse at first?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

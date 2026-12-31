@@ -1,0 +1,93 @@
+{
+  "id": "db-21-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 21,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "The God of all comfort",
+  "passageLabel": "Paul opens his second letter to Corinth",
+  "passageRef": {
+    "book": "2CO",
+    "chapter": 1,
+    "verses": "3-11"
+  },
+  "estMinutes": 4,
+  "summary": "Paul writes from his own trouble in Asia, where he had given up hope of staying alive. He calls God the Father of mercies and the God of all comfort. Comfort that we have received is not to be kept, because it makes us able to comfort others.",
+  "exercises": [
+    {
+      "id": "db-21-05-e21",
+      "type": "true_false",
+      "statement": "Paul openly admits that his burden was too heavy for him.",
+      "answer": true,
+      "explain": "Trust in God does not mean pretending to be strong."
+    },
+    {
+      "id": "db-21-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Why does God comfort us, according to this passage?",
+      "options": [
+        "So that we never weep",
+        "So that we forget everything",
+        "So that we feel better than others",
+        "So that we can comfort others"
+      ],
+      "answer": 3,
+      "explain": "Comfort moves on from person to person."
+    },
+    {
+      "id": "db-21-05-e23",
+      "type": "fill_gap",
+      "text": "We were not to rely on ourselves but on God, who raises the ___.",
+      "options": [
+        "proud",
+        "rich",
+        "dead"
+      ],
+      "answer": 2,
+      "explain": "Paul learned this at the point where his strength ended."
+    },
+    {
+      "id": "db-21-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Father of mercies",
+          "right": "Where comfort comes from"
+        },
+        {
+          "left": "The trouble in Asia",
+          "right": "Beyond Paul's strength"
+        },
+        {
+          "left": "The prayers of many",
+          "right": "Help Paul"
+        },
+        {
+          "left": "Comfort received",
+          "right": "Can be passed on"
+        }
+      ],
+      "explain": "Job's friends had explanations. Paul has comfort, because he himself was comforted."
+    },
+    {
+      "id": "db-21-05-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Praise to the God of comfort",
+        "We comfort others in turn",
+        "We despaired of life",
+        "God rescued us"
+      ],
+      "explain": "The question why often remains, but there is an answer to the question who is with me."
+    }
+  ],
+  "reflection": "Whom could you comfort because you know what it is like?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

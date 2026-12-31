@@ -1,0 +1,93 @@
+{
+  "id": "sb-31-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 31,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "\"Little girl, get up\"",
+  "passageLabel": "Jairus' daughter and the sick woman in the Gospel of Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 5,
+    "verses": "21-43"
+  },
+  "estMinutes": 3,
+  "summary": "Jairus begs Jesus to come to his dying daughter. On the way a woman who has been ill for twelve years touches his cloak and is healed. Then news comes that the girl has died, but Jesus goes on, takes her hand and she gets up.",
+  "exercises": [
+    {
+      "id": "sb-31-05-e21",
+      "type": "true_false",
+      "statement": "Jesus told Jairus not to be afraid but only to believe.",
+      "answer": true,
+      "explain": "He said this just when the bad news had arrived."
+    },
+    {
+      "id": "sb-31-05-e22",
+      "type": "multiple_choice",
+      "prompt": "How old was the girl?",
+      "options": [
+        "Three",
+        "Twelve",
+        "Seven",
+        "Twenty"
+      ],
+      "answer": 1,
+      "explain": "The woman had been ill for as long as the girl had lived."
+    },
+    {
+      "id": "sb-31-05-e23",
+      "type": "fill_gap",
+      "text": "Jesus told the parents to give the girl something to ___.",
+      "options": [
+        "wear",
+        "read",
+        "eat"
+      ],
+      "answer": 2,
+      "explain": "In the middle of a miracle he remembered a simple need."
+    },
+    {
+      "id": "sb-31-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jairus",
+          "right": "Fell at the feet of Jesus"
+        },
+        {
+          "left": "The woman",
+          "right": "Touched his cloak"
+        },
+        {
+          "left": "The mourners",
+          "right": "Laughed at Jesus"
+        },
+        {
+          "left": "The girl",
+          "right": "Got up and walked"
+        }
+      ],
+      "explain": "Jesus had time for a leader and for an unknown woman."
+    },
+    {
+      "id": "sb-31-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jairus asks for help",
+        "The woman touches his cloak",
+        "News comes that the girl has died",
+        "Jesus takes the girl's hand"
+      ],
+      "explain": "The delay seemed terrible, but Jesus was not too late."
+    }
+  ],
+  "reflection": "When does it seem to you that God's help is late?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

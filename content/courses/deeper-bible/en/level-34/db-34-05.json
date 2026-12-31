@@ -1,0 +1,93 @@
+{
+  "id": "db-34-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 34,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "Listen to him",
+  "passageLabel": "The transfiguration in Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 9,
+    "verses": "2-8"
+  },
+  "estMinutes": 4,
+  "summary": "On a high mountain three disciples see Jesus in shining light, and Moses and Elijah talk with him. The law and the prophets, so to speak, stand beside him. A cloud covers them, and a voice says: this is my beloved Son, listen to him; then they see no one but Jesus only.",
+  "exercises": [
+    {
+      "id": "db-34-05-e21",
+      "type": "true_false",
+      "statement": "Peter wanted to go down from the mountain as quickly as possible.",
+      "answer": false,
+      "explain": "He wanted to put up three tents and stay there."
+    },
+    {
+      "id": "db-34-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Whose words are heard again when the voice says listen to him?",
+      "options": [
+        "Jonah's prayer",
+        "David's lament",
+        "Solomon's words about wisdom",
+        "Moses' words about the coming prophet"
+      ],
+      "answer": 3,
+      "explain": "The promise and its answer meet on this mountain."
+    },
+    {
+      "id": "db-34-05-e23",
+      "type": "fill_gap",
+      "text": "Suddenly they saw no one with them but ___.",
+      "options": [
+        "Elijah",
+        "Jesus",
+        "Moses"
+      ],
+      "answer": 1,
+      "explain": "Moses and Elijah go, and the one to whom they pointed remains."
+    },
+    {
+      "id": "db-34-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Stands for the law"
+        },
+        {
+          "left": "Elijah",
+          "right": "Stands for the prophets"
+        },
+        {
+          "left": "The cloud",
+          "right": "The sign of God's presence"
+        },
+        {
+          "left": "The voice",
+          "right": "Speaks of the beloved Son"
+        }
+      ],
+      "explain": "The cloud reminds us of Sinai and of the tent in the desert."
+    },
+    {
+      "id": "db-34-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus takes three disciples up the mountain",
+        "His clothes shine",
+        "The voice speaks from the cloud",
+        "They see only Jesus"
+      ],
+      "explain": "He had just spoken of the cross, and now they see his glory. The two belong together."
+    }
+  ],
+  "reflection": "What does listening to Jesus mean for you this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

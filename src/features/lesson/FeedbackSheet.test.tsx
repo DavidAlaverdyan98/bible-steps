@@ -80,3 +80,51 @@ it.each([
     expect(onContinue).toHaveBeenCalledTimes(1);
   },
 );
+
+it('S08: when the exercise cannot show both answers, the sheet says the answer given too', async () => {
+  jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
+  await render(
+    <FeedbackSheet
+      checked={{
+        feedback: {
+          exerciseId: 'sample',
+          correct: false,
+          correctResponse: { type: 'multiple_choice', choice: 1 },
+          explain: 'Made-up explanation.',
+          willRepeat: false,
+          rightInARow: 0,
+        },
+        moment: quietMoments.wrong(),
+      }}
+      rightAnswer="Beta"
+      yourAnswer="Alpha"
+      onContinue={jest.fn()}
+    />,
+  );
+  expect(screen.getByRole('header', { name: 'Your answer' })).toBeOnTheScreen();
+  expect(screen.getByText('Alpha')).toBeOnTheScreen();
+  expect(screen.getByText('Beta')).toBeOnTheScreen();
+});
+
+it('S08: without that need, only the right answer is in the sheet', async () => {
+  jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
+  await render(
+    <FeedbackSheet
+      checked={{
+        feedback: {
+          exerciseId: 'sample',
+          correct: false,
+          correctResponse: { type: 'multiple_choice', choice: 1 },
+          explain: 'Made-up explanation.',
+          willRepeat: false,
+          rightInARow: 0,
+        },
+        moment: quietMoments.wrong(),
+      }}
+      rightAnswer="Beta"
+      onContinue={jest.fn()}
+    />,
+  );
+  expect(screen.queryByText('Your answer')).toBeNull();
+  expect(screen.getByText('Beta')).toBeOnTheScreen();
+});

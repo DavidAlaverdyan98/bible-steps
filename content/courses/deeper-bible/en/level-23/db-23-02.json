@@ -1,0 +1,93 @@
+{
+  "id": "db-23-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 23,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "My God, why?",
+  "passageLabel": "A psalm of suffering and praise",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 22,
+    "verses": "1-24"
+  },
+  "estMinutes": 4,
+  "summary": "The psalm begins with a cry that Jesus will take up on the cross: my God, my God, why have you forsaken me? The one who prays is mocked, weak and surrounded. Still he says my God, and in the end he tells his brothers and sisters that God has heard.",
+  "exercises": [
+    {
+      "id": "db-23-02-e21",
+      "type": "true_false",
+      "statement": "The psalm that begins in abandonment turns to praise later on.",
+      "answer": true,
+      "explain": "Whoever quotes the first line also has the ending in mind."
+    },
+    {
+      "id": "db-23-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What did those around him do with his clothes?",
+      "options": [
+        "They washed them",
+        "They sold them to the king",
+        "They burned them",
+        "They divided them by casting lots"
+      ],
+      "answer": 3,
+      "explain": "The Gospels remember this line at the cross."
+    },
+    {
+      "id": "db-23-02-e23",
+      "type": "fill_gap",
+      "text": "You are the one who took me from my mother's ___.",
+      "options": [
+        "hand",
+        "womb",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "In the darkest hour he remembers the first care he received."
+    },
+    {
+      "id": "db-23-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The mockers",
+          "right": "Shake their heads"
+        },
+        {
+          "left": "Strong bulls",
+          "right": "A picture of enemies"
+        },
+        {
+          "left": "Water poured out",
+          "right": "No strength left"
+        },
+        {
+          "left": "The great assembly",
+          "right": "There he will praise God"
+        }
+      ],
+      "explain": "Pictures say what plain words cannot carry."
+    },
+    {
+      "id": "db-23-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the psalm.",
+      "items": [
+        "Why have you forsaken me",
+        "People mock me",
+        "They divide my clothes",
+        "God has heard the one who suffers"
+      ],
+      "explain": "Even the feeling of being forsaken has a place in prayer."
+    }
+  ],
+  "reflection": "For which pain do you lack the words?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

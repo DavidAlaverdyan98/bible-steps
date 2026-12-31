@@ -1,0 +1,93 @@
+{
+  "id": "db-43-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 43,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "They had everything in common",
+  "passageLabel": "The first church in Acts",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 2,
+    "verses": "42-47"
+  },
+  "estMinutes": 4,
+  "summary": "After Pentecost people do not simply go home again. They hold fast to the apostles' teaching, to fellowship, to the breaking of bread and to prayer. They sell what they have to help those in need, and they eat together with glad and simple hearts.",
+  "exercises": [
+    {
+      "id": "db-43-02-e21",
+      "type": "true_false",
+      "statement": "The first Christians met only once a week for a short time.",
+      "answer": false,
+      "explain": "They met daily, in the temple and in their homes."
+    },
+    {
+      "id": "db-43-02-e22",
+      "type": "multiple_choice",
+      "prompt": "What moved people to sell their possessions?",
+      "options": [
+        "A law of Rome",
+        "A coming war",
+        "The fear of thieves",
+        "The need of others"
+      ],
+      "answer": 3,
+      "explain": "Nobody was forced. The Spirit made hands open."
+    },
+    {
+      "id": "db-43-02-e23",
+      "type": "fill_gap",
+      "text": "They ate together with glad and ___ hearts.",
+      "options": [
+        "heavy",
+        "proud",
+        "simple"
+      ],
+      "answer": 2,
+      "explain": "Joy and simplicity go well together."
+    },
+    {
+      "id": "db-43-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The teaching",
+          "right": "From the apostles"
+        },
+        {
+          "left": "Fellowship",
+          "right": "Sharing life"
+        },
+        {
+          "left": "The breaking of bread",
+          "right": "At home, day by day"
+        },
+        {
+          "left": "Prayer",
+          "right": "In the temple and at home"
+        }
+      ],
+      "explain": "Four pillars, and a church needs all of them."
+    },
+    {
+      "id": "db-43-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "They held fast to the teaching",
+        "They shared with those in need",
+        "They broke bread in their homes",
+        "The Lord added to their number"
+      ],
+      "explain": "Luke does not say that the church grew by itself, but that the Lord added to it."
+    }
+  ],
+  "reflection": "Which of the four pillars is weak in your life right now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

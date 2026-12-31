@@ -1,0 +1,93 @@
+{
+  "id": "db-34-03",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 34,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "Who can forgive sins?",
+  "passageLabel": "Jesus and the paralysed man in Mark",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 2,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Four friends let a paralysed man down through the roof. Jesus sees their faith and says something no one expected: your sins are forgiven. The scholars are right to ask who can forgive sins except God, and Jesus lets the man walk so that they may know who stands before them.",
+  "exercises": [
+    {
+      "id": "db-34-03-e21",
+      "type": "true_false",
+      "statement": "The scholars were right that only God can forgive sins against God.",
+      "answer": true,
+      "explain": "And this is why their question leads to the heart of the matter: who is Jesus?"
+    },
+    {
+      "id": "db-34-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say first to the paralysed man?",
+      "options": [
+        "Your sins are forgiven",
+        "Who are your friends?",
+        "Get up and walk",
+        "Do not break the roof"
+      ],
+      "answer": 0,
+      "explain": "He saw a need that was deeper than the visible one."
+    },
+    {
+      "id": "db-34-03-e23",
+      "type": "fill_gap",
+      "text": "The Son of Man has ___ on earth to forgive sins.",
+      "options": [
+        "authority",
+        "books",
+        "money"
+      ],
+      "answer": 0,
+      "explain": "He uses the title that Daniel gave to the heavenly figure."
+    },
+    {
+      "id": "db-34-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The four friends",
+          "right": "Carry and dig"
+        },
+        {
+          "left": "The scholars",
+          "right": "Think: this is blasphemy"
+        },
+        {
+          "left": "Jesus",
+          "right": "Knows their thoughts"
+        },
+        {
+          "left": "The healed man",
+          "right": "Carries his mat home"
+        }
+      ],
+      "explain": "The healing that can be seen points to a healing that cannot be seen."
+    },
+    {
+      "id": "db-34-03-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The friends open the roof",
+        "Jesus speaks forgiveness",
+        "The scholars doubt in silence",
+        "The man gets up and goes home"
+      ],
+      "explain": "Mark lets us answer for ourselves: if only God forgives, who is Jesus?"
+    }
+  ],
+  "reflection": "Which is more important to you now, and why: to be healed or to be forgiven?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -35,6 +35,16 @@ describe('formatting with Intl (D68)', () => {
     expect(formatTime('06:30', 'hy')).toBe('06:30');
   });
 
+  it('D68, D99: Russian formats as ru-RU with a 24-hour time, dates written out', () => {
+    expect(localeFor('ru')).toBe('ru-RU');
+    expect(formatTime('19:00', 'ru')).toBe('19:00');
+    expect(formatTime('06:30', 'ru')).toBe('06:30');
+    expect(formatLongDate(localDate('2027-01-11'), 'ru')).toMatch(/^11 января 2027/);
+    expect(formatDateTime('2027-01-11T15:30:00.000Z', 'ru', 'UTC')).toContain('15:30');
+    expect(formatNumber(12345, 'ru').replace(/\s/g, ' ')).toBe('12 345');
+    expect(formatPrice(3, 'USD', 'ru').replace(/\s/g, ' ')).toBe('3 $');
+  });
+
   it('D68: a time that is not HH:MM is shown as it is', () => {
     expect(formatTime('later', 'en')).toBe('later');
   });

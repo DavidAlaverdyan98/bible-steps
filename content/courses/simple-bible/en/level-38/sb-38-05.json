@@ -1,0 +1,93 @@
+{
+  "id": "sb-38-05",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 38,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "\"We must obey God\"",
+  "passageLabel": "The apostles before the council in the Acts of the Apostles",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 5,
+    "verses": "17-32"
+  },
+  "estMinutes": 3,
+  "summary": "The apostles are put in prison because they speak about Jesus. In the night an angel opens the doors and tells them to go on speaking. In the morning they are teaching in the temple again, and they tell the council: we must obey God rather than people.",
+  "exercises": [
+    {
+      "id": "sb-38-05-e21",
+      "type": "true_false",
+      "statement": "After their release the apostles hid from everyone.",
+      "answer": false,
+      "explain": "They went straight back to the temple and taught openly."
+    },
+    {
+      "id": "sb-38-05-e22",
+      "type": "multiple_choice",
+      "prompt": "Who opened the prison doors?",
+      "options": [
+        "A friend with a key",
+        "An earthquake",
+        "An angel",
+        "A guard"
+      ],
+      "answer": 2,
+      "explain": "The guards found the doors locked and no one inside."
+    },
+    {
+      "id": "sb-38-05-e23",
+      "type": "fill_gap",
+      "text": "Peter said: we must obey ___ rather than people.",
+      "options": [
+        "the king",
+        "the law",
+        "God"
+      ],
+      "answer": 2,
+      "explain": "They said this respectfully but clearly to the leaders."
+    },
+    {
+      "id": "sb-38-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The high priest",
+          "right": "Had forbidden them to teach"
+        },
+        {
+          "left": "The guards",
+          "right": "Guarded an empty prison"
+        },
+        {
+          "left": "The angel",
+          "right": "Told them to go on"
+        },
+        {
+          "left": "The apostles",
+          "right": "Were witnesses of Jesus"
+        }
+      ],
+      "explain": "The three friends in Babylon had said the same thing with other words."
+    },
+    {
+      "id": "sb-38-05-e25",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The apostles are arrested",
+        "An angel sets them free",
+        "They teach in the temple",
+        "They answer the council"
+      ],
+      "explain": "Prison did not stop the good news."
+    }
+  ],
+  "reflection": "When would you have to say: here I must obey God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

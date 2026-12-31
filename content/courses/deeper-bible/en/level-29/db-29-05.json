@@ -1,0 +1,93 @@
+{
+  "id": "db-29-05",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 29,
+  "position": 5,
+  "version": 1,
+  "status": "draft",
+  "title": "A living letter",
+  "passageLabel": "Paul on the new covenant in Corinth",
+  "passageRef": {
+    "book": "2CO",
+    "chapter": 3,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "Some teachers came to Corinth with letters of recommendation. Paul says that he needs no such letter, because the people themselves are his letter, written not with ink but with the Spirit of the living God. They carry in their lives what Jeremiah and Ezekiel had promised.",
+  "exercises": [
+    {
+      "id": "db-29-05-e21",
+      "type": "true_false",
+      "statement": "Paul says that his ability comes from God and not from himself.",
+      "answer": true,
+      "explain": "Whoever serves the new covenant does not live from their own strength."
+    },
+    {
+      "id": "db-29-05-e22",
+      "type": "multiple_choice",
+      "prompt": "On what is this letter written?",
+      "options": [
+        "On human hearts",
+        "On stone tablets",
+        "On sheepskin",
+        "On a wall"
+      ],
+      "answer": 0,
+      "explain": "Here Paul brings the words of both prophets together."
+    },
+    {
+      "id": "db-29-05-e23",
+      "type": "fill_gap",
+      "text": "The letter kills, but the ___ gives life.",
+      "options": [
+        "ink",
+        "Spirit",
+        "king"
+      ],
+      "answer": 1,
+      "explain": "Rules alone show us what is missing. The Spirit gives what they ask for."
+    },
+    {
+      "id": "db-29-05-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ink",
+          "right": "Fades"
+        },
+        {
+          "left": "Stone",
+          "right": "Stays outside"
+        },
+        {
+          "left": "The heart",
+          "right": "Lives and changes"
+        },
+        {
+          "left": "The new covenant",
+          "right": "Works through the Spirit"
+        }
+      ],
+      "explain": "A changed life can be read by people who never open a Bible."
+    },
+    {
+      "id": "db-29-05-e25",
+      "type": "order_events",
+      "prompt": "Follow the promise through this level.",
+      "items": [
+        "Jeremiah: written on the heart",
+        "Ezekiel: a heart of flesh",
+        "Jesus: born of the Spirit",
+        "Paul: you are a living letter"
+      ],
+      "explain": "What the prophets hoped for, Paul could see in the faces of ordinary people."
+    }
+  ],
+  "reflection": "What do people read when they read your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

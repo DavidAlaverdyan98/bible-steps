@@ -1,0 +1,93 @@
+{
+  "id": "sb-37-03",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 37,
+  "position": 3,
+  "version": 1,
+  "status": "draft",
+  "title": "A letter with hope",
+  "passageLabel": "Jeremiah's letter to the captives",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 29,
+    "verses": "4-14"
+  },
+  "estMinutes": 3,
+  "summary": "Jeremiah sends a letter from Jerusalem to the people in Babylon. He tells them to build houses, plant gardens and pray for the city where they live. God has plans of peace for them, and after seventy years he will bring them home.",
+  "exercises": [
+    {
+      "id": "sb-37-03-e21",
+      "type": "true_false",
+      "statement": "Jeremiah told them to hate the city of Babylon.",
+      "answer": false,
+      "explain": "He told them to work and pray for its good."
+    },
+    {
+      "id": "sb-37-03-e22",
+      "type": "multiple_choice",
+      "prompt": "What does God promise about his plans?",
+      "options": [
+        "They are for kings only",
+        "They are secret and cruel",
+        "They will soon change",
+        "They are plans for peace and hope"
+      ],
+      "answer": 3,
+      "explain": "People in deep trouble heard that God still had a future for them."
+    },
+    {
+      "id": "sb-37-03-e23",
+      "type": "fill_gap",
+      "text": "You will find me when you look for me with all your ___.",
+      "options": [
+        "army",
+        "money",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "Even far from the temple they could seek God."
+    },
+    {
+      "id": "sb-37-03-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Build houses",
+          "right": "Start to live there"
+        },
+        {
+          "left": "Plant gardens",
+          "right": "Wait with patience"
+        },
+        {
+          "left": "Pray for the city",
+          "right": "Do good where you are"
+        },
+        {
+          "left": "Seventy years",
+          "right": "The time until the return"
+        }
+      ],
+      "explain": "Hope helped them to live well today."
+    },
+    {
+      "id": "sb-37-03-e25",
+      "type": "order_events",
+      "prompt": "Put the parts of the letter in order.",
+      "items": [
+        "Build houses and plant gardens",
+        "Pray for the city",
+        "Seventy years will pass",
+        "God will bring you back"
+      ],
+      "explain": "The letter begins with daily life and ends with home."
+    }
+  ],
+  "reflection": "How can you do good in the place where you are now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

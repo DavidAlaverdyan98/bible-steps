@@ -1,0 +1,93 @@
+{
+  "id": "sb-50-01",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 50,
+  "position": 1,
+  "version": 1,
+  "status": "draft",
+  "title": "Peace that guards the heart",
+  "passageLabel": "Paul writes to the church in Philippi",
+  "passageRef": {
+    "book": "PHP",
+    "chapter": 4,
+    "verses": "4-9"
+  },
+  "estMinutes": 3,
+  "summary": "Paul writes from prison and calls his friends to rejoice always. They should not worry but bring everything to God in prayer and with thanks. Then God's peace will guard their hearts and thoughts.",
+  "exercises": [
+    {
+      "id": "sb-50-01-e21",
+      "type": "true_false",
+      "statement": "Paul wrote about joy because his life was easy at that time.",
+      "answer": false,
+      "explain": "He was a prisoner when he wrote these words."
+    },
+    {
+      "id": "sb-50-01-e22",
+      "type": "multiple_choice",
+      "prompt": "What should we do with our worries?",
+      "options": [
+        "Hide them",
+        "Bring them to God in prayer",
+        "Forget them quickly",
+        "Give them to others"
+      ],
+      "answer": 1,
+      "explain": "Thanks belongs to this prayer too."
+    },
+    {
+      "id": "sb-50-01-e23",
+      "type": "fill_gap",
+      "text": "The peace of God will ___ your hearts.",
+      "options": [
+        "test",
+        "guard",
+        "weigh"
+      ],
+      "answer": 1,
+      "explain": "Paul uses the picture of a soldier who keeps watch."
+    },
+    {
+      "id": "sb-50-01-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Worry",
+          "right": "Bring it to God"
+        },
+        {
+          "left": "Thanks",
+          "right": "Belongs to prayer"
+        },
+        {
+          "left": "God's peace",
+          "right": "Guards the heart"
+        },
+        {
+          "left": "Good thoughts",
+          "right": "Think about what is true and lovely"
+        }
+      ],
+      "explain": "The letter went to the city where Lydia had opened her home."
+    },
+    {
+      "id": "sb-50-01-e25",
+      "type": "order_events",
+      "prompt": "Put Paul's words in order.",
+      "items": [
+        "Rejoice in the Lord always",
+        "Do not worry about anything",
+        "God's peace will guard you",
+        "Think about what is good"
+      ],
+      "explain": "Peace does not always change the prison, but it changes the heart."
+    }
+  ],
+  "reflection": "Which worry would you like to bring to God today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

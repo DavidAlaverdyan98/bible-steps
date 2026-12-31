@@ -1,0 +1,93 @@
+{
+  "id": "sb-26-04",
+  "course": "simple-bible",
+  "lang": "en",
+  "level": 26,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "\"I call you friends\"",
+  "passageLabel": "Jesus speaks of friendship in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 15,
+    "verses": "9-17"
+  },
+  "estMinutes": 3,
+  "summary": "On his last evening Jesus tells his disciples that he loves them as the Father loves him. He asks them to love one another in the same way. He no longer calls them servants but friends, and he says that the greatest love gives its life for its friends.",
+  "exercises": [
+    {
+      "id": "sb-26-04-e21",
+      "type": "true_false",
+      "statement": "Jesus said that the disciples had chosen him first.",
+      "answer": false,
+      "explain": "He said the opposite: he had chosen them."
+    },
+    {
+      "id": "sb-26-04-e22",
+      "type": "multiple_choice",
+      "prompt": "What command did Jesus give his friends?",
+      "options": [
+        "Love one another",
+        "Fight your enemies",
+        "Stay in the city",
+        "Build a palace"
+      ],
+      "answer": 0,
+      "explain": "Their love for each other was to look like his love for them."
+    },
+    {
+      "id": "sb-26-04-e23",
+      "type": "fill_gap",
+      "text": "No one has greater ___ than to give his life for his friends.",
+      "options": [
+        "power",
+        "wisdom",
+        "love"
+      ],
+      "answer": 2,
+      "explain": "Jesus was about to show this himself."
+    },
+    {
+      "id": "sb-26-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "A servant",
+          "right": "Does not know what his master is doing"
+        },
+        {
+          "left": "A friend",
+          "right": "Is told what is on the heart"
+        },
+        {
+          "left": "Good fruit",
+          "right": "Lasts"
+        },
+        {
+          "left": "Joy",
+          "right": "Becomes complete"
+        }
+      ],
+      "explain": "Jesus opened his heart to them as friends do."
+    },
+    {
+      "id": "sb-26-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order Jesus says them.",
+      "items": [
+        "Stay in my love",
+        "Love one another",
+        "I call you friends",
+        "I chose you"
+      ],
+      "explain": "Everything begins with his love and not with ours."
+    }
+  ],
+  "reflection": "What does it mean to you to be called a friend of Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

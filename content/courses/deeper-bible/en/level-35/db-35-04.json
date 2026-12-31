@@ -1,0 +1,93 @@
+{
+  "id": "db-35-04",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 35,
+  "position": 4,
+  "version": 1,
+  "status": "draft",
+  "title": "The true vine",
+  "passageLabel": "Jesus the vine in the Gospel of John",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 15,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "Israel had been called God's vine, and now Jesus says: I am the true vine. The branches do not have to produce the life themselves, they have to remain in him. The Father prunes the fruitful branches too, not to hurt them but so that they bear more.",
+  "exercises": [
+    {
+      "id": "db-35-04-e21",
+      "type": "true_false",
+      "statement": "The fruitful branches are pruned too.",
+      "answer": true,
+      "explain": "The gardener does it so that they bear even more."
+    },
+    {
+      "id": "db-35-04-e22",
+      "type": "multiple_choice",
+      "prompt": "Which word comes again and again in this passage?",
+      "options": [
+        "Hurry",
+        "Forget",
+        "Remain",
+        "Fight"
+      ],
+      "answer": 2,
+      "explain": "A branch does not work hard to bear fruit. It stays connected."
+    },
+    {
+      "id": "db-35-04-e23",
+      "type": "fill_gap",
+      "text": "Apart from me you can do ___.",
+      "options": [
+        "little",
+        "much",
+        "nothing"
+      ],
+      "answer": 2,
+      "explain": "Jesus says it about the fruit that lasts."
+    },
+    {
+      "id": "db-35-04-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The vine",
+          "right": "Jesus"
+        },
+        {
+          "left": "The gardener",
+          "right": "The Father"
+        },
+        {
+          "left": "The branches",
+          "right": "The disciples"
+        },
+        {
+          "left": "The fruit",
+          "right": "Shows the connection"
+        }
+      ],
+      "explain": "The disappointed love of Isaiah's song finds a vine here that bears what God longs for."
+    },
+    {
+      "id": "db-35-04-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "I am the true vine",
+        "The Father prunes the branches",
+        "Remain in me",
+        "Whoever remains bears much fruit"
+      ],
+      "explain": "Fruit is not the condition of belonging but its result."
+    }
+  ],
+  "reflection": "What helps you to remain connected in a full week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "db-33-02",
+  "course": "deeper-bible",
+  "lang": "en",
+  "level": 33,
+  "position": 2,
+  "version": 1,
+  "status": "draft",
+  "title": "From little Bethlehem",
+  "passageLabel": "Micah speaks of the coming ruler",
+  "passageRef": {
+    "book": "MIC",
+    "chapter": 5,
+    "verses": "2-5"
+  },
+  "estMinutes": 4,
+  "summary": "Micah looks not to the capital but to a village so small that it is hardly counted. From Bethlehem, where David once kept sheep, will come one who will rule Israel. He will not drive his people but shepherd them in the strength of the Lord, and he himself will be their peace.",
+  "exercises": [
+    {
+      "id": "db-33-02-e21",
+      "type": "true_false",
+      "statement": "Micah expected the ruler to come from the great city of Jerusalem.",
+      "answer": false,
+      "explain": "He named the small village of Bethlehem."
+    },
+    {
+      "id": "db-33-02-e22",
+      "type": "multiple_choice",
+      "prompt": "How will this ruler treat the people?",
+      "options": [
+        "He will hide from them",
+        "He will tax them",
+        "He will shepherd them",
+        "He will sell them"
+      ],
+      "answer": 2,
+      "explain": "The best kings of Israel were compared to shepherds."
+    },
+    {
+      "id": "db-33-02-e23",
+      "type": "fill_gap",
+      "text": "And he shall be their ___.",
+      "options": [
+        "fear",
+        "wall",
+        "peace"
+      ],
+      "answer": 2,
+      "explain": "Paul says something very similar about Christ in Ephesians."
+    },
+    {
+      "id": "db-33-02-e24",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bethlehem",
+          "right": "Small among the clans"
+        },
+        {
+          "left": "David",
+          "right": "Had come from there"
+        },
+        {
+          "left": "The ruler",
+          "right": "His origins are from of old"
+        },
+        {
+          "left": "The ends of the earth",
+          "right": "So far his greatness reaches"
+        }
+      ],
+      "explain": "God likes to begin where nobody is looking."
+    },
+    {
+      "id": "db-33-02-e25",
+      "type": "order_events",
+      "prompt": "Put the thoughts in the order of the passage.",
+      "items": [
+        "Bethlehem is small",
+        "From there comes the ruler",
+        "He will shepherd his flock",
+        "He will be their peace"
+      ],
+      "explain": "Centuries later scholars in Jerusalem would quote this very line to Herod."
+    }
+  ],
+  "reflection": "What small thing in your life could become a beginning for God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}
