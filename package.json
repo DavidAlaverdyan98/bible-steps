@@ -91,6 +91,7 @@
     "packs:build": "tsx scripts/build-packs.ts",
     "packs:upload": "tsx scripts/upload-packs.ts",
     "functions:test": "tsx scripts/functions-test.ts",
+    "auth:test": "tsx scripts/auth-test.ts",
     "sync:domain": "tsx scripts/sync-domain.ts",
     "check:domain": "tsx scripts/sync-domain.ts --check",
     "db:username-words": "tsx scripts/username-words.ts",

@@ -636,7 +636,7 @@ creator. A user can be in at most 3 active challenges.
 
 **D81 — Local three-account testing and S18 error handling (R25, R27, R37, D19, D27, D69)** · `CONFIRMED` (Dec 17, 2026, David, Task 4.8)
 - **Local Supabase over Wi-Fi:** `npm run start:local` (`scripts/start-local.ts`) reads the local stack's demo publishable key from `npx supabase status -o json`, detects the PC's LAN IPv4 address (`--host` override supported), and starts `npx expo start --dev-client --clear` with `EXPO_PUBLIC_SUPABASE_URL=http://<LAN-IP>:54321` without modifying `.env.local`. One development build works against both local Docker Supabase and cloud `bible-steps-dev`.
-- **Dev-only local sign-in (Test A / B / C):** S11 offers three local test account buttons (`test-a@local.test`, `test-b@local.test`, `test-c@local.test`) ONLY when four guards all hold: (1) Metro's resolver (`scripts/metro-dev-content.js`) swaps `localTestAccounts.ts` to `localTestAccounts.empty.ts` whenever `EXPO_PUBLIC_CONTENT_CHANNEL !== 'development'` (as D69), (2) `__DEV__`, (3) `env.contentChannel === 'development'`, and (4) `env.supabase.url.startsWith('http://')` (never `https://` cloud projects). `npm run check:release-bundle` fails if `"local.test"` or the fixed local test password appears in any preview or production bundle. Cloud Supabase projects must keep Auth → Providers → Email turned **OFF** so only Apple/Google sign-in works there.
+- **Dev-only local sign-in (Test A / B / C):** S11 offers three local test account buttons (`test-a@local.test`, `test-b@local.test`, `test-c@local.test`) ONLY when four guards all hold: (1) Metro's resolver (`scripts/metro-dev-content.js`) swaps `localTestAccounts.ts` to `localTestAccounts.empty.ts` whenever `EXPO_PUBLIC_CONTENT_CHANNEL !== 'development'` (as D69), (2) `__DEV__`, (3) `env.contentChannel === 'development'`, and (4) `env.supabase.url.startsWith('http://')` (never `https://` cloud projects). `npm run check:release-bundle` fails if `"local.test"` or the fixed local test password appears in any preview or production bundle. Cloud Supabase projects kept Auth → Providers → Email turned **OFF** until D105 (Dec 31, 2026), which turns it on for email sign-in; the Test A/B/C guards are unchanged.
 - **S18 error mapping:** `username_taken` maps to `"That username is not available."`; `offline` and server-side username validation codes (`username_not_allowed`, `username_length`, `username_characters`, `username_dots`) keep their specific messages; every other error (`400`, `401`, `403`, `404`, `409` without `username_taken`, `500`, `invalid_reply`, `not_configured`) shows `"Couldn't save, try again."`.
 
 **D82 — Moderation report response time (R36, R37, D80)** · `CONFIRMED` (Dec 18, 2026, David)
@@ -1237,6 +1237,62 @@ variables. Problems name the setting, never its value (`scripts/releaseSettings.
   days or minutes. Deploy `sync` before releasing an app with D104.
 - Config (`src/domain/config.ts`): `SIGNUP_REMINDER_DAYS = 7`, `BEFORE_ACCOUNT_DAYS = 7`,
   `BEFORE_ACCOUNT_MAX_AGE_DAYS = 365`.
+
+**D105 — Email with password, and Facebook (changes R25, R26 and D81; R27, R28, D18, D58, D63, D104)** · `CONFIRMED` (Dec 31, 2026, David)
+- **Ways in.** S11 offers, after Apple and Google: "Continue with Facebook" (only when
+  `FACEBOOK_SIGN_IN_ENABLED` in `src/config/signInFlags.ts` is on; off by default, a code constant
+  that reaches phones with a build or EAS Update) and "Continue with email". Both wait for the same
+  three boxes (R27, D22), keep "Not now" (D104), and end in the same `finishSignIn`: consent (D58),
+  saved lessons claimed and sent (D18, D104), other accounts' lessons (D63).
+- **Email.** Password of at least 8 characters and at most 72 **bytes** (Supabase's bcrypt limit; an
+  Armenian or Russian letter takes 2, so 36 of them; checked on the phone with a clear message, and
+  on the server), with Show/Hide. Sign-up, "Forgot password" and resending send a **6-digit code,
+  never a link**; a code works 15 minutes; a new one can be sent after 60 seconds. The code field
+  has a numbers keyboard and accepts a pasted "123 456". The code screen says: "No code? Check
+  spam. You may already have an account: sign in or reset your password."
+- **Saying nothing about accounts.** Sign-up answers the same whether or not the address has an
+  account (no email goes to an existing one), and so does "Forgot password". Sign-in errors are
+  one general message. Only someone who typed the right password learns that the address isn't
+  confirmed yet (a new code is sent). Supabase answers "User already registered" if phone
+  auto-confirm is on, so "Confirm phone" must stay on even with SMS off (dashboard list). Supabase's
+  API still shows an empty `identities` list for an existing address; the app never shows it.
+- **One account per confirmed email.** Supabase links Apple, Google, Facebook and email to the same
+  user when the confirmed email matches. Apple's private relay address is a different address.
+- **An unconfirmed email never opens an account.** Unconfirmed users can't sign in. Supabase keeps
+  the password of whoever signed up first and doesn't replace it when the owner signs up again, so
+  the migration `20261231130000_d105_no_names.sql` clears the password when an address that was
+  waiting for a sign-up code is confirmed, and the app saves the typed password right after the
+  code. Users an admin makes (dashboard, App Review accounts, test helpers) keep theirs. A Google, Apple or
+  Facebook sign-in on an unconfirmed address takes it over and clears the password too.
+- **A password for any account.** "Forgot password" works for every account with an email, so an
+  account made with Google, Apple or Facebook can get a password and stays the same account.
+- **Change password** (Settings → Account, only for accounts made with email): current and new
+  password. "Secure password change" is on, which needs a recent sign-in; the app signs in again
+  with the current password first, so it works however long ago the last sign-in was.
+- **Facebook** through Supabase in the phone's browser (`expo-web-browser`, already installed): no
+  Facebook SDK, no tracking, no new build. Scopes `public_profile email`; PKCE: the browser comes
+  back to `biblesteps://auth-callback` with a one-time code only this phone can exchange. The
+  Supabase client uses `flowType: 'pkce'`; that changes only browser and email-code flows, so Apple
+  and Google ID tokens, refreshes and saved sessions are unchanged. A cancel and "no email from
+  Facebook" each get a friendly message; no account is made without an email.
+- **No names (R26).** Facebook and Google send a name and picture at every sign-in. Triggers on
+  `auth.users`, `auth.identities` and `auth.audit_log_entries` keep only the keys Supabase needs
+  (sub, email, email_verified, phone_verified, provider_id, iss) and `lang`; a later sign-in is
+  cleaned again; an error in a trigger never blocks a sign-in. After every sign-in the phone takes a
+  fresh token, read from the cleaned database. Supabase's own Auth server logs (outside the
+  database) still see the name for their retention period; the privacy policy says so.
+- **Email language.** The codes come in the app language: `lang` (hy, en, ru, nothing else) in the
+  account's Auth metadata, saved at sign-up, after every sign-in and when the app language
+  changes. With none, the email has all three languages. The emails print only the code, never
+  the address or anything the person typed.
+- **Deletion (R28)** deletes the auth user and its identities whatever the way in; signing in again
+  makes a new account.
+- **D81 changes:** cloud projects may turn Email on. The local stack also confirms emails; the
+  dev-only Test A/B/C accounts are confirmed by `supabase/seed.sql` (local only).
+- **Servers** are set by hand in the dashboard, never with `supabase config push`:
+  `docs/runbooks/sign-in-setup.md`. `npm run auth:test` runs real sign-ins against the local
+  stack (Facebook through a fake login server; Supabase can't fake Google, so Google is checked in
+  the database tests and once on the dev project).
 
 ## Open decisions for David
 

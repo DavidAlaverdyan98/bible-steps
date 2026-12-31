@@ -227,7 +227,8 @@ Language plus "All settings". The gear opens Settings, which holds every item be
   support email, D80).
 - Step 5: Share usage data (analytics consent, R41), Send crash reports.
 
-**S13 Account (R28).** Signed in with Apple or Google (email shown); Sign out (confirm; clears this
+**S13 Account (R28).** Signed in with Apple, Google, Facebook or email (email shown); Change
+password (accounts made with email, D105: current and new password); Sign out (confirm; clears this
 phone's data, the account stays on the server); Delete account: lists exactly what is deleted
 (profile, progress, friends, challenges), two confirmations, then the app returns to S01.
 
@@ -237,7 +238,13 @@ phone's data, the account stays on the server); Delete account: lists exactly wh
 your streak, learn on any phone, add friends later). Three required checkboxes: "I agree that Bible
 Steps stores my learning progress" (link to the privacy policy; a one-line note that progress in a
 Bible app can show interest in faith), "I accept the terms" (link), "I am 16 or older". Buttons:
-Sign in with Apple (iPhone), Sign in with Google; enabled only when all three are checked. In
+Sign in with Apple (iPhone), Sign in with Google, Continue with Facebook (only when its setting is
+on, D105), Continue with email (D105); enabled only when all three are checked. Email opens a
+panel on S11: sign up (email, password with Show/Hide, "I already have an account"), sign in
+("Forgot password?", "Create a new account"), "Forgot password" (email, then code and new
+password), and the 6-digit code with "Send a new code" after 60 seconds and "No code? Check spam.
+You may already have an account: sign in or reset your password." with Sign in and Reset
+password buttons. In
 sign-in mode (from S01) the checkboxes are skipped for existing accounts that already consented.
 Signed out in sign-up mode (D104): one more line, "Without an account, your progress is only on
 this phone. If you delete the app, it's lost.", and a "Not now" button: back where the person came

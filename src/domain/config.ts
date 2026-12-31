@@ -131,3 +131,18 @@ export const CHALLENGE_PRACTICE_MIN_ITEMS = PRACTICE_MIN_ITEMS;
 export const MAX_CHALLENGE_ACTIONS_PER_HOUR = 10;
 /** D78: an ended challenge stays in the summaries for this many days. */
 export const CHALLENGE_SHOW_ENDED_DAYS = 7;
+
+/* Email sign-in (D105). */
+
+/** D105: the shortest password, in characters. */
+export const PASSWORD_MIN_CHARS = 8;
+/** D105: the longest password, in UTF-8 bytes (Supabase Auth's limit; an Armenian or Russian letter takes 2). */
+export const PASSWORD_MAX_BYTES = 72;
+/** D105: the digits in an email code. */
+export const EMAIL_CODE_LENGTH = 6;
+/** D105: how long an email code works (Supabase Auth: OTP expiry 900 s). */
+export const EMAIL_CODE_MINUTES = 15;
+/** D105: the wait before another code can be sent (Supabase Auth: max frequency 60 s). */
+export const EMAIL_CODE_RESEND_SECONDS = 60;
+/** D105: the longest email address (RFC 5321). */
+export const EMAIL_MAX_LENGTH = 254;

@@ -5,6 +5,8 @@ import {
   isAuthRetryableFetchError,
   type SupabaseClient,
 } from '@supabase/supabase-js';
+import * as Linking from 'expo-linking';
+import * as WebBrowser from 'expo-web-browser';
 import { AppState } from 'react-native';
 import { z } from 'zod';
 
@@ -23,6 +25,8 @@ import {
 } from './backend';
 import type { Database } from './database.types';
 import { challengesApiOver, type ChallengesApi } from './challengesApi';
+import { emailAuthOver, type EmailAuthApi } from './emailAuth';
+import { facebookOver, type AuthBrowser, type FacebookApi } from './facebookSignIn';
 import { supportApiOver, type SupportApi } from './supportApi';
 import { friendsApiOver, type FriendsApi } from './friendsApi';
 import { readSessionError } from './sessionErrors';
@@ -35,6 +39,10 @@ function client(config: SupabaseEnv): SupabaseClient<Database> {
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: false,
+      // D105: Facebook comes back with a one-time code only this phone can use. It changes only
+      // the browser and email-code flows: Apple and Google ID tokens, refreshes and the saved
+      // session work as before, so nobody is signed out.
+      flowType: 'pkce',
     },
   });
   // Supabase's advice for React Native: refresh the token only while the app is in front.
@@ -83,6 +91,15 @@ async function functionError(error: unknown): Promise<ApiError> {
   return { kind: 'server' };
 }
 
+/** D105: Facebook opens in the phone's browser and comes back to biblesteps://auth-callback. */
+const authBrowser: AuthBrowser = {
+  redirectUrl: () => Linking.createURL('auth-callback'),
+  async open(url, redirectUrl) {
+    const result = await WebBrowser.openAuthSessionAsync(url, redirectUrl);
+    return result.type === 'success' ? { type: 'success', url: result.url } : { type: 'cancel' };
+  },
+};
+
 /** How long a function call may take before it counts as offline. */
 const REQUEST_TIMEOUT_MS = 30_000;
 
@@ -92,7 +109,13 @@ type FriendListFunction =
 
 export function supabaseBackend(
   config: SupabaseEnv,
-): Backend & { friends: FriendsApi; challenges: ChallengesApi; support: SupportApi } {
+): Backend & {
+  friends: FriendsApi;
+  challenges: ChallengesApi;
+  support: SupportApi;
+  emailAuth: EmailAuthApi;
+  facebook: FacebookApi;
+} {
   const supabase = client(config);
 
   async function call<T>(name: string, body: Record<string, unknown>, schema: z.ZodType<T>) {
@@ -145,6 +168,8 @@ export function supabaseBackend(
     friends: friendsApiOver(call, list),
     challenges: challengesApiOver(call),
     support: supportApiOver(call, list),
+    emailAuth: emailAuthOver(supabase),
+    facebook: facebookOver(supabase, authBrowser),
     currentUser,
     async signIn({ provider, token, nonce }) {
       try {
@@ -155,6 +180,8 @@ export function supabaseBackend(
         });
         if (error || !data.user)
           return err({ kind: 'server', ...(error?.status && { status: error.status }) });
+        // D105: a fresh token comes from the database, which keeps no name (R26).
+        await supabase.auth.refreshSession().catch(() => undefined);
         return ok(toUser(data.user));
       } catch {
         return err({ kind: 'offline' });
@@ -172,6 +199,12 @@ export function supabaseBackend(
             const created = await supabase.auth.signUp({ email, password });
             if (!created.error && created.data.user && created.data.session) {
               return ok(toUser(created.data.user));
+            }
+            // D105: the local stack confirms emails, and supabase/seed.sql confirms @local.test
+            // addresses at once, so the new account signs in with its password.
+            if (!created.error) {
+              const again = await supabase.auth.signInWithPassword({ email, password });
+              if (!again.error) return ok(toUser(again.data.user));
             }
             if (created.error && isAuthRetryableFetchError(created.error)) {
               return err({ kind: 'offline' });

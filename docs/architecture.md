@@ -58,7 +58,7 @@ flowchart LR
 | Development builds | expo-dev-client (D35) | Step 2 |
 | Server | Supabase: Postgres with RLS, Auth, Edge Functions (Deno), Storage | Step 2 |
 | Client | `@supabase/supabase-js` | Step 2 |
-| Sign-in | expo-apple-authentication, `@react-native-google-signin/google-signin` | Step 2 |
+| Sign-in | expo-apple-authentication, `@react-native-google-signin/google-signin`; email codes and Facebook through Supabase Auth (Facebook in the phone's browser with expo-web-browser, PKCE; D105) | Step 2; D105 |
 | Network status | expo-network | Step 2 |
 | Database tests | pgTAP via `supabase test db` | Step 2 |
 | Function database access | `npm:postgres` with a direct connection, for transactions | Step 2 |

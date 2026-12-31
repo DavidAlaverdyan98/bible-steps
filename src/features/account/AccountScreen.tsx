@@ -16,6 +16,8 @@ export type AccountScreenProps = {
   unsavedCount: () => Promise<number>;
   signOut: () => Promise<void>;
   onSignedOut: () => void;
+  /** D105: only for accounts made with email and password. */
+  onChangePassword?: (() => void) | undefined;
 } & DeleteAccountProps;
 
 type Open = { kind: 'confirm' } | { kind: 'unsaved'; count: number } | null;
@@ -26,6 +28,7 @@ export function AccountScreen({
   unsavedCount,
   signOut,
   onSignedOut,
+  onChangePassword,
   deleteAccount,
   onDeleted,
   renewingSupport = null,
@@ -54,6 +57,15 @@ export function AccountScreen({
       <Screen scroll>
         <Text variant="title">{t('account.accountTitle')}</Text>
         <ListItem title={email ? t('account.signedInAs', { email }) : t('account.signedIn')} />
+        {onChangePassword ? (
+          <Button
+            label={t('account.email.changeTitle')}
+            variant="secondary"
+            onPress={onChangePassword}
+            disabled={busy}
+            fullWidth
+          />
+        ) : null}
         <Button
           label={t('account.signOut')}
           variant="secondary"

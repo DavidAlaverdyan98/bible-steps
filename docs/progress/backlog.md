@@ -6,6 +6,32 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **Supabase's Auth server logs keep Facebook and Google names** (D105, R26). The database is
+  cleaned by triggers, but the Auth service logs the name with each sign-in, outside our database,
+  for the plan's log retention. *Fix:* none in code; the privacy policy must say it (O7).
+  *(email-facebook-login, Dec 31, 2026)*
+- [ ] **Supabase's sign-up reply still shows an existing address to someone calling the API
+  directly** (D105): the fake user it returns has an empty `identities` list. The app never shows
+  it. *Fix if it matters:* send email sign-ups through an Edge Function that answers the same in
+  every case (it would need its own rate limit per person). *(email-facebook-login, Dec 31, 2026)*
+- [ ] **`delete-account` answers 500 on the local stack when it's served by `supabase start`, not
+  `supabase functions serve`** (local only; "challenge cleanup failed unknown",
+  `supabase/functions/delete-account/cleanup.ts`). Under `functions serve` (what `functions:test`
+  and `auth:test` use) it works. Likely the database connection of the start-served runtime. *Fix:*
+  find which call fails (log the error's code) and fix the local env. *(email-facebook-login,
+  Dec 31, 2026)*
+- [ ] **`supabase/.temp/rest-version` named PostgREST v17.1, an image that doesn't exist**, so
+  `supabase start` failed (local only; the file is a CLI cache from `supabase link`). Set back to
+  v16.6 on Dec 31, 2026. *Fix:* update the Supabase CLI (3.5.0 → 3.8.0), then re-link.
+  *(email-facebook-login, Dec 31, 2026)*
+- [ ] **`accountFlow.ts` is 337 lines** (over the ~300 rule; it was 326 before D105). *Fix:* move
+  `pushProfile`/`sendProfile` into their own file. *(email-facebook-login, Dec 31, 2026)*
+- [ ] **"Change password" shows only for accounts made with email** (D105,
+  `src/api/emailAuth.ts` `usesPassword`). An account made with Google or Facebook that added a
+  password through "Forgot password" doesn't see it (Supabase still lists only its first provider),
+  but "Forgot password" works for it. *Fix if asked:* show it to everyone and explain a wrong
+  current password. *(email-facebook-login, Dec 31, 2026)*
+
 - [x] **The app icon and splash are still Expo's template (audit issue 1, P0)** (fixed in f34eb3f) (`app.json:10,14,20-25,39-40`;
   `assets/expo.icon`). Not fixed on `fix/audit-1`: `bible-steps-app-icons.zip` was not in
   Downloads, Desktop, Documents or OneDrive on Dec 31, 2026. *Fix:* put the zip in Downloads; then

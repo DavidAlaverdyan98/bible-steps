@@ -137,6 +137,7 @@ guessing from memory.
 | `npm run db:reset` / `db:test` / `db:types` | Rebuild the local database, run the pgTAP tests, regenerate `src/api/database.types.ts` |
 | `npm run sync:domain` | Copy `src/domain` into `supabase/functions/_shared/domain` (`check:domain` checks the copy) |
 | `npm run functions:test` | Run the Edge Function tests (Deno) |
+| `npm run auth:test` | Real sign-ins against the local Supabase: email codes, Facebook (fake login server), the unconfirmed-email attack, names removed (D105) |
 | `npm run db:username-words` | Write the username word lists as a migration (D80; `check:username-words` checks it) |
 | `npm run catalog:publish -- --target dev` | Publish the lesson catalog to a Supabase project (David runs it on cloud projects) |
 | `npm run packs:build` | Build the lesson packs (levels 2 and up) into `dist/packs/` |

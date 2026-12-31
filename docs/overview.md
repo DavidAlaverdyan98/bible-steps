@@ -29,6 +29,7 @@ Documentation 1.0 (Dec 8, 2026) described the plan; since then Steps 1–4 were 
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| Dec 31 | Email with password (6-digit codes, no links) and Facebook (browser, behind a setting) next to Apple and Google; no names kept | D105 |
 | Dec 20 | Every pop-up uses one shared “hero sheet”: rounded panel, hero on its top edge, fast slide with no bounce | D88 |
 | Dec 19 | Me page redesigned (streak week as lamps, all-time totals from the server) and a separate Settings screen | D86, D87 |
 | Dec 19 | Course path is now the lamp-lit road; it follows the phone’s light or dark mode (day scene / night scene) | D85 |

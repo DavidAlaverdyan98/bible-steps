@@ -3,6 +3,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 
 import { env } from '@/config/env';
+import { facebookSignInShown } from '@/config/signInFlags';
 import {
   acceptConsent,
   cancelConsent,
@@ -12,7 +13,23 @@ import {
   unsavedBeforeCancel,
   unsavedFromOtherAccounts,
 } from '@/features/account/accountFlow';
-import { accountDeps, appleAvailable, googleAvailable } from '@/features/account/appAccount';
+import {
+  accountDeps,
+  appleAvailable,
+  emailAuthApi,
+  facebookApi,
+  googleAvailable,
+} from '@/features/account/appAccount';
+import type { EmailActions } from '@/features/account/EmailSignIn';
+import {
+  emailConfirm,
+  emailResend,
+  emailResetPassword,
+  emailSendReset,
+  emailSignIn,
+  emailSignUp,
+  facebookSignIn,
+} from '@/features/account/emailFlow';
 import { signUpNotNow } from '@/features/account/signUpGate';
 import {
   LOCAL_TEST_ACCOUNTS,
@@ -67,6 +84,24 @@ export default function SignUpRoute() {
   useEffect(() => () => void takePendingInvite(), []);
   const deps = accountDeps();
   const unavailable = () => Promise.resolve(err({ kind: 'not_configured' as const }));
+  const flowMode = mode === 'sign_in' ? 'sign_in' : 'sign_up';
+  const emailApi = emailAuthApi();
+  const fbApi = facebookApi();
+  // D105: email sign-in, bound to this screen's mode and the app language.
+  const email: EmailActions | undefined =
+    deps && emailApi
+      ? {
+          signUp: (address, password) =>
+            emailSignUp(emailApi, address, password, useSettings.getState().uiLanguage ?? 'en'),
+          confirm: (address, code, password) =>
+            emailConfirm(deps, emailApi, address, code, password, flowMode),
+          signIn: (address, password) => emailSignIn(deps, emailApi, address, password, flowMode),
+          sendReset: (address) => emailSendReset(emailApi, address),
+          reset: (address, code, password) =>
+            emailResetPassword(deps, emailApi, address, code, password, flowMode),
+          resend: (address, purpose) => emailResend(emailApi, address, purpose),
+        }
+      : undefined;
   const localOn = __DEV__ && localTestSignInEnabled(__DEV__, env.contentChannel, env.supabase);
 
   // D92: sign-up always shows the original lamp.
@@ -78,9 +113,11 @@ export default function SignUpRoute() {
         googleShown={google}
         privacyUrl={env.privacyUrl}
         termsUrl={env.termsUrl}
-        onProvider={(provider) =>
-          deps ? signIn(deps, provider, mode === 'sign_in' ? 'sign_in' : 'sign_up') : unavailable()
-        }
+        onProvider={(provider) => (deps ? signIn(deps, provider, flowMode) : unavailable())}
+        facebookShown={facebookSignInShown()}
+        onFacebook={deps && fbApi ? () => facebookSignIn(deps, fbApi, flowMode) : undefined}
+        email={email}
+        now={Date.now}
         localAccounts={localOn ? LOCAL_TEST_ACCOUNTS : undefined}
         onLocalAccount={
           localOn
