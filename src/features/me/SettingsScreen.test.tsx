@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import * as WebBrowser from 'expo-web-browser';
 import { Linking } from 'react-native';
 
 import { env } from '@/config/env';
@@ -127,6 +128,33 @@ describe('Settings (D87)', () => {
     expect(useProgress.getState().results).toHaveLength(1);
     await fireEvent.press(screen.getByRole('button', { name: 'Yes, delete my progress' }));
     expect(useProgress.getState().results).toEqual([]);
+  });
+
+  it('R27: Privacy policy and Terms of use open the links from the build settings', async () => {
+    const open = jest
+      .spyOn(WebBrowser, 'openBrowserAsync')
+      .mockResolvedValue({ type: WebBrowser.WebBrowserResultType.OPENED });
+    const saved = { privacyUrl: env.privacyUrl, termsUrl: env.termsUrl };
+    env.privacyUrl = 'https://biblesteps.test/privacy';
+    env.termsUrl = 'https://biblesteps.test/terms';
+    try {
+      await render(<MeScreen />);
+      await fireEvent.press(screen.getByRole('button', { name: 'Privacy policy' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Terms of use' }));
+      expect(open.mock.calls.map(([url]) => url)).toEqual([
+        'https://biblesteps.test/privacy',
+        'https://biblesteps.test/terms',
+      ]);
+    } finally {
+      Object.assign(env, saved);
+      open.mockRestore();
+    }
+  });
+
+  it('R27: without the links in the build, the two rows are hidden', async () => {
+    await render(<MeScreen />);
+    expect(screen.queryByRole('button', { name: 'Privacy policy' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Terms of use' })).toBeNull();
   });
 
   it('Reset progress is not offered in production builds', async () => {
