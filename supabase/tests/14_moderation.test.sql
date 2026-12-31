@@ -11,12 +11,12 @@ select plan(46);
 select is(
   (select count(*)::int from pg_class
     where relnamespace = 'admin'::regnamespace and relkind in ('r', 'v')),
-  4,
-  'D80: admin holds the two report views, the word table and support_settings (D92)');
+  5,
+  'D80: admin holds the two report views, the word table, support_settings and support_review_accounts (D92)');
 select is(
   (select count(*)::int from pg_proc where pronamespace = 'admin'::regnamespace),
-  7,
-  'D80: admin holds seven functions');
+  8,
+  'D80: admin holds eight functions (the eighth: support_counts_test_purchases_for, D92)');
 
 select is(
   (select array_agg(r order by r) from unnest(array['public', 'anon', 'authenticated', 'service_role']) r

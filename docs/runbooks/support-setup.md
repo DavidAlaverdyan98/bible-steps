@@ -376,8 +376,21 @@ signature instead, so the gateway's check would refuse every notice.
   always off on the production project:
   `update admin.support_settings set count_test_purchases = true;`
   (local Supabase: the same line in `http://127.0.0.1:54323`; a `db reset` turns it off again).
-- **Paid months that found no lamp left** (time to draw a new lamp style):
-  `select user_id, period_start, period_end from public.support_lamps where lamp_id is null order by period_start;`
+- **Review accounts** (D92): the test account you give Apple's or Google's reviewers. Its test
+  purchases count like real ones, also on production, until the end date (at most a year). The
+  label is a name for the entry, never an email. On the production project:
+  ```sql
+  insert into admin.support_review_accounts (user_id, label, active_until)
+  select id, 'apple-review', now() + interval '60 days' from auth.users
+   where email = '<the review account''s email>';
+  ```
+  See the list: `select label, added_at, active_until from admin.support_review_accounts;`
+  Remove one: `delete from admin.support_review_accounts where label = 'apple-review';`
+  Deleting the account also removes it.
+- **Paid months that found no lamp left** (time to draw a new lamp style; real purchases only):
+  `select l.user_id, l.period_start, l.period_end from public.support_lamps l join public.support_purchases p on p.id = l.purchase_id where l.lamp_id is null and not p.is_test order by l.period_start;`
+- **Anything that counts supporters or money** must keep `not is_test` in its query: review
+  accounts' and testers' purchases are always marked as tests.
 
 ---
 

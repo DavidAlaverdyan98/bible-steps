@@ -980,6 +980,26 @@ It was built behind a flag; since Dec 31, 2026 it is a normal part of the app, s
     verify-support checks the user's Supabase token itself (`getClaims`, as the other
     functions), and the two notify functions get no Supabase token at all (Google sends its own
     OIDC token, Apple a signed body), so the gateway's check would refuse them.
+- Review accounts (Dec 31, 2026, David; migration `20261231120000_support_review_accounts.sql`):
+  Apple's and Google's reviewers use a test account David gives them. For an account on the private
+  list `admin.support_review_accounts`, a test purchase (Apple sandbox, Google license tester)
+  counts like a real one, also on production: the next lamp, the badge and the plan. Everyone
+  else: no change (test purchases count only where `count_test_purchases` is on, never on
+  production).
+  - The list and its function `admin.support_counts_test_purchases_for(user)` are in the private
+    admin schema (D80): no API role can use the schema, read the table or call the function, so the
+    app can't read the list or see that it exists. Only David changes it, in the SQL editor; no Edge
+    Function writes to it.
+  - It only changes which test purchases count. Whether a purchase is a test is what Google or Apple
+    said when the server checked it with them; a purchase the store didn't confirm is never saved,
+    for anyone (as before).
+  - Each entry has an end date (`active_until`, at most a year after it was added) and stops
+    counting after it: the account's test lamps and plan no longer show. A new end date makes it
+    count again.
+  - The purchases stay marked as tests (`is_test`), so nothing that counts support money or real
+    supporters includes them; no price is ever stored.
+  - Deleting the account removes its entry (R28). The label names the entry ("apple-review"),
+    never an email or a name (R26).
 
 **D93 — A fair minimum lesson time, and a preview that never takes a day back (R30, D10, D11, D71)** · `CONFIRMED` (Dec 25, 2026, David)
 Beta testers' real lessons were marked `too_fast` (6 exercises in 59 s and 81 s, 7 in 64 s): the

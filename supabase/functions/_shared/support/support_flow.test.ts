@@ -337,6 +337,39 @@ Deno.test({ name: 'support: Google and Apple', sanitizeOps: false, sanitizeResou
         }
       });
 
+      await t.step(`D92 ${s}: a review account's test purchase counts on production; nobody else's`, async () => {
+        const reviewer = await newUser();
+        const other = await newUser();
+        await sql`insert into admin.support_review_accounts (user_id, label, active_until)
+                  values (${reviewer.id}, ${`${s}-review`}, now() + interval '30 days')`;
+        try {
+          const a = pid();
+          store.set(a, monthly(s, a, reviewer.id, { start: at(0), end: at(31), isTest: true }));
+          const review = await verified(reviewer.token, s, a);
+          assertEquals([review.support.isSupporter, review.support.lamps], [true, ['pomegranate']]);
+          const b = pid();
+          store.set(b, monthly(s, b, other.id, { start: at(0), end: at(31), isTest: true }));
+          const ordinary = await verified(other.token, s, b);
+          assertEquals([ordinary.support.isSupporter, ordinary.support.lamps], [false, []]);
+        } finally {
+          await sql`delete from admin.support_review_accounts where user_id = ${reviewer.id}`;
+        }
+      });
+
+      await t.step(`D92 ${s}: after its end date a review account's test purchase gives nothing`, async () => {
+        const reviewer = await newUser();
+        await sql`insert into admin.support_review_accounts (user_id, label, added_at, active_until)
+                  values (${reviewer.id}, ${`${s}-review`}, now() - interval '40 days', now() - interval '1 day')`;
+        try {
+          const id = pid();
+          store.set(id, monthly(s, id, reviewer.id, { start: at(0), end: at(31), isTest: true }));
+          const ended = await verified(reviewer.token, s, id);
+          assertEquals([ended.support.isSupporter, ended.support.lamps], [false, []]);
+        } finally {
+          await sql`delete from admin.support_review_accounts where user_id = ${reviewer.id}`;
+        }
+      });
+
       await t.step(`D92 ${s}: a notice for a deleted account saves nothing; restoring in a new account works`, async () => {
         const gone = await newUser();
         const id = pid();

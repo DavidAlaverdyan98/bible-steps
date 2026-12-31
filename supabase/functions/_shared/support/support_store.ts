@@ -105,8 +105,10 @@ export async function saveLamp(
     values (${userId}, ${purchaseId}, ${lampId}, ${period.start}, ${period.end})`;
 }
 
-export async function testsCount(tx: TransactionSql): Promise<boolean> {
-  const [row] = await tx<{ on: boolean }[]>`select public.support_counts_test_purchases() as on`;
+/** D92: whether this user's TEST purchases count: the project setting, or a review account. */
+export async function testsCount(tx: TransactionSql, userId: string): Promise<boolean> {
+  const [row] = await tx<{ on: boolean }[]>`
+    select admin.support_counts_test_purchases_for(${userId}::uuid) as on`;
   return row?.on === true;
 }
 
