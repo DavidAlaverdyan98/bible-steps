@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
   RefreshControl,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -27,6 +28,10 @@ export type ScreenProps = {
   refresh?: { refreshing: boolean; onRefresh: () => void };
   /** A scene colour instead of the theme's background (the road, S05). */
   background?: string;
+  /** With `scroll`: the scroll view, to scroll it from code (S08 keeps the answers in view). */
+  scrollRef?: Ref<ScrollViewInstance>;
+  /** With `scroll`: the scroll position, as it changes. */
+  onScroll?: (y: number) => void;
 };
 
 /** Every screen: safe area, background, padding, at most 560 wide on tablets, keyboard-aware. */
@@ -38,6 +43,8 @@ export function Screen({
   footer,
   refresh,
   background,
+  scrollRef,
+  onScroll,
 }: ScreenProps) {
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
@@ -55,6 +62,9 @@ export function Screen({
       >
         {scroll ? (
           <ScrollView
+            ref={scrollRef}
+            onScroll={onScroll && ((e) => onScroll(e.nativeEvent.contentOffset.y))}
+            scrollEventThrottle={onScroll ? 16 : undefined}
             contentContainerStyle={[column, styles.scrollContent]}
             refreshControl={
               refresh ? (

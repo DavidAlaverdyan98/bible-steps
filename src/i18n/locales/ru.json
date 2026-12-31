@@ -220,6 +220,8 @@
     "correct": "Верно!",
     "notQuite": "Не совсем так",
     "rightAnswer": "Правильный ответ",
+    "yourAnswer": "Ваш ответ",
+    "firstTryWrong": "первая попытка была неверной",
     "comesBack": "Этот вопрос вернётся в конце урока.",
     "threeInARow": "Три подряд!",
     "plusMinutes_one": "+{{count, number}} минута",

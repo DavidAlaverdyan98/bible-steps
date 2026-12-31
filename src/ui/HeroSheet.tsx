@@ -24,7 +24,10 @@ const variants = {
 } as const;
 export type HeroSheetVariant = keyof typeof variants;
 type Action = Omit<ButtonProps, 'variant' | 'fullWidth' | 'ref'>;
-type Props = Pick<SheetProps, 'visible' | 'onRequestClose' | 'focusRef' | 'screen'> & {
+type Props = Pick<
+  SheetProps,
+  'visible' | 'onRequestClose' | 'focusRef' | 'screen' | 'passThrough' | 'maxHeight' | 'onCover'
+> & {
   renderList?: (header: ReactNode) => ReactNode;
   variant?: HeroSheetVariant;
   title: string;

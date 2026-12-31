@@ -1,6 +1,8 @@
 import type { Exercise } from '@/domain/types.ts';
 
-import { gapParts, questionOf, rightAnswerText } from './answers';
+import type { Response } from '@/domain/grading.ts';
+
+import { gapParts, questionOf, rightAnswerText, yourAnswerText } from './answers';
 
 const labels = { true: 'True', false: 'False', fillGap: 'Fill the gap' };
 const base = { id: 'fc-1-01-e1', explain: 'E' };
@@ -35,6 +37,24 @@ describe('exercise texts', () => {
       '1. First; 2. Second',
       'The sky is blue today.',
     ]);
+  });
+
+  it('S08: the answer given, in the same words, for each of the five types', () => {
+    const given: Response[] = [
+      { type: 'multiple_choice', choice: 0 },
+      { type: 'true_false', value: true },
+      { type: 'match_pairs', rightFor: [1, 0] },
+      { type: 'order_events', order: [1, 0] },
+      { type: 'fill_gap', choice: 0 },
+    ];
+    expect(exercises.map((e, i) => yourAnswerText(e, given[i]!, labels))).toEqual([
+      'A',
+      'True',
+      'Ant: Big; Bear: Small',
+      '1. Second; 2. First',
+      'The sky is green today.',
+    ]);
+    expect(yourAnswerText(exercises[0]!, { type: 'true_false', value: true }, labels)).toBe('');
   });
 
   it('R15: the question at the top of each type; fill the gap asks to fill it', () => {

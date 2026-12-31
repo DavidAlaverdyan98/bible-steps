@@ -1,3 +1,4 @@
+import type { Response } from '@/domain/grading.ts';
 import type { Exercise } from '@/domain/types.ts';
 
 /* The texts around an exercise of any of the five types (R15). */
@@ -41,4 +42,34 @@ export function rightAnswerText(exercise: Exercise, labels: ExerciseLabels): str
       return `${before}${exercise.options[exercise.answer] ?? ''}${after}`;
     }
   }
+}
+
+/**
+ * S08: the answer given, in the same words as the right answer, for the sheet when the exercise
+ * can't show both above it (small phone, large text). Match pairs: each item's first try (D26).
+ */
+export function yourAnswerText(
+  exercise: Exercise,
+  response: Response,
+  labels: ExerciseLabels,
+): string {
+  if (exercise.type === 'multiple_choice' && response.type === 'multiple_choice') {
+    return exercise.options[response.choice] ?? '';
+  }
+  if (exercise.type === 'true_false' && response.type === 'true_false') {
+    return response.value ? labels.true : labels.false;
+  }
+  if (exercise.type === 'match_pairs' && response.type === 'match_pairs') {
+    return exercise.pairs
+      .map((p, i) => `${p.left}: ${exercise.pairs[response.rightFor[i] ?? i]?.right ?? ''}`)
+      .join('; ');
+  }
+  if (exercise.type === 'order_events' && response.type === 'order_events') {
+    return response.order.map((item, i) => `${i + 1}. ${exercise.items[item] ?? ''}`).join('; ');
+  }
+  if (exercise.type === 'fill_gap' && response.type === 'fill_gap') {
+    const [before, after] = gapParts(exercise.text);
+    return `${before}${exercise.options[response.choice] ?? ''}${after}`;
+  }
+  return '';
 }

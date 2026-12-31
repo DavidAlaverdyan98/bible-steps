@@ -1,4 +1,4 @@
-import { useEffect, type ReactElement, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, type ReactElement, type ReactNode, type RefObject } from 'react';
 import {
   AccessibilityInfo,
   KeyboardAvoidingView,
@@ -47,7 +47,18 @@ export type SheetProps = {
   onRequestClose?: () => void;
   /** Where screen-reader focus goes when the sheet opens (the result line or Continue). */
   focusRef?: RefObject<HostInstance | null>;
+  /**
+   * S08: no backdrop. Touches outside the panel reach the screen below, so the exercise can still
+   * be scrolled (its answers are locked after Check).
+   */
+  passThrough?: boolean;
+  /** The panel's tallest height in dp; its content scrolls inside, the footer stays. */
+  maxHeight?: number;
+  /** The panel's top in window coordinates (the hero included) and its height from there down. */
+  onCover?: (cover: SheetCover) => void;
 };
+
+export type SheetCover = { top: number; height: number };
 
 const tones: Record<SheetTone, { fill: keyof Colors; border: keyof Colors }> = {
   info: { fill: 'primarySoft', border: 'primary' },
@@ -67,6 +78,7 @@ export function Sheet(props: SheetProps) {
   return (
     <SheetLayer
       visible={props.visible}
+      passThrough={props.passThrough}
       render={(closing) => <Panel {...props} closing={closing} />}
     />
   );
@@ -86,7 +98,11 @@ function Panel({
   listBody = false,
   onRequestClose,
   focusRef,
+  passThrough = false,
+  maxHeight,
+  onCover,
 }: SheetProps & { closing: boolean }) {
+  const area = useRef<HostInstance>(null);
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
@@ -128,17 +144,24 @@ function Panel({
   }, [closing, covered, focusRef, reduceMotion]);
 
   const look = tones[tone];
+  const overhang = edgeDecoration ? sizes.feedbackOverhang : 0;
   return (
-    <View style={[styles.fill, screen && { backgroundColor: colors.background }]}>
-      <Pressable
-        style={[
-          StyleSheet.absoluteFill,
-          { backgroundColor: transparent || screen ? undefined : colors.scrim },
-        ]}
-        onPress={dismissOnBackdrop && !screen ? onRequestClose : undefined}
-        accessible={false}
-        importantForAccessibility="no"
-      />
+    <View
+      ref={area}
+      pointerEvents={passThrough ? 'box-none' : 'auto'}
+      style={[styles.fill, screen && { backgroundColor: colors.background }]}
+    >
+      {passThrough ? null : (
+        <Pressable
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: transparent || screen ? undefined : colors.scrim },
+          ]}
+          onPress={dismissOnBackdrop && !screen ? onRequestClose : undefined}
+          accessible={false}
+          importantForAccessibility="no"
+        />
+      )}
       <KeyboardAvoidingView
         pointerEvents="box-none"
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -154,11 +177,23 @@ function Panel({
         <Animated.View
           exiting={screen && !reduceMotion ? screenExit : undefined}
           onAccessibilityEscape={onRequestClose}
+          onLayout={
+            onCover
+              ? ({ nativeEvent }) => {
+                  // The panel sits on the bottom of this area; its slide-in doesn't change layout.
+                  const height = nativeEvent.layout.height + overhang;
+                  area.current?.measureInWindow((_x, y, _w, h) =>
+                    onCover({ top: y + h - height, height }),
+                  );
+                }
+              : undefined
+          }
           accessibilityViewIsModal={!closing}
           style={[
             styles.sheet,
             !reduceMotion && slide,
             edgeDecoration && (centerDecoration ? styles.decoratedCenter : styles.decorated),
+            maxHeight !== undefined && { maxHeight },
             {
               backgroundColor: colors[look.fill],
               borderColor: colors[look.border],

@@ -181,6 +181,14 @@ lesson's progress won't be saved." with Leave and Stay, in a HeroSheet (D88).
 - Wrong answers show "Not quite", a kind line, the correct answer and its explanation together,
   then an orange "Got it". The hero looks surprised (`oops`). Only questions that will repeat
   say "This one comes back at the end of the lesson."
+- The answers stay visible (right or wrong alike). The sheet takes at most about 40% of the
+  screen; a long explanation scrolls inside it and the action stays visible. It has no dark layer
+  and lets the exercise scroll under it, with room at the bottom as tall as the sheet; the exercise
+  scrolls by itself so the answer chosen and the right one sit above the sheet. The answers are
+  locked, and × waits until the sheet closes. The chosen option is marked wrong (red, ✗) and the
+  right one right (green, ✓); in match pairs each item whose first try was wrong is marked wrong,
+  in put-in-order each misplaced item. When both can't fit above the sheet (small phone, large
+  text), the sheet also says "Your answer" next to the right answer.
 - The hero sits on the top edge. Sounds and haptics follow D37. With reduced motion the panel
   appears instantly and the hero stays still. The screen reader announces the result and the explanation,
   then focus moves to the action.

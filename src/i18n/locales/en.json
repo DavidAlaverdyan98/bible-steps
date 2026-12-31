@@ -206,6 +206,8 @@
     "correct": "Correct!",
     "notQuite": "Not quite",
     "rightAnswer": "Correct answer",
+    "yourAnswer": "Your answer",
+    "firstTryWrong": "first try was wrong",
     "comesBack": "This one comes back at the end of the lesson.",
     "threeInARow": "Three in a row!",
     "plusMinutes_one": "+{{count, number}} minute",

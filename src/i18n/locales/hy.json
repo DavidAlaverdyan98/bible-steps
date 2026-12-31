@@ -206,6 +206,8 @@
     "correct": "Ճի՛շտ է",
     "notQuite": "Այնքան էլ ճիշտ չէ",
     "rightAnswer": "Ճիշտ պատասխանը",
+    "yourAnswer": "Ձեր պատասխանը",
+    "firstTryWrong": "առաջին փորձը սխալ էր",
     "comesBack": "Այս հարցը կվերադառնա դասի վերջում։",
     "threeInARow": "Երեքը՝ անընդմեջ։",
     "plusMinutes_one": "+{{count, number}} րոպե",
