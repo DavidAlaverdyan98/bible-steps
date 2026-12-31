@@ -700,6 +700,7 @@
     "endNotReached_other": "Together you finished {{count, number}}. Every lesson counts.",
     "back": "Back",
     "notFound": "This challenge is no longer here.",
+    "retry": "Try again",
     "loadFailed": "Couldn’t load your challenges.",
     "open": "Open the challenge",
     "errors": {
