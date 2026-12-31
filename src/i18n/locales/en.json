@@ -44,10 +44,10 @@
       "2": "Every step counts. Let’s look at it together."
     },
     "lessonComplete": {
-      "1_one": "Great work. {{count, number}} minute well spent.",
-      "1_other": "Great work. {{count, number}} minutes well spent.",
-      "2_one": "Lesson done. Well done!",
-      "2_other": "Lesson done. Well done!"
+      "1_one": "Great work. Time well spent.",
+      "1_other": "Great work. Time well spent.",
+      "2_one": "Well done. Keep it up!",
+      "2_other": "Well done. Keep it up!"
     },
     "goalMet": {
       "1": "Goal met. See you tomorrow!"

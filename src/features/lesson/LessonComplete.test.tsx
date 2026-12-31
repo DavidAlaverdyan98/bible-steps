@@ -33,6 +33,20 @@ describe('Complete', () => {
     }
   });
 
+  it('S09: the subtitle never repeats the minutes "+4 minutes" already shows', async () => {
+    const cheer = {
+      mood: 'cheer',
+      line: { key: 'hero.lessonComplete.1', values: { count: 4 } },
+      confetti: true,
+    } as const;
+    await render(<LessonComplete result={result} moment={cheer} onContinue={jest.fn()} />);
+    expect(screen.getByText('Great work. Time well spent.')).toBeOnTheScreen();
+    expect(screen.getByLabelText('+4 minutes')).toBeOnTheScreen();
+    expect(screen.queryByText(/minutes well spent/)).toBeNull();
+    expect(screen.getByRole('header', { name: 'Lesson complete' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Close' })).toBeOnTheScreen();
+  });
+
   it('D61: without an account nothing is said about saving', async () => {
     await render(<LessonComplete result={result} moment={moment} onContinue={jest.fn()} />);
     expect(screen.queryByText(/save/i)).toBeNull();

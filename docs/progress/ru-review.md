@@ -653,14 +653,14 @@ number is written the Russian way. Plural keys end in `_one` (1, 21), `_few` (2�
 | `hero.correct.4` | Your lamp burns brighter. | Ձեր ճրագն ավելի պայծառ է վառվում։ | Ваш светильник горит ярче. | to check |
 | `hero.courseComplete.1` | You finished the whole course. Well done! | Դուք ավարտեցիք ամբողջ դասընթացը։ Ապրե՛ք։ | Вы прошли весь курс. Поздравляем! | to check |
 | `hero.goalMet.1` | Goal met. See you tomorrow! | Նպատակը կատարված է։ Կհանդիպենք վաղը։ | Цель на сегодня достигнута. До завтра! | to check |
-| `hero.lessonComplete.1_few` | Great work. {{count, number}} minutes well spent. | Հիանալի աշխատանք։ {{count, number}} օգտակար րոպե։ | Отличная работа: {{count, number}} минуты с пользой. | to check |
-| `hero.lessonComplete.1_many` | Great work. {{count, number}} minutes well spent. | Հիանալի աշխատանք։ {{count, number}} օգտակար րոպե։ | Отличная работа: {{count, number}} минут с пользой. | to check |
-| `hero.lessonComplete.1_one` | Great work. {{count, number}} minute well spent. | Հիանալի աշխատանք։ {{count, number}} օգտակար րոպե։ | Отличная работа: {{count, number}} минута с пользой. | to check |
-| `hero.lessonComplete.1_other` | Great work. {{count, number}} minutes well spent. | Հիանալի աշխատանք։ {{count, number}} օգտակար րոպե։ | Отличная работа: {{count, number}} минуты с пользой. | to check |
-| `hero.lessonComplete.2_few` | Lesson done. Well done! | Դասն ավարտված է։ Ապրեք։ | Урок пройден. Так держать! | to check |
-| `hero.lessonComplete.2_many` | Lesson done. Well done! | Դասն ավարտված է։ Ապրեք։ | Урок пройден. Так держать! | to check |
-| `hero.lessonComplete.2_one` | Lesson done. Well done! | Դասն ավարտված է։ Ապրեք։ | Урок пройден. Так держать! | to check |
-| `hero.lessonComplete.2_other` | Lesson done. Well done! | Դասն ավարտված է։ Ապրեք։ | Урок пройден. Так держать! | to check |
+| `hero.lessonComplete.1_few` | Great work. Time well spent. | Հիանալի աշխատանք։ Ժամանակը լավ օգտագործվեց։ | Отличная работа: время с пользой. | to check |
+| `hero.lessonComplete.1_many` | Great work. Time well spent. | Հիանալի աշխատանք։ Ժամանակը լավ օգտագործվեց։ | Отличная работа: время с пользой. | to check |
+| `hero.lessonComplete.1_one` | Great work. Time well spent. | Հիանալի աշխատանք։ Ժամանակը լավ օգտագործվեց։ | Отличная работа: время с пользой. | to check |
+| `hero.lessonComplete.1_other` | Great work. Time well spent. | Հիանալի աշխատանք։ Ժամանակը լավ օգտագործվեց։ | Отличная работа: время с пользой. | to check |
+| `hero.lessonComplete.2_few` | Well done. Keep it up! | Ապրե՛ք։ Այդպես շարունակե՛ք։ | Так держать! | to check |
+| `hero.lessonComplete.2_many` | Well done. Keep it up! | Ապրե՛ք։ Այդպես շարունակե՛ք։ | Так держать! | to check |
+| `hero.lessonComplete.2_one` | Well done. Keep it up! | Ապրե՛ք։ Այդպես շարունակե՛ք։ | Так держать! | to check |
+| `hero.lessonComplete.2_other` | Well done. Keep it up! | Ապրե՛ք։ Այդպես շարունակե՛ք։ | Так держать! | to check |
 | `hero.levelComplete.1` | Level complete. What a journey! | Մակարդակն ավարտված է։ Ի՜նչ ճանապարհ։ | Уровень пройден. Какой путь! | to check |
 | `hero.streakExtended.1` | Another day on the path! | Եվս մեկ օր ճանապարհին։ | Ещё один день в пути! | to check |
 | `hero.wave.1` | Hi! Let's learn the Bible together, a few minutes a day. | Բարև՜։ Եկեք միասին սովորենք Աստվածաշունչը՝ օրական մի քանի րոպե։ | Здравствуйте! Давайте изучать Библию вместе, по несколько минут в день. | to check |

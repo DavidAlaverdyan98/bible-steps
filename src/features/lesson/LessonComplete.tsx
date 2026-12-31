@@ -70,50 +70,53 @@ export function LessonComplete({
   const counts = notCounted.length === 0 && !testMode;
   const tooQuick = result.kind === 'lesson' && notCounted.includes('too_fast');
 
+  // S09: too quick says so in place of the subtitle; a counted lesson's line never repeats the
+  // minutes, which "+3 minutes" already shows.
+  const line = tooQuick
+    ? t('lesson.tooQuick')
+    : counts && moment.line
+      ? t(moment.line.key, moment.line.values ?? {})
+      : undefined;
+
   return (
     <>
       <HeroSheet
         screen
         visible
+        centered
         variant="celebration"
         title={t(
           result.kind === 'practice' ? 'lesson.practiceCompleteTitle' : 'lesson.completeTitle',
         )}
-        line={counts && moment.line ? t(moment.line.key, moment.line.values ?? {}) : undefined}
+        line={line}
         onRequestClose={onContinue}
         primary={{ label: t('common.continue'), onPress: onContinue }}
       >
         <LocalSaveWarning />
-        <View style={styles.center}>
-          {testMode ? (
-            <>
-              <Badge label={t('ui.badge.testMode')} tone="info" />
-              <Text align="center">{t('lesson.testModeNothingSaved')}</Text>
-            </>
-          ) : null}
-          {counts ? (
-            <CountUp
-              to={result.estMinutes}
-              format={(count) => t('lesson.plusMinutes', { count })}
-              variant="display"
-              color="primaryText"
-              align="center"
-            />
-          ) : null}
-          {tooQuick ? (
-            <Text align="center" accessibilityLiveRegion="polite">
-              {t('lesson.tooQuick')}
-            </Text>
-          ) : null}
-          {summary ? (
-            <Text variant="heading" align="center">
-              {summary}
-            </Text>
-          ) : null}
-        </View>
+        {testMode || summary ? (
+          <View style={styles.center}>
+            {testMode ? (
+              <>
+                <Badge label={t('ui.badge.testMode')} tone="info" />
+                <Text align="center">{t('lesson.testModeNothingSaved')}</Text>
+              </>
+            ) : null}
+            {summary ? <Text align="center">{summary}</Text> : null}
+          </View>
+        ) : null}
         <View style={styles.today}>
           <ProgressRing minutes={minutes} goal={goal} fromMinutes={fromMinutes} />
           <View style={styles.status}>
+            {counts ? (
+              <CountUp
+                to={result.estMinutes}
+                format={(count) => t('lesson.plusMinutes', { count })}
+                variant="heading"
+                color="primaryText"
+                align="center"
+              />
+            ) : null}
+            <StreakChip days={streak.current} fromDays={fromStreak} />
             {met ? (
               <View style={styles.goalMet}>
                 <Ionicons
@@ -123,20 +126,19 @@ export function LessonComplete({
                   accessibilityElementsHidden
                   importantForAccessibility="no-hide-descendants"
                 />
-                <Text variant="heading" color="successText">
+                <Text variant="label" color="successText">
                   {t('ui.goalMet')}
                 </Text>
               </View>
             ) : null}
-            <StreakChip days={streak.current} fromDays={fromStreak} />
-            {save ? (
-              // D61: said quietly; a screen reader hears the change.
-              <Text variant="caption" color="textMuted" accessibilityLiveRegion="polite">
-                {t(SAVE_TEXT[save])}
-              </Text>
-            ) : null}
           </View>
         </View>
+        {save ? (
+          // D61: said quietly, on its own line; a screen reader hears the change.
+          <Text variant="caption" color="textMuted" align="center" accessibilityLiveRegion="polite">
+            {t(SAVE_TEXT[save])}
+          </Text>
+        ) : null}
         {reflection ? (
           <Card>
             <View style={styles.reflection}>
@@ -156,8 +158,10 @@ export function LessonComplete({
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', gap: spacing.m },
-  today: { flexDirection: 'row', alignItems: 'center', gap: spacing.xl, flexWrap: 'wrap' },
-  status: { gap: spacing.s, flexShrink: 1 },
-  goalMet: { flexDirection: 'row', alignItems: 'center', gap: spacing.s },
+  // S09: the ring keeps its place; the right side takes the rest and centres its lines, whatever
+  // their length, so the row never leaves an empty half.
+  today: { flexDirection: 'row', alignItems: 'center', gap: spacing.l },
+  status: { flex: 1, alignItems: 'center', gap: spacing.s },
+  goalMet: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexShrink: 1 },
   reflection: { gap: spacing.s },
 });

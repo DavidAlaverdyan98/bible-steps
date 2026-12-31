@@ -37,6 +37,10 @@ export type SheetProps = {
   footer?: ReactNode;
   /** S08: leave the exercise visible, with the hero straddling the top edge. */
   edgeDecoration?: ReactElement | null;
+  /** S09: the decoration sits in the middle of the top edge instead of on the left. */
+  centerDecoration?: boolean;
+  /** Pinned to the sheet's top-right corner, above the scrolling content (S09's ×). */
+  corner?: ReactNode;
   /** A virtualized list supplies its own scroll container. */
   listBody?: boolean;
   /** Android back, or a tap on the dimmed area. Leave out to make the sheet stay until acted on. */
@@ -77,6 +81,8 @@ function Panel({
   children,
   footer,
   edgeDecoration,
+  centerDecoration = false,
+  corner,
   listBody = false,
   onRequestClose,
   focusRef,
@@ -152,7 +158,7 @@ function Panel({
           style={[
             styles.sheet,
             !reduceMotion && slide,
-            edgeDecoration && styles.decorated,
+            edgeDecoration && (centerDecoration ? styles.decoratedCenter : styles.decorated),
             {
               backgroundColor: colors[look.fill],
               borderColor: colors[look.border],
@@ -162,7 +168,7 @@ function Panel({
         >
           {edgeDecoration && (
             <View
-              style={styles.decoration}
+              style={centerDecoration ? styles.decorationCenter : styles.decoration}
               pointerEvents="none"
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
@@ -170,6 +176,7 @@ function Panel({
               {edgeDecoration}
             </View>
           )}
+          {corner ? <View style={styles.corner}>{corner}</View> : null}
           {listBody ? (
             children
           ) : (
@@ -195,6 +202,19 @@ const styles = StyleSheet.create({
   content: { gap: spacing.m },
   decoration: { position: 'absolute', top: -sizes.feedbackOverhang, left: spacing.l },
   decorated: { paddingTop: sizes.hero.m - sizes.feedbackOverhang },
+  decorationCenter: {
+    position: 'absolute',
+    top: -sizes.feedbackOverhang,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+  },
+  // The content starts below the corner's × so a long title never runs under it.
+  decoratedCenter: {
+    paddingTop:
+      Math.max(sizes.hero.m - sizes.feedbackOverhang, sizes.touchTarget + spacing.xs) + spacing.xs,
+  },
+  corner: { position: 'absolute', top: spacing.xs, right: spacing.xs, zIndex: 1 },
   sheet: {
     maxHeight: '100%',
     flexShrink: 1,

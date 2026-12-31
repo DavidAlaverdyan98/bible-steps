@@ -8,6 +8,7 @@ import { moments } from '@/lib/moments';
 import { Button, type ButtonProps } from './Button';
 import { Hero, type HeroMood } from './hero/Hero';
 import { IconButton } from './IconButton';
+import { noOrphan } from './noOrphan';
 import { Sheet, type SheetProps } from './Sheet';
 import { Text } from './Text';
 import { useTheme } from './theme';
@@ -31,6 +32,11 @@ type Props = Pick<SheetProps, 'visible' | 'onRequestClose' | 'focusRef' | 'scree
   children?: ReactNode;
   primary?: Action;
   secondary?: Action & { destructive?: boolean };
+  /**
+   * S09: the hero in the middle of the top edge, × in the corner, and the title and line centred
+   * under it. The title is a little smaller so it stays on one line in every language.
+   */
+  centered?: boolean;
 };
 
 function EdgeHero({
@@ -71,6 +77,7 @@ export function HeroSheet({
   primary,
   secondary,
   renderList,
+  centered = false,
   ...props
 }: Props) {
   const { t } = useTranslation();
@@ -109,7 +116,22 @@ export function HeroSheet({
       )}
     </>
   );
-  const header = (
+  const close = onRequestClose && (
+    <IconButton icon="close" label={t('common.close')} onPress={onRequestClose} />
+  );
+  const header = centered ? (
+    <View ref={titleRef} accessible={!primary} collapsable={false} style={styles.centered}>
+      <Text variant="heading" color={color} align="center" accessibilityRole="header">
+        {noOrphan(title)}
+      </Text>
+      {line ? (
+        // S09: the line can change after the sync (too quick, D71): a screen reader hears it.
+        <Text variant="label" align="center" accessibilityLiveRegion="polite">
+          {line}
+        </Text>
+      ) : null}
+    </View>
+  ) : (
     <View style={styles.header}>
       <View
         ref={titleRef}
@@ -122,9 +144,7 @@ export function HeroSheet({
         </Text>
         {line ? <Text variant="label">{line}</Text> : null}
       </View>
-      {onRequestClose && (
-        <IconButton icon="close" label={t('common.close')} onPress={onRequestClose} />
-      )}
+      {close}
     </View>
   );
   const pinned = feedback || !!renderList || (props.screen && !secondary);
@@ -142,6 +162,8 @@ export function HeroSheet({
           glow={variant === 'correct' || variant === 'celebration'}
         />
       }
+      centerDecoration={centered}
+      corner={centered ? close : undefined}
       listBody={!!renderList}
       footer={pinned ? actions : undefined}
     >
@@ -177,6 +199,7 @@ export function SheetBox({ children, answer = false }: { children: ReactNode; an
 const styles = StyleSheet.create({
   glow: { position: 'absolute', left: (sizes.hero.m - sizes.feedbackGlow) / 2, top: spacing.xs },
   header: { flexDirection: 'row', alignItems: 'flex-start' },
+  centered: { alignItems: 'center', gap: spacing.xs },
   words: { flex: 1, gap: spacing.xs },
   beside: { paddingLeft: sizes.hero.m + spacing.s },
   box: {
