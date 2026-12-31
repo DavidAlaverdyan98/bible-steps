@@ -6,7 +6,7 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
-- [ ] **The app icon and splash are still Expo's template (audit issue 1, P0)** (`app.json:10,14,20-25,39-40`;
+- [x] **The app icon and splash are still Expo's template (audit issue 1, P0)** (fixed in f34eb3f) (`app.json:10,14,20-25,39-40`;
   `assets/expo.icon`). Not fixed on `fix/audit-1`: `bible-steps-app-icons.zip` was not in
   Downloads, Desktop, Documents or OneDrive on Dec 31, 2026. *Fix:* put the zip in Downloads; then
   replace the icon, the Android foreground, background and monochrome, and the splash image, set the
