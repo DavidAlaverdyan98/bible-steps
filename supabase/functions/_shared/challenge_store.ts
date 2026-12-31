@@ -134,9 +134,10 @@ export async function readResultsBetween(
       is_repeat: boolean;
       finished_at: Date;
       exercise_count: number;
+      flags: string[];
     }[]
   >`
-    select kind, status, is_repeat, finished_at, exercise_count
+    select kind, status, is_repeat, finished_at, exercise_count, flags
       from public.lesson_results
      where user_id = ${userId}
        and finished_at >= ${from}
@@ -147,6 +148,7 @@ export async function readResultsBetween(
     isRepeat: r.is_repeat,
     finishedAt: r.finished_at.toISOString(),
     itemCount: r.exercise_count,
+    beforeAccount: r.flags.includes('before_account'),
   }));
 }
 

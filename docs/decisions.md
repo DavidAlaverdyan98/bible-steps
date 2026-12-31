@@ -309,17 +309,19 @@ them. Development builds get a switch for that; everyone else keeps the road as 
 
 ## Accounts
 
-**D18 — The first lesson before an account (R25)** · `DEFAULT`
-The first lesson is saved on the phone without a user. Right after sign-up it is synced under the new
-account, with the normal checks, including the 48-hour window (D12).
+**D18 — Lessons before an account (R25)** · `DEFAULT` (widened Dec 31, 2026 by D104)
+Lessons are saved on the phone without a user. Right after sign-up they are synced under the new
+account, with the normal checks, including the 48-hour window (D12) apart from D104's exception for
+a new account. Since D104 this covers every lesson made without an account, not only the first.
 
 **D22 — Minimum age** · `DEFAULT`
 `MIN_ACCOUNT_AGE = 16` in config, with an age confirmation at sign-up, until the legal check (O7) sets
 the real value.
 
-**D34 — When sign-up is required** · `CONFIRMED` (Dec 9, 2026)
-After the first lesson's Complete screen the app asks the user to sign up. Starting the second lesson
-needs an account. There is no "Not now" (O6, decided).
+**D34 — When sign-up is required** · `CHANGED` (Dec 31, 2026, by D104; originally Dec 9, 2026)
+After the first lesson's Complete screen the app asks the user to sign up. Since D104 it offers
+"Not now": lessons, Practice and the streak work without an account. (Before D104 the second lesson
+needed an account and there was no "Not now", O6.)
 
 **D56 — Nonce checks at sign-in (R25)** · `CONFIRMED` (Dec 9, 2026)
 Apple sign-in uses a nonce: Apple gets its SHA-256 hash, Supabase the raw value. The free Google
@@ -1196,6 +1198,46 @@ off (any D44 warning); the Supabase URL must be a cloud `https://` address; a se
 are checked only with `npm run check:release -- --settings`, since this PC's shell has no EAS
 variables. Problems name the setting, never its value (`scripts/releaseSettings.ts`).
 
+**D104 — "Not now" at sign-up: learning without an account (changes D34 and D18; R25, R29, R31, D12, D13, D63)** · `CONFIRMED` (Dec 31, 2026, David)
+- **After lesson 1.** S11 opens once after the first finished lesson, now with "Not now". Without
+  an account every lesson, Practice and the streak work on the phone, and results are saved there
+  (`local`). S11 (sign-up mode, signed out) and Me say plainly: "Without an account, your progress
+  is only on this phone. If you delete the app, it's lost."
+- **Reminder.** At most once a week, a card on Home ("Save your progress", with "Not now"): it
+  shows 7 days after "Not now" on S11 or after the card was last closed. No phone notification. Me
+  shows a "Save your progress" card while there is no account.
+- **Still need an account:** Friends, challenges, invite links and Support. They open S11 in
+  sign-up mode, which has "Not now" (back to where the person came from). Signed out, the Support
+  card on Me shows when this phone's store setting is on and opens S11 (no prices are loaded
+  without an account, D92).
+- **Lessons go to one account only.** Lessons saved without an account go to the first account
+  that signs in on this phone after them: at sign-in they are claimed (marked with its ID, as D63
+  marks kept lessons), so they never go to another account later. Lessons kept from another account
+  (D63) stay that account's and are never sent for this one.
+- **Sending them** is the normal sync: oldest first, 50 at a time, each counted once (D13). If it
+  stops midway (no network, app closed), the rest is sent at the next sync; what was judged stays
+  judged.
+- **Server: the `before_account` exception to R31 and D12.** A result that finished before the
+  account was created counts on its own date for minutes and a streak day even when it arrives more
+  than 48 hours later, but only while the account is at most 7 days old and the result at most 365
+  days old (both measured when it arrives). Otherwise D12 applies as before. The creation time is
+  the server's (`profiles.created_at`), never the phone's; a phone could still send an old date after
+  sign-up, which is why the exception closes after 7 days. Pace, hourly limit and unlock checks
+  apply as usual. Such a result never earns challenge points (`countsForChallenge` is false; it also
+  finished before any challenge membership, D78). It carries the review flag `before_account`
+  (R33), which never blocks; a resend returns its first verdict (D13).
+- **Signing in to an existing account** (one that already gave consent, or must accept new terms):
+  the normal rule applies, so lessons finished more than 48 hours ago unlock what comes next but add
+  no past streak days or minutes. When some saved lessons are that old, Home shows one friendly line
+  with OK before they are sent: "Welcome back! Your saved lessons are being added to your account.
+  Those from more than 2 days ago unlock what comes next but don't add past streak days." Until OK,
+  sync sends no results (it still brings the snapshot). Sign-out clears the note.
+- **An older server** (before D104) judges these results by the normal rule: every lesson is
+  saved, unlocks and counts once, nothing is dropped; only days older than 48 hours add no streak
+  days or minutes. Deploy `sync` before releasing an app with D104.
+- Config (`src/domain/config.ts`): `SIGNUP_REMINDER_DAYS = 7`, `BEFORE_ACCOUNT_DAYS = 7`,
+  `BEFORE_ACCOUNT_MAX_AGE_DAYS = 365`.
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then
@@ -1208,7 +1250,7 @@ update the entry above.
 | O3 | Armenian form of address in the app | polite «Դուք» | Task 1.2 |
 | O4 | Bible versions for "Read the passage" | English NIV (111), Armenian New Etchmiadzin (2860), Russian Synodal (400, D99) | Task 1.3 |
 | O5 | Show the right answer on the first wrong answer (D26) | yes | Task 1.4 |
-| O6 | Sign-up after the first lesson required, or allow "Not now" (D34) | decided Dec 9, 2026: required | Step 2 |
+| O6 | Sign-up after the first lesson required, or allow "Not now" (D34) | decided Dec 9, 2026: required; changed Dec 31, 2026: "Not now" (D104) | done |
 | O7 | Legal check in Armenia: consent text, minimum age (D22), notifying the data-protection agency, privacy policy | to do with a lawyer | before Step 2 reaches testers |
 | O8 | Crash reports with no personal data on by default, or only after consent | on by default, with a switch in Settings | Step 5 |
 | O9 | Declare learning progress as sensitive "religious beliefs" data in Apple's and Google's privacy forms | yes (the safe choice) | Step 5 |

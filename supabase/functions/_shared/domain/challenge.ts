@@ -26,6 +26,8 @@ export type ChallengeResult = {
   finishedAt: string;
   /** Distinct exercises of a lesson, or items answered in a Practice session. */
   itemCount: number;
+  /** D104: finished before the account was made (flag `before_account`): never a point. */
+  beforeAccount?: boolean;
 };
 
 /** The fixed week, as instants (D78): the same for every member in every time zone. */
@@ -44,7 +46,8 @@ export function challengeWindow(createdAt: string): ChallengeWindow {
 
 /**
  * R39, D21, D78: 1 for an accepted first completion of a lesson or an accepted Practice session of
- * at least 6 items, finished inside the window and not before the member joined; else 0.
+ * at least 6 items, finished inside the window and not before the member joined; else 0. A result
+ * from before the account never counts (D104).
  */
 export function pointsFor(
   result: ChallengeResult,
@@ -53,6 +56,7 @@ export function pointsFor(
 ): 0 | 1 {
   if (member.status !== 'joined' || member.joinedAt === null) return 0;
   if (result.status !== 'accepted') return 0;
+  if (result.beforeAccount === true) return 0;
   if (result.kind === 'lesson' && result.isRepeat) return 0;
   if (result.kind === 'practice' && result.itemCount < CHALLENGE_PRACTICE_MIN_ITEMS) return 0;
   const finished = Date.parse(result.finishedAt);

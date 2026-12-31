@@ -1,7 +1,6 @@
-import { Redirect, router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 
-import { mustSignUp } from '@/features/account/signUpGate';
+import { offerSignUpNow } from '@/features/account/signUpGate';
 import { useShowAllLevels } from '@/features/dev/allLevels';
 import { LessonPlayer, LessonUnavailable } from '@/features/lesson/LessonPlayer';
 import { useLessonEntry } from '@/features/lesson/useLessonEntry';
@@ -11,9 +10,12 @@ function exit() {
   else router.replace('/');
 }
 
-/** After the Complete screen: S11 when the first lesson was done without an account (D34). */
+/**
+ * After the Complete screen: S11 once, after the first lesson done without an account, with
+ * "Not now" (R25, D104). Lessons never need an account.
+ */
 function finished() {
-  if (mustSignUp()) router.replace('/sign-up');
+  if (offerSignUpNow()) router.replace({ pathname: '/sign-up', params: { from: 'lesson' } });
   else exit();
 }
 
@@ -21,9 +23,6 @@ export default function LessonScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   // D95: with "Show all levels" on (development builds), a locked lesson plays in test mode.
   const entry = useLessonEntry(lessonId, useShowAllLevels());
-  // Decided once, when the lesson opens (R25, D34).
-  const [blocked] = useState(mustSignUp);
-  if (blocked) return <Redirect href="/sign-up" />;
   return (
     <>
       {/* No iOS swipe-back: leaving a lesson always asks first. */}

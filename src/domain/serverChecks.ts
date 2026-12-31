@@ -6,6 +6,7 @@ import {
   PRACTICE_ITEMS_PER_MINUTE,
   PRACTICE_MAX_ITEMS,
 } from './config.ts';
+import { isBeforeAccount } from './beforeAccount.ts';
 import { minSeconds as leastSeconds } from './pace.ts';
 import { err, ok, type Result } from './result.ts';
 import { localDateFor, type LocalDate } from './time.ts';
@@ -24,7 +25,9 @@ export type Flag =
   | 'too_fast'
   | 'too_long'
   | 'rate_limit'
-  | 'late';
+  | 'late'
+  /** D104: finished before the account was made; counts in full while the account is new. */
+  | 'before_account';
 
 export type Verdict = {
   status: 'accepted' | 'progress_only' | 'rejected';
@@ -71,6 +74,8 @@ export type JudgeContext = {
   completedLessonIds: ReadonlySet<string>;
   /** This user's accepted results, for the hourly limits. */
   recentAccepted: readonly { kind: 'lesson' | 'practice'; finishedAt: string }[];
+  /** D104: when the account was made (the server's own time); without it, no exception. */
+  accountCreatedAt?: string;
 };
 
 /** The server's own time or the saved time zone is unreadable: nothing can be judged. */
@@ -151,6 +156,8 @@ export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Ve
   const started = Date.parse(times.startedAt);
   const finished = Date.parse(times.finishedAt);
   const localDate = localDateFor(times.finishedAt, ctx.timeZone) ?? today;
+  // D104: made before a new account: no 48-hour window, and never a challenge point.
+  const beforeAccount = isBeforeAccount(finished, ctx.now, ctx.accountCreatedAt);
 
   const isLesson = result.kind === 'lesson';
   const lessonCheck: LessonCheck | null = isLesson ? checkLesson(result, ctx) : null;
@@ -162,7 +169,7 @@ export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Ve
     localDate,
     minutes,
     isRepeat,
-    countsForChallenge: status === 'accepted' && !isRepeat,
+    countsForChallenge: status === 'accepted' && !isRepeat && !beforeAccount,
   });
 
   // R33: flagged for the developer review, never blocked.
@@ -171,13 +178,14 @@ export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Ve
     : times.futureClock
       ? ['future_clock']
       : [];
+  const noteFlags: Flag[] = beforeAccount ? [...timeFlags, 'before_account'] : timeFlags;
 
   // Rejected: nothing counts (D11, D46). Never because of the time (D10, D52).
   const rejectFlags: Flag[] = [];
   if (lessonCheck?.kind === 'unknown') rejectFlags.push('unknown_lesson');
   if (lessonCheck?.kind === 'locked') rejectFlags.push('locked');
   if (!isLesson && result.exerciseCount < 1) rejectFlags.push('empty');
-  if (rejectFlags.length > 0) return ok(verdict('rejected', [...timeFlags, ...rejectFlags], 0));
+  if (rejectFlags.length > 0) return ok(verdict('rejected', [...noteFlags, ...rejectFlags], 0));
 
   // D52: with an unreadable time nothing can be timed: the completion counts, minutes don't.
   if (times.unreadable) return ok(verdict('progress_only', timeFlags, 0));
@@ -195,17 +203,17 @@ export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Ve
     return r.kind === result.kind && t <= finished && finished - t <= MS_PER_HOUR;
   }).length;
 
-  const flags: Flag[] = [...timeFlags];
+  const flags: Flag[] = [...noteFlags];
   if (finished - started < minSeconds * 1000) flags.push('too_fast');
   if (!isLesson && result.exerciseCount > PRACTICE_MAX_ITEMS) flags.push('too_long');
   if (inLastHour >= perHour) flags.push('rate_limit');
-  if (now - finished > LATE_WINDOW_HOURS * MS_PER_HOUR) flags.push('late');
-  if (flags.length > timeFlags.length) return ok(verdict('progress_only', flags, 0));
+  if (!beforeAccount && now - finished > LATE_WINDOW_HOURS * MS_PER_HOUR) flags.push('late');
+  if (flags.length > noteFlags.length) return ok(verdict('progress_only', flags, 0));
 
   const minutes = lesson
     ? lesson.estMinutes
     : Math.ceil(result.exerciseCount / PRACTICE_ITEMS_PER_MINUTE);
-  return ok(verdict('accepted', timeFlags, minutes));
+  return ok(verdict('accepted', noteFlags, minutes));
 }
 
 /**

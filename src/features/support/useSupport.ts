@@ -94,6 +94,16 @@ export function useSupportScreensOpen(): boolean {
 }
 
 /**
+ * D104: signed out, whether Support would exist here (support on, this phone's store on). The
+ * card then asks for an account first; no prices load without one.
+ */
+export function useSupportStoreOn(): boolean {
+  const enabled = useSupportEnabled();
+  const storeOverride = useSupportFlagOverride((s) => s.storeOverride);
+  return enabled && supportStoreEnabled(phoneStore(), __DEV__, storeOverride);
+}
+
+/**
  * D92: whether the Support card on Me shows: the support screens exist and this phone's store
  * returned a price for at least one amount. No products, no store connection or no payment module:
  * no card.

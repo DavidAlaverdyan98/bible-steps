@@ -12,6 +12,15 @@ mark an item `[x]` with its commit hash once fixed.
   replace the icon, the Android foreground, background and monochrome, and the splash image, set the
   splash background for day and night (expo-splash-screen `dark`, from the tokens' backgrounds),
   bump `version` (D90) and make new builds. *(Audit fixes, Dec 31, 2026)*
+- [ ] **Deploy `sync` before releasing an app with "Not now" (D104)** (`supabase/functions/sync/run.ts`,
+  `src/domain/beforeAccount.ts`). An older server judges lessons made before the account by the
+  48-hour rule: nothing is lost or counted twice, but their past streak days never count, and the
+  first verdict is final (D13). *Fix:* none in code; deploy order only. *(skip-signup, Dec 31, 2026)*
+- [ ] **Signed out, the Support card on Me shows without knowing the store's prices** (D104;
+  `src/app/(tabs)/me.tsx`, `useSupportStoreOn`). Prices load only for a signed-in user (D92), so a
+  phone whose store sells nothing still shows the card, which leads to sign-up and then hides.
+  *Fix if it matters:* load offers without an account (the store allows it) and require them here
+  too. *(skip-signup, Dec 31, 2026)*
 - [ ] **ESLint reports `__dirname` as undefined in `scripts/metro-dev-content.js` when the file is
   linted on its own** (`scripts/metro-dev-content.js:5`). It predates the audit fixes; the full lint
   doesn't check this file, so `verify` passes. *Fix:* give `scripts/**/*.js` the Node globals in

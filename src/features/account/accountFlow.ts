@@ -16,6 +16,7 @@ import type { createServerStore } from '@/state/server';
 import type { createSettingsStore } from '@/state/settings';
 import { sendLocalCourses } from '../courses/courseFlow';
 import { forgetPushToken } from '../push/pushFlow';
+import { noteSavedLessons } from './savedLessons';
 
 /* Signing in, consent and signing out (R25–R27, D18, D34, D56–D59). The server, the native sign-in
    sheets, the clock and the stores are passed in, so tests can run every path with fakes. */
@@ -55,6 +56,8 @@ async function finishSignIn(
   }
   const need = consentNeeded(profile.value, TERMS_VERSION);
   const { account } = deps.stores;
+  // D104: set before the account can sync, so no saved lesson leaves before the note.
+  if (need === 'none') noteSavedLessons(deps, user.userId);
   account.getState().signedIn(user.userId, user.email, need);
   account.getState().setProfile(profile.value);
   if (need === 'none') {
@@ -105,6 +108,9 @@ export async function acceptConsent(deps: AccountDeps): Promise<Result<SignInOut
     ...(first && s.uiLanguage !== null && { uiLanguage: s.uiLanguage }),
   });
   if (!profile.ok) return profile;
+  // D104: an existing account renewing its terms: the note first, as at sign-in.
+  const userId = account.getState().userId;
+  if (!first && userId !== null) noteSavedLessons(deps, userId);
   account.getState().consentGiven();
   account.getState().setProfile(profile.value);
   await afterConsent(deps, profile.value);

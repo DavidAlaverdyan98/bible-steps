@@ -65,6 +65,12 @@ describe('pointsFor', () => {
     expect(pointsFor(practice({ status: 'progress_only' }), window, joinedAtStart)).toBe(0);
   });
 
+  it('D104: a result from before the account never earns a point', () => {
+    expect(pointsFor(lesson({ beforeAccount: true }), window, joinedAtStart)).toBe(0);
+    expect(pointsFor(practice({ beforeAccount: true }), window, joinedAtStart)).toBe(0);
+    expect(pointsFor(lesson({ beforeAccount: false }), window, joinedAtStart)).toBe(1);
+  });
+
   it('D21: an accepted Practice session earns 1 point', () => {
     expect(pointsFor(practice(), window, joinedAtStart)).toBe(1);
   });

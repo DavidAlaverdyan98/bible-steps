@@ -2,7 +2,12 @@ import { z } from 'zod';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-import { fromOtherAccounts, keptAfterAccountEnds, visibleTo } from '@/domain/ownership.ts';
+import {
+  claimedBy,
+  fromOtherAccounts,
+  keptAfterAccountEnds,
+  visibleTo,
+} from '@/domain/ownership.ts';
 import { keepResult } from '@/domain/preview.ts';
 import { retireResult } from '@/domain/retiredLessons.ts';
 import { markHeld } from '@/domain/syncOrder.ts';
@@ -39,8 +44,8 @@ export type Progress = ProgressData & {
   /** Deletes every result (Me → reset progress, and tests). */
   resetAll: () => void;
   /**
-   * D18: results saved without an account (`local`) are sent under `userId`; D63: never those
-   * kept from another account.
+   * D18, D104: results saved without an account are claimed by `userId` and, while `local`, sent
+   * under it; D63: never those kept from another account.
    */
   markLocalPending: (userId: string) => void;
   /** D63: `userId`'s account ended here: its unsent results stay, marked as its own; the rest go. */
@@ -136,9 +141,10 @@ export function createProgressStore(kv: KeyValue) {
         rejected: [],
         markLocalPending: (userId) =>
           set((s) => {
-            const mine = new Set(visibleTo(s.results, userId));
+            const claimed = claimedBy(s.results, userId);
+            const mine = new Set(visibleTo(claimed, userId));
             return {
-              results: s.results.map((r) =>
+              results: claimed.map((r) =>
                 r.sync === 'local' && mine.has(r) ? { ...r, sync: 'pending' } : r,
               ),
             };

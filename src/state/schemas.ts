@@ -55,6 +55,11 @@ export const SettingsDataSchema = z.object({
   }),
   /** D37, D73: short sound effects, on by default; kept on this phone only (R26). */
   soundEffects: z.boolean(),
+  /**
+   * D104: when S11 was last offered without an account, or its Home reminder closed ("Not now").
+   * Missing in settings saved before D104.
+   */
+  signUpAskedAt: z.iso.datetime().nullable().default(null),
 });
 
 export type SettingsData = z.infer<typeof SettingsDataSchema>;

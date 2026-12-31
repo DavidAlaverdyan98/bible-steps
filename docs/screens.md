@@ -203,7 +203,7 @@ line centred under it, never repeating the minutes; one row with the ring on the
 on its right, "+4 minutes" over the streak; the sync note on its own small centred line; then the
 reflection and "Continue", which stays pinned while the rest scrolls. A lesson finished too quickly
 (D71) shows its note in place of the hero's line and no "+ minutes". From Step 2, a quiet sync note ("Saving…", "Saved", or why it isn't saved yet, D100). "Continue" →
-Home, or → S11 after the very first lesson if not signed in.
+Home, or → S11 once, after the first lesson finished without an account (D104).
 
 **S16 Level and course complete (Step 3, D67).** After the last lesson of a level: "Level 1
 complete" and what the next level is about. After the last lesson of a course: "Course complete"
@@ -233,12 +233,16 @@ phone's data, the account stays on the server); Delete account: lists exactly wh
 
 ## Sign up
 
-**S11 Sign up and consent (R25, R27, D22, D34).** Title "Save your progress". One line on why (keep
+**S11 Sign up and consent (R25, R27, D22, D34, D104).** Title "Save your progress". One line on why (keep
 your streak, learn on any phone, add friends later). Three required checkboxes: "I agree that Bible
 Steps stores my learning progress" (link to the privacy policy; a one-line note that progress in a
 Bible app can show interest in faith), "I accept the terms" (link), "I am 16 or older". Buttons:
 Sign in with Apple (iPhone), Sign in with Google; enabled only when all three are checked. In
 sign-in mode (from S01) the checkboxes are skipped for existing accounts that already consented.
+Signed out in sign-up mode (D104): one more line, "Without an account, your progress is only on
+this phone. If you delete the app, it's lost.", and a "Not now" button: back where the person came
+from (Friends, an invite, Me), or Home after the first lesson. Home then shows a "Save your
+progress" card at most once a week, and Me shows one while there is no account.
 
 ## Courses and Practice (Step 3)
 

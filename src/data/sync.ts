@@ -152,7 +152,8 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
         account.getState().userId !== userId
       )
         return err({ kind: 'unauthorized' });
-      const batch = nextBatch(size);
+      // D104: an existing account sends no results until Home's note about old lessons is read.
+      const batch = account.getState().savedLessonsNote ? [] : nextBatch(size);
       // Nothing left to send after a reply: done. (The first call goes even when empty: it brings
       // the snapshot.)
       if (batch.length === 0 && last !== null) return last;

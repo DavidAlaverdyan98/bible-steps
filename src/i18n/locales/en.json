@@ -446,7 +446,9 @@
     "otherLessonsDelete_one": "Delete it",
     "otherLessonsDelete_other": "Delete them",
     "otherLessonsKeep_one": "Keep it",
-    "otherLessonsKeep_other": "Keep them"
+    "otherLessonsKeep_other": "Keep them",
+    "notNow": "Not now",
+    "localOnly": "Without an account, your progress is only on this phone. If you delete the app, it’s lost."
   },
   "courses": {
     "title": "Courses",
@@ -823,5 +825,15 @@
     "thanksPlanNextPayment": "Your new amount, {{price}} a month, starts at your next payment.",
     "thanksPlanNextRenewal": "Your plan changes to {{price}} a month when it renews.",
     "manageFailed": "The subscriptions page couldn’t open. Please try again."
+  },
+  "saveProgress": {
+    "title": "Save your progress",
+    "body": "Make an account to keep your streak and lessons safe, also on a new phone.",
+    "action": "Save my progress"
+  },
+  "savedLessons": {
+    "title": "Welcome back!",
+    "body": "Your saved lessons are being added to your account. Lessons from more than 2 days ago unlock what comes next but don’t add past days to your streak.",
+    "ok": "OK"
   }
 }

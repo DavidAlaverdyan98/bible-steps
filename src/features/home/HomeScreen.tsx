@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { env } from '@/config/env';
@@ -42,6 +42,7 @@ export function HomeScreen({
   onOpenCourses,
   onOpenPractice,
   onRefresh,
+  notices,
 }: {
   onOpenLesson: (lessonId: string) => void;
   /** S15, shown only when items are due today (R20). */
@@ -50,6 +51,8 @@ export function HomeScreen({
   onOpenCourses: () => void;
   /** Signed in: pull down to sync now (docs/architecture.md, "The phone's sync engine"). */
   onRefresh?: (() => Promise<unknown>) | undefined;
+  /** D104: account cards above today's ring (the weekly reminder, the welcome-back note). */
+  notices?: ReactNode;
 }) {
   const { t } = useTranslation();
   const { course: colorsOf, road } = useTheme();
@@ -113,6 +116,7 @@ export function HomeScreen({
           header={
             <>
               <LocalSaveWarning />
+              {notices}
               <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
               {share !== undefined ? (
                 <Text color="textMuted" align="center">

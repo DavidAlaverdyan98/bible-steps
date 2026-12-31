@@ -53,6 +53,12 @@ export const MIN_ACCOUNT_AGE = 16;
 export const TERMS_VERSION = '2026-12-09';
 /** D60: synced results kept on the phone, in days; the server keeps them all. */
 export const KEEP_SYNCED_DAYS = 60;
+/** D104: after "Not now", the Home reminder to save progress comes back after this many days. */
+export const SIGNUP_REMINDER_DAYS = 7;
+/** D104: results from before an account count in full only while it is at most this many days old… */
+export const BEFORE_ACCOUNT_DAYS = 7;
+/** D104: …and only if they are at most this many days old when they arrive. */
+export const BEFORE_ACCOUNT_MAX_AGE_DAYS = 365;
 
 /* Review and Practice (R16–R20, D8, D15). */
 

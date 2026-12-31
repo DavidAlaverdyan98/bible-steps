@@ -171,7 +171,7 @@ is finished, and reschedule every time the app opens.
 
 | ID | Rule | Step |
 |---|---|---|
-| R25 | People can try the first lesson without an account; sign-up with Apple or Google comes right after it, and that lesson's progress carries over. | 2 |
+| R25 | People can try the first lesson without an account; sign-up with Apple or Google comes right after it, and that lesson's progress carries over. (D104: with "Not now", people may keep learning without an account; all their progress carries over.) | 2 |
 | R26 | An account stores only a username, a preset avatar, the sign-in ID and email from Apple or Google, the time zone and learning progress (the daily goal is part of learning progress, D1), and, for people who choose to support the app, their store purchases, collected lamps and whether to show their supporter badge to others (off by default, D92). | 2 (username and avatar: 4; support: D92) |
 | R27 | Sign-up asks for explicit consent to store learning data and acceptance of the terms, with links to both documents. | 2 |
 | R28 | Users can delete their account in the app and on a web page; deletion removes the profile, progress, friends and challenges. | 2 (app), 5 (web page) |
@@ -182,7 +182,7 @@ is finished, and reschedule every time the app opens.
 |---|---|---|
 | R29 | Only the server writes the official daily totals, streaks and challenge points; the phone shows a preview and corrects itself from the server. | 2 |
 | R30 | The server accepts a finished lesson only if it is unlocked for that user, took at least 5 seconds per exercise, and the user finished no more than 10 lessons in the past hour. | 2 |
-| R31 | Results recorded offline are accepted up to 48 hours later; older ones add progress but not streak days or challenge points. | 2 |
+| R31 | Results recorded offline are accepted up to 48 hours later; older ones add progress but not streak days or challenge points. (D104: lessons from before a new account count for streak days within limits.) | 2 |
 | R32 | The saved time zone can change at most once a day. | 2 |
 | R33 | Unusual patterns are flagged for the developer to review, not blocked automatically. The numbers in R30 and R31 are starting values, kept in one config module so beta data can tune them. | 2 |
 

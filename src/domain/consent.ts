@@ -20,10 +20,4 @@ export function consentNeeded(profile: ConsentRecord, termsVersion: string): Con
   return 'none';
 }
 
-/**
- * R25, D34: a lesson can be started without an account only while none has been finished; after the
- * first one, an account is needed (no "Not now", O6). `finishedLessons` counts lesson results.
- */
-export function signUpRequired(state: { signedIn: boolean; finishedLessons: number }): boolean {
-  return !state.signedIn && state.finishedLessons > 0;
-}
+/* D104 replaced D34's required sign-up: see signUpOffer.ts. */

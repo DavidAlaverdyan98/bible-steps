@@ -19,7 +19,8 @@ import { LocalSaveWarning } from '../lesson/LocalSaveWarning';
 import { LoseUnsavedSheet } from './LoseUnsavedSheet';
 import { OtherAccountsLessons } from './OtherAccountsLessons';
 
-/** sign_up: after the first lesson. sign_in: from S01. consent: signed in, boxes still needed. */
+/** sign_up: after the first lesson, or from Friends, invites and Support. sign_in: from S01.
+    consent: signed in, boxes still needed. */
 export type SignUpMode = 'sign_up' | 'sign_in' | 'consent';
 
 export type SignUpScreenProps = {
@@ -44,6 +45,11 @@ export type SignUpScreenProps = {
   localAccounts?: readonly LocalTestAccount[] | undefined;
   onLocalAccount?:
     ((id: LocalTestAccountId) => Promise<Result<SignInOutcome, FlowError>>) | undefined;
+  /**
+   * D104: signed out, sign-up mode: "Not now" goes back without an account, and the screen says
+   * that progress without an account is only on this phone.
+   */
+  onNotNow?: (() => void) | undefined;
 };
 
 type Checks = { data: boolean; terms: boolean; age: boolean };
@@ -60,6 +66,8 @@ export function SignUpScreen(props: SignUpScreenProps) {
   const [losing, setLosing] = useState(0);
   const allChecked = checks.data && checks.terms && checks.age;
   const needsChecks = mode !== 'sign_in';
+  // D104: only before any account is signed in here (never on the consent step).
+  const notNow = mode === 'sign_up' ? props.onNotNow : undefined;
 
   const finish = (
     result: Result<SignInOutcome, FlowError>,
@@ -199,6 +207,15 @@ export function SignUpScreen(props: SignUpScreenProps) {
             </View>
           </View>
         ) : null}
+        {notNow ? (
+          <Button
+            label={t('account.notNow')}
+            variant="ghost"
+            onPress={notNow}
+            disabled={busy}
+            fullWidth
+          />
+        ) : null}
       </View>
     );
 
@@ -212,6 +229,7 @@ export function SignUpScreen(props: SignUpScreenProps) {
         </View>
       </View>
       <Text color="textMuted">{t(body[mode])}</Text>
+      {notNow ? <Text color="textMuted">{t('account.localOnly')}</Text> : null}
       {needsChecks ? (
         <View style={styles.checks}>
           <Checkbox

@@ -41,10 +41,14 @@ export type RunOutcome =
 const MS_PER_HOUR = 3_600_000;
 const STATE_DAYS = 35;
 
-/** A stored result's first verdict, sent again (D13). `late` isn't stored (D45): re-derive it. */
+/**
+ * A stored result's first verdict, sent again (D13). `late` isn't stored (D45): re-derive it,
+ * never for a result from before the account, which had no 48-hour window (D104).
+ */
 function storedVerdict(r: store.StoredResult): VerdictOut {
   const late =
     r.status === 'progress_only' &&
+    !r.flags.includes('before_account') &&
     Date.parse(r.receivedAt) - Date.parse(r.finishedAt) > LATE_WINDOW_HOURS * MS_PER_HOUR;
   return {
     clientResultId: r.clientResultId,
@@ -117,6 +121,8 @@ export async function runSync(
     catalog,
     completedLessonIds: new Set(completed.map((c) => c.lessonId)),
     recentAccepted: await store.readRecentAccepted(tx, userId, since),
+    // D104: lessons from before a new account count in full.
+    accountCreatedAt: profile.createdAt,
   });
   if (!judged.ok) {
     return { ok: false, status: 400, code: 'invalid_time_zone', message: 'Unknown time zone.' };

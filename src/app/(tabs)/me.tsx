@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
 
+import { useCanSaveProgress } from '@/features/account/signUpGate';
 import { MeScreen } from '@/features/me/MeScreen';
-import { useSupportOffered } from '@/features/support/useSupport';
+import { useSupportOffered, useSupportStoreOn } from '@/features/support/useSupport';
 import { useAccount } from '@/state/account';
 
 /** S10: Me. The gear and "All settings" open Settings (D87). */
@@ -12,6 +13,10 @@ export default function MeTab() {
   // D92: the Support card only where the support screen exists (this store on) and the store
   // sells at least one amount: no products or no payments here, no card.
   const supportOffered = useSupportOffered();
+  // D104: without an account, "Save your progress", and Support asks for an account first.
+  const canSave = useCanSaveProgress();
+  const supportStoreOn = useSupportStoreOn();
+  const toSignUp = () => router.push('/sign-up');
   return (
     <MeScreen
       username={signedIn ? username : undefined}
@@ -19,7 +24,14 @@ export default function MeTab() {
       onOpenProfile={signedIn ? () => router.push('/profile/edit') : undefined}
       onOpenSettings={() => router.push('/settings')}
       onOpenLamps={() => router.push('/support/lamps')}
-      onOpenSupport={supportOffered ? () => router.push('/support') : undefined}
+      onOpenSupport={
+        supportOffered
+          ? () => router.push('/support')
+          : canSave && supportStoreOn
+            ? toSignUp
+            : undefined
+      }
+      onSaveProgress={canSave ? toSignUp : undefined}
     />
   );
 }

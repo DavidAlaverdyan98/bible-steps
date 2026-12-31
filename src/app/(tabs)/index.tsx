@@ -1,6 +1,8 @@
 import { router } from 'expo-router';
 
 import { accountDeps, syncAccount } from '@/features/account/appAccount';
+import { SavedLessonsNote, SignUpReminderCard } from '@/features/account/SaveProgressCards';
+import { sendSavedLessons } from '@/features/account/savedLessons';
 import { HomeScreen } from '@/features/home/HomeScreen';
 import { useAccount } from '@/state/account';
 
@@ -15,6 +17,17 @@ export default function HomeTab() {
       onOpenCourses={() => router.navigate('/courses')}
       onOpenPractice={() => router.push('/practice')}
       onRefresh={deps ? () => syncAccount(deps) : undefined}
+      notices={
+        <>
+          {/* D104: learning without an account, and moving it to an account. */}
+          <SignUpReminderCard onSignUp={() => router.push('/sign-up')} />
+          <SavedLessonsNote
+            onOk={() => {
+              if (deps) void sendSavedLessons(deps);
+            }}
+          />
+        </>
+      }
     />
   );
 }

@@ -13,6 +13,7 @@ import {
   unsavedFromOtherAccounts,
 } from '@/features/account/accountFlow';
 import { accountDeps, appleAvailable, googleAvailable } from '@/features/account/appAccount';
+import { signUpNotNow } from '@/features/account/signUpGate';
 import {
   LOCAL_TEST_ACCOUNTS,
   localTestCredentials,
@@ -23,6 +24,7 @@ import { SignUpScreen, type SignUpMode } from '@/features/account/SignUpScreen';
 import { OriginalLamp } from '@/features/support/SupportLampProvider';
 import { log } from '@/lib/log';
 import { err } from '@/lib/result';
+import { useAccount } from '@/state/account';
 import { useSettings } from '@/state/settings';
 
 const MODES: readonly SignUpMode[] = ['sign_up', 'sign_in', 'consent'];
@@ -40,9 +42,21 @@ function done() {
   router.replace(useSettings.getState().onboardingDone ? '/' : '/onboarding/course');
 }
 
+/**
+ * D104: "Not now": back to where the person came from (Friends, an invite, Me), or Home after the
+ * first lesson; the Home reminder comes a week later.
+ */
+function notNow(fromLesson: boolean) {
+  signUpNotNow();
+  takePendingInvite();
+  if (!fromLesson && router.canGoBack()) router.back();
+  else router.replace('/');
+}
+
 export default function SignUpRoute() {
-  const params = useLocalSearchParams<{ mode?: string }>();
+  const params = useLocalSearchParams<{ mode?: string; from?: string }>();
   const mode = MODES.find((m) => m === params.mode) ?? 'sign_up';
+  const signedOut = useAccount((s) => s.userId === null);
   const [apple, setApple] = useState(false);
   const [google, setGoogle] = useState(false);
   useEffect(() => {
@@ -97,6 +111,7 @@ export default function SignUpRoute() {
           if (deps) deleteOtherAccountsLessons(deps);
         }}
         unsavedBeforeCancel={() => (deps ? unsavedBeforeCancel(deps) : 0)}
+        onNotNow={signedOut ? () => notNow(params.from === 'lesson') : undefined}
       />
     </OriginalLamp>
   );
