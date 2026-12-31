@@ -35,6 +35,11 @@ export type SupportOffers =
   | { state: 'unavailable' }
   | { state: 'ready'; monthly: readonly SupportOffer[]; once: readonly SupportOffer[] };
 
+/** D92: whether the store sells at least one amount here (the Support card shows only then). */
+export function hasOffers(offers: SupportOffers): boolean {
+  return offers.state === 'ready' && offers.monthly.length + offers.once.length > 0;
+}
+
 export type PurchaseError =
   /** The person closed the store's payment sheet: nothing was paid. */
   | 'cancelled'
@@ -56,8 +61,8 @@ export type PurchaseResult =
 export type RestoreResult = 'restored' | 'nothing' | 'offline' | 'failed';
 
 /**
- * D92: the one interface the screens use for support data. A fake for now
- * (`fakeSupportSource.ts`); Step 4f swaps in the real one in `appSupport.ts`.
+ * D92: the one interface the screens use for support data: the real store and server
+ * (`appSupport.ts`), or in development builds the test payment source (`fakeSupportSource.ts`).
  */
 export type SupportSource = {
   /** A React hook: the current support info, re-rendering when it changes. */

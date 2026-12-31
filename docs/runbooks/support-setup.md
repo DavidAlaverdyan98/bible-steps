@@ -332,19 +332,26 @@ Apple's root certificates are public and ship in the server code
 ([Apple PKI](https://www.apple.com/certificateauthority/)). If a store's variables are missing,
 that store answers "not available" and the other keeps working.
 
-The app has a switch per store (`SUPPORT_GOOGLE_ENABLED`, `SUPPORT_APPLE_ENABLED`, both off), added
-with the support screen, next to `SUPPORT_ENABLED` in `src/config/supportFlag.ts`.
+The app has one setting per store in `src/config/supportFlag.ts`: `SUPPORT_GOOGLE_ENABLED`
+(Android) and `SUPPORT_APPLE_ENABLED` (iPhone), both on (D92, "First release"). Set one to `false`
+to start with the other store; it reaches phones with the next build or `eas update`. Even when on,
+the Support card shows only once the store returns prices for our products, so a store with no
+products yet shows nothing.
 
 ### Deploying the support functions (David runs these)
 
 ```
-npx supabase functions deploy verify-support
+npx supabase functions deploy verify-support --no-verify-jwt
 npx supabase functions deploy support-google-notify --no-verify-jwt
 npx supabase functions deploy support-apple-notify --no-verify-jwt
 ```
 
-The two notify functions take no Supabase sign-in (`verify_jwt: false` in `supabase/config.jsonc`):
-they check Google's or Apple's own signature instead.
+All three have `verify_jwt: false` in `supabase/config.jsonc`; the flag makes sure. verify-support
+still requires sign-in: it checks the user's Supabase token itself (`getClaims` in
+`supabase/functions/_shared/auth.ts`, as sync and the other functions do), which also works with
+the new signing keys, and answers 401 without a valid signed-in user. The two notify functions get
+no Supabase token at all: Google sends its own OIDC token, Apple a signed body, and each checks that
+signature instead, so the gateway's check would refuse every notice.
 
 ### Database settings (SQL Editor)
 

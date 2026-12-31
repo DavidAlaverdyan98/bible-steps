@@ -1,4 +1,3 @@
-import Constants from 'expo-constants';
 import {
   deepLinkToSubscriptions,
   fetchProducts,
@@ -25,6 +24,7 @@ import {
 } from '@/domain/supportPurchase.ts';
 import { log } from '@/lib/log';
 
+import { manageUrl } from './manageLink';
 import { StoreError, type StorePort, type StorePurchase } from './storePort';
 import type { SupportOffer } from './supportSource';
 
@@ -35,14 +35,6 @@ const codeOf = (e: unknown): string =>
   typeof e === 'object' && e !== null && 'code' in e && typeof e.code === 'string'
     ? e.code
     : 'unknown';
-
-/** Google Play's subscription page for our plan; the App Store's on the web (other phones). */
-export function manageUrl(store: SupportStore): string {
-  const pkg = Constants.expoConfig?.android?.package ?? '';
-  return store === 'google'
-    ? `https://play.google.com/store/account/subscriptions?sku=${GOOGLE_SUBSCRIPTION_ID}&package=${encodeURIComponent(pkg)}`
-    : 'https://apps.apple.com/account/subscriptions';
-}
 
 export function iapPort(store: SupportStore): StorePort {
   let connected: Promise<boolean> | null = null;

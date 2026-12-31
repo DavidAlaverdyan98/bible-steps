@@ -1,5 +1,5 @@
-// D69, D81, D95: keeps the test course, dev-only local test accounts and the "Show all levels"
-// switch out of every bundle except the development channel's. metro.config.js uses this; scripts/metro-dev-content.test.js checks it.
+// D69, D81, D95, D92: keeps the test course, dev-only local test accounts, the "Show all levels"
+// switch and the test payment source out of every bundle except the development channel's. metro.config.js uses this; scripts/metro-dev-content.test.js checks it.
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
@@ -9,11 +9,18 @@ const LOCAL_AUTH = path.join(ROOT, 'src/features/account/localTestAccounts.ts');
 const LOCAL_AUTH_EMPTY = path.join(ROOT, 'src/features/account/localTestAccounts.empty.ts');
 const ALL_LEVELS = path.join(ROOT, 'src/features/dev/allLevels.tsx');
 const ALL_LEVELS_EMPTY = path.join(ROOT, 'src/features/dev/allLevels.empty.tsx');
+// D92: the only two app files that import the test payment source (fakeSupportSource.ts).
+const DEV_SUPPORT = path.join(ROOT, 'src/features/support/devSupport.ts');
+const DEV_SUPPORT_EMPTY = path.join(ROOT, 'src/features/support/devSupport.empty.ts');
+const SUPPORT_PANEL = path.join(ROOT, 'src/features/dev/SupportDevPanel.tsx');
+const SUPPORT_PANEL_EMPTY = path.join(ROOT, 'src/features/dev/SupportDevPanel.empty.tsx');
 
 const DEV_ONLY_SWAPS = [
   [DEV_BUNDLE, DEV_BUNDLE_EMPTY],
   [LOCAL_AUTH, LOCAL_AUTH_EMPTY],
   [ALL_LEVELS, ALL_LEVELS_EMPTY],
+  [DEV_SUPPORT, DEV_SUPPORT_EMPTY],
+  [SUPPORT_PANEL, SUPPORT_PANEL_EMPTY],
 ];
 
 function samePath(a, b) {
@@ -52,6 +59,11 @@ module.exports = {
   LOCAL_AUTH_EMPTY,
   ALL_LEVELS,
   ALL_LEVELS_EMPTY,
+  DEV_SUPPORT,
+  DEV_SUPPORT_EMPTY,
+  SUPPORT_PANEL,
+  SUPPORT_PANEL_EMPTY,
+  DEV_ONLY_SWAPS,
   bundlesTestCourse,
   guardTestCourse,
 };

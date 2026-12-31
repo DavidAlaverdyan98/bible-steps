@@ -214,7 +214,7 @@ mark an item `[x]` with its commit hash once fixed.
   `lampChoice.byUser` in case the same person signs in again. Only an ID and a lamp name stay, and
   only on this phone. Fix, if David prefers: call `stores.lamps.getState().forget(userId)` there too.
 
-- [ ] **"Support Bible Steps" on Me does nothing yet** (Dec 22, 2026, My lamps). In development
+- [x] **"Support Bible Steps" on Me does nothing yet** — done: the Support card opens the support screen (D92). (Dec 22, 2026, My lamps). In development
   builds with the support flag on, `src/app/(tabs)/me.tsx:20` shows the row with an empty action
   until Task 4b-2 builds the support screen. Fix: in 4b-2, point it at that screen.
 
@@ -401,3 +401,8 @@ mark an item `[x]` with its commit hash once fixed.
   other apps used the CPU; alone it passes, and the next full run passed. *Fix:* run it in its own
   Jest project with one worker, or measure CPU time instead of wall time; keep the 5 ms limit.
   *(Support phone-test fixes, Dec 24, 2026)*
+- [ ] **The Support card stays hidden after starting offline** (`src/features/support/SupportPaymentsBoot.tsx`)
+  — prices are asked for once at start; if the phone was offline, Me shows no Support card until
+  the app starts again (the support screen itself has "Try again"). *Fix:* ask again when the app
+  returns to the foreground (AppState) while the prices are `offline`, at most once a minute.
+  *(Support first release, Dec 31, 2026)*

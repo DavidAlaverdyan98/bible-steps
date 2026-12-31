@@ -9,9 +9,9 @@ import type { SupportStore } from '@/domain/supportPurchase.ts';
 import { err, ok, type Result } from '@/lib/result';
 
 import { fakeOffers } from './fakeSupportSource';
-import { createPayments } from './payments';
+import { createPayments, usableOffers } from './payments';
 import { StoreError, type StorePort, type StorePurchase } from './storePort';
-import type { SupportOffer } from './supportSource';
+import { hasOffers, type SupportOffer } from './supportSource';
 
 /* D92: real payments against a fake store and a fake server. */
 
@@ -356,5 +356,42 @@ describe('prices (D92)', () => {
     const payments = createPayments({ port: null, api: null, userId: () => USER });
     await payments.loadOffers();
     expect(payments.state.getState().offers).toEqual({ state: 'unavailable' });
+  });
+
+  const withOffers = (answer: StorePort['offers']) => {
+    const store = fakeStore('google');
+    store.port = { ...store.port, offers: answer };
+    return createPayments({ port: store.port, api: null, userId: () => USER });
+  };
+
+  it('D92: a store with no products means support is not available (no Support card)', async () => {
+    const payments = withOffers(() => Promise.resolve({ ok: true, offers: [] }));
+    await payments.loadOffers();
+    expect(payments.state.getState().offers).toEqual({ state: 'unavailable' });
+    expect(hasOffers(payments.state.getState().offers)).toBe(false);
+  });
+
+  it('D92: an offer without a price is never shown', async () => {
+    const blank = { ...monthly(5), price: ' ', label: '' };
+    const payments = withOffers(() =>
+      Promise.resolve({ ok: true, offers: [blank, monthly(3), monthly(3), gift(10)] }),
+    );
+    await payments.loadOffers();
+    const o = payments.state.getState().offers;
+    expect(o).toEqual({ state: 'ready', monthly: [monthly(3)], once: [gift(10)] });
+    expect(hasOffers(o)).toBe(true);
+    expect(usableOffers([blank])).toEqual([]);
+  });
+
+  it('D92: a store that throws while reading prices does not crash the app', async () => {
+    const payments = withOffers(() => Promise.reject(new Error('billing unavailable')));
+    await payments.loadOffers();
+    expect(payments.state.getState().offers).toEqual({ state: 'unavailable' });
+  });
+
+  it('D92: offline and loading show no Support card', () => {
+    expect(hasOffers({ state: 'offline' })).toBe(false);
+    expect(hasOffers({ state: 'loading' })).toBe(false);
+    expect(hasOffers({ state: 'ready', monthly: [], once: [] })).toBe(false);
   });
 });

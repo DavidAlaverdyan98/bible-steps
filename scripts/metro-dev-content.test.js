@@ -5,6 +5,10 @@ const {
   LOCAL_AUTH_EMPTY,
   ALL_LEVELS,
   ALL_LEVELS_EMPTY,
+  DEV_SUPPORT,
+  DEV_SUPPORT_EMPTY,
+  SUPPORT_PANEL,
+  SUPPORT_PANEL_EMPTY,
   bundlesTestCourse,
   guardTestCourse,
 } = require('./metro-dev-content');
@@ -67,6 +71,21 @@ describe('D69, D81: dev-only modules in Metro bundles', () => {
     }
   });
 
+  it('D92: only the development channel bundles the test payment source', () => {
+    const resolveTo = (channel, filePath) =>
+      guardTestCourse(() => channel)(
+        { resolveRequest: () => ({ type: 'sourceFile', filePath }) },
+        './x',
+        'ios',
+      );
+    expect(resolveTo('development', DEV_SUPPORT).filePath).toBe(DEV_SUPPORT);
+    expect(resolveTo('development', SUPPORT_PANEL).filePath).toBe(SUPPORT_PANEL);
+    for (const channel of ['preview', 'production', undefined]) {
+      expect(resolveTo(channel, DEV_SUPPORT).filePath).toBe(DEV_SUPPORT_EMPTY);
+      expect(resolveTo(channel, SUPPORT_PANEL).filePath).toBe(SUPPORT_PANEL_EMPTY);
+    }
+  });
+
   it('D69: every other module resolves as usual', () => {
     const resolve = guardTestCourse(() => 'production');
     expect(resolve(context, './schema', 'ios')).toEqual({ type: 'sourceFile', filePath: OTHER });
@@ -80,7 +99,9 @@ describe('D69, D81: dev-only modules in Metro bundles', () => {
     const orig = Object.getOwnPropertyDescriptor(process, 'platform');
     Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
     try {
-      expect(guardTestCourse(() => 'production')(casedContext, './generated/devBundled', 'android')).toEqual({
+      expect(
+        guardTestCourse(() => 'production')(casedContext, './generated/devBundled', 'android'),
+      ).toEqual({
         type: 'sourceFile',
         filePath: DEV_BUNDLE_EMPTY,
       });

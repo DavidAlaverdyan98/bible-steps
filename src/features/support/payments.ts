@@ -236,17 +236,27 @@ export function createPayments(deps: PaymentsDeps) {
       return;
     }
     state.setState({ offers: { state: 'loading' } });
-    const got = await deps.port.offers();
+    let got: Awaited<ReturnType<StorePort['offers']>>;
+    try {
+      got = await deps.port.offers();
+    } catch {
+      got = { ok: false, error: 'unavailable' };
+    }
     if (!got.ok) {
       state.setState({ offers: { state: got.error } });
       return;
     }
+    // D92: never an empty price. No product with a price: support isn't available here.
+    const offers = usableOffers(got.offers);
     state.setState({
-      offers: {
-        state: 'ready',
-        monthly: got.offers.filter((o) => o.kind === 'monthly'),
-        once: got.offers.filter((o) => o.kind === 'once'),
-      },
+      offers:
+        offers.length === 0
+          ? { state: 'unavailable' }
+          : {
+              state: 'ready',
+              monthly: offers.filter((o) => o.kind === 'monthly'),
+              once: offers.filter((o) => o.kind === 'once'),
+            },
     });
   }
 
@@ -275,6 +285,20 @@ export function createPayments(deps: PaymentsDeps) {
 }
 
 export type Payments = ReturnType<typeof createPayments>;
+
+/**
+ * D92: the offers the screens may show: each with the store's price text (a blank one is dropped)
+ * and each amount once, in the store's order.
+ */
+export function usableOffers(offers: readonly SupportOffer[]): SupportOffer[] {
+  const seen = new Set<string>();
+  return offers.filter((o) => {
+    const key = `${o.kind}:${String(o.amount)}`;
+    if (o.price.trim() === '' || o.label.trim() === '' || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 
 /** A lamp ID from the server, if this app knows the style. */
 export function asLamp(id: string | null): LampStyleId | null {

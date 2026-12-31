@@ -33,3 +33,68 @@ export function approvedSummary(files: readonly LessonFile[]): string[] {
       ([course, row]) => `${course}: ${LANGUAGES.map((l) => `${l} ${row[l]}`).join(', ')} approved`,
     );
 }
+
+// D92: the test payment source (the fake store) must never be inside a preview or production build.
+
+export const TEST_SOURCE_FILE = 'src/features/support/fakeSupportSource.ts';
+/** The only app files allowed to import the test payment source; Metro swaps both outside development. */
+export const TEST_SOURCE_GATES = [
+  'src/features/support/devSupport.ts',
+  'src/features/dev/SupportDevPanel.tsx',
+] as const;
+/** TEST_SOURCE_MARKER in fakeSupportSource.ts; check:release-bundle searches bundles for it. */
+export const TEST_SOURCE_MARKER = 'dev-test-payment-source';
+export const RELEASE_CHANNELS = ['preview', 'production'] as const;
+export type ReleaseChannel = (typeof RELEASE_CHANNELS)[number];
+
+/**
+ * Whether the test-source check runs. By hand always; as the EAS build hook for every build except
+ * development ones (preview builds too, unlike the language checks).
+ */
+export function testSourceCheckRuns(fromEasHook: boolean, channel: string | undefined): boolean {
+  return !fromEasHook || channel !== 'development';
+}
+
+type SourceFile = { path: string; text: string };
+
+const IMPORTS_TEST_SOURCE = /['"][^'"]*\/fakeSupportSource(\.ts)?['"]/;
+const isTest = (path: string) => /\.test\.tsx?$/.test(path);
+
+/**
+ * Problems that would put the test payment source in a preview or production bundle. `files`: every
+ * file under src/ (paths from the project root, with `/`). `bundledAs`: the file Metro really
+ * bundles for `path` on a channel.
+ */
+export function testSourceProblems(
+  files: readonly SourceFile[],
+  bundledAs: (path: string, channel: ReleaseChannel) => string,
+): string[] {
+  const problems: string[] = [];
+  const byPath = new Map(files.map((f) => [f.path, f.text]));
+  const gates: readonly string[] = TEST_SOURCE_GATES;
+  if (!byPath.get(TEST_SOURCE_FILE)?.includes(TEST_SOURCE_MARKER)) {
+    problems.push(`${TEST_SOURCE_FILE} lost its marker "${TEST_SOURCE_MARKER}"`);
+  }
+  for (const { path, text } of files) {
+    if (path === TEST_SOURCE_FILE || isTest(path) || gates.includes(path)) continue;
+    if (IMPORTS_TEST_SOURCE.test(text)) {
+      problems.push(`${path} imports the test payment source; only ${gates.join(' and ')} may`);
+    }
+  }
+  for (const gate of gates) {
+    for (const channel of RELEASE_CHANNELS) {
+      const bundled = bundledAs(gate, channel);
+      if (bundled === gate) {
+        problems.push(`${gate} is bundled as is on the ${channel} channel`);
+        continue;
+      }
+      const twin = byPath.get(bundled);
+      if (twin === undefined)
+        problems.push(`${bundled} (the ${channel} twin of ${gate}) is missing`);
+      else if (IMPORTS_TEST_SOURCE.test(twin) || twin.includes(TEST_SOURCE_MARKER)) {
+        problems.push(`${bundled} must not import or name the test payment source`);
+      }
+    }
+  }
+  return problems;
+}

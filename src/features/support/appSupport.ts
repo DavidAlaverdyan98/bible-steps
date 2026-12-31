@@ -10,7 +10,8 @@ import { log } from '@/lib/log';
 import { useAccount } from '@/state/account';
 import { LAMP_STYLES, type LampStyleId } from '@/ui/hero/lampStyles';
 
-import { iapPort, manageUrl } from './iapPort';
+import { loadStorePort } from './loadStore';
+import { manageUrl } from './manageLink';
 import { createPayments, type Payments } from './payments';
 import type { SupportInfo, SupportSource } from './supportSource';
 
@@ -34,7 +35,8 @@ export function appPayments(): Payments {
   if (!payments) {
     const store = storeForPlatform(Platform.OS);
     payments = createPayments({
-      port: store ? iapPort(store) : null,
+      // Null without a store, in Expo Go or in an older build without the payment module.
+      port: store ? loadStorePort(store) : null,
       api: supportApi(),
       userId: () => {
         const { consent, userId } = useAccount.getState();
@@ -71,10 +73,8 @@ export const realSupportSource: SupportSource = {
   restore: () => appPayments().restore(),
   manage: (store) => {
     const here = storeForPlatform(Platform.OS);
-    const open =
-      store === here
-        ? iapPort(store).manage()
-        : Linking.openURL(manageUrl(store)).then(() => undefined);
+    const port = store === here ? loadStorePort(store) : null;
+    const open = port ? port.manage() : Linking.openURL(manageUrl(store)).then(() => undefined);
     return open.then(
       () => true,
       () => {

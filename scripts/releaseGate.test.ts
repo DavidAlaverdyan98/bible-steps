@@ -1,5 +1,13 @@
 import { fakeLesson, fakeRussianLessons, lessonPath } from '../src/content/fixtures';
-import { approvedSummary, gateRuns } from './releaseGate';
+import {
+  approvedSummary,
+  gateRuns,
+  TEST_SOURCE_FILE,
+  TEST_SOURCE_GATES,
+  TEST_SOURCE_MARKER,
+  testSourceCheckRuns,
+  testSourceProblems,
+} from './releaseGate';
 
 describe('release gate (D99)', () => {
   it('D99: runs by hand always, and in EAS only for production builds', () => {
@@ -22,5 +30,79 @@ describe('release gate (D99)', () => {
     expect(approvedSummary(lessons.map((data) => ({ path: lessonPath(data), data })))).toEqual([
       'fake-course: hy 1, en 1, ru 0 approved',
     ]);
+  });
+});
+
+describe('test payment source in release builds (D92)', () => {
+  const twin = (path: string) => path.replace(/\.(tsx?)$/, '.empty.$1');
+  const good = [
+    { path: TEST_SOURCE_FILE, text: `export const TEST_SOURCE_MARKER = '${TEST_SOURCE_MARKER}';` },
+    {
+      path: TEST_SOURCE_GATES[0],
+      text: "import { fakeSupportSource } from './fakeSupportSource';",
+    },
+    {
+      path: TEST_SOURCE_GATES[1],
+      text: "import { useFakeSupport } from '@/features/support/fakeSupportSource';",
+    },
+    { path: twin(TEST_SOURCE_GATES[0]), text: 'export const testSupportSource = null;' },
+    {
+      path: twin(TEST_SOURCE_GATES[1]),
+      text: 'export function SupportDevPanel() { return null; }',
+    },
+    {
+      path: 'src/features/support/payments.test.ts',
+      text: "import { fakeOffers } from './fakeSupportSource';",
+    },
+    {
+      path: 'src/features/support/useSupport.ts',
+      text: "import { testSupportSource } from './devSupport';",
+    },
+  ];
+
+  it('D92: runs by hand always, and in EAS for preview and production builds', () => {
+    expect(testSourceCheckRuns(false, 'development')).toBe(true);
+    expect(testSourceCheckRuns(true, 'preview')).toBe(true);
+    expect(testSourceCheckRuns(true, 'production')).toBe(true);
+    expect(testSourceCheckRuns(true, undefined)).toBe(true);
+    expect(testSourceCheckRuns(true, 'development')).toBe(false);
+  });
+
+  it('D92: passes when only the two gates import it and Metro swaps both for empty twins', () => {
+    expect(testSourceProblems(good, twin)).toEqual([]);
+  });
+
+  it('D92: fails when another app file imports the test payment source', () => {
+    const leak = {
+      path: 'src/features/me/MeScreen.tsx',
+      text: "import { fakeSupportSource } from '../support/fakeSupportSource';",
+    };
+    expect(testSourceProblems([...good, leak], twin)).toEqual([
+      expect.stringContaining('src/features/me/MeScreen.tsx imports the test payment source'),
+    ]);
+  });
+
+  it('D92: fails when a gate is bundled as is on preview or production', () => {
+    const problems = testSourceProblems(good, (path, channel) =>
+      channel === 'preview' ? path : twin(path),
+    );
+    expect(problems).toHaveLength(2);
+    expect(problems[0]).toContain('preview');
+  });
+
+  it('D92: fails when an empty twin still reaches the test source, or the marker is gone', () => {
+    const bad = good.map((f) =>
+      f.path === twin(TEST_SOURCE_GATES[0])
+        ? {
+            ...f,
+            text: "export { fakeSupportSource as testSupportSource } from './fakeSupportSource';",
+          }
+        : f.path === TEST_SOURCE_FILE
+          ? { ...f, text: '' }
+          : f,
+    );
+    const problems = testSourceProblems(bad, twin);
+    expect(problems.some((p) => p.includes('lost its marker'))).toBe(true);
+    expect(problems.filter((p) => p.includes('must not import'))).toHaveLength(2);
   });
 });

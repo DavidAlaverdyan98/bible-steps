@@ -144,6 +144,30 @@ describe('support screen (D92)', () => {
     expect(props.onReload).toHaveBeenCalled();
   });
 
+  it('D92: payments not available here: a clear message, no amounts and no buy button', async () => {
+    await open({ offers: { state: 'unavailable' } });
+    expect(screen.getByText('Support isn’t available on this phone right now.')).toBeTruthy();
+    expect(screen.queryByRole('radio', { name: '$3' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Support with/ })).toBeNull();
+  });
+
+  it('D92: a store that sells only gifts says monthly isn’t available, never an empty price', async () => {
+    const { once } = fakeOffers('usd');
+    await open({ offers: { state: 'ready', monthly: [], once } });
+    expect(screen.getByText('Support isn’t available on this phone right now.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Support with/ })).toBeNull();
+    await fireEvent.press(radio('Once'));
+    expect(screen.getByRole('button', { name: 'Give $30 once' })).toBeTruthy();
+  });
+
+  it('D92: when the usual amount isn’t sold, the first one the store sells is chosen', async () => {
+    const monthly = fakeOffers('usd').monthly.filter((o) => o.amount !== 3);
+    const props = await open({ offers: { state: 'ready', monthly, once: [] } });
+    expect(checked('$1')).toBe(true);
+    await fireEvent.press(screen.getByRole('button', { name: 'Support with $1 a month' }));
+    expect(props.onBuy).toHaveBeenCalledWith(expect.objectContaining({ amount: 1 }));
+  });
+
   it('D92: terms, privacy policy and Restore purchases are there', async () => {
     const props = await open();
     await fireEvent.press(screen.getByRole('link', { name: 'Terms of use' }));
