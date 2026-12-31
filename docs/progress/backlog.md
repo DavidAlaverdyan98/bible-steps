@@ -78,7 +78,7 @@ mark an item `[x]` with its commit hash once fixed.
   local gateway logged no phone request at all, and the local function accepts `{ username, avatarId }`
   (checked). The Step 2/3 schema is strict with no `username`/`avatarId`, which gives exactly that error.
   Until Step 4's functions and migrations reach the cloud, S18, Friends and challenges fail there.
-  *Fix:* when David is ready, `npx supabase db push --remote` then `npx supabase functions deploy` against
+  *Fix:* when David is ready, `npx supabase db push --remote --dry-run`, `npx supabase db push --remote`, then `npx supabase functions deploy` against
   `bible-steps-dev` (David runs them, non-negotiable 10). The server now names unknown fields and
   `start:local` refuses to start next to another Metro, so this shows up plainly next time.
   *(Dec 18, 2026)* **Done Dec 18, 2026:** David deployed every Step 4 migration and function to
@@ -214,7 +214,7 @@ mark an item `[x]` with its commit hash once fixed.
   `lampChoice.byUser` in case the same person signs in again. Only an ID and a lamp name stay, and
   only on this phone. Fix, if David prefers: call `stores.lamps.getState().forget(userId)` there too.
 
-- [ ] **"Support Bible Steps" on Me does nothing yet** (Dec 22, 2026, My lamps). In development
+- [x] **"Support Bible Steps" on Me does nothing yet** — done: the Support card opens the support screen (D92). (Dec 22, 2026, My lamps). In development
   builds with the support flag on, `src/app/(tabs)/me.tsx:20` shows the row with an empty action
   until Task 4b-2 builds the support screen. Fix: in 4b-2, point it at that screen.
 
@@ -384,8 +384,25 @@ mark an item `[x]` with its commit hash once fixed.
   status 404 (from `404.html`). Both usually work (Apple fetches through its CDN; browsers show the
   page), but check with Apple's and Google's validators after O10. *Fix if needed:* host the
   site on Cloudflare Pages or Netlify, which allow headers and rewrites. *(Task 4.4, Dec 15, 2026)*
+- [ ] **The payment sheet could wait forever** (`src/features/support/payments.ts`, `buy`) — the
+  button stays busy until the store sends a purchase or an error. expo-iap sends one for every
+  outcome we know of, but if a store ever sends neither, the screen waits until it is closed.
+  *Fix:* after a few minutes without an answer, stop waiting and show "try again"; a late purchase
+  is still checked by the listener. Check on real phones first. *(Support Step 4, Dec 24, 2026)*
+- [ ] **A cancelled plan in this store shows "Change" instead of "Resume"** (`src/domain/supportOffers.ts`,
+  `monthlyAction`) — buying the same amount again after cancelling isn't offered as "resume".
+  Google and Apple both let people resume in their own subscription page. *Fix:* a "resume" label
+  that opens Manage, once tested with license and sandbox testers. *(Support Step 4, Dec 24, 2026)*
+- [ ] **Screenshots of the support screens** (night, day, small phone, 200% text) — not made: the
+  screens open only on a phone with a store, not on web. *Fix:* take them on David's phone with the
+  fake store. *(Support Steps 2–4, Dec 24, 2026)*
 - [ ] **The D4 streak timing test fails on a busy PC** (`src/domain/streak.test.ts`, "D4: replaying
   2,000 days takes under 5 ms") — in `npm run verify` it measured 10.6 ms three times in a row while
   other apps used the CPU; alone it passes, and the next full run passed. *Fix:* run it in its own
   Jest project with one worker, or measure CPU time instead of wall time; keep the 5 ms limit.
   *(Support phone-test fixes, Dec 24, 2026)*
+- [ ] **The Support card stays hidden after starting offline** (`src/features/support/SupportPaymentsBoot.tsx`)
+  — prices are asked for once at start; if the phone was offline, Me shows no Support card until
+  the app starts again (the support screen itself has "Try again"). *Fix:* ask again when the app
+  returns to the foreground (AppState) while the prices are `offline`, at most once a minute.
+  *(Support first release, Dec 31, 2026)*

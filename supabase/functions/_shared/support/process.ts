@@ -55,7 +55,7 @@ export async function applyPurchase(
   const decision = decideLamp({
     status: row.status,
     isTest: p.isTest,
-    testsCount: await db.testsCount(tx),
+    testsCount: await db.testsCount(tx, ownerId),
     period: paidPeriod(p, saved?.paidUntil ?? null),
     lastLampEnd: lamps.lastEnd,
     collected: lamps.collected,
@@ -80,7 +80,7 @@ export async function otherStoresSupporting(
   store: SupportStore,
   now: string,
 ): Promise<SupportStore[]> {
-  const testsCount = await db.testsCount(tx);
+  const testsCount = await db.testsCount(tx, userId);
   const plans = await db.monthlyPlans(tx, userId);
   const stores = plans
     .filter((p) => p.store !== store && !p.replaced && countsAsSupport(p, now, testsCount))

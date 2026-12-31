@@ -7,6 +7,7 @@ import {
   FAKE_OUTCOMES,
   FAKE_RESTORE,
   FAKE_SUPPORT_STATES,
+  TEST_SOURCE_MARKER,
   useFakeSupport,
 } from '@/features/support/fakeSupportSource';
 import { useSupportEnabled, useSupportFlagOverride } from '@/features/support/useSupport';
@@ -74,17 +75,19 @@ function Choice<T extends string>({
 }
 
 /**
- * D92, development builds only: turn support and this phone's store on for this run, and pick the
- * test data and what the fake store answers next.
+ * D92, development builds only (Metro bundles SupportDevPanel.empty.tsx elsewhere): support and
+ * this phone's store are on by default; turn either off for this run, choose the test payment
+ * source or the real store, and pick the test data and what the fake store answers next.
  */
 export function SupportDevPanel() {
   const { t } = useTranslation();
   const enabled = useSupportEnabled();
   const storeOverride = useSupportFlagOverride((s) => s.storeOverride);
   const fake = useFakeSupport();
+  const fakeStore = useSupportFlagOverride((s) => s.fakeStore);
   return (
     <Card>
-      <View style={styles.stack}>
+      <View style={styles.stack} testID={TEST_SOURCE_MARKER}>
         <Text variant="heading">{t('dev.support')}</Text>
         <ListItem
           title={t('dev.supportFlag')}
@@ -93,8 +96,15 @@ export function SupportDevPanel() {
         <ListItem
           title={t('dev.supportStore')}
           toggle={{
-            value: storeOverride ?? false,
+            value: storeOverride ?? true,
             onChange: (on) => useSupportFlagOverride.getState().setStore(on),
+          }}
+        />
+        <ListItem
+          title={t('dev.supportFakeStore')}
+          toggle={{
+            value: fakeStore,
+            onChange: (on) => useSupportFlagOverride.setState({ fakeStore: on }),
           }}
         />
         <Choice

@@ -81,7 +81,8 @@ describe('support routes (D92)', () => {
     useFakeSupport.setState({ ...FAKE_DEFAULTS });
   });
 
-  it('D92: with the flag off, My lamps does not open', async () => {
+  it('D92: with support turned off (development switch), My lamps does not open', async () => {
+    useSupportFlagOverride.setState({ override: false });
     await renderRouter(routes, { initialUrl: '/support/lamps' });
     expect(screen).toHavePathname('/me');
   });
@@ -124,7 +125,7 @@ describe('support screens (D92)', () => {
   });
 
   it.each(['/support', '/support/thanks?kind=monthly&lamp=pomegranate'])(
-    'D92: with the flag off, %s does not open, not even by a link',
+    'D92: with support turned off, %s does not open, not even by a link',
     async (url) => {
       useSupportFlagOverride.setState({ override: false, storeOverride: true });
       await renderRouter(routes, { initialUrl: url });

@@ -23,6 +23,7 @@ import {
 } from './backend';
 import type { Database } from './database.types';
 import { challengesApiOver, type ChallengesApi } from './challengesApi';
+import { supportApiOver, type SupportApi } from './supportApi';
 import { friendsApiOver, type FriendsApi } from './friendsApi';
 import { readSessionError } from './sessionErrors';
 
@@ -86,11 +87,12 @@ async function functionError(error: unknown): Promise<ApiError> {
 const REQUEST_TIMEOUT_MS = 30_000;
 
 /** The read-only lists the Friends screens use (D75, D77). */
-type FriendListFunction = 'get_friends' | 'get_friend_requests' | 'get_blocked_users';
+type FriendListFunction =
+  'get_friends' | 'get_friend_requests' | 'get_blocked_users' | 'get_support_status';
 
 export function supabaseBackend(
   config: SupabaseEnv,
-): Backend & { friends: FriendsApi; challenges: ChallengesApi } {
+): Backend & { friends: FriendsApi; challenges: ChallengesApi; support: SupportApi } {
   const supabase = client(config);
 
   async function call<T>(name: string, body: Record<string, unknown>, schema: z.ZodType<T>) {
@@ -142,6 +144,7 @@ export function supabaseBackend(
   return {
     friends: friendsApiOver(call, list),
     challenges: challengesApiOver(call),
+    support: supportApiOver(call, list),
     currentUser,
     async signIn({ provider, token, nonce }) {
       try {

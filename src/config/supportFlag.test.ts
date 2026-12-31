@@ -1,41 +1,41 @@
 import {
   SUPPORT_APPLE_ENABLED,
-  SUPPORT_ENABLED,
   SUPPORT_GOOGLE_ENABLED,
   supportEnabled,
   supportStoreEnabled,
 } from './supportFlag';
 
-describe('support flag (D92)', () => {
-  test('D92: support is off by default', () => {
-    expect(SUPPORT_ENABLED).toBe(false);
-    expect(supportEnabled(false, null)).toBe(false);
-    expect(supportEnabled(true, null)).toBe(false);
+describe('support settings (D92)', () => {
+  test('D92: support is on in every build; only a development build can turn it off', () => {
+    expect(supportEnabled(false, null)).toBe(true);
+    expect(supportEnabled(true, null)).toBe(true);
+    expect(supportEnabled(true, false)).toBe(false);
+    expect(supportEnabled(false, false)).toBe(true);
   });
 
-  test('D92: the dev override counts only in development builds', () => {
-    expect(supportEnabled(true, true)).toBe(true);
-    expect(supportEnabled(false, true)).toBe(false);
-    expect(supportEnabled(true, false, true)).toBe(false);
+  test('D92: both stores are on for the first release', () => {
+    expect(SUPPORT_GOOGLE_ENABLED).toBe(true);
+    expect(SUPPORT_APPLE_ENABLED).toBe(true);
   });
 
-  test('D92: both store switches are off by default', () => {
-    expect(SUPPORT_GOOGLE_ENABLED).toBe(false);
-    expect(SUPPORT_APPLE_ENABLED).toBe(false);
-    expect(supportStoreEnabled('google', false, null)).toBe(false);
-    expect(supportStoreEnabled('apple', true, null)).toBe(false);
-  });
-
-  test('D92: each store follows its own switch; no store means no support', () => {
+  test('D92: release builds follow each store its own setting; no store means no support', () => {
     const flags = { google: true, apple: false };
     expect(supportStoreEnabled('google', false, null, flags)).toBe(true);
     expect(supportStoreEnabled('apple', false, null, flags)).toBe(false);
     expect(supportStoreEnabled(null, true, true, flags)).toBe(false);
+    expect(supportStoreEnabled(null, false, null)).toBe(false);
   });
 
-  test('D92: the store override counts only in development builds', () => {
-    expect(supportStoreEnabled('apple', true, true)).toBe(true);
-    expect(supportStoreEnabled('apple', false, true)).toBe(false);
-    expect(supportStoreEnabled('google', true, false, { google: true, apple: true })).toBe(false);
+  test('D92: a release build ignores the dev switch', () => {
+    const off = { google: false, apple: false };
+    expect(supportStoreEnabled('apple', false, true, off)).toBe(false);
+    expect(supportStoreEnabled('google', false, false, { google: true, apple: true })).toBe(true);
+  });
+
+  test('D92: development builds are on by default; the dev switch can turn the store off', () => {
+    const off = { google: false, apple: false };
+    expect(supportStoreEnabled('google', true, null, off)).toBe(true);
+    expect(supportStoreEnabled('apple', true, false)).toBe(false);
+    expect(supportStoreEnabled('apple', true, true, off)).toBe(true);
   });
 });

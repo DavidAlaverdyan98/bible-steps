@@ -27,8 +27,10 @@ export type MyLampsScreenProps = {
   onChoose: (lamp: LampStyleId) => void;
   /** Saves "Show my badge to others" on the server; false if it couldn't (the switch goes back). */
   onBadgeVisible: (visible: boolean) => Promise<boolean>;
-  /** "Manage or cancel": the plan's store subscriptions page; false if it couldn't open. */
+  /** "Manage or cancel": the plan's page in the store it was bought in; false if it couldn't open. */
   onManage: () => Promise<boolean>;
+  /** The plan runs through the other store: its name (said instead of a link that can't work here). */
+  otherStoreName: string | null;
   onBack: () => void;
 };
 
@@ -47,6 +49,7 @@ export function MyLampsScreen({
   onChoose,
   onBadgeVisible,
   onManage,
+  otherStoreName,
   onBack,
 }: MyLampsScreenProps) {
   const { t } = useTranslation();
@@ -163,6 +166,11 @@ export function MyLampsScreen({
               align="center"
             >
               {t('support.manageFailed')}
+            </Text>
+          ) : null}
+          {otherStoreName ? (
+            <Text variant="caption" color="textMuted" align="center">
+              {t('support.manageOtherStore', { store: otherStoreName })}
             </Text>
           ) : null}
         </>

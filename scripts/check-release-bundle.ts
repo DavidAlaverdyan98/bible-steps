@@ -7,8 +7,8 @@ import { ROOT } from './content-files';
 
 // npm run check:release-bundle [-- preview|production|development]
 // D69, D81: builds the real JavaScript bundle the way a build would (expo export, Android) for each
-// channel and searches it for the test course, dev-only local test credentials and the dev-only
-// "Show all levels" switch (D95). Exit 1 if a
+// channel and searches it for the test course, dev-only local test credentials, the dev-only
+// "Show all levels" switch (D95) and the test payment source (D92). Exit 1 if a
 // preview or production bundle has any of them, or if the development bundle lacks them (then the
 // check itself is broken).
 
@@ -16,6 +16,8 @@ const TEST_COURSE_MARKERS = ['tst-1-01', 'tst-1-02'];
 const LOCAL_AUTH_MARKERS = ['local.test', 'bible-steps-local-dev-pass-1'];
 // D95: ALL_LEVELS_MARKER in src/features/dev/allLevels.tsx.
 const ALL_LEVELS_MARKERS = ['dev-show-all-levels'];
+// D92: TEST_SOURCE_MARKER in src/features/support/fakeSupportSource.ts (the test payment source).
+const TEST_SOURCE_MARKERS = ['dev-test-payment-source'];
 const channels =
   process.argv.slice(2).length > 0 ? process.argv.slice(2) : ['preview', 'production'];
 
@@ -55,6 +57,7 @@ for (const channel of channels) {
       ['test course', TEST_COURSE_MARKERS],
       ['local dev sign-in', LOCAL_AUTH_MARKERS],
       ['"Show all levels" switch', ALL_LEVELS_MARKERS],
+      ['test payment source', TEST_SOURCE_MARKERS],
     ] as const) {
       const found = markers.filter((m) => text.includes(m));
       const ok = channel === 'development' ? found.length === markers.length : found.length === 0;

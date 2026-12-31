@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { env } from '@/config/env';
+import { env, previewToolsShown } from '@/config/env';
 import { accountDeps, syncAccount } from '@/features/account/appAccount';
 import { AllLevelsSwitch } from '@/features/dev/allLevels';
 import { DevProgressPanel } from '@/features/dev/DevProgressPanel';
@@ -13,7 +13,8 @@ import { useAccount } from '@/state/account';
 import { Button } from '@/ui/Button';
 
 // D70: the speed readout also shows in --no-dev runs and preview builds; never in a store build.
-const showSpeed = env.contentChannel !== 'production';
+// D102: not in production or store-test builds.
+const showSpeed = previewToolsShown(env);
 
 /** Me → Settings (D87): everything Me used to list, plus the development tools. */
 export default function SettingsRoute() {

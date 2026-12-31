@@ -9,27 +9,68 @@ import { useAccount } from '@/state/account';
 import { useLampChoice } from '@/state/lampChoice';
 import { DEFAULT_LAMP_STYLE, LAMP_STYLES, type LampStyleId } from '@/ui/hero/lampStyles';
 
-import { fakeSupportSource } from './fakeSupportSource';
-import { NO_SUPPORT, type SupportInfo, type SupportSource } from './supportSource';
-
-/** D92: the support data the app uses. Step 4f replaces the fake with the real source here. */
-export const supportSource: SupportSource = fakeSupportSource;
+import { realSupportSource } from './appSupport';
+import { testSupportSource } from './devSupport';
+import { hasOffers, NO_SUPPORT, type SupportInfo, type SupportSource } from './supportSource';
 
 /**
- * Development builds: the dev gallery's overrides of the support flag and of this phone's store
- * switch, for this run only.
+ * Development builds: the dev gallery's switches for support, this phone's store and the test
+ * payment source, for this run only. Release builds ignore them.
  */
 export const useSupportFlagOverride = create<{
   override: boolean | null;
   storeOverride: boolean | null;
+  /** Development builds use the test payment source unless this is turned off. */
+  fakeStore: boolean;
   set: (on: boolean | null) => void;
   setStore: (on: boolean | null) => void;
 }>()((set) => ({
   override: null,
   storeOverride: null,
+  fakeStore: true,
   set: (override) => set({ override }),
   setStore: (storeOverride) => set({ storeOverride }),
 }));
+
+/**
+ * D92: preview and production builds have no test payment source (Metro leaves it out), so they
+ * always use the real store. Development builds use the test source unless it is turned off.
+ */
+export function usesFakeStore(): boolean {
+  return testSupportSource !== null && __DEV__ && useSupportFlagOverride.getState().fakeStore;
+}
+
+/** A React hook: whether the test payment source is in use. */
+export function useFakeStore(): boolean {
+  return useSupportFlagOverride((s) => testSupportSource !== null && __DEV__ && s.fakeStore);
+}
+
+const test: SupportSource = testSupportSource ?? realSupportSource;
+const pick = (): SupportSource => (usesFakeStore() ? test : realSupportSource);
+
+/**
+ * D92: the support data the app uses: the real store and server, or (development builds) the test
+ * source. Both sources' hooks always run, so switching in the dev gallery keeps the hook order.
+ */
+export const supportSource: SupportSource = {
+  useInfo: () => {
+    const fake = useFakeStore();
+    const a = test.useInfo();
+    const b = realSupportSource.useInfo();
+    return fake ? a : b;
+  },
+  useOffers: () => {
+    const fake = useFakeStore();
+    const a = test.useOffers();
+    const b = realSupportSource.useOffers();
+    return fake ? a : b;
+  },
+  setBadgeVisible: (visible) => pick().setBadgeVisible(visible),
+  reloadOffers: () => pick().reloadOffers(),
+  buy: (offer) => pick().buy(offer),
+  restore: () => pick().restore(),
+  manage: (store) => pick().manage(store),
+};
 
 export function useSupportEnabled(): boolean {
   const override = useSupportFlagOverride((s) => s.override);
@@ -42,8 +83,8 @@ export function phoneStore(): SupportStore | null {
 }
 
 /**
- * D92: whether the support screens (support, confirm, thank-you) exist: the flag on, this
- * phone's store switched on, and someone signed in. Otherwise every route to them leads back.
+ * D92: whether the support screens (support, confirm, thank-you) exist: support on, this phone's
+ * store setting on, and someone signed in. Otherwise every route to them leads back.
  */
 export function useSupportScreensOpen(): boolean {
   const enabled = useSupportEnabled();
@@ -52,12 +93,23 @@ export function useSupportScreensOpen(): boolean {
   return enabled && userId !== null && supportStoreEnabled(phoneStore(), __DEV__, storeOverride);
 }
 
+/**
+ * D92: whether the Support card on Me shows: the support screens exist and this phone's store
+ * returned a price for at least one amount. No products, no store connection or no payment module:
+ * no card.
+ */
+export function useSupportOffered(): boolean {
+  const open = useSupportScreensOpen();
+  const offers = supportSource.useOffers();
+  return open && hasOffers(offers);
+}
+
 /** The signed-in user's account ID, or null when signed out or still asked for consent. */
 function useSignedInUserId(): string | null {
   return useAccount((s) => (s.consent === 'none' ? s.userId : null));
 }
 
-/** Support info for the signed-in user. With the flag off or signed out: not a supporter. */
+/** Support info for the signed-in user. With support off (dev switch) or signed out: not a supporter. */
 export function useSupportInfo(): SupportInfo {
   const enabled = useSupportEnabled();
   const userId = useSignedInUserId();

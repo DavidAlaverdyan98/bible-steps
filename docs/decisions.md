@@ -838,14 +838,14 @@ with ease-out, down in 120 ms, instantly with reduced motion. Input never waits 
   In the foreground the app plays the reminder once. Turning Sound effects off reschedules
   reminders silently. On Android use separate audible and silent channels.
 
-**D92 — Optional support (changes one v1 non-goal)** · `CONFIRMED` (Dec 22, 2026, David)
+**D92 — Optional support (changes one v1 non-goal)** · `CONFIRMED` (Dec 22, 2026, David; flag removed Dec 31, 2026, see "First release")
 People may support Bible Steps monthly or once, through Google Play billing, and Apple in-app
 purchase later. All lessons and learning features stay free. Monthly supporters get a badge and a
 new lamp style each month, the same at every amount. One-time gifts get only a thank-you. The badge
 is hidden from others unless the supporter turns it on, and nobody else ever sees an amount.
 Collected lamps are kept after cancelling. The app says 'support', never 'donation' or 'charity'.
-It is built behind a flag that is off by default, and real payments come after launch. Ads, a
-shop, coins and paid lessons stay ruled out.
+It was built behind a flag; since Dec 31, 2026 it is a normal part of the app, shown per store
+("First release" below). Ads, a shop, coins and paid lessons stay ruled out.
 - Built so far: the lamp styles (`src/ui/hero/lampStyles.ts`, colours in `lampStyleColors`,
   patterns in `src/ui/hero/patterns.tsx`; `<Hero lampStyle>`, default `original`) and
   `<SupporterBadge />` (on `/dev/lamps`, and with the flag on next to an active supporter's name
@@ -853,8 +853,8 @@ shop, coins and paid lessons stay ruled out.
 - Each style also has `accent` (thought dots, wave lines) and `zzz` colours: decorative, at least
   2.4:1 on both the day and the night background, as visible as the original lamp's own. The
   inline badge (18 px) grows with the phone's text size, up to 200%.
-- The flag is `SUPPORT_ENABLED` in `src/config/supportFlag.ts` (off); development builds can turn
-  it on for one run from the dev gallery. Screens read support data only through `SupportSource`
+- (Until Dec 31, 2026 a flag, `SUPPORT_ENABLED`, kept support off; "First release" removed it.)
+  Screens read support data only through `SupportSource`
   (`src/features/support/supportSource.ts`), a fake for now with four states: not a supporter,
   supporter, cancelled but still in the paid period (counts as active: badge, plan, "Manage or
   cancel", and the end date in place of the next lamp), and ended (no badge, plan, badge switch or
@@ -867,8 +867,8 @@ shop, coins and paid lessons stay ruled out.
   that way." and a full-width "Support" button with a heart, in the collar gold
   (`supportAction`, its 3D edge `supportActionEdge`, dark text `onSupportAction`). The whole
   card opens Support. Only someone who isn't, or no longer is, a supporter sees it; an active or
-  cancelled-but-paid supporter keeps the badge and My lamps instead. With the support flag or this
-  phone's store switch off, or signed out, nothing shows. No pop-ups, red dots or repeating motion,
+  cancelled-but-paid supporter keeps the badge and My lamps instead. With this phone's store
+  setting off, no products or payments here (First release), or signed out, nothing shows. No pop-ups, red dots or repeating motion,
   and never in a lesson.
 - The chosen lamp is saved on the phone per account (Dec 22, 2026, David): another account on the
   same phone doesn't get it, it is forgotten when the account is deleted, and a saved lamp the
@@ -878,7 +878,7 @@ shop, coins and paid lessons stay ruled out.
   expo-iap, installed in Step 4f on its own branch with the version bump (D90). Google plan changes
   use "Charge at the next billing date"; Apple subscription levels are ordered by price (highest
   first). Each store has its own app switch (`SUPPORT_GOOGLE_ENABLED`, `SUPPORT_APPLE_ENABLED`),
-  added with the support screen, both off. The database stores product and plan IDs only, never
+  added with the support screen; both on since the first release. The database stores product and plan IDs only, never
   prices.
 - Database (Dec 24, 2026, David; `supabase/migrations/20261224120000_support_purchases.sql`):
   - A paid period gives a lamp only if it starts on or after the end of the last period that gave
@@ -928,14 +928,78 @@ shop, coins and paid lessons stay ruled out.
   while the person is an active supporter AND the setting is on; otherwise false, with nothing
   saying a badge is hidden. Nobody else can read the amount, plan, dates or purchases, and no
   client can make itself a supporter. The badge shows next to the name in the friends list, friend
-  profiles and challenges (with the support flag on); people always see their own on Me. When
+  profiles and challenges; people always see their own on Me. When
   support ends the badge goes for everyone and the setting is kept. Older apps ignore the new
   field; the new app reads a missing field as false, and an older server refusing the setting
   puts the switch back. This adds the `supporter` field to R35.
+- Real payments (Dec 24, 2026, David; expo-iap 6.8.0, app version 1.2.0, `src/features/support/`):
+  prices are the store's own text; nothing is typed in the code. The thank-you, badge and lamp
+  appear only when verify-support answers that it saved a paid, running purchase (status active,
+  cancelled-but-paid or grace period). The app finishes a purchase in the store (iOS finish,
+  Google acknowledge or consume) only after that; if the app closes, goes offline or the server
+  fails, the purchase stays open and is checked again at the next start and after signing in
+  (also on a new phone). Pending payments give nothing and aren't sent until the store says they
+  are paid. Another account's purchase is refused and left open. On Google another monthly amount
+  replaces the running plan with replacement mode `without-proration` (the plan changes at once,
+  paid-until stays, the new amount is charged from the next payment; for base plans of one
+  subscription Google allows only this or `charge-full-price`);
+  on Apple the subscription group does it. "Manage or cancel" opens the store the plan was bought
+  in (the store's web page from a phone of the other kind). Before deleting the account, a plan
+  that will renew gets a warning and a link to cancel; deleting still works. Development builds
+  use the test payment source unless "Use test data" is turned off in the dev gallery; release
+  builds always use the real one (First release).
 - Plan change text (Dec 24, 2026, David; `planChange` in `src/domain/supportOffers.ts`): Google: the
   new amount starts at the next payment. Apple: a higher amount starts now, with a refund for the
   unused part of the current month; a lower amount starts at the next renewal. The screen note
   and the thank-you both say this.
+- First release (Dec 31, 2026, David; `src/config/supportFlag.ts`, `src/features/support/`):
+  - Support is a normal part of the app: no flag. The one setting per store is
+    `SUPPORT_GOOGLE_ENABLED` (Android) and `SUPPORT_APPLE_ENABLED` (iPhone), both on; turning one
+    off hides the Support card and screens on that store's phones from the next build or update,
+    so one store can start before the other. Badges, My lamps and collected lamps don't depend on
+    it (they come from the server and exist only after a real purchase).
+  - Development builds: support and this phone's store are on by default, with the test payment
+    source; the dev gallery can turn support, the store or the test source off for one run.
+  - Preview and production builds: real store payments only. The test payment source is imported
+    only by `src/features/support/devSupport.ts` and `src/features/dev/SupportDevPanel.tsx`;
+    Metro bundles their empty twins on every channel but development
+    (`scripts/metro-dev-content.js`, as D69). `npm run check:release` fails if another app file
+    imports it or a twin reaches it (the EAS hook runs this part for preview builds too), and
+    `npm run check:release-bundle` searches the real bundles for its marker.
+  - The Support card shows only when this phone's store returned a price for at least one amount.
+    No products, no store connection, no payment module or prices still loading: no card. An
+    offer with an empty price is dropped. If the support screen opens anyway, it says "Support
+    isn't available on this phone right now." in place of the amounts (also for a kind the store
+    doesn't sell, e.g. gifts only), and a usual amount the store doesn't sell falls back to the
+    first one it does.
+  - expo-iap is loaded on first use, never at app start (`src/features/support/loadStore.ts`, as
+    D95 does for Google sign-in), and only when the build has its native module `ExpoIap`. Expo
+    Go and development builds made before app version 1.2.0 open normally, with real payments
+    hidden and a warning in the log.
+  - All three support functions deploy with `--no-verify-jwt` (`verify_jwt: false`):
+    verify-support checks the user's Supabase token itself (`getClaims`, as the other
+    functions), and the two notify functions get no Supabase token at all (Google sends its own
+    OIDC token, Apple a signed body), so the gateway's check would refuse them.
+- Review accounts (Dec 31, 2026, David; migration `20261231120000_support_review_accounts.sql`):
+  Apple's and Google's reviewers use a test account David gives them. For an account on the private
+  list `admin.support_review_accounts`, a test purchase (Apple sandbox, Google license tester)
+  counts like a real one, also on production: the next lamp, the badge and the plan. Everyone
+  else: no change (test purchases count only where `count_test_purchases` is on, never on
+  production).
+  - The list and its function `admin.support_counts_test_purchases_for(user)` are in the private
+    admin schema (D80): no API role can use the schema, read the table or call the function, so the
+    app can't read the list or see that it exists. Only David changes it, in the SQL editor; no Edge
+    Function writes to it.
+  - It only changes which test purchases count. Whether a purchase is a test is what Google or Apple
+    said when the server checked it with them; a purchase the store didn't confirm is never saved,
+    for anyone (as before).
+  - Each entry has an end date (`active_until`, at most a year after it was added) and stops
+    counting after it: the account's test lamps and plan no longer show. A new end date makes it
+    count again.
+  - The purchases stay marked as tests (`is_test`), so nothing that counts support money or real
+    supporters includes them; no price is ever stored.
+  - Deleting the account removes its entry (R28). The label names the entry ("apple-review"),
+    never an email or a name (R26).
 
 **D93 — A fair minimum lesson time, and a preview that never takes a day back (R30, D10, D11, D71)** · `CONFIRMED` (Dec 25, 2026, David)
 Beta testers' real lessons were marked `too_fast` (6 exercises in 59 s and 81 s, 7 in 64 s): the
@@ -1079,6 +1143,30 @@ on a server older than D99) refused all of them. Now:
   again and again. An app closed mid-way loses nothing: what was judged is saved, the rest is sent
   again (D13 counts it once).
 - **48 hours (D12) stays:** a held result sent later is usually progress only (unlock, no minutes).
+
+**D102 — The store-test build: Play internal testing and TestFlight (D27, D69, D90, D92)** · `CONFIRMED` (Dec 31, 2026, David)
+Real store payments can only be tested in a build installed from the store, so there is a fourth
+EAS profile, `store-test` (eas.json): an `.aab` for Google Play internal testing and an iPhone
+build for TestFlight. It has real store payments, the dev server (EAS environment `preview`),
+preview content (drafts visible, D27), no test payment source (Metro's preview swaps, D69, D92) and
+no developer tools: the dev gallery and other `__DEV__` tools are off in any store build, and the
+speed panel and "Reset progress" are off too (`previewToolsShown` in `src/config/parseEnv.ts`,
+from `EXPO_PUBLIC_BUILD_PROFILE=store-test`). Its updates go to its own channel, `store-test`.
+The production profile stays as it was. A store-test build can't pass for the real app:
+- It has its own update channel, so production updates never reach it and its updates never reach
+  production phones.
+- `eas submit --profile store-test` sends Android builds only to Play's **internal** track; on iPhone
+  `eas submit` only uploads to TestFlight, and nothing reaches the App Store until someone picks a
+  build for an App Store version and submits it for review.
+- Me and Settings show "Test version · test server" (`TestBuildNote`), so the build is plainly a
+  test build to testers and to any store reviewer.
+- `npm run check:release` (in `npm run verify` through `releaseGate.test.ts`, and in every EAS
+  build hook) fails if eas.json lets them mix: store-test on the production channel, environment or
+  content, production with the store-test marker, or store-test submitting to another track. In
+  EAS it also fails a build that got another profile's values.
+- What code can't stop: a person pressing "Promote release" on the internal track in Play Console,
+  or choosing a store-test build for an App Store version. The rule: only builds from the
+  `production` profile are ever promoted or submitted for review.
 
 ## Open decisions for David
 

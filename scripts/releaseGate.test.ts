@@ -1,5 +1,18 @@
 import { fakeLesson, fakeRussianLessons, lessonPath } from '../src/content/fixtures';
-import { approvedSummary, gateRuns } from './releaseGate';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import {
+  approvedSummary,
+  buildProblems,
+  easConfigProblems,
+  gateRuns,
+  TEST_SOURCE_FILE,
+  TEST_SOURCE_GATES,
+  TEST_SOURCE_MARKER,
+  testSourceCheckRuns,
+  testSourceProblems,
+} from './releaseGate';
 
 describe('release gate (D99)', () => {
   it('D99: runs by hand always, and in EAS only for production builds', () => {
@@ -21,6 +34,142 @@ describe('release gate (D99)', () => {
     ];
     expect(approvedSummary(lessons.map((data) => ({ path: lessonPath(data), data })))).toEqual([
       'fake-course: hy 1, en 1, ru 0 approved',
+    ]);
+  });
+});
+
+describe('test payment source in release builds (D92)', () => {
+  const twin = (path: string) => path.replace(/\.(tsx?)$/, '.empty.$1');
+  const good = [
+    { path: TEST_SOURCE_FILE, text: `export const TEST_SOURCE_MARKER = '${TEST_SOURCE_MARKER}';` },
+    {
+      path: TEST_SOURCE_GATES[0],
+      text: "import { fakeSupportSource } from './fakeSupportSource';",
+    },
+    {
+      path: TEST_SOURCE_GATES[1],
+      text: "import { useFakeSupport } from '@/features/support/fakeSupportSource';",
+    },
+    { path: twin(TEST_SOURCE_GATES[0]), text: 'export const testSupportSource = null;' },
+    {
+      path: twin(TEST_SOURCE_GATES[1]),
+      text: 'export function SupportDevPanel() { return null; }',
+    },
+    {
+      path: 'src/features/support/payments.test.ts',
+      text: "import { fakeOffers } from './fakeSupportSource';",
+    },
+    {
+      path: 'src/features/support/useSupport.ts',
+      text: "import { testSupportSource } from './devSupport';",
+    },
+  ];
+
+  it('D92: runs by hand always, and in EAS for preview and production builds', () => {
+    expect(testSourceCheckRuns(false, 'development')).toBe(true);
+    expect(testSourceCheckRuns(true, 'preview')).toBe(true);
+    expect(testSourceCheckRuns(true, 'production')).toBe(true);
+    expect(testSourceCheckRuns(true, undefined)).toBe(true);
+    expect(testSourceCheckRuns(true, 'development')).toBe(false);
+  });
+
+  it('D92: passes when only the two gates import it and Metro swaps both for empty twins', () => {
+    expect(testSourceProblems(good, twin)).toEqual([]);
+  });
+
+  it('D92: fails when another app file imports the test payment source', () => {
+    const leak = {
+      path: 'src/features/me/MeScreen.tsx',
+      text: "import { fakeSupportSource } from '../support/fakeSupportSource';",
+    };
+    expect(testSourceProblems([...good, leak], twin)).toEqual([
+      expect.stringContaining('src/features/me/MeScreen.tsx imports the test payment source'),
+    ]);
+  });
+
+  it('D92: fails when a gate is bundled as is on preview or production', () => {
+    const problems = testSourceProblems(good, (path, channel) =>
+      channel === 'preview' ? path : twin(path),
+    );
+    expect(problems).toHaveLength(2);
+    expect(problems[0]).toContain('preview');
+  });
+
+  it('D92: fails when an empty twin still reaches the test source, or the marker is gone', () => {
+    const bad = good.map((f) =>
+      f.path === twin(TEST_SOURCE_GATES[0])
+        ? {
+            ...f,
+            text: "export { fakeSupportSource as testSupportSource } from './fakeSupportSource';",
+          }
+        : f.path === TEST_SOURCE_FILE
+          ? { ...f, text: '' }
+          : f,
+    );
+    const problems = testSourceProblems(bad, twin);
+    expect(problems.some((p) => p.includes('lost its marker'))).toBe(true);
+    expect(problems.filter((p) => p.includes('must not import'))).toHaveLength(2);
+  });
+});
+
+describe('store-test builds (D102)', () => {
+  const real: unknown = JSON.parse(readFileSync(join(__dirname, '..', 'eas.json'), 'utf8'));
+  const withBuild = (
+    name: string,
+    change: (p: Record<string, unknown>) => Record<string, unknown>,
+  ) => {
+    const eas = structuredClone(real) as { build: Record<string, Record<string, unknown>> };
+    eas.build[name] = change(eas.build[name] ?? {});
+    return eas;
+  };
+
+  it('D102: the real eas.json keeps store-test apart from production', () => {
+    expect(easConfigProblems(real)).toEqual([]);
+  });
+
+  it('D102: store-test on the production update channel or content fails', () => {
+    expect(
+      easConfigProblems(withBuild('store-test', (p) => ({ ...p, channel: 'production' }))),
+    ).toEqual(['store-test must use the update channel "store-test"']);
+    const prodContent = withBuild('store-test', (p) => ({
+      ...p,
+      env: { EXPO_PUBLIC_CONTENT_CHANNEL: 'production', EXPO_PUBLIC_BUILD_PROFILE: 'store-test' },
+    }));
+    expect(easConfigProblems(prodContent)).toEqual([
+      'store-test must set EXPO_PUBLIC_CONTENT_CHANNEL=preview',
+    ]);
+  });
+
+  it('D102: production stays strict: no store-test marker, production channel and content', () => {
+    const loose = withBuild('production', (p) => ({
+      ...p,
+      env: { EXPO_PUBLIC_CONTENT_CHANNEL: 'preview', EXPO_PUBLIC_BUILD_PROFILE: 'store-test' },
+    }));
+    expect(easConfigProblems(loose)).toEqual([
+      'production must set EXPO_PUBLIC_CONTENT_CHANNEL=production',
+      'production must not set EXPO_PUBLIC_BUILD_PROFILE',
+      'only the store-test profile may set EXPO_PUBLIC_BUILD_PROFILE=store-test (production does)',
+    ]);
+  });
+
+  it('D102: store-test submits only to Play internal testing', () => {
+    const eas = structuredClone(real) as { submit: Record<string, { android: { track: string } }> };
+    const submit = eas.submit['store-test'];
+    if (submit) submit.android.track = 'production';
+    expect(easConfigProblems(eas)).toEqual([
+      'store-test must submit to Google Play\'s "internal" track only',
+    ]);
+  });
+
+  it('D102: the EAS build hook refuses a build that got another profile’s values', () => {
+    expect(buildProblems('store-test', 'preview', 'store-test')).toEqual([]);
+    expect(buildProblems('production', 'production', undefined)).toEqual([]);
+    expect(buildProblems('store-test', 'production', undefined)).toHaveLength(2);
+    expect(buildProblems('production', 'production', 'store-test')).toEqual([
+      'the production build got EXPO_PUBLIC_BUILD_PROFILE=store-test',
+    ]);
+    expect(buildProblems('production', 'preview', undefined)).toEqual([
+      'a production build got the content channel "preview"',
     ]);
   });
 });

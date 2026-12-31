@@ -89,8 +89,8 @@ Key ideas:
 - No photos or free-form avatars; preset avatars only.
 - No AI-generated images of Christ, saints or sacred scenes.
 - No ads, and no payments for lessons or learning features: everything that teaches stays free.
-  Optional support (monthly or once, with supporter lamps and a badge) is the one exception, behind
-  a flag that is off by default (D92).
+  Optional support (monthly or once, with supporter lamps and a badge) is the one exception,
+  turned on per store (D92).
 - No hearts or lives, gems, coins, shop or leagues: nothing that punishes mistakes or ranks people (D38).
 - No custom backend or admin panel; Supabase and its dashboard cover v1.
 

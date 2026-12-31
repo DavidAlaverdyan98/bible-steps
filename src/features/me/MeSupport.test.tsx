@@ -63,9 +63,9 @@ describe('Me with optional support (D92)', () => {
   });
 
   it.each<FakeSupportState>(['none', 'active', 'cancelled', 'ended'])(
-    'D92: with the flag off, Me is unchanged (%s)',
+    'D92: with support turned off in a development build, Me is unchanged (%s)',
     async (state) => {
-      await me(state, null);
+      await me(state, false);
       expect(badge()).toBeNull();
       expect(lampsRow()).toBeNull();
       expect(supportCard()).toBeNull();
@@ -122,16 +122,26 @@ describe('Me with optional support (D92)', () => {
   });
 
   it.each([
-    [true, true, true],
+    [null, null, true],
     [true, false, false],
     [false, true, false],
   ])(
-    'D92: on the Me tab with the flag %s and this store %s, the card shows: %s',
+    'D92: on the Me tab with support %s and this store %s (null: default), the card shows: %s',
     async (flag, store, shows) => {
       useFakeSupport.setState({ state: 'none', badgeVisible: false });
       useSupportFlagOverride.setState({ override: flag, storeOverride: store });
       await render(<MeTab />);
       expect(supportCard() !== null).toBe(shows);
+    },
+  );
+
+  it.each(['unavailable', 'offline', 'loading'] as const)(
+    'D92: on the Me tab, no Support card while the store’s prices are %s',
+    async (offers) => {
+      useFakeSupport.setState({ state: 'none', badgeVisible: false, offers });
+      await render(<MeTab />);
+      expect(supportCard()).toBeNull();
+      useFakeSupport.setState({ offers: 'ready' });
     },
   );
 

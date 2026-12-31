@@ -20,7 +20,6 @@ const NUMBERING: Record<ContentLanguage, 'english' | 'synodal'> = {
 
 type Span = { book: PassageRef['book']; chapter: number; first: number; last: number };
 
-
 /** D99: one verse in Synodal numbering (Psalms mostly one lower, some books shifted). */
 export function synodalVerse(
   book: string,

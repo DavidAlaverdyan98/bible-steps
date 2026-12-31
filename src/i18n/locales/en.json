@@ -191,6 +191,7 @@
     "supportRestoreNothing": "Nothing",
     "supportRestoreOffline": "Offline",
     "supportRestoreFailed": "Failed",
+    "supportFakeStore": "Use test data instead of the store",
     "showAllLevels": "Show all levels",
     "showAllLevelsHint": "See every level of every course. Locked lessons open in test mode: finishing one saves nothing."
   },
@@ -277,6 +278,7 @@
     "friends": "Friends"
   },
   "me": {
+    "testBuild": "Test version · test server",
     "languageLine": "Choose the language you feel most comfortable with.",
     "goalLine": "A few minutes each day is a great start.",
     "remindersLine": "Choose when you’d like a gentle reminder.",
@@ -809,6 +811,10 @@
     "seeLamps": "See my lamps",
     "backToLearning": "Back to learning",
     "badgeSaveFailed": "Your badge setting couldn’t be saved. Please try again.",
+    "resultUnconfirmed": "Your payment went through, but we couldn’t confirm it yet. Bible Steps checks it again the next time it opens.",
+    "manageOtherStore": "You pay through {{store}}. Change or cancel it there.",
+    "deleteWarning": "Deleting your account doesn’t stop your monthly support: it keeps renewing in {{store}} until you cancel it there.",
+    "deleteWarningLink": "Cancel in {{store}}",
     "changeNoteUpgrade": "Your new amount starts today, and you get a refund from {{store}} for the unused part of this month. You never pay for two plans.",
     "changeNoteDowngrade": "Your new amount starts when your plan renews. You never pay for two plans.",
     "thanksPlanNextPayment": "Your new amount, {{price}} a month, starts at your next payment.",

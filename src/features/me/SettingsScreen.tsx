@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { LANGUAGE_INFO } from '@/domain/languages.ts';
-import { env } from '@/config/env';
+import { env, previewToolsShown } from '@/config/env';
 import { SUPPORT_EMAIL, supportMailto } from '@/config/support';
 import type { Lang } from '@/domain/types.ts';
 import { formatDateTime } from '@/i18n/format';
@@ -30,6 +30,7 @@ import { spacing } from '@/ui/tokens';
 
 import { ChallengePushSetting, type ChallengePushSettingProps } from '../push/ChallengePushSetting';
 import { ReminderSettings } from '../reminders/ReminderSettings';
+import { TestBuildNote } from './TestBuildNote';
 import { GoalSheet, LanguageSheet } from './SettingSheets';
 
 /**
@@ -91,7 +92,7 @@ export function SettingsScreen({
   const [syncing, setSyncing] = useState(false);
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
-  const canReset = env.contentChannel !== 'production';
+  const canReset = previewToolsShown(env);
   const version = Constants.expoConfig?.version ?? '?';
 
   const sendFeedback = (url: string) => {
@@ -117,6 +118,7 @@ export function SettingsScreen({
             {t('me.settings')}
           </Text>
         </View>
+        <TestBuildNote />
         <View>
           {onOpenProfile ? (
             <ListItem

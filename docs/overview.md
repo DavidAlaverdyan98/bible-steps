@@ -133,7 +133,7 @@ Agents write the code, David decides and runs everything that touches the cloud,
 
 **Cloud commands (dev server).**
 
-- Database changes: `npx supabase db push --remote` (always with `--remote`; without it the command goes to the local Docker database).
+- Database changes: `npx supabase db push --remote --dry-run`, read the list, then `npx supabase db push --remote` (always with `--remote`; without it the command goes to the local Docker database).
 - Server functions: `npx supabase functions deploy`.
 - Lessons: `npm run catalog:publish -- --target dev` and `npm run packs:upload -- --target dev` (targets are local, dev, prod).
 

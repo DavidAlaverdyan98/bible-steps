@@ -1,11 +1,12 @@
 import { Redirect, router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
 import { accountDeps } from '@/features/account/appAccount';
 import { saveBadgeVisible } from '@/features/support/badgeSetting';
-import { openManagePage } from '@/features/support/manageLink';
 import { MyLampsScreen } from '@/features/support/MyLampsScreen';
 import {
   chooseLamp,
+  phoneStore,
   supportSource,
   useHeroLamp,
   useSupportEnabled,
@@ -17,6 +18,9 @@ export default function MyLampsRoute() {
   const enabled = useSupportEnabled();
   const info = useSupportInfo();
   const inUse = useHeroLamp();
+  const { t } = useTranslation();
+  const planStore = info.plan?.store ?? null;
+  const here = phoneStore();
   if (!enabled) return <Redirect href="/me" />;
   return (
     <MyLampsScreen
@@ -28,7 +32,12 @@ export default function MyLampsRoute() {
         if (saved) supportSource.setBadgeVisible(visible);
         return saved;
       }}
-      onManage={() => (info.plan ? openManagePage(info.plan.store) : Promise.resolve(false))}
+      onManage={() => (planStore ? supportSource.manage(planStore) : Promise.resolve(false))}
+      otherStoreName={
+        planStore && planStore !== here
+          ? t(planStore === 'google' ? 'support.storeGoogle' : 'support.storeApple')
+          : null
+      }
       onBack={() => router.back()}
     />
   );

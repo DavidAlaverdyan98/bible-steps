@@ -470,6 +470,7 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 |---|---|---|---|
 | `development` | development builds with expo-dev-client (Step 2) | development | — |
 | `preview` | testers: Android APK, internal iOS or TestFlight | preview | `preview` |
+| `store-test` | Play internal testing (`.aab`) and TestFlight: real store payments, dev server, no developer tools (D102) | preview | `store-test` |
 | `production` | the stores; build numbers increase automatically | production | `production` |
 
 | Supabase project | Plan | Used for |

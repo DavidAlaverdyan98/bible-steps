@@ -237,6 +237,28 @@ Deno.test({ name: 'support: Google and Apple', sanitizeOps: false, sanitizeResou
         assertEquals(body.support.lamps, ['pomegranate']);
       });
 
+      if (s === 'google') {
+        await t.step('D92 google: a change without proration: the plan changes now, paid-until stays, no new lamp', async () => {
+          const u = await newUser();
+          const first = pid();
+          const paidUntil = at(30);
+          store.set(first, monthly(s, first, u.id, { start: at(-1), end: paidUntil, plan: '3' }));
+          await verified(u.token, s, first);
+          // WITHOUT_PRORATION: Google gives a new token linked to the old one, with the same expiry.
+          let previous = first;
+          for (const plan of ['10', '1'] as const) {
+            const next = pid();
+            store.set(next, monthly(s, next, u.id, { start: at(0), end: paidUntil, plan, replaces: previous }));
+            const body = await verified(u.token, s, next);
+            assertEquals(body.support.planId, `monthly-${plan}`, 'the new plan counts at once');
+            assertEquals(Date.parse(body.support.paidUntil ?? ''), Date.parse(paidUntil), 'paid-until stays');
+            assertEquals(body.support.lamps, ['pomegranate'], 'no new lamp');
+            previous = next;
+          }
+          assertEquals((await rows(u.id)).map((r) => r.status), ['replaced', 'replaced', 'active']);
+        });
+      }
+
       await t.step(`D92 ${s}: three upgrades in one day give one lamp`, async () => {
         const u = await newUser();
         let id = pid();
@@ -312,6 +334,39 @@ Deno.test({ name: 'support: Google and Apple', sanitizeOps: false, sanitizeResou
           assertEquals([dev.support.isSupporter, dev.support.lamps], [true, ['pomegranate']]);
         } finally {
           await sql`update admin.support_settings set count_test_purchases = false`;
+        }
+      });
+
+      await t.step(`D92 ${s}: a review account's test purchase counts on production; nobody else's`, async () => {
+        const reviewer = await newUser();
+        const other = await newUser();
+        await sql`insert into admin.support_review_accounts (user_id, label, active_until)
+                  values (${reviewer.id}, ${`${s}-review`}, now() + interval '30 days')`;
+        try {
+          const a = pid();
+          store.set(a, monthly(s, a, reviewer.id, { start: at(0), end: at(31), isTest: true }));
+          const review = await verified(reviewer.token, s, a);
+          assertEquals([review.support.isSupporter, review.support.lamps], [true, ['pomegranate']]);
+          const b = pid();
+          store.set(b, monthly(s, b, other.id, { start: at(0), end: at(31), isTest: true }));
+          const ordinary = await verified(other.token, s, b);
+          assertEquals([ordinary.support.isSupporter, ordinary.support.lamps], [false, []]);
+        } finally {
+          await sql`delete from admin.support_review_accounts where user_id = ${reviewer.id}`;
+        }
+      });
+
+      await t.step(`D92 ${s}: after its end date a review account's test purchase gives nothing`, async () => {
+        const reviewer = await newUser();
+        await sql`insert into admin.support_review_accounts (user_id, label, added_at, active_until)
+                  values (${reviewer.id}, ${`${s}-review`}, now() - interval '40 days', now() - interval '1 day')`;
+        try {
+          const id = pid();
+          store.set(id, monthly(s, id, reviewer.id, { start: at(0), end: at(31), isTest: true }));
+          const ended = await verified(reviewer.token, s, id);
+          assertEquals([ended.support.isSupporter, ended.support.lamps], [false, []]);
+        } finally {
+          await sql`delete from admin.support_review_accounts where user_id = ${reviewer.id}`;
         }
       });
 
