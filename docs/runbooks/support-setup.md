@@ -146,8 +146,9 @@ track: Play Console lets you create products only after a build that uses Play B
 ### 3.2 Upload a build that contains billing
 
 After expo-iap is installed (section 1), build and upload to **Internal testing**
-(`npx eas-cli@latest build -p android --profile preview`, then upload the `.aab` in Play Console).
-Products can be created only after this.
+(`npx eas-cli@latest build -p android --profile production`, then
+`npx eas-cli@latest submit -p android --latest` or upload the `.aab` in Play Console). The preview
+profile makes an `.apk`, which Play doesn't accept. Products can be created only after this.
 
 ### 3.3 The subscription "supporter" with 8 base plans
 
