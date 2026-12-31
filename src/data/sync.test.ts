@@ -16,6 +16,7 @@ import {
   createSyncEngine,
   MAX_RETRY_MS,
   MIN_RETRY_MS,
+  problemOf,
   SYNC_TIMEOUT_MS,
   type SyncDeps,
 } from './sync';
@@ -47,7 +48,7 @@ function manualTimers() {
   };
 }
 
-async function setup(opts: { consent?: boolean } = {}) {
+async function setup(opts: { consent?: boolean; isOnline?: () => Promise<boolean> } = {}) {
   const stores = {
     account: createAccountStore(memoryKeyValue()),
     progress: createProgressStore(memoryKeyValue()),
@@ -65,6 +66,7 @@ async function setup(opts: { consent?: boolean } = {}) {
     appVersion: '1.0.0',
     random: () => 0.5,
     timers: clock.timers,
+    ...(opts.isOnline ? { isOnline: opts.isOnline } : {}),
   };
   const engine = createSyncEngine(deps);
   const finish = (id: string, more: Partial<Parameters<typeof fakeResult>[0]> = {}) =>
@@ -169,6 +171,52 @@ describe('sync engine', () => {
     fake.control.failures.push({ kind: 'server', status: 400 });
     await engine.syncNow();
     expect([clock.due(), stores.server.getState().status]).toEqual([[], 'idle']);
+  });
+
+  it('D100: a refused sync keeps the result waiting and says it was refused', async () => {
+    const { stores, fake, engine, finish, syncOf } = await setup();
+    finish('a');
+    fake.control.failures.push({ kind: 'server', status: 400, code: 'invalid_request' });
+    await engine.syncNow();
+    expect(stores.server.getState().problem).toBe('refused');
+    expect(syncOf('a')).toBe('pending');
+    // The next sync that works sends it and clears the problem.
+    await engine.syncNow();
+    expect([syncOf('a'), stores.server.getState().problem]).toEqual(['accepted', null]);
+  });
+
+  it('D100: no answer is offline only when the phone has no network', async () => {
+    const online = await setup({ isOnline: async () => true });
+    online.finish('a');
+    online.fake.control.failures.push({ kind: 'offline' });
+    await online.engine.syncNow();
+    expect(online.stores.server.getState()).toMatchObject({
+      status: 'waiting',
+      problem: 'unreachable',
+    });
+
+    const offline = await setup({ isOnline: async () => false });
+    offline.finish('a');
+    offline.fake.control.failures.push({ kind: 'offline' });
+    await offline.engine.syncNow();
+    expect(offline.stores.server.getState().problem).toBe('offline');
+  });
+
+  it('D100: each kind of failure has its reason', async () => {
+    const online = async () => true;
+    const failing = async () => {
+      throw new Error('no network state');
+    };
+    expect(await problemOf({ kind: 'offline' })).toBe('offline');
+    expect(await problemOf({ kind: 'offline' }, online)).toBe('unreachable');
+    expect(await problemOf({ kind: 'offline' }, failing)).toBe('offline');
+    expect(await problemOf({ kind: 'server', status: 503 })).toBe('server');
+    expect(await problemOf({ kind: 'server', status: 429 })).toBe('server');
+    expect(await problemOf({ kind: 'server' })).toBe('server');
+    expect(await problemOf({ kind: 'server', status: 400 })).toBe('refused');
+    expect(await problemOf({ kind: 'server', status: 403 })).toBe('refused');
+    expect(await problemOf({ kind: 'invalid_reply' })).toBe('refused');
+    expect(await problemOf({ kind: 'unauthorized' })).toBe('signed_out');
   });
 
   it('D13: the same result sent twice counts once', async () => {

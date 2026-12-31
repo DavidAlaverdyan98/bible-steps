@@ -344,9 +344,9 @@ days it may keep a streak the server then corrects. Finished lessons are the ser
 list plus those on the phone. Synced results older than 60 days are pruned on the phone; unsent ones
 never are.
 
-**D61 — Saving, said quietly** · `CONFIRMED` (Dec 9, 2026)
+**D61 — Saving, said quietly** · `CHANGED` (Dec 31, 2026, by D100; originally Dec 9, 2026)
 Signed in, Complete says "Saving…" while a sync runs, "Saved" once the server judged the result, and
-"Will save when you're online" otherwise; without an account it says nothing. A `rejected` result is
+"Will save when you're online" otherwise (D100: only when the phone has no network); without an account it says nothing. A `rejected` result is
 removed from progress (D11) with a small note (lesson ID, date, flags; the last 20). Only Me → Sync
 status mentions it ("1 lesson couldn't be saved"); Home and Complete say nothing. Sign-out clears the
 notes.
@@ -1037,6 +1037,18 @@ The app speaks Armenian, English and Russian. How it works:
   `ru.json` (with `_few` and `_many` plural forms), Russian push texts if they add any, `ru` in any
   new language enum, and Russian lessons with the same IDs. `npm run verify` (types, strings,
   content schema) names what is missing; `npm run check:release` names missing Russian lessons.
+
+**D100 — Complete says why a result isn't saved yet (changes D61)** · `CONFIRMED` (Dec 31, 2026, David)
+"Will save when you're online" appeared on Wi-Fi: D61 showed it after any sync that didn't save the
+result, whatever the reason. Now the note says what is true. While a sync runs, or before the first
+one: "Saving…". Judged by the server: "Saved". The last sync failed and the phone really has no
+network (expo-network): "Will save when you're online". It has a network but the server didn't
+answer, or answered with a passing error (5xx, 429): "Saved on this phone. Trying again soon" (the
+backoff retries). The server refused the call (a 4xx, an unreadable reply) or the session is gone:
+"Saved on this phone". In every case the result stays on the phone, waiting, and is sent by the next
+sync that works; none is dropped. The reason is kept in memory only, and in development the sync
+logs it (kind, HTTP status and error code, never any data). Without an account Complete still says
+nothing (D61).
 
 ## Open decisions for David
 

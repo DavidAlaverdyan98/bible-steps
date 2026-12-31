@@ -29,6 +29,8 @@ const SAVE_TEXT = {
   saved: 'lesson.saved',
   saving: 'lesson.saving',
   later: 'lesson.saveLater',
+  retry: 'lesson.saveRetry',
+  onPhone: 'lesson.saveOnPhone',
 } as const;
 
 export type LessonCompleteProps = {

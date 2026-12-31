@@ -14,7 +14,7 @@ const moment = { mood: 'happy', line: null, confetti: false } as const;
 describe('Complete', () => {
   beforeEach(() => {
     useAccount.setState({ ...SIGNED_OUT });
-    useServer.setState({ status: 'idle' });
+    useServer.setState({ status: 'idle', problem: null });
     useProgress.setState({ results: [result], rejected: [] });
   });
   afterEach(() => useAccount.setState({ ...SIGNED_OUT }));
@@ -67,12 +67,22 @@ describe('Complete', () => {
     expect(screen.getByText('Saved')).toBeOnTheScreen();
   });
 
-  it("D61: offline it says it will save when you're online", async () => {
-    useAccount.getState().signedIn('user-1', null, 'none');
-    useServer.setState({ status: 'waiting' });
-    await render(<LessonComplete result={result} moment={moment} onContinue={jest.fn()} />);
-    expect(screen.getByText("Will save when you're online")).toBeOnTheScreen();
-  });
+  it.each([
+    ['offline', 'waiting', "Will save when you're online"],
+    ['unreachable', 'waiting', 'Saved on this phone. Trying again soon'],
+    ['server', 'waiting', 'Saved on this phone. Trying again soon'],
+    ['refused', 'idle', 'Saved on this phone'],
+    ['signed_out', 'idle', 'Saved on this phone'],
+  ] as const)(
+    'D61, D100: when the last sync failed (%s) it says why, truly',
+    async (problem, status, text) => {
+      useAccount.getState().signedIn('user-1', null, 'none');
+      useServer.setState({ status, problem });
+      await render(<LessonComplete result={result} moment={moment} onContinue={jest.fn()} />);
+      expect(screen.getByText(text)).toBeOnTheScreen();
+      if (problem !== 'offline') expect(screen.queryByText(/when you're online/)).toBeNull();
+    },
+  );
 
   describe('R30, D71: a lesson finished too quickly', () => {
     /** 6 exercises: the limit is 30 seconds. */

@@ -6,7 +6,7 @@ import { appleAvailable, googleAvailable, nativeIdToken, nativeSignOut } from '@
 import { supabaseBackend } from '@/api/supabaseBackend';
 import { env } from '@/config/env';
 import { createSyncEngine } from '@/data/sync';
-import { appSyncSources } from '@/data/syncSources';
+import { appSyncSources, isOnline } from '@/data/syncSources';
 import { followSyncTriggers } from '@/data/syncTriggers';
 import { useChallenges } from '@/features/challenges/challengesFlow';
 import { deviceTimeZone, now, today } from '@/lib/clock';
@@ -63,6 +63,8 @@ export function accountDeps(): AccountDeps | null {
         // than a local leave/join/create so a stale sync never brings back a left challenge.
         challengesRevision: () => useChallenges.getState().revision,
         onChallenges: (list, rev) => useChallenges.getState().loaded(list, rev),
+        // D100: a sync that got no answer tells "no network" from "server out of reach".
+        isOnline,
       }),
       now,
       today,

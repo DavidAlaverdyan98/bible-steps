@@ -6,6 +6,14 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **One result the server refuses blocks every result behind it** (`src/data/sync.ts:117`, `pass`;
+  `supabase/functions/sync/handler.ts:28`). The sync request is checked as a whole, so a field the
+  server doesn't accept (a server older than D99 refuses `lang: 'ru'`) makes it answer 400 for the
+  whole batch: every waiting result, Armenian and English too, stays on the phone until the server is
+  updated. Nothing is lost, and Complete now says "Saved on this phone" (D100). *Fix:* judge an
+  unreadable result on its own (as D52 does for times) and reject only that one, or send results the
+  server can't read last. *(Lesson-complete and save-message fixes, Dec 31, 2026)*
+
 - [x] **A Status note with a `|` gains a backslash on every Armenian report** (fixed in d16f498) (`scripts/strings.ts:212`,
   `earlierStatuses`). The status cell is read without unescaping, then escaped again, so
   `a \\| b` grows each time `npm run strings:report` runs. The Russian report had the same bug and

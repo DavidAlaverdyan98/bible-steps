@@ -17,6 +17,13 @@ import { ReviewQueueSchema, ServerStateSchema, type ServerState } from './schema
 /** What the sync engine is doing now; not saved. 'waiting': it failed and will try again. */
 export type SyncStatus = 'idle' | 'syncing' | 'waiting';
 
+/**
+ * D100: why the last sync didn't finish. `offline`: the phone has no network; `unreachable`: it has
+ * one, but the server didn't answer; `server`: a passing server error; `refused`: the server
+ * refused the call; `signed_out`: the session is gone. Not saved.
+ */
+export type SyncProblem = 'offline' | 'unreachable' | 'server' | 'refused' | 'signed_out';
+
 export type ServerData = {
   snapshot: ServerState | null;
   lastSyncAt: string | null;
@@ -26,11 +33,14 @@ export type ServerData = {
 
 export type Server = ServerData & {
   status: SyncStatus;
+  /** D100: null after a sync that worked, and before the first one. */
+  problem: SyncProblem | null;
   /** Saves the official state of a successful sync and when it arrived. */
   saveSnapshot: (snapshot: ServerState, at: string) => void;
   /** Applies the review part of a sync reply (D64). */
   saveReview: (delta: ReviewDelta) => void;
-  setStatus: (status: SyncStatus) => void;
+  /** Leave `problem` out to keep the last one (a new sync starting). */
+  setStatus: (status: SyncStatus, problem?: SyncProblem | null) => void;
   /** Sign-out: the next account starts without this one's numbers. */
   resetAll: () => void;
 };
@@ -91,10 +101,12 @@ export function createServerStore(kv: KeyValue) {
       (set, get) => ({
         ...EMPTY,
         status: 'idle',
+        problem: null,
         saveSnapshot: (snapshot, at) => set({ snapshot, lastSyncAt: at }),
         saveReview: (delta) => set({ review: mergeReview(get().review, delta) }),
-        setStatus: (status) => set({ status }),
-        resetAll: () => set({ ...EMPTY, status: 'idle' }),
+        setStatus: (status, problem) =>
+          set(problem === undefined ? { status } : { status, problem }),
+        resetAll: () => set({ ...EMPTY, status: 'idle', problem: null }),
       }),
       {
         name: 'server',

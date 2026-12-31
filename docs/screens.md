@@ -202,7 +202,7 @@ top-right corner; the title centred under the hero, at heading size so it stays 
 line centred under it, never repeating the minutes; one row with the ring on the left and, centred
 on its right, "+4 minutes" over the streak; the sync note on its own small centred line; then the
 reflection and "Continue", which stays pinned while the rest scrolls. A lesson finished too quickly
-(D71) shows its note in place of the hero's line and no "+ minutes". From Step 2, a quiet sync note ("Saved" or "Will save when you're online"). "Continue" →
+(D71) shows its note in place of the hero's line and no "+ minutes". From Step 2, a quiet sync note ("Saving…", "Saved", or why it isn't saved yet, D100). "Continue" →
 Home, or → S11 after the very first lesson if not signed in.
 
 **S16 Level and course complete (Step 3, D67).** After the last lesson of a level: "Level 1
