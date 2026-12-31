@@ -1180,6 +1180,18 @@ The production profile stays as it was. A store-test build can't pass for the re
   or choosing a store-test build for an App Store version. The rule: only builds from the
   `production` profile are ever promoted or submitted for review.
 
+**D103 — A store build needs real settings (R27, D44, D99, D102)** · `CONFIRMED` (Dec 31, 2026, David; audit issue 9)
+D44 lets a build run with a setting missing (the feature just turns off). A store build may not:
+`npm run check:release` (the EAS build hook for the `production` and `store-test` profiles)
+fails when any of `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
+`EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`, `EXPO_PUBLIC_PRIVACY_URL`
+or `EXPO_PUBLIC_TERMS_URL` is missing, holds a `.example` placeholder, or would turn a feature
+off (any D44 warning); the Supabase URL must be a cloud `https://` address; a set
+`EXPO_PUBLIC_FEEDBACK_URL` may not be a placeholder. The shipped constants `SUPPORT_EMAIL` and
+`INVITE_DOMAIN` may not be `.example` either; that part also runs by hand. By hand the settings
+are checked only with `npm run check:release -- --settings`, since this PC's shell has no EAS
+variables. Problems name the setting, never its value (`scripts/releaseSettings.ts`).
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then

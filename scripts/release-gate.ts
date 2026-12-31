@@ -13,13 +13,23 @@ import {
   testSourceProblems,
   type ReleaseChannel,
 } from './releaseGate';
+import {
+  constantProblems,
+  rawEnvFrom,
+  settingsCheckRuns,
+  settingsProblems,
+} from './releaseSettings';
+import { INVITE_DOMAIN } from '../src/config/inviteDomain';
+import { SUPPORT_EMAIL } from '../src/config/support';
 
 // npm run check:release — D99: a production build or update fails if an approved lesson or an app
 // text is missing in any app language. D92: no build but a development one may contain the test
 // payment source. EAS runs it after installing packages (eas-build-post-install with --eas-hook):
 // the language checks for production builds, the test-source check for preview and production.
 // D102: always checks that eas.json keeps store-test builds apart from production, and in EAS that
-// the build being made got the values of its own profile.
+// the build being made got the values of its own profile. Audit issue 9: a store build
+// (production or store-test) fails on a missing or placeholder setting; by hand the shipped
+// constants are always checked, the EXPO_PUBLIC_ settings only with `-- --settings`.
 
 // metro-dev-content.js is the CommonJS file metro.config.js uses: the same swaps a build makes.
 const { guardTestCourse } = createRequire(__filename)('./metro-dev-content') as {
@@ -79,8 +89,28 @@ function profileCheck(): boolean {
   return problems.length === 0;
 }
 
-const guardsOk =
-  (testSourceCheckRuns(fromEasHook, channel) ? testSourceCheck() : true) && profileCheck();
+/** Audit issue 9: no store build with a missing or placeholder setting. Names only, no values. */
+function settingsCheck(): boolean {
+  const profile = process.env.EAS_BUILD_PROFILE;
+  const checkEnv = settingsCheckRuns(fromEasHook, profile, process.argv.includes('--settings'));
+  const storeBuild = checkEnv || !fromEasHook;
+  if (!storeBuild) return true;
+  const problems = [
+    ...constantProblems({ SUPPORT_EMAIL, INVITE_DOMAIN }),
+    ...(checkEnv ? settingsProblems(rawEnvFrom(process.env)) : []),
+  ];
+  for (const p of problems) process.stdout.write(`  ${p}\n`);
+  const what = checkEnv ? 'Store settings and constants' : 'Store constants';
+  process.stdout.write(
+    `${what} real, no placeholders: ${problems.length === 0 ? 'PASS' : 'FAIL'}\n`,
+  );
+  return problems.length === 0;
+}
+
+const testSourceOk = testSourceCheckRuns(fromEasHook, channel) ? testSourceCheck() : true;
+const profileOk = profileCheck();
+const settingsOk = settingsCheck();
+const guardsOk = testSourceOk && profileOk && settingsOk;
 
 if (!gateRuns(fromEasHook, channel)) {
   process.stdout.write(
