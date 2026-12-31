@@ -7,6 +7,7 @@ import {
   cleanUp,
   deps,
   lessonId,
+  minutesBefore,
   newUser,
   NOW,
   ok,
@@ -27,9 +28,16 @@ const hoursAfter = (iso: string, h: number) =>
 
 async function rows(userId: string) {
   return await sql<
-    { status: string; flags: string[]; is_repeat: boolean; started_at: Date; received_at: Date }[]
+    {
+      status: string;
+      flags: string[];
+      is_repeat: boolean;
+      started_at: Date;
+      finished_at: Date;
+      received_at: Date;
+    }[]
   >`
-    select status, flags, is_repeat, started_at, received_at from public.lesson_results
+    select status, flags, is_repeat, started_at, finished_at, received_at from public.lesson_results
      where user_id = ${userId} order by finished_at`;
 }
 
@@ -176,14 +184,99 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
       },
     );
 
-    await t.step('D10: a finish time in the future is rejected with future_clock', async () => {
+    await t.step(
+      'D10: a phone 10 minutes fast: accepted at the server time; sent again, the same answer',
+      async () => {
+        const u = await newUser();
+        const fast = result(1, { minutesAgo: -10 });
+        const res = await ok(await sync(u.token, body([fast])));
+        assertEquals(
+          res.verdicts.map((v) => [v.status, v.flags, v.localDate, v.minutes]),
+          [['accepted', ['future_clock'], '2027-01-20', 4]],
+        );
+        const [stored] = await rows(u.id);
+        assertEquals(stored?.finished_at.toISOString(), NOW);
+        assertEquals(stored?.started_at.toISOString(), minutesBefore(NOW, 5));
+        assertEquals(stored?.flags, ['future_clock']);
+        // Sent again (a lost reply): the first verdict, counted once (D13).
+        const again = await ok(await sync(u.token, body([fast, fast]), hoursAfter(NOW, 1)));
+        assertEquals(again.verdicts, res.verdicts);
+        assertEquals(again.state.todayMinutes, 4);
+        assertEquals((await rows(u.id)).length, 1);
+      },
+    );
+
+    await t.step('D10: a phone a day fast: the lesson counts today, not tomorrow', async () => {
       const u = await newUser();
-      const res = await ok(await sync(u.token, body([result(1, { minutesAgo: -10 })])));
+      const res = await ok(await sync(u.token, body([result(1, { minutesAgo: -24 * 60 })])));
       assertEquals(
-        res.verdicts.map((v) => [v.status, v.flags]),
-        [['rejected', ['future_clock']]],
+        res.verdicts.map((v) => [v.status, v.localDate, v.minutes]),
+        [['accepted', '2027-01-20', 4]],
       );
+      assertEquals(res.state.streak.current, 1);
     });
+
+    await t.step(
+      'D10: a slow clock keeps its times: 10 minutes or a day slow is accepted',
+      async () => {
+        const u = await newUser();
+        const res = await ok(
+          await sync(
+            u.token,
+            body([result(1, { minutesAgo: 24 * 60 + 10 }), result(2, { minutesAgo: 20 })]),
+          ),
+        );
+        assertEquals(
+          res.verdicts.map((v) => [v.status, v.flags, v.localDate]),
+          [
+            ['accepted', [], '2027-01-19'],
+            ['accepted', [], '2027-01-20'],
+          ],
+        );
+      },
+    );
+
+    await t.step(
+      'D10, D13: two offline lessons from a fast phone both count, once each',
+      async () => {
+        const u = await newUser();
+        const first = result(1, { minutesAgo: -25 });
+        const second = result(2, { minutesAgo: -30 });
+        const res = await ok(await sync(u.token, body([first, second])));
+        assertEquals(
+          res.verdicts.map((v) => [v.status, v.minutes]),
+          [
+            ['accepted', 4],
+            ['accepted', 4],
+          ],
+        );
+        assertEquals(res.state.todayMinutes, 8);
+        const again = await ok(await sync(u.token, body([second, first])));
+        assertEquals(again.state.todayMinutes, 8);
+        assertEquals((await rows(u.id)).length, 2);
+      },
+    );
+
+    await t.step(
+      'D10: at 23:55 with a clock 10 minutes fast, the lesson counts for today',
+      async () => {
+        const u = await newUser();
+        // 19:55 UTC is 23:55 in Yerevan; the phone already says 00:05 the next day.
+        const late = '2027-01-20T19:55:00.000Z';
+        const res = await ok(
+          await sync(u.token, body([result(1, { now: late, minutesAgo: -10 })]), late),
+        );
+        assertEquals(
+          res.verdicts.map((v) => [v.status, v.localDate]),
+          [['accepted', '2027-01-20']],
+        );
+        assertEquals(res.state.today, '2027-01-20');
+        assertEquals(
+          res.state.days.map((d) => [d.date, d.minutes]),
+          [['2027-01-20', 4]],
+        );
+      },
+    );
 
     await t.step(
       'R31, D12, D45: older than 48 hours is progress only, late, and late is not stored',
@@ -231,20 +324,20 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
     });
 
     await t.step(
-      'D52, D54: an unreadable time is rejected on its own and stored at its arrival time',
+      'D52, D54, D10: an unreadable time is progress only, stored at its arrival time',
       async () => {
         const u = await newUser();
         const res = await ok(
-          await sync(u.token, body([{ ...result(2), startedAt: 'garbled' }, result(1)])),
+          await sync(u.token, body([{ ...result(1), startedAt: 'garbled' }, result(2)])),
         );
         assertEquals(
           res.verdicts.map((v) => [v.status, v.flags]),
           [
-            ['rejected', ['invalid_time']],
+            ['progress_only', ['invalid_time']],
             ['accepted', []],
           ],
         );
-        const stored = (await rows(u.id)).find((r) => r.status === 'rejected');
+        const stored = (await rows(u.id)).find((r) => r.status === 'progress_only');
         assertEquals(stored?.started_at.toISOString(), NOW);
         assertEquals(stored?.received_at.toISOString(), NOW);
       },
@@ -330,28 +423,26 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
     });
 
     await t.step(
-      'D52: times the database cannot store are rejected one by one, not a 500',
+      'D52, D10: times the database cannot store are judged one by one, not a 500',
       async () => {
         const u = await newUser();
         const res = await ok(
           await sync(
             u.token,
             body([
-              { ...result(2), startedAt: '0000-01-01T00:00:00Z' },
-              { ...result(3), finishedAt: '0001-01-01T00:10:00Z' },
-              result(1),
+              { ...result(1), startedAt: '0000-01-01T00:00:00Z' },
+              { ...result(2), finishedAt: '0001-01-01T00:10:00Z' },
             ]),
           ),
         );
         assertEquals(
           res.verdicts.map((v) => [v.status, v.flags]),
           [
-            ['rejected', ['invalid_time']],
-            ['rejected', ['invalid_time']],
-            ['accepted', []],
+            ['progress_only', ['invalid_time']],
+            ['progress_only', ['invalid_time']],
           ],
         );
-        assertEquals((await rows(u.id)).length, 3);
+        assertEquals((await rows(u.id)).length, 2);
       },
     );
 

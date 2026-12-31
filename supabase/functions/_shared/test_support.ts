@@ -82,7 +82,7 @@ export async function cleanUp(): Promise<void> {
   await sql.end();
 }
 
-const minutesBefore = (iso: string, minutes: number) =>
+export const minutesBefore = (iso: string, minutes: number) =>
   new Date(Date.parse(iso) - minutes * 60_000).toISOString();
 
 /** A lesson result finished `minutesAgo` before `now`, after `seconds` of work. */
