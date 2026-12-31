@@ -145,10 +145,12 @@ track: Play Console lets you create products only after a build that uses Play B
 
 ### 3.2 Upload a build that contains billing
 
-After expo-iap is installed (section 1), build and upload to **Internal testing**
-(`npx eas-cli@latest build -p android --profile production`, then
-`npx eas-cli@latest submit -p android --latest` or upload the `.aab` in Play Console). The preview
-profile makes an `.apk`, which Play doesn't accept. Products can be created only after this.
+After expo-iap is installed (section 1), build the store-test profile and upload it to **Internal
+testing** (D102):
+`npx eas-cli@latest build -p android --profile store-test`, then
+`npx eas-cli@latest submit -p android --profile store-test --latest`. The preview profile makes an
+`.apk`, which Play doesn't accept. Products can be created only after this. Never promote a
+store-test release to another track: only `production` builds go to everyone.
 
 ### 3.3 The subscription "supporter" with 8 base plans
 
@@ -338,6 +340,20 @@ The app has one setting per store in `src/config/supportFlag.ts`: `SUPPORT_GOOGL
 to start with the other store; it reaches phones with the next build or `eas update`. Even when on,
 the Support card shows only once the store returns prices for our products, so a store with no
 products yet shows nothing.
+
+### Database migrations (David runs these, before the functions)
+
+Always both lines, in this order, with `--remote` (with the Supabase CLI 3.x, `db push` without
+it goes to the local Docker database). Link the right project first
+(`npx supabase link --project-ref <ref>`), read the dry run's list, and only then push:
+
+```
+npx supabase db push --remote --dry-run
+npx supabase db push --remote
+```
+
+The dry run lists the migrations it would apply and changes nothing. Do the dev project first,
+then production.
 
 ### Deploying the support functions (David runs these)
 

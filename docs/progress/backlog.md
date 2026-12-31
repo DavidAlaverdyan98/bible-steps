@@ -78,7 +78,7 @@ mark an item `[x]` with its commit hash once fixed.
   local gateway logged no phone request at all, and the local function accepts `{ username, avatarId }`
   (checked). The Step 2/3 schema is strict with no `username`/`avatarId`, which gives exactly that error.
   Until Step 4's functions and migrations reach the cloud, S18, Friends and challenges fail there.
-  *Fix:* when David is ready, `npx supabase db push --remote` then `npx supabase functions deploy` against
+  *Fix:* when David is ready, `npx supabase db push --remote --dry-run`, `npx supabase db push --remote`, then `npx supabase functions deploy` against
   `bible-steps-dev` (David runs them, non-negotiable 10). The server now names unknown fields and
   `start:local` refuses to start next to another Metro, so this shows up plainly next time.
   *(Dec 18, 2026)* **Done Dec 18, 2026:** David deployed every Step 4 migration and function to

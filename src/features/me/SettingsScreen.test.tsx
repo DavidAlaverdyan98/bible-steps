@@ -50,7 +50,9 @@ describe('Settings (D87)', () => {
     expect(useSettings.getState().uiLanguage).toBe('ru');
     // Every text changes at once, and nothing learned is lost.
     expect(i18n.language).toBe('ru');
-    expect(await screen.findByRole('button', { name: /^Язык приложения, Русский/ })).toBeOnTheScreen();
+    expect(
+      await screen.findByRole('button', { name: /^Язык приложения, Русский/ }),
+    ).toBeOnTheScreen();
     expect(useProgress.getState().results).toBe(results);
     stop();
     await i18n.changeLanguage('en');

@@ -6,6 +6,8 @@ import { join, relative, resolve } from 'node:path';
 import { readJsonFiles, jsonPaths, ROOT } from './content-files';
 import {
   approvedSummary,
+  buildProblems,
+  easConfigProblems,
   gateRuns,
   testSourceCheckRuns,
   testSourceProblems,
@@ -16,6 +18,8 @@ import {
 // text is missing in any app language. D92: no build but a development one may contain the test
 // payment source. EAS runs it after installing packages (eas-build-post-install with --eas-hook):
 // the language checks for production builds, the test-source check for preview and production.
+// D102: always checks that eas.json keeps store-test builds apart from production, and in EAS that
+// the build being made got the values of its own profile.
 
 // metro-dev-content.js is the CommonJS file metro.config.js uses: the same swaps a build makes.
 const { guardTestCourse } = createRequire(__filename)('./metro-dev-content') as {
@@ -59,13 +63,30 @@ function testSourceCheck(): boolean {
   return problems.length === 0;
 }
 
-const testSourceOk = testSourceCheckRuns(fromEasHook, channel) ? testSourceCheck() : true;
+/** D102: store-test builds stay apart from production. */
+function profileCheck(): boolean {
+  const eas: unknown = JSON.parse(readFileSync(join(ROOT, 'eas.json'), 'utf8'));
+  const problems = [
+    ...easConfigProblems(eas),
+    ...(fromEasHook
+      ? buildProblems(process.env.EAS_BUILD_PROFILE, channel, process.env.EXPO_PUBLIC_BUILD_PROFILE)
+      : []),
+  ];
+  for (const p of problems) process.stdout.write(`  ${p}\n`);
+  process.stdout.write(
+    `Store-test builds kept apart from production: ${problems.length === 0 ? 'PASS' : 'FAIL'}\n`,
+  );
+  return problems.length === 0;
+}
+
+const guardsOk =
+  (testSourceCheckRuns(fromEasHook, channel) ? testSourceCheck() : true) && profileCheck();
 
 if (!gateRuns(fromEasHook, channel)) {
   process.stdout.write(
     `Release gate: language checks skipped for the ${String(channel)} channel\n`,
   );
-  process.exit(testSourceOk ? 0 : 1);
+  process.exit(guardsOk ? 0 : 1);
 }
 
 const run = (script: string) =>
@@ -80,6 +101,6 @@ const strings = run('scripts/check-strings.ts');
 for (const line of approvedSummary(readJsonFiles(jsonPaths('content/courses')).files)) {
   process.stdout.write(`${line}\n`);
 }
-const ok = content === 0 && strings === 0 && testSourceOk;
+const ok = content === 0 && strings === 0 && guardsOk;
 process.stdout.write(`Release gate (production): ${ok ? 'PASS' : 'FAIL'}\n`);
 process.exit(ok ? 0 : 1);

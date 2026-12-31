@@ -7,6 +7,13 @@ import { err, ok, type Result } from '@/lib/result';
 export const CONTENT_CHANNELS = ['development', 'preview', 'production'] as const;
 export type ContentChannel = (typeof CONTENT_CHANNELS)[number];
 
+/**
+ * The EAS profiles that set EXPO_PUBLIC_BUILD_PROFILE. Only `store-test` changes the app: a store
+ * build (Play internal testing, TestFlight) with real store payments, the dev server and preview
+ * content, but no developer tools, marked as a test version on screen (D102).
+ */
+export const STORE_TEST_PROFILE = 'store-test';
+
 /** The Supabase project the app talks to. Both values are public (the publishable key). */
 export type SupabaseEnv = { url: string; publishableKey: string };
 
@@ -19,6 +26,8 @@ export type Env = {
   googleIosClientId: string | undefined;
   privacyUrl: string | undefined;
   termsUrl: string | undefined;
+  /** D102: a store-test build (EXPO_PUBLIC_BUILD_PROFILE=store-test). */
+  storeTest: boolean;
 };
 
 /** The raw values, as Expo puts them into the bundle. Unset and empty mean the same thing. */
@@ -31,6 +40,7 @@ export type RawEnv = {
   EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?: string | undefined;
   EXPO_PUBLIC_PRIVACY_URL?: string | undefined;
   EXPO_PUBLIC_TERMS_URL?: string | undefined;
+  EXPO_PUBLIC_BUILD_PROFILE?: string | undefined;
 };
 
 const blankToUndefined = (value: unknown) => (value === '' ? undefined : value);
@@ -55,6 +65,7 @@ const schema = z.object({
   EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID: optional,
   EXPO_PUBLIC_PRIVACY_URL: optional,
   EXPO_PUBLIC_TERMS_URL: optional,
+  EXPO_PUBLIC_BUILD_PROFILE: optional,
 });
 
 const httpsUrl = z.url({ protocol: /^https$/ });
@@ -72,6 +83,15 @@ function isSecretKey(key: string): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * D102: whether the preview-only tools (speed panel, "Reset progress") show. Preview and
+ * development channels show them; production and store-test builds never do. The dev gallery and
+ * the other development-only tools follow __DEV__ instead.
+ */
+export function previewToolsShown(env: Pick<Env, 'contentChannel' | 'storeTest'>): boolean {
+  return env.contentChannel !== 'production' && !env.storeTest;
 }
 
 /** The checked configuration, plus problems that don't stop the app (D44). */
@@ -144,6 +164,7 @@ export function parseEnv(raw: RawEnv): Result<ParsedEnv> {
         'the privacy link is hidden',
       ),
       termsUrl: link('EXPO_PUBLIC_TERMS_URL', d.EXPO_PUBLIC_TERMS_URL, 'the terms link is hidden'),
+      storeTest: d.EXPO_PUBLIC_BUILD_PROFILE === STORE_TEST_PROFILE,
     },
     warnings,
   });

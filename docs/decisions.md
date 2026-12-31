@@ -1094,6 +1094,30 @@ sync that works; none is dropped. The reason is kept in memory only, and in deve
 logs it (kind, HTTP status and error code, never any data). Without an account Complete still says
 nothing (D61).
 
+**D102 — The store-test build: Play internal testing and TestFlight (D27, D69, D90, D92)** · `CONFIRMED` (Dec 31, 2026, David)
+Real store payments can only be tested in a build installed from the store, so there is a fourth
+EAS profile, `store-test` (eas.json): an `.aab` for Google Play internal testing and an iPhone
+build for TestFlight. It has real store payments, the dev server (EAS environment `preview`),
+preview content (drafts visible, D27), no test payment source (Metro's preview swaps, D69, D92) and
+no developer tools: the dev gallery and other `__DEV__` tools are off in any store build, and the
+speed panel and "Reset progress" are off too (`previewToolsShown` in `src/config/parseEnv.ts`,
+from `EXPO_PUBLIC_BUILD_PROFILE=store-test`). Its updates go to its own channel, `store-test`.
+The production profile stays as it was. A store-test build can't pass for the real app:
+- It has its own update channel, so production updates never reach it and its updates never reach
+  production phones.
+- `eas submit --profile store-test` sends Android builds only to Play's **internal** track; on iPhone
+  `eas submit` only uploads to TestFlight, and nothing reaches the App Store until someone picks a
+  build for an App Store version and submits it for review.
+- Me and Settings show "Test version · test server" (`TestBuildNote`), so the build is plainly a
+  test build to testers and to any store reviewer.
+- `npm run check:release` (in `npm run verify` through `releaseGate.test.ts`, and in every EAS
+  build hook) fails if eas.json lets them mix: store-test on the production channel, environment or
+  content, production with the store-test marker, or store-test submitting to another track. In
+  EAS it also fails a build that got another profile's values.
+- What code can't stop: a person pressing "Promote release" on the internal track in Play Console,
+  or choosing a store-test build for an App Store version. The rule: only builds from the
+  `production` profile are ever promoted or submitted for review.
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then

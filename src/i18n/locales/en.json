@@ -278,6 +278,7 @@
     "friends": "Friends"
   },
   "me": {
+    "testBuild": "Test version · test server",
     "languageLine": "Choose the language you feel most comfortable with.",
     "goalLine": "A few minutes each day is a great start.",
     "remindersLine": "Choose when you’d like a gentle reminder.",

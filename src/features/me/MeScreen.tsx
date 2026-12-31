@@ -26,6 +26,7 @@ import { GoalSheet, LanguageSheet, ReminderSheet } from './SettingSheets';
 import { StatTiles } from './StatTiles';
 import { StreakWeekCard } from './StreakWeekCard';
 import { SupportCard } from './SupportCard';
+import { TestBuildNote } from './TestBuildNote';
 
 type Open = 'goal' | 'reminders' | 'language' | null;
 
@@ -85,6 +86,7 @@ export function MeScreen({
           </Text>
           <IconButton icon="settings-outline" label={t('me.settings')} onPress={onOpenSettings} />
         </View>
+        <TestBuildNote />
         <ProfileRow
           username={username}
           avatarId={avatarId ?? null}
