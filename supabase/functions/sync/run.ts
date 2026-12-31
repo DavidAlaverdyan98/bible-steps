@@ -5,6 +5,7 @@ import {
   flagsForReview,
   judgeBatch,
   readableTime,
+  serverTimes,
   type Flag,
   type ResultToJudge,
 } from '../_shared/domain/serverChecks.ts';
@@ -98,7 +99,7 @@ export async function runSync(
   // 3. Judge the new ones, oldest first (D48), against the server's own facts.
   const catalog = await store.readCatalog(tx);
   const completed = await store.readCompleted(tx, userId);
-  // Only times the database can store (D52); an unreadable one is judged invalid_time anyway.
+  // Only times the database can store (D52); an unreadable one becomes the server's time.
   const finishTimes = fresh.flatMap((r) => readableTime(r.finishedAt) ?? []);
   const since = new Date(Math.min(Date.parse(now), ...finishTimes) - MS_PER_HOUR).toISOString();
   const toJudge: ResultToJudge[] = fresh.map((r) => ({
@@ -130,15 +131,16 @@ export async function runSync(
   for (const { clientResultId, verdict } of judged.value) {
     const p = payloadById.get(clientResultId);
     if (!p) continue;
-    const unreadable = verdict.flags.includes('invalid_time');
+    // D10, D54: stored with the times it was judged by: a fast clock's times moved back to the
+    // server's, an unreadable time as the time it arrived. A resend returns this verdict (D13).
+    const times = serverTimes(p, now);
     await store.insertResult(tx, userId, {
       clientResultId,
       kind: p.kind,
       lessonId: p.lessonId,
       courseId: p.courseId,
-      // D54: an unreadable time is stored as the time it arrived.
-      startedAt: unreadable ? now : new Date(p.startedAt).toISOString(),
-      finishedAt: unreadable ? now : new Date(p.finishedAt).toISOString(),
+      startedAt: times.startedAt,
+      finishedAt: times.finishedAt,
       receivedAt: now,
       localDate: verdict.localDate,
       minutes: verdict.minutes,

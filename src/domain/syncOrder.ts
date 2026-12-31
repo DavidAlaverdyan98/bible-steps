@@ -139,3 +139,19 @@ export function lessonToRedo<T extends Sendable>(
 export function markHeld<T extends Sendable>(result: T, now: string, appVersion: string): T {
   return { ...result, held: { appVersion, lastTry: now, tries: (result.held?.tries ?? 0) + 1 } };
 }
+
+/** D10, D52: the flags that only say a result's time was wrong or unreadable. */
+const TIME_FLAGS: readonly string[] = ['future_clock', 'invalid_time'];
+
+/**
+ * D10: a result is never dropped because of its time. A server older than D10's change still
+ * rejects a fast clock (`future_clock`) or an unreadable time: such a result is held like an
+ * unreadable one (D101), not removed, and sent again later.
+ */
+export function refusedForTimeOnly(verdict: { status: string; flags: readonly string[] }): boolean {
+  return (
+    verdict.status === 'rejected' &&
+    verdict.flags.length > 0 &&
+    verdict.flags.every((f) => TIME_FLAGS.includes(f))
+  );
+}

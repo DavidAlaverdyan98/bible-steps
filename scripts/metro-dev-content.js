@@ -15,6 +15,11 @@ const DEV_SUPPORT_EMPTY = path.join(ROOT, 'src/features/support/devSupport.empty
 const SUPPORT_PANEL = path.join(ROOT, 'src/features/dev/SupportDevPanel.tsx');
 const SUPPORT_PANEL_EMPTY = path.join(ROOT, 'src/features/dev/SupportDevPanel.empty.tsx');
 
+// Audit issue 12: the production channel bundles only approved lessons (no draft text in a store
+// build). Preview builds keep every lesson: their testers review drafts (D27, D102).
+const APP_BUNDLE = path.join(ROOT, 'src/content/generated/bundled.ts');
+const APPROVED_BUNDLE = path.join(ROOT, 'src/content/generated/bundledApproved.ts');
+
 const DEV_ONLY_SWAPS = [
   [DEV_BUNDLE, DEV_BUNDLE_EMPTY],
   [LOCAL_AUTH, LOCAL_AUTH_EMPTY],
@@ -34,6 +39,11 @@ function bundlesTestCourse(channel) {
   return channel === 'development';
 }
 
+/** Only an explicit "development" or "preview" channel bundles draft lessons; unset is production. */
+function bundlesDrafts(channel) {
+  return channel === 'development' || channel === 'preview';
+}
+
 /**
  * Wraps Metro's resolver: when a module resolves to a dev-only file and the channel is not
  * development, its empty twin is bundled instead. `readChannel` is read on every request.
@@ -41,6 +51,13 @@ function bundlesTestCourse(channel) {
 function guardTestCourse(readChannel) {
   return (context, moduleName, platform) => {
     const resolution = context.resolveRequest(context, moduleName, platform);
+    if (
+      resolution.type === 'sourceFile' &&
+      !bundlesDrafts(readChannel()) &&
+      samePath(resolution.filePath, APP_BUNDLE)
+    ) {
+      return { type: 'sourceFile', filePath: APPROVED_BUNDLE };
+    }
     if (resolution.type === 'sourceFile' && !bundlesTestCourse(readChannel())) {
       for (const [devFile, emptyFile] of DEV_ONLY_SWAPS) {
         if (samePath(resolution.filePath, devFile)) {
@@ -64,6 +81,9 @@ module.exports = {
   SUPPORT_PANEL,
   SUPPORT_PANEL_EMPTY,
   DEV_ONLY_SWAPS,
+  APP_BUNDLE,
+  APPROVED_BUNDLE,
+  bundlesDrafts,
   bundlesTestCourse,
   guardTestCourse,
 };

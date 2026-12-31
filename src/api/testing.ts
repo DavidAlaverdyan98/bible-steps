@@ -27,6 +27,8 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
     /** Answers wait until `release()` is called. */
     hold: false,
     decide: (_r: ResultPayload): Status => 'accepted',
+    /** The flags of a result `decide` rejects (default: `locked`). */
+    rejectFlags: (_r: ResultPayload): string[] => ['locked'],
     /** D101: results this server can't read. */
     unreadable: (_r: ResultPayload): boolean => false,
     /** D101: a server older than D101 refuses the whole upload (400) for one it can't read. */
@@ -97,11 +99,12 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
   function judge(r: ResultPayload): Verdict {
     const seen = verdicts.get(r.clientResultId);
     if (seen) return seen;
-    const status = lockedNow(r) ? 'rejected' : control.decide(r);
+    const locked = lockedNow(r);
+    const status = locked ? 'rejected' : control.decide(r);
     const v: Verdict = {
       clientResultId: r.clientResultId,
       status,
-      flags: status === 'rejected' ? ['locked'] : [],
+      flags: locked ? ['locked'] : status === 'rejected' ? control.rejectFlags(r) : [],
       localDate: r.localDate,
       minutes: status === 'accepted' ? r.estMinutes : 0,
     };

@@ -83,19 +83,28 @@ earliest due date. If the goal is already met, a Practice session has 6 items.
 Allowed from the lesson path. A repeat adds minutes to today's total (it is real study) but adds no
 challenge points (R39) and changes no unlocks. It still has to pass the R30 checks to count.
 
-**D10 — The R30 checks, exactly** · `DEFAULT` (duration changed Dec 25, 2026, David: 15 s → 5 s, D93)
+**D10 — The R30 checks, exactly** · `DEFAULT` (duration changed Dec 25, 2026, David: 15 s → 5 s, D93; clock rule `CONFIRMED` Dec 31, 2026, David)
 - *Unlocked:* the lesson's position is at or before the user's current position in that course (D16).
 - *Duration:* `finished_at − started_at ≥ 5 s × exerciseCount`, where exerciseCount is the number of
   distinct exercises in the lesson (repeats at the end don't count).
 - *Rate:* at most 10 accepted lesson results with `finished_at` in the 60 minutes before this one.
 - *Practice:* at least 5 s per item, at most 10 accepted Practice sessions per hour, and at most 30
   items (D8); a bigger session is `progress_only` with the flag `too_long`.
-- *Clock sanity:* `finished_at` more than 5 minutes in the future (server time) → rejected and flagged.
+- *Clock:* a wrong phone clock never loses a result (changed Dec 31, 2026, David; audit issue 8).
+  A `finished_at` after the server's time (a phone set fast) is moved back to the server's time,
+  and `started_at` moves by the same amount, so the session keeps its length and the duration
+  check still applies. The result is then judged normally and stored with these times, so a resend
+  returns the same verdict and counts once (D13). More than 5 minutes ahead adds the review flag
+  `future_clock` (R33), which never blocks. A slow clock can't be told from a session done
+  offline: its times stay as sent (R31's 48 hours apply). The phone never deletes a result because
+  of its time: a server older than this change that still rejects one with only `future_clock` or
+  `invalid_time` gets it held like an unreadable one (D101), never dropped
+  (`refusedForTimeOnly` in `src/domain/syncOrder.ts`).
 All thresholds live in `src/domain/config.ts`.
 
 **D11 — What "not accepted" means (R30 versus R33)** · `DEFAULT`
 R30 says "accepts only if", R33 says "flag, don't block". Reading:
-- Lesson **not unlocked**, or clock in the future → `rejected`: nothing is saved except the flagged
+- Lesson **not unlocked** (or unknown, D46) → `rejected`: nothing is saved except the flagged
   row; the phone rolls back its preview.
 - Duration or rate check fails, or a Practice session is over 30 items (`too_long`, D8, D10) →
   `progress_only`: completion, unlocks and review items are kept; no minutes, streak days or
@@ -226,9 +235,12 @@ its own finish time (inclusive); the 11th in an hour is flagged. D10's "at most 
 one" is read this way. Practice works the same with its own limit. Lessons accepted *after* this one
 finished never count toward its limit (an offline result arriving late).
 
-**D52 — A result with an unreadable time** · `CONFIRMED` (Dec 9, 2026)
-A result whose start or finish time can't be read is `rejected` on its own with the review flag
-`invalid_time`, dated today in the saved time zone, with 0 minutes. The rest of its batch is judged
+**D52 — A result with an unreadable time** · `CONFIRMED` (Dec 9, 2026; changed Dec 31, 2026, D10)
+A result whose start or finish time can't be read is judged on its own with the server's time as
+both times: `progress_only` with the review flag `invalid_time` (completion and unlock count,
+no minutes, streak day or challenge point), dated today in the saved time zone. Before Dec 31, 2026
+it was `rejected`, which deleted the lesson on the phone. A locked or unknown lesson is still
+`rejected`, with `invalid_time` among its flags. The rest of its batch is judged
 normally, and the phone gets a verdict, so it stops sending it. Only an unreadable server time or
 saved time zone stops the whole batch.
 
@@ -666,6 +678,10 @@ Russian 400 (Synodal; its numbering is converted, D99). The reference itself is 
 - Any other value → a startup error from `src/config/env.ts` that names the variable.
 - Developers set `development` in `.env.local`. Build profiles set it explicitly: `preview` builds →
   `preview`, store builds → `production`.
+- The production channel's bundle holds only approved lessons (Dec 31, 2026, audit issue 12):
+  Metro bundles `src/content/generated/bundledApproved.ts` instead of `bundled.ts`, so no draft text
+  ships inside a store build; `npm run check:release-bundle` fails if an unapproved lesson's title
+  is in it.
 
 **D28 — One font for all text** · `CHANGED` (Dec 8, 2026; first confirmed Dec 6)
 All text uses Noto Sans Armenian, weights 400, 600, 700, 800 and 900; the heavy weights give the game
@@ -1167,6 +1183,18 @@ The production profile stays as it was. A store-test build can't pass for the re
 - What code can't stop: a person pressing "Promote release" on the internal track in Play Console,
   or choosing a store-test build for an App Store version. The rule: only builds from the
   `production` profile are ever promoted or submitted for review.
+
+**D103 — A store build needs real settings (R27, D44, D99, D102)** · `CONFIRMED` (Dec 31, 2026, David; audit issue 9)
+D44 lets a build run with a setting missing (the feature just turns off). A store build may not:
+`npm run check:release` (the EAS build hook for the `production` and `store-test` profiles)
+fails when any of `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
+`EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`, `EXPO_PUBLIC_PRIVACY_URL`
+or `EXPO_PUBLIC_TERMS_URL` is missing, holds a `.example` placeholder, or would turn a feature
+off (any D44 warning); the Supabase URL must be a cloud `https://` address; a set
+`EXPO_PUBLIC_FEEDBACK_URL` may not be a placeholder. The shipped constants `SUPPORT_EMAIL` and
+`INVITE_DOMAIN` may not be `.example` either; that part also runs by hand. By hand the settings
+are checked only with `npm run check:release -- --settings`, since this PC's shell has no EAS
+variables. Problems name the setting, never its value (`scripts/releaseSettings.ts`).
 
 ## Open decisions for David
 

@@ -95,8 +95,8 @@ export function SettingsScreen({
   const canReset = previewToolsShown(env);
   const version = Constants.expoConfig?.version ?? '?';
 
-  const sendFeedback = (url: string) => {
-    WebBrowser.openBrowserAsync(url).catch(() => log.warn('The feedback form could not be opened'));
+  const openPage = (url: string) => {
+    WebBrowser.openBrowserAsync(url).catch(() => log.warn('A web page could not be opened'));
   };
   // D80: no mail app → the address stays on screen to copy by hand.
   const contactUs = () => {
@@ -171,12 +171,16 @@ export function SettingsScreen({
             toggle={{ value: soundEffects, onChange: toggleSounds }}
           />
           {env.feedbackUrl ? (
-            <ListItem
-              title={t('me.feedback')}
-              onPress={() => sendFeedback(env.feedbackUrl ?? '')}
-            />
+            <ListItem title={t('me.feedback')} onPress={() => openPage(env.feedbackUrl ?? '')} />
           ) : null}
           <ListItem title={t('me.contact')} subtitle={SUPPORT_EMAIL} onPress={contactUs} />
+          {/* R27, privacy.md: the documents the user agreed to, from the build's settings. */}
+          {env.privacyUrl ? (
+            <ListItem title={t('me.privacy')} onPress={() => openPage(env.privacyUrl ?? '')} />
+          ) : null}
+          {env.termsUrl ? (
+            <ListItem title={t('me.terms')} onPress={() => openPage(env.termsUrl ?? '')} />
+          ) : null}
           <ListItem
             title={t('me.about')}
             subtitle={t('me.aboutValue', { version, channel: env.contentChannel })}

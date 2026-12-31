@@ -9,6 +9,7 @@ import {
   readableTime,
   judgeBatch,
   judgeResult,
+  serverTimes,
   type CatalogLesson,
   type JudgeContext,
   type ResultToJudge,
@@ -109,12 +110,67 @@ describe('judgeResult', () => {
     expect(judge(r, ctx({ timeZone: 'Europe/London' })).localDate).toBe('2027-01-19');
   });
 
-  it('D10, D11: a finish time more than 5 minutes in the future is rejected and flagged', () => {
-    expect(judge(lesson('sb-1-01', -6))).toMatchObject({
-      status: 'rejected',
+  it('D10: a phone clock 10 minutes fast: accepted at the server time, flagged for review', () => {
+    expect(judge(lesson('sb-1-01', -10))).toEqual({
+      status: 'accepted',
       flags: ['future_clock'],
-      minutes: 0,
-      countsForChallenge: false,
+      localDate: '2027-01-20',
+      minutes: 4,
+      isRepeat: false,
+      countsForChallenge: true,
+    });
+  });
+
+  it('D10: a phone clock a day fast: accepted on today, not tomorrow', () => {
+    expect(judge(lesson('sb-1-01', -24 * 60))).toMatchObject({
+      status: 'accepted',
+      localDate: '2027-01-20',
+      minutes: 4,
+    });
+  });
+
+  it('D10: a fast clock keeps the length of the lesson, so the pace check still applies', () => {
+    expect(judge(lesson('sb-1-01', -10, 10))).toMatchObject({
+      status: 'progress_only',
+      flags: ['future_clock', 'too_fast'],
+    });
+  });
+
+  it('D10: just before midnight with a clock 10 minutes fast, the lesson counts for today', () => {
+    // Server 23:55 in Yerevan (19:55 UTC); the phone already says 00:05 the next day.
+    const now = '2027-01-20T19:55:00.000Z';
+    const r = {
+      ...lesson('sb-1-01'),
+      startedAt: '2027-01-20T20:00:00Z',
+      finishedAt: '2027-01-20T20:05:00Z',
+    };
+    expect(judge(r, ctx({ now }))).toMatchObject({ status: 'accepted', localDate: '2027-01-20' });
+  });
+
+  it('D10: a slow clock (10 minutes or a day) keeps its times and is accepted', () => {
+    expect(judge(lesson('sb-1-01', 10)).status).toBe('accepted');
+    expect(judge(lesson('sb-1-01', 24 * 60))).toMatchObject({
+      status: 'accepted',
+      localDate: '2027-01-19',
+      flags: [],
+    });
+  });
+
+  it('D10: serverTimes moves a fast finish and its start back by the same amount', () => {
+    const r = lesson('sb-1-01', -60, 300);
+    expect(serverTimes(r, NOW)).toEqual({
+      startedAt: at(5),
+      finishedAt: NOW,
+      futureClock: true,
+      unreadable: false,
+    });
+    expect(serverTimes(lesson('sb-1-01', -3), NOW).futureClock).toBe(false);
+    expect(serverTimes(lesson('sb-1-01', 10), NOW).finishedAt).toBe(at(10));
+    expect(serverTimes({ startedAt: 'x', finishedAt: NOW }, NOW)).toEqual({
+      startedAt: NOW,
+      finishedAt: NOW,
+      futureClock: false,
+      unreadable: true,
     });
   });
 
@@ -325,9 +381,9 @@ describe('judgeResult', () => {
     expect(judge(practice(6), ctx({ recentAccepted: tenLessons })).status).toBe('accepted');
   });
 
-  it('D52: a result with an unreadable time is rejected and flagged, dated today', () => {
+  it('D52, D10: a result with an unreadable time is progress only and flagged, dated today', () => {
     const rejected = {
-      status: 'rejected',
+      status: 'progress_only',
       flags: ['invalid_time'],
       localDate: '2027-01-20',
       minutes: 0,
@@ -339,7 +395,7 @@ describe('judgeResult', () => {
   });
 
   it("D52: a time the database can't store (before 2000 or after 9999) counts as unreadable", () => {
-    const rejected = { status: 'rejected', flags: ['invalid_time'], localDate: '2027-01-20' };
+    const rejected = { status: 'progress_only', flags: ['invalid_time'], localDate: '2027-01-20' };
     expect(judge({ ...lesson('sb-1-01'), startedAt: '0000-01-01T00:00:00Z' })).toMatchObject(
       rejected,
     );
@@ -432,12 +488,24 @@ describe('judgeBatch', () => {
     });
   });
 
+  it('D10: two offline lessons from a fast phone keep their order and both count once', () => {
+    const out = verdictsOf([
+      lesson('sb-1-02', -20, 300, 'second'),
+      lesson('sb-1-01', -10, 300, 'first'),
+      lesson('sb-1-01', -10, 300, 'first'),
+    ]);
+    expect(out.map((v) => [v.clientResultId, v.verdict.status, v.verdict.minutes])).toEqual([
+      ['first', 'accepted', 4],
+      ['second', 'accepted', 4],
+    ]);
+  });
+
   it('D48: results with the same finish time keep the order they were sent in', () => {
     const out = verdictsOf([lesson('sb-1-01', 10, 300, 'first'), practice(6, 10, 300, 'second')]);
     expect(out.map((v) => v.clientResultId)).toEqual(['first', 'second']);
   });
 
-  it('D52: one unreadable result is rejected on its own; the rest of the batch is judged', () => {
+  it('D52: one unreadable result is judged on its own; the rest of the batch is judged too', () => {
     const out = verdictsOf([
       { ...lesson('sb-1-01', 30, 300, 'bad'), finishedAt: 'x' },
       lesson('sb-1-01', 20),
@@ -446,9 +514,9 @@ describe('judgeBatch', () => {
     ]);
     expect(out.map((v) => [v.clientResultId, v.verdict.status, v.verdict.flags])).toEqual([
       ['sb-1-01', 'accepted', []],
-      ['bad2', 'rejected', ['invalid_time']],
+      ['bad2', 'progress_only', ['invalid_time']],
       ['sb-1-02', 'accepted', []],
-      ['bad', 'rejected', ['invalid_time']],
+      ['bad', 'progress_only', ['invalid_time']],
     ]);
   });
 

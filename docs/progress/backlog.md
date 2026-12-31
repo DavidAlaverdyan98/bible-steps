@@ -6,6 +6,19 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [x] **The app icon and splash are still Expo's template (audit issue 1, P0)** (fixed in f34eb3f) (`app.json:10,14,20-25,39-40`;
+  `assets/expo.icon`). Not fixed on `fix/audit-1`: `bible-steps-app-icons.zip` was not in
+  Downloads, Desktop, Documents or OneDrive on Dec 31, 2026. *Fix:* put the zip in Downloads; then
+  replace the icon, the Android foreground, background and monochrome, and the splash image, set the
+  splash background for day and night (expo-splash-screen `dark`, from the tokens' backgrounds),
+  bump `version` (D90) and make new builds. *(Audit fixes, Dec 31, 2026)*
+- [ ] **ESLint reports `__dirname` as undefined in `scripts/metro-dev-content.js` when the file is
+  linted on its own** (`scripts/metro-dev-content.js:5`). It predates the audit fixes; the full lint
+  doesn't check this file, so `verify` passes. *Fix:* give `scripts/**/*.js` the Node globals in
+  `eslint.config.js`. *(Audit fixes, Dec 31, 2026)*
+- [ ] **Store-test builds still carry draft lesson text** (D102 uses the preview channel, so testers
+  can read lessons under review). Production bundles have none since audit issue 12. Nothing to fix
+  unless store-test should show approved lessons only. *(Audit fixes, Dec 31, 2026)*
 - [x] **One result the server refuses blocks every result behind it** (fixed by D101, branch `fix/sync-refused`) (`src/data/sync.ts:117`, `pass`;
   `supabase/functions/sync/handler.ts:28`). The sync request is checked as a whole, so a field the
   server doesn't accept (a server older than D99 refuses `lang: 'ru'`) makes it answer 400 for the

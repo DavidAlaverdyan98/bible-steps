@@ -13,6 +13,7 @@ import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
 import type { FlowError, SignInOutcome } from './accountFlow';
+import { AppleSignInButton } from './AppleSignInButton';
 import type { LocalTestAccount, LocalTestAccountId } from './localTestAccounts';
 import { LocalSaveWarning } from '../lesson/LocalSaveWarning';
 import { LoseUnsavedSheet } from './LoseUnsavedSheet';
@@ -155,12 +156,11 @@ export function SignUpScreen(props: SignUpScreenProps) {
     ) : (
       <View style={styles.buttons}>
         {props.appleShown ? (
-          <Button
+          <AppleSignInButton
             label={t('account.apple')}
-            icon="logo-apple"
+            signUp={props.mode === 'sign_up'}
             onPress={() => void run(() => props.onProvider('apple'))}
             disabled={providerDisabled}
-            fullWidth
           />
         ) : null}
         {props.googleShown ? (

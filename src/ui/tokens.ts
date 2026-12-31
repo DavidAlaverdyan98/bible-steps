@@ -232,6 +232,8 @@ export const radius = { m: 16, sheet: 24, round: 999 } as const;
 
 /** The 3D bottom edge of buttons, cards and options. */
 export const edgeDepth = 4;
+/** A control that can't be used yet, drawn by the system (Apple's sign-in button). */
+export const disabledOpacity = 0.4;
 export const borderWidth = { thin: 2, ring: 4 } as const;
 
 export const sizes = {

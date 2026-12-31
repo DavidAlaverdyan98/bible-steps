@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
+import { blockedAndroidPermissions } from './src/config/androidPermissions.ts';
 import { googleIosUrlScheme } from './src/config/googleScheme.ts';
 import { INVITE_DOMAIN, inviteLinkConfig } from './src/config/inviteDomain.ts';
 
@@ -10,7 +11,8 @@ import { INVITE_DOMAIN, inviteLinkConfig } from './src/config/inviteDomain.ts';
 // invite-link domain (D20, D77), set once in src/config/inviteDomain.ts, and Firebase's
 // google-services.json for Android push (R40, D79): on EAS from the file variable
 // GOOGLE_SERVICES_JSON, on this PC from ./google-services.json (gitignored). Without either, the
-// build has no push token, and everything else works.
+// build has no push token, and everything else works. Android permissions the app never uses are
+// blocked (audit issue 11); development builds keep the one React Native's developer tools need.
 const LOCAL_GOOGLE_SERVICES = './google-services.json';
 
 function googleServicesFile(): string | undefined {
@@ -30,6 +32,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     android: {
       ...base.android,
       intentFilters: links.intentFilters,
+      blockedPermissions: blockedAndroidPermissions(process.env.EAS_BUILD_PROFILE),
       ...(firebase !== undefined && { googleServicesFile: firebase }),
     },
     plugins: [

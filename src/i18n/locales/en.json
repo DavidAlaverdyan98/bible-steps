@@ -319,6 +319,8 @@
     "soundEffects": "Sound effects",
     "blocked": "Blocked users",
     "contact": "Contact us",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
     "settings": "Settings",
     "allSettings": "All settings",
     "back": "Back",
@@ -698,6 +700,7 @@
     "endNotReached_other": "Together you finished {{count, number}}. Every lesson counts.",
     "back": "Back",
     "notFound": "This challenge is no longer here.",
+    "retry": "Try again",
     "loadFailed": "Couldn’t load your challenges.",
     "open": "Open the challenge",
     "errors": {

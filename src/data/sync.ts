@@ -1,7 +1,13 @@
 import type { ChallengeSummary } from '@/api/challengesApi';
 import { toPayload, type ApiError, type Backend, type SyncReply } from '@/api/backend';
 import { SPLIT_CALL_LIMIT } from '@/domain/config.ts';
-import { completedOnServer, nextHeldRetry, toClose, toSend } from '@/domain/syncOrder.ts';
+import {
+  completedOnServer,
+  nextHeldRetry,
+  refusedForTimeOnly,
+  toClose,
+  toSend,
+} from '@/domain/syncOrder.ts';
 import type { SessionResult } from '@/domain/types.ts';
 import { log } from '@/lib/log';
 import { err, type Result } from '@/lib/result';
@@ -98,8 +104,8 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
     }).slice(0, size);
   }
 
-  function hold(batch: readonly SessionResult[]) {
-    log.warn(`Sync held ${batch.length} result(s) the server couldn't read (D101)`);
+  function hold(batch: readonly SessionResult[], why = "the server couldn't read") {
+    log.warn(`Sync held ${batch.length} result(s) ${why} (D101)`);
     progress.getState().holdResults(
       batch.map((r) => r.clientResultId),
       deps.now().toISOString(),
@@ -192,7 +198,19 @@ export function createSyncEngine(deps: SyncDeps): SyncEngine {
       // A token that expires between two batches gets its own refresh.
       refreshed = false;
       last = reply;
-      progress.getState().applyVerdicts(reply.value.verdicts);
+      // D10: a result refused only for its time (an older server) is held, never dropped.
+      const timeOnly = new Set(
+        reply.value.verdicts.filter(refusedForTimeOnly).map((v) => v.clientResultId),
+      );
+      if (timeOnly.size > 0) {
+        hold(
+          batch.filter((r) => timeOnly.has(r.clientResultId)),
+          'refused for their time only',
+        );
+      }
+      progress
+        .getState()
+        .applyVerdicts(reply.value.verdicts.filter((v) => !timeOnly.has(v.clientResultId)));
       const unreadable = new Set(reply.value.unreadable ?? []);
       if (unreadable.size > 0) hold(batch.filter((r) => unreadable.has(r.clientResultId)));
       progress.getState().prune(deps.now());

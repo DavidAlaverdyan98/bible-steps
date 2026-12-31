@@ -397,7 +397,8 @@ in one transaction after `pg_advisory_xact_lock` on the user ID, so two phones s
 moment can't count anything twice.
 
 **Time.** The server's clock is the truth. A result's day is `finished_at` in the user's saved time
-zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D10).
+zone (D2, D12); a `finished_at` in the future (a phone set fast) is moved back to the server's
+time, with its start, and judged normally (D10); an unreadable time is progress only (D52).
 
 ### The phone's sync engine (Step 2)
 
