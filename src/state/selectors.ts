@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { env } from '@/config/env';
-import { getLessons, type LessonEntry } from '@/content/loader';
+import { getLesson, getLessons, type LessonEntry } from '@/content/loader';
 import { dailyTotals, dayRecords, goalFor, goalMet, minutesByCourse } from '@/domain/dailyGoal.ts';
 import { counted, forecast, type PhoneFlag } from '@/domain/pace.ts';
 import { computeStreak, type StreakState } from '@/domain/streak.ts';
@@ -15,6 +15,7 @@ import {
   previewResult,
   previewStreak,
 } from '@/domain/preview.ts';
+import { completedOnServer, lessonToRedo, waitingOnPhone } from '@/domain/syncOrder.ts';
 import type { LocalDate } from '@/domain/time.ts';
 import { lessonStates, type LessonState } from '@/domain/unlock.ts';
 import type { Lang, SessionResult } from '@/domain/types.ts';
@@ -206,10 +207,14 @@ export function saveStateOf(
   sync: SessionResult['sync'] | undefined,
   status: SyncStatus,
   problem: SyncProblem | null,
+  /** D101: held, or waiting behind a held lesson: it stays on the phone for now. */
+  waiting = false,
 ): SaveState {
   if (sync === undefined) return null;
   if (sync === 'accepted' || sync === 'progress_only') return 'saved';
-  if (status === 'syncing' || problem === null) return 'saving';
+  if (status === 'syncing') return 'saving';
+  if (waiting) return 'onPhone';
+  if (problem === null) return 'saving';
   switch (problem) {
     case 'offline':
       return 'later';
@@ -222,12 +227,52 @@ export function saveStateOf(
   }
 }
 
+/** D101: the lesson IDs the server has as completed, from this phone's verdicts and its snapshot. */
+function useCompletedOnServer(): { results: SessionResult[]; completed: Set<string> } {
+  const results = useProgress((s) => s.results);
+  const courses = useServer((s) => s.snapshot?.courses);
+  return useMemo(
+    () => ({
+      results,
+      completed: completedOnServer(
+        results,
+        (courses ?? []).flatMap((c) => c.completedLessonIds),
+      ),
+    }),
+    [results, courses],
+  );
+}
+
 export function useSaveState(clientResultId: string): SaveState {
   const syncing = useSyncing();
   const sync = useProgress((s) => s.results.find((r) => r.clientResultId === clientResultId)?.sync);
   const status = useServer((s) => s.status);
   const problem = useServer((s) => s.problem);
-  return syncing ? saveStateOf(sync, status, problem) : null;
+  const { results, completed } = useCompletedOnServer();
+  const waiting = useMemo(
+    () => waitingOnPhone(results, completed).has(clientResultId),
+    [results, completed, clientResultId],
+  );
+  return syncing ? saveStateOf(sync, status, problem, waiting) : null;
+}
+
+/**
+ * D101: a lesson the server still refused after its first retry, for Me's "do it again" line; its
+ * title in the app's language. Null when there is none, or when not signed in.
+ */
+export function useLessonToRedo(): { lessonId: string; title: string } | null {
+  const syncing = useSyncing();
+  const lang = useContentLanguage();
+  const { results, completed } = useCompletedOnServer();
+  return useMemo(() => {
+    const stuck = syncing ? lessonToRedo(results, completed) : null;
+    if (!stuck?.lessonId) return null;
+    const entry = getLesson(stuck.lessonId, lang, env.contentChannel);
+    return {
+      lessonId: stuck.lessonId,
+      title: entry.ok ? entry.value.lesson.title : stuck.lessonId,
+    };
+  }, [syncing, results, completed, lang]);
 }
 
 /** S10, D61: Me's sync status; null when not signed in. */

@@ -33,6 +33,9 @@ export const SessionResultSchema: z.ZodType<SessionResult> = z.object({
   sync: z.enum(['local', 'pending', 'accepted', 'progress_only', 'rejected']),
   flags: z.array(z.string()).optional(),
   owner: z.string().min(1).optional(),
+  held: z
+    .object({ appVersion: z.string(), lastTry: z.iso.datetime(), tries: z.int().positive() })
+    .optional(),
 });
 
 export const SettingsDataSchema = z.object({

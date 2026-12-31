@@ -80,6 +80,10 @@ export const SyncReplySchema = z.object({
   verdicts: z.array(VerdictSchema),
   /** D64: missing only from a server older than Task 3.4. */
   review: ReviewDeltaSchema.optional(),
+  /** D101: results the server couldn't read (kept on the phone); missing from older servers. */
+  unreadable: z.array(z.string()).optional(),
+  /** D101: lessons behind an unreadable one, not judged yet (sent again later). */
+  deferred: z.array(z.string()).optional(),
   /** Step 4 (D78): the challenge summaries ride along; never saved, never failing the reply. */
   state: ServerStateSchema.extend({ challenges: SyncChallengesSchema }),
 });
@@ -102,7 +106,8 @@ export type SyncRequest = {
 };
 
 export function toPayload(r: SessionResult): ResultPayload {
-  const { sync: _sync, flags: _flags, owner: _owner, ...payload } = r;
+  // D101: `held` is the phone's own note; the server refuses fields it doesn't know.
+  const { sync: _sync, flags: _flags, owner: _owner, held: _held, ...payload } = r;
   return payload;
 }
 

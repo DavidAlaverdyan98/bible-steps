@@ -355,11 +355,54 @@ Deno.test({ name: 'sync', ...opts }, async (t) => {
       },
     );
 
-    await t.step('D52: a lesson result without its lesson ID is a bad request', async () => {
+    await t.step(
+      'D52, D101: a lesson result without its lesson ID is held back alone, not stored',
+      async () => {
+        const u = await newUser();
+        const bad = { ...result(1), lessonId: null };
+        const res = await ok(await sync(u.token, body([bad])));
+        assertEquals([res.verdicts, res.unreadable, res.deferred], [[], [bad.clientResultId], []]);
+        assertEquals((await rows(u.id)).length, 0);
+      },
+    );
+
+    await t.step('D101: one unreadable result never blocks the others', async () => {
       const u = await newUser();
-      const res = await sync(u.token, body([{ ...result(1), lessonId: null }]));
-      assertEquals(res.status, 400);
-      assertEquals((await res.json()).error.code, 'invalid_request');
+      // Lesson 2 can't be read: lesson 1 before it is judged; lesson 3 after it waits.
+      const one = result(1, { minutesAgo: 40 });
+      const two = { ...result(2, { minutesAgo: 30 }), exerciseCount: 'six' };
+      const three = result(3, { minutesAgo: 20 });
+      const res = await ok(await sync(u.token, { ...body([]), results: [one, two, three] }));
+      assertEquals(
+        res.verdicts.map((v) => [v.clientResultId, v.status]),
+        [[one.clientResultId, 'accepted']],
+      );
+      assertEquals(res.unreadable, [two.clientResultId]);
+      assertEquals(res.deferred, [three.clientResultId]);
+      assertEquals((await rows(u.id)).length, 1);
+      // Lesson 2 done again (the phone sends it alone first): accepted. Then lesson 3, though it
+      // finished earlier, is unlocked. Lesson 1 sent again keeps its first verdict (D13).
+      const redo = result(2, { minutesAgo: 10 });
+      const again = await ok(await sync(u.token, body([redo])));
+      assertEquals(
+        again.verdicts.map((v) => v.status),
+        ['accepted'],
+      );
+      const rest = await ok(await sync(u.token, body([one, three])));
+      assertEquals(
+        rest.verdicts.map((v) => v.status),
+        ['accepted', 'accepted'],
+      );
+      assertEquals([rest.unreadable, rest.deferred], [[], []]);
+      assertEquals((await rows(u.id)).length, 3);
+    });
+
+    await t.step('D101: a new language in a result is accepted with a safe value', async () => {
+      const u = await newUser();
+      const res = await ok(
+        await sync(u.token, { ...body([]), results: [{ ...result(1), lang: 'de' }] }),
+      );
+      assertEquals([res.verdicts.map((v) => v.status), res.unreadable], [['accepted'], []]);
     });
 
     await t.step('R31, D12: a result from yesterday, sent today, counts on yesterday', async () => {

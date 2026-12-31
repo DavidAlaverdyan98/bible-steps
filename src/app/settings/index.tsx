@@ -30,6 +30,9 @@ export default function SettingsRoute() {
       onOpenProfile={signedIn ? () => router.push('/profile/edit') : undefined}
       onOpenAccount={signedIn ? () => router.push('/account') : undefined}
       onOpenBlocked={signedIn ? () => router.push('/settings/blocked') : undefined}
+      onOpenLesson={(lessonId) =>
+        router.push({ pathname: '/lesson/[lessonId]', params: { lessonId } })
+      }
       onSyncNow={deps ? () => syncAccount(deps) : undefined}
       challengePush={push ? { muted, onChange: (on) => setChallengePush(push, on) } : undefined}
       devTools={

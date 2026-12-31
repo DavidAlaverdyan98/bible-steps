@@ -6,7 +6,7 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
-- [ ] **One result the server refuses blocks every result behind it** (`src/data/sync.ts:117`, `pass`;
+- [x] **One result the server refuses blocks every result behind it** (fixed by D101, branch `fix/sync-refused`) (`src/data/sync.ts:117`, `pass`;
   `supabase/functions/sync/handler.ts:28`). The sync request is checked as a whole, so a field the
   server doesn't accept (a server older than D99 refuses `lang: 'ru'`) makes it answer 400 for the
   whole batch: every waiting result, Armenian and English too, stays on the phone until the server is

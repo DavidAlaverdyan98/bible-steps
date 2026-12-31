@@ -1050,6 +1050,36 @@ sync that works; none is dropped. The reason is kept in memory only, and in deve
 logs it (kind, HTTP status and error code, never any data). Without an account Complete still says
 nothing (D61).
 
+**D101 — One result the server can't read never blocks the others (R29, D11, D13, D48, D52, D100)** · `CONFIRMED` (Dec 31, 2026, David)
+Before, the server checked an upload as a whole: one result it couldn't read (for example `lang: 'ru'`
+on a server older than D99) refused all of them. Now:
+- **Server:** each result is read on its own. One it can't read is not judged and not stored; its ID
+  comes back in `unreadable`. Later lessons of the same course in the same upload come back in
+  `deferred` (not judged yet), because judged now they would look locked and be rejected; the same
+  lesson done again is not deferred. Strict and lenient fields are listed in docs/architecture.md,
+  "Sync API": strict are the fields needed to judge a result or kept for the review queue; a new or
+  bad value in the others becomes a safe one. The request as a whole, unknown fields and size
+  limits are checked as before.
+- **Phone, held results:** an unreadable result stays waiting (`pending`) with a `held` note (app
+  version, last try, tries). It is never rejected or dropped and never counts twice (D13). It is
+  tried again 6 hours after it was held (so lessons waiting behind it can still be sent within the
+  48-hour window, D12), then once a day, and at once after an app update; while the app is open a
+  timer does it, otherwise the next sync (app opened, network back, lesson finished).
+- **Order:** results go oldest first (D48). Later lessons of the same course wait behind a held
+  lesson until the server has that lesson; Practice and other courses never wait.
+- **Never stuck:** the same lesson done again is sent normally, ahead of the lessons waiting behind
+  it. Once the server has the lesson (that redo, or the lesson done on another phone and seen in the
+  snapshot), the held result closes (removed, never counted) and the others follow. A held lesson
+  still refused after its first retry puts one line on Me → Settings: "One lesson couldn't be saved.
+  Please do it again: <lesson>"; a tap opens it. Learning on the phone continues meanwhile; Complete
+  says "Saved on this phone" for a held or waiting result (D100).
+- **Old servers** (400 `invalid_request` for a whole upload): the phone sends smaller uploads,
+  oldest first, until it finds the result refused alone, and holds it. At most 12 refused calls per
+  sync; after that, everything still waiting is held until its retry, so one upload is never sent
+  again and again. An app closed mid-way loses nothing: what was judged is saved, the rest is sent
+  again (D13 counts it once).
+- **48 hours (D12) stays:** a held result sent later is usually progress only (unlock, no minutes).
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then

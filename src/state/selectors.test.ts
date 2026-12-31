@@ -63,6 +63,12 @@ describe('D61, D100: the save note on Complete', () => {
     expect(saveStateOf('pending', 'idle', 'refused')).toBe('onPhone');
     expect(saveStateOf('pending', 'idle', 'signed_out')).toBe('onPhone');
   });
+
+  it('D101: a held result, or one waiting behind it, says it is saved on this phone', () => {
+    expect(saveStateOf('pending', 'idle', null, true)).toBe('onPhone');
+    expect(saveStateOf('pending', 'syncing', null, true)).toBe('saving');
+    expect(saveStateOf('accepted', 'idle', null, true)).toBe('saved');
+  });
 });
 
 describe('selectors', () => {

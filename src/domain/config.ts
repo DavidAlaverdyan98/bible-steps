@@ -33,6 +33,12 @@ export const MAX_PRACTICE_PER_HOUR = 10;
 export const FUTURE_CLOCK_TOLERANCE_MINUTES = 5;
 /** R31, D12: results older than this many hours add progress but no minutes. */
 export const LATE_WINDOW_HOURS = 48;
+/** D101: a result the server couldn't read is tried again this many hours after it was held… */
+export const HELD_FIRST_RETRY_HOURS = 6;
+/** D101: …then once every this many hours, and at once after an app update. */
+export const HELD_RETRY_HOURS = 24;
+/** D101: at most this many calls to find the results an old server refuses in one upload. */
+export const SPLIT_CALL_LIMIT = 12;
 /** D8: Practice items answered per minute counted. */
 export const PRACTICE_ITEMS_PER_MINUTE = 3;
 /** D8: the largest Practice session the app makes; a bigger one is flagged `too_long`. */

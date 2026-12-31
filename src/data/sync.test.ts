@@ -176,7 +176,7 @@ describe('sync engine', () => {
   it('D100: a refused sync keeps the result waiting and says it was refused', async () => {
     const { stores, fake, engine, finish, syncOf } = await setup();
     finish('a');
-    fake.control.failures.push({ kind: 'server', status: 400, code: 'invalid_request' });
+    fake.control.failures.push({ kind: 'server', status: 403, code: 'consent_required' });
     await engine.syncNow();
     expect(stores.server.getState().problem).toBe('refused');
     expect(syncOf('a')).toBe('pending');

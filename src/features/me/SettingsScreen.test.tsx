@@ -31,6 +31,33 @@ describe('Settings (D87)', () => {
     await i18n.changeLanguage('en');
   });
 
+  it('D101: a lesson still refused after its retry gets one line; a tap opens it', async () => {
+    const held = { appVersion: '1.0.0', lastTry: '2027-01-11T10:00:00.000Z', tries: 2 };
+    useAccount.getState().signedIn('user-1', null, 'none');
+    useProgress.setState({ results: [fakeResult({ sync: 'pending', held })] });
+    const onOpenLesson = jest.fn();
+    try {
+      await render(<MeScreen onOpenLesson={onOpenLesson} />);
+      const line = screen.getByText(/^One lesson couldn't be saved\. Please do it again: /);
+      await fireEvent.press(line);
+      expect(onOpenLesson).toHaveBeenCalledWith('sb-1-01');
+    } finally {
+      useAccount.setState({ ...SIGNED_OUT });
+    }
+  });
+
+  it('D101: a lesson held only once (its retry not yet refused) gets no line', async () => {
+    const held = { appVersion: '1.0.0', lastTry: '2027-01-11T10:00:00.000Z', tries: 1 };
+    useAccount.getState().signedIn('user-1', null, 'none');
+    useProgress.setState({ results: [fakeResult({ sync: 'pending', held })] });
+    try {
+      await render(<MeScreen onOpenLesson={jest.fn()} />);
+      expect(screen.queryByText(/couldn't be saved\. Please do it again/)).toBeNull();
+    } finally {
+      useAccount.setState({ ...SIGNED_OUT });
+    }
+  });
+
   it('R1: the language switches at once', async () => {
     await render(<MeScreen />);
     await fireEvent.press(screen.getByRole('button', { name: /^App language/ }));
@@ -50,7 +77,9 @@ describe('Settings (D87)', () => {
     expect(useSettings.getState().uiLanguage).toBe('ru');
     // Every text changes at once, and nothing learned is lost.
     expect(i18n.language).toBe('ru');
-    expect(await screen.findByRole('button', { name: /^Язык приложения, Русский/ })).toBeOnTheScreen();
+    expect(
+      await screen.findByRole('button', { name: /^Язык приложения, Русский/ }),
+    ).toBeOnTheScreen();
     expect(useProgress.getState().results).toBe(results);
     stop();
     await i18n.changeLanguage('en');

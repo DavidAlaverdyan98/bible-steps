@@ -34,7 +34,7 @@ import type { PushOut } from '../_shared/push.ts';
 
 export type RunOutcome =
   /** `pushes`: target-reached notifications, sent after the commit (R40, D79). */
-  | { ok: true; response: SyncResponse; pushes: PushOut[] }
+  | { ok: true; response: Omit<SyncResponse, 'unreadable' | 'deferred'>; pushes: PushOut[] }
   | { ok: false; status: number; code: string; message: string };
 
 const MS_PER_HOUR = 3_600_000;

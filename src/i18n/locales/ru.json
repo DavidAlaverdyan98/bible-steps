@@ -331,6 +331,7 @@
     "syncNotSaved_few": "Не удалось сохранить {{count, number}} урока",
     "syncNotSaved_many": "Не удалось сохранить {{count, number}} уроков",
     "syncNotSaved_other": "Не удалось сохранить {{count, number}} урока",
+    "redoLesson": "Один урок не удалось сохранить. Пройдите его ещё раз: {{lesson}}",
     "syncNow": "Синхронизировать",
     "reminders": "Напоминания",
     "remindersNote": "Одно мягкое напоминание в день, только если вы ещё не занимались в этот день",

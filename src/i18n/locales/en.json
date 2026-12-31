@@ -307,6 +307,7 @@
     "syncNever": "Not saved yet",
     "syncNotSaved_one": "{{count, number}} lesson couldn't be saved",
     "syncNotSaved_other": "{{count, number}} lessons couldn't be saved",
+    "redoLesson": "One lesson couldn't be saved. Please do it again: {{lesson}}",
     "syncNow": "Sync now",
     "reminders": "Reminders",
     "remindersNote": "One gentle reminder a day, only if you haven't studied yet that day",

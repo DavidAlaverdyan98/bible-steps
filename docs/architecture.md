@@ -314,12 +314,14 @@ as parameters so they can be tested.
 type SyncRequest = {
   timeZone: string;                 // phone's IANA zone (D3)
   appVersion: string;
-  results: SessionResultPayload[];  // at most 50, oldest first; SessionResult without `sync` and `flags`
+  results: SessionResultPayload[];  // at most 50, oldest first; SessionResult without `sync`, `flags`, `owner`, `held`
   reviewCursor?: number;            // Step 3 (D64): the last review change the phone has; none = whole queue
 };
 type SyncResponse = {
   verdicts: { clientResultId: string; status: 'accepted' | 'progress_only' | 'rejected';
               flags: string[]; localDate: string; minutes: number }[];
+  unreadable: string[];             // D101: results the server couldn't read: not judged, not stored; the phone holds them
+  deferred: string[];               // D101: later lessons of an unreadable one's course: not judged yet, sent again
   review: {                         // Step 3 (D64)
     cursor: number;                 // the phone sends it back next time
     full: boolean;                  // true: `items` is the whole queue; false: only the changes
@@ -340,6 +342,17 @@ type SyncResponse = {
 ```
 
 An empty `results` list is also the "give me my state" call when the app opens.
+
+D101: each result is read on its own, so one the server can't read never blocks the others. The
+request itself (time zone, app version, cursor, no unknown fields) is still checked as a whole.
+Per result, strict fields (a bad value makes that result unreadable): `clientResultId`, `kind`,
+`courseId`, `lessonId` (required for a lesson), `startedAt`, `finishedAt` (an unreadable time is
+still judged and rejected, D52), `exerciseCount`, `wrongExerciseIds`, `practiceAnswers` (one answer
+per item, each once), and no unknown fields. Lenient fields (a new or bad value becomes a safe one,
+because the server never judges by them): `lang` → `en`, `timeZone` and `localDate` → empty (the
+server uses its own), `estMinutes` → 0 (the catalog's count is used), `mistakes` → 0, `isRepeat` →
+false (the server decides, D9). Size limits stay. A server older than D101 answers 400
+`invalid_request` for the whole upload instead; the phone then splits it (see D101).
 
 The challenge summary (D78), also the reply of the `challenges` function. Other members appear by
 username, avatar and contribution only; `userId` is there only for Block and Report on S23:

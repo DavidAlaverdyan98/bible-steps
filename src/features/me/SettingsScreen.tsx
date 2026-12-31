@@ -13,7 +13,12 @@ import { formatDateTime } from '@/i18n/format';
 import { log } from '@/lib/log';
 import { moments } from '@/lib/moments';
 import { useProgress } from '@/state/progress';
-import { useContentLanguage, useSyncSummary, type SyncSummary } from '@/state/selectors';
+import {
+  useContentLanguage,
+  useLessonToRedo,
+  useSyncSummary,
+  type SyncSummary,
+} from '@/state/selectors';
 import { useSettings } from '@/state/settings';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
@@ -57,6 +62,8 @@ export type SettingsScreenProps = {
   onOpenAccount?: (() => void) | undefined;
   /** Signed in: Blocked users (R36). */
   onOpenBlocked?: (() => void) | undefined;
+  /** D101: opens a lesson to do again. */
+  onOpenLesson?: ((lessonId: string) => void) | undefined;
   /** Signed in: sync at once (the same as pulling down on Home, for screen-reader users too). */
   onSyncNow?: (() => Promise<unknown>) | undefined;
   /** Signed in: Challenge notifications (R40). */
@@ -71,6 +78,7 @@ export function SettingsScreen({
   onOpenProfile,
   onOpenAccount,
   onOpenBlocked,
+  onOpenLesson,
   onSyncNow,
   challengePush,
 }: SettingsScreenProps) {
@@ -79,6 +87,7 @@ export function SettingsScreen({
   const goal = useSettings((s) => s.dailyGoal);
   const soundEffects = useSettings((s) => s.soundEffects);
   const sync = useSyncSummary();
+  const redo = useLessonToRedo();
   const [syncing, setSyncing] = useState(false);
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
@@ -125,6 +134,13 @@ export function SettingsScreen({
           ) : null}
           {onOpenBlocked ? <ListItem title={t('me.blocked')} onPress={onOpenBlocked} /> : null}
           {sync ? <ListItem title={t('me.sync')} subtitle={syncLines(sync, t, lang)} /> : null}
+          {redo && onOpenLesson ? (
+            // D101: refused even after its retry; done again, the lessons behind it follow.
+            <ListItem
+              title={t('me.redoLesson', { lesson: redo.title })}
+              onPress={() => onOpenLesson(redo.lessonId)}
+            />
+          ) : null}
           {sync && onSyncNow ? (
             <Button
               label={t('me.syncNow')}

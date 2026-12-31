@@ -50,6 +50,19 @@ export type SessionLesson = {
 
 export type SyncState = 'local' | 'pending' | 'accepted' | 'progress_only' | 'rejected';
 
+/**
+ * D101: a result the server couldn't read. It stays `pending` on the phone and is tried again
+ * after an app update or when the next retry is due.
+ */
+export type Held = {
+  /** The app version that sent it when it was refused. */
+  readonly appVersion: string;
+  /** The last time it was refused (ISO). */
+  readonly lastTry: string;
+  /** How many times it was refused: 1 when first held. */
+  readonly tries: number;
+};
+
 /** One finished lesson or Practice session (docs/architecture.md, "Data on the phone"). */
 export type SessionResult = {
   clientResultId: string;
@@ -71,4 +84,6 @@ export type SessionResult = {
   flags?: string[];
   /** D63: the account it was made under, set when that account ended with it unsent. */
   owner?: string;
+  /** D101: the server couldn't read it; set while it waits for a retry. */
+  held?: Held;
 };
