@@ -74,6 +74,7 @@ export function signedDataVerifier(
       return {
         transactionId: t.transactionId,
         originalTransactionId: t.originalTransactionId,
+        subscriptionGroupIdentifier: t.subscriptionGroupIdentifier,
         productId: t.productId,
         type: t.type,
         purchaseDate: t.purchaseDate,
@@ -85,12 +86,14 @@ export function signedDataVerifier(
     },
     renewal: async (signed) => {
       const r = await v.verifyAndDecodeRenewalInfo(signed);
-      return { autoRenewStatus: r.autoRenewStatus, gracePeriodExpiresDate: r.gracePeriodExpiresDate };
+      return { originalTransactionId: r.originalTransactionId, autoRenewProductId: r.autoRenewProductId,
+        autoRenewStatus: r.autoRenewStatus, gracePeriodExpiresDate: r.gracePeriodExpiresDate };
     },
     notification: async (signed) => {
       const n = await v.verifyAndDecodeNotification(signed);
       return {
         notificationType: n.notificationType,
+        notificationUUID: n.notificationUUID,
         data: { environment: n.data?.environment, signedTransactionInfo: n.data?.signedTransactionInfo },
       };
     },
@@ -112,8 +115,9 @@ function appleApi(key: string, keyId: string, issuerId: string, bundleId: string
   const notFound = (e: unknown) => e instanceof APIException && e.httpStatusCode === 404;
   return {
     // Production first, then the sandbox (which includes App Review), as Apple recommends.
-    async transactionInfo(transactionId) {
+    async transactionInfo(transactionId, expected) {
       for (const environment of ['Production', 'Sandbox'] as const) {
+        if (expected && expected !== environment) continue;
         try {
           const res = await clients[environment].getTransactionInfo(transactionId);
           if (res.signedTransactionInfo) return { signed: res.signedTransactionInfo, environment };
@@ -141,6 +145,7 @@ function appleApi(key: string, keyId: string, issuerId: string, bundleId: string
           ) {
             return {
               status: item.status,
+              groupId: group.subscriptionGroupIdentifier,
               signedTransaction: item.signedTransactionInfo,
               signedRenewal: item.signedRenewalInfo,
             };

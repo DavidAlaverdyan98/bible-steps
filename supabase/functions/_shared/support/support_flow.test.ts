@@ -1,6 +1,7 @@
 import { assert, assertEquals } from 'jsr:@std/assert@1.0.19';
 
 import { supabaseAuthenticator } from '../auth.ts';
+import type { HeroesPurchase } from '../domain/heroesBilling.ts';
 import { err, ok } from '../domain/result.ts';
 import type { PurchaseStatus, StorePurchase, SupportStore } from '../domain/supportPurchase.ts';
 import { ANON_KEY, cleanUp, newUser, request, sql, SUPABASE_URL } from '../test_support.ts';
@@ -136,6 +137,34 @@ Deno.test({ name: 'support: Google and Apple', sanitizeOps: false, sanitizeResou
     for (const s of ['google', 'apple'] as const) {
       const store = stores[s];
       const pid = () => (s === 'apple' ? ids() : `tok-${crypto.randomUUID()}`);
+
+      await t.step(`D108/D92 ${s}: concurrent purchases and refund never mix ownership or lamps`, async () => {
+        const u = await newUser();
+        const id = pid();
+        const supportId = pid();
+        const support = monthly(s, supportId, u.id, { start: at(-1), end: at(29) });
+        store.set(supportId, support);
+        const heroes: HeroesPurchase = {
+          ...support, storePurchaseId: id, accountId: null, kind: 'heroes', planId: 'monthly',
+          productId: s === 'apple' ? 'bibleheroes.monthly' : 'bibleheroes', isTest: true,
+          graceUntil: null, renews: true,
+        };
+        store.answers.set(id, ok(heroes));
+        try {
+          const [res, paid, rejected] = await Promise.all([
+            notice(s, { id }), verified(u.token, s, supportId), verify(u.token, s, id),
+          ]);
+          assertEquals([res.status, paid.support.isSupporter, rejected.status], [200, true, 400]);
+          const [row] = await sql`select user_id,is_test,status from admin.heroes_subscriptions where purchase_id=${id}`;
+          assertEquals([row?.user_id, row?.is_test, row?.status], [null, true, 'active']);
+          store.answers.set(id, ok({ ...heroes, status: 'refunded', needsAcknowledge: false }));
+          assertEquals((await notice(s, { id })).status, 200);
+          assertEquals((await rows(u.id)).map((p) => p.status), ['active']);
+          assertEquals((await lamps(u.id)).length, 1);
+        } finally {
+          await sql`delete from admin.heroes_subscriptions where purchase_id=${id}`;
+        }
+      });
 
       await t.step(`D92 ${s}: a real purchase makes a supporter and gives the first lamp`, async () => {
         const u = await newUser();

@@ -1,4 +1,5 @@
 import { err, ok, type Result } from '../domain/result.ts';
+import { heroesPlan } from '../domain/heroesBilling.ts';
 import { readJsonBody } from '../http.ts';
 import {
   appleSubscriptionStatus,
@@ -17,6 +18,7 @@ export type AppleEnv = 'Production' | 'Sandbox';
 
 /** The decoded fields we use (JWSTransactionDecodedPayload). Dates are milliseconds. */
 export type AppleTransaction = {
+  subscriptionGroupIdentifier?: string;
   transactionId?: string;
   originalTransactionId?: string;
   productId?: string;
@@ -29,9 +31,10 @@ export type AppleTransaction = {
 };
 
 /** The decoded fields we use (JWSRenewalInfoDecodedPayload). */
-export type AppleRenewal = { autoRenewStatus?: number; gracePeriodExpiresDate?: number };
+export type AppleRenewal = { originalTransactionId?: string; autoRenewProductId?: string; autoRenewStatus?: number; gracePeriodExpiresDate?: number };
 
 export type AppleNotification = {
+  notificationUUID?: string;
   notificationType?: string;
   data?: { environment?: string; signedTransactionInfo?: string };
 };
@@ -45,11 +48,11 @@ export interface AppleVerifier {
 
 /** The App Store Server API calls we make; null means Apple doesn't know the transaction. */
 export interface AppleApi {
-  transactionInfo(transactionId: string): Promise<{ signed: string; environment: AppleEnv } | null>;
+  transactionInfo(transactionId: string, expected?: AppleEnv): Promise<{ signed: string; environment: AppleEnv } | null>;
   subscriptionStatus(
     originalTransactionId: string,
     environment: AppleEnv,
-  ): Promise<{ status: number; signedTransaction: string; signedRenewal: string } | null>;
+  ): Promise<{ status: number; groupId?: string; signedTransaction: string; signedRenewal: string } | null>;
 }
 
 export type AppleVerifiers = Record<AppleEnv, AppleVerifier>;
@@ -68,15 +71,17 @@ export class AppStore implements PurchaseStore {
   async lookup(proof: Proof): Promise<Lookup> {
     if (proof.store !== 'apple') return err('not_found');
     try {
-      const info = await this.api.transactionInfo(proof.transactionId);
-      if (info === null) return err('not_found');
+      const info = await this.api.transactionInfo(proof.transactionId, proof.environment);
+      if (!info || (proof.environment && proof.environment !== info.environment)) return err('not_found');
       const verifier = this.verifiers[info.environment];
       const tx = await verifier.transaction(info.signed);
       const product = tx.productId ? classifyProduct('apple', tx.productId, null) : null;
-      if (!product || !tx.transactionId || !tx.originalTransactionId) return err('unknown_product');
+      const heroes = tx.productId && heroesPlan('apple', tx.productId, null);
+      if ((!product && !heroes) || !tx.transactionId || tx.transactionId !== proof.transactionId ||
+        !tx.originalTransactionId) return err('unknown_product');
       const isTest = info.environment === 'Sandbox';
 
-      if (product.kind === 'once') {
+      if (product?.kind === 'once') {
         return ok({
           store: 'apple',
           storePurchaseId: tx.transactionId,
@@ -100,7 +105,8 @@ export class AppStore implements PurchaseStore {
       const latest = await verifier.transaction(current.signedTransaction);
       const renewal = await verifier.renewal(current.signedRenewal);
       const latestProduct = latest.productId ? classifyProduct('apple', latest.productId, null) : null;
-      if (!latestProduct || latestProduct.kind !== 'monthly') return err('unknown_product');
+      if (latest.originalTransactionId !== tx.originalTransactionId ||
+          renewal.originalTransactionId !== tx.originalTransactionId) return err('unknown_product');
       const status = appleSubscriptionStatus({
         status: current.status,
         autoRenew: renewal.autoRenewStatus === 1,
@@ -109,6 +115,27 @@ export class AppStore implements PurchaseStore {
       });
       const start = iso(latest.purchaseDate);
       const end = iso(latest.expiresDate);
+      if (heroes) {
+        const plan = latest.productId && heroesPlan('apple', latest.productId, null);
+        if (!plan || !latest.productId || !latest.transactionId || !start || !end ||
+          !current.groupId || current.groupId !== tx.subscriptionGroupIdentifier ||
+          current.groupId !== latest.subscriptionGroupIdentifier ||
+          tx.type !== 'Auto-Renewable Subscription' || latest.type !== tx.type) return err('unknown_product');
+        return ok({
+          store: 'apple', kind: 'heroes', productId: latest.productId, planId: plan,
+          storePurchaseId: tx.originalTransactionId, orderId: latest.transactionId,
+          // Apple changes plans within the original identity. Only Play replaces tokens.
+          accountId: null, isTest, status: status === 'replaced' ? 'expired' : status,
+          revokedAt: iso(latest.revocationDate),
+          renews: renewal.autoRenewStatus === 1,
+          renewalPlan: renewal.autoRenewStatus === 1 && renewal.autoRenewProductId
+            ? heroesPlan('apple', renewal.autoRenewProductId, null) : null,
+          paidUntil: end, graceUntil: status === 'grace_period' ? iso(renewal.gracePeriodExpiresDate) : null,
+          period: { start, end, exact: true }, replacesStorePurchaseId: null,
+          needsAcknowledge: false, needsConsume: false,
+        });
+      }
+      if (!latestProduct || latestProduct.kind !== 'monthly') return err('unknown_product');
       return ok({
         store: 'apple',
         storePurchaseId: tx.originalTransactionId,
@@ -166,6 +193,10 @@ export async function hintFromSignedPayload(
   try {
     const tx = await verifier.transaction(notice.data.signedTransactionInfo);
     if (!tx.transactionId) return ok({ kind: 'ignore' });
+    if (tx.productId && heroesPlan('apple', tx.productId, null)) {
+      return ok({ kind: 'lookup', eventId: notice.notificationUUID,
+        proof: { store: 'apple', transactionId: tx.transactionId, environment: env } });
+    }
     return ok({ kind: 'lookup', proof: { store: 'apple', transactionId: tx.transactionId } });
   } catch {
     return err('forged');

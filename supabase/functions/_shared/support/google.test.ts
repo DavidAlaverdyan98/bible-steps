@@ -208,3 +208,33 @@ Deno.test('D92 Google notice: the reader checks the token, then the package', as
   assert(read.ok && read.value.kind === 'lookup');
   assertEquals(await reader.read(push(null, n)), { ok: false, error: 'forged' });
 });
+
+Deno.test('D108 Google: route by verified item, acknowledge Heroes only and match the refunded order', async () => {
+  const item = {
+    productId: 'bibleheroes', expiryTime: '2027-02-01T09:00:00Z', latestSuccessfulOrderId: 'paid',
+    offerDetails: { basePlanId: 'quarterly' }, autoRenewingPlan: { autoRenewEnabled: true },
+  };
+  const raw = subscription({ lineItems: [item], linkedPurchaseToken: 'before', testPurchase: {} });
+  const proof = { store: 'google' as const, productId: 'supporter', purchaseToken: 'now', checkVoided: true };
+  const server = (orderId: string) => fakeGoogle({
+    'purchases/subscriptionsv2/tokens/now': { status: 200, body: raw },
+    'purchases/voidedpurchases': { status: 200, body: { voidedPurchases: [{ purchaseToken: 'now', orderId }] } },
+    'purchases/subscriptions/bibleheroes/tokens/now:acknowledge': { status: 200 },
+  });
+  const { store, calls } = server('old');
+  const found = await store.lookup(proof);
+  assert(found.ok && found.value.kind === 'heroes');
+  const p = found.value;
+  assertEquals([p.status, p.planId, p.orderId, p.replacesStorePurchaseId, p.accountId, p.isTest],
+    ['active', 'quarterly', 'paid', 'before', null, true]);
+  await store.confirm(p);
+  assertEquals(calls.at(-1), 'POST purchases/subscriptions/bibleheroes/tokens/now:acknowledge');
+  const refund = await server('paid').store.lookup(proof);
+  assert(refund.ok && refund.value.status === 'refunded' && !refund.value.needsAcknowledge);
+  const pending = fromSubscription('now', { ...raw, subscriptionState: 'SUBSCRIPTION_STATE_PENDING' });
+  assert(pending.ok && !pending.value.needsAcknowledge && !pending.value.paidUntil);
+  const grace = fromSubscription('now', { ...raw, subscriptionState: 'SUBSCRIPTION_STATE_IN_GRACE_PERIOD' });
+  assert(grace.ok && grace.value.kind === 'heroes' && !grace.value.paidUntil && grace.value.graceUntil === item.expiryTime);
+  assert(!fromSubscription('now', { ...raw, lineItems: [{ ...item, offerDetails: { basePlanId: 'weekly' } }] }).ok);
+  assert(!fromSubscription('before', raw).ok);
+});

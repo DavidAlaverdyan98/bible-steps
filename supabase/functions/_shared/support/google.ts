@@ -1,5 +1,6 @@
 import { z } from '../deps.ts';
 import { err, ok, type Result } from '../domain/result.ts';
+import { HEROES_GOOGLE_ID, heroesPlan } from '../domain/heroesBilling.ts';
 import { readJsonBody } from '../http.ts';
 import {
   classifyProduct,
@@ -9,7 +10,7 @@ import {
   type StorePurchase,
 } from '../domain/supportPurchase.ts';
 import { verifyPushToken, type Fetch, type KeySource, type PushCheck } from './google_auth.ts';
-import type { Lookup, NoticeHint, NoticeReader, Proof, PurchaseStore } from './types.ts';
+import type { Lookup, NoticeHint, NoticeReader, Proof, PurchaseStore, VerifiedPurchase } from './types.ts';
 
 /* D92, Google Play: the Play Developer API and real-time developer notifications.
    https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.subscriptionsv2
@@ -37,6 +38,7 @@ const SubscriptionV2 = z.object({
           productId: z.string(),
           expiryTime: z.string().optional(),
           latestSuccessfulOrderId: z.string().optional(),
+          autoRenewingPlan: z.object({ autoRenewEnabled: z.boolean().optional() }).optional(),
           offerDetails: z.object({ basePlanId: z.string().optional() }).passthrough().optional(),
         })
         .passthrough(),
@@ -53,9 +55,33 @@ const ProductPurchase = z.object({
 });
 
 /** subscriptionsv2 → our shape (pure, tested with sample answers). */
-export function fromSubscription(token: string, raw: unknown): Result<StorePurchase, 'unknown_product'> {
+export function fromSubscription(token: string, raw: unknown): Result<VerifiedPurchase, 'unknown_product'> {
   const s = SubscriptionV2.parse(raw);
-  const item = s.lineItems[0];
+  // A scheduled change can include a future item without a successful order.
+  const owned = s.lineItems.filter((i) => i.latestSuccessfulOrderId);
+  const item = s.lineItems.length === 1 ? s.lineItems[0] : owned.length === 1 ? owned[0] : undefined;
+  if (item?.productId === HEROES_GOOGLE_ID) {
+    const plan = heroesPlan('google', item.productId, item.offerDetails?.basePlanId ?? null);
+    const status = googleSubscriptionStatus(s.subscriptionState);
+    const expiry = item.expiryTime ?? null;
+    const orderId = item.latestSuccessfulOrderId ?? s.latestOrderId ?? null;
+    const entitled = ['active', 'cancelled', 'grace_period'].includes(status);
+    if (!plan || s.linkedPurchaseToken === token ||
+      (entitled && (!expiry || !s.startTime || !orderId || !item.autoRenewingPlan))) {
+      return err('unknown_product');
+    }
+    return ok({
+      store: 'google', kind: 'heroes', productId: item.productId, planId: plan,
+      storePurchaseId: token, orderId, accountId: null, isTest: s.testPurchase !== undefined,
+      status, renews: item.autoRenewingPlan?.autoRenewEnabled === true,
+      paidUntil: status === 'pending' || status === 'grace_period' ? null : expiry,
+      graceUntil: status === 'grace_period' ? expiry : null,
+      period: expiry && s.startTime ? { start: s.startTime, end: expiry, exact: false } : null,
+      replacesStorePurchaseId: s.linkedPurchaseToken ?? null,
+      needsAcknowledge: entitled && s.acknowledgementState === 'ACKNOWLEDGEMENT_STATE_PENDING',
+      needsConsume: false,
+    });
+  }
   const product = item
     ? classifyProduct('google', item.productId, item.offerDetails?.basePlanId ?? null)
     : null;
@@ -131,7 +157,7 @@ export class GooglePlayStore implements PurchaseStore {
   async lookup(proof: Proof): Promise<Lookup> {
     if (proof.store !== 'google' || proof.productId === null) return err('not_found');
     const token = encodeURIComponent(proof.purchaseToken);
-    const isSubscription = proof.productId === GOOGLE_SUBSCRIPTION_ID;
+    const isSubscription = proof.productId === GOOGLE_SUBSCRIPTION_ID || proof.productId === HEROES_GOOGLE_ID;
     if (!isSubscription && classifyProduct('google', proof.productId, null) === null) {
       return err('unknown_product');
     }
@@ -154,9 +180,9 @@ export class GooglePlayStore implements PurchaseStore {
       await res.body?.cancel();
       return err('unavailable');
     }
-    const raw: unknown = await res.json();
-    let parsed: Result<StorePurchase, 'unknown_product'>;
+    let parsed: Result<VerifiedPurchase, 'unknown_product'>;
     try {
+      const raw: unknown = await res.json();
       parsed = isSubscription
         ? fromSubscription(proof.purchaseToken, raw)
         : fromProduct(proof.purchaseToken, proof.productId, raw);
@@ -165,15 +191,17 @@ export class GooglePlayStore implements PurchaseStore {
     }
     if (!parsed.ok) return parsed;
     if (proof.checkVoided && parsed.value.status !== 'refunded') {
-      const voided = await this.isVoided(proof.purchaseToken, isSubscription);
+      const voided = await this.isVoided(proof.purchaseToken, isSubscription,
+        parsed.value.kind === 'heroes' ? parsed.value.orderId : null);
       if (voided === null) return err('unavailable');
-      if (voided) return ok({ ...parsed.value, status: 'refunded', needsAcknowledge: false, needsConsume: false });
+      if (voided) return ok({ ...parsed.value, status: 'refunded', needsAcknowledge: false,
+        needsConsume: false, ...(parsed.value.kind === 'heroes' && { revokedAt: voided.at }) });
     }
     return parsed;
   }
 
   /** Whether Google lists this purchase as refunded or revoked in the last 30 days (null: unknown). */
-  private async isVoided(purchaseToken: string, subscription: boolean): Promise<boolean | null> {
+  private async isVoided(purchaseToken: string, subscription: boolean, orderId: string | null): Promise<{at:string|null} | false | null> {
     const start = this.nowMs() - 30 * 86_400_000 + 60_000;
     let pageToken: string | undefined;
     for (let page = 0; page < 10; page++) {
@@ -191,21 +219,26 @@ export class GooglePlayStore implements PurchaseStore {
         return null;
       }
       const body = (await res.json()) as {
-        voidedPurchases?: { purchaseToken?: string }[];
+        voidedPurchases?: { purchaseToken?: string; orderId?: string; voidedTimeMillis?: string }[];
         tokenPagination?: { nextPageToken?: string };
       };
-      if (body.voidedPurchases?.some((v) => v.purchaseToken === purchaseToken)) return true;
+      const match = body.voidedPurchases?.find((v) => v.purchaseToken === purchaseToken &&
+        (!orderId || v.orderId === orderId));
+      if (match) {
+        const at = new Date(Number(match.voidedTimeMillis));
+        return {at: Number.isFinite(at.getTime()) ? at.toISOString() : null};
+      }
       pageToken = body.tokenPagination?.nextPageToken;
       if (!pageToken) return false;
     }
-    return false;
+    return null;
   }
 
-  async confirm(p: StorePurchase): Promise<void> {
+  async confirm(p: VerifiedPurchase): Promise<void> {
     const token = encodeURIComponent(p.storePurchaseId);
     let path: string | null = null;
-    if (p.kind === 'monthly' && p.needsAcknowledge) {
-      path = `purchases/subscriptions/${GOOGLE_SUBSCRIPTION_ID}/tokens/${token}:acknowledge`;
+    if (p.kind !== 'once' && p.needsAcknowledge) {
+      path = `purchases/subscriptions/${encodeURIComponent(p.productId)}/tokens/${token}:acknowledge`;
     } else if (p.kind === 'once' && p.needsConsume) {
       path = `purchases/products/${encodeURIComponent(p.productId)}/tokens/${token}:consume`;
     }
@@ -217,7 +250,7 @@ export class GooglePlayStore implements PurchaseStore {
 }
 
 const PushBody = z.object({
-  message: z.object({ data: z.string().max(20_000) }).passthrough(),
+  message: z.object({ data: z.string().max(20_000), messageId: z.string().max(128).optional() }).passthrough(),
 });
 
 const DeveloperNotification = z
@@ -286,6 +319,10 @@ export class GoogleNoticeReader implements NoticeReader {
     } catch {
       return err('invalid' as const);
     }
-    return hintFromNotification(decoded, this.packageName);
+    const hint = hintFromNotification(decoded, this.packageName);
+    if (hint.ok && hint.value.kind === 'lookup' && push.data.message.messageId) {
+      hint.value.eventId = push.data.message.messageId;
+    }
+    return hint;
   }
 }

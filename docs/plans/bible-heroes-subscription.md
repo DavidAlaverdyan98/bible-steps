@@ -81,6 +81,22 @@ personal data. Pending payments grant nothing. Cancellation lasts to the paid da
 store-confirmed grace, lock on hold or retry outside grace, restore on recovery and revoke
 refunded access. Apply plan changes at the next billing date. Prevent duplicate cross-store buys.
 
+**H4 operations** — keep the existing Apple and Google notice endpoints and credentials.
+For recovery, configure a trusted scheduler to POST to `reconcile-subscriptions` every five
+minutes with the server-only `BILLING_RECONCILE_SECRET` in the `x-billing-secret` header.
+Use an independent random value, held only by the scheduler and the function. No schedule
+is created by the migration. Each call leases up to ten due purchases for five minutes.
+Monitor failed batches and backlog age. Normal checks run within six hours or near expiry.
+Retries cover unacknowledged payments and missing predecessors. H5 must reject claims and
+guest access while any replaced predecessor still needs verification. Never treat the
+acknowledgment decision as permission to download.
+
+For [Google base-plan changes](https://developer.android.com/google/play/billing/subscriptions),
+choose charge at the next billing date. Play can replace the token immediately. Keep the
+paid duration as the current plan and show the new duration as scheduled until renewal.
+Apple reports the next product through signed renewal information. H5 wires the Heroes
+adapter to verification behind the existing native module guard. H8 supplies store offers.
+
 ### H5 ★ · Guests, restore and claims
 
 Guests present the full Apple signed transaction or Google purchase token over HTTPS to

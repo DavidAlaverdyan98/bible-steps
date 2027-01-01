@@ -2,11 +2,6 @@ import {
   deepLinkToSubscriptions,
   fetchProducts,
   finishTransaction,
-  getAvailablePurchases,
-  initConnection,
-  purchaseErrorListener,
-  purchaseUpdatedListener,
-  requestPurchase,
   restorePurchases,
   type Product,
   type ProductSubscription,
@@ -23,6 +18,7 @@ import {
   type SupportStore,
 } from '@/domain/supportPurchase.ts';
 import { log } from '@/lib/log';
+import { billingOwned, connectBilling, listenBilling, openBillingSheet } from '../billing/nativeBilling';
 
 import { manageUrl } from './manageLink';
 import { StoreError, type StorePort, type StorePurchase } from './storePort';
@@ -37,17 +33,12 @@ const codeOf = (e: unknown): string =>
     : 'unknown';
 
 export function iapPort(store: SupportStore): StorePort {
-  let connected: Promise<boolean> | null = null;
   /** Google: the offer token of each base plan, needed to buy it. */
   const offerTokens = new Map<string, string>();
 
-  const connect = () => {
-    connected ??= initConnection().catch((e: unknown) => {
-      connected = null;
-      throw new StoreError(codeOf(e));
-    });
-    return connected;
-  };
+  const connect = () => connectBilling().catch((e: unknown) => {
+    throw new StoreError(codeOf(e));
+  });
 
   const toPurchase = (p: Purchase): StorePurchase | null => {
     const basePlanId = store === 'google' ? (p.currentPlanId ?? null) : null;
@@ -147,7 +138,7 @@ export function iapPort(store: SupportStore): StorePort {
       await connect();
       try {
         if (ref.kind === 'once') {
-          await requestPurchase({
+          await openBillingSheet(ref.productId, {
             type: 'in-app',
             request: {
               google: { skus: [ref.productId], obfuscatedAccountId: accountId },
@@ -158,7 +149,7 @@ export function iapPort(store: SupportStore): StorePort {
         }
         const offerToken = ref.basePlanId ? offerTokens.get(ref.basePlanId) : undefined;
         if (store === 'google' && !offerToken) throw new StoreError('item-unavailable');
-        await requestPurchase({
+        await openBillingSheet(ref.productId, {
           type: 'subs',
           request: {
             google: {
@@ -182,15 +173,13 @@ export function iapPort(store: SupportStore): StorePort {
       }
     },
     listen(onPurchase, onError) {
-      const a = purchaseUpdatedListener((p) => {
-        const purchase = toPurchase(p);
-        if (purchase) onPurchase(purchase);
+      return listenBilling('support', {
+        purchase(p) {
+          const purchase = toPurchase(p);
+          if (purchase) onPurchase(purchase);
+        },
+        error: (code) => onError(new StoreError(code)),
       });
-      const b = purchaseErrorListener((e) => onError(new StoreError(e.code ?? 'unknown')));
-      return () => {
-        a.remove();
-        b.remove();
-      };
     },
     async finish(purchase) {
       await finishTransaction({
@@ -200,7 +189,7 @@ export function iapPort(store: SupportStore): StorePort {
     },
     async owned() {
       await connect();
-      const all = await getAvailablePurchases();
+      const all = await billingOwned('support');
       return all.flatMap((p) => {
         const purchase = toPurchase(p);
         return purchase ? [purchase] : [];

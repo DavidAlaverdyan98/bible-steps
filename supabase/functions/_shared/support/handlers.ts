@@ -1,4 +1,5 @@
 import type { Authenticate } from '../auth.ts';
+import { saveHeroes } from '../billing/heroes_store.ts';
 import type { Sql } from '../deps.ts';
 import { z } from '../deps.ts';
 import type { StorePurchase, SupportStore } from '../domain/supportPurchase.ts';
@@ -66,6 +67,9 @@ export async function handleVerifySupport(req: Request, deps: VerifyDeps): Promi
     }
   }
   const purchase = found.value;
+  if (purchase.kind === 'heroes') {
+    return errorResponse(400, 'unknown_product', 'This is not a Bible Steps support product.');
+  }
   const now = deps.now().toISOString();
 
   let outcome: { ok: false } | { ok: true; body: VerifySupportResponse };
@@ -134,6 +138,8 @@ export async function handleNotice(req: Request, deps: NoticeDeps): Promise<Resp
     return errorResponse(500, 'internal', 'Try again.');
   }
 
+  const checked = deps.now().toISOString();
+  const eventId = hint.value.eventId;
   const found = await store.lookup(proof);
   if (!found.ok) {
     // Not ours or unknown to the store: nothing to save. The store unreachable: send it again.
@@ -145,6 +151,7 @@ export async function handleNotice(req: Request, deps: NoticeDeps): Promise<Resp
   let applied = false;
   try {
     applied = await deps.sql.begin(async (tx) => {
+      if (purchase.kind === 'heroes') return saveHeroes(tx, purchase, checked, eventId);
       // A deleted account, or no account at all: save nothing (D92, R28).
       const result = await applyPurchase(tx, purchase, null, deps.now().toISOString());
       return result.ok;

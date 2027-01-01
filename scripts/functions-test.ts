@@ -59,6 +59,7 @@ const FUNCTIONS = [
   'friends',
   'challenges',
   'verify-support',
+  'reconcile-subscriptions',
 ];
 
 /**

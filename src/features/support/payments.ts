@@ -158,11 +158,12 @@ export function createPayments(deps: PaymentsDeps) {
     const fail = (error: PurchaseError): PurchaseResult => ({ ok: false, error });
     const port = deps.port;
     const accountId = deps.userId();
-    if (!port || !deps.api || accountId === null) return fail('failed');
+    if (!port || !deps.api || accountId === null || waiting) return fail('failed');
     const ref = offerRef(port.store, offer.kind, offer.amount);
     if (!ref) return fail('failed');
     const before = state.getState().summary?.lamps ?? [];
     const running = offer.kind === 'monthly' ? await runningGoogleToken() : null;
+    if (waiting || deps.userId() !== accountId) return fail('failed');
     const replaces = running ? { token: running, mode: GOOGLE_PLAN_CHANGE_MODE } : null;
 
     const answer = new Promise<StorePurchase | StoreError>((resolve) => {
@@ -172,10 +173,7 @@ export function createPayments(deps: PaymentsDeps) {
       await port.buy({ ref, accountId, replaces });
     } catch (e) {
       const error = e instanceof StoreError ? e : new StoreError(codeOf(e));
-      if (storeErrorOutcome(error.code) !== 'ignore') {
-        waiting?.resolve(error);
-        waiting = null;
-      }
+      onError(error);
     }
     const result = await answer;
 

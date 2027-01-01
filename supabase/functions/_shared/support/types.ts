@@ -1,4 +1,5 @@
 import type { Result } from '../domain/result.ts';
+import type { HeroesPurchase } from '../domain/heroesBilling.ts';
 import type { StorePurchase, SupportStore } from '../domain/supportPurchase.ts';
 
 /* D92: Google Play and the App Store behind the same small interface, so the rules
@@ -15,7 +16,7 @@ export type Proof =
       /** A refund notice: also ask Google's Voided Purchases API. */
       checkVoided?: boolean;
     }
-  | { store: 'apple'; transactionId: string };
+  | { store: 'apple'; transactionId: string; environment?: 'Production' | 'Sandbox' };
 
 export type LookupError =
   /** The store doesn't know this purchase (or it isn't for this app). */
@@ -25,7 +26,8 @@ export type LookupError =
   /** The store couldn't be reached or refused our credentials: try again later. */
   | 'unavailable';
 
-export type Lookup = Result<StorePurchase, LookupError>;
+export type VerifiedPurchase = StorePurchase | HeroesPurchase;
+export type Lookup = Result<VerifiedPurchase, LookupError>;
 
 /** One store, asked by the server itself: never trust what the phone says. */
 export interface PurchaseStore {
@@ -37,11 +39,11 @@ export interface PurchaseStore {
    * (also after a plan change) and consumes a gift so it can be bought again. Apple: nothing (the
    * app finishes the transaction). Throws when the store refused, so the caller answers an error.
    */
-  confirm(purchase: StorePurchase): Promise<void>;
+  confirm(purchase: VerifiedPurchase): Promise<void>;
 }
 
 /** What a store notice asks us to look at again. Only a hint: the store is asked for the state. */
-export type NoticeHint = { kind: 'lookup'; proof: Proof } | { kind: 'ignore' };
+export type NoticeHint = { kind: 'lookup'; proof: Proof; eventId?: string } | { kind: 'ignore' };
 
 export type NoticeError = 'forged' | 'invalid';
 

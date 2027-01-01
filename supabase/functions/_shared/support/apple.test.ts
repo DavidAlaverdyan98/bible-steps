@@ -46,6 +46,7 @@ function fakeApi(opts: {
     transactionInfo: async (id) =>
       id === opts.tx.transactionId ? { signed: await signJws(opts.tx), environment } : null,
     subscriptionStatus: async () => ({
+      groupId: opts.tx.subscriptionGroupIdentifier as string | undefined,
       status: opts.status ?? 1,
       signedTransaction: await signJws(opts.latest ?? opts.tx),
       signedRenewal: await signJws({
@@ -210,4 +211,30 @@ Deno.test('D92 Apple notice: a forged notice is refused', async () => {
 Deno.test('D92 Apple notice: a TEST notice changes nothing', async () => {
   const hint = await hintFromSignedPayload(await notice('TEST', { signedTransactionInfo: undefined })(), testVerifiers());
   assertEquals(hint, { ok: true, value: { kind: 'ignore' } });
+});
+
+Deno.test('D108 Apple: signed sandbox Heroes change, grace and refund stay apart from Support', async () => {
+  const tx = transaction({ productId: 'bibleheroes.monthly', subscriptionGroupIdentifier: '1234' }, 'Sandbox');
+  const latest = { ...tx, productId: 'bibleheroes.yearly', transactionId: '2000000000000003' };
+  const env = { tx, latest, environment: 'Sandbox' as const };
+  const grace = T0 + 33 * DAY;
+  const changed = await lookup(fakeApi({ ...env, status: 4, renewal: { gracePeriodExpiresDate: grace } }));
+  assert(changed.ok && changed.value.kind === 'heroes');
+  const p = changed.value;
+  assertEquals([p.planId, p.isTest, p.accountId, p.orderId], ['yearly', true, null, latest.transactionId]);
+  assertEquals([p.paidUntil, p.graceUntil], [new Date(tx.expiresDate).toISOString(), new Date(grace).toISOString()]);
+  const refund = await lookup(fakeApi({ ...env, status: 5 }));
+  assert(refund.ok && refund.value.status === 'refunded');
+  for (const bad of [
+    { latest: { ...latest, productId: 'supporter.monthly.5' } },
+    { latest: { ...latest, subscriptionGroupIdentifier: '4321' } },
+    { latest: { ...latest, originalTransactionId: '123' } },
+    { renewal: { originalTransactionId: '123' } },
+  ]) {
+    assertEquals(await lookup(fakeApi({ ...env, ...bad })), { ok: false, error: 'unknown_product' });
+  }
+  const wrong = await new AppStore(fakeApi(env), testVerifiers()).lookup({
+    store: 'apple', transactionId: tx.transactionId, environment: 'Production',
+  });
+  assert(!wrong.ok);
 });
