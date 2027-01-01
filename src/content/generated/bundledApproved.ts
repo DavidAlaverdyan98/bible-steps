@@ -15,3 +15,6 @@ export const bundledCourses: readonly unknown[] = [
 export const bundledLessons: readonly unknown[] = [
 
 ];
+
+/** D108: paid Bible Heroes lessons, for locked rows: IDs and titles only, never a body. */
+export const heroesOutline: readonly unknown[] = [];

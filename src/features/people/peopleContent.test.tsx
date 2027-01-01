@@ -70,11 +70,18 @@ describe('People of the Bible with the real content (D98)', () => {
     expect(PEOPLE).toHaveLength(36);
   });
 
-  it('D108: every hero with lessons has exactly one free introduction offline', async () => {
+  it('D108: offline, every hero lists all lessons: the first free, the rest titled with a lock and no body', async () => {
     const shown = (await renderHook(() => usePeople())).result.current;
     expect(shown.map((v) => v.person.id)).toEqual(withLessons.map((p) => p.id));
     for (const view of shown) {
-      expect(view.lessons.map((l) => l.lessonId)).toEqual(view.person.lessons.slice(0, 1));
+      expect(view.lessons.map((l) => l.lessonId)).toEqual(view.person.lessons);
+      const [first, ...paid] = view.lessons;
+      expect(first?.entry).not.toBeNull();
+      expect(first?.state).toBe('open');
+      for (const row of paid) {
+        expect([row.state, row.entry]).toEqual(['paid', null]);
+        expect(row.title.length).toBeGreaterThan(0);
+      }
     }
     expect(completionFor({ course: 'bible-people', id: 'pp-1-01', lang: 'en' })).toBeNull();
   });

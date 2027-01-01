@@ -14,16 +14,28 @@ const STATE_ICON = {
   done: 'checkmark-circle',
   open: 'play-circle',
   locked: 'lock-closed',
+  paid: 'lock-closed',
+  downloading: 'cloud-download-outline',
 } as const;
 const STATE_LABEL = {
   done: 'people.lessonDone',
   open: 'people.lessonOpen',
   locked: 'people.lessonLocked',
+  paid: 'people.lessonPaid',
+  downloading: 'people.lessonDownloading',
+} as const;
+const STATE_HINT = {
+  done: undefined,
+  open: undefined,
+  locked: 'people.lockedHint',
+  paid: 'people.paidHint',
+  downloading: 'people.downloadingHint',
 } as const;
 
 /**
  * D98: one lesson on a person's page: done, open or locked, its passage in words and "Read in the
- * Bible" (never a reference, R14). Done lessons can be repeated (D9).
+ * Bible" (never a reference, R14). Done lessons can be repeated (D9). D108: a paid lesson shows
+ * its title with a lock and opens the plans; while its pack downloads it waits.
  */
 export const PersonLessonRow = memo(function PersonLessonRow({
   lesson,
@@ -39,20 +51,24 @@ export const PersonLessonRow = memo(function PersonLessonRow({
 }) {
   const { t } = useTranslation();
   const { colors, road } = useTheme();
-  const { entry, state } = lesson;
+  const { state } = lesson;
   const iconColor =
     state === 'done' ? colors.success : state === 'open' ? colors.primary : road.muted;
   const muted = { value: road.muted };
-  const title = entry.lesson.title;
+  const title = lesson.title;
   const label = t(STATE_LABEL[state], { title });
+  const hintKey = STATE_HINT[state];
+  const hint = hintKey ? t(hintKey) : undefined;
+  // A lesson that opens nothing yet: not yet reached, or still downloading.
+  const waiting = state === 'locked' || state === 'downloading';
   return (
     <SceneCard style={styles.card}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={next ? `${label}. ${t('people.upNext')}` : label}
-        accessibilityHint={state === 'locked' ? t('people.lockedHint') : undefined}
-        accessibilityState={{ disabled: state === 'locked' }}
-        disabled={state === 'locked'}
+        accessibilityHint={hint}
+        accessibilityState={{ disabled: waiting }}
+        disabled={waiting}
         onPress={onOpen}
         style={styles.row}
       >
@@ -65,18 +81,18 @@ export const PersonLessonRow = memo(function PersonLessonRow({
           ) : null}
           <Text variant="label">{title}</Text>
           <Text variant="caption" color={muted}>
-            {entry.lesson.passageLabel}
+            {lesson.passageLabel}
           </Text>
-          {state === 'locked' ? (
+          {hint ? (
             <Text variant="caption" color={muted}>
-              {t('people.lockedHint')}
+              {hint}
             </Text>
           ) : null}
         </View>
       </Pressable>
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel={t('people.readLabel', { passage: entry.lesson.passageLabel })}
+        accessibilityLabel={t('people.readLabel', { passage: lesson.passageLabel })}
         onPress={onRead}
         style={styles.read}
       >

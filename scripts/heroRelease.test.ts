@@ -1,4 +1,4 @@
-import { renderBundle } from './content-files';
+import { heroesOutline, renderBundle } from './content-files';
 import { containsPaidExercise, heroReleaseProblems, paidExerciseIds } from './heroRelease';
 
 it('D108: approval never puts paid lessons in the app, including level one', () => {
@@ -23,4 +23,20 @@ it('D108: safe outlines and free exercises pass, embedded paid exercises fail', 
   expect(containsPaidExercise('pp-1-01-e1 pp-1-02 pp-2-01-e1', ids)).toBe(false);
   expect(containsPaidExercise('pp-1-02-e1', ids)).toBe(true);
   expect(containsPaidExercise('pp-36-02-e1', ids)).toBe(true);
+});
+
+it('D108: the locked-row outline lists paid lessons with titles only, never a body; production only approved', () => {
+  const paths = ['01', '02', '03'].map((n) => `content/courses/bible-people/en/level-2/pp-2-${n}.json`);
+  const all = heroesOutline(paths, () => true);
+  expect(all.map((e) => e.id)).toEqual(['pp-2-02', 'pp-2-03']);
+  for (const entry of all) {
+    expect(Object.keys(entry).sort()).toEqual(['id', 'lang', 'level', 'passageLabel', 'passageRef', 'position', 'title']);
+  }
+  const text = JSON.stringify(all);
+  expect(containsPaidExercise(text, paidExerciseIds())).toBe(false);
+  expect(text).not.toMatch(/exercises|summary|reflection/);
+  expect(heroesOutline(paths, (p) => p.endsWith('pp-2-03.json')).map((e) => e.id)).toEqual(['pp-2-03']);
+  // Generated files: every build has an outline; the test course has none.
+  expect(renderBundle(paths, 'app')).toContain('export const heroesOutline');
+  expect(renderBundle(paths, 'test-course')).not.toContain('heroesOutline');
 });

@@ -11,6 +11,7 @@ import { localDate } from '@/domain/time.ts';
 import { i18n, setUiLanguage } from '@/i18n';
 import { setClockForTests } from '@/lib/clock';
 import { SIGNED_OUT, useAccount } from '@/state/account';
+import { useHeroes } from '@/state/heroes';
 import { usePacks } from '@/state/packs';
 import { usePeople } from '@/state/people';
 import { useProgress } from '@/state/progress';
@@ -51,6 +52,13 @@ jest.mock('@/content/loader', () => {
     setDownloadedLessons: loader.setDownloaded,
   };
 });
+// D108: sample people, so no real outline; the D108 test below sets one.
+const mockOutline = jest.fn((): unknown[] => []);
+jest.mock('@/content/heroesOutline', () => ({
+  heroOutline: (level: number, lang: string) =>
+    (mockOutline() as { level: number; lang: string }[]).filter((e) => e.level === level && e.lang === lang),
+  outlineLesson: () => null,
+}));
 jest.mock('@/config/env', () => ({
   ...jest.requireActual<typeof import('@/config/env')>('@/config/env'),
   env: { contentChannel: 'development', feedbackUrl: undefined },
@@ -273,6 +281,44 @@ describe('People of the Bible screens (D98)', () => {
     expect(screen.queryByText('Deeper Bible')).toBeNull();
     // R5, R7: the course is never added to "My courses".
     expect(useSettings.getState().activeCourses).toEqual([]);
+  });
+
+  it('D108: paid lessons show their title with a lock and open the plans; with access they wait for their pack', async () => {
+    const intro = getLesson('pp-2-01', 'en', 'development');
+    if (!intro.ok) throw new Error('pp-2-01');
+    const { passageLabel, passageRef } = intro.value.lesson;
+    mockOutline.mockReturnValue([
+      { id: 'pp-2-09', lang: 'en', level: 2, position: 9, title: 'A paid story', passageLabel, passageRef },
+    ]);
+    try {
+      const onOpenLesson = jest.fn();
+      await render(<PersonPage id="noah" onOpenLesson={onOpenLesson} />);
+      const paid = screen.getByRole('button', { name: i18n.t('people.lessonPaid', { title: 'A paid story' }) });
+      expect(paid).toBeEnabled();
+      expect(screen.getByText(i18n.t('people.paidHint'))).toBeOnTheScreen();
+      await fireEvent.press(paid);
+      expect(onOpenLesson).toHaveBeenCalledWith('pp-2-09');
+      // Story order is kept: the paid row comes after the lessons before it.
+      const rows = screen.getByTestId('person-lessons-list').props.data as { lessonId: string }[];
+      expect(rows.at(-1)?.lessonId).toBe('pp-2-09');
+
+      useHeroes.setState({
+        owner: null,
+        access: {
+          status: 'active', plan: 'monthly', nextPlan: null, store: 'google', isTest: true, simulated: true,
+          renews: true, paidUntil: '2027-02-11T15:00:00.000Z', graceUntil: null,
+          accessUntil: '2027-02-11T15:00:00.000Z', offlineUntil: '2027-01-18T15:00:00.000Z',
+          verifiedAt: '2027-01-11T14:00:00.000Z', mine: false,
+        },
+      });
+      await render(<PersonPage id="noah" onOpenLesson={onOpenLesson} />);
+      expect(
+        screen.getByRole('button', { name: i18n.t('people.lessonDownloading', { title: 'A paid story' }) }),
+      ).toBeDisabled();
+    } finally {
+      mockOutline.mockReturnValue([]);
+      useHeroes.setState({ access: null, owner: null });
+    }
   });
 
   it("D98: people don't lock each other, and the lesson screen follows the same rule", async () => {
@@ -498,6 +544,10 @@ describe('People of the Bible screens (D98)', () => {
       return {
         lessonId,
         state: i === 0 ? ('open' as const) : ('locked' as const),
+        title: `Lesson item ${i + 1}`,
+        passageLabel: sample.value.lesson.passageLabel,
+        passageRef: sample.value.lesson.passageRef,
+        lang: sample.value.lesson.lang,
         entry: {
           ...sample.value,
           lesson: {

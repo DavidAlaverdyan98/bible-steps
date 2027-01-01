@@ -66,7 +66,7 @@ export function PersonScreen({
         onOpen={() => onOpenLesson(lesson.lessonId)}
         onRead={() => {
           // D25: the in-app browser, so coming back is one tap.
-          const { passageRef, lang: lessonLang } = lesson.entry.lesson;
+          const { passageRef, lang: lessonLang } = lesson;
           WebBrowser.openBrowserAsync(readerUrl(passageRef, lessonLang)).catch(() =>
             log.warn('The reader could not be opened'),
           );
