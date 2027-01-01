@@ -401,8 +401,9 @@ signature instead, so the gateway's check would refuse every notice.
 **Both stores**
 - The price **as the store gives it** (localized), and that it's **monthly and renews
   automatically** until cancelled.
-- What the supporter gets: the badge and one new lamp a month, the same at every amount; that every
-  lesson stays free; that one-time gifts give a thank-you only (Apple 3.1.2(c): describe what the
+- What the supporter gets: the badge and one new lamp a month, the same at every amount. Simple
+  Bible and Deeper Bible stay free. Bible Heroes is a separate subscription (D108).
+  One-time gifts give a thank-you only (Apple 3.1.2(c): describe what the
   user gets for the price).
 - How to **cancel or change** the plan, with a link: Google's subscription center
   `https://play.google.com/store/account/subscriptions?sku=supporter&package=<package>`; on iPhone

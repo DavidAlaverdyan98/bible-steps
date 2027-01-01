@@ -53,7 +53,7 @@ export function PersonComplete({
           <Text align="center">{t('people.completeStory')}</Text>
           <PersonIcon icon={me.person.icon} size={sizes.personTile.header} />
           <Text color="textMuted" align="center">
-            {t('people.completeCount', { count: me.lessons.length })}
+            {t('people.completeCount', { count: me.person.lessons.length })}
           </Text>
         </View>
       ) : null}

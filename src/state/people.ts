@@ -5,8 +5,11 @@ import type { Person } from '@/content/people';
 import { PEOPLE } from '@/content/peopleData';
 import { PEOPLE_COURSE_ID } from '@/domain/config.ts';
 
+import { doneLessonIds } from '@/domain/preview.ts';
+
 import { usePacks } from './packs';
-import { useLessonStates } from './selectors';
+import { useLessonStates, useMyResults } from './selectors';
+import { useServer } from './server';
 
 /* People of the Bible on the phone (D98): one course, `bible-people`, where each person is one
    level (level = `order`). Its lessons open per person (src/domain/unlock.ts). */
@@ -34,6 +37,12 @@ export type PersonView = {
  */
 export function usePeople(): PersonView[] {
   const lessons = useLessonStates(PEOPLE_COURSE_ID);
+  const results = useMyResults();
+  const snapshot = useServer((s) => s.snapshot);
+  const completed = useMemo(
+    () => new Set(doneLessonIds(snapshot, results, PEOPLE_COURSE_ID)),
+    [snapshot, results],
+  );
   const manifest = usePacks((s) => s.known);
   return useMemo(
     () =>
@@ -50,18 +59,18 @@ export function usePeople(): PersonView[] {
           (p) => p.course === PEOPLE_COURSE_ID && p.level === person.order,
         );
         if (own.length === 0 && !coming) return [];
-        const done = own.filter((l) => l.state === 'done').length;
+        const done = person.lessons.filter((id) => completed.has(id)).length;
         return [
           {
             person,
             lessons: own,
             done,
-            finished: own.length > 0 && done === own.length,
+            finished: done === person.lessons.length,
             onPhone: own.length > 0,
           },
         ];
       }),
-    [lessons, manifest],
+    [lessons, manifest, completed],
   );
 }
 

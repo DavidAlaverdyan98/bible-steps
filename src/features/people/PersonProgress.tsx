@@ -11,11 +11,11 @@ import { sizes, spacing } from '@/ui/tokens';
 
 /** D98: "3 of 16" with a bar, "Finished" with a full bar, or "downloads when you're online". */
 export function personProgressLabel(
-  view: Pick<PersonView, 'done' | 'lessons' | 'finished' | 'onPhone'>,
+  view: Pick<PersonView, 'done' | 'person' | 'finished' | 'onPhone'>,
   t: TFunction,
 ): string {
   if (!view.onPhone) return t('people.notDownloaded');
-  const counts = t('people.progressLabel', { count: view.done, total: view.lessons.length });
+  const counts = t('people.progressLabel', { count: view.done, total: view.person.lessons.length });
   return view.finished ? `${t('people.finished')}. ${counts}` : counts;
 }
 
@@ -30,7 +30,7 @@ export function PersonProgress({ view }: { view: PersonView }) {
       </Text>
     );
   }
-  const total = view.lessons.length;
+  const total = view.person.lessons.length;
   return (
     <View style={styles.row}>
       <View style={styles.bar}>

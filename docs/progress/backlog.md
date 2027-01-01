@@ -6,6 +6,11 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **Store release settings still use placeholders** (`src/config/support.ts:7`,
+  `src/config/inviteDomain.ts:7`). D103 blocks production builds until David supplies the real
+  support mailbox and invite domain. Set both during Step 5 setup and rerun `npm run check:release`.
+  *(H2, Jan 1, 2027)*
+
 - [x] **Two decisions are numbered D95** (`docs/decisions.md`): "Show all levels" (Courses section)
   and "The app also opens in Expo Go" (Game design section). Code and tests cite both as D95.
   *Fix:* renumber the later one, D97 for example, and update its citations in code and docs.

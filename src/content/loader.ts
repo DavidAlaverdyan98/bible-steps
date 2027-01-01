@@ -57,13 +57,17 @@ export function createContentLoader(bundle: Bundle) {
     return (parsed = ok({ courses, lessons }));
   }
 
-  /** The bundled lessons, then downloaded ones of level 2+ that the bundle doesn't have. */
+  /** R22, D108: private stories can include level 1. Free introductions can get pack updates. */
   function allLessons(bundled: readonly Lesson[]): Lesson[] {
-    const has = new Set(bundled.map((l) => `${l.id}/${l.lang}`));
-    return [
-      ...bundled,
-      ...downloaded.filter((l) => l.level >= 2 && !has.has(`${l.id}/${l.lang}`)),
-    ];
+    const byId = new Map(bundled.map((l) => [`${l.id}/${l.lang}`, l]));
+    for (const lesson of downloaded) {
+      const hero = lesson.course === PEOPLE_COURSE_ID;
+      if (!hero && lesson.level < 2) continue;
+      const key = `${lesson.id}/${lesson.lang}`;
+      const current = byId.get(key);
+      if (!current || (hero && lesson.version > current.version)) byId.set(key, lesson);
+    }
+    return [...byId.values()];
   }
 
   const api = {

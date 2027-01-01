@@ -20,6 +20,7 @@ the legal texts themselves are drafted in Step 5 and checked by a lawyer (O7).
 | Friends, blocks, reports, challenges | server, Step 4 | the social features | account deleted (reports: see below) | the people involved |
 | Push token | server, Step 4 | challenge notifications | sign-out, dead token, or account deleted | Expo's push service, then Google's Firebase Cloud Messaging (Android) or Apple's APNs (iPhone), for delivery only (D79) |
 | Push tickets (ticket ID and token) | server, Step 4 | find dead tokens (D79) | receipt checked, 24 hours at most, or account deleted | — |
+| Bible Heroes (D108, planned for H3–H6) | server, plus app-private downloads on the phone | verify a store purchase, renew access and validate delayed results. Keep the store ID or token, environment, plan, status, renewal and access dates, replacement links and minimal event history. Account link empty until claimed | remove association on account deletion and clear downloads when access ends | Apple or Google verifies purchases. No sharing with friends or analytics. Never log proofs. |
 | Support purchases (D92): store (Google or Apple), test or real, product and plan ID, monthly or once, status, paid-until date, the store's purchase ID and order ID, and which plan replaced which | server | check payments with the store, show the badge and plan (R29) | account deleted | Google or Apple (we ask them for the purchase's state); the purchase and order IDs are never readable by the app and never logged |
 | Collected lamps (D92): lamp ID and the paid period it came from | server | My lamps; one lamp per paid month | account deleted (kept after cancelling or a refund) | — |
 | "Show my badge to others" (D92), off by default | server (profile) | show the supporter badge to friends and challenge members | changed or account deleted (kept when support ends) | friends and challenge members see only one yes or no: yes only while you support AND the setting is on; never the amount, plan, dates or purchases, and nothing says a badge is hidden |
@@ -55,10 +56,10 @@ membership, free text of any kind except an optional report note (Step 4).
   daily activity, streak, review items, enrollments, friendships, invites, challenge memberships,
   push tokens, support purchases and collected lamps (D92). Blocks are deleted. Reports this user made about others are kept with the reporter's ID
   removed (set to null), for moderation history.
-- **Support (D92):** deleting the account doesn't cancel a store subscription. Google and Apple
-  keep their own payment records, which we don't control; our copy is deleted. Before deleting,
-  the app warns a supporter whose plan will renew and links to the store they pay through
-  (backlog: support screens and the deletion web page).
+- **Support and Bible Heroes (D92, D108):** deleting the account doesn't cancel a store subscription. Google and Apple
+  keep their own payment records. Remove Support records and the Heroes account link on deletion.
+  Warn about each renewing plan and link to its store before deletion in the app and on the
+  web. Heroes warnings are planned for H9.
 - **Apple:** an account made with Sign in with Apple must also have its Apple token revoked when it
   is deleted (Apple's rule). Not built yet: open item O13, due before the first real Apple sign-in
   by any iPhone tester.

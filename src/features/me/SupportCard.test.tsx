@@ -15,12 +15,12 @@ afterEach(async () => {
 
 const EN = {
   title: 'Keep the lamp burning',
-  body: 'Every lesson is free. Help keep it that way.',
+  body: 'Help keep Simple Bible and Deeper Bible free for everyone.',
   action: 'Support',
 };
 const HY = {
   title: 'Օգնեք, որ ճրագը վառ մնա',
-  body: 'Բոլոր դասերն անվճար են։ Օգնեք, որ այդպես էլ մնա։',
+  body: 'Օգնեք, որ «Պարզ Աստվածաշունչ» և «Խորացված Աստվածաշունչ» դասընթացները բոլորի համար անվճար մնան։',
   action: 'Աջակցել',
 };
 

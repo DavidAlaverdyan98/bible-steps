@@ -184,7 +184,7 @@ describe('support screens (D92)', () => {
     useSupportFlagOverride.setState({ override: true, storeOverride: true });
     await renderRouter(routes, { initialUrl: '/support/thanks?kind=monthly&changed=soon&to=7' });
     expect(
-      await screen.findByText('You’re helping Bible Steps stay free for everyone.'),
+      await screen.findByText('You’re helping more people learn with Bible Steps.'),
     ).toBeTruthy();
   });
 

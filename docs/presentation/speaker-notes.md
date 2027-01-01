@@ -16,7 +16,7 @@
 - **On slide:** *Bible Steps* · “Your word is a lamp to my feet” (Psalm 119:105) · Eastern Armenian & English.
 
 **Speaker notes:**
-Thank you for taking a few minutes to hear about Bible Steps. Bible Steps is a free mobile app I have been building to help people learn the Bible in short daily lessons, in both Eastern Armenian and English. Our little mascot is a blue clay oil lamp whose flame represents your daily habit, inspired by Psalm 119:105: “Your word is a lamp to my feet.” I want to share honestly what is built, where it is going, and where I would love your wisdom and help.
+Thank you for taking a few minutes to hear about Bible Steps. Bible Steps is a mobile app I have been building to help people learn the Bible in short daily lessons, in both Eastern Armenian and English. Our little mascot is a blue clay oil lamp whose flame represents your daily habit, inspired by Psalm 119:105: “Your word is a lamp to my feet.” I want to share honestly what is built, where it is going, and where I would love your wisdom and help.
 
 ---
 
@@ -32,11 +32,11 @@ In Armenia today, around 80 percent of the population is online and nearly three
 
 ## Slide 3 — Our answer
 
-- **Visual:** Big **~5 min / day** card with the happy lamp mascot and bilingual pills (`Free App`, `Eastern Armenian`, `English`).
+- **Visual:** Big **~5 min / day** card with the happy lamp mascot and bilingual pills (`Two free courses`, `Eastern Armenian`, `English`).
 - **On slide:** Inspired by language-learning apps · Android working now, iPhone planned for store release.
 
 **Speaker notes:**
-Our answer is simple: five minutes a day, step by step. Bible Steps is a completely free app in Eastern Armenian and English, inspired by the way language-learning apps make a daily habit feel natural and inviting. Today the Android version is already working, and the iPhone version is planned for our store release.
+Our answer is simple: five minutes a day, step by step. Simple Bible and Deeper Bible will always be free. In Bible Heroes, everyone can take the first lesson of each story for free. A subscription opens the rest. Today the Android version is already working, and the iPhone version is planned for our store release.
 
 ---
 
@@ -103,20 +103,20 @@ Here is an honest look at where the project stands in December 2026. On the soft
 ## Slide 10 — What we need: people & partnership *(Most Important — Part 1)*
 
 - **Visual:** Highlighted gold-bordered **Main Bottleneck** card for Lesson Writers & Checkers + two partner cards on the right.
-- **On slide:** Lesson Writers & Checkers (AI drafts; people make them right — main bottleneck) · Testers (12–20 people, daily for 2 weeks for Google Play closed test) · Church or Christian nonprofit partner (endorsement, sharing, possible nonprofit publishing — free Apple developer membership for registered nonprofits).
+- **On slide:** Lesson Writers & Checkers (AI drafts; people make them right — main bottleneck) · Testers (12–20 people, daily for 2 weeks for Google Play closed test) · Church or Christian nonprofit partner (endorsement, sharing, possible nonprofit publishing).
 
 **Speaker notes:**
-This is the most important slide in the presentation. Code is no longer the hardest part — people are. Our biggest need right now is people who know the Bible well to help write and check lessons — AI can help draft them, but real people make them right. We also need 12 to 20 testers to use the app daily for two weeks, which Google Play requires before public release, and a church or Christian nonprofit partner to endorse, share, and possibly publish the app — which also qualifies for a free Apple developer account.
+This is the most important slide in the presentation. Code is no longer the hardest part — people are. Our biggest need right now is people who know the Bible well to help write and check lessons — AI can help draft them, but real people make them right. We also need 12 to 20 testers to use the app daily for two weeks, which Google Play requires before public release, and a church or Christian nonprofit partner to endorse, share, and possibly publish the app.
 
 ---
 
 ## Slide 11 — What we need: legal care, future resources & prayer *(Most Important — Part 2)*
 
 - **Visual:** Three balanced cards: Legal Advice, Modest Running Costs (Needed Later, no dollar figures), and warm Prayer & Encouragement card.
-- **On slide:** Legal advice under Armenian law (consent, minimum age, privacy policy) · Modest running costs needed later closer to and after launch (Apple developer account — free for registered nonprofits, domain name, server hosting after launch, one-time legal check) · Prayer and encouragement.
+- **On slide:** Legal advice under Armenian law (consent, minimum age, privacy policy) · Modest running costs needed later closer to and after launch (Apple developer account, domain name, server hosting after launch, one-time legal check) · Prayer and encouragement.
 
 **Speaker notes:**
-Alongside people, there are three practical areas to keep in mind. First, local legal advice to make sure our consent wording, minimum age, and privacy policy are fully right under Armenian law. Second, modest financial resources will be needed later — not right now, but closer to and after launch — to cover an Apple developer account (unless a registered nonprofit publishes it for free), a domain name, server hosting after launch, and a one-time legal check. And above all, prayer and encouragement.
+Alongside people, there are three practical areas to keep in mind. First, local legal advice to make sure our consent wording, minimum age, and privacy policy are fully right under Armenian law. Second, modest financial resources will be needed later — not right now, but closer to and after launch — to cover an Apple developer account, a domain name, server hosting after launch, and a one-time legal check. And above all, prayer and encouragement.
 
 ---
 

@@ -385,9 +385,8 @@ Every person has their own lessons; nothing is taken from Simple Bible or Deeper
 - **Counting.** Minutes, streak, challenge points and repeats (D9) count as in any course; finishing
   a lesson here changes nothing in other courses. Practice always includes this course's items
   (`practiceItems` in `src/domain/review.ts`, on the phone and in `sync`'s `reviewDueToday`).
-- **Downloads.** Level 1 (Adam and Eve) ships inside the app like every course's level 1; each other
-  person is one pack (one level). A person whose pack isn't on the phone yet is listed and says it
-  downloads when online. Production shows approved lessons only and hides people without any.
+- **Downloads (changed by D108).** Only the first lesson per hero ships in the app. Production
+  shows approved lessons only and hides people without any.
 - **Finishing a person.** After their last lesson: their name as the title, "You finished this
   story." (hy «Դուք ավարտեցիք այս պատմությունը։», which needs no case ending or quotation marks
   for any name), their logo, the lessons done, and up to three unfinished related people to read next, else the next unfinished
@@ -395,7 +394,7 @@ Every person has their own lessons; nothing is taken from Simple Bible or Deeper
   on the page a "Finished" mark with a full bar; every lesson can be repeated.
 - **People without lessons.** A person whose `lessons` in `people.json` is empty is hidden
   everywhere: the list, the folder count, related people and suggestions. So the app works while
-  Adam and Eve (level 1, the bundled one) has none, and a person appears with no code change once
+  Adam and Eve (level 1) has none, and a person appears with no code change once
   an import gives them lessons.
 - **Checks.** `validate:content`: every `pp-` lesson belongs to exactly one person, no person uses an
   `sb-` or `db-` lesson, each person's lessons are their level's in order, in hy and en. Screen
@@ -553,7 +552,7 @@ Practice offline, so `sync` sends them, incrementally:
   and it parses as the pack the manifest names. It is saved under its new key first; then the
   installed list points at it; then the old pack's key is removed. Any failure on the way leaves the
   old pack in use (R24).
-- **Where.** The public Storage bucket `content` of the app's own Supabase project
+- **Where.** For free packs only (D108), the public Storage bucket `content` of the app's own Supabase project
   (`<EXPO_PUBLIC_SUPABASE_URL>/storage/v1/object/public/content/packs/manifest.json`), so no new
   setting is needed. A pack's file name carries its hash, so it never changes and may be cached for
   a long time; the manifest is cached for a minute and uploaded last.
@@ -975,12 +974,12 @@ with ease-out, down in 120 ms, instantly with reduced motion. Input never waits 
 
 **D92 — Optional support (changes one v1 non-goal)** · `CONFIRMED` (Dec 22, 2026, David; flag removed Dec 31, 2026, see "First release")
 People may support Bible Steps monthly or once, through Google Play billing, and Apple in-app
-purchase later. All lessons and learning features stay free. Monthly supporters get a badge and a
+purchase later. Support grants no Bible Heroes access (D108). Monthly supporters get a badge and a
 new lamp style each month, the same at every amount. One-time gifts get only a thank-you. The badge
 is hidden from others unless the supporter turns it on, and nobody else ever sees an amount.
 Collected lamps are kept after cancelling. The app says 'support', never 'donation' or 'charity'.
 It was built behind a flag; since Dec 31, 2026 it is a normal part of the app, shown per store
-("First release" below). Ads, a shop, coins and paid lessons stay ruled out.
+("First release" below). Ads, a shop and coins stay ruled out.
 - Built so far: the lamp styles (`src/ui/hero/lampStyles.ts`, colours in `lampStyleColors`,
   patterns in `src/ui/hero/patterns.tsx`; `<Hero lampStyle>`, default `original`) and
   `<SupporterBadge />` (on `/dev/lamps`, and with the flag on next to an active supporter's name
@@ -998,8 +997,8 @@ It was built behind a flag; since Dec 31, 2026 it is a normal part of the app, s
 - The way into Support on Me (Dec 26, 2026, David; `src/features/me/SupportCard.tsx`): a card
   right under the profile and streak card, in place of the old "Support Bible Steps" row. It has
   the supporter badge (40 dp, still; Dec 26, 2026, David: the streak card above already shows the
-  lamp), "Keep the lamp burning", "Every lesson is free. Help keep it
-  that way." and a full-width "Support" button with a heart, in the collar gold
+  lamp), "Keep the lamp burning", "Help keep Simple Bible and Deeper Bible free for everyone."
+  and a full-width "Support" button with a heart, in the collar gold
   (`supportAction`, its 3D edge `supportActionEdge`, dark text `onSupportAction`). The whole
   card opens Support. Only someone who isn't, or no longer is, a supporter sees it; an active or
   cancelled-but-paid supporter keeps the badge and My lamps instead. With this phone's store
@@ -1322,7 +1321,8 @@ variables. Problems name the setting, never its value (`scripts/releaseSettings.
 **D104 — "Not now" at sign-up: learning without an account (changes D34 and D18; R25, R29, R31, D12, D13, D63)** · `CONFIRMED` (Dec 31, 2026, David)
 - **After lesson 1.** (Changed Jan 1, 2027 by D106: S11 no longer opens by itself; the first
   finished lesson only starts the weekly reminder.) S11 opens once after the first finished lesson, now with "Not now". Without
-  an account every lesson, Practice and the streak work on the phone, and results are saved there
+  an account every accessible lesson, Practice and the streak work on the phone (Heroes still
+  requires a verified purchase beyond each introduction, D108), and results are saved there
   (`local`). S11 (sign-up mode, signed out) and Me say plainly: "Without an account, your progress
   is only on this phone. If you delete the app, it's lost."
 - **Reminder.** At most once a week, a card on Home ("Save your progress", with "Not now"): it
@@ -1483,6 +1483,42 @@ variables. Problems name the setting, never its value (`scripts/releaseSettings.
   isn’t available on this phone right now." for the other kind, with no button.
 - JavaScript only: no server, database or native change, so it ships to 1.2.1 builds as an EAS
   Update. `expo-updates` is already in those builds.
+
+**D108 — Bible Heroes subscription (R4, R5, R16–R20, R22–R31, R39, D65, D92, D98, D104, D106)** · `CONFIRMED` (Jan 1, 2027, David)
+
+The [approved plan](plans/bible-heroes-subscription.md) defines H1–H10. H1 and H2 establish
+the rules and content split. Sales, server access checks and the paywall come later.
+
+- Simple Bible and Deeper Bible stay free forever. Each hero's position 1 is free. Every later
+  lesson, including repeats and its Practice exercises, needs active Heroes access. Keep D98
+  story order and separate progress. Hide locked reviews but preserve history, progress, points
+  and streak records. Testers keep progress and use test subscriptions.
+- Apple group Bible Heroes uses `bibleheroes.monthly`, `bibleheroes.quarterly`, `bibleheroes.yearly`.
+  Google `bibleheroes` uses `monthly`, `quarterly`, `yearly`. US prices are $1.99 per month,
+  $4.99 per three months and $15.99 per year. Same access, monthly selected first, no trial.
+  Prices and any yearly savings come from store offers. Change plans at the next billing date.
+  Explain automatic renewal, cancellation, restore, terms, privacy and optional sign-in. Make it
+  easy to close in all three languages, both themes and at 200% text.
+- The server verifies store proof and current status. A guest presents the signed Apple
+  transaction or Google purchase token. Keep `heroes_subscriptions.user_id` null until a
+  verified, atomic claim on sign-in. No guest sessions or billing owner table. After claim,
+  require the owning account on every phone. Restore against the store. Account deletion
+  removes the association and permits a new claim only after fresh verification. Warn before
+  deletion that store billing continues. Guest progress stays local until consent.
+- Bundle only the introductions. Public packs can update free content only. Store all paid
+  bodies privately in `heroes-premium`, including level 1. Issue short-lived downloads after
+  verification. Keep downloads in app-private storage without additional encryption. Delete
+  them when access ends. Offline permission expires at the earlier of seven days or the paid
+  date. Keep valid delayed results. Renew on verification. Honour cancellation until paid
+  expiry and verified store grace online. Suspend on hold, revoke refunded access and recheck
+  on recovery. The server checks paid results and Practice.
+- One expo-iap listener routes separate products. Heroes never gives lamps or badges. Regression
+  tests must prove Support still behaves as D92 specifies. Guest Support is a separate branch
+  and task before the first iPhone submission.
+- Simulated payments only in development and preview (D106). Production accepts verified
+  sandbox and test purchases for Heroes access only, marked as tests, excluded from income
+  and expiring on the store schedule. No Heroes review accounts table. Support keeps D92.
+  Release as 1.3.0. No new native dependency planned.
 
 ## Open decisions for David
 

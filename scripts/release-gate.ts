@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { join, relative, resolve } from 'node:path';
 
 import { readJsonFiles, jsonPaths, ROOT } from './content-files';
+import { heroReleaseProblems } from './heroRelease';
 import {
   approvedSummary,
   buildProblems,
@@ -120,7 +121,10 @@ function settingsCheck(): boolean {
 const testSourceOk = testSourceCheckRuns(fromEasHook, channel) ? testSourceCheck() : true;
 const profileOk = profileCheck();
 const settingsOk = settingsCheck();
-const guardsOk = testSourceOk && profileOk && settingsOk;
+const heroProblems = heroReleaseProblems();
+for (const p of heroProblems) process.stderr.write(`  ${p}\n`);
+process.stdout.write(`Free Heroes bundle (D108): ${heroProblems.length ? 'FAIL' : 'PASS'}\n`);
+const guardsOk = testSourceOk && profileOk && settingsOk && heroProblems.length === 0;
 
 if (!gateRuns(fromEasHook, channel)) {
   process.stdout.write(

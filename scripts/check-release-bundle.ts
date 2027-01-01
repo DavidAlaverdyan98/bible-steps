@@ -3,8 +3,10 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { approvedOnDisk, jsonPaths, readJsonFiles, ROOT } from './content-files';
+import { approvedOnDisk, isBundledLesson, jsonPaths, readJsonFiles, ROOT } from './content-files';
+import { containsPaidExercise, paidExerciseIds } from './heroRelease';
 import { isTestCourseFile } from '../src/content/devOnly';
+import { LessonSchema } from '../src/content/schema';
 
 // npm run check:release-bundle [-- preview|store-test|production|development]
 // D69, D81: builds the real JavaScript bundle the way a build would (expo export, Android) for each
@@ -23,16 +25,20 @@ const LOCAL_AUTH_MARKERS = ['local.test', 'bible-steps-local-dev-pass-1'];
 const ALL_LEVELS_MARKERS = ['dev-show-all-levels'];
 // D92: TEST_SOURCE_MARKER in src/features/support/fakeSupportSource.ts (the test payment source).
 const TEST_SOURCE_MARKERS = ['dev-test-payment-source'];
-// Audit issue 12: the title of every level-1 lesson that isn't approved.
-const draftTitles = readJsonFiles(
+const paidIds = paidExerciseIds();
+// Audit issue 12: the title of every bundled lesson that isn't approved.
+const drafts = readJsonFiles(
   jsonPaths('content/courses').filter(
-    (p) => /\/level-1\/[^/]+\.json$/.test(p) && !isTestCourseFile(p) && !approvedOnDisk(p),
+    (p) => isBundledLesson(p) && !isTestCourseFile(p) && !approvedOnDisk(p),
   ),
-).files.flatMap(({ data }) =>
-  typeof data === 'object' && data !== null && 'title' in data && typeof data.title === 'string'
-    ? [data.title]
-    : [],
-);
+).files.map(({ data }) => LessonSchema.parse(data));
+// Two Adam and Eve titles also appear in Deeper Bible's public level descriptions. Check
+// every draft's exercise IDs, plus every title that isn't already in course metadata.
+const courseText = jsonPaths('content/courses')
+  .filter((p) => p.endsWith('/course.json') && !isTestCourseFile(p))
+  .map((p) => readFileSync(join(ROOT, p), 'utf8')).join('\n');
+const draftTitles = drafts.map((l) => l.title).filter((title) => !courseText.includes(title));
+const draftExercises = new Set(drafts.flatMap((l) => l.exercises.map((e) => e.id)));
 // Metro writes non-ASCII text as \uXXXX escapes; read them back before searching.
 const unescape = (text: string) =>
   text.replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
@@ -84,6 +90,16 @@ for (const channel of channels) {
       .map((f) => unescape(readFileSync(f, 'utf8')))
       .join('\n');
 
+    const leaked = containsPaidExercise(text, paidIds);
+    process.stdout.write(`${leaked ? 'FAIL' : 'OK'} ${channel}: paid Heroes exercises ${leaked ? 'found' : 'absent'}\n`);
+    if (leaked) failed = true;
+    const present = new Set(text.match(/[a-z]{2,3}-\d+-\d+-e\d+/g) ?? []);
+    const draftCount = [...draftExercises].filter((id) => present.has(id)).length;
+    const expected = channel === 'production' ? 0 : draftExercises.size;
+    if (draftCount !== expected) {
+      process.stderr.write(`FAIL ${channel}: ${draftCount} draft exercises found, expected ${expected}\n`);
+      failed = true;
+    }
     if (draftTitles.length > 0) {
       const found = draftTitles.filter((title) => text.includes(title)).length;
       const ok = channel === 'production' ? found === 0 : found > 0;

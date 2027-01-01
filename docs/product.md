@@ -36,6 +36,7 @@ Accounts are for people aged 16 and over until a legal check sets the real minim
 |---|---|---|---|
 | Simple Bible | `sb` | the best-known stories, for anyone starting out | levels 1–3 drafted (five lessons each, hy and en); 20 levels planned |
 | Deeper Bible | `db` | books, themes and background, for people who know the stories | levels 1–2 drafted (five lessons each, hy and en); 20 levels planned |
+| Bible Heroes | `pp` | independent stories, one per hero | first lesson of every story free, subscription for the rest (D108) |
 | Apologetics | `ap` | common questions about faith and how Christians answer them | planned for after launch |
 
 The plan of every lesson, and what launches first (Simple Bible levels 1–6, Deeper Bible levels
@@ -88,9 +89,8 @@ Key ideas:
 - No chapter or verse numbers anywhere on screen.
 - No photos or free-form avatars; preset avatars only.
 - No AI-generated images of Christ, saints or sacred scenes.
-- No ads, and no payments for lessons or learning features: everything that teaches stays free.
-  Optional support (monthly or once, with supporter lamps and a badge) is the one exception,
-  turned on per store (D92).
+- No ads. Simple Bible and Deeper Bible stay free forever. Only optional Support (D92) and
+  the separate Bible Heroes subscription (D108) accept payments. Buying one never grants the other.
 - No hearts or lives, gems, coins, shop or leagues: nothing that punishes mistakes or ranks people (D38).
 - No custom backend or admin panel; Supabase and its dashboard cover v1.
 
@@ -163,7 +163,7 @@ is finished, and reschedule every time the app opens.
 
 | ID | Rule | Step |
 |---|---|---|
-| R22 | The first level of each course ships inside the app; other levels download as packs and then work offline. | 1 (level 1), 3 (packs) |
+| R22 | Regular courses bundle level 1 and download later levels for offline use. Bible Heroes bundles only the free first lesson per person. Later lessons need verified access, private downloads and an offline permission capped at seven days and the paid date (D108). | 1, 3, H2, H6 |
 | R23 | Store builds show only lessons with status `approved`; test builds label drafts clearly. | 1 |
 | R24 | When online, the app checks for newer packs and keeps the old pack if a download fails. | 3 |
 
@@ -172,9 +172,9 @@ is finished, and reschedule every time the app opens.
 | ID | Rule | Step |
 |---|---|---|
 | R25 | People can try the first lesson without an account; sign-up with Apple or Google comes right after it, and that lesson's progress carries over. (D104: with "Not now", people may keep learning without an account; all their progress carries over. D105: also email with password.) | 2 |
-| R26 | An account stores only a username, a preset avatar, the sign-in ID and email from Apple or Google, or the email (with a password) from email sign-in (D105; no name or picture; the language of its code emails), the time zone and learning progress (the daily goal is part of learning progress, D1), and, for people who choose to support the app, their store purchases, collected lamps and whether to show their supporter badge to others (off by default, D92). | 2 (username and avatar: 4; support: D92) |
+| R26 | An account stores only a username, a preset avatar, the sign-in ID and email from Apple or Google, or the email (with a password) from email sign-in (D105; no name or picture; the language of its code emails), the time zone and learning progress (the daily goal is part of learning progress, D1), and, for people who choose to support the app, their store purchases, collected lamps and whether to show their supporter badge to others (off by default, D92). For Heroes, store the verified purchase identity, environment, plan, status, renewal and access dates, replacement links and minimal event history. The user link stays empty until claimed (D108). | 2, 4, D92, H3 |
 | R27 | Sign-up asks for explicit consent to store learning data and acceptance of the terms, with links to both documents. | 2 |
-| R28 | Users can delete their account in the app and on a web page; deletion removes the profile, progress, friends and challenges. | 2 (app), 5 (web page) |
+| R28 | Users can delete their account in the app and on a web page. Deletion removes the profile, progress, friends, challenges and purchase associations. Warn first that store subscriptions keep renewing until cancelled in the store (D92, D108). | 2 (app), 5 (web page), H9 |
 
 ### Server checks
 
@@ -228,7 +228,7 @@ is finished, and reschedule every time the app opens.
 | Term | Meaning |
 |---|---|
 | Course | A subject people pick, like a language in a language app (Simple Bible, Deeper Bible…) |
-| Level | A group of lessons inside a course; level 1 ships inside the app |
+| Level | A group of lessons inside a course. Regular courses bundle level 1. Bible Heroes bundles each introduction. |
 | Lesson | 3–5 minutes: a passage named in words, a short summary, 5–8 exercises, an optional reflection |
 | Exercise | One question: multiple choice, true or false, match pairs, put events in order, fill the gap |
 | Daily goal | Minutes per day the user wants to study: 5, 10, 15 or 20 |

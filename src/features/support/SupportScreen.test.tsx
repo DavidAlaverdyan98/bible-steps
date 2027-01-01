@@ -221,11 +221,11 @@ describe('support screen (D92)', () => {
     const props = await open({}, 'active', 'google');
     await fireEvent.press(radio('$5'));
     expect(
-      screen.getByText('Your new amount starts at your next payment. You never pay for two plans.'),
+      screen.getByText('Your new amount starts at your next payment. You never pay for two Support plans.'),
     ).toBeTruthy();
     await fireEvent.press(radio('$1'));
     expect(
-      screen.getByText('Your new amount starts at your next payment. You never pay for two plans.'),
+      screen.getByText('Your new amount starts at your next payment. You never pay for two Support plans.'),
     ).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Change to $1 a month' }));
     expect(props.onDone).toHaveBeenCalledWith(
@@ -240,7 +240,7 @@ describe('support screen (D92)', () => {
     await fireEvent.press(radio('$5'));
     expect(
       screen.getByText(
-        'Your new amount starts today, and you get a refund from the App Store for the unused part of this month. You never pay for two plans.',
+        'Your new amount starts today, and you get a refund from the App Store for the unused part of this month. You never pay for two Support plans.',
       ),
     ).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Change to $5 a month' }));
@@ -256,7 +256,7 @@ describe('support screen (D92)', () => {
     await fireEvent.press(radio('$1'));
     expect(
       screen.getByText(
-        'Your new amount starts when your plan renews. You never pay for two plans.',
+        'Your new amount starts when your plan renews. You never pay for two Support plans.',
       ),
     ).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Change to $1 a month' }));

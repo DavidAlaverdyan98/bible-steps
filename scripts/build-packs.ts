@@ -8,7 +8,7 @@ import { formatIssue, validateContent } from '../src/content/rules';
 import { CourseSchema, LessonSchema, type Course, type Lesson } from '../src/content/schema';
 import type { CatalogTarget } from './catalog';
 import { jsonPaths, readJsonFiles, ROOT } from './content-files';
-import { buildPacks, type PackFile } from './packs';
+import { buildPacks, type BuiltPacks } from './packs';
 
 // npm run packs:build -- --target local|dev|prod
 // Builds the lesson packs (levels 2+) and their manifest into dist/packs/<target>/ (R22, D27).
@@ -53,12 +53,12 @@ export function contentFor(target: CatalogTarget): { lessons: Lesson[]; courses:
 }
 
 /** Builds the packs and writes them under dist/packs/<target>/; returns what was written. */
-export function writePacks(target: CatalogTarget): { files: PackFile[]; manifest: PackFile } {
+export function writePacks(target: CatalogTarget): BuiltPacks {
   const { lessons, courses } = contentFor(target);
   const built = buildPacks(lessons, courses, target);
   const out = join(ROOT, OUT_DIR, target);
   rmSync(out, { recursive: true, force: true });
-  for (const f of [...built.files, built.manifest]) {
+  for (const f of [...built.files, built.manifest, ...built.premium.files, built.premium.manifest]) {
     const path = join(out, f.path);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, f.text, 'utf8');
@@ -69,8 +69,8 @@ export function writePacks(target: CatalogTarget): { files: PackFile[]; manifest
 if (require.main === module) {
   const target = targetFromArgs('Usage: npm run packs:build -- --target local|dev|prod');
   const built = writePacks(target);
-  for (const f of built.files) process.stdout.write(`  ${f.path}\n`);
+  for (const f of [...built.files, ...built.premium.files]) process.stdout.write(`  ${f.path}\n`);
   process.stdout.write(
-    `${built.files.length} packs and the manifest written to ${OUT_DIR}/${target}/\n`,
+    `${built.files.length} public and ${built.premium.files.length} private packs with separate manifests written to ${OUT_DIR}/${target}/\n`,
   );
 }

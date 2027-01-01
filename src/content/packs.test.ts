@@ -56,6 +56,22 @@ describe('lesson packs', () => {
   const e1 = entry(v1, 2);
   const e2 = entry(v2, 2);
 
+  it('D108: purge legacy mixed Heroes downloads offline and never fetch them again', async () => {
+    const old = { ...e1, course: 'bible-people', lessons: 12 };
+    const key = `pack:bible-people/en/2@${old.sha256}`;
+    const kv = memoryKeyValue({
+      [INSTALLED_KEY]: JSON.stringify({ packs: [old] }),
+      [KNOWN_KEY]: manifest(old),
+      [key]: v1,
+    });
+    expect(await loadInstalled(kv)).toEqual({ lessons: [], known: [] });
+    expect(await kv.getItem(key)).toBeNull();
+    const { state, deps } = bucket({ 'packs/manifest.json': manifest(old) });
+    await updatePacks(deps(kv));
+    expect(state.requests).toEqual([`${BASE}packs/manifest.json`]);
+    expect(await loadInstalled(kv)).toEqual({ lessons: [], known: [] });
+  });
+
   it('R22: a pack in the manifest is downloaded, checked and then available offline', async () => {
     const { state, deps } = bucket({ 'packs/manifest.json': manifest(e1), [e1.path]: v1 });
     const d = deps();

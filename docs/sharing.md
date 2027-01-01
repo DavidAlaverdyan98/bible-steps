@@ -12,8 +12,9 @@ The sections follow the order in which they were built (Task 1.9, then Steps 2â€
   to the `preview` channel.
 - **Native change** (a package with native code, a config plugin, a native `app.json` setting):
   bump `version` in `app.json` in the same commit, then new builds (D90).
-- **Lessons:** `npm run packs:upload -- --target dev` publishes the catalog and the packs
-  (levels 2 and up); level 1 ships inside the app, so publish the catalog before a build.
+- **Lessons (D108)** â€” Before `npm run packs:upload -- --target dev`, follow the
+  [private bucket and old public pack checklist](plans/bible-heroes-subscription.md).
+  Only regular level 1 and Heroes introductions ship in the app. Publish the catalog before a build.
 - **Push (Android):** FCM credentials in EAS, see "Push notifications" below. iPhone builds, Apple
   sign-in and iPhone push wait for the Apple Developer account.
 - **Production** (`bible-steps-prod`, store builds): Step 5.
@@ -81,7 +82,8 @@ npm run catalog:publish -- --target dev
 
 If you forget, phones send results for lessons the server doesn't know, and the server rejects them as
 `unknown_lesson` (D46). Publishing again when nothing changed is harmless: it changes nothing.
-`npm run packs:upload -- --target dev` (Step 3) publishes the catalog first too, then the packs.
+`npm run packs:upload -- --target dev` checks the private bucket, publishes the catalog,
+then uploads separate public and private packs and their manifests. Older objects remain.
 
 ## Android: build and share
 

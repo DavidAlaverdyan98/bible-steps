@@ -238,10 +238,11 @@ with each repeat.
 ```mermaid
 flowchart TB
   W["Lesson files in content/"] --> V["validate:content"]
-  V --> B1["bundle:content<br/>level 1 inside the app (R22)"]
+  V --> B1["bundle:content<br/>ordinary level 1 and Heroes introductions (R22, D108)"]
   V --> PC["catalog:publish (Step 2)<br/>lessons_catalog on the server"]
-  V --> BP["build-packs (Step 3)<br/>levels 2+ and a manifest with sha256"]
-  BP --> STO["Supabase Storage<br/>public bucket 'content'"]
+  V --> BP["build-packs (Step 3)<br/>separate files and manifests with sha256"]
+  BP --> STO["Free packs in public bucket 'content'"]
+  BP --> PRIVATE["Paid stories in private bucket 'heroes-premium'"]
   STO --> APP["The app checks the manifest when online<br/>and keeps the old pack if a download fails (R24)"]
 ```
 
@@ -252,8 +253,10 @@ includes files named in static imports.
 **Packs (Step 3, D65).** `npm run packs:build -- --target local|dev|prod` writes one JSON file per
 course, language and level (2+) to `dist/packs/<target>/`, plus `packs/manifest.json` with each
 file's sha256, version, size and level title (`prod`: approved lessons only). `npm run packs:upload
--- --target …` runs `catalog:publish`, builds, and uploads to the bucket `content` (the manifest
-last) with the secret key from `.env.server.local`. The app reads
+-- --target …` builds and checks both sets and requires the private bucket before publishing
+the catalog. It sends only free packs to `content`. The `private/` files, including paid lessons of
+level 1, and their own manifest go to `heroes-premium`. Both manifests follow all pack files,
+public last. See [H2](plans/bible-heroes-subscription.md) before migrating old public packs. The app reads
 `<EXPO_PUBLIC_SUPABASE_URL>/storage/v1/object/public/content/packs/manifest.json` at start and when
 it comes to the front, downloads new or changed packs, checks each hash and contents, and keeps
 each pack under its own key in the SQLite key-value store; a failure keeps the old pack (R24).
@@ -463,7 +466,7 @@ time, with its start, and judged normally (D10); an unreadable time is progress 
 - **Secrets never go into the app.** The Supabase secret (service-role) key is used only by Edge
   Functions (Supabase provides it to them) and by `catalog:publish` and `packs:upload` on David's
   PC, from `.env.server.local` (gitignored). The Sentry auth token, FCM and APNs credentials live in
-  EAS; `google-services.json` is the EAS file variable `GOOGLE_SERVICES_JSON` (D79). Lesson packs
+  EAS; `google-services.json` is the EAS file variable `GOOGLE_SERVICES_JSON` (D79). Free lesson packs
   are read from the Supabase URL's public bucket `content`, so they need no variable of their own.
 
 | EAS profile | Used for | Content channel | Update channel |

@@ -741,11 +741,11 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `support.buyMonthly` | Աջակցել ամսական {{price}}-ով | Support with {{price}} a month | new | to check |
 | `support.buyOnce` | Աջակցել {{price}}-ով մեկ անգամ | Give {{price}} once | new | to check |
 | `support.card.action` | Աջակցել | Support | new | to check |
-| `support.card.body` | Բոլոր դասերն անվճար են։ Օգնեք, որ այդպես էլ մնա։ | Every lesson is free. Help keep it that way. | new | to check |
+| `support.card.body` | Օգնեք, որ «Պարզ Աստվածաշունչ» և «Խորացված Աստվածաշունչ» դասընթացները բոլորի համար անվճար մնան։ | Help keep Simple Bible and Deeper Bible free for everyone. | new | to check |
 | `support.card.title` | Օգնեք, որ ճրագը վառ մնա | Keep the lamp burning | new | to check |
-| `support.changeNote` | Նոր գումարը կգործի հաջորդ վճարումից։ Երկու պլանի համար երբեք չեք վճարի։ | Your new amount starts at your next payment. You never pay for two plans. | new | to check |
-| `support.changeNoteDowngrade` | Նոր գումարը կգործի պլանի հաջորդ երկարաձգումից։ Երկու պլանի համար երբեք չեք վճարի։ | Your new amount starts when your plan renews. You never pay for two plans. | new | to check |
-| `support.changeNoteUpgrade` | Նոր գումարը կգործի այսօրվանից, և {{store}}-ը կվերադարձնի այս ամսվա չօգտագործված մասի գումարը։ Երկու պլանի համար երբեք չեք վճարի։ | Your new amount starts today, and you get a refund from {{store}} for the unused part of this month. You never pay for two plans. | new | to check |
+| `support.changeNote` | Նոր գումարը կգործի հաջորդ վճարումից։ Աջակցության երկու պլանի համար միաժամանակ չեք վճարի։ | Your new amount starts at your next payment. You never pay for two Support plans. | new | to check |
+| `support.changeNoteDowngrade` | Նոր գումարը կգործի պլանի հաջորդ երկարաձգումից։ Աջակցության երկու պլանի համար միաժամանակ չեք վճարի։ | Your new amount starts when your plan renews. You never pay for two Support plans. | new | to check |
+| `support.changeNoteUpgrade` | Նոր գումարը կգործի այսօրվանից, և {{store}}-ը կվերադարձնի այս ամսվա չօգտագործված մասի գումարը։ Աջակցության երկու պլանի համար միաժամանակ չեք վճարի։ | Your new amount starts today, and you get a refund from {{store}} for the unused part of this month. You never pay for two Support plans. | new | to check |
 | `support.changePlan` | Փոխել ամսական {{price}}-ի | Change to {{price}} a month | new | to check |
 | `support.chooseAnother` | Ընտրել այլ գումար | Choose another amount | new | to check |
 | `support.confirmMonthlyBody` | Այսօր կվճարեք {{price}}, այնուհետև ամեն ամիս {{price}}, մինչև չեղարկեք {{store}}-ում։ | You’ll pay {{price}} today, then {{price}} every month until you cancel in {{store}}. | new | to check |
@@ -763,7 +763,7 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `support.inDays_one` | {{count, number}} օրից | In {{count, number}} day | new | to check |
 | `support.inDays_other` | {{count, number}} օրից | In {{count, number}} days | new | to check |
 | `support.inUse` | Օգտագործվում է | In use | new | to check |
-| `support.intro` | Բոլոր դասերն անվճար են բոլորի համար։ Ձեր աջակցությունն օգնում է հոգալ սերվերների և նոր դասերի ծախսերը։ | Every lesson stays free for everyone. Your support helps pay for servers and new lessons. | new | to check |
+| `support.intro` | Ձեր աջակցությունն օգնում է հոգալ սերվերների և նոր դասերի ծախսերը։ «Պարզ Աստվածաշունչ» և «Խորացված Աստվածաշունչ» դասընթացները միշտ անվճար կլինեն։ Աջակցությունը չի ներառում «Աստվածաշնչի հերոսներ» բաժնի բաժանորդագրությունը։ | Your support helps cover the cost of servers and new lessons. Simple Bible and Deeper Bible will always be free. Support does not include a Bible Heroes subscription. | new | to check |
 | `support.keptNote` | Ձեր հավաքած ճրագները մնում են Ձերը։ | Lamps you’ve collected stay yours. | new | to check |
 | `support.kind` | Որքան հաճախ | How often | new | to check |
 | `support.loadingPrices` | Բեռնվում են գները… | Getting prices… | new | to check |
@@ -813,7 +813,7 @@ Questions carry ՞ on the stressed word and no "?" at the end; statements end wi
 | `support.testPayment` | Փորձնական վճարում, գումար չի գանձվում | Test payment, no money is taken | new | to check |
 | `support.thanksBadge` | Աջակցի նշան | Supporter badge | new | to check |
 | `support.thanksBadgeNote` | Այն տեսնում եք միայն Դուք, քանի դեռ չեք որոշել ցույց տալ ուրիշներին | Only you see it until you share it | new | to check |
-| `support.thanksBody` | Դուք օգնում եք, որ Bible Steps-ը անվճար մնա բոլորի համար։ | You’re helping Bible Steps stay free for everyone. | new | to check |
+| `support.thanksBody` | Դուք օգնում եք, որ ավելի շատ մարդիկ սովորեն Bible Steps-ի միջոցով։ | You’re helping more people learn with Bible Steps. | new | to check |
 | `support.thanksFirstLamp` | Ձեր առաջին ամսական ճրագը | Your first monthly lamp | new | to check |
 | `support.thanksNewLamp` | Ձեր նոր ամսական ճրագը | Your new monthly lamp | new | to check |
 | `support.thanksPlanChanged` | Ձեր պլանն այժմ ամսական {{price}} է։ | Your plan is now {{price}} a month. | new | to check |

@@ -29,6 +29,7 @@ Documentation 1.0 (Dec 8, 2026) described the plan; since then Steps 1–4 were 
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| Jan 1 | Bible Heroes bundles each hero's free introduction and separates paid lessons into private packs. Subscription sales will follow the [approved plan](plans/bible-heroes-subscription.md). | D108 |
 | Jan 1 | Facebook sign-in removed (David's decision; it may come back): email, Google and Apple (iPhone) remain | D105 |
 | Jan 1 | Start page after the language (Apple, Google, email, "Continue as a guest"); no course, goal or lesson in onboarding and no sign-up screen after lesson 1; Courses open on Home, which remembers the course; preview builds pay with the test source | D106 |
 | Dec 31 | Email with password (6-digit codes, no links) next to Apple and Google; no names kept | D105 |

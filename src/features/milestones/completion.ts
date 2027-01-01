@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 
 import { env } from '@/config/env';
 import { getCourse, getLessons } from '@/content/loader';
+import { PEOPLE } from '@/content/peopleData';
+import { PEOPLE_COURSE_ID } from '@/domain/config.ts';
 import type { ContentLanguage, Course } from '@/content/schema';
 import { completionAfter, type Completion } from '@/domain/completion.ts';
 import { visibleTo } from '@/domain/ownership.ts';
@@ -36,7 +38,11 @@ export function completionFor(lesson: {
   return completionAfter({
     courseId: lesson.course,
     lessonId: lesson.id,
-    lessons: lessons.value.map((e) => ({ id: e.lesson.id, level: e.lesson.level })),
+    // D108: an introduction alone must never finish a longer story.
+    lessons:
+      lesson.course === PEOPLE_COURSE_ID
+        ? PEOPLE.flatMap((p) => p.lessons.map((id) => ({ id, level: p.order })))
+        : lessons.value.map((e) => ({ id: e.lesson.id, level: e.lesson.level })),
     courseLevels: courseLevels(findCourse(lesson.course), lesson.course),
     doneBefore: doneLessonIds(useServer.getState().snapshot, results, lesson.course),
   });

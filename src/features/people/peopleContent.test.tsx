@@ -16,6 +16,7 @@ import { useProgress } from '@/state/progress';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 
 import { CoursesScreen } from '../courses/CoursesScreen';
+import { completionFor } from '../milestones/completion';
 import { PeopleScreen } from './PeopleScreen';
 
 /* D98 with the real content/people.json and the real People of the Bible lessons, whatever the
@@ -31,13 +32,13 @@ jest.mock('@/config/env', () => ({
 const withLessons = PEOPLE.filter((p) => p.lessons.length > 0);
 const without = PEOPLE.filter((p) => p.lessons.length === 0);
 
-/** Every downloaded-level lesson (2 and up) of bible-people, as packs bring them. */
+/** Simulate a complete set of private downloads, including Adam and Eve. */
 const packLessons = jsonPaths('content/courses/bible-people')
   .filter((p) => !p.endsWith('/course.json'))
   .map((p) =>
     LessonSchema.parse(JSON.parse(readFileSync(join(__dirname, '..', '..', '..', p), 'utf8'))),
   )
-  .filter((l) => l.level >= 2);
+  .filter((l) => l.position > 1);
 
 const manifestFor = (level: number): ManifestEntry => ({
   course: 'bible-people',
@@ -69,10 +70,13 @@ describe('People of the Bible with the real content (D98)', () => {
     expect(PEOPLE).toHaveLength(36);
   });
 
-  it('D98: with no pack on the phone and none listed, nobody shows and the folder is hidden', async () => {
-    expect((await renderHook(() => usePeople())).result.current.map((p) => p.person.id)).toEqual(
-      withLessons.filter((p) => p.order === 1).map((p) => p.id),
-    );
+  it('D108: every hero with lessons has exactly one free introduction offline', async () => {
+    const shown = (await renderHook(() => usePeople())).result.current;
+    expect(shown.map((v) => v.person.id)).toEqual(withLessons.map((p) => p.id));
+    for (const view of shown) {
+      expect(view.lessons.map((l) => l.lessonId)).toEqual(view.person.lessons.slice(0, 1));
+    }
+    expect(completionFor({ course: 'bible-people', id: 'pp-1-01', lang: 'en' })).toBeNull();
   });
 
   it('D98: a person with no lessons stays hidden, even if a pack for their level is listed', async () => {
@@ -108,7 +112,7 @@ describe('People of the Bible with the real content (D98)', () => {
     expect(onOpenPeople).toHaveBeenCalled();
   });
 
-  it('D98, D99: real content has 36 people, 852 draft lessons in hy/en/ru with matching IDs, and levels 2+ stay out of the app bundle', () => {
+  it('D108: 36 heroes, 852 draft lessons in hy/en/ru, exactly 36 free and 816 paid in each', () => {
     expect(PEOPLE).toHaveLength(36);
     const listedIds = PEOPLE.flatMap((p) => p.lessons).sort();
     expect(listedIds).toHaveLength(852);
@@ -120,20 +124,30 @@ describe('People of the Bible with the real content (D98)', () => {
       );
       expect(parsed.map((l) => l.id).sort()).toEqual(listedIds);
       expect(parsed.every((l) => l.status === 'draft')).toBe(true);
+      expect(packLessons.filter((l) => l.lang === lang)).toHaveLength(816);
     }
-    // R22, D98: only level 1 ships inside the app; levels 2–36 download as packs.
+    // D108: every hero contributes only position one, regardless of level.
     const bundledPeople = bundledLessons
       .map((l) => LessonSchema.parse(l))
       .filter((l) => l.course === 'bible-people');
-    expect(bundledPeople.every((l) => l.level === 1)).toBe(true);
-    expect(bundledPeople.filter((l) => l.lang === 'ru')).toHaveLength(12);
+    expect(bundledPeople.every((l) => l.position === 1)).toBe(true);
+    for (const lang of ['hy', 'en', 'ru']) {
+      expect(
+        bundledPeople
+          .filter((l) => l.lang === lang)
+          .map((l) => l.id)
+          .sort(),
+      ).toEqual(withLessons.map((p) => p.lessons[0]).sort());
+    }
   });
 
   it('D98: the list shows only people with lessons', async () => {
     setDownloadedLessons(packLessons);
     await render(<PeoplePage />);
     const shown = (p: (typeof PEOPLE)[number]) =>
-      screen.queryByText(p.name.en) ?? screen.queryByText(p.name.hy) ?? screen.queryByText(p.name.ru);
+      screen.queryByText(p.name.en) ??
+      screen.queryByText(p.name.hy) ??
+      screen.queryByText(p.name.ru);
     for (const p of withLessons) expect(shown(p)).toBeOnTheScreen();
     for (const p of without) expect(shown(p)).toBeNull();
   });

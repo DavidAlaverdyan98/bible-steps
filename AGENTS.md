@@ -43,8 +43,9 @@ the answer as a new `D` entry in `docs/decisions.md` in the same change.
    `EXPO_PUBLIC_*` variables, in Git, in logs or in chat. App config is read only through
    `src/config/env.ts`. Never open, print or edit `.env.local`, `.env.server.local` or any other
    secret file; when a secret is needed, tell David which variable to set and where.
-7. **No scope creep.** No feed, chat, posts, comments, public leaderboards, payments or ads (see
-   "v1 non-goals" in `docs/product.md`); the one exception is optional support as D92 describes.
+7. **No scope creep.** No feed, chat, posts, comments, public leaderboards or ads. Payments are
+   limited to optional Support (D92) and Bible Heroes (D108). Never bundle paid lesson bodies
+   or put them in public storage. Simple Bible and Deeper Bible stay free forever.
    Build what the task asks, nothing more.
 8. **Every user-facing string is translated** (`hy`, `en` and `ru`, D99) and every screen is accessible:
    screen-reader labels and roles, text up to 200%, contrast at least 4.5:1, reduced motion respected.
@@ -141,8 +142,8 @@ guessing from memory.
 | `npm run auth:test` | Real sign-ins against the local Supabase: email codes, the unconfirmed-email attack, names removed (D105) |
 | `npm run db:username-words` | Write the username word lists as a migration (D80; `check:username-words` checks it) |
 | `npm run catalog:publish -- --target dev` | Publish the lesson catalog to a Supabase project (David runs it on cloud projects) |
-| `npm run packs:build` | Build the lesson packs (levels 2 and up) into `dist/packs/` |
-| `npm run packs:upload -- --target dev` | Publish the catalog, build the packs and upload them to Storage, manifest last (D65; David runs it on cloud projects) |
+| `npm run packs:build -- --target dev` | Build public and private sets with separate manifests under `dist/packs/dev/` |
+| `npm run packs:upload -- --target dev` | Require private heroes-premium, publish the catalog and both sets to their respective buckets, manifests last (D65, D108). David runs this on cloud projects |
 
 ## Windows
 

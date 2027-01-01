@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import type { KeyValue } from '@/data/keyValue';
+import { PEOPLE_COURSE_ID } from '@/domain/config.ts';
 import { log } from '@/lib/log';
 import { err, ok, type Result } from '@/lib/result';
 
@@ -23,6 +24,8 @@ import type { Lesson } from './schema';
 export const INSTALLED_KEY = 'packs:installed';
 export const KNOWN_KEY = 'packs:manifest';
 const packKey = (e: ManifestEntry) => `pack:${packId(e)}@${e.sha256}`;
+// D108: a public Heroes pack can only carry the introduction. Ignore pre-split manifests.
+const publicEntry = (e: ManifestEntry) => e.course !== PEOPLE_COURSE_ID || e.lessons === 1;
 
 export type FetchError = 'offline' | 'http';
 
@@ -67,9 +70,7 @@ function readPack(text: string, entry: ManifestEntry): Pack | null {
   const parsed = PackSchema.safeParse(parseJson(text));
   if (!parsed.success) return null;
   const p = parsed.data;
-  return packId(p) === packId(entry) && p.lessons.every((l) => l.course === p.course && l.lang === p.lang && l.level === p.level)
-    ? p
-    : null;
+  return packId(p) === packId(entry) ? p : null;
 }
 
 /** The installed packs' lessons and the last manifest seen, from the phone alone (offline). */
@@ -77,10 +78,14 @@ export async function loadInstalled(
   kv: KeyValue,
 ): Promise<{ lessons: Lesson[]; known: ManifestEntry[] }> {
   const installed = (await readJson(kv, INSTALLED_KEY, InstalledSchema))?.packs ?? [];
-  const known = (await readJson(kv, KNOWN_KEY, ManifestSchema))?.packs ?? [];
+  const known = (await readJson(kv, KNOWN_KEY, ManifestSchema))?.packs.filter(publicEntry) ?? [];
   const lessons: Lesson[] = [];
   for (const entry of installed) {
     try {
+      if (!publicEntry(entry)) {
+        await kv.removeItem(packKey(entry));
+        continue;
+      }
       const text = await kv.getItem(packKey(entry));
       const pack = text === null ? null : readPack(text, entry);
       if (pack) lessons.push(...pack.lessons);
@@ -113,6 +118,7 @@ export async function updatePacks(deps: PackDeps): Promise<Result<UpdateOutcome,
   if (!reply.ok) return err(reply.error === 'offline' ? 'offline' : 'no-manifest');
   const manifest = ManifestSchema.safeParse(parseJson(reply.value));
   if (!manifest.success) return err('bad-manifest');
+  manifest.data.packs = manifest.data.packs.filter(publicEntry);
   try {
     await kv.setItem(KNOWN_KEY, JSON.stringify(manifest.data));
   } catch {
