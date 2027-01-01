@@ -112,7 +112,7 @@ switches the UI at once and moves on to the start page (D106).
 
 **Start page (D106, S11 in start mode).** Shown the first time and after signing out. The large
 waving lamp, "Welcome to Bible Steps" and one line; Sign in with Apple (iPhone), Sign in with
-Google, Continue with email (D105; Facebook only behind its setting), and a full-width "Continue as
+Google, Continue with email (D105), and a full-width "Continue as
 a guest" with "As a guest, your progress is only on this phone." under it. Everything scrolls (200%
 text on small phones). No boxes here: a new account gets the three boxes right after signing in
 (D58). Signing in or "Continue as a guest" opens Home with Simple Bible at level 1 and nothing
@@ -225,7 +225,7 @@ Language plus "All settings". The gear opens Settings, which holds every item be
   support email, D80).
 - Step 5: Share usage data (analytics consent, R41), Send crash reports.
 
-**S13 Account (R28).** Signed in with Apple, Google, Facebook or email (email shown); Change
+**S13 Account (R28).** Signed in with Apple, Google or email (email shown); Change
 password (accounts made with email, D105: current and new password); Sign out (confirm; clears this
 phone's data, the account stays on the server); Delete account: lists exactly what is deleted
 (profile, progress, friends, challenges), two confirmations, then the app returns to S01.
@@ -236,8 +236,7 @@ phone's data, the account stays on the server); Delete account: lists exactly wh
 your streak, learn on any phone, add friends later). Three required checkboxes: "I agree that Bible
 Steps stores my learning progress" (link to the privacy policy; a one-line note that progress in a
 Bible app can show interest in faith), "I accept the terms" (link), "I am 16 or older". Buttons:
-Sign in with Apple (iPhone), Sign in with Google, Continue with Facebook (only when its setting is
-on, D105), Continue with email (D105); enabled only when all three are checked. Email opens a
+Sign in with Apple (iPhone), Sign in with Google, Continue with email (D105); enabled only when all three are checked. Email opens a
 panel on S11: sign up (email, password with Show/Hide, "I already have an account"), sign in
 ("Forgot password?", "Create a new account"), "Forgot password" (email, then code and new
 password), and the 6-digit code with "Send a new code" after 60 seconds and "No code? Check spam.

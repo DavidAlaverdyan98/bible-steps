@@ -47,7 +47,7 @@ export type FlowError = SignInError | ApiError;
 export type SignInOutcome = 'done' | 'consent';
 
 /**
- * After any sign-in (Apple, Google, email, Facebook): reads the profile, then consent and the
+ * After any sign-in (Apple, Google, email): reads the profile, then consent and the
  * saved lessons as D58 and D104 say. Exported for emailFlow.ts.
  */
 export async function finishSignIn(

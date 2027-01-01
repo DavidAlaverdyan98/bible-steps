@@ -492,11 +492,6 @@
       "changeSave": "Save new password",
       "changed": "Your password is changed.",
       "changeBadCurrent": "The current password is not right."
-    },
-    "facebook": {
-      "button": "Continue with Facebook",
-      "noEmail": "Facebook didn’t share your email, so we can’t make your account. Allow email in Facebook, or choose another way to sign in.",
-      "cancelled": "Facebook sign-in was cancelled. You can try again, or choose another way."
     }
   },
   "courses": {

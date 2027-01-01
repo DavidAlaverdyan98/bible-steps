@@ -13,7 +13,7 @@ mark an item `[x]` with its commit hash once fixed.
   marker (the "Test version" note and the preview tools switch back on after such an update).
   *Fix:* a `store-test` EAS environment with the marker, used by store-test builds and updates.
   *(start-screen, Jan 1, 2027)*
-- [ ] **Supabase's Auth server logs keep Facebook and Google names** (D105, R26). The database is
+- [ ] **Supabase's Auth server logs keep Google names** (D105, R26). The database is
   cleaned by triggers, but the Auth service logs the name with each sign-in, outside our database,
   for the plan's log retention. *Fix:* none in code; the privacy policy must say it (O7).
   *(email-facebook-login, Dec 31, 2026)*
@@ -34,7 +34,7 @@ mark an item `[x]` with its commit hash once fixed.
 - [ ] **`accountFlow.ts` is 337 lines** (over the ~300 rule; it was 326 before D105). *Fix:* move
   `pushProfile`/`sendProfile` into their own file. *(email-facebook-login, Dec 31, 2026)*
 - [ ] **"Change password" shows only for accounts made with email** (D105,
-  `src/api/emailAuth.ts` `usesPassword`). An account made with Google or Facebook that added a
+  `src/api/emailAuth.ts` `usesPassword`). An account made with Google that added a
   password through "Forgot password" doesn't see it (Supabase still lists only its first provider),
   but "Forgot password" works for it. *Fix if asked:* show it to everyone and explain a wrong
   current password. *(email-facebook-login, Dec 31, 2026)*

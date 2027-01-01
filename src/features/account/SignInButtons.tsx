@@ -13,8 +13,6 @@ export type SignInButtonsProps = {
   signUp: boolean;
   appleShown: boolean;
   googleShown: boolean;
-  /** D105: behind FACEBOOK_SIGN_IN_ENABLED. */
-  facebookShown: boolean;
   /** D105: whenever accounts are on. */
   emailShown: boolean;
   /** The boxes aren't ticked yet, or something is running. */
@@ -22,7 +20,6 @@ export type SignInButtonsProps = {
   busy: boolean;
   onApple: () => void;
   onGoogle: () => void;
-  onFacebook: () => void;
   onEmail: () => void;
   localAccounts?: readonly LocalTestAccount[] | undefined;
   onLocalAccount?: ((id: LocalTestAccountId) => void) | undefined;
@@ -32,7 +29,7 @@ export type SignInButtonsProps = {
   guest?: boolean;
 };
 
-/** S11's ways in (R25, D105): Apple, Google, Facebook, email, then "Not now" (or, D106, guest). */
+/** S11's ways in (R25, D105): Apple, Google, email, then "Not now" (or, D106, guest). */
 export function SignInButtons(props: SignInButtonsProps) {
   const { t } = useTranslation();
   // The first button shown is the main one; the others are secondary.
@@ -60,23 +57,11 @@ export function SignInButtons(props: SignInButtonsProps) {
           fullWidth
         />
       ) : null}
-      {props.facebookShown ? (
-        <Button
-          label={t('account.facebook.button')}
-          icon="logo-facebook"
-          variant={primaryTaken || props.googleShown ? 'secondary' : 'primary'}
-          onPress={props.onFacebook}
-          disabled={props.disabled}
-          fullWidth
-        />
-      ) : null}
       {props.emailShown ? (
         <Button
           label={t('account.email.button')}
           icon="mail-outline"
-          variant={
-            primaryTaken || props.googleShown || props.facebookShown ? 'secondary' : 'primary'
-          }
+          variant={primaryTaken || props.googleShown ? 'secondary' : 'primary'}
           onPress={props.onEmail}
           disabled={props.disabled}
           fullWidth

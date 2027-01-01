@@ -5,8 +5,6 @@ import {
   isAuthRetryableFetchError,
   type SupabaseClient,
 } from '@supabase/supabase-js';
-import * as Linking from 'expo-linking';
-import * as WebBrowser from 'expo-web-browser';
 import { AppState } from 'react-native';
 import { z } from 'zod';
 
@@ -26,7 +24,6 @@ import {
 import type { Database } from './database.types';
 import { challengesApiOver, type ChallengesApi } from './challengesApi';
 import { emailAuthOver, type EmailAuthApi } from './emailAuth';
-import { facebookOver, type AuthBrowser, type FacebookApi } from './facebookSignIn';
 import { supportApiOver, type SupportApi } from './supportApi';
 import { friendsApiOver, type FriendsApi } from './friendsApi';
 import { readSessionError } from './sessionErrors';
@@ -39,9 +36,8 @@ function client(config: SupabaseEnv): SupabaseClient<Database> {
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: false,
-      // D105: Facebook comes back with a one-time code only this phone can use. It changes only
-      // the browser and email-code flows: Apple and Google ID tokens, refreshes and the saved
-      // session work as before, so nobody is signed out.
+      // D105: PKCE, used by the email-code flows. Apple and Google ID tokens, refreshes and the
+      // saved session work the same with it, so nobody is signed out. Keep it.
       flowType: 'pkce',
     },
   });
@@ -91,15 +87,6 @@ async function functionError(error: unknown): Promise<ApiError> {
   return { kind: 'server' };
 }
 
-/** D105: Facebook opens in the phone's browser and comes back to biblesteps://auth-callback. */
-const authBrowser: AuthBrowser = {
-  redirectUrl: () => Linking.createURL('auth-callback'),
-  async open(url, redirectUrl) {
-    const result = await WebBrowser.openAuthSessionAsync(url, redirectUrl);
-    return result.type === 'success' ? { type: 'success', url: result.url } : { type: 'cancel' };
-  },
-};
-
 /** How long a function call may take before it counts as offline. */
 const REQUEST_TIMEOUT_MS = 30_000;
 
@@ -114,7 +101,6 @@ export function supabaseBackend(
   challenges: ChallengesApi;
   support: SupportApi;
   emailAuth: EmailAuthApi;
-  facebook: FacebookApi;
 } {
   const supabase = client(config);
 
@@ -169,7 +155,6 @@ export function supabaseBackend(
     challenges: challengesApiOver(call),
     support: supportApiOver(call, list),
     emailAuth: emailAuthOver(supabase),
-    facebook: facebookOver(supabase, authBrowser),
     currentUser,
     async signIn({ provider, token, nonce }) {
       try {

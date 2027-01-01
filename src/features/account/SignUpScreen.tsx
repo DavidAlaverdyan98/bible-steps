@@ -35,9 +35,6 @@ export type SignUpScreenProps = {
   privacyUrl: string | undefined;
   termsUrl: string | undefined;
   onProvider: (provider: Provider) => Promise<Result<SignInOutcome, EmailSignInError>>;
-  /** D105: shown when FACEBOOK_SIGN_IN_ENABLED is on. */
-  facebookShown?: boolean;
-  onFacebook?: (() => Promise<Result<SignInOutcome, EmailSignInError>>) | undefined;
   /** D105: email sign-in; absent when accounts are off. */
   email?: EmailActions | undefined;
   /** The clock for the 60-second resend wait. */
@@ -131,15 +128,6 @@ export function SignUpScreen(props: SignUpScreenProps) {
       setBusy(false);
     }
   };
-  // D105: unlike Apple and Google, a Facebook cancel says what happened (the browser closed).
-  const facebook = async (): Promise<Result<SignInOutcome, EmailSignInError>> => {
-    if (!props.onFacebook) return ok('done');
-    const result = await props.onFacebook();
-    if (!result.ok && result.error.kind === 'cancelled') {
-      setError(t('account.facebook.cancelled'));
-    }
-    return result;
-  };
   // D59: Cancel signs out; if that loses unsent lessons, ask first.
   const cancel = async () => {
     const count = props.unsavedBeforeCancel();
@@ -157,13 +145,11 @@ export function SignUpScreen(props: SignUpScreenProps) {
       signUp={props.mode === 'sign_up'}
       appleShown={props.appleShown}
       googleShown={props.googleShown}
-      facebookShown={props.facebookShown === true && props.onFacebook !== undefined}
       emailShown={props.email !== undefined}
       disabled={providerDisabled}
       busy={busy}
       onApple={() => void run(() => props.onProvider('apple'))}
       onGoogle={() => void run(() => props.onProvider('google'))}
-      onFacebook={() => void run(facebook)}
       onEmail={() => {
         setError(null);
         setEmailOpen(true);

@@ -13,7 +13,6 @@ it('D105: friendly messages for too many tries, a wrong code and a too-long pass
   expect(signInErrorKey({ kind: 'password_long' })).toBe('account.email.passwordLong');
 });
 
-it('D105: Facebook without an email has its own message; a cancel shows nothing here', () => {
-  expect(signInErrorKey({ kind: 'no_email' })).toBe('account.facebook.noEmail');
+it('D105: a cancel (Apple or Google) shows nothing here', () => {
   expect(signInErrorKey({ kind: 'cancelled' })).toBeNull();
 });

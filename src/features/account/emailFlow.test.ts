@@ -1,6 +1,5 @@
 import type { Backend, Profile, ProfileUpdate, SyncRequest } from '@/api/backend';
 import type { EmailAuthApi } from '@/api/emailAuth';
-import type { FacebookApi } from '@/api/facebookSignIn';
 import { memoryKeyValue } from '@/data/keyValue';
 import { createSyncEngine } from '@/data/sync';
 import { TERMS_VERSION } from '@/domain/config.ts';
@@ -22,7 +21,6 @@ import {
   emailSendReset,
   emailSignIn,
   emailSignUp,
-  facebookSignIn,
 } from './emailFlow';
 
 const AT = '2027-01-11T09:00:00.000Z';
@@ -304,24 +302,6 @@ describe('change password', () => {
     );
     expect(await changePassword(api, 'old-pass-123', 'новый-пароль-1')).toEqual(ok(true));
     expect(calls).toEqual(['changePassword']);
-  });
-});
-
-describe('Facebook', () => {
-  it('R25, D105: signs in like Apple and Google, with consent', async () => {
-    const { deps, calls } = await setup(fresh);
-    const facebook: FacebookApi = { signIn: () => Promise.resolve(ok(user)) };
-    expect(await facebookSignIn(deps, facebook, 'sign_up')).toEqual(ok('done'));
-    expect(calls.updates[0]).toMatchObject({ acceptConsent: true });
-  });
-
-  it('D105: no email or a cancel signs nobody in', async () => {
-    const { deps, stores } = await setup(fresh);
-    for (const kind of ['no_email', 'cancelled'] as const) {
-      const facebook: FacebookApi = { signIn: () => Promise.resolve(err({ kind })) };
-      expect(await facebookSignIn(deps, facebook, 'sign_up')).toEqual(err({ kind }));
-    }
-    expect(stores.account.getState().userId).toBeNull();
   });
 });
 

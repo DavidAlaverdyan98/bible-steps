@@ -1,11 +1,11 @@
 import { render, screen, userEvent } from '@testing-library/react-native';
 
-import { err, ok } from '@/lib/result';
+import { ok } from '@/lib/result';
 
 import type { EmailActions } from './EmailSignIn';
 import { SignUpScreen, type SignUpScreenProps } from './SignUpScreen';
 
-/* D105: S11 with email and Facebook, next to Apple and Google. */
+/* D105: S11 with email, next to Apple and Google. */
 
 const email: EmailActions = {
   signUp: jest.fn(() => Promise.resolve(ok('code_sent' as const))),
@@ -41,7 +41,7 @@ async function tickAll() {
   for (const box of screen.getAllByRole('checkbox')) await userEvent.press(box);
 }
 
-describe('S11 with email and Facebook', () => {
+describe('S11 with email', () => {
   it('R27, D22, D105: email waits for the same three boxes, then opens its panel', async () => {
     await render(<SignUpScreen {...setup()} />);
     const button = screen.getByRole('button', { name: 'Continue with email' });
@@ -76,41 +76,5 @@ describe('S11 with email and Facebook', () => {
   it('D105: no email button when accounts are off', async () => {
     await render(<SignUpScreen {...setup({ email: undefined })} />);
     expect(screen.queryByRole('button', { name: 'Continue with email' })).toBeNull();
-  });
-
-  it('D105: Facebook is hidden unless its setting is on', async () => {
-    const onFacebook = jest.fn(() => Promise.resolve(ok('done' as const)));
-    await render(<SignUpScreen {...setup({ onFacebook })} />);
-    expect(screen.queryByRole('button', { name: 'Continue with Facebook' })).toBeNull();
-  });
-
-  it('R25, D105: Facebook signs in after the three boxes', async () => {
-    const onFacebook = jest.fn(() => Promise.resolve(ok('done' as const)));
-    const props = setup({ facebookShown: true, onFacebook });
-    await render(<SignUpScreen {...props} />);
-    const button = screen.getByRole('button', { name: 'Continue with Facebook' });
-    expect(button).toBeDisabled();
-    await tickAll();
-    await userEvent.press(button);
-    expect(onFacebook).toHaveBeenCalled();
-    expect(props.onDone).toHaveBeenCalled();
-  });
-
-  it('D105: a Facebook cancel and a missing email get friendly messages', async () => {
-    const onFacebook = jest
-      .fn()
-      .mockResolvedValueOnce(err({ kind: 'cancelled' }))
-      .mockResolvedValueOnce(err({ kind: 'no_email' }));
-    const props = setup({ facebookShown: true, onFacebook });
-    await render(<SignUpScreen {...props} />);
-    await tickAll();
-    const button = screen.getByRole('button', { name: 'Continue with Facebook' });
-    await userEvent.press(button);
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Facebook sign-in was cancelled. You can try again, or choose another way.',
-    );
-    await userEvent.press(button);
-    expect(screen.getByRole('alert')).toHaveTextContent(/Facebook didn’t share your email/);
-    expect(props.onDone).not.toHaveBeenCalled();
   });
 });

@@ -111,7 +111,7 @@ describe('emailAuthOver', () => {
     expect(await fakeAuth({ getSession: session(['email', 'google']) }).api.usesPassword()).toBe(
       true,
     );
-    expect(await fakeAuth({ getSession: session(['facebook']) }).api.usesPassword()).toBe(false);
+    expect(await fakeAuth({ getSession: session(['google']) }).api.usesPassword()).toBe(false);
   });
 
   it('D105: the email language is saved only when it changed, and never fails', async () => {

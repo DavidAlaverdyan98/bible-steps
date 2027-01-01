@@ -190,8 +190,7 @@
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    // D105: the app's Facebook return address, and the local auth test's.
-    "additional_redirect_urls": ["https://127.0.0.1:3000", "http://127.0.0.1:3000/auth-callback", "biblesteps://auth-callback", "exp://**"],
+    "additional_redirect_urls": ["https://127.0.0.1:3000"],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -394,16 +393,6 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
-      // D105: local only. Facebook points at the fake login server of scripts/auth-local-test.ts
-      // (port 54390), so real Facebook sign-ins are tested without accounts. (Supabase ignores
-      // such an address for Google.) The cloud projects are set in the dashboard
-      // (docs/runbooks/sign-in-setup.md).
-      "facebook": {
-        "enabled": true,
-        "client_id": "local-fake-facebook",
-        "secret": "local-fake-not-a-secret",
-        "url": "http://host.docker.internal:54390/facebook"
-      },
       "apple": {
         "enabled": false,
         "client_id": "",

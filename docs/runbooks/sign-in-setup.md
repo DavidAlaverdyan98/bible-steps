@@ -1,9 +1,8 @@
-# Email and Facebook sign-in: server setup (D105)
+# Email sign-in: server setup (D105)
 
-David does every step here by hand, in the Supabase dashboard and in Meta's developer site. Never
-run `supabase config push`: `supabase/config.jsonc` is for the local stack only (it points
-Facebook at a fake test server). Secrets (the SMTP password, the Facebook App Secret) go only into
-the dashboard fields named below, never into the project, chat or logs. Supabase renames its menus
+David does every step here by hand, in the Supabase dashboard. Never run `supabase config push`:
+`supabase/config.jsonc` is for the local stack only. Secrets (the SMTP password) go only into the
+dashboard fields named below, never into the project, chat or logs. Supabase renames its menus
 often: if a name below doesn't match, find the setting by its description and fix this file.
 
 Do the **dev project** first, test it on the phone, then repeat for **production** (differences at
@@ -66,35 +65,9 @@ Leave the other templates (magic link, invite, change email, reauthentication) a
 app doesn't use them. The two bodies print only `{{ .Token }}`: no link, no address, nothing the
 person typed.
 
-## 6. Authentication → URL Configuration → Redirect URLs
+## 6. Check on the dev project (once, with a real phone)
 
-- Add `biblesteps://auth-callback` (where Facebook comes back to the app).
-- **Dev project only:** also add `exp://**`, so Facebook works in Expo Go. Never on production.
-
-## 7. Facebook
-
-**Meta for Developers (developers.facebook.com)**, one app for both projects:
-
-1. Create an app with the use case "Authenticate and request data from users with Facebook Login".
-2. Facebook Login → Settings: Client OAuth login **on**, Web OAuth login **on**, Enforce HTTPS **on**,
-   Use Strict Mode for redirect URIs **on**. Valid OAuth Redirect URIs:
-   `https://<dev-ref>.supabase.co/auth/v1/callback` (and later the production one).
-3. Permissions: only **public_profile** and **email**. No other permission, no Facebook SDK, no app
-   events.
-4. App settings → Basic: privacy policy URL, terms URL, "User data deletion" → data deletion
-   instructions URL (the page that says how to delete the account, R28), app icon, category.
-5. Switch the app to **Live** (in development mode only people with a role in the app can sign in).
-
-**Supabase: Authentication → Sign In / Providers → Facebook**
-
-- Enable: **on**. Facebook client ID: the Meta **App ID**. Secret: the Meta **App Secret** (paste
-  it here only).
-- The callback URL shown there is the one for step 2 above.
-
-## 8. Check on the dev project (once, with a real phone)
-
-After a real Google sign-in and a real Facebook sign-in (Facebook still needs the app setting on
-in a development build, below), run in the SQL editor:
+After a real Google sign-in, run in the SQL editor:
 
 ```sql
 select i.provider, u.raw_user_meta_data, i.identity_data
@@ -106,14 +79,15 @@ select i.provider, u.raw_user_meta_data, i.identity_data
 No row may hold `name`, `full_name`, `given_name`, `family_name`, `nickname`, `picture` or
 `avatar_url`. Then sign in again with the same account and run it again.
 
-## 9. Turning on the Facebook button
+## 7. If Facebook was set up before (removed Jan 1, 2027, D105)
 
-Only after steps 7 and 8 work: set `FACEBOOK_SIGN_IN_ENABLED = true` in
-`src/config/signInFlags.ts`, commit, and publish it with the next build or `eas update`. It needs no
-new build (no native code).
+The app no longer offers Facebook. On each project where it was set up:
+
+- Authentication → Sign In / Providers → Facebook: **off**.
+- Authentication → URL Configuration → Redirect URLs: remove `biblesteps://auth-callback` and
+  `exp://**`; nothing uses them now.
+- Meta for Developers: the app can be deleted, or kept for when Facebook comes back.
 
 ## Production differences
 
-- Steps 1 to 7 again on the production project, with its own `<ref>`.
-- Redirect URLs: only `biblesteps://auth-callback`. **No `exp://`.**
-- Meta app: add `https://<prod-ref>.supabase.co/auth/v1/callback` to the Valid OAuth Redirect URIs.
+- Steps 1 to 5 again on the production project, with its own `<ref>`.
