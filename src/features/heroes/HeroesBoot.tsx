@@ -4,7 +4,7 @@ import { appSyncSources } from '@/data/syncSources';
 import { useFakeStore } from '@/features/support/useSupport';
 import { useAccount } from '@/state/account';
 
-import { appHeroes, heroesSource } from './appHeroes';
+import { appHeroes, appHeroesPacks, heroesSource } from './appHeroes';
 
 /**
  * D108: Bible Heroes in the background. Listens to the store (purchases left open are checked
@@ -26,8 +26,10 @@ export function HeroesBoot() {
 
   useEffect(() => {
     const flow = appHeroes();
-    void flow.refresh();
-    const check = () => void flow.refresh();
+    // Each time: show (or, once the offline permission ended, hide and delete) paid packs on this
+    // phone's own clock, even offline; then ask the server.
+    const check = () => void appHeroesPacks().refresh().finally(() => flow.refresh());
+    check();
     const stops = [appSyncSources.onForeground(check), appSyncSources.onNetworkBack(check)];
     return () => stops.forEach((stop) => stop());
   }, [fake, account, signedIn]);

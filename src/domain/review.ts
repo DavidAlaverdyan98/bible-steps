@@ -6,6 +6,7 @@ import {
   REVIEW_INTERVAL_DAYS,
   REVIEW_MAX_LEVEL,
 } from './config.ts';
+import { heroesLessonIsPaid } from './heroAccess.ts';
 import { isUnsent } from './preview.ts';
 import { addDays, type LocalDate } from './time.ts';
 import type { SessionResult } from './types.ts';
@@ -103,13 +104,19 @@ export function applyResult(items: readonly ReviewItem[], result: ReviewResult):
 
 /**
  * R19, D98: the items Practice uses: those of active courses, plus People of the Bible, which is
- * never in "My courses" but counts like any course.
+ * never in "My courses" but counts like any course. D108: while Bible Heroes is not open, paid
+ * lessons' items are left out (they stay in the queue, with their strength and due date).
  */
 export function practiceItems(
   items: readonly ReviewItem[],
   activeCourseIds: ReadonlySet<string>,
+  heroesOpen = true,
 ): ReviewItem[] {
-  return items.filter((i) => activeCourseIds.has(i.courseId) || i.courseId === PEOPLE_COURSE_ID);
+  return items.filter(
+    (i) =>
+      (activeCourseIds.has(i.courseId) || i.courseId === PEOPLE_COURSE_ID) &&
+      (heroesOpen || !heroesLessonIsPaid(i.courseId, i.lessonId)),
+  );
 }
 
 /** R19, R20, D15: items due today or earlier, weakest first, then the earliest due. */

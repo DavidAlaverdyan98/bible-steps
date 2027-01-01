@@ -60,9 +60,10 @@ const FUNCTIONS = [
   'challenges',
   'verify-support',
   'reconcile-subscriptions',
-  // D108: guests may call verify-heroes, so only these two answer 401 without a token or proof.
+  // D108: guests may call verify-heroes, so only these answer 401 without a token or proof.
   'claim-heroes',
   'heroes-access',
+  'heroes-pack',
 ];
 
 /**

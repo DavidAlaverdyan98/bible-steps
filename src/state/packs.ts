@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { setDownloadedLessons } from '@/content/loader';
+import { setDownloadedLessons, setPaidLessons } from '@/content/loader';
 import type { ManifestEntry } from '@/content/packFormat';
 import type { Lesson } from '@/content/schema';
 
@@ -13,6 +13,8 @@ type Packs = {
   known: ManifestEntry[];
   /** Makes these lessons the downloaded ones and remembers the manifest. */
   apply: (lessons: readonly Lesson[], known: ManifestEntry[]) => void;
+  /** D108: makes these paid Heroes lessons visible (empty while locked). */
+  applyPaid: (lessons: readonly Lesson[]) => void;
 };
 
 export const usePacks = create<Packs>()((set) => ({
@@ -21,5 +23,9 @@ export const usePacks = create<Packs>()((set) => ({
   apply: (lessons, known) => {
     setDownloadedLessons(lessons);
     set((s) => ({ revision: s.revision + 1, known }));
+  },
+  applyPaid: (lessons) => {
+    setPaidLessons(lessons);
+    set((s) => ({ revision: s.revision + 1 }));
   },
 }));

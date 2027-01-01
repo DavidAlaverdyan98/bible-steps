@@ -539,3 +539,16 @@ export async function readReviewChanges(
     deleted: rows.filter((r) => r.deleted).map((r) => r.exercise_id),
   };
 }
+
+/** D108: this account's verified Bible Heroes paid periods, each cut where access stopped. */
+export async function readHeroesPeriods(
+  tx: Tx,
+  userId: string,
+): Promise<{ start: string; end: string }[]> {
+  const rows = await tx<{ starts_at: Date; ends_at: Date }[]>`
+    select p.starts_at, least(p.ends_at, coalesce(p.stopped_at, p.ends_at)) as ends_at
+    from admin.heroes_subscription_periods p
+    join admin.heroes_subscriptions s on s.id = p.subscription_id
+    where s.user_id = ${userId}`;
+  return rows.map((r) => ({ start: r.starts_at.toISOString(), end: r.ends_at.toISOString() }));
+}

@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { dueItems, practiceItems, previewReview, type ReviewItem } from '@/domain/review.ts';
 import { useToday } from '@/lib/clock';
 
+import { useHeroesUnlocked } from './heroes';
 import { useMyResults } from './selectors';
 import { useServer } from './server';
 import { useSettings } from './settings';
@@ -16,13 +17,15 @@ export function useReviewQueue(): ReviewItem[] {
   return useMemo(() => previewReview(official?.items ?? [], results), [official, results]);
 }
 
-/** R19, R20, D98: the items due today in active courses and People of the Bible, weakest first. */
+/** R19, R20, D98: the items due today in active courses and People of the Bible, weakest first.
+    D108: paid Heroes exercises only while Bible Heroes is open on this phone. */
 export function useDueItems(): ReviewItem[] {
   const queue = useReviewQueue();
   const today = useToday();
   const courses = useSettings((s) => s.activeCourses);
+  const heroesOpen = useHeroesUnlocked();
   return useMemo(() => {
     const active = new Set(courses.filter((c) => c.active).map((c) => c.courseId));
-    return practiceItems(dueItems(queue, today), active);
-  }, [queue, today, courses]);
+    return practiceItems(dueItems(queue, today), active, heroesOpen);
+  }, [queue, today, courses, heroesOpen]);
 }

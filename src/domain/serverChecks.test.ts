@@ -590,6 +590,25 @@ describe('People of the Bible on the server (D98)', () => {
     expect(judge(lesson('sb-1-02'), withPeople(['sb-1-01'])).status).toBe('accepted');
   });
 
+  it('D108: a paid lesson counts only inside a verified paid period, repeats too', () => {
+    const paid = [{ start: at(60), end: at(5) }];
+    const heroes = (done: string[], periods = paid) => ({
+      ...withPeople(done),
+      heroesPeriods: periods,
+    });
+    expect(judge(pp('pp-2-02', 10), heroes(['pp-2-01'])).status).toBe('accepted');
+    expect(judge(pp('pp-2-02', 2), heroes(['pp-2-01']))).toMatchObject({
+      status: 'rejected',
+      flags: ['heroes_locked'],
+    });
+    expect(judge(pp('pp-2-02', 90), heroes(['pp-2-01'])).status).toBe('rejected');
+    expect(judge(pp('pp-2-02', 10), heroes(['pp-2-01'], [])).status).toBe('rejected');
+    // A repeat needs access too; the free first lesson never does.
+    expect(judge(pp('pp-2-02', 2), heroes(['pp-2-01', 'pp-2-02'])).status).toBe('rejected');
+    expect(judge(pp('pp-2-01', 2), heroes([], [])).status).toBe('accepted');
+    expect(judge(lesson('sb-1-01', 2), heroes([], [])).status).toBe('accepted');
+  });
+
   it('D98, D48: an offline chain in one person is judged in the order it was finished', () => {
     const out = judgeBatch([pp('pp-2-02', 10), pp('pp-2-01', 20)], withPeople());
     if (!out.ok) throw new Error('invalid context');

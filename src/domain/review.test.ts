@@ -283,4 +283,22 @@ describe('Practice and People of the Bible (D98)', () => {
       'pp-2-01-e1',
     ]);
   });
+
+  it('D108: while Bible Heroes is locked, paid exercises leave Practice and the due count; they stay queued', () => {
+    const items = [
+      item('simple-bible', 'sb-1-01-e1'),
+      item('bible-people', 'pp-2-01-e1'),
+      item('bible-people', 'pp-2-02-e1'),
+      item('bible-people', 'pp-12-10-e3'),
+    ];
+    const active = new Set(['simple-bible']);
+    expect(practiceItems(items, active, false).map((i) => i.exerciseId)).toEqual([
+      'sb-1-01-e1',
+      'pp-2-01-e1',
+    ]);
+    expect(practiceItems(items, active, true)).toHaveLength(4);
+    // The default is open: nothing else changes for callers that don't ask.
+    expect(practiceItems(items, active)).toHaveLength(4);
+    expect(items).toHaveLength(4);
+  });
 });

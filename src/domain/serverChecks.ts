@@ -1,3 +1,4 @@
+import { heroesPaidAt, needsHeroesSubscription } from './heroAccess.ts';
 import {
   FUTURE_CLOCK_TOLERANCE_MINUTES,
   LATE_WINDOW_HOURS,
@@ -27,7 +28,9 @@ export type Flag =
   | 'rate_limit'
   | 'late'
   /** D104: finished before the account was made; counts in full while the account is new. */
-  | 'before_account';
+  | 'before_account'
+  /** D108: a paid Heroes lesson finished outside every verified paid period of this account. */
+  | 'heroes_locked';
 
 export type Verdict = {
   status: 'accepted' | 'progress_only' | 'rejected';
@@ -76,6 +79,12 @@ export type JudgeContext = {
   recentAccepted: readonly { kind: 'lesson' | 'practice'; finishedAt: string }[];
   /** D104: when the account was made (the server's own time); without it, no exception. */
   accountCreatedAt?: string;
+  /**
+   * D108: this account's verified Bible Heroes paid periods (claimed purchases, test purchases
+   * included). A paid Heroes lesson counts only when it finished inside one. `sync` always passes
+   * them; a caller that leaves them out (unit tests of other rules) skips this check.
+   */
+  heroesPeriods?: readonly { start: string; end: string }[];
 };
 
 /** The server's own time or the saved time zone is unreadable: nothing can be judged. */
@@ -147,6 +156,13 @@ function checkLesson(result: ResultToJudge, ctx: JudgeContext): LessonCheck {
   return state === 'locked' ? { kind: 'locked' } : { kind: 'unlocked', lesson };
 }
 
+/** D108: a paid Heroes lesson (repeats too) needs a verified paid period at its finish time. */
+function heroesAllowed(lesson: CatalogLesson, finished: number, ctx: JudgeContext): boolean {
+  if (ctx.heroesPeriods === undefined) return true;
+  if (!needsHeroesSubscription({ course: lesson.courseId, position: lesson.position })) return true;
+  return heroesPaidAt(ctx.heroesPeriods, new Date(finished).toISOString());
+}
+
 /** Judges one result (D10–D12). Rejections first, then the progress-only checks. */
 export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Verdict, JudgeError> {
   const now = Date.parse(ctx.now);
@@ -186,6 +202,9 @@ export function judgeResult(result: ResultToJudge, ctx: JudgeContext): Result<Ve
   const rejectFlags: Flag[] = [];
   if (lessonCheck?.kind === 'unknown') rejectFlags.push('unknown_lesson');
   if (lessonCheck?.kind === 'locked') rejectFlags.push('locked');
+  if (lessonCheck?.kind === 'unlocked' && !heroesAllowed(lessonCheck.lesson, finished, ctx)) {
+    rejectFlags.push('heroes_locked');
+  }
   if (!isLesson && result.exerciseCount < 1) rejectFlags.push('empty');
   if (rejectFlags.length > 0) return ok(verdict('rejected', [...noteFlags, ...rejectFlags], 0));
 

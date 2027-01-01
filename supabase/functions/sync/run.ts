@@ -1,5 +1,6 @@
 import type { TransactionSql } from '../_shared/deps.ts';
 import { LATE_WINDOW_HOURS } from '../_shared/domain/config.ts';
+import { heroesPaidAt, heroesPracticeAnswers } from '../_shared/domain/heroAccess.ts';
 import { dailyActivity, type GoalChange } from '../_shared/domain/dailyGoal.ts';
 import {
   flagsForReview,
@@ -116,6 +117,8 @@ export async function runSync(
     finishedAt: r.finishedAt,
     exerciseCount: r.exerciseCount,
   }));
+  // D108: paid Heroes lessons count only inside this account's verified paid periods.
+  const heroesPeriods = await store.readHeroesPeriods(tx, userId);
   const judged = judgeBatch(toJudge, {
     now,
     timeZone,
@@ -124,6 +127,7 @@ export async function runSync(
     recentAccepted: await store.readRecentAccepted(tx, userId, since),
     // D104: lessons from before a new account count in full.
     accountCreatedAt: profile.createdAt,
+    heroesPeriods,
   });
   if (!judged.ok) {
     return { ok: false, status: 400, code: 'invalid_time_zone', message: 'Unknown time zone.' };
@@ -193,7 +197,10 @@ export async function runSync(
       lessonId: p.lessonId,
       localDate: verdict.localDate,
       wrongExerciseIds: wrong,
-      practiceAnswers: p.practiceAnswers,
+      // D108: paid exercises move only when a paid period covered the practice.
+      practiceAnswers:
+        p.practiceAnswers &&
+        heroesPracticeAnswers(p.practiceAnswers, heroesPaidAt(heroesPeriods, p.finishedAt)),
     });
   }
   const removed = new Set(removedExercises(queue, catalog));
@@ -313,7 +320,12 @@ export async function runSync(
         })),
         totals,
         // R19, D98: People of the Bible counts though it is never in "My courses".
-        reviewDueToday: practiceItems(dueItems(queue, today), activeCourses).length,
+        // D108: paid exercises count only while a paid period covers now (they stay queued).
+        reviewDueToday: practiceItems(
+          dueItems(queue, today),
+          activeCourses,
+          heroesPaidAt(heroesPeriods, now),
+        ).length,
         ...(challenges === undefined ? {} : { challenges }),
       },
     },

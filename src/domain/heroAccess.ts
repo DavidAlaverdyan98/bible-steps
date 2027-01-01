@@ -5,6 +5,36 @@ export function needsHeroesSubscription(lesson: { course: string; position: numb
   return lesson.course === PEOPLE_COURSE_ID && lesson.position !== 1;
 }
 
+/** D108: the same rule from a lesson ID (`pp-<hero>-<position>`), for review items and routes. */
+export function heroesLessonIsPaid(courseId: string, lessonId: string): boolean {
+  const position = /^pp-\d+-(\d+)$/.exec(lessonId)?.[1];
+  return (
+    position !== undefined &&
+    needsHeroesSubscription({ course: courseId, position: Number(position) })
+  );
+}
+
+/** D108: Practice answers the server applies: paid exercises only while paid (the rest stay
+    queued as they were). Exercise IDs are `<lesson>-e<n>`; only `pp-` lessons can be paid. */
+export function heroesPracticeAnswers<T extends { exerciseId: string }>(
+  answers: readonly T[],
+  paid: boolean,
+): T[] {
+  if (paid) return [...answers];
+  return answers.filter(
+    (a) => !heroesLessonIsPaid(PEOPLE_COURSE_ID, a.exerciseId.replace(/-e\d+$/, '')),
+  );
+}
+
+/** D108: a verified paid period (server): from `start` until before `end` (ISO times). */
+export type HeroesPeriod = { start: string; end: string };
+
+/** D108: whether one of these paid periods covers this moment. */
+export function heroesPaidAt(periods: readonly HeroesPeriod[], at: string): boolean {
+  const t = Date.parse(at);
+  return periods.some((p) => Date.parse(p.start) <= t && t < Date.parse(p.end));
+}
+
 /** D108: how long paid lessons stay open without a new server check. */
 export const HEROES_OFFLINE_DAYS = 7;
 /** D108 (David, Jan 2, 2027): a store check this recent is enough for access and downloads. */

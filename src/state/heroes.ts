@@ -6,7 +6,10 @@ import { HeroesAccessSchema, type HeroesAccessInfo } from '@/api/heroesApi';
 import type { KeyValue } from '@/data/keyValue';
 import { deviceKeyValue, jsonStorage } from '@/data/storage';
 import { heroesOpen } from '@/domain/heroAccess.ts';
+import { now } from '@/lib/clock';
 import { log } from '@/lib/log';
+
+import { useAccount } from './account';
 
 import { reportHydration } from './hydrationErrors';
 
@@ -62,11 +65,21 @@ export function createHeroesStore(kv: KeyValue) {
 export const useHeroes = createHeroesStore(deviceKeyValue);
 
 /** D108: whether paid Heroes lessons open now, for this account (or guest), on this phone. */
-export function heroesUnlockedFor(
-  s: HeroesData,
-  userId: string | null,
-  now: string,
-): boolean {
+export function heroesUnlockedFor(s: HeroesData, userId: string | null, now: string): boolean {
   if (!s.access || s.owner !== userId) return false;
   return heroesOpen(s.access, now);
+}
+
+/** D108: whether paid downloads may stay on this phone: the same owner, and the offline permission
+    not yet over. A turned-back clock does not count here (it only hides lessons until a check). */
+export function heroesKeepFor(s: HeroesData, userId: string | null, now: string): boolean {
+  if (!s.access?.offlineUntil || s.owner !== userId) return false;
+  return Date.parse(now) < Date.parse(s.access.offlineUntil);
+}
+
+/** A React hook: whether paid Heroes lessons open now for this account (or guest). */
+export function useHeroesUnlocked(): boolean {
+  const data = useHeroes((s) => s);
+  const account = useAccount((s) => (s.consent === 'none' ? s.userId : null));
+  return heroesUnlockedFor(data, account, now().toISOString());
 }

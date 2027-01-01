@@ -53,6 +53,18 @@ async function seedPeople(): Promise<void> {
   }
 }
 
+/** D108: a verified Bible Heroes period for this account, from a day before NOW for 30 days. */
+async function subscribe(userId: string, start = '2027-01-19T12:00:00.000Z'): Promise<void> {
+  const [row] = await sql<{ id: string }[]>`
+    insert into admin.heroes_subscriptions
+      (user_id, store, is_test, purchase_id, plan, status, renews, paid_until, checked_at)
+    values (${userId}, 'google', true, ${'people-test-' + crypto.randomUUID()}, 'monthly', 'active', true,
+            '2027-02-19T12:00:00.000Z', ${NOW})
+    returning id`;
+  await sql`insert into admin.heroes_subscription_periods (subscription_id, order_id, starts_at, ends_at)
+    values (${row!.id}, 'people-test', ${start}, '2027-02-19T12:00:00.000Z')`;
+}
+
 Deno.test({ name: 'sync: People of the Bible (D98)', ...opts }, async (t) => {
   await seedCatalog();
   await seedPeople();
@@ -78,6 +90,7 @@ Deno.test({ name: 'sync: People of the Bible (D98)', ...opts }, async (t) => {
       "D98: a person's next lesson waits for the one before; people never open each other",
       async () => {
         const u = await newUser();
+        await subscribe(u.id);
         const res = await ok(
           await sync(u.token, body([person(ADAM, 1, { minutesAgo: 30 }), person(NOAH, 2)])),
         );
@@ -100,6 +113,7 @@ Deno.test({ name: 'sync: People of the Bible (D98)', ...opts }, async (t) => {
       'D98, D48: an offline chain sent newest first is judged oldest first',
       async () => {
         const u = await newUser();
+        await subscribe(u.id);
         const res = await ok(
           await sync(
             u.token,
@@ -112,6 +126,20 @@ Deno.test({ name: 'sync: People of the Bible (D98)', ...opts }, async (t) => {
         );
       },
     );
+
+    await t.step('D108: a paid lesson counts only inside a paid period; the free one always', async () => {
+      const u = await newUser();
+      const none = await ok(
+        await sync(u.token, body([person(NOAH, 1, { minutesAgo: 30 }), person(NOAH, 2, { minutesAgo: 20 })])),
+      );
+      assertEquals(none.verdicts.map((v) => [v.status, v.flags]), [['accepted', []], ['rejected', ['heroes_locked']]]);
+      // Bought after finishing offline: a result before the paid period still doesn't count.
+      await subscribe(u.id, '2027-01-20T11:45:00.000Z');
+      const later = await ok(
+        await sync(u.token, body([person(NOAH, 2, { minutesAgo: 30 }), person(NOAH, 2, { minutesAgo: 10 })])),
+      );
+      assertEquals(later.verdicts.map((v) => v.status), ['rejected', 'accepted']);
+    });
 
     await t.step(
       'D98, D41: People of the Bible lessons open nothing in another course',
@@ -168,6 +196,7 @@ Deno.test({ name: 'sync: People of the Bible (D98)', ...opts }, async (t) => {
       assertEquals(done.state.reviewDueToday, 0);
     });
   } finally {
+    await sql`delete from admin.heroes_subscriptions where purchase_id like 'people-test-%'`;
     // Users and their results go in cleanUp; no foreign key points at the catalog.
     await sql`delete from public.lessons_catalog where lesson_id = any(${SAMPLE}::text[])`;
     await cleanUp();

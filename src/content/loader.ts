@@ -37,6 +37,8 @@ type Parsed = { courses: Course[]; lessons: Lesson[] };
 export function createContentLoader(bundle: Bundle) {
   let parsed: Result<Parsed, ContentError> | null = null;
   let downloaded: readonly Lesson[] = [];
+  // D108: paid Heroes lessons, only while this phone has access (features/heroes/heroesPacks.ts).
+  let paid: readonly Lesson[] = [];
 
   // Checked once, on first use. The validator stops bad files before a build; this is the backstop.
   function load(): Result<Parsed, ContentError> {
@@ -60,7 +62,7 @@ export function createContentLoader(bundle: Bundle) {
   /** R22, D108: private stories can include level 1. Free introductions can get pack updates. */
   function allLessons(bundled: readonly Lesson[]): Lesson[] {
     const byId = new Map(bundled.map((l) => [`${l.id}/${l.lang}`, l]));
-    for (const lesson of downloaded) {
+    for (const lesson of [...downloaded, ...paid]) {
       const hero = lesson.course === PEOPLE_COURSE_ID;
       if (!hero && lesson.level < 2) continue;
       const key = `${lesson.id}/${lesson.lang}`;
@@ -74,6 +76,11 @@ export function createContentLoader(bundle: Bundle) {
     /** R22: the lessons of the installed packs; replaces the previous set. */
     setDownloaded(lessons: readonly Lesson[]): void {
       downloaded = lessons;
+    },
+
+    /** D108: the paid Heroes lessons this phone may show now; replaces the previous set. */
+    setPaid(lessons: readonly Lesson[]): void {
+      paid = lessons;
     },
 
     /**
@@ -193,3 +200,5 @@ export function emptyCourseMessage(
 }
 /** R22: makes the installed packs' lessons visible (src/state/packs.ts calls it). */
 export const setDownloadedLessons = bundled.setDownloaded;
+/** D108: the paid Heroes lessons (src/state/packs.ts calls it). */
+export const setPaidLessons = bundled.setPaid;

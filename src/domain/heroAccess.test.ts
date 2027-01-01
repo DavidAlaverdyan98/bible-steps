@@ -6,6 +6,9 @@ import {
   heroesOpen,
   heroesRateWindow,
   heroesRetentionCutoff,
+  heroesLessonIsPaid,
+  heroesPaidAt,
+  heroesPracticeAnswers,
   needsHeroesSubscription,
 } from './heroAccess.ts';
 
@@ -67,4 +70,33 @@ it('D108: unclaimed purchase records are deleted 12 months after access ended', 
 it('D108: rate limits count per clock hour', () => {
   expect(heroesRateWindow('2027-01-10T12:34:56.789Z')).toBe('2027-01-10T12:00:00.000Z');
   expect(heroesRateWindow('2027-01-10T12:00:00.000Z')).toBe('2027-01-10T12:00:00.000Z');
+});
+
+it('D108: a lesson ID tells whether it needs Bible Heroes (the first lesson of a hero never does)', () => {
+  expect(heroesLessonIsPaid('bible-people', 'pp-2-01')).toBe(false);
+  expect(heroesLessonIsPaid('bible-people', 'pp-2-02')).toBe(true);
+  expect(heroesLessonIsPaid('bible-people', 'pp-36-75')).toBe(true);
+  expect(heroesLessonIsPaid('simple-bible', 'sb-1-02')).toBe(false);
+  expect(heroesLessonIsPaid('bible-people', 'not-an-id')).toBe(false);
+});
+
+it('D108: a paid period covers its start and stops just before its end', () => {
+  const periods = [{ start: '2030-01-01T00:00:00.000Z', end: '2030-02-01T00:00:00.000Z' }];
+  expect(heroesPaidAt(periods, '2030-01-01T00:00:00.000Z')).toBe(true);
+  expect(heroesPaidAt(periods, '2030-01-31T23:59:59.999Z')).toBe(true);
+  expect(heroesPaidAt(periods, '2030-02-01T00:00:00.000Z')).toBe(false);
+  expect(heroesPaidAt([], '2030-01-15T00:00:00.000Z')).toBe(false);
+});
+
+it('D108: Practice answers on paid exercises count only inside a paid period; free ones always', () => {
+  const answers = [
+    { exerciseId: 'pp-2-01-e1', correct: true },
+    { exerciseId: 'pp-2-02-e3', correct: false },
+    { exerciseId: 'sb-1-02-e1', correct: true },
+  ];
+  expect(heroesPracticeAnswers(answers, false).map((a) => a.exerciseId)).toEqual([
+    'pp-2-01-e1',
+    'sb-1-02-e1',
+  ]);
+  expect(heroesPracticeAnswers(answers, true)).toEqual(answers);
 });

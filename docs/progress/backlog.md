@@ -499,3 +499,15 @@ mark an item `[x]` with its commit hash once fixed.
   the app starts again (the support screen itself has "Try again"). *Fix:* ask again when the app
   returns to the foreground (AppState) while the prices are `offline`, at most once a minute.
   *(Support first release, Dec 31, 2026)*
+- [ ] **Question for David: does the server also need an "offline authorization" limit?**
+  (`supabase/functions/sync/run.ts`, D108) — today a paid Heroes lesson or Practice answer counts
+  only if the phone's finish time falls inside a verified paid period (a refund ends the period).
+  A phone whose access ended could still send an old, backdated finish time inside an earlier paid
+  period; D10/D52 already mark late results progress-only, but nothing ties a result to "within
+  seven days of a server check". *Fix if wanted:* reject paid results received more than 7 days
+  after the period that covers them ended. *(H6 review, Jan 1, 2027)*
+- [ ] **Bible Heroes minutes from a locked Practice still count** (`supabase/functions/sync/run.ts`)
+  — outside a paid period the server ignores answers on paid exercises (they don't move in the
+  queue), but the session's minutes still count toward the goal. The phone hides those exercises
+  while locked, so only a modified phone could send them. *Fix if needed:* count only the minutes
+  of allowed answers. *(H6 review, Jan 1, 2027)*
