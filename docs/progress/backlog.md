@@ -499,7 +499,7 @@ mark an item `[x]` with its commit hash once fixed.
   the app starts again (the support screen itself has "Try again"). *Fix:* ask again when the app
   returns to the foreground (AppState) while the prices are `offline`, at most once a minute.
   *(Support first release, Dec 31, 2026)*
-- [ ] **Question for David: does the server also need an "offline authorization" limit?**
+- [x] **Question for David: does the server also need an "offline authorization" limit?** — No: D109 (David, Jan 2, 2027); late results are not rejected.
   (`supabase/functions/sync/run.ts`, D108) — today a paid Heroes lesson or Practice answer counts
   only if the phone's finish time falls inside a verified paid period (a refund ends the period).
   A phone whose access ended could still send an old, backdated finish time inside an earlier paid
@@ -511,3 +511,10 @@ mark an item `[x]` with its commit hash once fixed.
   queue), but the session's minutes still count toward the goal. The phone hides those exercises
   while locked, so only a modified phone could send them. *Fix if needed:* count only the minutes
   of allowed answers. *(H6 review, Jan 1, 2027)*
+- [ ] **Migration dates before merging `feature/people` into main** (`supabase/migrations/`) — a
+  migration dated earlier than one already applied on the dev server is skipped or refused by
+  `db push`. *Check:* before the merge, compare this branch's migrations
+  (`20270101120000_heroes_billing.sql`, `20270102120000_heroes_rate_limits.sql`) with the dev
+  server's list (`npx supabase migration list --linked`); every one must be later than the newest
+  already there, or rename it to a later timestamp (never rename one already applied).
+  *(Bible Heroes H5–H9, Jan 2, 2027)*

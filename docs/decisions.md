@@ -1532,6 +1532,15 @@ the rules and content split. Sales, server access checks and the paywall come la
   local stack or where `HEROES_TEST_PAYMENTS=on`; its purchase IDs start with `sim-` and are test
   purchases.
 
+**D109 — Late Bible Heroes results are not rejected (D108, D10, D52, R29–R31)** · `CONFIRMED` (Jan 2, 2027, David)
+
+- A paid Bible Heroes lesson or Practice answer counts when the phone's finish time falls inside
+  a verified paid period, however late it reaches the server: someone may finish offline and
+  connect weeks later. There is no extra "received within seven days" limit. The 48-hour rule
+  (D10, D52: late results count as progress only) already protects streaks and daily totals.
+- The seven-day offline permission (D108) limits what the phone opens, not what the server
+  accepts afterwards.
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then
