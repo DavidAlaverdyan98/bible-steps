@@ -100,10 +100,10 @@ export async function saveHeroes(
       case when ${p.store === 'apple' && status === 'refunded'} and ${p.paidUntil}::timestamptz > ${checked}
              then ${checked}::timestamptz + interval '6 hours'
            when ${status} in ('expired','refunded') then null
-           when ${p.needsAcknowledge} then ${checked}::timestamptz + interval '5 minutes'
+           when ${p.needsAcknowledge} then ${checked}::timestamptz + interval '1 hour'
            when ${until}::timestamptz is null then ${checked}::timestamptz + interval '6 hours'
            else least(${checked}::timestamptz + interval '6 hours',
-             greatest(${checked}::timestamptz + interval '5 minutes',${until}::timestamptz)) end)
+             greatest(${checked}::timestamptz + interval '1 hour',${until}::timestamptz)) end)
     on conflict (store,is_test,purchase_id) do update set
       user_id=coalesce(heroes_subscriptions.user_id,excluded.user_id),
       last_order_id=coalesce(excluded.last_order_id,heroes_subscriptions.last_order_id),

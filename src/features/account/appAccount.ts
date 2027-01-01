@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 
 import type { ChallengesApi } from '@/api/challengesApi';
 import type { EmailAuthApi } from '@/api/emailAuth';
+import type { HeroesApi } from '@/api/heroesApi';
 import type { SupportApi } from '@/api/supportApi';
 import type { FriendsApi } from '@/api/friendsApi';
 import { appleAvailable, googleAvailable, nativeIdToken, nativeSignOut } from '@/api/nativeSignIn';
@@ -29,6 +30,7 @@ let deps: AccountDeps | null | undefined;
 let friends: FriendsApi | null = null;
 let challenges: ChallengesApi | null = null;
 let support: SupportApi | null = null;
+let heroes: HeroesApi | null = null;
 let emailAuth: EmailAuthApi | null = null;
 
 export function accountDeps(): AccountDeps | null {
@@ -41,6 +43,7 @@ export function accountDeps(): AccountDeps | null {
     friends = backend.friends;
     challenges = backend.challenges;
     support = backend.support;
+    heroes = backend.heroes;
     emailAuth = backend.emailAuth;
     const stores = {
       account: useAccount,
@@ -84,6 +87,12 @@ export function accountDeps(): AccountDeps | null {
 export function supportApi(): SupportApi | null {
   accountDeps();
   return support;
+}
+
+/** D108: the Bible Heroes server; null when this build has no server (D44). */
+export function heroesApi(): HeroesApi | null {
+  accountDeps();
+  return heroes;
 }
 
 /** D105: email sign-in, on the same Supabase session; null when accounts are off. */

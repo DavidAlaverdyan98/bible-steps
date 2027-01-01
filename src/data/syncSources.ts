@@ -20,6 +20,7 @@ export const appSyncSources: TriggerSources = {
   },
   onNetworkBack: (run) => {
     const sub = Network.addNetworkStateListener(whenBack(run));
-    return () => sub.remove();
+    // Some test environments return a subscription without remove().
+    return () => sub?.remove?.();
   },
 };

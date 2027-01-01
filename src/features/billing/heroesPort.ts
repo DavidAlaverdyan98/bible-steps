@@ -15,6 +15,7 @@ import {
 import type { SupportStore } from '@/domain/supportPurchase.ts';
 import { billingOwned, connectBilling, listenBilling, openBillingSheet } from './nativeBilling';
 
+/** Proofs from the real stores (api/heroesApi.ts also has the simulated store's). */
 export type HeroesProof =
   { store: 'apple'; signedTransaction: string } | { store: 'google'; purchaseToken: string };
 
@@ -60,6 +61,14 @@ export function heroesPort({ store, verify, onError }: Options) {
       });
       void connectBilling().catch(() => onError('billing_unavailable'));
       return stop;
+    },
+    /** The store's purchases now, unverified: the server checks each one (D108). */
+    async proofs(restore = false): Promise<HeroesProof[]> {
+      const owned = await billingOwned('heroes', restore, store === 'apple');
+      return owned.flatMap((p): HeroesProof[] => {
+        if (!p.purchaseToken) return [];
+        return [store === 'apple' ? { store, signedTransaction: p.purchaseToken } : { store, purchaseToken: p.purchaseToken }];
+      });
     },
     async resume(restore = false) {
       const owned = await billingOwned('heroes', restore, store === 'apple');

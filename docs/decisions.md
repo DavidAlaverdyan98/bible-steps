@@ -1519,6 +1519,18 @@ the rules and content split. Sales, server access checks and the paywall come la
   sandbox and test purchases for Heroes access only, marked as tests, excluded from income
   and expiring on the store schedule. No Heroes review accounts table. Support keeps D92.
   Release as 1.3.0. No new native dependency planned.
+- **David's answers (Jan 2, 2027, H5–H9).** (1) `reconcile-subscriptions` runs every hour, not every
+  five minutes; store notifications are the main way. (2) A purchase, a restore and a claim always
+  ask the store; access and downloads may use a store check from the last hour
+  (`HEROES_FRESH_CHECK_MINUTES`), so the app stays fast when the store is slow. (3) Purchase records
+  that belong to no account are deleted 12 months after access ended; `replaced_by` links never
+  make that fail (`deleteOldUnclaimed`). (4) A paused Google subscription is `on_hold`: no access,
+  progress kept. (5) A plan change keeps the owner, and a claimed purchase is never claimed by
+  another account. Rate limits: per clock hour, 120 proofs per IP and 60 checks per proof, stored
+  only as HMAC hashes with the server secret `HEROES_RATE_LIMIT_SALT` in
+  `admin.heroes_rate_limits`, deleted after 24 hours. The simulated store (D106) runs only on the
+  local stack or where `HEROES_TEST_PAYMENTS=on`; its purchase IDs start with `sim-` and are test
+  purchases.
 
 ## Open decisions for David
 

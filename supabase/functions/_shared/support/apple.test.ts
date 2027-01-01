@@ -238,3 +238,21 @@ Deno.test('D108 Apple: signed sandbox Heroes change, grace and refund stay apart
   });
   assert(!wrong.ok);
 });
+
+Deno.test('D108 Apple: a guest\'s signed transaction is checked before its ID is used', async () => {
+  const tx = transaction({ productId: 'bibleheroes.monthly', subscriptionGroupIdentifier: '1234' }, 'Sandbox');
+  const api = fakeApi({ tx, environment: 'Sandbox' });
+  const store = new AppStore(api, testVerifiers());
+  const signed = await signJws(tx);
+  const good = await store.lookup({ store: 'apple', signedTransaction: signed });
+  assert(good.ok && good.value.kind === 'heroes');
+  assertEquals(await store.identify({ store: 'apple', signedTransaction: signed }), tx.originalTransactionId);
+  // A changed payload (another transaction ID) with the old signature is refused.
+  const [head, , signature] = signed.split('.');
+  const payload = btoa(JSON.stringify({ ...tx, transactionId: '2000000000000009' }))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const changed = `${head}.${payload}.${signature}`;
+  assertEquals(await store.lookup({ store: 'apple', signedTransaction: changed }), { ok: false, error: 'not_found' });
+  assertEquals(await store.identify({ store: 'apple', signedTransaction: changed }), null);
+  assertEquals(await store.lookup({ store: 'apple', signedTransaction: 'not.a.jws' }), { ok: false, error: 'not_found' });
+});

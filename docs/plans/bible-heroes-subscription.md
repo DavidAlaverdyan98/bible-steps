@@ -82,10 +82,10 @@ store-confirmed grace, lock on hold or retry outside grace, restore on recovery 
 refunded access. Apply plan changes at the next billing date. Prevent duplicate cross-store buys.
 
 **H4 operations** — keep the existing Apple and Google notice endpoints and credentials.
-For recovery, configure a trusted scheduler to POST to `reconcile-subscriptions` every five
-minutes with the server-only `BILLING_RECONCILE_SECRET` in the `x-billing-secret` header.
+For recovery, configure a trusted scheduler to POST to `reconcile-subscriptions` every hour
+(David, Jan 2, 2027; store notifications are the main way) with the server-only `BILLING_RECONCILE_SECRET` in the `x-billing-secret` header.
 Use an independent random value, held only by the scheduler and the function. No schedule
-is created by the migration. Each call leases up to ten due purchases for five minutes.
+is created by the migration. Each call leases up to ten due purchases for an hour.
 Monitor failed batches and backlog age. Normal checks run within six hours or near expiry.
 Retries cover unacknowledged payments and missing predecessors. H5 must reject claims and
 guest access while any replaced predecessor still needs verification. Never treat the

@@ -27,7 +27,7 @@ class FakeStore implements PurchaseStore {
     this.answers.set(id, ok(p));
   }
   lookup(proof: Proof): Promise<Lookup> {
-    const id = proof.store === 'google' ? proof.purchaseToken : proof.transactionId;
+    const id = proof.store === 'google' ? proof.purchaseToken : proof.store === 'apple' ? (proof.transactionId ?? '') : proof.token;
     return Promise.resolve(this.answers.get(id) ?? err('not_found'));
   }
   confirm(p: StorePurchase): Promise<void> {

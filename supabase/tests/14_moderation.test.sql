@@ -11,8 +11,8 @@ select plan(46);
 select is(
   (select count(*)::int from pg_class
     where relnamespace = 'admin'::regnamespace and relkind in ('r', 'v')),
-  8,
-  'D80: two report views, word table, two Support tables (D92) and three Heroes billing tables (D108)');
+  9,
+  'D80: two report views, word table, two Support tables (D92), three Heroes billing tables and the Heroes rate limits (D108)');
 select is(
   (select count(*)::int from pg_proc where pronamespace = 'admin'::regnamespace),
   8,

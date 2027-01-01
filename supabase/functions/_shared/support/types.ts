@@ -1,5 +1,6 @@
 import type { Result } from '../domain/result.ts';
-import type { HeroesPurchase } from '../domain/heroesBilling.ts';
+import type { SimAction } from '../billing/simulated_store.ts';
+import type { HeroesPlan, HeroesPurchase } from '../domain/heroesBilling.ts';
 import type { StorePurchase, SupportStore } from '../domain/supportPurchase.ts';
 
 /* D92: Google Play and the App Store behind the same small interface, so the rules
@@ -16,7 +17,15 @@ export type Proof =
       /** A refund notice: also ask Google's Voided Purchases API. */
       checkVoided?: boolean;
     }
-  | { store: 'apple'; transactionId: string; environment?: 'Production' | 'Sandbox' };
+  | {
+      store: 'apple';
+      transactionId?: string;
+      /** D108: from a guest, the full signed transaction, verified before its ID is used. */
+      signedTransaction?: string;
+      environment?: 'Production' | 'Sandbox';
+    }
+  /** D106, D108: the simulated store on non-production servers (billing/simulated_store.ts). */
+  | { store: 'simulated'; platform: SupportStore; token: string; plan?: HeroesPlan; action?: SimAction };
 
 export type LookupError =
   /** The store doesn't know this purchase (or it isn't for this app). */
@@ -40,6 +49,8 @@ export interface PurchaseStore {
    * app finishes the transaction). Throws when the store refused, so the caller answers an error.
    */
   confirm(purchase: VerifiedPurchase): Promise<void>;
+  /** D108: the saved purchase ID a proof names, without asking the store (Apple's signed data). */
+  identify?(proof: Proof): Promise<string | null>;
 }
 
 /** What a store notice asks us to look at again. Only a hint: the store is asked for the state. */

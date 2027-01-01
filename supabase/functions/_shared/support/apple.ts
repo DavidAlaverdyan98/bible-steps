@@ -71,13 +71,17 @@ export class AppStore implements PurchaseStore {
   async lookup(proof: Proof): Promise<Lookup> {
     if (proof.store !== 'apple') return err('not_found');
     try {
-      const info = await this.api.transactionInfo(proof.transactionId, proof.environment);
+      const transactionId = proof.signedTransaction
+        ? await this.signedTransactionId(proof.signedTransaction)
+        : proof.transactionId;
+      if (!transactionId) return err('not_found');
+      const info = await this.api.transactionInfo(transactionId, proof.environment);
       if (!info || (proof.environment && proof.environment !== info.environment)) return err('not_found');
       const verifier = this.verifiers[info.environment];
       const tx = await verifier.transaction(info.signed);
       const product = tx.productId ? classifyProduct('apple', tx.productId, null) : null;
       const heroes = tx.productId && heroesPlan('apple', tx.productId, null);
-      if ((!product && !heroes) || !tx.transactionId || tx.transactionId !== proof.transactionId ||
+      if ((!product && !heroes) || !tx.transactionId || tx.transactionId !== transactionId ||
         !tx.originalTransactionId) return err('unknown_product');
       const isTest = info.environment === 'Sandbox';
 
@@ -158,6 +162,33 @@ export class AppStore implements PurchaseStore {
     }
   }
 
+  /** D108: a guest's signed transaction, checked by Apple's library before its ID is trusted.
+      Null when it doesn't verify; the store is then asked for the current state by that ID. */
+  private async signedTransactionId(signed: string): Promise<string | null> {
+    if (signed.length > 20_000) return null;
+    const env = transactionEnvironment(signed);
+    if (!env) return null;
+    try {
+      const tx = await this.verifiers[env].transaction(signed);
+      return tx.transactionId && /^[0-9]{1,30}$/.test(tx.transactionId) ? tx.transactionId : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** D108: the saved purchase ID (original transaction) a guest's signed transaction names. */
+  async identify(proof: Proof): Promise<string | null> {
+    if (proof.store !== 'apple' || !proof.signedTransaction) return null;
+    const env = transactionEnvironment(proof.signedTransaction);
+    if (!env || proof.signedTransaction.length > 20_000) return null;
+    try {
+      const tx = await this.verifiers[env].transaction(proof.signedTransaction);
+      return tx.originalTransactionId ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   /** Apple needs nothing from the server: the app finishes the transaction. */
   async confirm(): Promise<void> {}
 }
@@ -170,6 +201,22 @@ function claimedEnvironment(signedPayload: string): AppleEnv | null {
     const payload = JSON.parse(new TextDecoder().decode(base64UrlDecode(part))) as AppleNotification;
     const env = payload.data?.environment;
     return env === 'Production' || env === 'Sandbox' ? env : null;
+  } catch {
+    return null;
+  }
+}
+
+/** A signed transaction's environment, read before checking so the right verifier checks it. */
+function transactionEnvironment(signed: string): AppleEnv | null {
+  const part = signed.split('.')[1];
+  if (!part) return null;
+  try {
+    const payload = JSON.parse(new TextDecoder().decode(base64UrlDecode(part))) as {
+      environment?: unknown;
+    };
+    return payload.environment === 'Production' || payload.environment === 'Sandbox'
+      ? payload.environment
+      : null;
   } catch {
     return null;
   }

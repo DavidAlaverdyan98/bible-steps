@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { Linking } from 'react-native';
 
+import { HEROES_GOOGLE_ID } from '@/domain/heroesBilling.ts';
 import { GOOGLE_SUBSCRIPTION_ID, type SupportStore } from '@/domain/supportPurchase.ts';
 
 /** D92: each store's own subscriptions page, where a plan is changed or cancelled. */
@@ -27,5 +28,13 @@ export function manageUrl(store: SupportStore): string {
   const pkg = Constants.expoConfig?.android?.package ?? '';
   return store === 'google'
     ? `${MANAGE_URLS.google}?sku=${GOOGLE_SUBSCRIPTION_ID}&package=${encodeURIComponent(pkg)}`
+    : MANAGE_URLS.apple;
+}
+
+/** D108: the store page for the Bible Heroes plan (also for a plan bought in the other store). */
+export function heroesManageUrl(store: SupportStore): string {
+  const pkg = Constants.expoConfig?.android?.package ?? '';
+  return store === 'google'
+    ? `${MANAGE_URLS.google}?sku=${HEROES_GOOGLE_ID}&package=${encodeURIComponent(pkg)}`
     : MANAGE_URLS.apple;
 }

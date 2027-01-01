@@ -24,6 +24,7 @@ import {
 import type { Database } from './database.types';
 import { challengesApiOver, type ChallengesApi } from './challengesApi';
 import { emailAuthOver, type EmailAuthApi } from './emailAuth';
+import { heroesApiOver, type HeroesApi } from './heroesApi';
 import { supportApiOver, type SupportApi } from './supportApi';
 import { friendsApiOver, type FriendsApi } from './friendsApi';
 import { readSessionError } from './sessionErrors';
@@ -100,6 +101,7 @@ export function supabaseBackend(
   friends: FriendsApi;
   challenges: ChallengesApi;
   support: SupportApi;
+  heroes: HeroesApi;
   emailAuth: EmailAuthApi;
 } {
   const supabase = client(config);
@@ -154,6 +156,7 @@ export function supabaseBackend(
     friends: friendsApiOver(call, list),
     challenges: challengesApiOver(call),
     support: supportApiOver(call, list),
+    heroes: heroesApiOver(call),
     emailAuth: emailAuthOver(supabase),
     currentUser,
     async signIn({ provider, token, nonce }) {

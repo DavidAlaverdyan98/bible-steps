@@ -475,7 +475,11 @@
     "verify-support": { "verify_jwt": false },
     "reconcile-subscriptions": { "verify_jwt": false },
     "support-google-notify": { "verify_jwt": false },
-    "support-apple-notify": { "verify_jwt": false }
+    "support-apple-notify": { "verify_jwt": false },
+    "verify-heroes": { "verify_jwt": false },
+    "claim-heroes": { "verify_jwt": false },
+    "heroes-access": { "verify_jwt": false },
+    "heroes-pack": { "verify_jwt": false }
   },
 
   "edge_runtime": {

@@ -1,3 +1,4 @@
+import { googleSubscriptionStatus } from './supportPurchase.ts';
 import {
   heroesPlan,
   heroesBillingPlans,
@@ -95,4 +96,12 @@ it('D108: no second store purchase, replace at next billing date only in the sam
   expect(heroesPurchaseAction('apple', [{ ...plan, status: 'on_hold' }], now)).toBe(
     'resolve_billing',
   );
+});
+
+it('D108: a paused Google subscription gives no access, like a hold', () => {
+  const status = googleSubscriptionStatus('SUBSCRIPTION_STATE_PAUSED');
+  expect(status).toBe('on_hold');
+  expect(heroesAccessUntil({ status, paidUntil: end, graceUntil: null }, now)).toBeNull();
+  // Resuming is an ordinary renewal: the store reports it active again.
+  expect(heroesAccessUntil({ ...active, status: googleSubscriptionStatus('SUBSCRIPTION_STATE_ACTIVE') }, now)).toBe(end);
 });
