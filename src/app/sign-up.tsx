@@ -3,7 +3,6 @@ import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 
 import { env } from '@/config/env';
-import { facebookSignInShown } from '@/config/signInFlags';
 import {
   acceptConsent,
   cancelConsent,
@@ -17,7 +16,6 @@ import {
   accountDeps,
   appleAvailable,
   emailAuthApi,
-  facebookApi,
   googleAvailable,
 } from '@/features/account/appAccount';
 import type { EmailActions } from '@/features/account/EmailSignIn';
@@ -28,7 +26,6 @@ import {
   emailSendReset,
   emailSignIn,
   emailSignUp,
-  facebookSignIn,
 } from '@/features/account/emailFlow';
 import { signUpNotNow } from '@/features/account/signUpGate';
 import {
@@ -98,7 +95,6 @@ export default function SignUpRoute() {
   // D106: the start page ticks no boxes first, so a new account is asked for them after sign-in (D58).
   const flowMode = mode === 'sign_in' || mode === 'start' ? 'sign_in' : 'sign_up';
   const emailApi = emailAuthApi();
-  const fbApi = facebookApi();
   // D105: email sign-in, bound to this screen's mode and the app language.
   const email: EmailActions | undefined =
     deps && emailApi
@@ -127,8 +123,6 @@ export default function SignUpRoute() {
         privacyUrl={env.privacyUrl}
         termsUrl={env.termsUrl}
         onProvider={(provider) => (deps ? signIn(deps, provider, flowMode) : unavailable())}
-        facebookShown={facebookSignInShown()}
-        onFacebook={deps && fbApi ? () => facebookSignIn(deps, fbApi, flowMode) : undefined}
         email={email}
         now={Date.now}
         localAccounts={localOn ? LOCAL_TEST_ACCOUNTS : undefined}

@@ -6,7 +6,7 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(17);
 
--- A Google or Facebook sign-in, as Supabase Auth writes it.
+-- A Google sign-in, as Supabase Auth writes it.
 insert into auth.users (id, aud, role, email, email_confirmed_at, raw_user_meta_data)
 values ('d1050000-0000-4000-8000-000000000001', 'authenticated', 'authenticated',
         'ani@test.local', now(),

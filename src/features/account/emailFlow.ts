@@ -1,17 +1,15 @@
 import type { EmailAuthApi, EmailAuthError } from '@/api/emailAuth';
-import type { FacebookApi, FacebookError } from '@/api/facebookSignIn';
 import { emailLooksValid, normalizeEmail, passwordProblem } from '@/domain/emailAuth.ts';
 import type { Lang } from '@/domain/languages.ts';
 import { err, ok, type Result } from '@/lib/result';
 
 import { finishSignIn, type AccountDeps, type FlowError, type SignInOutcome } from './accountFlow';
 
-/* Email and Facebook sign-in (D105). Both end in finishSignIn, as Apple and Google do: the same
+/* Email sign-in (D105). It ends in finishSignIn, as Apple and Google do: the same
    consent and age boxes (D58), "Not now" (D104) and saved lessons going to the account. */
 
 export type EmailFlowError =
   | EmailAuthError
-  | FacebookError
   | { kind: 'invalid_email' }
   | { kind: 'password_short' }
   | { kind: 'password_long' };
@@ -100,7 +98,7 @@ export async function emailSendReset(
 
 /**
  * The reset code and the new password: checks the code (which signs in), saves the password, then
- * finishes the sign-in. An account made with Google, Apple or Facebook gets a password this way.
+ * finishes the sign-in. An account made with Google or Apple gets a password this way.
  * If the password can't be saved, the half-finished sign-in is undone.
  */
 export async function emailResetPassword(
@@ -143,15 +141,4 @@ export async function changePassword(
   if (problem === 'too_short') return err({ kind: 'password_short' });
   if (problem === 'too_long') return err({ kind: 'password_long' });
   return api.changePassword(current, next);
-}
-
-/** Facebook in the phone's browser, then the same steps as every sign-in. */
-export async function facebookSignIn(
-  deps: AccountDeps,
-  api: FacebookApi,
-  mode: Mode,
-): Promise<Result<SignInOutcome, EmailSignInError>> {
-  const user = await api.signIn();
-  if (!user.ok) return user;
-  return finishSignIn(deps, user.value, mode);
 }

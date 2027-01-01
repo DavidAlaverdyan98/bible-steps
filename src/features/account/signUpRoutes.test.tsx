@@ -100,8 +100,6 @@ describe('sign-up routes', () => {
     expect(screen.getByRole('button', { name: 'Continue with email' })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Continue as a guest' })).toBeOnTheScreen();
     expect(screen.getByText('As a guest, your progress is only on this phone.')).toBeOnTheScreen();
-    // D105: Facebook stays hidden.
-    expect(screen.queryByRole('button', { name: /Facebook/ })).toBeNull();
     // Consent and the age check come right after signing in, for a new account (D58).
     expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
   });

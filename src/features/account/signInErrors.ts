@@ -16,7 +16,6 @@ const MESSAGES = {
   invalid_email: 'account.email.invalidEmail',
   password_short: 'account.email.passwordShort',
   password_long: 'account.email.passwordLong',
-  no_email: 'account.facebook.noEmail',
 } as const;
 
 export type SignInErrorKey = (typeof MESSAGES)[keyof typeof MESSAGES] | Failed;

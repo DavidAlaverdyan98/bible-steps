@@ -1244,12 +1244,18 @@ variables. Problems name the setting, never its value (`scripts/releaseSettings.
 - Config (`src/domain/config.ts`): `SIGNUP_REMINDER_DAYS = 7`, `BEFORE_ACCOUNT_DAYS = 7`,
   `BEFORE_ACCOUNT_MAX_AGE_DAYS = 365`.
 
-**D105 — Email with password, and Facebook (changes R25, R26 and D81; R27, R28, D18, D58, D63, D104)** · `CONFIRMED` (Dec 31, 2026, David)
-- **Ways in.** S11 offers, after Apple and Google: "Continue with Facebook" (only when
-  `FACEBOOK_SIGN_IN_ENABLED` in `src/config/signInFlags.ts` is on; off by default, a code constant
-  that reaches phones with a build or EAS Update) and "Continue with email". Both wait for the same
-  three boxes (R27, D22), keep "Not now" (D104), and end in the same `finishSignIn`: consent (D58),
-  saved lessons claimed and sent (D18, D104), other accounts' lessons (D63).
+**D105 — Email with password (changes R25, R26 and D81; R27, R28, D18, D58, D63, D104)** · `CONFIRMED` (Dec 31, 2026, David; Facebook removed Jan 1, 2027, David)
+- **Facebook removed (Jan 1, 2027, David's decision; it may come back later).** The ways in are
+  Apple (iPhone only), Google and email. Facebook sign-in (a browser sign-in through Supabase
+  behind the `FACEBOOK_SIGN_IN_ENABLED` setting, which was never on) is gone from the app, its
+  texts, tests, the local auth tests and the runbook, with the app's `auth-callback` route that
+  only Facebook used. Kept: the no-names migration (Google sends names too) and PKCE (the email
+  codes use it; changing it back could sign people out). To bring Facebook back, start from commit
+  `bd2b471` (its code, tests, texts, runbook steps and local fake login server) and record the
+  decision here.
+- **Ways in.** S11 offers, after Apple and Google, "Continue with email". It waits for the same
+  three boxes (R27, D22), keeps "Not now" (D104), and ends in the same `finishSignIn`: consent
+  (D58), saved lessons claimed and sent (D18, D104), other accounts' lessons (D63).
 - **Email.** Password of at least 8 characters and at most 72 **bytes** (Supabase's bcrypt limit; an
   Armenian or Russian letter takes 2, so 36 of them; checked on the phone with a clear message, and
   on the server), with Show/Hide. Sign-up, "Forgot password" and resending send a **6-digit code,
@@ -1262,26 +1268,22 @@ variables. Problems name the setting, never its value (`scripts/releaseSettings.
   confirmed yet (a new code is sent). Supabase answers "User already registered" if phone
   auto-confirm is on, so "Confirm phone" must stay on even with SMS off (dashboard list). Supabase's
   API still shows an empty `identities` list for an existing address; the app never shows it.
-- **One account per confirmed email.** Supabase links Apple, Google, Facebook and email to the same
+- **One account per confirmed email.** Supabase links Apple, Google and email to the same
   user when the confirmed email matches. Apple's private relay address is a different address.
 - **An unconfirmed email never opens an account.** Unconfirmed users can't sign in. Supabase keeps
   the password of whoever signed up first and doesn't replace it when the owner signs up again, so
   the migration `20261231130000_d105_no_names.sql` clears the password when an address that was
   waiting for a sign-up code is confirmed, and the app saves the typed password right after the
-  code. Users an admin makes (dashboard, App Review accounts, test helpers) keep theirs. A Google, Apple or
-  Facebook sign-in on an unconfirmed address takes it over and clears the password too.
+  code. Users an admin makes (dashboard, App Review accounts, test helpers) keep theirs. A Google or
+  Apple sign-in on an unconfirmed address takes it over and clears the password too.
 - **A password for any account.** "Forgot password" works for every account with an email, so an
-  account made with Google, Apple or Facebook can get a password and stays the same account.
+  account made with Google or Apple can get a password and stays the same account.
 - **Change password** (Settings → Account, only for accounts made with email): current and new
   password. "Secure password change" is on, which needs a recent sign-in; the app signs in again
   with the current password first, so it works however long ago the last sign-in was.
-- **Facebook** through Supabase in the phone's browser (`expo-web-browser`, already installed): no
-  Facebook SDK, no tracking, no new build. Scopes `public_profile email`; PKCE: the browser comes
-  back to `biblesteps://auth-callback` with a one-time code only this phone can exchange. The
-  Supabase client uses `flowType: 'pkce'`; that changes only browser and email-code flows, so Apple
-  and Google ID tokens, refreshes and saved sessions are unchanged. A cancel and "no email from
-  Facebook" each get a friendly message; no account is made without an email.
-- **No names (R26).** Facebook and Google send a name and picture at every sign-in. Triggers on
+- **PKCE.** The Supabase client uses `flowType: 'pkce'`; that changes only the email-code flows,
+  so Apple and Google ID tokens, refreshes and saved sessions are unchanged.
+- **No names (R26).** Google sends a name and picture at every sign-in. Triggers on
   `auth.users`, `auth.identities` and `auth.audit_log_entries` keep only the keys Supabase needs
   (sub, email, email_verified, phone_verified, provider_id, iss) and `lang`; a later sign-in is
   cleaned again; an error in a trigger never blocks a sign-in. After every sign-in the phone takes a
@@ -1297,15 +1299,14 @@ variables. Problems name the setting, never its value (`scripts/releaseSettings.
   dev-only Test A/B/C accounts are confirmed by `supabase/seed.sql` (local only).
 - **Servers** are set by hand in the dashboard, never with `supabase config push`:
   `docs/runbooks/sign-in-setup.md`. `npm run auth:test` runs real sign-ins against the local
-  stack (Facebook through a fake login server; Supabase can't fake Google, so Google is checked in
-  the database tests and once on the dev project).
+  stack (Supabase can't fake a Google sign-in, so Google accounts are written as Supabase writes
+  them, and Google is checked once on the dev project).
 
 **D106 — The start page, Courses open on Home, and test payments in preview builds (changes D34, D104, D92 and R1's questions; R2, R3, R5, R9, R25, R27, D22, D58, D102, D105)** · `CONFIRMED` (Jan 1, 2027, David; branch `feature/start-screen`)
 - **First opening.** The language (S01), then one start page: the waving lamp, "Welcome to Bible
   Steps", one line, Sign in with Apple (iPhone only), Sign in with Google, Continue with email (the
-  D105 panel; it opens on "create an account", with "I already have an account"), Facebook only
-  behind its setting (off), and "Continue as a guest" as a full button, with the line "As a guest,
-  your progress is only on this phone." The start page is S11 in `start` mode (`/sign-up?mode=start`).
+  D105 panel; it opens on "create an account", with "I already have an account"), and "Continue
+  as a guest" as a full button, with the line "As a guest, your progress is only on this phone." The start page is S11 in `start` mode (`/sign-up?mode=start`).
   Everything on it scrolls, so it fits small phones at 200% text. A build without accounts (D44)
   shows only the guest button. S01 no longer has "I already have an account".
 - **Consent and the age check stay.** The start page ticks no boxes first: it signs in the way

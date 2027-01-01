@@ -1,21 +1,18 @@
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
-import { after, before, test } from 'node:test';
+import { before, test } from 'node:test';
 
-import { startFakeOAuth, type FakeOAuth } from './auth-local/fakeOAuth.ts';
-import { API_URL, clearMail, lastCode, oauthSignIn, phone, sql } from './auth-local/helpers.ts';
+import { API_URL, clearMail, lastCode, phone, sql } from './auth-local/helpers.ts';
 
 // Run by npm run auth:test (scripts/auth-test.ts) — D105: real sign-ins against the local Supabase (Docker, `npx supabase
-// start`): email codes, Facebook through a fake login server, account linking, the unconfirmed-
-// email attack, names removed, code expiry, password change and account deletion. Never against a
+// start`): email codes, a Google account getting a password, the unconfirmed-email attack, names
+// removed, code expiry, password change and account deletion. Never against a
 // cloud project: every address it uses is on the local stack only.
 
 let key = '';
-let fake: FakeOAuth;
 const run = Date.now().toString(36);
 let n = 0;
 const address = (label: string) => `${label}-${run}-${++n}@example.com`;
-const fbId = (label: string) => `fb-${label}-${run}-${++n}`;
 const q = (s: string) => s.replace(/'/g, "''");
 
 before(async () => {
@@ -27,11 +24,6 @@ before(async () => {
     throw new Error('The local Supabase is not running. Start Docker, then: npx supabase start');
   }
   key = status.PUBLISHABLE_KEY;
-  fake = await startFakeOAuth();
-});
-
-after(async () => {
-  await fake.close();
 });
 
 /**
@@ -51,12 +43,39 @@ async function confirmedEmailUser(email: string, password: string, lang = 'en') 
   return { client, userId: verified.data.user.id };
 }
 
+/**
+ * A Google account, written as Supabase's Google sign-in writes it: a confirmed user with only a
+ * Google identity, its name and picture included. (Supabase can't run a fake Google sign-in.)
+ * Returns the user's id.
+ */
+function googleUser(email: string, providerId: string): string {
+  const id = sql(`
+    with u as (
+      insert into auth.users (instance_id, id, aud, role, email, email_confirmed_at,
+                              raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+                              confirmation_token, recovery_token, email_change_token_new,
+                              email_change, email_change_token_current, reauthentication_token,
+                              phone_change, phone_change_token)
+      values ('00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated',
+              'authenticated', '${q(email)}', now(),
+              '{"provider":"google","providers":["google"]}',
+              '{"name":"Ani Google","full_name":"Ani Google","avatar_url":"https://x.invalid/p.png"}',
+              now(), now(), '', '', '', '', '', '', '', '')
+      returning id)
+    insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
+    select '${q(providerId)}', id, jsonb_build_object('sub', '${q(providerId)}', 'email', '${q(email)}',
+           'email_verified', true, 'name', 'Ani Google', 'picture', 'https://x.invalid/p.png'),
+           'google', now(), now() from u
+    returning user_id;`).split('\n')[0];
+  assert.ok(id);
+  return id;
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-test('D105: an unconfirmed email never opens an account (the owner then signs in with Facebook)', async () => {
-  const victim = address('victim');
-  const attacker = phone(key);
-  const up = await attacker.auth.signUp({ email: victim, password: 'attacker-pass-1' });
+test('D105: an unconfirmed email never opens an account (the owner then signs up with email)', async () => {
+  const victim = address('victim2');
+  const up = await phone(key).auth.signUp({ email: victim, password: 'attacker-pass-1' });
   assert.equal(up.error, null);
   assert.equal(up.data.session, null, 'no session before the code');
   const early = await phone(key).auth.signInWithPassword({
@@ -64,23 +83,6 @@ test('D105: an unconfirmed email never opens an account (the owner then signs in
     password: 'attacker-pass-1',
   });
   assert.equal(early.data.session, null, 'the password alone opens nothing before confirmation');
-  const owner = await oauthSignIn(phone(key), fake, 'facebook', {
-    id: fbId('victim'),
-    email: victim,
-    name: 'Owner Person',
-  });
-  assert.equal(owner.error, null);
-  const later = await phone(key).auth.signInWithPassword({
-    email: victim,
-    password: 'attacker-pass-1',
-  });
-  assert.equal(later.data.session, null, "the attacker's password no longer works");
-  assert.equal(later.error?.code, 'invalid_credentials');
-});
-
-test('D105: an unconfirmed email never opens an account (the owner then signs up with email)', async () => {
-  const victim = address('victim2');
-  await phone(key).auth.signUp({ email: victim, password: 'attacker-pass-1' });
   await clearMail();
   await sleep(61_000); // Supabase sends one email a minute per address (max frequency 60 s).
   const owner = await confirmedEmailUser(victim, 'owner-pass-123');
@@ -146,25 +148,9 @@ test('D105: an unconfirmed email never opens an account (the owner then uses For
   assert.equal(again.error, null);
 });
 
-test('D105: the same confirmed email opens the same account (email, then Facebook)', async () => {
-  const email = address('both');
-  const first = await confirmedEmailUser(email, 'good-pass-123');
-  const fb = await oauthSignIn(phone(key), fake, 'facebook', {
-    id: fbId('both'),
-    email,
-    name: 'B B',
-  });
-  assert.equal(fb.userId, first.userId);
-});
-
-test('D105: after Facebook, sign-up with that email answers as for a new one and sends nothing; Forgot password adds a password', async () => {
-  const email = address('fbfirst');
-  const fb = await oauthSignIn(phone(key), fake, 'facebook', {
-    id: fbId('fbfirst'),
-    email,
-    name: 'C C',
-  });
-  assert.ok(fb.userId);
+test('D105: after Google, sign-up with that email answers as for a new one and sends nothing; Forgot password adds a password', async () => {
+  const email = address('gfirst');
+  const googleId = googleUser(email, `g-first-${run}`);
   await clearMail();
   const fresh = await phone(key).auth.signUp({ email: address('new'), password: 'good-pass-123' });
   const again = await phone(key).auth.signUp({ email, password: 'other-pass-123' });
@@ -182,32 +168,12 @@ test('D105: after Facebook, sign-up with that email answers as for a new one and
   );
   assert.equal((await client.auth.updateUser({ password: 'added-pass-123' })).error, null);
   const signedIn = await phone(key).auth.signInWithPassword({ email, password: 'added-pass-123' });
-  assert.equal(signedIn.data.user?.id, fb.userId, 'the same account');
+  assert.equal(signedIn.data.user?.id, googleId, 'the same account');
 });
 
-test('D105: an account made with Google gets a password with Forgot password (same account)', async () => {
-  // Supabase can't run a fake Google sign-in, so the Google account is written as its sign-in
-  // writes it: a confirmed user with only a Google identity.
+test('D105, R26: an account made with Google keeps no name or picture, and gets a password with Forgot password (same account)', async () => {
   const email = address('google');
-  const id = sql(`
-    with u as (
-      insert into auth.users (instance_id, id, aud, role, email, email_confirmed_at,
-                              raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
-                              confirmation_token, recovery_token, email_change_token_new,
-                              email_change, email_change_token_current, reauthentication_token,
-                              phone_change, phone_change_token)
-      values ('00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated',
-              'authenticated', '${q(email)}', now(),
-              '{"provider":"google","providers":["google"]}',
-              '{"name":"Ani Google","full_name":"Ani Google","avatar_url":"https://x.invalid/p.png"}',
-              now(), now(), '', '', '', '', '', '', '', '')
-      returning id)
-    insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
-    select 'g-${run}', id, jsonb_build_object('sub', 'g-${run}', 'email', '${q(email)}',
-           'email_verified', true, 'name', 'Ani Google', 'picture', 'https://x.invalid/p.png'),
-           'google', now(), now() from u
-    returning user_id;`).split('\n')[0];
-  assert.ok(id);
+  const id = googleUser(email, `g-${run}`);
   assert.equal(
     sql(
       `select identity_data ? 'name' or identity_data ? 'picture' from auth.identities where provider_id = 'g-${run}'`,
@@ -232,49 +198,6 @@ test('D105: an account made with Google gets a password with Forgot password (sa
   assert.equal((await client.auth.updateUser({ password: 'google-pass-123' })).error, null);
   const signedIn = await phone(key).auth.signInWithPassword({ email, password: 'google-pass-123' });
   assert.equal(signedIn.data.user?.id, id);
-});
-
-test('D105, R26: no name or picture is kept after a Facebook sign-in, also after the second', async () => {
-  const email = address('names');
-  const person = { id: fbId('names'), email, name: 'Ani Petrosyan' };
-  const first = await oauthSignIn(phone(key), fake, 'facebook', person);
-  assert.ok(first.userId);
-  const second = await oauthSignIn(phone(key), fake, 'facebook', person);
-  assert.equal(second.userId, first.userId);
-  const where = `user_id = '${first.userId}'`;
-  const NAMES = `array['name', 'full_name', 'first_name', 'last_name', 'nickname', 'slug', 'picture', 'avatar_url']`;
-  assert.equal(
-    sql(`select raw_user_meta_data ?| ${NAMES} from auth.users where id = '${first.userId}'`),
-    'f',
-  );
-  assert.equal(sql(`select identity_data ?| ${NAMES} from auth.identities where ${where}`), 'f');
-  assert.equal(
-    sql(`select raw_user_meta_data::text from auth.users where id = '${first.userId}'`).includes(
-      'Ani',
-    ),
-    false,
-  );
-  assert.equal(
-    sql(`select identity_data::text from auth.identities where ${where}`).includes('Ani'),
-    false,
-  );
-  assert.equal(
-    sql(`select count(*) from auth.audit_log_entries where payload::text like '%Ani Petrosyan%'`),
-    '0',
-  );
-  assert.equal(sql(`select identity_data ->> 'email' from auth.identities where ${where}`), email);
-});
-
-test('D105: Facebook without an email makes no account', async () => {
-  const before = sql('select count(*) from auth.users');
-  const r = await oauthSignIn(phone(key), fake, 'facebook', {
-    id: fbId('noemail'),
-    email: null,
-    name: 'N',
-  });
-  assert.equal(r.userId, null);
-  assert.match(r.error ?? '', /email/i);
-  assert.equal(sql('select count(*) from auth.users'), before);
 });
 
 test('D105: sign-in and Forgot password never tell whether an address has an account', async () => {
@@ -337,9 +260,9 @@ test('D105: the code email holds the code in the app language and nothing the pe
       't',
     );
   }
-  // An account with no language (Facebook): the email has all three.
+  // An account with no language (made with Google): the email has all three.
   const email = address('mail-none');
-  await oauthSignIn(phone(key), fake, 'facebook', { id: fbId('none'), email, name: 'X' });
+  googleUser(email, `g-none-${run}`);
   await phone(key).auth.resetPasswordForEmail(email);
   const mail = await lastCode(email);
   assert.ok(mail);
@@ -392,16 +315,13 @@ test('D105: the server refuses a password over 72 bytes', async () => {
   assert.ok(r.error, '74 bytes are refused');
 });
 
-test('R28, D105: account deletion works for an email account and a Facebook account', async () => {
+test('R28, D105: account deletion works for an email account', async () => {
   const email = address('delete-email');
   const { client } = await confirmedEmailUser(email, 'good-pass-123');
-  const fbEmail = address('delete-fb');
-  const person = { id: fbId('delete'), email: fbEmail, name: 'D' };
-  const fbClient = phone(key);
-  const fb = await oauthSignIn(fbClient, fake, 'facebook', person);
-  assert.ok(fb.userId);
-  for (const c of [client, fbClient]) {
-    const { data } = await c.auth.getSession();
+  const userId = (await client.auth.getUser()).data.user?.id ?? '';
+  assert.ok(userId);
+  {
+    const { data } = await client.auth.getSession();
     const res = await fetch(`${API_URL}/functions/v1/delete-account`, {
       method: 'POST',
       headers: {
@@ -413,17 +333,10 @@ test('R28, D105: account deletion works for an email account and a Facebook acco
     });
     assert.equal(res.status, 200);
   }
-  assert.equal(
-    sql(`select count(*) from auth.users where email in ('${q(email)}', '${q(fbEmail)}')`),
-    '0',
-  );
-  assert.equal(
-    sql(`select count(*) from auth.identities where provider_id = '${q(person.id)}'`),
-    '0',
-  );
-  const back = await oauthSignIn(phone(key), fake, 'facebook', person);
-  assert.ok(back.userId);
-  assert.notEqual(back.userId, fb.userId, 'R28: a deleted account never comes back');
+  assert.equal(sql(`select count(*) from auth.users where email = '${q(email)}'`), '0');
+  assert.equal(sql(`select count(*) from auth.identities where user_id = '${userId}'`), '0');
+  const back = await phone(key).auth.signInWithPassword({ email, password: 'good-pass-123' });
+  assert.equal(back.data.session, null, 'R28: a deleted account never comes back');
 });
 
 test('D105: PKCE keeps a session saved before it, and refreshes it', async () => {
