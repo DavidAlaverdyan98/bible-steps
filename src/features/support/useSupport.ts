@@ -1,7 +1,9 @@
 import { Platform } from 'react-native';
 import { create } from 'zustand';
 
-import { supportEnabled, supportStoreEnabled } from '@/config/supportFlag';
+import { buildChannel } from '@/config/buildChannel';
+import { env } from '@/config/env';
+import { supportEnabled, supportStoreEnabled, testPaymentsOn } from '@/config/supportFlag';
 import { heroLamp } from '@/domain/support.ts';
 import { storeForPlatform } from '@/domain/supportOffers.ts';
 import type { SupportStore } from '@/domain/supportPurchase.ts';
@@ -11,7 +13,7 @@ import { DEFAULT_LAMP_STYLE, LAMP_STYLES, type LampStyleId } from '@/ui/hero/lam
 
 import { realSupportSource } from './appSupport';
 import { testSupportSource } from './devSupport';
-import { hasOffers, NO_SUPPORT, type SupportInfo, type SupportSource } from './supportSource';
+import { NO_SUPPORT, type SupportInfo, type SupportSource } from './supportSource';
 
 /**
  * Development builds: the dev gallery's switches for support, this phone's store and the test
@@ -32,17 +34,30 @@ export const useSupportFlagOverride = create<{
   setStore: (storeOverride) => set({ storeOverride }),
 }));
 
+/** Read once: the installed build's update channel never changes while the app runs. */
+const CHANNEL = buildChannel();
+
+const fakeFor = (devFakeStore: boolean) =>
+  testPaymentsOn({
+    isDev: __DEV__,
+    devFakeStore,
+    hasTestSource: testSupportSource !== null,
+    buildChannel: CHANNEL,
+    storeTest: env.storeTest,
+  });
+
 /**
- * D92: preview and production builds have no test payment source (Metro leaves it out), so they
- * always use the real store. Development builds use the test source unless it is turned off.
+ * D92, D106: whether the test payment source is in use: development builds (unless turned off) and
+ * preview builds. store-test and production builds always use the real store (Metro leaves the
+ * test source out of them, and their channel never allows it).
  */
 export function usesFakeStore(): boolean {
-  return testSupportSource !== null && __DEV__ && useSupportFlagOverride.getState().fakeStore;
+  return fakeFor(useSupportFlagOverride.getState().fakeStore);
 }
 
 /** A React hook: whether the test payment source is in use. */
 export function useFakeStore(): boolean {
-  return useSupportFlagOverride((s) => testSupportSource !== null && __DEV__ && s.fakeStore);
+  return useSupportFlagOverride((s) => fakeFor(s.fakeStore));
 }
 
 const test: SupportSource = testSupportSource ?? realSupportSource;
@@ -104,14 +119,12 @@ export function useSupportStoreOn(): boolean {
 }
 
 /**
- * D92: whether the Support card on Me shows: the support screens exist and this phone's store
- * returned a price for at least one amount. No products, no store connection or no payment module:
- * no card.
+ * D92, D106: whether the Support card on Me opens Support: whenever the support screens exist.
+ * The card no longer waits for the store's prices: if the store can't load them, the support
+ * screen says so with "Try again".
  */
 export function useSupportOffered(): boolean {
-  const open = useSupportScreensOpen();
-  const offers = supportSource.useOffers();
-  return open && hasOffers(offers);
+  return useSupportScreensOpen();
 }
 
 /** The signed-in user's account ID, or null when signed out or still asked for consent. */

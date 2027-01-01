@@ -253,23 +253,21 @@
   "onboarding": {
     "hello": "Hi! Let's learn the Bible together, a few minutes a day.",
     "chooseLanguage": "Choose your language · Ընտրեք լեզուն · Выберите язык",
-    "back": "Back",
-    "courseTitle": "What would you like to learn first?",
     "lessonCount_one": "{{count, number}} lesson",
     "lessonCount_other": "{{count, number}} lessons",
-    "moreCourses": "More courses are coming",
-    "goalTitle": "How much time a day?",
-    "goalHint": "Pick what fits your day.",
-    "goalLater": "You can change this any time.",
     "goalOption": "{{minutes, number}} min · {{word}}",
     "goalWord": {
       "5": "Light",
       "10": "Steady",
       "15": "Serious",
       "20": "Intense"
-    },
-    "startFirst": "Start the first lesson",
-    "haveAccount": "I already have an account"
+    }
+  },
+  "start": {
+    "title": "Welcome to Bible Steps",
+    "body": "Learn the Bible in a few minutes a day. Sign in to keep your progress safe, or start as a guest.",
+    "guest": "Continue as a guest",
+    "guestLine": "As a guest, your progress is only on this phone."
   },
   "tabs": {
     "home": "Learn",
@@ -504,14 +502,12 @@
   "courses": {
     "title": "Courses",
     "add": "Add",
-    "addThis": "Add this course",
     "continue": "Continue",
     "remove": "Remove from my courses",
     "removeHint": "Your progress is kept.",
     "levels_one": "{{count, number}} level",
     "levels_other": "{{count, number}} levels",
     "back": "Back",
-    "notFound": "This course is not available.",
     "addLabel": "Add {{course}}",
     "continueLabel": "Continue {{course}}",
     "removeLabel": "Remove {{course}} from my courses",
@@ -851,6 +847,7 @@
     "offline": "You’re offline. Connect to the internet to see the prices.",
     "tryAgain": "Try again",
     "unavailable": "Support isn’t available on this phone right now.",
+    "storeFailed": "The store couldn’t load the support options right now. Please try again.",
     "resultCancelled": "No payment was made. You can choose again any time.",
     "resultPending": "Your payment is waiting for {{store}}. Your thank-you comes as soon as it’s paid.",
     "resultFailed": "The payment didn’t go through. Please try again.",
@@ -875,7 +872,8 @@
     "changeNoteDowngrade": "Your new amount starts when your plan renews. You never pay for two plans.",
     "thanksPlanNextPayment": "Your new amount, {{price}} a month, starts at your next payment.",
     "thanksPlanNextRenewal": "Your plan changes to {{price}} a month when it renews.",
-    "manageFailed": "The subscriptions page couldn’t open. Please try again."
+    "manageFailed": "The subscriptions page couldn’t open. Please try again.",
+    "testPayment": "Test payment, no money is taken"
   },
   "saveProgress": {
     "title": "Save your progress",

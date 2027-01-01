@@ -2,8 +2,8 @@ import { LATE_WINDOW_HOURS, SIGNUP_REMINDER_DAYS } from './config.ts';
 import { isUnsent } from './preview.ts';
 import type { SessionResult } from './types.ts';
 
-/* D104: learning without an account. S11 is offered once after the first lesson, with "Not now";
-   then a gentle Home reminder at most once a week. Times are ISO strings passed in. */
+/* D104, D106: learning without an account. No sign-up screen opens by itself: the first finished
+   lesson starts a gentle Home reminder, shown at most once a week. Times are ISO strings passed in. */
 
 const MS_PER_HOUR = 3_600_000;
 
@@ -15,11 +15,14 @@ export type SignUpState = {
   finishedLessons: number;
 };
 
-/** D104: when S11 was last offered or its reminder closed ("Not now"); null if never. */
+/** D104: when the reminder was started, S11 closed or the reminder closed ("Not now"); null if never. */
 type Asked = { askedAt: string | null };
 
-/** R25, D104: S11 opens after a finished lesson only until it has been offered once. */
-export function offerSignUpAfterLesson(s: SignUpState & Asked): boolean {
+/**
+ * D106 (was D104's S11 after lesson 1): whether a finished lesson starts the weekly reminder's
+ * clock now, once, for someone without an account. The Home card comes SIGNUP_REMINDER_DAYS later.
+ */
+export function startsSignUpReminder(s: SignUpState & Asked): boolean {
   return s.accountsOn && !s.signedIn && s.finishedLessons > 0 && s.askedAt === null;
 }
 

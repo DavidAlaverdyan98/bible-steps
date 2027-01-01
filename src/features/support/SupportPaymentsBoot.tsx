@@ -8,9 +8,9 @@ import { useFakeStore, useSupportEnabled, useSupportScreensOpen } from './useSup
 /**
  * D92: real payments in the background. With support on and someone signed in, it reads their
  * support from the server; with this phone's store on, it also asks the store for prices (the
- * Support card shows only when there are some), listens to the store and checks any purchase left
+ * support screen shows them, or "Try again" when there are none, D106), listens to the store and checks any purchase left
  * open (the app closed or went offline after paying), also on a new phone. Renders nothing.
- * Development builds using the test payment source skip it.
+ * Builds using the test payment source (development, preview, D106) skip it.
  */
 export function SupportPaymentsBoot() {
   const enabled = useSupportEnabled();

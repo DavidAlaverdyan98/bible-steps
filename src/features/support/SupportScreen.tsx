@@ -24,6 +24,7 @@ import { spacing } from '@/ui/tokens';
 import { AmountGrid, KindSwitch } from './AmountChoice';
 import { OffersStatus, ResultLine, SupportLinks, type Message } from './SupportParts';
 import { OnceNote, OtherStoreCard, PerksCard } from './SupportNotes';
+import { TestPaymentNote } from './TestPaymentNote';
 import type {
   PurchaseDone,
   PurchaseResult,
@@ -47,6 +48,8 @@ export type SupportScreenProps = {
   termsUrl: string | undefined;
   privacyUrl: string | undefined;
   onBack: () => void;
+  /** D106: the test payment source is in use (preview and development builds): say so. */
+  testPayments?: boolean;
 };
 
 const CHANGE_NOTES = {
@@ -180,6 +183,7 @@ export function SupportScreen(props: SupportScreenProps) {
       <Text color="textMuted" align="center">
         {t('support.intro')}
       </Text>
+      {props.testPayments ? <TestPaymentNote /> : null}
       <KindSwitch
         kind={kind}
         onChange={(k) => {
@@ -198,7 +202,14 @@ export function SupportScreen(props: SupportScreenProps) {
               )}
             />
           ) : list.length === 0 ? (
-            <OffersStatus state="unavailable" onReload={props.onReload} />
+            <OffersStatus
+              // D106: nothing at all came back is a store problem ("Try again"); one kind missing
+              // (e.g. gifts only) is what this store sells here.
+              state={
+                ready && ready.monthly.length + ready.once.length === 0 ? 'unavailable' : 'not_sold'
+              }
+              onReload={props.onReload}
+            />
           ) : (
             <AmountGrid
               offers={list}

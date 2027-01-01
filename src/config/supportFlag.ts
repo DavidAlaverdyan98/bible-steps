@@ -33,3 +33,28 @@ export function supportStoreEnabled(
   if (store === null) return false;
   return isDev ? (devOverride ?? true) : flags[store];
 }
+
+/** D106: the one EAS Update channel whose builds use the test payment source. */
+export const TEST_PAYMENTS_CHANNEL = 'preview';
+
+/**
+ * D92, D106: whether support runs on the test payment source (no store, no money) instead of
+ * real store payments.
+ * - Development builds: yes, unless the dev gallery turns it off.
+ * - Preview builds (installed from a link, so the stores can't sell to them): yes, always, with
+ *   "Test payment, no money is taken" on screen.
+ * - store-test and production builds: never. Both the build's own channel (`buildChannel`, fixed
+ *   in the installed build) and the store-test marker must allow it, and Metro leaves the test
+ *   source out of production and store-test bundles (`hasTestSource` is then false).
+ */
+export function testPaymentsOn(s: {
+  isDev: boolean;
+  devFakeStore: boolean;
+  hasTestSource: boolean;
+  buildChannel: string | null;
+  storeTest: boolean;
+}): boolean {
+  if (!s.hasTestSource) return false;
+  if (s.isDev) return s.devFakeStore;
+  return s.buildChannel === TEST_PAYMENTS_CHANNEL && !s.storeTest;
+}

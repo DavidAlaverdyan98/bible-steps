@@ -6,6 +6,13 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **A store-test EAS Update is built with the `preview` EAS environment** (D102, D106;
+  `eas.json`, `scripts/metro-dev-content.js`). `EXPO_PUBLIC_BUILD_PROFILE=store-test` is set per
+  build profile, not in the environment, so a store-test update's bundle keeps the test payment
+  source (the installed build's channel keeps it off: payments stay real) and loses the store-test
+  marker (the "Test version" note and the preview tools switch back on after such an update).
+  *Fix:* a `store-test` EAS environment with the marker, used by store-test builds and updates.
+  *(start-screen, Jan 1, 2027)*
 - [ ] **Supabase's Auth server logs keep Facebook and Google names** (D105, R26). The database is
   cleaned by triggers, but the Auth service logs the name with each sign-in, outside our database,
   for the plan's log retention. *Fix:* none in code; the privacy policy must say it (O7).
@@ -241,6 +248,11 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Improvements & nits
 
+- [ ] **No sketch of the start page** (D106; `docs/sketches/`). S02 and S03 are gone and the
+  start page reuses S11's parts. *Fix:* add `Start-page.png` next to S01 when the design is
+  settled on phones. *(start-screen, Jan 1, 2027)*
+- [ ] **`courses.remove` is an unused string** in the three locale files (only
+  `courses.removeLabel` is used). *Fix:* delete it. *(start-screen, Jan 1, 2027)*
 - [ ] **A text field mixing Armenian and Cyrillic draws one of them in the system font**
   (`src/ui/tokens.ts` `fontFamilyFor`, used by the TextInputs in AddFriendScreen, SafetySheets
   and ProfileEditScreen). A TextInput has one font; Noto Sans Armenian has no Cyrillic and the

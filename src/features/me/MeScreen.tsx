@@ -19,7 +19,12 @@ import { useRoadColors } from '@/ui/theme';
 import { spacing } from '@/ui/tokens';
 
 import { useNotificationPermission } from '../reminders/useNotificationPermission';
-import { useHeroLamp, useSupportEnabled, useSupportInfo } from '../support/useSupport';
+import {
+  useFakeStore,
+  useHeroLamp,
+  useSupportEnabled,
+  useSupportInfo,
+} from '../support/useSupport';
 import { MyCoursesCard } from './MyCoursesCard';
 import { ProfileRow } from './ProfileRow';
 import { GoalSheet, LanguageSheet, ReminderSheet } from './SettingSheets';
@@ -77,6 +82,7 @@ export function MeScreen({
   // D92: with the support flag off (or signed out) the info is "not a supporter": nothing shows.
   const supportOn = useSupportEnabled();
   const support = useSupportInfo();
+  const testPayment = useFakeStore();
   const lamp = useHeroLamp();
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
@@ -101,7 +107,7 @@ export function MeScreen({
         <StreakWeekCard streak={streak.current} week={week} />
         {onSaveProgress ? <SaveProgressCard onSignUp={onSaveProgress} /> : null}
         {supportOn && onOpenSupport && showsSupportRow(support.status) ? (
-          <SupportCard onPress={onOpenSupport} />
+          <SupportCard onPress={onOpenSupport} testPayment={testPayment} />
         ) : null}
         <StatTiles totals={totals} />
         <MyCoursesCard courses={courses} />

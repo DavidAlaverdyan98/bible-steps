@@ -16,7 +16,10 @@ import { spacing } from '@/ui/tokens';
 import { CourseCard } from './CourseCard';
 import { useCourseActions } from './useCourseActions';
 
-/** R2–R7: all courses stay open, with one shared goal. */
+/**
+ * R2–R7: all courses stay open, with one shared goal. D106: tapping a course (or its button) shows
+ * it on Home at its current lesson; a course not in my courses is added first (R2).
+ */
 export function CoursesScreen({ onOpenCourse }: { onOpenCourse: (courseId: string) => void }) {
   const { t } = useTranslation();
   const road = useRoadColors();
@@ -54,7 +57,7 @@ export function CoursesScreen({ onOpenCourse }: { onOpenCourse: (courseId: strin
                 active={active}
                 added={!!enrollment}
                 learning={active && current === course.id}
-                onContinue={() => onOpenCourse(course.id)}
+                onOpen={() => onOpenCourse(course.id)}
               />
             ))}
           </View>
@@ -69,13 +72,13 @@ function CatalogCourse({
   active,
   added,
   learning,
-  onContinue,
+  onOpen,
 }: {
   course: Course;
   active: boolean;
   added: boolean;
   learning: boolean;
-  onContinue: () => void;
+  onOpen: () => void;
 }) {
   const lang = useContentLanguage();
   const actions = useCourseActions();
@@ -112,7 +115,10 @@ function CatalogCourse({
           : undefined
       }
       learning={learning}
-      onAction={active ? onContinue : () => actions.add(course.id)}
+      onAction={() => {
+        if (!active) actions.add(course.id);
+        onOpen();
+      }}
       onRemove={active ? () => actions.remove(course.id) : undefined}
     />
   );

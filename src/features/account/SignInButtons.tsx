@@ -28,9 +28,11 @@ export type SignInButtonsProps = {
   onLocalAccount?: ((id: LocalTestAccountId) => void) | undefined;
   /** D104: "Not now", signed out in sign-up mode only. */
   onNotNow?: (() => void) | undefined;
+  /** D106, the start page: the same button reads "Continue as a guest", drawn as a full button. */
+  guest?: boolean;
 };
 
-/** S11's ways in (R25, D105): Apple, Google, Facebook, email, then "Not now". */
+/** S11's ways in (R25, D105): Apple, Google, Facebook, email, then "Not now" (or, D106, guest). */
 export function SignInButtons(props: SignInButtonsProps) {
   const { t } = useTranslation();
   // The first button shown is the main one; the others are secondary.
@@ -102,8 +104,9 @@ export function SignInButtons(props: SignInButtonsProps) {
       ) : null}
       {props.onNotNow ? (
         <Button
-          label={t('account.notNow')}
-          variant="ghost"
+          label={t(props.guest ? 'start.guest' : 'account.notNow')}
+          icon={props.guest ? 'person-outline' : undefined}
+          variant={props.guest ? 'secondary' : 'ghost'}
           onPress={props.onNotNow}
           disabled={props.busy}
           fullWidth

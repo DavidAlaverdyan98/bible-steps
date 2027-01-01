@@ -34,18 +34,33 @@ export function approvedSummary(files: readonly LessonFile[]): string[] {
     );
 }
 
-// D92: the test payment source (the fake store) must never be inside a preview or production build.
+// D92, D106: the test payment source (the fake store) must never be inside a store-test or production
+// build. Preview builds have it (D106), and use it only when the installed build's channel is preview.
 
 export const TEST_SOURCE_FILE = 'src/features/support/fakeSupportSource.ts';
-/** The only app files allowed to import the test payment source; Metro swaps both outside development. */
+/**
+ * The only app files allowed to import the test payment source. Metro swaps the dev gallery's panel
+ * outside development, and devSupport.ts outside development and preview (D106).
+ */
 export const TEST_SOURCE_GATES = [
   'src/features/support/devSupport.ts',
   'src/features/dev/SupportDevPanel.tsx',
 ] as const;
 /** TEST_SOURCE_MARKER in fakeSupportSource.ts; check:release-bundle searches bundles for it. */
 export const TEST_SOURCE_MARKER = 'dev-test-payment-source';
-export const RELEASE_CHANNELS = ['preview', 'production'] as const;
-export type ReleaseChannel = (typeof RELEASE_CHANNELS)[number];
+/** The bundles checked: a preview build or update, a store-test build, a production build or update. */
+export const RELEASE_TARGETS = ['preview', 'store-test', 'production'] as const;
+export type ReleaseTarget = (typeof RELEASE_TARGETS)[number];
+/** What Metro reads for each target (EXPO_PUBLIC_CONTENT_CHANNEL, EXPO_PUBLIC_BUILD_PROFILE). */
+export const TARGET_ENV: Record<ReleaseTarget, { channel: string; buildProfile?: string }> = {
+  preview: { channel: 'preview' },
+  'store-test': { channel: 'preview', buildProfile: 'store-test' },
+  production: { channel: 'production' },
+};
+/** D106: the one gate a release bundle may keep as is: devSupport.ts, in preview bundles only. */
+const AS_IS_ALLOWED: Readonly<Record<string, readonly ReleaseTarget[]>> = {
+  'src/features/support/devSupport.ts': ['preview'],
+};
 
 /**
  * Whether the test-source check runs. By hand always; as the EAS build hook for every build except
@@ -61,13 +76,13 @@ const IMPORTS_TEST_SOURCE = /['"][^'"]*\/fakeSupportSource(\.ts)?['"]/;
 const isTest = (path: string) => /\.test\.tsx?$/.test(path);
 
 /**
- * Problems that would put the test payment source in a preview or production bundle. `files`: every
- * file under src/ (paths from the project root, with `/`). `bundledAs`: the file Metro really
- * bundles for `path` on a channel.
+ * Problems that would put the test payment source in a store-test or production bundle (or the dev
+ * gallery's panel in any release bundle). `files`: every file under src/ (paths from the project
+ * root, with `/`). `bundledAs`: the file Metro really bundles for `path` for a target.
  */
 export function testSourceProblems(
   files: readonly SourceFile[],
-  bundledAs: (path: string, channel: ReleaseChannel) => string,
+  bundledAs: (path: string, target: ReleaseTarget) => string,
 ): string[] {
   const problems: string[] = [];
   const byPath = new Map(files.map((f) => [f.path, f.text]));
@@ -82,10 +97,11 @@ export function testSourceProblems(
     }
   }
   for (const gate of gates) {
-    for (const channel of RELEASE_CHANNELS) {
+    for (const channel of RELEASE_TARGETS) {
       const bundled = bundledAs(gate, channel);
       if (bundled === gate) {
-        problems.push(`${gate} is bundled as is on the ${channel} channel`);
+        if (!AS_IS_ALLOWED[gate]?.includes(channel))
+          problems.push(`${gate} is bundled as is in a ${channel} build`);
         continue;
       }
       const twin = byPath.get(bundled);
@@ -96,6 +112,51 @@ export function testSourceProblems(
       }
     }
   }
+  return problems;
+}
+
+/**
+ * D106: the run-time rule (`testPaymentsOn` in src/config/supportFlag.ts) must never turn the test
+ * payment source on in a store-test or production build, whatever else is true.
+ */
+export function testPaymentRuleProblems(
+  rule: (s: {
+    isDev: boolean;
+    devFakeStore: boolean;
+    hasTestSource: boolean;
+    buildChannel: string | null;
+    storeTest: boolean;
+  }) => boolean,
+): string[] {
+  const problems: string[] = [];
+  for (const buildChannel of ['production', 'store-test', null]) {
+    for (const storeTest of [false, true]) {
+      if (rule({ isDev: false, devFakeStore: true, hasTestSource: true, buildChannel, storeTest }))
+        problems.push(
+          `test payments would run in a release build on the ${String(buildChannel)} channel`,
+        );
+    }
+  }
+  if (
+    rule({
+      isDev: false,
+      devFakeStore: true,
+      hasTestSource: true,
+      buildChannel: 'preview',
+      storeTest: true,
+    })
+  )
+    problems.push('test payments would run in a build with the store-test marker');
+  if (
+    rule({
+      isDev: false,
+      devFakeStore: true,
+      hasTestSource: false,
+      buildChannel: 'preview',
+      storeTest: false,
+    })
+  )
+    problems.push('test payments would run in a bundle without the test payment source');
   return problems;
 }
 
@@ -116,6 +177,7 @@ export function easConfigProblems(eas: unknown): string[] {
   const build = obj(obj(eas).build);
   const test = obj(build[STORE_TEST]);
   const prod = obj(build.production);
+  const preview = obj(build.preview);
   const testEnv = obj(test.env);
   const prodEnv = obj(prod.env);
   if (Object.keys(test).length === 0) problems.push('eas.json has no store-test build profile');
@@ -133,6 +195,13 @@ export function easConfigProblems(eas: unknown): string[] {
   }
   if (prod.channel !== 'production')
     problems.push('production must use the update channel "production"');
+  // D106: only builds on the preview channel use the test payment source.
+  if (Object.keys(preview).length > 0 && preview.channel !== 'preview')
+    problems.push('preview must use the update channel "preview"');
+  for (const [name, profile] of Object.entries(build)) {
+    if (name !== 'preview' && obj(profile).channel === 'preview')
+      problems.push(`only the preview profile may use the update channel "preview" (${name} does)`);
+  }
   if (prodEnv.EXPO_PUBLIC_CONTENT_CHANNEL !== 'production')
     problems.push('production must set EXPO_PUBLIC_CONTENT_CHANNEL=production');
   if ('EXPO_PUBLIC_BUILD_PROFILE' in prodEnv)

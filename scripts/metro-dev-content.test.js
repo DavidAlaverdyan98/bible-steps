@@ -13,6 +13,7 @@ const {
   SUPPORT_PANEL,
   SUPPORT_PANEL_EMPTY,
   bundlesTestCourse,
+  bundlesTestPayments,
   guardTestCourse,
 } = require('./metro-dev-content');
 
@@ -74,19 +75,34 @@ describe('D69, D81: dev-only modules in Metro bundles', () => {
     }
   });
 
-  it('D92: only the development channel bundles the test payment source', () => {
-    const resolveTo = (channel, filePath) =>
-      guardTestCourse(() => channel)(
-        { resolveRequest: () => ({ type: 'sourceFile', filePath }) },
-        './x',
-        'ios',
-      );
-    expect(resolveTo('development', DEV_SUPPORT).filePath).toBe(DEV_SUPPORT);
+  const resolveTo = (channel, filePath, buildProfile) =>
+    guardTestCourse(
+      () => channel,
+      () => buildProfile,
+    )({ resolveRequest: () => ({ type: 'sourceFile', filePath }) }, './x', 'ios');
+
+  it('D92: only the development channel bundles the dev gallery support panel', () => {
     expect(resolveTo('development', SUPPORT_PANEL).filePath).toBe(SUPPORT_PANEL);
     for (const channel of ['preview', 'production', undefined]) {
-      expect(resolveTo(channel, DEV_SUPPORT).filePath).toBe(DEV_SUPPORT_EMPTY);
       expect(resolveTo(channel, SUPPORT_PANEL).filePath).toBe(SUPPORT_PANEL_EMPTY);
     }
+  });
+
+  it('D106: development and preview bundles have the test payment source', () => {
+    expect(bundlesTestPayments('development', undefined)).toBe(true);
+    expect(bundlesTestPayments('preview', undefined)).toBe(true);
+    expect(resolveTo('development', DEV_SUPPORT).filePath).toBe(DEV_SUPPORT);
+    expect(resolveTo('preview', DEV_SUPPORT).filePath).toBe(DEV_SUPPORT);
+  });
+
+  it('D106: production and store-test bundles never have the test payment source', () => {
+    for (const channel of ['production', undefined, '', 'Preview']) {
+      expect(bundlesTestPayments(channel, undefined)).toBe(false);
+      expect(resolveTo(channel, DEV_SUPPORT).filePath).toBe(DEV_SUPPORT_EMPTY);
+    }
+    expect(bundlesTestPayments('preview', 'store-test')).toBe(false);
+    expect(resolveTo('preview', DEV_SUPPORT, 'store-test').filePath).toBe(DEV_SUPPORT_EMPTY);
+    expect(resolveTo('production', DEV_SUPPORT, 'store-test').filePath).toBe(DEV_SUPPORT_EMPTY);
   });
 
   it('D69: every other module resolves as usual', () => {

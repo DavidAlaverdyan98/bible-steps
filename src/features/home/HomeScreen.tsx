@@ -6,8 +6,8 @@ import { emptyCourseMessage, getCourses } from '@/content/loader';
 import { now } from '@/lib/clock';
 import { afterPaint, speed } from '@/lib/speed';
 import {
+  chooseHomeCourse,
   useActiveCourseIds,
-  useCourseChoice,
   useCurrentCourseId,
   useGoalSplit,
 } from '@/state/course';
@@ -84,7 +84,6 @@ export function HomeScreen({
   // R7, D14: with several courses, this course's share of the goal, as a hint only.
   const split = useGoalSplit();
   const share = courseId === null || split.size < 2 ? undefined : split.get(courseId);
-  const choose = useCourseChoice((s) => s.choose);
   const next = lessons.find((l) => l.state === 'current')?.entry.lesson;
   const color = colorsOf(courseColorId(courseId ?? ''));
   const title = course?.title[lang] ?? '';
@@ -165,7 +164,7 @@ export function HomeScreen({
         courseIds={activeIds}
         currentId={courseId}
         onChoose={(id) => {
-          choose(id);
+          chooseHomeCourse(id);
           setSwitching(false);
         }}
         onAllCourses={() => {

@@ -10,9 +10,11 @@ import {
   TEST_SOURCE_FILE,
   TEST_SOURCE_GATES,
   TEST_SOURCE_MARKER,
+  testPaymentRuleProblems,
   testSourceCheckRuns,
   testSourceProblems,
 } from './releaseGate';
+import { testPaymentsOn } from '../src/config/supportFlag';
 
 describe('release gate (D99)', () => {
   it('D99: runs by hand always, and in EAS only for production builds', () => {
@@ -38,8 +40,11 @@ describe('release gate (D99)', () => {
   });
 });
 
-describe('test payment source in release builds (D92)', () => {
+describe('test payment source in release builds (D92, D106)', () => {
   const twin = (path: string) => path.replace(/\.(tsx?)$/, '.empty.$1');
+  /** What Metro does (D106): devSupport.ts as is on preview, every other gate swapped. */
+  const metro = (path: string, target: string) =>
+    target === 'preview' && path === TEST_SOURCE_GATES[0] ? path : twin(path);
   const good = [
     { path: TEST_SOURCE_FILE, text: `export const TEST_SOURCE_MARKER = '${TEST_SOURCE_MARKER}';` },
     {
@@ -77,6 +82,10 @@ describe('test payment source in release builds (D92)', () => {
     expect(testSourceProblems(good, twin)).toEqual([]);
   });
 
+  it('D106: passes when preview bundles keep devSupport.ts as is', () => {
+    expect(testSourceProblems(good, metro)).toEqual([]);
+  });
+
   it('D92: fails when another app file imports the test payment source', () => {
     const leak = {
       path: 'src/features/me/MeScreen.tsx',
@@ -87,12 +96,30 @@ describe('test payment source in release builds (D92)', () => {
     ]);
   });
 
-  it('D92: fails when a gate is bundled as is on preview or production', () => {
-    const problems = testSourceProblems(good, (path, channel) =>
-      channel === 'preview' ? path : twin(path),
-    );
-    expect(problems).toHaveLength(2);
-    expect(problems[0]).toContain('preview');
+  it('D92: fails when the dev gallery panel is bundled as is in any release build', () => {
+    expect(testSourceProblems(good, (path) => path)).toEqual([
+      `${TEST_SOURCE_GATES[0]} is bundled as is in a store-test build`,
+      `${TEST_SOURCE_GATES[0]} is bundled as is in a production build`,
+      `${TEST_SOURCE_GATES[1]} is bundled as is in a preview build`,
+      `${TEST_SOURCE_GATES[1]} is bundled as is in a store-test build`,
+      `${TEST_SOURCE_GATES[1]} is bundled as is in a production build`,
+    ]);
+  });
+
+  it('D106: fails when a store-test or production bundle keeps the test payment source', () => {
+    for (const leaky of ['store-test', 'production']) {
+      expect(
+        testSourceProblems(good, (path, target) =>
+          target === leaky && path === TEST_SOURCE_GATES[0] ? path : metro(path, target),
+        ),
+      ).toEqual([`${TEST_SOURCE_GATES[0]} is bundled as is in a ${leaky} build`]);
+    }
+  });
+
+  it('D106: the app’s rule never runs test payments in store-test or production builds', () => {
+    expect(testPaymentRuleProblems(testPaymentsOn)).toEqual([]);
+    // A rule that trusted the content channel alone would fail the check.
+    expect(testPaymentRuleProblems((s) => s.hasTestSource)).toHaveLength(7);
   });
 
   it('D92: fails when an empty twin still reaches the test source, or the marker is gone', () => {
@@ -108,7 +135,8 @@ describe('test payment source in release builds (D92)', () => {
     );
     const problems = testSourceProblems(bad, twin);
     expect(problems.some((p) => p.includes('lost its marker'))).toBe(true);
-    expect(problems.filter((p) => p.includes('must not import'))).toHaveLength(2);
+    // Once per release bundle: preview, store-test and production (D106).
+    expect(problems.filter((p) => p.includes('must not import'))).toHaveLength(3);
   });
 });
 
@@ -150,6 +178,18 @@ describe('store-test builds (D102)', () => {
       'production must not set EXPO_PUBLIC_BUILD_PROFILE',
       'only the store-test profile may set EXPO_PUBLIC_BUILD_PROFILE=store-test (production does)',
     ]);
+  });
+
+  it('D106: only the preview profile uses the preview update channel (the test payments channel)', () => {
+    expect(
+      easConfigProblems(withBuild('store-test', (p) => ({ ...p, channel: 'preview' }))),
+    ).toEqual([
+      'store-test must use the update channel "store-test"',
+      'only the preview profile may use the update channel "preview" (store-test does)',
+    ]);
+    expect(
+      easConfigProblems(withBuild('preview', (p) => ({ ...p, channel: 'preview-2' }))),
+    ).toEqual(['preview must use the update channel "preview"']);
   });
 
   it('D102: store-test submits only to Play internal testing', () => {

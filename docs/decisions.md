@@ -318,10 +318,11 @@ a new account. Since D104 this covers every lesson made without an account, not 
 `MIN_ACCOUNT_AGE = 16` in config, with an age confirmation at sign-up, until the legal check (O7) sets
 the real value.
 
-**D34 — When sign-up is required** · `CHANGED` (Dec 31, 2026, by D104; originally Dec 9, 2026)
-After the first lesson's Complete screen the app asks the user to sign up. Since D104 it offers
-"Not now": lessons, Practice and the streak work without an account. (Before D104 the second lesson
-needed an account and there was no "Not now", O6.)
+**D34 — When sign-up is required** · `CHANGED` (Jan 1, 2027, by D106; Dec 31, 2026, by D104; originally Dec 9, 2026)
+Since D106 the app never opens sign-up by itself: the start page offers it (with "Continue as a
+guest"), and the weekly Home card reminds a guest. Lessons, Practice and the streak work without an
+account. (Until D106, S11 opened after the first lesson's Complete screen, with "Not now" since
+D104; before D104 the second lesson needed an account, O6.)
 
 **D56 — Nonce checks at sign-in (R25)** · `CONFIRMED` (Dec 9, 2026)
 Apple sign-in uses a nonce: Apple gets its SHA-256 hash, Supabase the raw value. The free Google
@@ -978,13 +979,17 @@ It was built behind a flag; since Dec 31, 2026 it is a normal part of the app, s
     it (they come from the server and exist only after a real purchase).
   - Development builds: support and this phone's store are on by default, with the test payment
     source; the dev gallery can turn support, the store or the test source off for one run.
-  - Preview and production builds: real store payments only. The test payment source is imported
+  - (Changed Jan 1, 2027 by D106: preview builds now use the test payment source, labelled "Test
+    payment, no money is taken"; store-test and production keep real payments only.)
+    Preview and production builds: real store payments only. The test payment source is imported
     only by `src/features/support/devSupport.ts` and `src/features/dev/SupportDevPanel.tsx`;
     Metro bundles their empty twins on every channel but development
     (`scripts/metro-dev-content.js`, as D69). `npm run check:release` fails if another app file
     imports it or a twin reaches it (the EAS hook runs this part for preview builds too), and
     `npm run check:release-bundle` searches the real bundles for its marker.
-  - The Support card shows only when this phone's store returned a price for at least one amount.
+  - (Changed Jan 1, 2027 by D106: the card no longer waits for prices; when the store can't load
+    them, the support screen says so with "Try again".)
+    The Support card shows only when this phone's store returned a price for at least one amount.
     No products, no store connection, no payment module or prices still loading: no card. An
     offer with an empty price is dropped. If the support screen opens anyway, it says "Support
     isn't available on this phone right now." in place of the amounts (also for a kind the store
@@ -1199,7 +1204,8 @@ are checked only with `npm run check:release -- --settings`, since this PC's she
 variables. Problems name the setting, never its value (`scripts/releaseSettings.ts`).
 
 **D104 — "Not now" at sign-up: learning without an account (changes D34 and D18; R25, R29, R31, D12, D13, D63)** · `CONFIRMED` (Dec 31, 2026, David)
-- **After lesson 1.** S11 opens once after the first finished lesson, now with "Not now". Without
+- **After lesson 1.** (Changed Jan 1, 2027 by D106: S11 no longer opens by itself; the first
+  finished lesson only starts the weekly reminder.) S11 opens once after the first finished lesson, now with "Not now". Without
   an account every lesson, Practice and the streak work on the phone, and results are saved there
   (`local`). S11 (sign-up mode, signed out) and Me say plainly: "Without an account, your progress
   is only on this phone. If you delete the app, it's lost."
@@ -1293,6 +1299,73 @@ variables. Problems name the setting, never its value (`scripts/releaseSettings.
   `docs/runbooks/sign-in-setup.md`. `npm run auth:test` runs real sign-ins against the local
   stack (Facebook through a fake login server; Supabase can't fake Google, so Google is checked in
   the database tests and once on the dev project).
+
+**D106 — The start page, Courses open on Home, and test payments in preview builds (changes D34, D104, D92 and R1's questions; R2, R3, R5, R9, R25, R27, D22, D58, D102, D105)** · `CONFIRMED` (Jan 1, 2027, David; branch `feature/start-screen`)
+- **First opening.** The language (S01), then one start page: the waving lamp, "Welcome to Bible
+  Steps", one line, Sign in with Apple (iPhone only), Sign in with Google, Continue with email (the
+  D105 panel; it opens on "create an account", with "I already have an account"), Facebook only
+  behind its setting (off), and "Continue as a guest" as a full button, with the line "As a guest,
+  your progress is only on this phone." The start page is S11 in `start` mode (`/sign-up?mode=start`).
+  Everything on it scrolls, so it fits small phones at 200% text. A build without accounts (D44)
+  shows only the guest button. S01 no longer has "I already have an account".
+- **Consent and the age check stay.** The start page ticks no boxes first: it signs in the way
+  S01's "I already have an account" did (D58). An account that already consented goes straight
+  on; a new one sees the three boxes (R27, D22) before anything syncs, and Cancel deletes it (D58)
+  and comes back to the start page.
+- **Removed from onboarding:** the first-course question (S02), the daily-goal question (S03) and
+  the first lesson that followed them. After signing in or "Continue as a guest", Home opens with
+  Simple Bible (the catalog's first course) at level 1, unless the phone or the account already
+  has courses (an existing account's own courses win). The goal stays at its default, 10 minutes
+  (R1), with no goal history written; Settings changes it. Reminders were never asked in onboarding
+  (S17 comes after a lesson on the second day, D66) and stay in Settings. `completeOnboarding` now
+  happens when the start page is left. Nothing is sent anywhere for a guest, so it works offline.
+- **Only the first time and after signing out.** `onboardingDone` decides, as before: sign-out
+  resets it (D59), so the language and the start page come back; guests and signed-in people open
+  on Home. People who already use the app keep `onboardingDone` and lose nothing. Someone signed in
+  on a phone where onboarding never ended (the app closed mid-way) gets Home with the defaults.
+  Leaving the start page clears the screens behind Home, so Android's Back leaves the app.
+- **No sign-up screen after lesson 1** (changes D34 and D104's "After lesson 1"). The lesson ends
+  on Home. Without an account the first finished lesson starts the weekly reminder's clock
+  (`startsSignUpReminder`, was `offerSignUpAfterLesson`): the Home card "Save your progress" comes 7
+  days later, then at most once a week, as D104 says. Friends, challenges, invite links and Support
+  still open S11 in sign-up mode with "Not now". On Home a guest sees one quiet line, "As a guest,
+  your progress is only on this phone." (hidden while the weekly card, which says it already, shows).
+- **Courses open on Home** (S14). Tapping a course card, or its button, shows that course on the
+  Learn tab at its current lesson (the road centres it, S05). A course not in my courses is added
+  first (R2, R3). No course page and no lesson opens from Courses. The course page
+  (`course/[courseId]`, S05 as its own screen) is removed; an old link to it opens Home
+  (`src/config/oldLinks.ts`).
+- **Home remembers the course** (changes R9's "for this session"): the course chosen in Courses, in
+  Home's switcher, or kept in view after a level (the lesson player) is saved on this phone
+  (`settings.homeCourseId`, never sent to the server, R26) and shown after a restart, with its
+  name at the top. If that course is removed, Home falls back to the suggestion (R9, D14). Each
+  course keeps its own progress (R5). Sign-out forgets it.
+- **Why the Support card was missing in preview builds.** A preview build is installed from a link,
+  not from Google Play or the App Store, so the store sells nothing to it: it returns no products
+  (or the build has no payment connection), and D92 hid the card until the store returned a price.
+  Signed out, the card only ever opened S11.
+- **Test payments in preview builds only** (changes D92's "Preview and production builds: real
+  store payments only"). Preview builds use the test payment source, with "Test payment, no money
+  is taken" on the Support card and the support screen. The rule is `testPaymentsOn` in
+  `src/config/supportFlag.ts`: development builds follow the dev gallery switch; any other build
+  only when the installed build's own update channel (`Updates.channel`, fixed in the build, so an
+  update can't change it) is `preview` and it has no store-test marker. Metro bundles the test
+  source (`devSupport.ts`) on the development and preview channels, but not in a store-test build
+  (`EXPO_PUBLIC_BUILD_PROFILE=store-test`) and never on production. store-test and production
+  always use real payments: `npm run check:release` fails if a store-test or production bundle
+  would keep the test source, if the rule would turn it on for them, or if any profile but
+  `preview` uses the `preview` update channel. `npm run check:release-bundle` now exports preview,
+  store-test and production, and requires the marker in preview only. The dev gallery's support
+  panel stays development-only. A store-test **update** is made with the same `preview` EAS
+  environment, so its bundle can contain the test source; the installed store-test build's channel
+  keeps it off.
+- **When the store can't load the prices,** the Support card still shows (whenever the support
+  screens exist: support and this store on, signed in). The support screen says "The store couldn’t
+  load the support options right now. Please try again." with "Try again" (also offline, and when
+  the store answered with no amounts at all). A store that sells only one kind here keeps "Support
+  isn’t available on this phone right now." for the other kind, with no button.
+- JavaScript only: no server, database or native change, so it ships to 1.2.1 builds as an EAS
+  Update. `expo-updates` is already in those builds.
 
 ## Open decisions for David
 

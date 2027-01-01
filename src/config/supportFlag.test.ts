@@ -3,6 +3,7 @@ import {
   SUPPORT_GOOGLE_ENABLED,
   supportEnabled,
   supportStoreEnabled,
+  testPaymentsOn,
 } from './supportFlag';
 
 describe('support settings (D92)', () => {
@@ -37,5 +38,38 @@ describe('support settings (D92)', () => {
     expect(supportStoreEnabled('google', true, null, off)).toBe(true);
     expect(supportStoreEnabled('apple', true, false)).toBe(false);
     expect(supportStoreEnabled('apple', true, true, off)).toBe(true);
+  });
+});
+
+describe('test payments (D106)', () => {
+  const release = {
+    isDev: false,
+    devFakeStore: true,
+    hasTestSource: true,
+    buildChannel: 'preview',
+    storeTest: false,
+  };
+
+  test('D106: preview builds pay with the test source, whatever the dev switch says', () => {
+    expect(testPaymentsOn(release)).toBe(true);
+    expect(testPaymentsOn({ ...release, devFakeStore: false })).toBe(true);
+  });
+
+  test('D106: store-test and production builds always use real payments', () => {
+    for (const buildChannel of ['production', 'store-test', null, '']) {
+      expect(testPaymentsOn({ ...release, buildChannel })).toBe(false);
+    }
+    expect(testPaymentsOn({ ...release, storeTest: true })).toBe(false);
+  });
+
+  test('D106: a bundle without the test source never pretends to have it', () => {
+    expect(testPaymentsOn({ ...release, hasTestSource: false })).toBe(false);
+    expect(testPaymentsOn({ ...release, isDev: true, hasTestSource: false })).toBe(false);
+  });
+
+  test('D92: development builds follow the dev gallery switch', () => {
+    const dev = { ...release, isDev: true, buildChannel: null };
+    expect(testPaymentsOn(dev)).toBe(true);
+    expect(testPaymentsOn({ ...dev, devFakeStore: false })).toBe(false);
   });
 });

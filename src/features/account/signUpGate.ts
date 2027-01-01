@@ -1,6 +1,6 @@
 import { env } from '@/config/env';
 import { visibleTo } from '@/domain/ownership.ts';
-import { offerSignUpAfterLesson, signUpReminderDue } from '@/domain/signUpOffer.ts';
+import { signUpReminderDue, startsSignUpReminder } from '@/domain/signUpOffer.ts';
 import type { SessionResult } from '@/domain/types.ts';
 import { now } from '@/lib/clock';
 import { useAccount } from '@/state/account';
@@ -21,21 +21,19 @@ function signedIn(account: { userId: string | null; consent: string | null }): b
 }
 
 /**
- * D104: after a finished lesson, whether S11 should open now (once, after the first lesson
- * without an account). Opening it counts as asked, so "Not now" brings the Home reminder a week
- * later. Read from the stores when called, not as a live hook.
+ * D106: after a finished lesson without an account, the weekly Home reminder starts (once). No
+ * sign-up screen opens by itself any more (D104 opened S11 here). Read from the stores when called.
  */
-export function offerSignUpNow(): boolean {
+export function startSignUpReminder(): void {
   const account = useAccount.getState();
   const settings = useSettings.getState();
-  const offer = offerSignUpAfterLesson({
+  const starts = startsSignUpReminder({
     accountsOn: env.supabase !== undefined,
     signedIn: signedIn(account),
     finishedLessons: finishedLessons(useProgress.getState().results, account.userId),
     askedAt: settings.signUpAskedAt,
   });
-  if (offer) settings.markSignUpAsked(now().toISOString());
-  return offer;
+  if (starts) settings.markSignUpAsked(now().toISOString());
 }
 
 /** D104: whether the Home card "Save your progress" shows (at most once a week). */
