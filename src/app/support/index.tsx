@@ -7,6 +7,7 @@ import { SupportScreen } from '@/features/support/SupportScreen';
 import {
   phoneStore,
   supportSource,
+  useFakeStore,
   useSupportInfo,
   useSupportScreensOpen,
 } from '@/features/support/useSupport';
@@ -21,6 +22,7 @@ export default function SupportRoute() {
   const info = useSupportInfo();
   const offers = supportSource.useOffers();
   const store = phoneStore();
+  const testPayments = useFakeStore();
   // The store's prices, asked for each time the screen opens.
   useEffect(() => {
     if (open) supportSource.reloadOffers();
@@ -52,6 +54,7 @@ export default function SupportRoute() {
       termsUrl={env.termsUrl}
       privacyUrl={env.privacyUrl}
       onBack={() => router.back()}
+      testPayments={testPayments}
     />
   );
 }

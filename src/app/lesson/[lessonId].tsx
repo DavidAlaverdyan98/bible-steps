@@ -1,6 +1,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 
-import { offerSignUpNow } from '@/features/account/signUpGate';
+import { startSignUpReminder } from '@/features/account/signUpGate';
 import { useShowAllLevels } from '@/features/dev/allLevels';
 import { LessonPlayer, LessonUnavailable } from '@/features/lesson/LessonPlayer';
 import { useLessonEntry } from '@/features/lesson/useLessonEntry';
@@ -11,12 +11,13 @@ function exit() {
 }
 
 /**
- * After the Complete screen: S11 once, after the first lesson done without an account, with
- * "Not now" (R25, D104). Lessons never need an account.
+ * After the Complete screen: back to where the lesson started (D106: no sign-up screen). Without an
+ * account the first lesson starts the weekly "Save your progress" reminder (D104). Lessons never
+ * need an account (R25).
  */
 function finished() {
-  if (offerSignUpNow()) router.replace({ pathname: '/sign-up', params: { from: 'lesson' } });
-  else exit();
+  startSignUpReminder();
+  exit();
 }
 
 export default function LessonScreen() {

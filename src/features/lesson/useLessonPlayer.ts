@@ -28,7 +28,7 @@ import { minutesOn, streakOn } from '@/state/selectors';
 import { useServer } from '@/state/server';
 import { useSettings } from '@/state/settings';
 
-import { useCourseChoice } from '@/state/course';
+import { chooseHomeCourse } from '@/state/course';
 import { useRoadReveal } from '../home/useRoadReveal';
 import { completionFor } from '../milestones/completion';
 
@@ -181,7 +181,7 @@ export function useLessonPlayer(entry: { lesson: SessionLesson }, options: Playe
 
     if (completion?.kind === 'level' && completion.nextLevel !== null) {
       // Keep the completed course in view even if the daily suggestion changes (R9).
-      useCourseChoice.getState().choose(lesson.course);
+      chooseHomeCourse(lesson.course);
       useRoadReveal.setState({ pending: { courseId: lesson.course, level: completion.level } });
     }
     useProgress.getState().addResult(done.value);

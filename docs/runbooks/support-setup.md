@@ -337,9 +337,11 @@ that store answers "not available" and the other keeps working.
 
 The app has one setting per store in `src/config/supportFlag.ts`: `SUPPORT_GOOGLE_ENABLED`
 (Android) and `SUPPORT_APPLE_ENABLED` (iPhone), both on (D92, "First release"). Set one to `false`
-to start with the other store; it reaches phones with the next build or `eas update`. Even when on,
-the Support card shows only once the store returns prices for our products, so a store with no
-products yet shows nothing.
+to start with the other store; it reaches phones with the next build or `eas update`. Since D106
+the Support card shows even when the store returns no prices (no products yet, or a build not
+installed from the store); the support screen then says so with "Try again". Preview builds
+don't use the store at all: they pay with the test payment source ("Test payment, no money is
+taken"), so real purchases are tested only in store-test and production builds (D102).
 
 ### Database migrations (David runs these, before the functions)
 

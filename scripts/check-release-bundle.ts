@@ -6,13 +6,15 @@ import { join } from 'node:path';
 import { approvedOnDisk, jsonPaths, readJsonFiles, ROOT } from './content-files';
 import { isTestCourseFile } from '../src/content/devOnly';
 
-// npm run check:release-bundle [-- preview|production|development]
+// npm run check:release-bundle [-- preview|store-test|production|development]
 // D69, D81: builds the real JavaScript bundle the way a build would (expo export, Android) for each
 // channel and searches it for the test course, dev-only local test credentials, the dev-only
 // "Show all levels" switch (D95) and the test payment source (D92). Exit 1 if a
 // preview or production bundle has any of them, or if the development bundle lacks them (then the
 // check itself is broken). Audit issue 12: the production bundle has no text of a lesson that isn't
 // approved (its title); preview and development bundles must have it (or the check is broken).
+// D106: the test payment source must be in the preview bundle (preview builds pay with it) and
+// never in the store-test (preview content, EXPO_PUBLIC_BUILD_PROFILE=store-test) or production one.
 
 const TEST_COURSE_MARKERS = ['tst-1-01', 'tst-1-02'];
 const LOCAL_AUTH_MARKERS = ['local.test', 'bible-steps-local-dev-pass-1'];
@@ -35,7 +37,19 @@ const unescape = (text: string) =>
   text.replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
 
 const channels =
-  process.argv.slice(2).length > 0 ? process.argv.slice(2) : ['preview', 'production'];
+  process.argv.slice(2).length > 0
+    ? process.argv.slice(2)
+    : ['preview', 'store-test', 'production'];
+
+/** The EXPO_PUBLIC_ values a target's bundle is made with (store-test: preview content, D102). */
+const bundleEnv = (target: string) =>
+  target === 'store-test'
+    ? { EXPO_PUBLIC_CONTENT_CHANNEL: 'preview', EXPO_PUBLIC_BUILD_PROFILE: 'store-test' }
+    : { EXPO_PUBLIC_CONTENT_CHANNEL: target, EXPO_PUBLIC_BUILD_PROFILE: '' };
+
+/** Whether the target's bundle must have these markers (true), or must not (false). */
+const mustHave = (target: string, label: string) =>
+  target === 'development' || (target === 'preview' && label === 'test payment source');
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -56,7 +70,7 @@ for (const channel of channels) {
         cwd: ROOT,
         shell: process.platform === 'win32',
         stdio: ['ignore', 'ignore', 'inherit'],
-        env: { ...process.env, EXPO_PUBLIC_CONTENT_CHANNEL: channel },
+        env: { ...process.env, ...bundleEnv(channel) },
       },
     );
     if (run.status !== 0) {
@@ -85,7 +99,7 @@ for (const channel of channels) {
       ['test payment source', TEST_SOURCE_MARKERS],
     ] as const) {
       const found = markers.filter((m) => text.includes(m));
-      const ok = channel === 'development' ? found.length === markers.length : found.length === 0;
+      const ok = mustHave(channel, label) ? found.length === markers.length : found.length === 0;
       process.stdout.write(
         `${ok ? 'OK' : 'FAIL'} ${channel}: ${label} ${found.length > 0 ? `found (${found.join(', ')})` : 'not found'}\n`,
       );

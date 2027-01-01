@@ -5,7 +5,7 @@ import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { Text } from '@/ui/Text';
 
-import { signUpNotNow, useSignUpReminder } from './signUpGate';
+import { signUpNotNow, useCanSaveProgress, useSignUpReminder } from './signUpGate';
 
 /* D104: learning without an account. Gentle cards, never a block and never guilt. */
 
@@ -33,6 +33,22 @@ export function SignUpReminderCard({ onSignUp }: { onSignUp: () => void }) {
       <Button label={t('saveProgress.action')} onPress={onSignUp} fullWidth />
       <Button label={t('account.notNow')} variant="ghost" onPress={signUpNotNow} fullWidth />
     </Card>
+  );
+}
+
+/**
+ * D106: Home for a guest: one quiet line that progress is only on this phone. Hidden while the
+ * weekly card shows, which says it already.
+ */
+export function GuestLine() {
+  const { t } = useTranslation();
+  const guest = useCanSaveProgress();
+  const reminder = useSignUpReminder();
+  if (!guest || reminder) return null;
+  return (
+    <Text variant="caption" color="textMuted" align="center">
+      {t('start.guestLine')}
+    </Text>
   );
 }
 

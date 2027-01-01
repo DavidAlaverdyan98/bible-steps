@@ -82,18 +82,17 @@ react-native-gesture-handler); removing one is a native change (D90), see the ba
 src/
   app/                      routes (Expo Router); thin screens
     _layout.tsx             fonts, theme, i18n, redirect to onboarding, sheet host (D88)
-    +native-intent.tsx      invite links into the app (D77)
+    +native-intent.tsx      invite links into the app (D77); old course-page links open Home (D106)
     (tabs)/_layout.tsx      Home, Courses, Friends, Me (the road-style tab bar, RoadTabBar)
     (tabs)/index.tsx        Home with the lamp-lit road (S04, S05)
     (tabs)/courses.tsx      Courses (S14)
     (tabs)/friends.tsx      Friends (S19)
     (tabs)/me.tsx           Me (S10, D87)
     settings/               index.tsx (Settings, D87), blocked.tsx (blocked users)
-    onboarding/             index.tsx (language), course.tsx, goal.tsx
-    course/[courseId].tsx   one course's road
+    onboarding/             index.tsx (language; then the start page, sign-up?mode=start, D106)
     lesson/[lessonId].tsx   lesson player (with S09 and S16 inside)
     practice.tsx            Practice (S15)
-    sign-up.tsx, account.tsx  sign-up and consent (S11), account (S13)
+    sign-up.tsx, account.tsx  start page and sign-up with consent (S11, D106), account (S13)
     profile/edit.tsx        username and avatar (S18)
     friends/                add.tsx (S20), [userId].tsx (S21)
     invite/[code].tsx       invite landing (S22)

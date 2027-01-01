@@ -9,9 +9,11 @@ import {
   buildProblems,
   easConfigProblems,
   gateRuns,
+  TARGET_ENV,
+  testPaymentRuleProblems,
   testSourceCheckRuns,
   testSourceProblems,
-  type ReleaseChannel,
+  type ReleaseTarget,
 } from './releaseGate';
 import {
   constantProblems,
@@ -21,6 +23,7 @@ import {
 } from './releaseSettings';
 import { INVITE_DOMAIN } from '../src/config/inviteDomain';
 import { SUPPORT_EMAIL } from '../src/config/support';
+import { testPaymentsOn } from '../src/config/supportFlag';
 
 // npm run check:release — D99: a production build or update fails if an approved lesson or an app
 // text is missing in any app language. D92: no build but a development one may contain the test
@@ -35,6 +38,7 @@ import { SUPPORT_EMAIL } from '../src/config/support';
 const { guardTestCourse } = createRequire(__filename)('./metro-dev-content') as {
   guardTestCourse: (
     channel: () => string,
+    buildProfile: () => string | undefined,
   ) => (
     context: { resolveRequest: () => { type: string; filePath: string } },
     moduleName: string,
@@ -54,21 +58,27 @@ function sourceFiles(dir: string): { path: string; text: string }[] {
   });
 }
 
-/** D92: the test payment source stays out of preview and production bundles. */
+/**
+ * D92, D106: the test payment source stays out of store-test and production bundles (preview ones
+ * have it), and the run-time rule never turns it on there.
+ */
 function testSourceCheck(): boolean {
-  const bundledAs = (path: string, release: ReleaseChannel) => {
+  const bundledAs = (path: string, target: ReleaseTarget) => {
     const filePath = resolve(ROOT, path);
-    const got = guardTestCourse(() => release)(
-      { resolveRequest: () => ({ type: 'sourceFile', filePath }) },
-      path,
-      'android',
-    );
+    const { channel: targetChannel, buildProfile } = TARGET_ENV[target];
+    const got = guardTestCourse(
+      () => targetChannel,
+      () => buildProfile,
+    )({ resolveRequest: () => ({ type: 'sourceFile', filePath }) }, path, 'android');
     return relative(ROOT, got.filePath).replaceAll('\\', '/');
   };
-  const problems = testSourceProblems(sourceFiles(join(ROOT, 'src')), bundledAs);
+  const problems = [
+    ...testSourceProblems(sourceFiles(join(ROOT, 'src')), bundledAs),
+    ...testPaymentRuleProblems(testPaymentsOn),
+  ];
   for (const p of problems) process.stdout.write(`  ${p}\n`);
   process.stdout.write(
-    `Test payment source kept out of preview and production: ${problems.length === 0 ? 'PASS' : 'FAIL'}\n`,
+    `Test payment source kept out of store-test and production: ${problems.length === 0 ? 'PASS' : 'FAIL'}\n`,
   );
   return problems.length === 0;
 }

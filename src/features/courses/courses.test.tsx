@@ -3,14 +3,13 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { localDate } from '@/domain/time.ts';
 import { setClockForTests } from '@/lib/clock';
 import { SIGNED_OUT, useAccount } from '@/state/account';
-import { useCourseChoice } from '@/state/course';
+import { chooseHomeCourse } from '@/state/course';
 import { useProgress } from '@/state/progress';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 import { useServer } from '@/state/server';
 import { fakeResult, fakeServerState } from '@/state/testing';
 
 import { HomeScreen } from '../home/HomeScreen';
-import { CourseScreen } from './CourseScreen';
 import { CoursesScreen } from './CoursesScreen';
 
 jest.mock('@/config/env', () => ({
@@ -24,13 +23,21 @@ jest.mock('@/content/generated/bundled', () => {
     jest.requireActual<typeof import('@/content/fixtures')>('@/content/fixtures');
   return {
     bundledCourses: [
-      fakeCourse({ id: 'simple-bible', code: 'sb', title: { hy: 'Պարզ', en: 'Simple Bible', ru: 'Библия просто' } }),
+      fakeCourse({
+        id: 'simple-bible',
+        code: 'sb',
+        title: { hy: 'Պարզ', en: 'Simple Bible', ru: 'Библия просто' },
+      }),
       fakeCourse({
         id: 'deeper-bible',
         code: 'db',
         order: 2,
         title: { hy: 'Խորը', en: 'Deeper Bible', ru: 'Библия глубже' },
-        description: { hy: 'Նկարագրություն։', en: 'Books and background.', ru: 'Книги и контекст.' },
+        description: {
+          hy: 'Նկարագրություն։',
+          en: 'Books and background.',
+          ru: 'Книги и контекст.',
+        },
       }),
       fakeCourse({
         id: 'apologetics',
@@ -73,7 +80,6 @@ beforeEach(() => {
   useSettings.setState({ ...DEFAULT_SETTINGS, onboardingDone: true });
   useProgress.setState({ results: [] });
   useAccount.setState({ ...SIGNED_OUT });
-  useCourseChoice.setState({ courseId: null });
   useServer.getState().resetAll();
 });
 
@@ -94,7 +100,7 @@ describe('Courses (S14)', () => {
   it('R6, R7, R9: an unlimited shared goal and one badge following Home’s choice', async () => {
     useSettings.getState().addCourse('simple-bible', T1);
     useSettings.getState().addCourse('deeper-bible', '2027-01-02T10:00:00Z');
-    useCourseChoice.getState().choose('simple-bible');
+    chooseHomeCourse('simple-bible');
     await render(<CoursesScreen onOpenCourse={jest.fn()} />);
     expect(
       screen.getByText('Learn as many courses as you like. Your daily goal is shared.'),
@@ -208,26 +214,61 @@ describe('switching course on Home (S04)', () => {
   });
 });
 
-describe('a course (S05)', () => {
-  it('R2, R3: a course not in my courses offers Add; then Continue', async () => {
-    const onOpenLesson = jest.fn();
-    await render(
-      <CourseScreen courseId="deeper-bible" onOpenLesson={onOpenLesson} onBack={() => {}} />,
-    );
-    expect(screen.getByRole('header', { name: 'Deeper Bible' })).toBeOnTheScreen();
-    await press('Add this course');
+describe('a course opens on Home (D106)', () => {
+  it('D106: Add on a course not in my courses adds it, then opens it on Home', async () => {
+    const onOpenCourse = jest.fn();
+    await render(<CoursesScreen onOpenCourse={onOpenCourse} />);
+    await press('Add Deeper Bible');
     expect(active()).toEqual(['deeper-bible']);
-    await press('Continue: Fake deeper lesson');
-    expect(onOpenLesson).toHaveBeenCalledWith('db-1-01');
+    expect(onOpenCourse).toHaveBeenCalledWith('deeper-bible');
   });
 
-  it('an unknown course says so and offers the way back', async () => {
-    const onBack = jest.fn();
-    await render(<CourseScreen courseId="nope" onOpenLesson={() => {}} onBack={onBack} />);
-    expect(screen.getByText('This course is not available.')).toBeOnTheScreen();
-    await press('Back');
-    expect(onBack).toHaveBeenCalled();
-    expect(screen.queryByRole('button', { name: /Continue/ })).toBeNull();
+  it('D106: tapping the card itself opens the course too, as its button does', async () => {
+    useSettings.getState().addCourse('simple-bible', T1);
+    const onOpenCourse = jest.fn();
+    await render(<CoursesScreen onOpenCourse={onOpenCourse} />);
+    await fireEvent.press(screen.getByTestId('course-card-simple-bible'));
+    expect(onOpenCourse).toHaveBeenCalledWith('simple-bible');
+    await fireEvent.press(screen.getByTestId('course-card-apologetics'));
+    expect(onOpenCourse).toHaveBeenLastCalledWith('apologetics');
+    expect(active()).toEqual(['simple-bible', 'apologetics']);
+  });
+
+  it('D106: Home shows the chosen course over the suggested one, at its current lesson', async () => {
+    useSettings.getState().addCourse('simple-bible', T1);
+    useSettings.getState().addCourse('deeper-bible', '2027-01-02T10:00:00.000Z');
+    useProgress.setState({
+      results: [fakeResult({ courseId: 'simple-bible', lessonId: 'sb-1-01' })],
+    });
+    // Nothing done today on either: Deeper Bible would be suggested (D14).
+    chooseHomeCourse('simple-bible');
+    await render(
+      <HomeScreen onOpenLesson={() => {}} onOpenPractice={() => {}} onOpenCourses={() => {}} />,
+    );
+    expect(screen.getByRole('button', { name: 'Simple Bible. Switch course' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Continue: Fake lesson two' })).toBeOnTheScreen();
+  });
+
+  it('D106: a chosen course that was removed gives way to the suggestion', async () => {
+    useSettings.getState().addCourse('simple-bible', T1);
+    useSettings.getState().addCourse('deeper-bible', '2027-01-02T10:00:00.000Z');
+    chooseHomeCourse('simple-bible');
+    useSettings.getState().removeCourse('simple-bible');
+    await render(
+      <HomeScreen onOpenLesson={() => {}} onOpenPractice={() => {}} onOpenCourses={() => {}} />,
+    );
+    expect(screen.getByRole('button', { name: 'Deeper Bible. Switch course' })).toBeOnTheScreen();
+  });
+
+  it('R9, D106: the switcher’s choice is kept for the next start', async () => {
+    useSettings.getState().addCourse('simple-bible', T1);
+    useSettings.getState().addCourse('deeper-bible', '2027-01-02T10:00:00.000Z');
+    await render(
+      <HomeScreen onOpenLesson={() => {}} onOpenPractice={() => {}} onOpenCourses={() => {}} />,
+    );
+    await press('Deeper Bible. Switch course');
+    await press('Simple Bible');
+    expect(useSettings.getState().homeCourseId).toBe('simple-bible');
   });
 });
 

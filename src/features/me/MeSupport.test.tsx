@@ -136,14 +136,20 @@ describe('Me with optional support (D92)', () => {
   );
 
   it.each(['unavailable', 'offline', 'loading'] as const)(
-    'D92: on the Me tab, no Support card while the store’s prices are %s',
+    'D106: on the Me tab, the Support card stays while the store’s prices are %s',
     async (offers) => {
       useFakeSupport.setState({ state: 'none', badgeVisible: false, offers });
       await render(<MeTab />);
-      expect(supportCard()).toBeNull();
+      expect(supportCard()).not.toBeNull();
       useFakeSupport.setState({ offers: 'ready' });
     },
   );
+
+  it('D106: on the test payment source, the card says no money is taken', async () => {
+    useFakeSupport.setState({ state: 'none', badgeVisible: false });
+    await render(<MeTab />);
+    expect(screen.getByText('Test payment, no money is taken')).toBeOnTheScreen();
+  });
 
   it('D92: signed out, the support test data never shows', async () => {
     useAccount.setState({ ...SIGNED_OUT });

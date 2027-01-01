@@ -7,7 +7,13 @@ import { useProgress } from '@/state/progress';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
 import { fakeResult } from '@/state/testing';
 
-import { SaveProgressCard, SavedLessonsNote, SignUpReminderCard } from './SaveProgressCards';
+import {
+  GuestLine,
+  SaveProgressCard,
+  SavedLessonsNote,
+  SignUpReminderCard,
+} from './SaveProgressCards';
+import { startSignUpReminder } from './signUpGate';
 
 // A build with accounts on (D44).
 jest.mock('@/config/env', () => ({
@@ -96,5 +102,30 @@ describe('save your progress (D104)', () => {
     await view.rerender(<SignUpReminderCard onSignUp={jest.fn()} />);
     expect(screen.getByRole('button', { name: 'Не сейчас' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Сохранить прогресс' })).toBeOnTheScreen();
+  });
+
+  it('D106: a guest sees one line on Home: progress is only on this phone', async () => {
+    await render(<GuestLine />);
+    expect(screen.getByText('As a guest, your progress is only on this phone.')).toBeOnTheScreen();
+  });
+
+  it('D106: the line hides while the weekly card shows (it says so already) and when signed in', async () => {
+    useSettings.setState({ signUpAskedAt: daysAgo(8) });
+    const view = await render(<GuestLine />);
+    expect(screen.queryByText('As a guest, your progress is only on this phone.')).toBeNull();
+    useSettings.setState({ signUpAskedAt: null });
+    useAccount.setState({ ...SIGNED_OUT, userId: 'user-1', consent: 'none' });
+    await view.rerender(<GuestLine />);
+    expect(screen.queryByText('As a guest, your progress is only on this phone.')).toBeNull();
+  });
+
+  it('D106: the first finished lesson starts the weekly reminder once, with no sign-up screen', () => {
+    expect(useSettings.getState().signUpAskedAt).toBeNull();
+    startSignUpReminder();
+    expect(useSettings.getState().signUpAskedAt).not.toBeNull();
+    const earlier = daysAgo(3);
+    useSettings.setState({ signUpAskedAt: earlier });
+    startSignUpReminder();
+    expect(useSettings.getState().signUpAskedAt).toBe(earlier);
   });
 });

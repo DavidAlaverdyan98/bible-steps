@@ -24,6 +24,7 @@ export type CourseCardProps = {
   /** R5: still present after removal. */
   progress?: { level: number; done: number };
   learning: boolean;
+  /** D106: the button, or a tap anywhere on the card: Home with this course (added first if needed). */
   onAction: () => void;
   /** Enrolled courses offer Continue and Remove. All others offer Add. */
   onRemove?: () => void;
@@ -50,66 +51,79 @@ export function CourseCard({
   return (
     <SceneCard style={styles.card}>
       <View style={[styles.stripe, { backgroundColor: color.fill }]} />
-      <View style={styles.intro}>
-        <CourseIcon id={colorId} />
-        <View style={styles.text}>
-          <View
-            accessible
-            accessibilityRole="header"
-            accessibilityLabel={learning ? t('courses.learningLabel', { course: title }) : title}
-            style={styles.row}
-          >
-            <Text variant="button" style={styles.wrap}>
-              {title}
+      {/* D106: the whole card opens Home too. Screen readers use the button below instead, so this
+          area is not a second button for them. */}
+      <Pressable
+        onPress={onAction}
+        accessible={false}
+        style={styles.body}
+        testID={`course-card-${id}`}
+      >
+        <View style={styles.intro}>
+          <CourseIcon id={colorId} />
+          <View style={styles.text}>
+            <View
+              accessible
+              accessibilityRole="header"
+              accessibilityLabel={learning ? t('courses.learningLabel', { course: title }) : title}
+              style={styles.row}
+            >
+              <Text variant="button" style={styles.wrap}>
+                {title}
+              </Text>
+              {learning && (
+                <View style={[styles.badge, { backgroundColor: road.tabPill }]}>
+                  <Ionicons name="flame" size={spacing.m} color={road.streak} />
+                  <Text
+                    variant="caption"
+                    color={{ value: road.tabActive }}
+                    style={styles.badgeText}
+                  >
+                    {t('courses.learning')}
+                  </Text>
+                </View>
+              )}
+            </View>
+            <Text variant="caption" color={muted}>
+              {description}
             </Text>
-            {learning && (
-              <View style={[styles.badge, { backgroundColor: road.tabPill }]}>
-                <Ionicons name="flame" size={spacing.m} color={road.streak} />
-                <Text variant="caption" color={{ value: road.tabActive }} style={styles.badgeText}>
-                  {t('courses.learning')}
-                </Text>
-              </View>
-            )}
           </View>
+        </View>
+        {progress ? (
+          <View style={styles.progress}>
+            <View style={styles.row}>
+              <Text variant="caption" color={muted}>
+                {t('ui.level', { number: progress.level })}
+              </Text>
+              <Text variant="caption" color={muted}>
+                {t('path.litOf', { count: progress.done, total })}
+              </Text>
+            </View>
+            <View
+              style={styles.bar}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            >
+              <ProgressBar
+                done={progress.done}
+                total={total}
+                height={spacing.s}
+                colors={{ fill: color.fill, track: road.barTrack }}
+              />
+            </View>
+          </View>
+        ) : (
           <Text variant="caption" color={muted}>
-            {description}
+            {[
+              t('courses.levels', { count: levels }),
+              total ? t('onboarding.lessonCount', { count: total }) : t(emptyMessage),
+              total && allLanguages ? t('courses.languages') : '',
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </Text>
-        </View>
-      </View>
-      {progress ? (
-        <View style={styles.progress}>
-          <View style={styles.row}>
-            <Text variant="caption" color={muted}>
-              {t('ui.level', { number: progress.level })}
-            </Text>
-            <Text variant="caption" color={muted}>
-              {t('path.litOf', { count: progress.done, total })}
-            </Text>
-          </View>
-          <View
-            style={styles.bar}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            <ProgressBar
-              done={progress.done}
-              total={total}
-              height={spacing.s}
-              colors={{ fill: color.fill, track: road.barTrack }}
-            />
-          </View>
-        </View>
-      ) : (
-        <Text variant="caption" color={muted}>
-          {[
-            t('courses.levels', { count: levels }),
-            total ? t('onboarding.lessonCount', { count: total }) : t(emptyMessage),
-            total && allLanguages ? t('courses.languages') : '',
-          ]
-            .filter(Boolean)
-            .join(' · ')}
-        </Text>
-      )}
+        )}
+      </Pressable>
       <View style={styles.row}>
         <Pressable3D
           accessibilityRole="button"
@@ -156,6 +170,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.xl,
     gap: spacing.s,
   },
+  body: { gap: spacing.s },
   stripe: { position: 'absolute', top: 0, left: 0, right: 0, height: spacing.s },
   intro: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.m },
   text: { flexGrow: 1, flexBasis: sizes.courseTextMin, gap: spacing.xs },

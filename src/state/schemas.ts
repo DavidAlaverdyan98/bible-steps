@@ -60,6 +60,11 @@ export const SettingsDataSchema = z.object({
    * Missing in settings saved before D104.
    */
   signUpAskedAt: z.iso.datetime().nullable().default(null),
+  /**
+   * D106: the course Home shows, as last chosen (Courses, the switcher, a finished level). Kept on
+   * this phone only. Missing in settings saved before D106: Home suggests one (R9).
+   */
+  homeCourseId: z.string().min(1).nullable().default(null),
 });
 
 export type SettingsData = z.infer<typeof SettingsDataSchema>;

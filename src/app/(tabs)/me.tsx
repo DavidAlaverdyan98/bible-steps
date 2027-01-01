@@ -10,8 +10,8 @@ export default function MeTab() {
   const signedIn = useAccount((s) => s.consent === 'none');
   const username = useAccount((s) => s.username);
   const avatarId = useAccount((s) => s.avatarId);
-  // D92: the Support card only where the support screen exists (this store on) and the store
-  // sells at least one amount: no products or no payments here, no card.
+  // D92, D106: the Support card wherever the support screen exists (this store on, signed in). It
+  // no longer waits for the store's prices: the screen says when they can't load ("Try again").
   const supportOffered = useSupportOffered();
   // D104: without an account, "Save your progress", and Support asks for an account first.
   const canSave = useCanSaveProgress();

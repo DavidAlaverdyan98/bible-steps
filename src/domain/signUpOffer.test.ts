@@ -1,5 +1,5 @@
 import { LATE_WINDOW_HOURS, SIGNUP_REMINDER_DAYS } from './config.ts';
-import { offerSignUpAfterLesson, savedLessonsNoteNeeded, signUpReminderDue } from './signUpOffer.ts';
+import { startsSignUpReminder, savedLessonsNoteNeeded, signUpReminderDue } from './signUpOffer.ts';
 
 const NOW = '2027-01-20T12:00:00.000Z';
 const hoursAgo = (h: number) => new Date(Date.parse(NOW) - h * 3_600_000).toISOString();
@@ -7,21 +7,21 @@ const DAY = 24;
 
 const signedOut = { accountsOn: true, signedIn: false, finishedLessons: 1 };
 
-describe('offerSignUpAfterLesson', () => {
-  it('D104: S11 opens once, after the first finished lesson without an account', () => {
-    expect(offerSignUpAfterLesson({ ...signedOut, askedAt: null })).toBe(true);
-    expect(offerSignUpAfterLesson({ ...signedOut, finishedLessons: 4, askedAt: null })).toBe(true);
+describe('startsSignUpReminder', () => {
+  it('D106: the first finished lesson without an account starts the weekly reminder (S11 no longer opens)', () => {
+    expect(startsSignUpReminder({ ...signedOut, askedAt: null })).toBe(true);
+    expect(startsSignUpReminder({ ...signedOut, finishedLessons: 4, askedAt: null })).toBe(true);
   });
 
-  it('D104: after "Not now" it never opens again by itself', () => {
-    expect(offerSignUpAfterLesson({ ...signedOut, askedAt: hoursAgo(1) })).toBe(false);
-    expect(offerSignUpAfterLesson({ ...signedOut, finishedLessons: 9, askedAt: hoursAgo(30 * DAY) })).toBe(false);
+  it('D104, D106: once started (or after "Not now"), a later lesson never restarts it', () => {
+    expect(startsSignUpReminder({ ...signedOut, askedAt: hoursAgo(1) })).toBe(false);
+    expect(startsSignUpReminder({ ...signedOut, finishedLessons: 9, askedAt: hoursAgo(30 * DAY) })).toBe(false);
   });
 
-  it('R25, D104: never before a lesson is finished, when signed in, or without accounts (D44)', () => {
-    expect(offerSignUpAfterLesson({ ...signedOut, finishedLessons: 0, askedAt: null })).toBe(false);
-    expect(offerSignUpAfterLesson({ ...signedOut, signedIn: true, askedAt: null })).toBe(false);
-    expect(offerSignUpAfterLesson({ ...signedOut, accountsOn: false, askedAt: null })).toBe(false);
+  it('R25, D106: never before a lesson is finished, when signed in, or without accounts (D44)', () => {
+    expect(startsSignUpReminder({ ...signedOut, finishedLessons: 0, askedAt: null })).toBe(false);
+    expect(startsSignUpReminder({ ...signedOut, signedIn: true, askedAt: null })).toBe(false);
+    expect(startsSignUpReminder({ ...signedOut, accountsOn: false, askedAt: null })).toBe(false);
   });
 });
 

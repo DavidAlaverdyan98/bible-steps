@@ -54,23 +54,26 @@ export function OffersStatus({
   state,
   onReload,
 }: {
-  state: Exclude<SupportOffers['state'], 'ready'>;
+  /** not_sold: the store answered, but sells nothing of this kind here (D92). */
+  state: Exclude<SupportOffers['state'], 'ready'> | 'not_sold';
   onReload: () => void;
 }) {
   const { t } = useTranslation();
-  const text =
-    state === 'loading'
-      ? 'support.loadingPrices'
-      : state === 'offline'
-        ? 'support.offline'
-        : 'support.unavailable';
+  const text = {
+    loading: 'support.loadingPrices',
+    offline: 'support.offline',
+    // D106: the store couldn't give the prices (not from this store, no payment module, an error).
+    unavailable: 'support.storeFailed',
+    not_sold: 'support.unavailable',
+  } as const;
   return (
     <SceneCard>
       <View style={styles.stack}>
         <Text align="center" accessibilityLiveRegion="polite">
-          {t(text)}
+          {t(text[state])}
         </Text>
-        {state === 'offline' ? (
+        {/* D106: whatever kept the prices away (no network, the store), the person can try again. */}
+        {state === 'offline' || state === 'unavailable' ? (
           <Button label={t('support.tryAgain')} variant="secondary" onPress={onReload} />
         ) : null}
       </View>
