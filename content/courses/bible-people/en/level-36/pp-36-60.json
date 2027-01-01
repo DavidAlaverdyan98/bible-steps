@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-60",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 60,
+  "version": 1,
+  "status": "draft",
+  "title": "For my child Onesimus",
+  "passageLabel": "Paul's letter to Philemon, the first chapter",
+  "passageRef": {
+    "book": "PHM",
+    "chapter": 1,
+    "verses": "8-18"
+  },
+  "estMinutes": 4,
+  "summary": "Paul, an old man and a prisoner, asked Philemon to receive Onesimus back, whom he had come to love as a son. He should be received not as a servant only but as a brother, and Paul offered to pay any debt.",
+  "exercises": [
+    {
+      "id": "pp-36-60-e1",
+      "type": "fill_gap",
+      "text": "If he hath wronged thee, or oweth thee ought, put that on mine ___.",
+      "options": [
+        "chain",
+        "house",
+        "account"
+      ],
+      "answer": 2,
+      "explain": "Paul offered to carry the cost."
+    },
+    {
+      "id": "pp-36-60-e2",
+      "type": "multiple_choice",
+      "prompt": "How did Paul ask Philemon to receive Onesimus?",
+      "options": [
+        "As a prisoner",
+        "As a brother beloved",
+        "As a debtor to be punished",
+        "As a stranger"
+      ],
+      "answer": 1,
+      "explain": "He asked him to receive him as Paul himself."
+    },
+    {
+      "id": "pp-36-60-e3",
+      "type": "true_false",
+      "statement": "Paul ordered Philemon harshly to take Onesimus back.",
+      "answer": false,
+      "explain": "Though he might have been bold to command, for love's sake he rather asked him."
+    },
+    {
+      "id": "pp-36-60-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul calls himself aged and a prisoner",
+        "He asks for his son Onesimus",
+        "He sends him back",
+        "He offers to repay the debt"
+      ],
+      "explain": "Grace mended a broken relationship."
+    },
+    {
+      "id": "pp-36-60-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Aged",
+          "right": "How Paul described himself"
+        },
+        {
+          "left": "Unprofitable",
+          "right": "How Onesimus was before"
+        },
+        {
+          "left": "Willingly",
+          "right": "How Paul wished the kindness to be"
+        },
+        {
+          "left": "Partner",
+          "right": "What Paul asked Philemon to count him"
+        }
+      ],
+      "explain": "Love speaks up for a person who needs a new start."
+    }
+  ],
+  "reflection": "Who needs you to speak up for them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

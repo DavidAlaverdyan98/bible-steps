@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "The king is chosen",
+  "passageLabel": "The First Book of Samuel, the tenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 10,
+    "verses": "17-25"
+  },
+  "estMinutes": 4,
+  "summary": "Samuel called the people to Mizpeh and by lot Saul was taken. He was found hiding among the baggage, and the people shouted, God save the king.",
+  "exercises": [
+    {
+      "id": "pp-12-14-e1",
+      "type": "fill_gap",
+      "text": "They ran and fetched him thence: and when he stood among the people, he was higher than any of the people from his ___ and upward.",
+      "options": [
+        "shoulders",
+        "elbows",
+        "knees"
+      ],
+      "answer": 0,
+      "explain": "His height impressed the crowd."
+    },
+    {
+      "id": "pp-12-14-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mizpeh",
+          "right": "Where the people were gathered"
+        },
+        {
+          "left": "Lot",
+          "right": "Used to find the right man"
+        },
+        {
+          "left": "Baggage",
+          "right": "Where Saul was hiding"
+        },
+        {
+          "left": "Book",
+          "right": "Samuel wrote the manner of the kingdom"
+        }
+      ],
+      "explain": "Samuel recorded the rules so that a king was under God."
+    },
+    {
+      "id": "pp-12-14-e3",
+      "type": "multiple_choice",
+      "prompt": "What did the people shout when they saw Saul?",
+      "options": [
+        "Let us wait another year",
+        "He is no leader",
+        "Away with him",
+        "God save the king"
+      ],
+      "answer": 3,
+      "explain": "They were glad to have a king."
+    },
+    {
+      "id": "pp-12-14-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel gathers Israel",
+        "He reminds them of God's deliverance",
+        "The lot falls on Saul",
+        "The people shout for the king"
+      ],
+      "explain": "Some wicked men despised him, but he held his peace."
+    },
+    {
+      "id": "pp-12-14-e5",
+      "type": "true_false",
+      "statement": "When Saul was chosen, he stepped forward boldly before anyone called him.",
+      "answer": false,
+      "explain": "When Saul was chosen, he was hiding among the baggage. He did not yet seek the limelight."
+    }
+  ],
+  "reflection": "When have you shrunk from a task God asked of you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

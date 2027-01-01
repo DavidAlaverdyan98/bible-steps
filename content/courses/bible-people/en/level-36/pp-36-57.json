@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-57",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 57,
+  "version": 1,
+  "status": "draft",
+  "title": "Content in any state",
+  "passageLabel": "Paul's letter to the Philippians, the fourth chapter",
+  "passageRef": {
+    "book": "PHP",
+    "chapter": 4,
+    "verses": "4-13"
+  },
+  "estMinutes": 4,
+  "summary": "Paul told believers to rejoice in the Lord and to bring every worry to God with thanksgiving. He had learned to be content whether he had much or little, through Christ who strengthens him.",
+  "exercises": [
+    {
+      "id": "pp-36-57-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Paul say will keep hearts and minds through Christ Jesus?",
+      "options": [
+        "The peace of God",
+        "Strict rules",
+        "A large income",
+        "Human wisdom"
+      ],
+      "answer": 0,
+      "explain": "It passes all understanding."
+    },
+    {
+      "id": "pp-36-57-e2",
+      "type": "fill_gap",
+      "text": "I can do all things through Christ which ___ me.",
+      "options": [
+        "tests",
+        "forgets",
+        "strengtheneth"
+      ],
+      "answer": 2,
+      "explain": "His strength came from outside himself."
+    },
+    {
+      "id": "pp-36-57-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rejoice",
+          "right": "Said twice by Paul"
+        },
+        {
+          "left": "Be careful for nothing",
+          "right": "Do not be anxious"
+        },
+        {
+          "left": "Think on these things",
+          "right": "Whatever is true and lovely"
+        },
+        {
+          "left": "Content",
+          "right": "In full and in want"
+        }
+      ],
+      "explain": "Peace grows where prayer replaces worry."
+    },
+    {
+      "id": "pp-36-57-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Rejoice in the Lord",
+        "Bring requests to God with thanks",
+        "Think on what is good",
+        "Learn to be content"
+      ],
+      "explain": "Each step guards the heart."
+    },
+    {
+      "id": "pp-36-57-e5",
+      "type": "true_false",
+      "statement": "Paul said he had learned to be content.",
+      "answer": true,
+      "explain": "It was something he learned, not something he always had."
+    }
+  ],
+  "reflection": "What worry can you turn into a prayer with thanks today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

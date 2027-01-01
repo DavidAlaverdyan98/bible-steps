@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-25",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 25,
+  "version": 1,
+  "status": "draft",
+  "title": "Welcoming workers",
+  "passageLabel": "The Third Letter of John, the first chapter",
+  "passageRef": {
+    "book": "3JN",
+    "chapter": 1,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "John wrote to his beloved Gaius and wished that he might prosper. He rejoiced that his children walk in truth, and praised Gaius for receiving brethren and strangers who went out for Christ's name.",
+  "exercises": [
+    {
+      "id": "pp-32-25-e1",
+      "type": "fill_gap",
+      "text": "I have no greater ___ than to hear that my children walk in truth.",
+      "options": [
+        "wealth",
+        "fear",
+        "joy"
+      ],
+      "answer": 2,
+      "explain": "His heart rejoiced in their walk."
+    },
+    {
+      "id": "pp-32-25-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John greets Gaius",
+        "He rejoices in his walk",
+        "He praises his help to strangers",
+        "He urges them to be helpers of the truth"
+      ],
+      "explain": "Practical kindness advances the gospel."
+    },
+    {
+      "id": "pp-32-25-e3",
+      "type": "multiple_choice",
+      "prompt": "What did John praise Gaius for?",
+      "options": [
+        "Writing a long book",
+        "Winning a battle",
+        "Faithfully helping brethren and strangers",
+        "Building a large house"
+      ],
+      "answer": 2,
+      "explain": "Hospitality served the truth."
+    },
+    {
+      "id": "pp-32-25-e4",
+      "type": "true_false",
+      "statement": "John said his greatest joy was to receive rich gifts.",
+      "answer": false,
+      "explain": "John said he had no greater joy than to hear that his children walk in truth. His joy was in their faithfulness."
+    },
+    {
+      "id": "pp-32-25-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gaius",
+          "right": "The wellbeloved"
+        },
+        {
+          "left": "Brethren",
+          "right": "Testified of his truth"
+        },
+        {
+          "left": "Charity",
+          "right": "Witnessed before the church"
+        },
+        {
+          "left": "Fellowhelpers",
+          "right": "To the truth"
+        }
+      ],
+      "explain": "Welcoming workers shares their work."
+    }
+  ],
+  "reflection": "Whom can you welcome or support in their service?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

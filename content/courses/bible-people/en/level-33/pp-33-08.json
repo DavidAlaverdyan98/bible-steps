@@ -1,0 +1,93 @@
+{
+  "id": "pp-33-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 33,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "The perfume",
+  "passageLabel": "The Gospel of John, the twelfth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 12,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "At a supper in Bethany Martha served and Mary anointed Jesus' feet with costly spikenard, filling the house with its odour. When Judas objected, Jesus said, let her alone.",
+  "exercises": [
+    {
+      "id": "pp-33-08-e1",
+      "type": "fill_gap",
+      "text": "Then took Mary a pound of ointment of spikenard, very costly, and anointed the ___ of Jesus.",
+      "options": [
+        "hands",
+        "feet",
+        "face"
+      ],
+      "answer": 1,
+      "explain": "She wiped them with her hair."
+    },
+    {
+      "id": "pp-33-08-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Martha",
+          "right": "Served at the supper"
+        },
+        {
+          "left": "Lazarus",
+          "right": "Sat at the table"
+        },
+        {
+          "left": "Odour",
+          "right": "Filled the house"
+        },
+        {
+          "left": "Burying",
+          "right": "What Jesus linked to her act"
+        }
+      ],
+      "explain": "Generous love is not waste."
+    },
+    {
+      "id": "pp-33-08-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus comes to Bethany",
+        "A supper is made",
+        "Mary anoints his feet",
+        "Jesus defends her"
+      ],
+      "explain": "Her gift came before his death."
+    },
+    {
+      "id": "pp-33-08-e4",
+      "type": "multiple_choice",
+      "prompt": "Who objected to the use of the ointment?",
+      "options": [
+        "Lazarus",
+        "Judas Iscariot",
+        "Thomas",
+        "Martha"
+      ],
+      "answer": 1,
+      "explain": "John says he did not truly care for the poor."
+    },
+    {
+      "id": "pp-33-08-e5",
+      "type": "true_false",
+      "statement": "Mary gave costly ointment in love for Jesus.",
+      "answer": true,
+      "explain": "Jesus defended what she did."
+    }
+  ],
+  "reflection": "What costly thing would you give to honour Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

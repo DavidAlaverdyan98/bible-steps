@@ -1,4 +1,4 @@
-import { parseEnv, type Env } from './env';
+import { parseEnv, previewToolsShown, type Env } from './env';
 
 const NO_ACCOUNT_ENV: Omit<Env, 'contentChannel'> = {
   feedbackUrl: undefined,
@@ -7,7 +7,29 @@ const NO_ACCOUNT_ENV: Omit<Env, 'contentChannel'> = {
   googleIosClientId: undefined,
   privacyUrl: undefined,
   termsUrl: undefined,
+  storeTest: false,
 };
+
+describe('store-test builds (D102)', () => {
+  it('D102: only EXPO_PUBLIC_BUILD_PROFILE=store-test makes a store-test build', () => {
+    const storeTest = (value: string | undefined) => {
+      const result = parseEnv({ EXPO_PUBLIC_BUILD_PROFILE: value });
+      return result.ok && result.value.env.storeTest;
+    };
+    expect(storeTest('store-test')).toBe(true);
+    expect(storeTest(undefined)).toBe(false);
+    expect(storeTest('')).toBe(false);
+    expect(storeTest('production')).toBe(false);
+    expect(storeTest('preview')).toBe(false);
+  });
+
+  it('D102: store-test and production builds show no preview tools; preview builds do', () => {
+    expect(previewToolsShown({ contentChannel: 'preview', storeTest: true })).toBe(false);
+    expect(previewToolsShown({ contentChannel: 'production', storeTest: false })).toBe(false);
+    expect(previewToolsShown({ contentChannel: 'preview', storeTest: false })).toBe(true);
+    expect(previewToolsShown({ contentChannel: 'development', storeTest: false })).toBe(true);
+  });
+});
 
 describe('parseEnv', () => {
   it('D27: an unset content channel means production', () => {
@@ -94,6 +116,7 @@ describe('parseEnv', () => {
         googleIosClientId: 'ios.apps.googleusercontent.com',
         privacyUrl: 'https://example.com/privacy',
         termsUrl: 'https://example.com/terms',
+        storeTest: false,
       },
       warnings: [],
     });

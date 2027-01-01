@@ -1,10 +1,19 @@
 import * as WebBrowser from 'expo-web-browser';
+import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import {
+  FlatList,
+  Platform,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type ListRenderItemInfo,
+} from 'react-native';
 
 import { readerUrl } from '@/config/reader';
 import { log } from '@/lib/log';
-import type { PersonView } from '@/state/people';
+import type { PersonLesson, PersonView } from '@/state/people';
 import { useContentLanguage } from '@/state/selectors';
 import { EmptyState } from '@/ui/EmptyState';
 import { IconButton } from '@/ui/IconButton';
@@ -26,9 +35,13 @@ export type PersonScreenProps = {
   onBack: () => void;
 };
 
+const keyOf = (lesson: PersonLesson) => lesson.lessonId;
+const Separator = () => <View style={styles.separator} />;
+
 /**
  * D98: one person: logo, name and subtitle, their lessons in story order (done, open or locked)
- * and links to related people. While their pack downloads, the page says so (R22).
+ * and links to related people. Uses FlatList so heroes with 60–75 lessons scroll smoothly. While
+ * their pack downloads, the page says so (R22).
  */
 export function PersonScreen({
   view,
@@ -40,6 +53,29 @@ export function PersonScreen({
   const { t } = useTranslation();
   const { road } = useTheme();
   const lang = useContentLanguage();
+  const { width } = useWindowDimensions();
+  const padding = width >= sizes.tabletMinWidth ? sizes.screenPaddingTablet : sizes.screenPadding;
+  const lessons = view?.lessons ?? [];
+  const nextId = lessons.find((l) => l.state === 'open')?.lessonId;
+
+  const renderLesson = useCallback(
+    ({ item: lesson }: ListRenderItemInfo<PersonLesson>) => (
+      <PersonLessonRow
+        lesson={lesson}
+        next={lesson.lessonId === nextId}
+        onOpen={() => onOpenLesson(lesson.lessonId)}
+        onRead={() => {
+          // D25: the in-app browser, so coming back is one tap.
+          const { passageRef, lang: lessonLang } = lesson.entry.lesson;
+          WebBrowser.openBrowserAsync(readerUrl(passageRef, lessonLang)).catch(() =>
+            log.warn('The reader could not be opened'),
+          );
+        }}
+      />
+    ),
+    [nextId, onOpenLesson],
+  );
+
   const back = <IconButton icon="arrow-back" label={t('courses.back')} onPress={onBack} />;
   if (!view) {
     return (
@@ -49,73 +85,85 @@ export function PersonScreen({
       </Screen>
     );
   }
-  const { person, lessons } = view;
-  const nextId = lessons.find((l) => l.state === 'open')?.lessonId;
+  const { person } = view;
   const related = person.related.flatMap((id) => people.find((p) => p.person.id === id) ?? []);
   const muted = { value: road.muted };
   return (
-    <Screen scroll background={road.sky}>
-      {back}
-      <View style={styles.header}>
-        <PersonIcon icon={person.icon} size={sizes.personTile.header} />
-        <View style={styles.headerText}>
-          <Text variant="title" accessibilityRole="header">
-            {person.name[lang]}
-          </Text>
-          <Text color={muted}>{person.subtitle[lang]}</Text>
-        </View>
-      </View>
-      <View accessible accessibilityLabel={personProgressLabel(view, t)}>
-        <PersonProgress view={view} />
-      </View>
-      {lessons.length > 0 ? (
-        <Text variant="label" accessibilityRole="header" color={muted} style={styles.caps}>
-          {t('people.lessons')}
-        </Text>
-      ) : null}
-      {lessons.map((lesson) => (
-        <PersonLessonRow
-          key={lesson.lessonId}
-          lesson={lesson}
-          next={lesson.lessonId === nextId}
-          onOpen={() => onOpenLesson(lesson.lessonId)}
-          onRead={() => {
-            // D25: the in-app browser, so coming back is one tap.
-            const { passageRef, lang: lessonLang } = lesson.entry.lesson;
-            WebBrowser.openBrowserAsync(readerUrl(passageRef, lessonLang)).catch(() =>
-              log.warn('The reader could not be opened'),
-            );
-          }}
-        />
-      ))}
-      {related.length > 0 ? (
-        <>
-          <Text variant="label" accessibilityRole="header" color={muted} style={styles.caps}>
-            {t('people.related')}
-          </Text>
-          <View style={styles.related}>
-            {related.map(({ person: other }) => (
-              <Pressable
-                key={other.id}
-                accessibilityRole="link"
-                accessibilityLabel={t('people.relatedLabel', { name: other.name[lang] })}
-                onPress={() => onOpenPerson(other.id)}
-                style={[styles.chip, { backgroundColor: road.panel, borderColor: road.border }]}
-              >
-                <PersonIcon icon={other.icon} size={sizes.personTile.related} />
-                <Text variant="label" style={styles.chipText}>
-                  {other.name[lang]}
+    <Screen fullBleed background={road.sky}>
+      <FlatList
+        testID="person-lessons-list"
+        data={lessons}
+        keyExtractor={keyOf}
+        renderItem={renderLesson}
+        ItemSeparatorComponent={Separator}
+        initialNumToRender={12}
+        maxToRenderPerBatch={10}
+        windowSize={7}
+        removeClippedSubviews={Platform.OS === 'android'}
+        contentContainerStyle={[styles.column, { paddingHorizontal: padding }]}
+        ListHeaderComponent={
+          <View style={[styles.section, lessons.length > 0 && styles.headerGap]}>
+            {back}
+            <View style={styles.header}>
+              <PersonIcon icon={person.icon} size={sizes.personTile.header} />
+              <View style={styles.headerText}>
+                <Text variant="title" accessibilityRole="header">
+                  {person.name[lang]}
                 </Text>
-              </Pressable>
-            ))}
+                <Text color={muted}>{person.subtitle[lang]}</Text>
+              </View>
+            </View>
+            <View accessible accessibilityLabel={personProgressLabel(view, t)}>
+              <PersonProgress view={view} />
+            </View>
+            {lessons.length > 0 ? (
+              <Text variant="label" accessibilityRole="header" color={muted} style={styles.caps}>
+                {t('people.lessons')}
+              </Text>
+            ) : null}
           </View>
-        </>
-      ) : null}
+        }
+        ListFooterComponent={
+          related.length > 0 ? (
+            <View style={[styles.section, styles.footerGap]}>
+              <Text variant="label" accessibilityRole="header" color={muted} style={styles.caps}>
+                {t('people.related')}
+              </Text>
+              <View style={styles.related}>
+                {related.map(({ person: other }) => (
+                  <Pressable
+                    key={other.id}
+                    accessibilityRole="link"
+                    accessibilityLabel={t('people.relatedLabel', { name: other.name[lang] })}
+                    onPress={() => onOpenPerson(other.id)}
+                    style={[styles.chip, { backgroundColor: road.panel, borderColor: road.border }]}
+                  >
+                    <PersonIcon icon={other.icon} size={sizes.personTile.related} />
+                    <Text variant="label" style={styles.chipText}>
+                      {other.name[lang]}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : undefined
+        }
+      />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  column: {
+    width: '100%',
+    maxWidth: sizes.contentMaxWidth,
+    alignSelf: 'center',
+    paddingVertical: spacing.l,
+  },
+  section: { gap: spacing.l },
+  headerGap: { marginBottom: spacing.l },
+  footerGap: { marginTop: spacing.l },
+  separator: { height: spacing.l },
   header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.l },
   headerText: { flexGrow: 1, flexBasis: sizes.courseTextMin, gap: spacing.xs },
   caps: { textTransform: 'uppercase' },

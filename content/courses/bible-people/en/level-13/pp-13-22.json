@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "The men who did not forget",
+  "passageLabel": "The First Book of Samuel, the thirty-first chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 31,
+    "verses": "7-13"
+  },
+  "estMinutes": 4,
+  "summary": "The Philistines displayed Saul's body on the wall of Beth-shan. The men of Jabesh-gilead, whom he had once saved, took down the bodies by night and buried them.",
+  "exercises": [
+    {
+      "id": "pp-13-22-e1",
+      "type": "true_false",
+      "statement": "The men of Jabesh remembered what Saul had done for them.",
+      "answer": true,
+      "explain": "Gratitude gave them courage at great risk."
+    },
+    {
+      "id": "pp-13-22-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Philistines strip Saul and send word",
+        "They fasten his body on the wall",
+        "The men of Jabesh go by night",
+        "They bury the bones and fast"
+      ],
+      "explain": "Loyalty shone at the end of a sad story."
+    },
+    {
+      "id": "pp-13-22-e3",
+      "type": "fill_gap",
+      "text": "They arose, and went all ___, and took the body of Saul.",
+      "options": [
+        "year",
+        "night",
+        "winter"
+      ],
+      "answer": 1,
+      "explain": "They travelled in the darkness to honour him."
+    },
+    {
+      "id": "pp-13-22-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Beth-shan",
+          "right": "Where the bodies were fastened"
+        },
+        {
+          "left": "Jabesh",
+          "right": "Where they were brought back"
+        },
+        {
+          "left": "Tree",
+          "right": "Where the bones were buried under it"
+        },
+        {
+          "left": "Seven days",
+          "right": "The time the men fasted"
+        }
+      ],
+      "explain": "One good deed Saul did was not forgotten."
+    },
+    {
+      "id": "pp-13-22-e5",
+      "type": "multiple_choice",
+      "prompt": "Where did the Philistines fasten Saul's body?",
+      "options": [
+        "On the wall of Beth-shan",
+        "On a tree in Gilgal",
+        "Beside the Jordan River",
+        "On the gate of Gaza"
+      ],
+      "answer": 0,
+      "explain": "The enemy wanted to shame him."
+    }
+  ],
+  "reflection": "Who once helped you, and how could you honour them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

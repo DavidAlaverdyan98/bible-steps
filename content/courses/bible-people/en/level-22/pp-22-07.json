@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "A sanctuary in exile",
+  "passageLabel": "The Book of Ezekiel, the eleventh chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 11,
+    "verses": "16-23"
+  },
+  "estMinutes": 4,
+  "summary": "God promised that, although he had scattered his people, he would be a little sanctuary to them. He would gather them, give them one heart and a new spirit, and take away the stony heart.",
+  "exercises": [
+    {
+      "id": "pp-22-07-e1",
+      "type": "fill_gap",
+      "text": "I will put a new ___ within you; and I will take the stony heart out.",
+      "options": [
+        "song",
+        "garment",
+        "spirit"
+      ],
+      "answer": 2,
+      "explain": "Change comes from within."
+    },
+    {
+      "id": "pp-22-07-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Scattered",
+          "right": "Among the countries"
+        },
+        {
+          "left": "Gather",
+          "right": "Out of the peoples"
+        },
+        {
+          "left": "One heart",
+          "right": "United devotion"
+        },
+        {
+          "left": "Statutes",
+          "right": "That they may walk in them"
+        }
+      ],
+      "explain": "God's answer to exile goes deeper than return."
+    },
+    {
+      "id": "pp-22-07-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God scatters the people",
+        "He is a sanctuary to them",
+        "He gathers them back",
+        "He gives a new heart"
+      ],
+      "explain": "Restoration is both a home and a heart."
+    },
+    {
+      "id": "pp-22-07-e4",
+      "type": "true_false",
+      "statement": "God promised to be a sanctuary for the scattered.",
+      "answer": true,
+      "explain": "Exile could not separate them from God."
+    },
+    {
+      "id": "pp-22-07-e5",
+      "type": "multiple_choice",
+      "prompt": "What would God give instead of the stony heart?",
+      "options": [
+        "A heart of gold",
+        "An heart of flesh",
+        "A new temple",
+        "A crown"
+      ],
+      "answer": 1,
+      "explain": "A tender heart can respond to God."
+    }
+  ],
+  "reflection": "What has felt like stone in you that you want God to soften?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

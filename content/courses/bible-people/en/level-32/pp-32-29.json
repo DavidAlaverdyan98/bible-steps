@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-29",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 29,
+  "version": 1,
+  "status": "draft",
+  "title": "The Lion and the Lamb",
+  "passageLabel": "The Book of Revelation, the fifth chapter",
+  "passageRef": {
+    "book": "REV",
+    "chapter": 5,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "John wept because no one was worthy to open the sealed book. An elder told him the Lion of Judah had prevailed, and he saw a Lamb as it had been slain, who was worthy.",
+  "exercises": [
+    {
+      "id": "pp-32-29-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did John weep much?",
+      "options": [
+        "He had lost his way",
+        "No one was found worthy to open the book",
+        "The sea had vanished",
+        "His friends had left"
+      ],
+      "answer": 1,
+      "explain": "An elder told him to weep not."
+    },
+    {
+      "id": "pp-32-29-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "No one can open the book",
+        "John weeps",
+        "He is told of the Lion",
+        "He sees the Lamb take the book"
+      ],
+      "explain": "Every creature then praises him."
+    },
+    {
+      "id": "pp-32-29-e3",
+      "type": "fill_gap",
+      "text": "Worthy is the Lamb that was ___ to receive power, and riches, and wisdom.",
+      "options": [
+        "slain",
+        "hidden",
+        "sold"
+      ],
+      "answer": 0,
+      "explain": "His death is the reason for his worth."
+    },
+    {
+      "id": "pp-32-29-e4",
+      "type": "true_false",
+      "statement": "John looked for a lion and saw a lamb.",
+      "answer": true,
+      "explain": "Victory came through sacrifice."
+    },
+    {
+      "id": "pp-32-29-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Seven seals",
+          "right": "Sealed the book"
+        },
+        {
+          "left": "Lion",
+          "right": "Of the tribe of Juda"
+        },
+        {
+          "left": "Root",
+          "right": "Of David"
+        },
+        {
+          "left": "Lamb",
+          "right": "As it had been slain"
+        }
+      ],
+      "explain": "The Lamb's victory fills heaven with song."
+    }
+  ],
+  "reflection": "How does the slain Lamb change your idea of strength?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

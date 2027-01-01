@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Preparing the Passover",
+  "passageLabel": "The Gospel of Luke, the twenty-second chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 22,
+    "verses": "7-13"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus sent Peter and John to prepare the passover. He told them to follow a man carrying a pitcher of water, and they found a large upper room furnished and made ready.",
+  "exercises": [
+    {
+      "id": "pp-32-08-e1",
+      "type": "multiple_choice",
+      "prompt": "How were they to find the house?",
+      "options": [
+        "By following a man with a pitcher of water",
+        "By asking the priests",
+        "By a written map",
+        "By a light in a window"
+      ],
+      "answer": 0,
+      "explain": "Things were just as he said."
+    },
+    {
+      "id": "pp-32-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The day of unleavened bread comes",
+        "Jesus sends Peter and John",
+        "They find the man with water",
+        "They make ready the passover"
+      ],
+      "explain": "John was faithful in ordinary preparations."
+    },
+    {
+      "id": "pp-32-08-e3",
+      "type": "fill_gap",
+      "text": "Go and prepare us the passover, that we may ___.",
+      "options": [
+        "eat",
+        "sleep",
+        "sing"
+      ],
+      "answer": 0,
+      "explain": "They served the others by preparing."
+    },
+    {
+      "id": "pp-32-08-e4",
+      "type": "true_false",
+      "statement": "Jesus trusted John with a practical task.",
+      "answer": true,
+      "explain": "Love serves in small things."
+    },
+    {
+      "id": "pp-32-08-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter and John",
+          "right": "Sent together"
+        },
+        {
+          "left": "Pitcher of water",
+          "right": "The sign to follow"
+        },
+        {
+          "left": "Goodman",
+          "right": "Master of the house"
+        },
+        {
+          "left": "Upper room",
+          "right": "Where the meal was made ready"
+        }
+      ],
+      "explain": "The quiet work mattered."
+    }
+  ],
+  "reflection": "What small preparation can you do to serve others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,59 +6,59 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "In his brother's clothes",
-  "passageLabel": "Jacob deceives his father in Genesis",
+  "title": "A bowl of stew",
+  "passageLabel": "The Book of Genesis, the twenty-fifth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 27,
-    "verses": "1-29"
+    "chapter": 25,
+    "verses": "29-34"
   },
   "estMinutes": 4,
-  "summary": "Jacob comes to his blind father dressed in his brother's clothes. When Isaac asks who he is, Jacob lies, and he even uses God's name to make the lie stronger. He receives a wonderful blessing, but he has had to pretend to be someone else to get it.",
+  "summary": "Esau came from the field faint with hunger and asked for the red stew that Jacob had cooked. Jacob asked for the birthright in return, Esau swore it away, ate and went off, thinking little of it.",
   "exercises": [
     {
       "id": "pp-5-02-e1",
       "type": "true_false",
-      "statement": "Isaac asked how the food had been found so quickly.",
+      "statement": "Esau sold his birthright for bread and a pottage of lentils.",
       "answer": true,
-      "explain": "Jacob answered that the Lord had brought it to him."
+      "explain": "He gave up something lasting for something that satisfied for an hour."
     },
     {
       "id": "pp-5-02-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jacob brings the food",
-        "Isaac touches his son",
-        "He smells the clothes",
-        "He speaks the blessing"
+        "Jacob is cooking stew",
+        "Esau comes in faint and asks for food",
+        "Jacob asks him to sell his birthright",
+        "Esau swears, eats and goes his way"
       ],
-      "explain": "Later in life Jacob himself will be deceived by his sons with a piece of clothing."
+      "explain": "The trade was quick and could not easily be undone."
     },
     {
       "id": "pp-5-02-e3",
       "type": "fill_gap",
-      "text": "May God give you the dew of heaven and plenty of ___ and wine.",
+      "text": "Thus Esau despised his ___.",
       "options": [
-        "silver",
-        "horses",
-        "grain"
+        "brother",
+        "bow",
+        "birthright"
       ],
       "answer": 2,
-      "explain": "The blessing speaks of a land that feeds its people."
+      "explain": "The text ends the scene with this short judgment."
     },
     {
       "id": "pp-5-02-e4",
       "type": "multiple_choice",
-      "prompt": "What made Isaac feel sure at the end?",
+      "prompt": "What did Esau say to excuse the bargain?",
       "options": [
-        "The smell of the clothes",
-        "The sound of the voice",
-        "A sign from heaven",
-        "A word from Rebekah"
+        "I am at the point to die",
+        "I have too many blessings",
+        "My father will not mind",
+        "The stew is a royal dish"
       ],
       "answer": 0,
-      "explain": "The clothes smelled of the field, like Esau."
+      "explain": "Hunger made the present seem larger than the future."
     },
     {
       "id": "pp-5-02-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The voice",
-          "right": "Sounds like Jacob"
+          "left": "Jacob",
+          "right": "Cooked the stew"
         },
         {
-          "left": "The borrowed clothes",
-          "right": "Belong to Esau"
+          "left": "Esau",
+          "right": "Came in faint from the field"
         },
         {
-          "left": "The blessing",
-          "right": "Speaks of rain and harvest"
+          "left": "The birthright",
+          "right": "The rights of the firstborn"
         },
         {
-          "left": "The lie",
-          "right": "Drives Jacob from home"
+          "left": "Edom",
+          "right": "A name linked with the red stew"
         }
       ],
-      "explain": "Jacob got the words he wanted and lost his peace."
+      "explain": "One brother planned and the other acted on impulse."
     }
   ],
-  "reflection": "When do you pretend to be someone else in order to be accepted?",
+  "reflection": "What lasting good could you be tempted to trade for a quick comfort?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

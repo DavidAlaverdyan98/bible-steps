@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "A twelfth apostle",
+  "passageLabel": "The Acts of the Apostles, the first chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 1,
+    "verses": "15-26"
+  },
+  "estMinutes": 4,
+  "summary": "Peter stood up among about an hundred and twenty and said the Scripture must be fulfilled. They prayed, cast lots, and Matthias was numbered with the eleven.",
+  "exercises": [
+    {
+      "id": "pp-31-23-e1",
+      "type": "fill_gap",
+      "text": "And they prayed, and said, Thou, Lord, which knowest the ___ of all men, shew whether of these two thou hast chosen.",
+      "options": [
+        "works only",
+        "hearts",
+        "names only"
+      ],
+      "answer": 1,
+      "explain": "They trusted God's judgement."
+    },
+    {
+      "id": "pp-31-23-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hundred and twenty",
+          "right": "The company"
+        },
+        {
+          "left": "Two candidates",
+          "right": "Joseph and Matthias"
+        },
+        {
+          "left": "Lot",
+          "right": "How it was decided"
+        },
+        {
+          "left": "Witness",
+          "right": "Of the resurrection"
+        }
+      ],
+      "explain": "Leadership began in prayer."
+    },
+    {
+      "id": "pp-31-23-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter stands up",
+        "Two are put forward",
+        "They pray",
+        "The lot falls on Matthias"
+      ],
+      "explain": "Peter grew into his role through humble steps."
+    },
+    {
+      "id": "pp-31-23-e4",
+      "type": "true_false",
+      "statement": "Peter stayed silent and took no part in the waiting church.",
+      "answer": false,
+      "explain": "Peter took a lead in the waiting church. He turned to Scripture for direction."
+    },
+    {
+      "id": "pp-31-23-e5",
+      "type": "multiple_choice",
+      "prompt": "Who was chosen to join the eleven?",
+      "options": [
+        "Timothy",
+        "Barnabas",
+        "Matthias",
+        "Stephen"
+      ],
+      "answer": 2,
+      "explain": "The lot fell upon him."
+    }
+  ],
+  "reflection": "How do you seek God's guidance in decisions?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

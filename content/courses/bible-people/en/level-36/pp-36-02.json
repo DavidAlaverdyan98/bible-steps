@@ -6,40 +6,40 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Stopped by the light",
-  "passageLabel": "Saul on the road to Damascus in the Acts of the Apostles",
+  "title": "Persecutor",
+  "passageLabel": "The Acts of the Apostles, the eighth chapter",
   "passageRef": {
     "book": "ACT",
-    "chapter": 9,
-    "verses": "1-9"
+    "chapter": 8,
+    "verses": "1-3"
   },
   "estMinutes": 4,
-  "summary": "Saul is travelling to Damascus with letters that allow him to arrest the followers of Jesus. Suddenly a light from heaven surrounds him, and he falls to the ground. He hears a voice that knows his name, and after that he can see nothing.",
+  "summary": "Saul consented to Stephen's death, and a great persecution arose against the church. Saul made havock of the church, entering houses and committing men and women to prison.",
   "exercises": [
     {
       "id": "pp-36-02-e1",
       "type": "multiple_choice",
-      "prompt": "What was the first question that Saul heard?",
+      "prompt": "What happened to the believers because of the persecution?",
       "options": [
-        "Where are you going",
-        "Who sent you",
-        "What is your name",
-        "Why do you persecute me"
+        "They built a new temple",
+        "They left for Rome",
+        "They became silent for ever",
+        "They were scattered abroad"
       ],
       "answer": 3,
-      "explain": "Whoever hurts the friends of Jesus hurts Jesus himself."
+      "explain": "The apostles remained in Jerusalem."
     },
     {
       "id": "pp-36-02-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Saul asks the high priest for letters",
-        "Light shines around him",
-        "He asks: who are you, Lord",
-        "He is led into the city"
+        "Stephen is stoned",
+        "A great persecution begins",
+        "The church is scattered",
+        "Saul seizes believers in homes"
       ],
-      "explain": "Jesus did not crush his enemy, he stopped him and called him."
+      "explain": "What seemed defeat became the spread of the gospel."
     },
     {
       "id": "pp-36-02-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The letters",
-          "right": "Give him power to arrest people"
+          "left": "Consenting",
+          "right": "Saul at Stephen's death"
         },
         {
-          "left": "The light",
-          "right": "Is stronger than his plans"
+          "left": "Judaea and Samaria",
+          "right": "Where believers fled"
         },
         {
-          "left": "The blindness",
-          "right": "Makes him helpless"
+          "left": "Devout men",
+          "right": "Buried Stephen"
         },
         {
-          "left": "Damascus",
-          "right": "Where he is led by the hand"
+          "left": "Prison",
+          "right": "Where Saul sent them"
         }
       ],
-      "explain": "Saul had thought that he saw clearly, and now he began to see truly."
+      "explain": "Even this scattering spread the word."
     },
     {
       "id": "pp-36-02-e4",
       "type": "true_false",
-      "statement": "Saul's companions heard the voice but saw nobody.",
-      "answer": true,
-      "explain": "They stood there speechless and then led him by the hand."
+      "statement": "Saul did all he could to protect the church.",
+      "answer": false,
+      "explain": "Saul tried to destroy the church. He went into homes to arrest believers."
     },
     {
       "id": "pp-36-02-e5",
       "type": "fill_gap",
-      "text": "For three days Saul could not see, and he neither ate nor ___.",
+      "text": "As for Saul, he made ___ of the church, entering into every house.",
       "options": [
-        "prayed",
-        "drank",
-        "walked"
+        "music",
+        "havock",
+        "gifts"
       ],
       "answer": 1,
-      "explain": "The strong man needed someone to lead him."
+      "explain": "His zeal was fierce and mistaken."
     }
   ],
-  "reflection": "Where has God stopped you on a wrong road?",
+  "reflection": "Have you seen good come out of something painful?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

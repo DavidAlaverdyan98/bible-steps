@@ -1,4 +1,6 @@
-import { SyncReplySchema } from './backend';
+import { fakeResult } from '@/state/testing';
+
+import { SyncReplySchema, toPayload } from './backend';
 import { fakeSyncServer } from './testing';
 import { summary } from './testingChallenges';
 
@@ -7,7 +9,11 @@ import { summary } from './testingChallenges';
 
 async function validReply() {
   const fake = fakeSyncServer();
-  const reply = await fake.backend.sync({ timeZone: 'Asia/Yerevan', appVersion: '1.0.0', results: [] });
+  const reply = await fake.backend.sync({
+    timeZone: 'Asia/Yerevan',
+    appVersion: '1.0.0',
+    results: [],
+  });
   if (!reply.ok) throw new Error('the fake server failed');
   // Back to plain JSON, as it comes from the network.
   return JSON.parse(JSON.stringify(reply.value)) as { state: Record<string, unknown> };
@@ -43,5 +49,30 @@ describe('SyncReplySchema', () => {
 
     expect(parsed.success).toBe(true);
     expect(parsed.data?.state.challenges).toBeUndefined();
+  });
+});
+
+describe('toPayload', () => {
+  it("D101: the phone's own notes (sync state, flags, owner, held) never reach the server", () => {
+    const payload = toPayload(
+      fakeResult({
+        sync: 'pending',
+        flags: ['late'],
+        owner: 'user-1',
+        held: { appVersion: '1.0.0', lastTry: '2027-01-11T10:00:00.000Z', tries: 1 },
+      }),
+    );
+    for (const key of ['sync', 'flags', 'owner', 'held']) expect(payload).not.toHaveProperty(key);
+  });
+
+  it('D101: a reply from an older server, without unreadable or deferred, still reads', async () => {
+    const {
+      unreadable: _u,
+      deferred: _d,
+      ...older
+    } = (await validReply()) as Record<string, unknown>;
+    const parsed = SyncReplySchema.safeParse(older);
+    expect(parsed.success).toBe(true);
+    expect(parsed.data?.unreadable).toBeUndefined();
   });
 });

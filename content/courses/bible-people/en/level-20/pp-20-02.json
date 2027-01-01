@@ -6,40 +6,40 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Like trees in the wind",
-  "passageLabel": "Isaiah meets King Ahaz in the book of Isaiah",
+  "title": "Swords into ploughs",
+  "passageLabel": "The Book of Isaiah, the second chapter",
   "passageRef": {
     "book": "ISA",
-    "chapter": 7,
-    "verses": "1-14"
+    "chapter": 2,
+    "verses": "1-5"
   },
   "estMinutes": 4,
-  "summary": "Two enemy kings march against Jerusalem, and the hearts of the king and his people shake like trees in the wind. God sends Isaiah and his little son to meet King Ahaz by the water channel. The prophet says: keep calm, do not be afraid, and stand firm in faith.",
+  "summary": "Isaiah saw a day when all nations would go up to the mountain of the Lord to learn his ways. They would beat their swords into ploughshares and learn war no more.",
   "exercises": [
     {
       "id": "pp-20-02-e1",
       "type": "fill_gap",
-      "text": "If you do not stand firm in your ___, you will not stand at all.",
+      "text": "Nation shall not lift up sword against nation, neither shall they learn ___ any more.",
       "options": [
-        "faith",
-        "house",
-        "army"
+        "war",
+        "song",
+        "work"
       ],
       "answer": 0,
-      "explain": "The king needed trust more than soldiers."
+      "explain": "This is a picture of lasting peace."
     },
     {
       "id": "pp-20-02-e2",
       "type": "multiple_choice",
-      "prompt": "To what does God compare the two angry kings?",
+      "prompt": "What would swords be turned into?",
       "options": [
-        "Two lions",
-        "Two mountains",
-        "Two strong towers",
-        "Two smoking stumps of firewood"
+        "Crowns",
+        "Shields",
+        "Idols",
+        "Ploughshares"
       ],
       "answer": 3,
-      "explain": "They looked dangerous, but their fire was almost out."
+      "explain": "Tools of war become tools for food."
     },
     {
       "id": "pp-20-02-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "King Ahaz",
-          "right": "Is afraid and hides it"
+          "left": "Mountain of the Lord",
+          "right": "Exalted above the hills"
         },
         {
-          "left": "Isaiah",
-          "right": "Brings calm and courage"
+          "left": "Zion",
+          "right": "From where the law goes out"
         },
         {
-          "left": "The water channel",
-          "right": "Where they meet"
+          "left": "Spears",
+          "right": "Made into pruninghooks"
         },
         {
-          "left": "The promised child",
-          "right": "Will be named Immanuel"
+          "left": "Light",
+          "right": "House of Jacob should walk in it"
         }
       ],
-      "explain": "Matthew later saw this promise fulfilled in Jesus."
+      "explain": "God's future is a peaceful one."
     },
     {
       "id": "pp-20-02-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "News of the attack reaches the king",
-        "God sends Isaiah to him",
-        "God offers a sign",
-        "The promise of a child is given"
+        "Nations flow to the mountain",
+        "God teaches them his ways",
+        "He judges among the nations",
+        "They beat swords into ploughshares"
       ],
-      "explain": "When everything shakes, God looks for people who trust him."
+      "explain": "Peace follows God's judgment and teaching."
     },
     {
       "id": "pp-20-02-e5",
       "type": "true_false",
-      "statement": "Isaiah took his son along when he went to the king.",
+      "statement": "Many peoples would ask to walk in God's paths.",
       "answer": true,
-      "explain": "Even the boy's name carried a message: a remnant will return."
+      "explain": "God's teaching draws the nations."
     }
   ],
-  "reflection": "What makes your heart shake like a tree in the wind?",
+  "reflection": "What weapon in your words could become a tool?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

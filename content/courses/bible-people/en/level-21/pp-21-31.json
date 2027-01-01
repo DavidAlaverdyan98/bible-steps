@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-31",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 31,
+  "version": 1,
+  "status": "draft",
+  "title": "A secret question",
+  "passageLabel": "The Book of Jeremiah, the thirty-eighth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 38,
+    "verses": "14-28"
+  },
+  "estMinutes": 4,
+  "summary": "Zedekiah asked Jeremiah in secret what would happen. Jeremiah urged him to surrender to the Babylonians and live, but the king was afraid of what others would do.",
+  "exercises": [
+    {
+      "id": "pp-21-31-e1",
+      "type": "true_false",
+      "statement": "Zedekiah swore that Jeremiah would surely die that day.",
+      "answer": false,
+      "explain": "Zedekiah swore not to put Jeremiah to death. He gave his promise in secret."
+    },
+    {
+      "id": "pp-21-31-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Third entry",
+          "right": "Where they met"
+        },
+        {
+          "left": "Go forth",
+          "right": "City would not be burned"
+        },
+        {
+          "left": "Refuse",
+          "right": "The city would be burned"
+        },
+        {
+          "left": "Afraid",
+          "right": "Why the king hesitated"
+        }
+      ],
+      "explain": "Fear can keep us from obeying."
+    },
+    {
+      "id": "pp-21-31-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king sends for Jeremiah",
+        "Jeremiah asks for safety",
+        "He tells the king to surrender",
+        "The king is afraid of the Jews"
+      ],
+      "explain": "The king heard the truth but did not act."
+    },
+    {
+      "id": "pp-21-31-e4",
+      "type": "fill_gap",
+      "text": "Obey, I beseech thee, the voice of the Lord, which I speak unto thee: so it shall be well unto thee, and thy soul shall ___.",
+      "options": [
+        "sleep",
+        "wander",
+        "live"
+      ],
+      "answer": 2,
+      "explain": "Obedience was the way to safety."
+    },
+    {
+      "id": "pp-21-31-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Zedekiah fear if he went out to the Babylonians?",
+      "options": [
+        "He would lose his crown to Egypt",
+        "The sea would rise",
+        "Baruch would blame him",
+        "The Jews who had gone over would mock him"
+      ],
+      "answer": 3,
+      "explain": "Fear of people held him back."
+    }
+  ],
+  "reflection": "What fear keeps you from doing what you know is right?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

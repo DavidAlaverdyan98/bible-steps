@@ -6,86 +6,86 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Wheels, wings and a rainbow",
-  "passageLabel": "Ezekiel's first vision in the book of Ezekiel",
+  "title": "A vision by the river",
+  "passageLabel": "The Book of Ezekiel, the first chapter",
   "passageRef": {
     "book": "EZK",
     "chapter": 1,
     "verses": "1-28"
   },
   "estMinutes": 4,
-  "summary": "Ezekiel is a priest, but he lives far from the temple among the exiles by a river in Babylon. There the heavens open, and he sees a storm, living beings with four faces, and wheels full of eyes. Above it all is a throne with a brightness like a rainbow.",
+  "summary": "Ezekiel was a priest among the captives by the river Chebar when the heavens opened. He saw four living creatures, wheels, and above them the likeness of the glory of the Lord, and he fell on his face.",
   "exercises": [
     {
       "id": "pp-22-01-e1",
       "type": "fill_gap",
-      "text": "The hand of the ___ was upon Ezekiel there.",
+      "text": "This was the appearance of the likeness of the glory of the ___.",
       "options": [
-        "river",
+        "temple",
         "Lord",
         "king"
       ],
       "answer": 1,
-      "explain": "In a strange land God touched him and gave him a task."
+      "explain": "Ezekiel fell on his face when he saw it."
     },
     {
       "id": "pp-22-01-e2",
       "type": "match_pairs",
-      "prompt": "Match what Ezekiel saw.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The storm",
-          "right": "Comes from the north"
+          "left": "Creatures",
+          "right": "Each had four faces and four wings"
         },
         {
-          "left": "The living beings",
-          "right": "Have four faces"
+          "left": "Wheels",
+          "right": "Moved with the living creatures"
         },
         {
-          "left": "The wheels",
-          "right": "Move in every direction"
+          "left": "Above",
+          "right": "A throne and one like a man"
         },
         {
-          "left": "The rainbow",
-          "right": "Surrounds the throne"
+          "left": "Rainbow",
+          "right": "The brightness round about"
         }
       ],
-      "explain": "Throne and wheels tell us that God rules and that he can go anywhere."
+      "explain": "The vision showed that God is great and alive."
     },
     {
       "id": "pp-22-01-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The heavens open",
-        "A great storm comes near",
-        "He sees a throne above",
-        "He hears a voice speaking"
+        "The heavens are opened",
+        "Ezekiel sees the living creatures",
+        "He sees the throne and the glory",
+        "He falls on his face"
       ],
-      "explain": "The people thought that God was far away, but he had come to them."
+      "explain": "Awe comes before the mission."
     },
     {
       "id": "pp-22-01-e4",
       "type": "multiple_choice",
-      "prompt": "What was new about the place where Ezekiel saw God's glory?",
+      "prompt": "By which river was Ezekiel when the heavens opened?",
       "options": [
-        "It was on a ship",
-        "It was in the king's palace",
-        "It was in a foreign land and not in the temple",
-        "It was in his childhood home"
+        "Jordan",
+        "Euphrates",
+        "Chebar",
+        "Nile"
       ],
       "answer": 2,
-      "explain": "God had not stayed behind in Jerusalem."
+      "explain": "The captives were settled there."
     },
     {
       "id": "pp-22-01-e5",
       "type": "true_false",
-      "statement": "Ezekiel stayed standing and looked on calmly.",
+      "statement": "Ezekiel saw visions of God while he sat on a throne in Jerusalem.",
       "answer": false,
-      "explain": "He fell on his face before the glory of the Lord."
+      "explain": "Ezekiel saw visions of God while living among the captives. God was not only in Jerusalem."
     }
   ],
-  "reflection": "In which unexpected place have you felt that God is near?",
+  "reflection": "Where have you assumed God could not meet you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

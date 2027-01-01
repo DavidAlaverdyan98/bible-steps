@@ -6,34 +6,34 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Too fast and too soon",
-  "passageLabel": "Moses flees from Egypt in Exodus",
+  "title": "The basket on the river",
+  "passageLabel": "The Book of Exodus, the second chapter",
   "passageRef": {
     "book": "EXO",
     "chapter": 2,
-    "verses": "11-25"
+    "verses": "1-10"
   },
   "estMinutes": 4,
-  "summary": "Grown up in the palace, Moses goes out to his own people and sees an Egyptian beating a Hebrew. He kills the man in secret, and the next day he learns that others know. He runs to Midian, where he sits down by a well with nothing left.",
+  "summary": "A Levite woman hid her son for three months and then laid him in a basket among the reeds. Pharaoh's daughter found him, had compassion, and his own mother was paid to nurse him.",
   "exercises": [
     {
       "id": "pp-7-02-e1",
       "type": "true_false",
-      "statement": "A Hebrew asked Moses who had made him a judge over them.",
-      "answer": true,
-      "explain": "Moses wanted to help, but his own people did not accept him."
+      "statement": "A stranger nursed the baby, and his own mother never saw him again.",
+      "answer": false,
+      "explain": "The baby's own mother was paid to nurse him. His sister's quick words brought him back to his mother's arms."
     },
     {
       "id": "pp-7-02-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Moses sees the hard work of his people",
-        "He kills an Egyptian",
-        "He flees to Midian",
-        "He gets married there"
+        "The mother hides the child",
+        "She places him in a basket by the river",
+        "Pharaoh's daughter finds him weeping",
+        "His own mother nurses him"
       ],
-      "explain": "God would use Moses, but first came many quiet years with sheep."
+      "explain": "God saved the future deliverer through small faithful acts."
     },
     {
       "id": "pp-7-02-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The palace",
-          "right": "Moses' first home"
+          "left": "The mother",
+          "right": "Hid him three months"
         },
         {
-          "left": "The secret killing",
-          "right": "Anger without God's guidance"
+          "left": "The sister",
+          "right": "Watched from a distance"
         },
         {
-          "left": "Midian",
-          "right": "Years of waiting"
+          "left": "Pharaoh's daughter",
+          "right": "Had compassion on him"
         },
         {
-          "left": "The groaning slaves",
-          "right": "Are heard by God"
+          "left": "The basket",
+          "right": "Made of bulrushes and sealed with pitch"
         }
       ],
-      "explain": "Moses saw the injustice rightly but tried to answer it in the wrong way."
+      "explain": "Love, courage and wisdom worked together under God's care."
     },
     {
       "id": "pp-7-02-e4",
       "type": "multiple_choice",
-      "prompt": "What did Moses call his first son, and why?",
+      "prompt": "Who found the basket among the reeds?",
       "options": [
-        "Aaron, after his brother",
-        "Joshua, because he had won",
-        "Reuben, after a shepherd",
-        "Gershom, because he was a stranger in the land"
+        "An officer of the army",
+        "A shepherd of the desert",
+        "A woman drawing water at a well",
+        "The daughter of Pharaoh"
       ],
       "answer": 3,
-      "explain": "The name shows how homeless he felt."
+      "explain": "The very house that had ordered the deaths saved this child."
     },
     {
       "id": "pp-7-02-e5",
       "type": "fill_gap",
-      "text": "God heard the groaning of the people and ___ his covenant.",
+      "text": "And she called his name ___: and she said, because I drew him out of the water.",
       "options": [
-        "remembered",
-        "changed",
-        "ended"
+        "Moses",
+        "Aaron",
+        "Joseph"
       ],
       "answer": 0,
-      "explain": "While Moses was far away, God had not forgotten the slaves."
+      "explain": "The name kept the memory of his rescue."
     }
   ],
-  "reflection": "When have good intentions made you act too quickly?",
+  "reflection": "Whose quiet courage has helped to preserve your life or faith?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

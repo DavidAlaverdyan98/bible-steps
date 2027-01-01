@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-30",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 30,
+  "version": 1,
+  "status": "draft",
+  "title": "King in Hebron",
+  "passageLabel": "The Second Book of Samuel, the second chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 2,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "David asked the Lord where to go and was told Hebron. The men of Judah anointed him there, and he blessed the men of Jabesh who had buried Saul.",
+  "exercises": [
+    {
+      "id": "pp-15-30-e1",
+      "type": "multiple_choice",
+      "prompt": "To which city did the Lord send David?",
+      "options": [
+        "Jerusalem",
+        "Bethlehem",
+        "Shiloh",
+        "Hebron"
+      ],
+      "answer": 3,
+      "explain": "It was the city where he first reigned."
+    },
+    {
+      "id": "pp-15-30-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David asks the Lord where to go",
+        "He goes up to Hebron with his family",
+        "Judah anoints him king",
+        "He blesses the men of Jabesh"
+      ],
+      "explain": "Patience prepared him for a wider rule."
+    },
+    {
+      "id": "pp-15-30-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hebron",
+          "right": "Where David first reigned"
+        },
+        {
+          "left": "Judah",
+          "right": "The tribe that anointed him"
+        },
+        {
+          "left": "Jabesh",
+          "right": "David thanked its men for burying Saul"
+        },
+        {
+          "left": "Abner",
+          "right": "Made Saul's son king over the rest"
+        }
+      ],
+      "explain": "God's promise came in stages."
+    },
+    {
+      "id": "pp-15-30-e4",
+      "type": "true_false",
+      "statement": "David went up to Judah without asking the Lord anything.",
+      "answer": false,
+      "explain": "David inquired of the Lord before going up to Judah. He did not rush to take the throne."
+    },
+    {
+      "id": "pp-15-30-e5",
+      "type": "fill_gap",
+      "text": "And the men of Judah came, and there they anointed David ___ over the house of Judah.",
+      "options": [
+        "priest",
+        "judge",
+        "king"
+      ],
+      "answer": 2,
+      "explain": "His first crown was over one tribe."
+    }
+  ],
+  "reflection": "What promise are you receiving only a step at a time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Naboth's vineyard",
+  "passageLabel": "The First Book of the Kings, the twenty-first chapter",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 21,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "Naboth refused to give up the inheritance of his fathers. Jezebel arranged false witnesses so that Naboth was stoned, and Ahab went down to take the vineyard.",
+  "exercises": [
+    {
+      "id": "pp-17-11-e1",
+      "type": "fill_gap",
+      "text": "The Lord forbid it me, that I should give the inheritance of my ___ unto thee.",
+      "options": [
+        "fathers",
+        "children",
+        "servants"
+      ],
+      "answer": 0,
+      "explain": "Naboth held to what God had given his family."
+    },
+    {
+      "id": "pp-17-11-e2",
+      "type": "true_false",
+      "statement": "Naboth would not give Ahab the inheritance of his fathers.",
+      "answer": true,
+      "explain": "The land was a family trust."
+    },
+    {
+      "id": "pp-17-11-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Ahab want the vineyard for?",
+      "options": [
+        "A temple",
+        "A market",
+        "A fortress",
+        "A garden of herbs"
+      ],
+      "answer": 3,
+      "explain": "He wanted it because it was near his house."
+    },
+    {
+      "id": "pp-17-11-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Naboth",
+          "right": "Owner of the vineyard"
+        },
+        {
+          "left": "Ahab",
+          "right": "Sulked when refused"
+        },
+        {
+          "left": "Jezebel",
+          "right": "Wrote letters in the king's name"
+        },
+        {
+          "left": "Elders",
+          "right": "Did as the letters said"
+        }
+      ],
+      "explain": "Power and silence let injustice happen."
+    },
+    {
+      "id": "pp-17-11-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ahab asks for the vineyard",
+        "Naboth refuses",
+        "Jezebel writes false letters",
+        "Naboth is killed and Ahab takes the land"
+      ],
+      "explain": "The story shows how greed can destroy."
+    }
+  ],
+  "reflection": "Where might you need to speak up against what is unjust?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

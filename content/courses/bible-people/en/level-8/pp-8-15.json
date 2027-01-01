@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "The walls fall down",
+  "passageLabel": "The Book of Joshua, the sixth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 6,
+    "verses": "12-27"
+  },
+  "estMinutes": 4,
+  "summary": "On the seventh day the people marched round the city seven times and shouted, and the wall fell down flat. Rahab and her family were brought out alive, as the spies had promised.",
+  "exercises": [
+    {
+      "id": "pp-8-15-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Joshua say as the trumpets sounded on the seventh day?",
+      "options": [
+        "Send gifts to the king of Jericho",
+        "Go back to Gilgal and rest",
+        "Climb up the walls with ladders",
+        "Shout; for the Lord hath given you the city"
+      ],
+      "answer": 3,
+      "explain": "The shout came before the walls fell."
+    },
+    {
+      "id": "pp-8-15-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people rise early",
+        "They march round seven times",
+        "They shout and the wall falls",
+        "Rahab and her family are brought out"
+      ],
+      "explain": "Hebrews says that the walls fell by faith."
+    },
+    {
+      "id": "pp-8-15-e3",
+      "type": "fill_gap",
+      "text": "The people shouted with a great shout, and the wall fell down ___.",
+      "options": [
+        "slowly",
+        "sideways",
+        "flat"
+      ],
+      "answer": 2,
+      "explain": "God did what he had promised."
+    },
+    {
+      "id": "pp-8-15-e4",
+      "type": "true_false",
+      "statement": "On the seventh day the city was circled only once.",
+      "answer": false,
+      "explain": "On the seventh day the city was circled seven times. Then Joshua told the people to shout."
+    },
+    {
+      "id": "pp-8-15-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Seventh day",
+          "right": "Circled seven times"
+        },
+        {
+          "left": "Great shout",
+          "right": "The wall fell down"
+        },
+        {
+          "left": "Rahab",
+          "right": "Saved alive with her household"
+        },
+        {
+          "left": "Fame of Joshua",
+          "right": "Noised throughout the country"
+        }
+      ],
+      "explain": "Faith and obedience preceded the victory."
+    }
+  ],
+  "reflection": "What wall in your life do you need to bring to God in trust?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

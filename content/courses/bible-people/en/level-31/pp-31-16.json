@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "Put away the sword",
+  "passageLabel": "The Gospel of John, the eighteenth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 18,
+    "verses": "10-11"
+  },
+  "estMinutes": 4,
+  "summary": "Simon Peter drew a sword and cut off the right ear of Malchus, the high priest's servant. Jesus told him to put it up into the sheath, for he would drink the cup the Father gave him.",
+  "exercises": [
+    {
+      "id": "pp-31-16-e1",
+      "type": "fill_gap",
+      "text": "The cup which my Father hath given me, shall I not ___ it?",
+      "options": [
+        "refuse",
+        "drink",
+        "break"
+      ],
+      "answer": 1,
+      "explain": "Jesus went willingly to suffer."
+    },
+    {
+      "id": "pp-31-16-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sword",
+          "right": "Peter's weapon"
+        },
+        {
+          "left": "Malchus",
+          "right": "High priest's servant"
+        },
+        {
+          "left": "Sheath",
+          "right": "Where it should go"
+        },
+        {
+          "left": "Cup",
+          "right": "The suffering given by the Father"
+        }
+      ],
+      "explain": "Zeal without understanding can harm."
+    },
+    {
+      "id": "pp-31-16-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The soldiers come",
+        "Peter draws a sword",
+        "He strikes Malchus",
+        "Jesus tells him to put it away"
+      ],
+      "explain": "God's way was not the way of the sword."
+    },
+    {
+      "id": "pp-31-16-e4",
+      "type": "multiple_choice",
+      "prompt": "What was the name of the servant whose ear was cut?",
+      "options": [
+        "Malchus",
+        "Cleophas",
+        "Zacchaeus",
+        "Barnabas"
+      ],
+      "answer": 0,
+      "explain": "John records his name."
+    },
+    {
+      "id": "pp-31-16-e5",
+      "type": "true_false",
+      "statement": "Jesus refused to be defended with a sword.",
+      "answer": true,
+      "explain": "He accepted the Father's will."
+    }
+  ],
+  "reflection": "Where might your zeal need to yield to God's way?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

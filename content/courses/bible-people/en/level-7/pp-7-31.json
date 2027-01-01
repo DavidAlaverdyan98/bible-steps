@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-31",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 31,
+  "version": 1,
+  "status": "draft",
+  "title": "Jethro's good advice",
+  "passageLabel": "The Book of Exodus, the eighteenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 18,
+    "verses": "13-27"
+  },
+  "estMinutes": 4,
+  "summary": "Jethro saw Moses judging the people from morning until evening and said that it was not good. He advised choosing able, God-fearing men to share the load, and Moses listened.",
+  "exercises": [
+    {
+      "id": "pp-7-31-e1",
+      "type": "multiple_choice",
+      "prompt": "What kind of men did Jethro advise Moses to choose?",
+      "options": [
+        "The youngest and strongest soldiers",
+        "Men who came from Egypt with gold",
+        "Able men who feared God and hated covetousness",
+        "The richest men of each tribe"
+      ],
+      "answer": 2,
+      "explain": "Character mattered more than wealth or strength."
+    },
+    {
+      "id": "pp-7-31-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Great matters",
+          "right": "Were to be brought to Moses"
+        },
+        {
+          "left": "Small matters",
+          "right": "Were judged by the chosen men"
+        },
+        {
+          "left": "Jethro",
+          "right": "Priest of Midian and father in law"
+        },
+        {
+          "left": "Rulers",
+          "right": "Over thousands, hundreds, fifties and tens"
+        }
+      ],
+      "explain": "Sharing the work served both Moses and the people."
+    },
+    {
+      "id": "pp-7-31-e3",
+      "type": "fill_gap",
+      "text": "Thou wilt surely wear ___, both thou, and this people that is with thee.",
+      "options": [
+        "armour",
+        "gold",
+        "away"
+      ],
+      "answer": 2,
+      "explain": "Jethro saw that one man could not carry everything."
+    },
+    {
+      "id": "pp-7-31-e4",
+      "type": "true_false",
+      "statement": "Moses refused the advice of his father in law and kept judging alone.",
+      "answer": false,
+      "explain": "Moses listened to the advice of his father in law. A great leader can still learn from others."
+    },
+    {
+      "id": "pp-7-31-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses sits to judge from morning to evening",
+        "Jethro sees it and speaks",
+        "Able men are chosen",
+        "The hard cases are still brought to Moses"
+      ],
+      "explain": "Wise help came through an honest family member."
+    }
+  ],
+  "reflection": "What burden could you share instead of carrying it alone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

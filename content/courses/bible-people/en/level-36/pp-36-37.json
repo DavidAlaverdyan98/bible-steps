@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-37",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 37,
+  "version": 1,
+  "status": "draft",
+  "title": "Before Felix",
+  "passageLabel": "The Acts of the Apostles, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 24,
+    "verses": "10-27"
+  },
+  "estMinutes": 4,
+  "summary": "Paul told the governor Felix that he served God and hoped for a resurrection. When Paul spoke of righteousness, temperance and judgment to come, Felix trembled and put him off for a better time.",
+  "exercises": [
+    {
+      "id": "pp-36-37-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Paul say he always tried to keep?",
+      "options": [
+        "A hidden treasure",
+        "A seat at court",
+        "A large house",
+        "A conscience void of offence"
+      ],
+      "answer": 3,
+      "explain": "He wanted it toward God and toward men."
+    },
+    {
+      "id": "pp-36-37-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Drusilla",
+          "right": "Wife of Felix"
+        },
+        {
+          "left": "Money",
+          "right": "What Felix hoped to receive"
+        },
+        {
+          "left": "Two years",
+          "right": "Time Paul was kept"
+        },
+        {
+          "left": "Porcius Festus",
+          "right": "Came after Felix"
+        }
+      ],
+      "explain": "The truth reached a ruler, yet he put it off."
+    },
+    {
+      "id": "pp-36-37-e3",
+      "type": "true_false",
+      "statement": "Felix at once set Paul free after hearing him.",
+      "answer": false,
+      "explain": "He put the matter off, and after two years he left Paul bound."
+    },
+    {
+      "id": "pp-36-37-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul answers the charges",
+        "Felix delays the case",
+        "Paul speaks of judgment to come",
+        "Felix is replaced by Festus"
+      ],
+      "explain": "Paul stayed faithful through long waiting."
+    },
+    {
+      "id": "pp-36-37-e5",
+      "type": "fill_gap",
+      "text": "Go thy way for this time; when I have a convenient ___, I will call for thee.",
+      "options": [
+        "servant",
+        "season",
+        "payment"
+      ],
+      "answer": 1,
+      "explain": "Delay can keep a person from deciding."
+    }
+  ],
+  "reflection": "Is there something God is asking of you that you keep putting off?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

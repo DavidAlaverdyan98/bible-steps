@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Walk in love",
+  "passageLabel": "The Second Letter of John, the first chapter",
+  "passageRef": {
+    "book": "2JN",
+    "chapter": 1,
+    "verses": "4-6"
+  },
+  "estMinutes": 4,
+  "summary": "John rejoiced to find children walking in truth. He asked that they love one another, not as a new commandment, and said love is walking after God's commandments.",
+  "exercises": [
+    {
+      "id": "pp-32-24-e1",
+      "type": "true_false",
+      "statement": "John said love means walking after God's commandments.",
+      "answer": true,
+      "explain": "Love and obedience belong together."
+    },
+    {
+      "id": "pp-32-24-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John rejoices in them",
+        "He beseeches them to love",
+        "He defines love as walking in God's ways",
+        "He says they should walk in it"
+      ],
+      "explain": "Love is lived step by step."
+    },
+    {
+      "id": "pp-32-24-e3",
+      "type": "fill_gap",
+      "text": "And this is love, that we walk after his ___.",
+      "options": [
+        "riches",
+        "feasts",
+        "commandments"
+      ],
+      "answer": 2,
+      "explain": "Love takes a path."
+    },
+    {
+      "id": "pp-32-24-e4",
+      "type": "multiple_choice",
+      "prompt": "What did John rejoice to find?",
+      "options": [
+        "Children walking in truth",
+        "A great treasure",
+        "A king's favour",
+        "A new temple"
+      ],
+      "answer": 0,
+      "explain": "Truth brought him joy."
+    },
+    {
+      "id": "pp-32-24-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Lady",
+          "right": "To whom he wrote"
+        },
+        {
+          "left": "Truth",
+          "right": "How the children walked"
+        },
+        {
+          "left": "Commandment",
+          "right": "Love one another"
+        },
+        {
+          "left": "Beginning",
+          "right": "Heard from the start"
+        }
+      ],
+      "explain": "Old words can still guide us."
+    }
+  ],
+  "reflection": "What is one way to walk in love today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

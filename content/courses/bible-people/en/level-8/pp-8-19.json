@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "The Gibeonites",
+  "passageLabel": "The Book of Joshua, the ninth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 9,
+    "verses": "3-27"
+  },
+  "estMinutes": 4,
+  "summary": "The Gibeonites came with old sacks and mouldy bread, saying they were from a far country. The leaders did not ask the Lord and made peace, and when the truth came out they still kept their oath.",
+  "exercises": [
+    {
+      "id": "pp-8-19-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the Gibeonites use to look like travellers from far away?",
+      "options": [
+        "A flag with the sign of Egypt",
+        "Old sacks, old shoes and mouldy bread",
+        "New armour and fine horses",
+        "Gold crowns and silk robes"
+      ],
+      "answer": 1,
+      "explain": "The clever disguise deceived them."
+    },
+    {
+      "id": "pp-8-19-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gibeonites",
+          "right": "Pretended to come from far away"
+        },
+        {
+          "left": "Princes",
+          "right": "Swore an oath to spare them"
+        },
+        {
+          "left": "Three days later",
+          "right": "The truth was discovered"
+        },
+        {
+          "left": "Wood and water",
+          "right": "The work they were given"
+        }
+      ],
+      "explain": "Joshua kept a promise even when it had been won by a trick."
+    },
+    {
+      "id": "pp-8-19-e3",
+      "type": "fill_gap",
+      "text": "The men took of their victuals, and asked not counsel at the mouth of the ___.",
+      "options": [
+        "Lord",
+        "priest only",
+        "king"
+      ],
+      "answer": 0,
+      "explain": "This short line explains the error."
+    },
+    {
+      "id": "pp-8-19-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gibeon hears what Joshua has done",
+        "The people come in disguise",
+        "Israel makes peace with them",
+        "Joshua learns they are neighbours and keeps the oath"
+      ],
+      "explain": "Honour means keeping one's word."
+    },
+    {
+      "id": "pp-8-19-e5",
+      "type": "true_false",
+      "statement": "The leaders did not ask counsel of the Lord before making the treaty.",
+      "answer": true,
+      "explain": "Their mistake came from trusting what they saw."
+    }
+  ],
+  "reflection": "When have you decided too quickly without asking God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

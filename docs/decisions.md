@@ -83,19 +83,28 @@ earliest due date. If the goal is already met, a Practice session has 6 items.
 Allowed from the lesson path. A repeat adds minutes to today's total (it is real study) but adds no
 challenge points (R39) and changes no unlocks. It still has to pass the R30 checks to count.
 
-**D10 — The R30 checks, exactly** · `DEFAULT` (duration changed Dec 25, 2026, David: 15 s → 5 s, D93)
+**D10 — The R30 checks, exactly** · `DEFAULT` (duration changed Dec 25, 2026, David: 15 s → 5 s, D93; clock rule `CONFIRMED` Dec 31, 2026, David)
 - *Unlocked:* the lesson's position is at or before the user's current position in that course (D16).
 - *Duration:* `finished_at − started_at ≥ 5 s × exerciseCount`, where exerciseCount is the number of
   distinct exercises in the lesson (repeats at the end don't count).
 - *Rate:* at most 10 accepted lesson results with `finished_at` in the 60 minutes before this one.
 - *Practice:* at least 5 s per item, at most 10 accepted Practice sessions per hour, and at most 30
   items (D8); a bigger session is `progress_only` with the flag `too_long`.
-- *Clock sanity:* `finished_at` more than 5 minutes in the future (server time) → rejected and flagged.
+- *Clock:* a wrong phone clock never loses a result (changed Dec 31, 2026, David; audit issue 8).
+  A `finished_at` after the server's time (a phone set fast) is moved back to the server's time,
+  and `started_at` moves by the same amount, so the session keeps its length and the duration
+  check still applies. The result is then judged normally and stored with these times, so a resend
+  returns the same verdict and counts once (D13). More than 5 minutes ahead adds the review flag
+  `future_clock` (R33), which never blocks. A slow clock can't be told from a session done
+  offline: its times stay as sent (R31's 48 hours apply). The phone never deletes a result because
+  of its time: a server older than this change that still rejects one with only `future_clock` or
+  `invalid_time` gets it held like an unreadable one (D101), never dropped
+  (`refusedForTimeOnly` in `src/domain/syncOrder.ts`).
 All thresholds live in `src/domain/config.ts`.
 
 **D11 — What "not accepted" means (R30 versus R33)** · `DEFAULT`
 R30 says "accepts only if", R33 says "flag, don't block". Reading:
-- Lesson **not unlocked**, or clock in the future → `rejected`: nothing is saved except the flagged
+- Lesson **not unlocked** (or unknown, D46) → `rejected`: nothing is saved except the flagged
   row; the phone rolls back its preview.
 - Duration or rate check fails, or a Practice session is over 30 items (`too_long`, D8, D10) →
   `progress_only`: completion, unlocks and review items are kept; no minutes, streak days or
@@ -145,17 +154,18 @@ answers; `exerciseCount` = distinct exercises.
 **D32 — Lesson language** · `DEFAULT`
 Lessons appear in the app language. If a lesson has no version in that language yet, development and
 preview builds show the other language with a "Not translated yet" badge. In the production channel
-every approved lesson must exist in both `hy` and `en`; the validator fails otherwise.
+every approved lesson must exist in every app language (`hy`, `en` and `ru`, D99); the validator
+fails otherwise.
 
 **D33 — Order of answer options** · `DEFAULT`
 Multiple-choice and fill-the-gap options are shuffled each time the exercise is shown (the random
 function is passed in, so tests are repeatable). True/false always shows True, then False. Grading
 always uses the index in the lesson file.
 
-**D39 — Approved in both languages** · `CONFIRMED` (Dec 8, 2026)
+**D39 — Approved in every language** · `CONFIRMED` (Dec 8, 2026; every language since D99)
 Reading of D32 and validator rule 6. In the production channel, a lesson that is `approved` in one
-language needs an `approved` version in the other language too; a draft or missing version there is
-a validator error. So Armenian and English users always see the same path.
+language needs an `approved` version in every other app language too; a draft or missing version
+there is a validator error. So Armenian, English and Russian users always see the same path.
 
 **D40 — The goal before the first goal choice** · `CONFIRMED` (Dec 8, 2026)
 For a day before the earliest entry in the goal history, the earliest goal applies; with no history at
@@ -225,9 +235,12 @@ its own finish time (inclusive); the 11th in an hour is flagged. D10's "at most 
 one" is read this way. Practice works the same with its own limit. Lessons accepted *after* this one
 finished never count toward its limit (an offline result arriving late).
 
-**D52 — A result with an unreadable time** · `CONFIRMED` (Dec 9, 2026)
-A result whose start or finish time can't be read is `rejected` on its own with the review flag
-`invalid_time`, dated today in the saved time zone, with 0 minutes. The rest of its batch is judged
+**D52 — A result with an unreadable time** · `CONFIRMED` (Dec 9, 2026; changed Dec 31, 2026, D10)
+A result whose start or finish time can't be read is judged on its own with the server's time as
+both times: `progress_only` with the review flag `invalid_time` (completion and unlock count,
+no minutes, streak day or challenge point), dated today in the saved time zone. Before Dec 31, 2026
+it was `rejected`, which deleted the lesson on the phone. A locked or unknown lesson is still
+`rejected`, with `invalid_time` among its flags. The rest of its batch is judged
 normally, and the phone gets a verdict, so it stops sending it. Only an unreadable server time or
 saved time zone stops the whole batch.
 
@@ -395,10 +408,11 @@ Every person has their own lessons; nothing is taken from Simple Bible or Deeper
 - **Server.** No migration and no new table: `lessons_catalog` already has each lesson's level and
   position. `sync` and `enrollment` are as on main apart from the points above.
 
-**D99 — Users see "Bible Heroes"; its folder card (D98, S14, S26)** · `CONFIRMED` (Dec 30, 2026, David)
+**D107 — Users see "Bible Heroes"; its folder card (D98, D99, S14, S26)** · `CONFIRMED` (Dec 30, 2026, David; renumbered from D99 on merge with Russian)
 - **Name.** Everywhere users see or hear it (the card, S26's title, screen readers, any S16 title):
-  "Bible Heroes" / «Աստվածաշնչի հերոսներ»; card text "Follow one hero's story, lesson by lesson." /
-  «Հետևեք մեկ հերոսի պատմությանը՝ դաս առ դաս։»; count "36 heroes" (en "1 hero") / «36 հերոս».
+  "Bible Heroes" / «Աստվածաշնչի հերոսներ» / «Герои Библии»; card text "Follow one hero's story,
+  lesson by lesson." / «Հետևեք մեկ հերոսի պատմությանը՝ դաս առ դաս։» / «Проживите историю одного
+  героя, урок за уроком.»; count "36 heroes" (en "1 hero") / «36 հերոս» / «36 героев».
   The section's other texts say "hero" for "person" too. The name comes only from the `people.*`
   strings, never from `course.json`, so an import (D98) can't change it back. Internal names stay:
   `bible-people`, `pp-` IDs, `people.json`, the `people` routes and string keys.
@@ -411,17 +425,20 @@ Every person has their own lessons; nothing is taken from Simple Bible or Deeper
 
 ## Accounts
 
-**D18 — The first lesson before an account (R25)** · `DEFAULT`
-The first lesson is saved on the phone without a user. Right after sign-up it is synced under the new
-account, with the normal checks, including the 48-hour window (D12).
+**D18 — Lessons before an account (R25)** · `DEFAULT` (widened Dec 31, 2026 by D104)
+Lessons are saved on the phone without a user. Right after sign-up they are synced under the new
+account, with the normal checks, including the 48-hour window (D12) apart from D104's exception for
+a new account. Since D104 this covers every lesson made without an account, not only the first.
 
 **D22 — Minimum age** · `DEFAULT`
 `MIN_ACCOUNT_AGE = 16` in config, with an age confirmation at sign-up, until the legal check (O7) sets
 the real value.
 
-**D34 — When sign-up is required** · `CONFIRMED` (Dec 9, 2026)
-After the first lesson's Complete screen the app asks the user to sign up. Starting the second lesson
-needs an account. There is no "Not now" (O6, decided).
+**D34 — When sign-up is required** · `CHANGED` (Jan 1, 2027, by D106; Dec 31, 2026, by D104; originally Dec 9, 2026)
+Since D106 the app never opens sign-up by itself: the start page offers it (with "Continue as a
+guest"), and the weekly Home card reminds a guest. Lessons, Practice and the streak work without an
+account. (Until D106, S11 opened after the first lesson's Complete screen, with "Not now" since
+D104; before D104 the second lesson needed an account, O6.)
 
 **D56 — Nonce checks at sign-in (R25)** · `CONFIRMED` (Dec 9, 2026)
 Apple sign-in uses a nonce: Apple gets its SHA-256 hash, Supabase the raw value. The free Google
@@ -458,9 +475,9 @@ days it may keep a streak the server then corrects. Finished lessons are the ser
 list plus those on the phone. Synced results older than 60 days are pruned on the phone; unsent ones
 never are.
 
-**D61 — Saving, said quietly** · `CONFIRMED` (Dec 9, 2026)
+**D61 — Saving, said quietly** · `CHANGED` (Dec 31, 2026, by D100; originally Dec 9, 2026)
 Signed in, Complete says "Saving…" while a sync runs, "Saved" once the server judged the result, and
-"Will save when you're online" otherwise; without an account it says nothing. A `rejected` result is
+"Will save when you're online" otherwise (D100: only when the phone has no network); without an account it says nothing. A `rejected` result is
 removed from progress (D11) with a small note (lesson ID, date, flags; the last 20). Only Me → Sync
 status mentions it ("1 lesson couldn't be saved"); Home and Complete say nothing. Sign-out clears the
 notes.
@@ -736,7 +753,7 @@ creator. A user can be in at most 3 active challenges.
 
 **D81 — Local three-account testing and S18 error handling (R25, R27, R37, D19, D27, D69)** · `CONFIRMED` (Dec 17, 2026, David, Task 4.8)
 - **Local Supabase over Wi-Fi:** `npm run start:local` (`scripts/start-local.ts`) reads the local stack's demo publishable key from `npx supabase status -o json`, detects the PC's LAN IPv4 address (`--host` override supported), and starts `npx expo start --dev-client --clear` with `EXPO_PUBLIC_SUPABASE_URL=http://<LAN-IP>:54321` without modifying `.env.local`. One development build works against both local Docker Supabase and cloud `bible-steps-dev`.
-- **Dev-only local sign-in (Test A / B / C):** S11 offers three local test account buttons (`test-a@local.test`, `test-b@local.test`, `test-c@local.test`) ONLY when four guards all hold: (1) Metro's resolver (`scripts/metro-dev-content.js`) swaps `localTestAccounts.ts` to `localTestAccounts.empty.ts` whenever `EXPO_PUBLIC_CONTENT_CHANNEL !== 'development'` (as D69), (2) `__DEV__`, (3) `env.contentChannel === 'development'`, and (4) `env.supabase.url.startsWith('http://')` (never `https://` cloud projects). `npm run check:release-bundle` fails if `"local.test"` or the fixed local test password appears in any preview or production bundle. Cloud Supabase projects must keep Auth → Providers → Email turned **OFF** so only Apple/Google sign-in works there.
+- **Dev-only local sign-in (Test A / B / C):** S11 offers three local test account buttons (`test-a@local.test`, `test-b@local.test`, `test-c@local.test`) ONLY when four guards all hold: (1) Metro's resolver (`scripts/metro-dev-content.js`) swaps `localTestAccounts.ts` to `localTestAccounts.empty.ts` whenever `EXPO_PUBLIC_CONTENT_CHANNEL !== 'development'` (as D69), (2) `__DEV__`, (3) `env.contentChannel === 'development'`, and (4) `env.supabase.url.startsWith('http://')` (never `https://` cloud projects). `npm run check:release-bundle` fails if `"local.test"` or the fixed local test password appears in any preview or production bundle. Cloud Supabase projects kept Auth → Providers → Email turned **OFF** until D105 (Dec 31, 2026), which turns it on for email sign-in; the Test A/B/C guards are unchanged.
 - **S18 error mapping:** `username_taken` maps to `"That username is not available."`; `offline` and server-side username validation codes (`username_not_allowed`, `username_length`, `username_characters`, `username_dots`) keep their specific messages; every other error (`400`, `401`, `403`, `404`, `409` without `username_taken`, `500`, `invalid_reply`, `not_configured`) shows `"Couldn't save, try again."`.
 
 **D82 — Moderation report response time (R36, R37, D80)** · `CONFIRMED` (Dec 18, 2026, David)
@@ -770,8 +787,9 @@ policy.
 **D25 — The Bible reader link** · `DEFAULT`
 "Read the passage" opens `https://www.bible.com/bible/{versionId}/{BOOK}.{chapter}.{verses}` in the
 in-app browser (expo-web-browser), so returning to the lesson is one tap. Version IDs live in
-`src/config/reader.ts`: English 111 (NIV), Armenian 2860 (New Etchmiadzin, Eastern Armenian). The
-reference itself is never shown as text (R14). See O4.
+`src/config/reader.ts`: English 111 (NIV), Armenian 2860 (New Etchmiadzin, Eastern Armenian),
+Russian 400 (Synodal; its numbering is converted, D99). The reference itself is never shown as text
+(R14). See O4.
 
 **D27 — Content channel (R23)** · `CONFIRMED` (Dec 3, 2026)
 `EXPO_PUBLIC_CONTENT_CHANNEL` is `development`, `preview` or `production`.
@@ -779,12 +797,16 @@ reference itself is never shown as text (R14). See O4.
 - Any other value → a startup error from `src/config/env.ts` that names the variable.
 - Developers set `development` in `.env.local`. Build profiles set it explicitly: `preview` builds →
   `preview`, store builds → `production`.
+- The production channel's bundle holds only approved lessons (Dec 31, 2026, audit issue 12):
+  Metro bundles `src/content/generated/bundledApproved.ts` instead of `bundled.ts`, so no draft text
+  ships inside a store build; `npm run check:release-bundle` fails if an unapproved lesson's title
+  is in it.
 
 **D28 — One font for all text** · `CHANGED` (Dec 8, 2026; first confirmed Dec 6)
 All text uses Noto Sans Armenian, weights 400, 600, 700, 800 and 900; the heavy weights give the game
 look. It also contains Latin letters, digits and « » – — …, so mixed Armenian and Latin text never
-switches fonts mid-line. When a Russian UI is added,
-check its Cyrillic coverage and add Noto Sans for Cyrillic if needed.
+switches fonts mid-line. It has no Cyrillic, so Russian text uses Noto Sans, the same design, picked
+by the letters in the text (D99).
 
 **D29 — Colours: bright and game-like** · `CHANGED` (Dec 8, 2026; replaces the muted indigo of Dec 6)
 A bright palette: blue primary buttons (`#1C7ED6`), green, red and gold for results and
@@ -794,7 +816,7 @@ Bible green, Deeper Bible blue, Apologetics purple). Fills carry only large bold
 colour lives in `src/ui/tokens.ts`. Full palette: `docs/design.md`.
 
 **D30 — No placeholder text in a store build** · `CONFIRMED` (Dec 6, 2026)
-`npm run validate:content` fails on any string containing `TODO-HY` in `content/` or
+`npm run validate:content` fails on any string containing `TODO-HY` or `TODO-RU` (D99) in `content/` or
 `src/i18n/locales/` when the channel is `production` (also when the variable is unset). Other
 channels allow placeholders. `npm run verify` runs the validator as `development`.
 
@@ -951,14 +973,14 @@ with ease-out, down in 120 ms, instantly with reduced motion. Input never waits 
   In the foreground the app plays the reminder once. Turning Sound effects off reschedules
   reminders silently. On Android use separate audible and silent channels.
 
-**D92 — Optional support (changes one v1 non-goal)** · `CONFIRMED` (Dec 22, 2026, David)
+**D92 — Optional support (changes one v1 non-goal)** · `CONFIRMED` (Dec 22, 2026, David; flag removed Dec 31, 2026, see "First release")
 People may support Bible Steps monthly or once, through Google Play billing, and Apple in-app
 purchase later. All lessons and learning features stay free. Monthly supporters get a badge and a
 new lamp style each month, the same at every amount. One-time gifts get only a thank-you. The badge
 is hidden from others unless the supporter turns it on, and nobody else ever sees an amount.
 Collected lamps are kept after cancelling. The app says 'support', never 'donation' or 'charity'.
-It is built behind a flag that is off by default, and real payments come after launch. Ads, a
-shop, coins and paid lessons stay ruled out.
+It was built behind a flag; since Dec 31, 2026 it is a normal part of the app, shown per store
+("First release" below). Ads, a shop, coins and paid lessons stay ruled out.
 - Built so far: the lamp styles (`src/ui/hero/lampStyles.ts`, colours in `lampStyleColors`,
   patterns in `src/ui/hero/patterns.tsx`; `<Hero lampStyle>`, default `original`) and
   `<SupporterBadge />` (on `/dev/lamps`, and with the flag on next to an active supporter's name
@@ -966,8 +988,8 @@ shop, coins and paid lessons stay ruled out.
 - Each style also has `accent` (thought dots, wave lines) and `zzz` colours: decorative, at least
   2.4:1 on both the day and the night background, as visible as the original lamp's own. The
   inline badge (18 px) grows with the phone's text size, up to 200%.
-- The flag is `SUPPORT_ENABLED` in `src/config/supportFlag.ts` (off); development builds can turn
-  it on for one run from the dev gallery. Screens read support data only through `SupportSource`
+- (Until Dec 31, 2026 a flag, `SUPPORT_ENABLED`, kept support off; "First release" removed it.)
+  Screens read support data only through `SupportSource`
   (`src/features/support/supportSource.ts`), a fake for now with four states: not a supporter,
   supporter, cancelled but still in the paid period (counts as active: badge, plan, "Manage or
   cancel", and the end date in place of the next lamp), and ended (no badge, plan, badge switch or
@@ -980,8 +1002,8 @@ shop, coins and paid lessons stay ruled out.
   that way." and a full-width "Support" button with a heart, in the collar gold
   (`supportAction`, its 3D edge `supportActionEdge`, dark text `onSupportAction`). The whole
   card opens Support. Only someone who isn't, or no longer is, a supporter sees it; an active or
-  cancelled-but-paid supporter keeps the badge and My lamps instead. With the support flag or this
-  phone's store switch off, or signed out, nothing shows. No pop-ups, red dots or repeating motion,
+  cancelled-but-paid supporter keeps the badge and My lamps instead. With this phone's store
+  setting off, no products or payments here (First release), or signed out, nothing shows. No pop-ups, red dots or repeating motion,
   and never in a lesson.
 - The chosen lamp is saved on the phone per account (Dec 22, 2026, David): another account on the
   same phone doesn't get it, it is forgotten when the account is deleted, and a saved lamp the
@@ -991,7 +1013,7 @@ shop, coins and paid lessons stay ruled out.
   expo-iap, installed in Step 4f on its own branch with the version bump (D90). Google plan changes
   use "Charge at the next billing date"; Apple subscription levels are ordered by price (highest
   first). Each store has its own app switch (`SUPPORT_GOOGLE_ENABLED`, `SUPPORT_APPLE_ENABLED`),
-  added with the support screen, both off. The database stores product and plan IDs only, never
+  added with the support screen; both on since the first release. The database stores product and plan IDs only, never
   prices.
 - Database (Dec 24, 2026, David; `supabase/migrations/20261224120000_support_purchases.sql`):
   - A paid period gives a lamp only if it starts on or after the end of the last period that gave
@@ -1041,14 +1063,82 @@ shop, coins and paid lessons stay ruled out.
   while the person is an active supporter AND the setting is on; otherwise false, with nothing
   saying a badge is hidden. Nobody else can read the amount, plan, dates or purchases, and no
   client can make itself a supporter. The badge shows next to the name in the friends list, friend
-  profiles and challenges (with the support flag on); people always see their own on Me. When
+  profiles and challenges; people always see their own on Me. When
   support ends the badge goes for everyone and the setting is kept. Older apps ignore the new
   field; the new app reads a missing field as false, and an older server refusing the setting
   puts the switch back. This adds the `supporter` field to R35.
+- Real payments (Dec 24, 2026, David; expo-iap 6.8.0, app version 1.2.0, `src/features/support/`):
+  prices are the store's own text; nothing is typed in the code. The thank-you, badge and lamp
+  appear only when verify-support answers that it saved a paid, running purchase (status active,
+  cancelled-but-paid or grace period). The app finishes a purchase in the store (iOS finish,
+  Google acknowledge or consume) only after that; if the app closes, goes offline or the server
+  fails, the purchase stays open and is checked again at the next start and after signing in
+  (also on a new phone). Pending payments give nothing and aren't sent until the store says they
+  are paid. Another account's purchase is refused and left open. On Google another monthly amount
+  replaces the running plan with replacement mode `without-proration` (the plan changes at once,
+  paid-until stays, the new amount is charged from the next payment; for base plans of one
+  subscription Google allows only this or `charge-full-price`);
+  on Apple the subscription group does it. "Manage or cancel" opens the store the plan was bought
+  in (the store's web page from a phone of the other kind). Before deleting the account, a plan
+  that will renew gets a warning and a link to cancel; deleting still works. Development builds
+  use the test payment source unless "Use test data" is turned off in the dev gallery; release
+  builds always use the real one (First release).
 - Plan change text (Dec 24, 2026, David; `planChange` in `src/domain/supportOffers.ts`): Google: the
   new amount starts at the next payment. Apple: a higher amount starts now, with a refund for the
   unused part of the current month; a lower amount starts at the next renewal. The screen note
   and the thank-you both say this.
+- First release (Dec 31, 2026, David; `src/config/supportFlag.ts`, `src/features/support/`):
+  - Support is a normal part of the app: no flag. The one setting per store is
+    `SUPPORT_GOOGLE_ENABLED` (Android) and `SUPPORT_APPLE_ENABLED` (iPhone), both on; turning one
+    off hides the Support card and screens on that store's phones from the next build or update,
+    so one store can start before the other. Badges, My lamps and collected lamps don't depend on
+    it (they come from the server and exist only after a real purchase).
+  - Development builds: support and this phone's store are on by default, with the test payment
+    source; the dev gallery can turn support, the store or the test source off for one run.
+  - (Changed Jan 1, 2027 by D106: preview builds now use the test payment source, labelled "Test
+    payment, no money is taken"; store-test and production keep real payments only.)
+    Preview and production builds: real store payments only. The test payment source is imported
+    only by `src/features/support/devSupport.ts` and `src/features/dev/SupportDevPanel.tsx`;
+    Metro bundles their empty twins on every channel but development
+    (`scripts/metro-dev-content.js`, as D69). `npm run check:release` fails if another app file
+    imports it or a twin reaches it (the EAS hook runs this part for preview builds too), and
+    `npm run check:release-bundle` searches the real bundles for its marker.
+  - (Changed Jan 1, 2027 by D106: the card no longer waits for prices; when the store can't load
+    them, the support screen says so with "Try again".)
+    The Support card shows only when this phone's store returned a price for at least one amount.
+    No products, no store connection, no payment module or prices still loading: no card. An
+    offer with an empty price is dropped. If the support screen opens anyway, it says "Support
+    isn't available on this phone right now." in place of the amounts (also for a kind the store
+    doesn't sell, e.g. gifts only), and a usual amount the store doesn't sell falls back to the
+    first one it does.
+  - expo-iap is loaded on first use, never at app start (`src/features/support/loadStore.ts`, as
+    D95 does for Google sign-in), and only when the build has its native module `ExpoIap`. Expo
+    Go and development builds made before app version 1.2.0 open normally, with real payments
+    hidden and a warning in the log.
+  - All three support functions deploy with `--no-verify-jwt` (`verify_jwt: false`):
+    verify-support checks the user's Supabase token itself (`getClaims`, as the other
+    functions), and the two notify functions get no Supabase token at all (Google sends its own
+    OIDC token, Apple a signed body), so the gateway's check would refuse them.
+- Review accounts (Dec 31, 2026, David; migration `20261231120000_support_review_accounts.sql`):
+  Apple's and Google's reviewers use a test account David gives them. For an account on the private
+  list `admin.support_review_accounts`, a test purchase (Apple sandbox, Google license tester)
+  counts like a real one, also on production: the next lamp, the badge and the plan. Everyone
+  else: no change (test purchases count only where `count_test_purchases` is on, never on
+  production).
+  - The list and its function `admin.support_counts_test_purchases_for(user)` are in the private
+    admin schema (D80): no API role can use the schema, read the table or call the function, so the
+    app can't read the list or see that it exists. Only David changes it, in the SQL editor; no Edge
+    Function writes to it.
+  - It only changes which test purchases count. Whether a purchase is a test is what Google or Apple
+    said when the server checked it with them; a purchase the store didn't confirm is never saved,
+    for anyone (as before).
+  - Each entry has an end date (`active_until`, at most a year after it was added) and stops
+    counting after it: the account's test lamps and plan no longer show. A new end date makes it
+    count again.
+  - The purchases stay marked as tests (`is_test`), so nothing that counts support money or real
+    supporters includes them; no price is ever stored.
+  - Deleting the account removes its entry (R28). The label names the entry ("apple-review"),
+    never an email or a name (R26).
 
 **D93 — A fair minimum lesson time, and a preview that never takes a day back (R30, D10, D11, D71)** · `CONFIRMED` (Dec 25, 2026, David)
 Beta testers' real lessons were marked `too_fast` (6 exercises in 59 s and 81 s, 7 in 64 s): the
@@ -1093,6 +1183,307 @@ In development and store builds nothing changes. If the Google module is missing
 is hidden and the app logs a clear error naming the missing module. Expo Go is detected with
 `inExpoGo()` in `src/lib/expoGo.ts`; Jest runs as a development build unless a test says otherwise.
 
+**D99 — Russian, the third app language (R1, R14, D25, D28, D30, D32, D39, D68)** · `CONFIRMED` (Dec 30, 2026, David)
+The app speaks Armenian, English and Russian. How it works:
+- **One list.** `src/domain/languages.ts` lists the app languages (`hy`, `en`, `ru`, in the order
+  the language choice shows them) with each one's own name, locale, clock, plural forms and
+  letters. Types, settings, schemas, the strings and content checks, the review reports, push
+  texts, the Edge Functions (through `_shared/domain`) and the database check all follow it.
+  Adding a language means adding it there; the type checker and the checks then name every place
+  that still lacks it.
+- **Choosing.** Onboarding and Settings show Հայերեն, English, Русский, each in its own language.
+  A phone set to Russian starts the app in Russian. Changing the language keeps all progress, and
+  texts and lessons change at once.
+- **Russian texts.** Simple, natural Russian with polite «вы» (small letter); always «ё»; He and
+  His for God and Jesus with a capital (Он, Его); names as in the Synodal Bible; «поддержать»,
+  never «пожертвование» (D92). Plurals use `_one`, `_few`, `_many`, `_other`. Dates use `ru-RU` and
+  a 24-hour clock. `npm run check:strings` checks all of this; `npm run strings:report` writes
+  `docs/progress/ru-review.md`, every Russian text next to the English and Armenian, for a Russian
+  speaker to check. Names and key words follow `content/glossary-ru.md` (as D89 does for Armenian).
+- **Font by letters (D28).** Noto Sans Armenian has no Cyrillic, so Cyrillic is drawn in Noto Sans
+  (`assets/fonts/noto-sans/`, cut to Latin, Cyrillic and our signs: 5 weights, 171,696 bytes, OFL
+  licence beside them). `<Text>` picks the font by the letters in the text, not by the app
+  language, so «Русский» looks right in the Armenian app and «Հայերեն» in the Russian one; mixed
+  text is drawn in runs. Text fields pick by their text too (a field mixing Armenian and Cyrillic
+  falls back to the system font for one of them: rare, noted in the backlog). Tab labels stay on
+  one line (D94); `tabFit.test.ts` measures the Russian labels in the real font.
+- **Read the passage (D25).** Russian opens the Synodal translation on bible.com (400). It numbers
+  the Psalms and a few chapters differently, so `passageRef` stays the same in every language and
+  `readerUrl` converts it for Russian only (`src/config/synodalRules.ts`, generated by
+  `npm run synodal:map` from the standard eng and rsc versification maps, plus the bible.com
+  numbering of Daniel 3). A passage that Synodal splits over two chapters opens the chapter holding
+  most of it (bible.com links can't cross chapters). Every psalm lesson and every other changed link
+  was checked on bible.com (`docs/progress/ru-reader-links.md`, tested in `reader.test.ts`).
+- **Lessons.** Russian lessons are files in `ru/` with the same IDs, exercise IDs and types as `en`.
+  The 500 Russian lessons for Simple Bible and Deeper Bible were imported on Dec 30, 2026 as drafts
+  (written with AI; a native Russian reader still has to check them). We don't edit their text. In development and preview, a course with no Russian lesson at
+  all shows "Уроки этого курса на русском языке ещё не готовы." (never English lessons and never
+  an empty screen); once a course has some Russian lessons, a missing one shows in English with the
+  "Not translated yet" badge (D32).
+- **Production needs every language (D30, D39).** In production an approved lesson needs an
+  approved version in every app language, and every app text must exist in every language with no
+  `TODO-HY` or `TODO-RU`. `npm run check:release` checks both and lists approved lessons per course
+  and language. EAS runs it after installing packages (`eas-build-post-install`) and fails a
+  production build; development and preview builds skip it. EAS Update runs no hook, so run
+  `npm run check:release` before a production update. So production builds fail until the Russian
+  lessons are approved. There is no switch to turn this off.
+- **Server.** A profile may save `ru` (migration `20261230120000_russian_ui_language.sql`); `sync`
+  and `update-profile` accept `ru`; challenge notifications go out in the saved language.
+- **Lesson packs.** The manifest's level titles carry every language. An app build from before
+  Russian reads the manifest strictly and refuses a `ru` field, so publish the app update
+  (with Russian) before or together with `npm run packs:upload`.
+- **Usernames.** Usernames are Latin letters only (D74). The offensive-word list already has
+  Russian words in Cyrillic and in Latin spelling (D19), so nothing changes.
+- **Branches merged after this one** (`feature/people`, `feature/support-payments`) must add, for
+  Russian: `ru` in every course's `course.json` (title, description, level titles and abouts),
+  `ru` names in `people.json` for People of the Bible, a Russian string for every new key in
+  `ru.json` (with `_few` and `_many` plural forms), Russian push texts if they add any, `ru` in any
+  new language enum, and Russian lessons with the same IDs. `npm run verify` (types, strings,
+  content schema) names what is missing; `npm run check:release` names missing Russian lessons.
+
+**D100 — Complete says why a result isn't saved yet (changes D61)** · `CONFIRMED` (Dec 31, 2026, David)
+"Will save when you're online" appeared on Wi-Fi: D61 showed it after any sync that didn't save the
+result, whatever the reason. Now the note says what is true. While a sync runs, or before the first
+one: "Saving…". Judged by the server: "Saved". The last sync failed and the phone really has no
+network (expo-network): "Will save when you're online". It has a network but the server didn't
+answer, or answered with a passing error (5xx, 429): "Saved on this phone. Trying again soon" (the
+backoff retries). The server refused the call (a 4xx, an unreadable reply) or the session is gone:
+"Saved on this phone". In every case the result stays on the phone, waiting, and is sent by the next
+sync that works; none is dropped. The reason is kept in memory only, and in development the sync
+logs it (kind, HTTP status and error code, never any data). Without an account Complete still says
+nothing (D61).
+
+**D101 — One result the server can't read never blocks the others (R29, D11, D13, D48, D52, D100)** · `CONFIRMED` (Dec 31, 2026, David)
+Before, the server checked an upload as a whole: one result it couldn't read (for example `lang: 'ru'`
+on a server older than D99) refused all of them. Now:
+- **Server:** each result is read on its own. One it can't read is not judged and not stored; its ID
+  comes back in `unreadable`. Later lessons of the same course in the same upload come back in
+  `deferred` (not judged yet), because judged now they would look locked and be rejected; the same
+  lesson done again is not deferred. Strict and lenient fields are listed in docs/architecture.md,
+  "Sync API": strict are the fields needed to judge a result or kept for the review queue; a new or
+  bad value in the others becomes a safe one. The request as a whole, unknown fields and size
+  limits are checked as before.
+- **Phone, held results:** an unreadable result stays waiting (`pending`) with a `held` note (app
+  version, last try, tries). It is never rejected or dropped and never counts twice (D13). It is
+  tried again 6 hours after it was held (so lessons waiting behind it can still be sent within the
+  48-hour window, D12), then once a day, and at once after an app update; while the app is open a
+  timer does it, otherwise the next sync (app opened, network back, lesson finished).
+- **Order:** results go oldest first (D48). Later lessons of the same course wait behind a held
+  lesson until the server has that lesson; Practice and other courses never wait.
+- **Never stuck:** the same lesson done again is sent normally, ahead of the lessons waiting behind
+  it. Once the server has the lesson (that redo, or the lesson done on another phone and seen in the
+  snapshot), the held result closes (removed, never counted) and the others follow. A held lesson
+  still refused after its first retry puts one line on Me → Settings: "One lesson couldn't be saved.
+  Please do it again: <lesson>"; a tap opens it. Learning on the phone continues meanwhile; Complete
+  says "Saved on this phone" for a held or waiting result (D100).
+- **Old servers** (400 `invalid_request` for a whole upload): the phone sends smaller uploads,
+  oldest first, until it finds the result refused alone, and holds it. At most 12 refused calls per
+  sync; after that, everything still waiting is held until its retry, so one upload is never sent
+  again and again. An app closed mid-way loses nothing: what was judged is saved, the rest is sent
+  again (D13 counts it once).
+- **48 hours (D12) stays:** a held result sent later is usually progress only (unlock, no minutes).
+
+**D102 — The store-test build: Play internal testing and TestFlight (D27, D69, D90, D92)** · `CONFIRMED` (Dec 31, 2026, David)
+Real store payments can only be tested in a build installed from the store, so there is a fourth
+EAS profile, `store-test` (eas.json): an `.aab` for Google Play internal testing and an iPhone
+build for TestFlight. It has real store payments, the dev server (EAS environment `preview`),
+preview content (drafts visible, D27), no test payment source (Metro's preview swaps, D69, D92) and
+no developer tools: the dev gallery and other `__DEV__` tools are off in any store build, and the
+speed panel and "Reset progress" are off too (`previewToolsShown` in `src/config/parseEnv.ts`,
+from `EXPO_PUBLIC_BUILD_PROFILE=store-test`). Its updates go to its own channel, `store-test`.
+The production profile stays as it was. A store-test build can't pass for the real app:
+- It has its own update channel, so production updates never reach it and its updates never reach
+  production phones.
+- `eas submit --profile store-test` sends Android builds only to Play's **internal** track; on iPhone
+  `eas submit` only uploads to TestFlight, and nothing reaches the App Store until someone picks a
+  build for an App Store version and submits it for review.
+- Me and Settings show "Test version · test server" (`TestBuildNote`), so the build is plainly a
+  test build to testers and to any store reviewer.
+- `npm run check:release` (in `npm run verify` through `releaseGate.test.ts`, and in every EAS
+  build hook) fails if eas.json lets them mix: store-test on the production channel, environment or
+  content, production with the store-test marker, or store-test submitting to another track. In
+  EAS it also fails a build that got another profile's values.
+- What code can't stop: a person pressing "Promote release" on the internal track in Play Console,
+  or choosing a store-test build for an App Store version. The rule: only builds from the
+  `production` profile are ever promoted or submitted for review.
+
+**D103 — A store build needs real settings (R27, D44, D99, D102)** · `CONFIRMED` (Dec 31, 2026, David; audit issue 9)
+D44 lets a build run with a setting missing (the feature just turns off). A store build may not:
+`npm run check:release` (the EAS build hook for the `production` and `store-test` profiles)
+fails when any of `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
+`EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`, `EXPO_PUBLIC_PRIVACY_URL`
+or `EXPO_PUBLIC_TERMS_URL` is missing, holds a `.example` placeholder, or would turn a feature
+off (any D44 warning); the Supabase URL must be a cloud `https://` address; a set
+`EXPO_PUBLIC_FEEDBACK_URL` may not be a placeholder. The shipped constants `SUPPORT_EMAIL` and
+`INVITE_DOMAIN` may not be `.example` either; that part also runs by hand. By hand the settings
+are checked only with `npm run check:release -- --settings`, since this PC's shell has no EAS
+variables. Problems name the setting, never its value (`scripts/releaseSettings.ts`).
+
+**D104 — "Not now" at sign-up: learning without an account (changes D34 and D18; R25, R29, R31, D12, D13, D63)** · `CONFIRMED` (Dec 31, 2026, David)
+- **After lesson 1.** (Changed Jan 1, 2027 by D106: S11 no longer opens by itself; the first
+  finished lesson only starts the weekly reminder.) S11 opens once after the first finished lesson, now with "Not now". Without
+  an account every lesson, Practice and the streak work on the phone, and results are saved there
+  (`local`). S11 (sign-up mode, signed out) and Me say plainly: "Without an account, your progress
+  is only on this phone. If you delete the app, it's lost."
+- **Reminder.** At most once a week, a card on Home ("Save your progress", with "Not now"): it
+  shows 7 days after "Not now" on S11 or after the card was last closed. No phone notification. Me
+  shows a "Save your progress" card while there is no account.
+- **Still need an account:** Friends, challenges, invite links and Support. They open S11 in
+  sign-up mode, which has "Not now" (back to where the person came from). Signed out, the Support
+  card on Me shows when this phone's store setting is on and opens S11 (no prices are loaded
+  without an account, D92).
+- **Lessons go to one account only.** Lessons saved without an account go to the first account
+  that signs in on this phone after them: at sign-in they are claimed (marked with its ID, as D63
+  marks kept lessons), so they never go to another account later. Lessons kept from another account
+  (D63) stay that account's and are never sent for this one.
+- **Sending them** is the normal sync: oldest first, 50 at a time, each counted once (D13). If it
+  stops midway (no network, app closed), the rest is sent at the next sync; what was judged stays
+  judged.
+- **Server: the `before_account` exception to R31 and D12.** A result that finished before the
+  account was created counts on its own date for minutes and a streak day even when it arrives more
+  than 48 hours later, but only while the account is at most 7 days old and the result at most 365
+  days old (both measured when it arrives). Otherwise D12 applies as before. The creation time is
+  the server's (`profiles.created_at`), never the phone's; a phone could still send an old date after
+  sign-up, which is why the exception closes after 7 days. Pace, hourly limit and unlock checks
+  apply as usual. Such a result never earns challenge points (`countsForChallenge` is false; it also
+  finished before any challenge membership, D78). It carries the review flag `before_account`
+  (R33), which never blocks; a resend returns its first verdict (D13).
+- **Signing in to an existing account** (one that already gave consent, or must accept new terms):
+  the normal rule applies, so lessons finished more than 48 hours ago unlock what comes next but add
+  no past streak days or minutes. When some saved lessons are that old, Home shows one friendly line
+  with OK before they are sent: "Welcome back! Your saved lessons are being added to your account.
+  Those from more than 2 days ago unlock what comes next but don't add past streak days." Until OK,
+  sync sends no results (it still brings the snapshot). Sign-out clears the note.
+- **An older server** (before D104) judges these results by the normal rule: every lesson is
+  saved, unlocks and counts once, nothing is dropped; only days older than 48 hours add no streak
+  days or minutes. Deploy `sync` before releasing an app with D104.
+- Config (`src/domain/config.ts`): `SIGNUP_REMINDER_DAYS = 7`, `BEFORE_ACCOUNT_DAYS = 7`,
+  `BEFORE_ACCOUNT_MAX_AGE_DAYS = 365`.
+
+**D105 — Email with password (changes R25, R26 and D81; R27, R28, D18, D58, D63, D104)** · `CONFIRMED` (Dec 31, 2026, David; Facebook removed Jan 1, 2027, David)
+- **Facebook removed (Jan 1, 2027, David's decision; it may come back later).** The ways in are
+  Apple (iPhone only), Google and email. Facebook sign-in (a browser sign-in through Supabase
+  behind the `FACEBOOK_SIGN_IN_ENABLED` setting, which was never on) is gone from the app, its
+  texts, tests, the local auth tests and the runbook, with the app's `auth-callback` route that
+  only Facebook used. Kept: the no-names migration (Google sends names too) and PKCE (the email
+  codes use it; changing it back could sign people out). To bring Facebook back, start from commit
+  `bd2b471` (its code, tests, texts, runbook steps and local fake login server) and record the
+  decision here.
+- **Ways in.** S11 offers, after Apple and Google, "Continue with email". It waits for the same
+  three boxes (R27, D22), keeps "Not now" (D104), and ends in the same `finishSignIn`: consent
+  (D58), saved lessons claimed and sent (D18, D104), other accounts' lessons (D63).
+- **Email.** Password of at least 8 characters and at most 72 **bytes** (Supabase's bcrypt limit; an
+  Armenian or Russian letter takes 2, so 36 of them; checked on the phone with a clear message, and
+  on the server), with Show/Hide. Sign-up, "Forgot password" and resending send a **6-digit code,
+  never a link**; a code works 15 minutes; a new one can be sent after 60 seconds. The code field
+  has a numbers keyboard and accepts a pasted "123 456". The code screen says: "No code? Check
+  spam. You may already have an account: sign in or reset your password."
+- **Saying nothing about accounts.** Sign-up answers the same whether or not the address has an
+  account (no email goes to an existing one), and so does "Forgot password". Sign-in errors are
+  one general message. Only someone who typed the right password learns that the address isn't
+  confirmed yet (a new code is sent). Supabase answers "User already registered" if phone
+  auto-confirm is on, so "Confirm phone" must stay on even with SMS off (dashboard list). Supabase's
+  API still shows an empty `identities` list for an existing address; the app never shows it.
+- **One account per confirmed email.** Supabase links Apple, Google and email to the same
+  user when the confirmed email matches. Apple's private relay address is a different address.
+- **An unconfirmed email never opens an account.** Unconfirmed users can't sign in. Supabase keeps
+  the password of whoever signed up first and doesn't replace it when the owner signs up again, so
+  the migration `20261231130000_d105_no_names.sql` clears the password when an address that was
+  waiting for a sign-up code is confirmed, and the app saves the typed password right after the
+  code. Users an admin makes (dashboard, App Review accounts, test helpers) keep theirs. A Google or
+  Apple sign-in on an unconfirmed address takes it over and clears the password too.
+- **A password for any account.** "Forgot password" works for every account with an email, so an
+  account made with Google or Apple can get a password and stays the same account.
+- **Change password** (Settings → Account, only for accounts made with email): current and new
+  password. "Secure password change" is on, which needs a recent sign-in; the app signs in again
+  with the current password first, so it works however long ago the last sign-in was.
+- **PKCE.** The Supabase client uses `flowType: 'pkce'`; that changes only the email-code flows,
+  so Apple and Google ID tokens, refreshes and saved sessions are unchanged.
+- **No names (R26).** Google sends a name and picture at every sign-in. Triggers on
+  `auth.users`, `auth.identities` and `auth.audit_log_entries` keep only the keys Supabase needs
+  (sub, email, email_verified, phone_verified, provider_id, iss) and `lang`; a later sign-in is
+  cleaned again; an error in a trigger never blocks a sign-in. After every sign-in the phone takes a
+  fresh token, read from the cleaned database. Supabase's own Auth server logs (outside the
+  database) still see the name for their retention period; the privacy policy says so.
+- **Email language.** The codes come in the app language: `lang` (hy, en, ru, nothing else) in the
+  account's Auth metadata, saved at sign-up, after every sign-in and when the app language
+  changes. With none, the email has all three languages. The emails print only the code, never
+  the address or anything the person typed.
+- **Deletion (R28)** deletes the auth user and its identities whatever the way in; signing in again
+  makes a new account.
+- **D81 changes:** cloud projects may turn Email on. The local stack also confirms emails; the
+  dev-only Test A/B/C accounts are confirmed by `supabase/seed.sql` (local only).
+- **Servers** are set by hand in the dashboard, never with `supabase config push`:
+  `docs/runbooks/sign-in-setup.md`. `npm run auth:test` runs real sign-ins against the local
+  stack (Supabase can't fake a Google sign-in, so Google accounts are written as Supabase writes
+  them, and Google is checked once on the dev project).
+
+**D106 — The start page, Courses open on Home, and test payments in preview builds (changes D34, D104, D92 and R1's questions; R2, R3, R5, R9, R25, R27, D22, D58, D102, D105)** · `CONFIRMED` (Jan 1, 2027, David; branch `feature/start-screen`)
+- **First opening.** The language (S01), then one start page: the waving lamp, "Welcome to Bible
+  Steps", one line, Sign in with Apple (iPhone only), Sign in with Google, Continue with email (the
+  D105 panel; it opens on "create an account", with "I already have an account"), and "Continue
+  as a guest" as a full button, with the line "As a guest, your progress is only on this phone." The start page is S11 in `start` mode (`/sign-up?mode=start`).
+  Everything on it scrolls, so it fits small phones at 200% text. A build without accounts (D44)
+  shows only the guest button. S01 no longer has "I already have an account".
+- **Consent and the age check stay.** The start page ticks no boxes first: it signs in the way
+  S01's "I already have an account" did (D58). An account that already consented goes straight
+  on; a new one sees the three boxes (R27, D22) before anything syncs, and Cancel deletes it (D58)
+  and comes back to the start page.
+- **Removed from onboarding:** the first-course question (S02), the daily-goal question (S03) and
+  the first lesson that followed them. After signing in or "Continue as a guest", Home opens with
+  Simple Bible (the catalog's first course) at level 1, unless the phone or the account already
+  has courses (an existing account's own courses win). The goal stays at its default, 10 minutes
+  (R1), with no goal history written; Settings changes it. Reminders were never asked in onboarding
+  (S17 comes after a lesson on the second day, D66) and stay in Settings. `completeOnboarding` now
+  happens when the start page is left. Nothing is sent anywhere for a guest, so it works offline.
+- **Only the first time and after signing out.** `onboardingDone` decides, as before: sign-out
+  resets it (D59), so the language and the start page come back; guests and signed-in people open
+  on Home. People who already use the app keep `onboardingDone` and lose nothing. Someone signed in
+  on a phone where onboarding never ended (the app closed mid-way) gets Home with the defaults.
+  Leaving the start page clears the screens behind Home, so Android's Back leaves the app.
+- **No sign-up screen after lesson 1** (changes D34 and D104's "After lesson 1"). The lesson ends
+  on Home. Without an account the first finished lesson starts the weekly reminder's clock
+  (`startsSignUpReminder`, was `offerSignUpAfterLesson`): the Home card "Save your progress" comes 7
+  days later, then at most once a week, as D104 says. Friends, challenges, invite links and Support
+  still open S11 in sign-up mode with "Not now". On Home a guest sees one quiet line, "As a guest,
+  your progress is only on this phone." (hidden while the weekly card, which says it already, shows).
+- **Courses open on Home** (S14). Tapping a course card, or its button, shows that course on the
+  Learn tab at its current lesson (the road centres it, S05). A course not in my courses is added
+  first (R2, R3). No course page and no lesson opens from Courses. The course page
+  (`course/[courseId]`, S05 as its own screen) is removed; an old link to it opens Home
+  (`src/config/oldLinks.ts`).
+- **Home remembers the course** (changes R9's "for this session"): the course chosen in Courses, in
+  Home's switcher, or kept in view after a level (the lesson player) is saved on this phone
+  (`settings.homeCourseId`, never sent to the server, R26) and shown after a restart, with its
+  name at the top. If that course is removed, Home falls back to the suggestion (R9, D14). Each
+  course keeps its own progress (R5). Sign-out forgets it.
+- **Why the Support card was missing in preview builds.** A preview build is installed from a link,
+  not from Google Play or the App Store, so the store sells nothing to it: it returns no products
+  (or the build has no payment connection), and D92 hid the card until the store returned a price.
+  Signed out, the card only ever opened S11.
+- **Test payments in preview builds only** (changes D92's "Preview and production builds: real
+  store payments only"). Preview builds use the test payment source, with "Test payment, no money
+  is taken" on the Support card and the support screen. The rule is `testPaymentsOn` in
+  `src/config/supportFlag.ts`: development builds follow the dev gallery switch; any other build
+  only when the installed build's own update channel (`Updates.channel`, fixed in the build, so an
+  update can't change it) is `preview` and it has no store-test marker. Metro bundles the test
+  source (`devSupport.ts`) on the development and preview channels, but not in a store-test build
+  (`EXPO_PUBLIC_BUILD_PROFILE=store-test`) and never on production. store-test and production
+  always use real payments: `npm run check:release` fails if a store-test or production bundle
+  would keep the test source, if the rule would turn it on for them, or if any profile but
+  `preview` uses the `preview` update channel. `npm run check:release-bundle` now exports preview,
+  store-test and production, and requires the marker in preview only. The dev gallery's support
+  panel stays development-only. A store-test **update** is made with the same `preview` EAS
+  environment, so its bundle can contain the test source; the installed store-test build's channel
+  keeps it off.
+- **When the store can't load the prices,** the Support card still shows (whenever the support
+  screens exist: support and this store on, signed in). The support screen says "The store couldn’t
+  load the support options right now. Please try again." with "Try again" (also offline, and when
+  the store answered with no amounts at all). A store that sells only one kind here keeps "Support
+  isn’t available on this phone right now." for the other kind, with no button.
+- JavaScript only: no server, database or native change, so it ships to 1.2.1 builds as an EAS
+  Update. `expo-updates` is already in those builds.
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then
@@ -1103,9 +1494,9 @@ update the entry above.
 | O1 | App name in English and Armenian, and the icon | "Bible Steps"; Armenian name to choose | Step 5 (store listing) |
 | O2 | Bundle ID / package name (permanent after the first store upload) | `am.david.biblesteps` | Task 1.9 (iOS) or Step 2 |
 | O3 | Armenian form of address in the app | polite «Դուք» | Task 1.2 |
-| O4 | Bible versions for "Read the passage" | English NIV (111), Armenian New Etchmiadzin (2860) | Task 1.3 |
+| O4 | Bible versions for "Read the passage" | English NIV (111), Armenian New Etchmiadzin (2860), Russian Synodal (400, D99) | Task 1.3 |
 | O5 | Show the right answer on the first wrong answer (D26) | yes | Task 1.4 |
-| O6 | Sign-up after the first lesson required, or allow "Not now" (D34) | decided Dec 9, 2026: required | Step 2 |
+| O6 | Sign-up after the first lesson required, or allow "Not now" (D34) | decided Dec 9, 2026: required; changed Dec 31, 2026: "Not now" (D104) | done |
 | O7 | Legal check in Armenia: consent text, minimum age (D22), notifying the data-protection agency, privacy policy | to do with a lawyer | before Step 2 reaches testers |
 | O8 | Crash reports with no personal data on by default, or only after consent | on by default, with a switch in Settings | Step 5 |
 | O9 | Declare learning progress as sensitive "religious beliefs" data in Apple's and Google's privacy forms | yes (the safe choice) | Step 5 |

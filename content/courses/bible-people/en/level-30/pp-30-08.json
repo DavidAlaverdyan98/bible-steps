@@ -1,0 +1,93 @@
+{
+  "id": "pp-30-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 30,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Three anxious days",
+  "passageLabel": "The Gospel of Luke, the second chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "41-52"
+  },
+  "estMinutes": 4,
+  "summary": "On the way home from the passover Joseph and Mary found the boy missing. After three days they found him in the temple, and he went home with them and was subject to them.",
+  "exercises": [
+    {
+      "id": "pp-30-08-e1",
+      "type": "true_false",
+      "statement": "Jesus refused to obey Mary and Joseph after this.",
+      "answer": false,
+      "explain": "Jesus was subject to Mary and Joseph after this. He grew in their home."
+    },
+    {
+      "id": "pp-30-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They go up to the feast",
+        "They miss the boy",
+        "They find him after three days",
+        "He goes home with them"
+      ],
+      "explain": "The boy grew in wisdom under Joseph's roof."
+    },
+    {
+      "id": "pp-30-08-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Passover",
+          "right": "They went up yearly"
+        },
+        {
+          "left": "Temple",
+          "right": "Where they found him"
+        },
+        {
+          "left": "Doctors",
+          "right": "Teachers he questioned"
+        },
+        {
+          "left": "Nazareth",
+          "right": "Where he obeyed them"
+        }
+      ],
+      "explain": "Joseph's fatherly care was tested."
+    },
+    {
+      "id": "pp-30-08-e4",
+      "type": "fill_gap",
+      "text": "And he went down with them, and came to Nazareth, and was ___ unto them.",
+      "options": [
+        "subject",
+        "a stranger",
+        "a teacher"
+      ],
+      "answer": 0,
+      "explain": "He honoured his home."
+    },
+    {
+      "id": "pp-30-08-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Mary say Joseph and she had done?",
+      "options": [
+        "Asked the priests for help",
+        "Sought him sorrowing",
+        "Gone home without him",
+        "Waited calmly"
+      ],
+      "answer": 1,
+      "explain": "Both felt the worry."
+    }
+  ],
+  "reflection": "How do you respond when those you love surprise you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

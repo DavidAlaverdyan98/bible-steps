@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "A righteous Branch",
+  "passageLabel": "The Book of Jeremiah, the twenty-third chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 23,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "God pronounced woe on shepherds who scattered his flock. He promised to gather the remnant and raise up a righteous Branch from David, a King called the Lord our righteousness.",
+  "exercises": [
+    {
+      "id": "pp-21-15-e1",
+      "type": "multiple_choice",
+      "prompt": "What would that king be called?",
+      "options": [
+        "The keeper of gold",
+        "The Lord our righteousness",
+        "The mighty warrior",
+        "The king of Babylon"
+      ],
+      "answer": 1,
+      "explain": "His name speaks of what he gives."
+    },
+    {
+      "id": "pp-21-15-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pastors",
+          "right": "Scattered the flock"
+        },
+        {
+          "left": "Remnant",
+          "right": "Gathered by God"
+        },
+        {
+          "left": "Branch",
+          "right": "Raised unto David"
+        },
+        {
+          "left": "North country",
+          "right": "From where Israel would be led back"
+        }
+      ],
+      "explain": "God himself cares for his scattered people."
+    },
+    {
+      "id": "pp-21-15-e3",
+      "type": "true_false",
+      "statement": "God promised a righteous Branch from David.",
+      "answer": true,
+      "explain": "The hope is a good king."
+    },
+    {
+      "id": "pp-21-15-e4",
+      "type": "fill_gap",
+      "text": "Woe be unto the ___ that destroy and scatter the sheep of my pasture.",
+      "options": [
+        "pastors",
+        "merchants",
+        "soldiers"
+      ],
+      "answer": 0,
+      "explain": "Bad leaders answer to God."
+    },
+    {
+      "id": "pp-21-15-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God condemns bad shepherds",
+        "He will gather his flock",
+        "He will set good shepherds",
+        "He promises a righteous King"
+      ],
+      "explain": "Judgment turns to hope."
+    }
+  ],
+  "reflection": "How does God want you to care for those in your charge?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-43",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 43,
+  "version": 1,
+  "status": "draft",
+  "title": "God proclaims his name",
+  "passageLabel": "The Book of Exodus, the thirty-fourth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 34,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Moses cut two new tables of stone and climbed Sinai early in the morning. The Lord came down and proclaimed that he is merciful, gracious, longsuffering and full of goodness and truth, and Moses worshipped.",
+  "exercises": [
+    {
+      "id": "pp-7-43-e1",
+      "type": "true_false",
+      "statement": "Moses took wooden boards up the mountain in place of the broken tables.",
+      "answer": false,
+      "explain": "Moses cut new tables of stone and took them up the mountain. God was willing to write his words again."
+    },
+    {
+      "id": "pp-7-43-e2",
+      "type": "multiple_choice",
+      "prompt": "How did the Lord describe himself to Moses?",
+      "options": [
+        "Distant and silent",
+        "Quick to punish and harsh",
+        "Merciful and gracious",
+        "Changeable and forgetful"
+      ],
+      "answer": 2,
+      "explain": "God showed mercy to a people who had failed."
+    },
+    {
+      "id": "pp-7-43-e3",
+      "type": "fill_gap",
+      "text": "The Lord God, merciful and gracious, ___, and abundant in goodness and truth.",
+      "options": [
+        "unseen",
+        "longsuffering",
+        "mighty"
+      ],
+      "answer": 1,
+      "explain": "He is slow to anger and patient."
+    },
+    {
+      "id": "pp-7-43-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Two new tables",
+          "right": "Prepared by Moses"
+        },
+        {
+          "left": "The cloud",
+          "right": "The Lord descended in it"
+        },
+        {
+          "left": "Moses",
+          "right": "Bowed his head and worshipped"
+        },
+        {
+          "left": "Covenant",
+          "right": "God said he would make one"
+        }
+      ],
+      "explain": "After a great failure God renewed the relationship."
+    },
+    {
+      "id": "pp-7-43-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses cuts the tables of stone",
+        "He goes up early in the morning",
+        "The Lord proclaims his name",
+        "Moses bows and worships"
+      ],
+      "explain": "These words are repeated many times in the Old Testament."
+    }
+  ],
+  "reflection": "Which of God's qualities do you most need to trust today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

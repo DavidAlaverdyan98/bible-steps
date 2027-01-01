@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-71",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 71,
+  "version": 1,
+  "status": "draft",
+  "title": "Known completely",
+  "passageLabel": "Psalms, the one hundred and thirty-ninth psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 139,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "David said that the Lord has searched him and knows him, and that he cannot flee from God's Spirit. Even the darkness is not dark to him.",
+  "exercises": [
+    {
+      "id": "pp-15-71-e1",
+      "type": "true_false",
+      "statement": "David says that no place can hide him from God's presence.",
+      "answer": true,
+      "explain": "God is near everywhere."
+    },
+    {
+      "id": "pp-15-71-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Thou hast searched me and known me",
+        "Whither shall I go from thy spirit",
+        "If I take the wings of the morning",
+        "The darkness hideth not from thee"
+      ],
+      "explain": "Being known can be a comfort."
+    },
+    {
+      "id": "pp-15-71-e3",
+      "type": "multiple_choice",
+      "prompt": "What does David say about darkness before God?",
+      "options": [
+        "It belongs to another",
+        "It blinds him",
+        "It hideth not from him",
+        "It keeps him away"
+      ],
+      "answer": 2,
+      "explain": "Night and day are alike to God."
+    },
+    {
+      "id": "pp-15-71-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Downsitting",
+          "right": "God knows it"
+        },
+        {
+          "left": "Wings of the morning",
+          "right": "Even there God's hand leads"
+        },
+        {
+          "left": "Darkness",
+          "right": "Shineth as the day to God"
+        },
+        {
+          "left": "Thought",
+          "right": "Understood afar off"
+        }
+      ],
+      "explain": "Nothing about us is hidden from him."
+    },
+    {
+      "id": "pp-15-71-e5",
+      "type": "fill_gap",
+      "text": "O Lord, thou hast searched me, and ___ me.",
+      "options": [
+        "sent",
+        "known",
+        "forgotten"
+      ],
+      "answer": 1,
+      "explain": "The psalm begins with being fully known."
+    }
+  ],
+  "reflection": "How does it feel to be fully known and still loved by God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

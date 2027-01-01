@@ -6,34 +6,34 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "Enough, Lord",
-  "passageLabel": "Elijah under the broom tree in the first book of Kings",
+  "title": "Fire from heaven",
+  "passageLabel": "The First Book of the Kings, the eighteenth chapter",
   "passageRef": {
     "book": "1KI",
-    "chapter": 19,
-    "verses": "1-8"
+    "chapter": 18,
+    "verses": "30-40"
   },
   "estMinutes": 4,
-  "summary": "Right after his greatest victory Elijah receives a death threat from Queen Jezebel. He runs for his life, leaves his servant behind and walks alone into the wilderness. There he sits down and tells God that he cannot go on.",
+  "summary": "Elijah rebuilt the altar of the Lord with twelve stones and had water poured over the sacrifice three times. The fire of the Lord fell, and the people confessed that the Lord is God.",
   "exercises": [
     {
       "id": "pp-17-06-e1",
       "type": "true_false",
-      "statement": "A strong believer never feels hopeless.",
-      "answer": false,
-      "explain": "Elijah was one of the greatest prophets, and he wished to die."
+      "statement": "Elijah had water poured on the sacrifice three times.",
+      "answer": true,
+      "explain": "No one could say the fire was a trick."
     },
     {
       "id": "pp-17-06-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "A messenger brings the threat",
-        "Elijah walks a day into the wilderness",
-        "He eats and sleeps again",
-        "He goes on in the strength of that food"
+        "Elijah repairs the altar",
+        "Water is poured on the sacrifice",
+        "Elijah prays to the Lord",
+        "The people say the Lord is God"
       ],
-      "explain": "Sometimes the holiest thing you can do is to eat, rest and let God care for you."
+      "explain": "The answer brought confession."
     },
     {
       "id": "pp-17-06-e3",
@@ -41,54 +41,53 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Jezebel",
-          "right": "Sends a threat"
+          "left": "Twelve stones",
+          "right": "According to the tribes of Jacob"
         },
         {
-          "left": "Beersheba",
-          "right": "Where the servant stays behind"
+          "left": "Trench",
+          "right": "Filled with water"
         },
         {
-          "left": "The tree",
-          "right": "Gives a little shade"
+          "left": "Evening offering",
+          "right": "The time Elijah prayed"
         },
         {
-          "left": "The angel",
-          "right": "Touches him twice"
+          "left": "Kishon",
+          "right": "Brook where the prophets of Baal died"
         }
       ],
-      "explain": "God cared for body and soul before he spoke of a new task."
+      "explain": "God answered so that hearts might turn back."
     },
     {
       "id": "pp-17-06-e4",
       "type": "multiple_choice",
-      "prompt": "What did Elijah find beside his head when he woke up?",
+      "prompt": "How many stones did Elijah use for the altar?",
       "options": [
-        "Fresh bread and a jar of water",
-        "A sword",
-        "His old cloak",
-        "A letter from the king"
+        "Twelve",
+        "Seven",
+        "Three",
+        "Forty"
       ],
       "answer": 0,
-      "explain": "God's first answer to his despair was food and sleep."
+      "explain": "One for each tribe of the sons of Jacob."
     },
     {
       "id": "pp-17-06-e5",
       "type": "fill_gap",
-      "text": "The ___ is too long for you, said the angel.",
+      "text": "Then the fire of the Lord fell, and consumed the burnt ___.",
       "options": [
-        "night",
-        "story",
-        "journey"
+        "city",
+        "mountain",
+        "sacrifice"
       ],
       "answer": 2,
-      "explain": "The angel spoke kindly about his weakness."
+      "explain": "Even the water in the trench was licked up."
     }
   ],
-  "reflection": "What do you need most when you are exhausted?",
+  "reflection": "What has turned your heart back to God?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: This lesson speaks of a man who wished to die. The app could add a line telling readers to talk to someone they trust when they feel this way."
+    "reviewedBy": []
   }
 }

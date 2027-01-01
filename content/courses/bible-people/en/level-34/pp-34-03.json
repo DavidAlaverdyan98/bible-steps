@@ -6,59 +6,59 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "From night to light",
-  "passageLabel": "Jesus answers Nicodemus in the Gospel of John",
+  "title": "Look and live",
+  "passageLabel": "The Book of Numbers, the twenty-first chapter",
   "passageRef": {
-    "book": "JHN",
-    "chapter": 3,
-    "verses": "9-21"
+    "book": "NUM",
+    "chapter": 21,
+    "verses": "4-9"
   },
   "estMinutes": 4,
-  "summary": "Nicodemus asks: how can this be? Jesus wonders that a teacher of Israel does not know it, and then he tells him the heart of the good news. He ends with a picture that fits a night visitor well: light has come into the world.",
+  "summary": "When the people spoke against God and Moses, fiery serpents bit them. God told Moses to set a serpent on a pole, and whoever looked upon it lived. Jesus told Nicodemus this pointed to himself.",
   "exercises": [
     {
       "id": "pp-34-03-e1",
       "type": "fill_gap",
-      "text": "Whoever does what is true comes to the ___.",
+      "text": "And it came to pass, that if a serpent had bitten any man, when he beheld the serpent of ___, he lived.",
       "options": [
-        "light",
-        "palace",
-        "desert"
+        "brass",
+        "silver",
+        "wood"
       ],
       "answer": 0,
-      "explain": "Nicodemus had come out of the night, and that was a first step."
+      "explain": "Moses made it of brass."
     },
     {
       "id": "pp-34-03-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Nicodemus asks a last question",
-        "Jesus speaks about being lifted up",
-        "Jesus speaks about God's love",
-        "Jesus speaks about light and darkness"
+        "The people speak against God",
+        "Serpents come among them",
+        "They confess and Moses prays",
+        "Whoever looks lives"
       ],
-      "explain": "We do not hear Nicodemus's answer yet, but the story is not over."
+      "explain": "This old story helps explain the gospel."
     },
     {
       "id": "pp-34-03-e3",
       "type": "true_false",
-      "statement": "Jesus called Nicodemus a teacher of Israel.",
-      "answer": true,
-      "explain": "Even a learned man can still learn the most important thing."
+      "statement": "Looking at the brass serpent did nothing for those who were bitten.",
+      "answer": false,
+      "explain": "Looking at the brass serpent brought life. It was a sign of trusting God."
     },
     {
       "id": "pp-34-03-e4",
       "type": "multiple_choice",
-      "prompt": "Why do some people hate the light, as Jesus says?",
+      "prompt": "What did the bitten people need to do to live?",
       "options": [
-        "Because it shows what they have done",
-        "Because it is new",
-        "Because it hurts their eyes",
-        "Because it is expensive"
+        "Look upon the serpent on the pole",
+        "Climb the mountain",
+        "Pay a sacrifice of gold",
+        "Return to Egypt"
       ],
       "answer": 0,
-      "explain": "Light uncovers, and it also heals."
+      "explain": "Trust was simple, not clever."
     },
     {
       "id": "pp-34-03-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Nicodemus",
-          "right": "Asks how it can be"
+          "left": "Mount Hor",
+          "right": "Where they journeyed from"
         },
         {
-          "left": "The Son of Man",
-          "right": "Came down from heaven"
+          "left": "Serpents",
+          "right": "Sent among the people"
         },
         {
-          "left": "Darkness",
-          "right": "Hides evil deeds"
+          "left": "Moses",
+          "right": "Prayed for the people"
         },
         {
-          "left": "Light",
-          "right": "Shows what is done in God"
+          "left": "Pole",
+          "right": "Held the brass serpent"
         }
       ],
-      "explain": "The most famous sentence of the Bible was first spoken in a conversation at night."
+      "explain": "The remedy came when they confessed their sin."
     }
   ],
-  "reflection": "Which part of your life would you like to bring into the light?",
+  "reflection": "What would it mean for you to look to Jesus and live?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

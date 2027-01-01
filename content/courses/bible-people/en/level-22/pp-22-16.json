@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "Two sticks",
+  "passageLabel": "The Book of Ezekiel, the thirty-seventh chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 37,
+    "verses": "15-28"
+  },
+  "estMinutes": 4,
+  "summary": "God told Ezekiel to take two sticks, one for Judah and one for Joseph, and join them in his hand. God promised to make the divided people one nation with one king, and to set his sanctuary among them.",
+  "exercises": [
+    {
+      "id": "pp-22-16-e1",
+      "type": "true_false",
+      "statement": "God promised that the two would stay apart for ever.",
+      "answer": false,
+      "explain": "God promised that the two would become one. The old division would be healed."
+    },
+    {
+      "id": "pp-22-16-e2",
+      "type": "fill_gap",
+      "text": "And I will make them one ___ in the land upon the mountains of Israel.",
+      "options": [
+        "nation",
+        "house",
+        "city"
+      ],
+      "answer": 0,
+      "explain": "Unity would be God's work."
+    },
+    {
+      "id": "pp-22-16-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ezekiel takes two sticks",
+        "He writes a name on each",
+        "He joins them into one",
+        "God explains the meaning"
+      ],
+      "explain": "The sign made a promise visible."
+    },
+    {
+      "id": "pp-22-16-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Judah",
+          "right": "First stick"
+        },
+        {
+          "left": "Joseph",
+          "right": "Second stick, for Ephraim"
+        },
+        {
+          "left": "One king",
+          "right": "To them all"
+        },
+        {
+          "left": "Covenant",
+          "right": "Of peace"
+        }
+      ],
+      "explain": "God joins what sin has broken."
+    },
+    {
+      "id": "pp-22-16-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the two sticks stand for?",
+      "options": [
+        "Priests and kings",
+        "Judah and Joseph",
+        "Heaven and earth",
+        "Moses and Aaron"
+      ],
+      "answer": 1,
+      "explain": "The tribes had been divided."
+    }
+  ],
+  "reflection": "Is there a broken relationship you can ask God to heal?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

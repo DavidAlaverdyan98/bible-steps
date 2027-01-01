@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Half obedience",
+  "passageLabel": "The First Book of Samuel, the fifteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 15,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "God sent Saul against Amalek for what they had done to Israel on the way out of Egypt. Saul spared King Agag and the best of the flocks, doing only part of what God said.",
+  "exercises": [
+    {
+      "id": "pp-13-08-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did God send Saul against Amalek?",
+      "options": [
+        "For what Amalek did to Israel on the way from Egypt",
+        "Because they asked for a king",
+        "Because they refused to trade",
+        "Because they built a temple"
+      ],
+      "answer": 0,
+      "explain": "God remembered the cruelty done to his people."
+    },
+    {
+      "id": "pp-13-08-e2",
+      "type": "true_false",
+      "statement": "Saul destroyed every sheep and ox exactly as he had been told.",
+      "answer": false,
+      "explain": "Saul and the people spared the best of the sheep and oxen. They kept what pleased them and destroyed the worthless."
+    },
+    {
+      "id": "pp-13-08-e3",
+      "type": "fill_gap",
+      "text": "But Saul and the people spared ___, and the best of the sheep.",
+      "options": [
+        "Agag",
+        "Samuel",
+        "David"
+      ],
+      "answer": 0,
+      "explain": "This was the heart of the disobedience."
+    },
+    {
+      "id": "pp-13-08-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Samuel",
+          "right": "Brought the command"
+        },
+        {
+          "left": "Agag",
+          "right": "King of the Amalekites"
+        },
+        {
+          "left": "Telaim",
+          "right": "Where Saul gathered the people"
+        },
+        {
+          "left": "Best",
+          "right": "Kept back from destruction"
+        }
+      ],
+      "explain": "Choosing which parts to obey is not obedience."
+    },
+    {
+      "id": "pp-13-08-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel gives the command",
+        "Saul gathers the people",
+        "He strikes Amalek",
+        "He keeps Agag and the best animals"
+      ],
+      "explain": "Saul's heart was divided."
+    }
+  ],
+  "reflection": "Which part of God's will do you keep for yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

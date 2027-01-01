@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-43",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 43,
+  "version": 1,
+  "status": "draft",
+  "title": "In Rome",
+  "passageLabel": "The Acts of the Apostles, the twenty-eighth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 28,
+    "verses": "16-31"
+  },
+  "estMinutes": 4,
+  "summary": "In Rome Paul lived by himself with a soldier who guarded him and called the Jewish leaders. Some believed and some did not, and for two years he preached the kingdom of God with all confidence.",
+  "exercises": [
+    {
+      "id": "pp-36-43-e1",
+      "type": "fill_gap",
+      "text": "Preaching the kingdom of God, and teaching those things which concern the Lord Jesus Christ, with all ___.",
+      "options": [
+        "profit",
+        "silence",
+        "confidence"
+      ],
+      "answer": 2,
+      "explain": "Chains did not chain the word."
+    },
+    {
+      "id": "pp-36-43-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul arrives in Rome",
+        "He calls the Jewish leaders",
+        "Some believe and some do not",
+        "He preaches for two years"
+      ],
+      "explain": "The promise of Rome was fulfilled."
+    },
+    {
+      "id": "pp-36-43-e3",
+      "type": "multiple_choice",
+      "prompt": "How long did Paul dwell in his own hired house?",
+      "options": [
+        "One month",
+        "Twelve years",
+        "Two whole years",
+        "Seven days"
+      ],
+      "answer": 2,
+      "explain": "He received all who came to him."
+    },
+    {
+      "id": "pp-36-43-e4",
+      "type": "true_false",
+      "statement": "Even as a prisoner Paul went on preaching.",
+      "answer": true,
+      "explain": "No man forbade him."
+    },
+    {
+      "id": "pp-36-43-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Soldier",
+          "right": "Guarded him"
+        },
+        {
+          "left": "Chief of the Jews",
+          "right": "Called together after three days"
+        },
+        {
+          "left": "Law and prophets",
+          "right": "From which he persuaded them"
+        },
+        {
+          "left": "Isaiah",
+          "right": "Whose words Paul quoted"
+        }
+      ],
+      "explain": "The book of Acts ends with the gospel still moving."
+    }
+  ],
+  "reflection": "What can you still do for God when your freedom is limited?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

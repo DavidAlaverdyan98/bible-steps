@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "A sure cornerstone",
+  "passageLabel": "The Book of Isaiah, the twenty-eighth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 28,
+    "verses": "14-17"
+  },
+  "estMinutes": 4,
+  "summary": "Rulers boasted that lies would protect them. God answered that he lays in Zion a tried and precious cornerstone, and the one who believes shall not make haste.",
+  "exercises": [
+    {
+      "id": "pp-20-12-e1",
+      "type": "true_false",
+      "statement": "The rulers said they trusted in the truth alone.",
+      "answer": false,
+      "explain": "The rulers said they had made lies their refuge. They trusted in something false."
+    },
+    {
+      "id": "pp-20-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The rulers speak of their covenant with death",
+        "God lays a tried stone",
+        "He measures with line and plummet",
+        "The refuge of lies is swept away"
+      ],
+      "explain": "Only a true foundation will stand."
+    },
+    {
+      "id": "pp-20-12-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Line",
+          "right": "Measure of judgment"
+        },
+        {
+          "left": "Plummet",
+          "right": "Measure of righteousness"
+        },
+        {
+          "left": "Hail",
+          "right": "Sweeps away the refuge of lies"
+        },
+        {
+          "left": "Scornful men",
+          "right": "Rulers in Jerusalem"
+        }
+      ],
+      "explain": "False shelter fails in the storm."
+    },
+    {
+      "id": "pp-20-12-e4",
+      "type": "multiple_choice",
+      "prompt": "What does God lay in Zion?",
+      "options": [
+        "A new altar",
+        "A high tower",
+        "A golden throne",
+        "A precious corner stone"
+      ],
+      "answer": 3,
+      "explain": "It is a sure foundation."
+    },
+    {
+      "id": "pp-20-12-e5",
+      "type": "fill_gap",
+      "text": "He that believeth shall not make ___.",
+      "options": [
+        "war",
+        "gifts",
+        "haste"
+      ],
+      "answer": 2,
+      "explain": "Faith gives a calm heart."
+    }
+  ],
+  "reflection": "What are you building your safety on?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

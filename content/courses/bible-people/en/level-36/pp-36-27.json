@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-27",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 27,
+  "version": 1,
+  "status": "draft",
+  "title": "Two years in Ephesus",
+  "passageLabel": "The Acts of the Apostles, the nineteenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 19,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "At Ephesus Paul found disciples who knew only John's baptism, and they were baptized in the name of Jesus. He taught for two years, so that all in Asia heard the word of the Lord Jesus.",
+  "exercises": [
+    {
+      "id": "pp-36-27-e1",
+      "type": "multiple_choice",
+      "prompt": "How long did the teaching in the school of Tyrannus go on?",
+      "options": [
+        "Two days",
+        "Twelve years",
+        "Two years",
+        "One week"
+      ],
+      "answer": 2,
+      "explain": "The word spread widely."
+    },
+    {
+      "id": "pp-36-27-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul finds the disciples",
+        "They are baptized in Jesus' name",
+        "He speaks in the synagogue",
+        "He teaches daily in the school"
+      ],
+      "explain": "Faithful daily work bore wide fruit."
+    },
+    {
+      "id": "pp-36-27-e3",
+      "type": "fill_gap",
+      "text": "So that all they which dwelt in Asia heard the word of the Lord ___.",
+      "options": [
+        "only",
+        "quietly",
+        "Jesus"
+      ],
+      "answer": 2,
+      "explain": "The gospel went through the region."
+    },
+    {
+      "id": "pp-36-27-e4",
+      "type": "true_false",
+      "statement": "Paul's teaching in Ephesus reached much of Asia.",
+      "answer": true,
+      "explain": "He stayed and taught patiently."
+    },
+    {
+      "id": "pp-36-27-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Apollos",
+          "right": "Was at Corinth"
+        },
+        {
+          "left": "Twelve",
+          "right": "About the number of men"
+        },
+        {
+          "left": "Three months",
+          "right": "Paul spoke in the synagogue"
+        },
+        {
+          "left": "School of Tyrannus",
+          "right": "Where he disputed daily"
+        }
+      ],
+      "explain": "Patient teaching spreads far."
+    }
+  ],
+  "reflection": "What long, patient work is God asking of you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

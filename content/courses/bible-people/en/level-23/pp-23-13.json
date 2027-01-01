@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Four beasts and one like a man",
+  "passageLabel": "The Book of Daniel, the seventh chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 7,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "In a night vision Daniel saw four great beasts rise from the sea. Then one like the Son of man came with the clouds to the Ancient of days and was given an everlasting kingdom.",
+  "exercises": [
+    {
+      "id": "pp-23-13-e1",
+      "type": "fill_gap",
+      "text": "His dominion is an everlasting dominion, which shall not pass ___.",
+      "options": [
+        "through",
+        "by",
+        "away"
+      ],
+      "answer": 2,
+      "explain": "Kingdoms of the world come and go."
+    },
+    {
+      "id": "pp-23-13-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Lion",
+          "right": "With eagle's wings"
+        },
+        {
+          "left": "Bear",
+          "right": "Three ribs in its mouth"
+        },
+        {
+          "left": "Leopard",
+          "right": "Four wings and four heads"
+        },
+        {
+          "left": "Fourth beast",
+          "right": "Great iron teeth"
+        }
+      ],
+      "explain": "Fierce powers are not the last word."
+    },
+    {
+      "id": "pp-23-13-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Four winds strive on the sea",
+        "Four beasts rise",
+        "The Ancient of days sits",
+        "One like the Son of man receives the kingdom"
+      ],
+      "explain": "The vision lifts the eyes above chaos."
+    },
+    {
+      "id": "pp-23-13-e4",
+      "type": "true_false",
+      "statement": "The kingdom given to the one like the Son of man will soon pass away.",
+      "answer": false,
+      "explain": "The kingdom given to the one like the Son of man will not pass away. His rule is unlike the beasts."
+    },
+    {
+      "id": "pp-23-13-e5",
+      "type": "multiple_choice",
+      "prompt": "To whom did the one like the Son of man come?",
+      "options": [
+        "The high priest",
+        "The Ancient of days",
+        "The angel of death",
+        "The king of Babylon"
+      ],
+      "answer": 1,
+      "explain": "He was brought near before him."
+    }
+  ],
+  "reflection": "Which power frightens you, and who rules above it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

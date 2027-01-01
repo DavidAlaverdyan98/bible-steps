@@ -6,47 +6,47 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A birthright for a bowl of soup",
-  "passageLabel": "Jacob and Esau grow up in Genesis",
+  "title": "Born holding the heel",
+  "passageLabel": "The Book of Genesis, the twenty-fifth chapter",
   "passageRef": {
     "book": "GEN",
     "chapter": 25,
-    "verses": "19-34"
+    "verses": "21-26"
   },
   "estMinutes": 4,
-  "summary": "Even before they are born, the twins struggle inside their mother, and Jacob is born holding his brother's heel. Esau becomes a hunter, and Jacob stays near the tents. One day hungry Esau sells Jacob his rights as the firstborn for a meal, as if they were worth nothing.",
+  "summary": "Rebekah gave birth to twins after Isaac had prayed for her. Esau came first, and Jacob followed with his hand holding his brother's heel, and this became the meaning heard in his name.",
   "exercises": [
     {
       "id": "pp-5-01-e1",
       "type": "multiple_choice",
-      "prompt": "What did Jacob demand before he gave Esau the food?",
+      "prompt": "What was Esau like when he was born?",
       "options": [
-        "A sheep",
-        "An oath",
-        "A cloak",
-        "A bow"
+        "Tall with dark eyes",
+        "Red and covered with hair",
+        "Weak and pale as wax",
+        "Small and very quiet"
       ],
       "answer": 1,
-      "explain": "He used his brother's hunger for his own gain."
+      "explain": "His look gave him his name and later marked him apart from Jacob."
     },
     {
       "id": "pp-5-01-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Rebekah feels the children struggle",
-        "The twins are born",
-        "Esau becomes a hunter",
-        "Esau sells his birthright"
+        "Rebekah carries twins",
+        "God says that two nations are in her womb",
+        "Esau is born first",
+        "Jacob follows holding his heel"
       ],
-      "explain": "Jacob wanted something good, but he took it in a wrong way."
+      "explain": "The struggle began even before they saw the light."
     },
     {
       "id": "pp-5-01-e3",
       "type": "true_false",
-      "statement": "Rebekah asked the Lord why the children struggled inside her.",
-      "answer": true,
-      "explain": "The answer spoke of two nations and said that the older would serve the younger."
+      "statement": "Jacob was born before his brother Esau.",
+      "answer": false,
+      "explain": "Jacob was born holding on to his brother's heel. From his first moment he seemed to be reaching for the place of the firstborn."
     },
     {
       "id": "pp-5-01-e4",
@@ -55,37 +55,37 @@
       "pairs": [
         {
           "left": "Isaac",
-          "right": "Prays for his wife"
+          "right": "Was sixty years old at the birth"
         },
         {
           "left": "Rebekah",
-          "right": "Asks God a question"
+          "right": "Mother of the twins"
         },
         {
           "left": "Esau",
-          "right": "Comes in tired from the field"
+          "right": "The firstborn"
         },
         {
           "left": "Jacob",
-          "right": "Is cooking by the tents"
+          "right": "The second born"
         }
       ],
-      "explain": "Two brothers in one house wanted very different things."
+      "explain": "Two lives began together and went very different ways."
     },
     {
       "id": "pp-5-01-e5",
       "type": "fill_gap",
-      "text": "Esau thought: I am about to die, so what good is my ___ to me?",
+      "text": "And after that came his brother out, and his hand took hold on Esau's ___.",
       "options": [
-        "tent",
-        "brother",
-        "birthright"
+        "hand",
+        "hair",
+        "heel"
       ],
       "answer": 2,
-      "explain": "He gave away the future for one moment of comfort."
+      "explain": "The name Jacob is tied to this grasp."
     }
   ],
-  "reflection": "What precious thing might you be giving away for a quick comfort?",
+  "reflection": "What has shaped you from the beginning of your life?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

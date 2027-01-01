@@ -6,59 +6,59 @@
   "position": 12,
   "version": 1,
   "status": "draft",
-  "title": "Riot in the temple",
-  "passageLabel": "Paul is arrested in Jerusalem in the Acts of the Apostles",
+  "title": "Do not worship us",
+  "passageLabel": "The Acts of the Apostles, the fourteenth chapter",
   "passageRef": {
     "book": "ACT",
-    "chapter": 21,
-    "verses": "27-40"
+    "chapter": 14,
+    "verses": "8-18"
   },
   "estMinutes": 4,
-  "summary": "Some people see Paul in the temple and shout that he has brought foreigners into the holy place. In a few minutes the whole city is in uproar, and the crowd wants to kill him. Roman soldiers pull him out, and on the stairs Paul asks to be allowed to say something.",
+  "summary": "At Lystra Paul healed a man who had never walked. The people took them for gods and would sacrifice to them, but Paul and Barnabas rent their clothes and said they were men like them.",
   "exercises": [
     {
       "id": "pp-36-12-e1",
       "type": "multiple_choice",
-      "prompt": "In what language did Paul first speak to the commander, to his surprise?",
+      "prompt": "Why did the people of Lystra bring oxen and garlands?",
       "options": [
-        "Persian",
-        "Latin",
-        "Greek",
-        "Egyptian"
+        "It was a wedding",
+        "To thank the Romans",
+        "They thought the apostles were gods",
+        "They wanted to sell them"
       ],
       "answer": 2,
-      "explain": "The commander had taken him for a rebel from Egypt."
+      "explain": "Paul stopped them at once."
     },
     {
       "id": "pp-36-12-e2",
       "type": "true_false",
-      "statement": "The people had really seen Paul bring a foreigner into the temple.",
-      "answer": false,
-      "explain": "They had only seen a foreigner with him in the city and supposed the rest."
+      "statement": "Paul and Barnabas refused to be worshipped.",
+      "answer": true,
+      "explain": "They gave glory to the living God."
     },
     {
       "id": "pp-36-12-e3",
       "type": "fill_gap",
-      "text": "I am a Jew from ___, a citizen of no unimportant city.",
+      "text": "Sirs, why do ye these things? We also are men of like passions with ___.",
       "options": [
-        "Athens",
-        "Rome",
-        "Tarsus"
+        "kings",
+        "gods",
+        "you"
       ],
       "answer": 2,
-      "explain": "Paul was proud of his home and used it to gain a hearing."
+      "explain": "This is humility in the face of praise."
     },
     {
       "id": "pp-36-12-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Paul is seized in the temple",
-        "The commander runs down with soldiers",
-        "Paul asks for permission to speak",
-        "The crowd becomes silent"
+        "A lame man is healed",
+        "The crowd calls them gods",
+        "The apostles tear their clothes",
+        "They point to the living God"
       ],
-      "explain": "To the people who had just beaten him Paul wanted to tell the good news."
+      "explain": "Even then they hardly restrained the crowd."
     },
     {
       "id": "pp-36-12-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The crowd",
-          "right": "Shouts one thing and another"
+          "left": "Lystra",
+          "right": "Where the man was healed"
         },
         {
-          "left": "The commander",
-          "right": "Has him bound with two chains"
+          "left": "Jupiter",
+          "right": "What they called Barnabas"
         },
         {
-          "left": "The soldiers",
-          "right": "Carry him up the stairs"
+          "left": "Mercurius",
+          "right": "What they called Paul"
         },
         {
-          "left": "Paul",
-          "right": "Motions with his hand for silence"
+          "left": "Rain",
+          "right": "A witness God gave"
         }
       ],
-      "explain": "A false rumour had nearly cost Paul his life."
+      "explain": "God left not himself without witness."
     }
   ],
-  "reflection": "Have you ever judged someone because of a rumour?",
+  "reflection": "Where do you need to give the credit to God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-40",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 40,
+  "version": 1,
+  "status": "draft",
+  "title": "Corrected by Paul",
+  "passageLabel": "The Letter to the Galatians, the second chapter",
+  "passageRef": {
+    "book": "GAL",
+    "chapter": 2,
+    "verses": "11-14"
+  },
+  "estMinutes": 4,
+  "summary": "At Antioch Peter ate with Gentiles but withdrew when some came, fearing them. Paul withstood him to the face, because he was not walking according to the truth of the gospel.",
+  "exercises": [
+    {
+      "id": "pp-31-40-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did Peter withdraw from the Gentiles?",
+      "options": [
+        "Fearing those of the circumcision",
+        "Because Jesus told him to",
+        "To go fishing",
+        "Because of illness"
+      ],
+      "answer": 0,
+      "explain": "Others followed his example."
+    },
+    {
+      "id": "pp-31-40-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter eats with Gentiles",
+        "Certain men come from James",
+        "Peter separates himself",
+        "Paul speaks openly to him"
+      ],
+      "explain": "Growth includes being corrected."
+    },
+    {
+      "id": "pp-31-40-e3",
+      "type": "true_false",
+      "statement": "Even Peter needed to be corrected.",
+      "answer": true,
+      "explain": "Leaders can also fail."
+    },
+    {
+      "id": "pp-31-40-e4",
+      "type": "fill_gap",
+      "text": "I withstood him to the face, because he was to be ___.",
+      "options": [
+        "praised",
+        "blamed",
+        "crowned"
+      ],
+      "answer": 1,
+      "explain": "Honest correction protected the gospel."
+    },
+    {
+      "id": "pp-31-40-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Antioch",
+          "right": "Where it happened"
+        },
+        {
+          "left": "Barnabas",
+          "right": "Also carried away"
+        },
+        {
+          "left": "Paul",
+          "right": "Withstood him openly"
+        },
+        {
+          "left": "Truth of the gospel",
+          "right": "The standard"
+        }
+      ],
+      "explain": "Fear can bend good people."
+    }
+  ],
+  "reflection": "How do you receive correction from others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

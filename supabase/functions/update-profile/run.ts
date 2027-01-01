@@ -3,6 +3,7 @@ import { z } from '../_shared/deps.ts';
 import { AVATAR_IDS } from '../_shared/domain/avatars.ts';
 import { TERMS_VERSION } from '../_shared/domain/config.ts';
 import { goalMet } from '../_shared/domain/dailyGoal.ts';
+import { LANGUAGES } from '../_shared/domain/languages.ts';
 import offensiveData from '../_shared/domain/data/offensive.json' with { type: 'json' };
 import reservedData from '../_shared/domain/data/reserved.json' with { type: 'json' };
 import { localDateFor } from '../_shared/domain/time.ts';
@@ -33,7 +34,7 @@ const USERNAME_LISTS: UsernameLists = {
 export const UpdateProfileSchema = z
   .strictObject({
     dailyGoal: z.union([z.literal(5), z.literal(10), z.literal(15), z.literal(20)]).optional(),
-    uiLanguage: z.enum(['hy', 'en']).optional(),
+    uiLanguage: z.enum(LANGUAGES).optional(),
     // The three checkboxes; the server stamps the times and the terms version itself.
     acceptConsent: z.literal(true).optional(),
     username: z.string().optional(),

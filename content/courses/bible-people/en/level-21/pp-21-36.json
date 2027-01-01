@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-36",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 36,
+  "version": 1,
+  "status": "draft",
+  "title": "Carried to Egypt",
+  "passageLabel": "The Book of Jeremiah, the forty-third chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 43,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "The proud men accused Jeremiah of lying and took the remnant, with Jeremiah and Baruch, to Egypt. At Tahpanhes God told Jeremiah to hide great stones as a sign.",
+  "exercises": [
+    {
+      "id": "pp-21-36-e1",
+      "type": "true_false",
+      "statement": "The people obeyed and stayed in the land of Judah.",
+      "answer": false,
+      "explain": "The people did not obey and went to Egypt. They rejected the answer they had asked for."
+    },
+    {
+      "id": "pp-21-36-e2",
+      "type": "multiple_choice",
+      "prompt": "Whom did the accusers say had set Jeremiah against them?",
+      "options": [
+        "Baruch",
+        "Zedekiah",
+        "Nebuzaradan",
+        "Gedaliah"
+      ],
+      "answer": 0,
+      "explain": "They looked for someone to blame."
+    },
+    {
+      "id": "pp-21-36-e3",
+      "type": "fill_gap",
+      "text": "So they came into the land of ___: for they obeyed not the voice of the Lord.",
+      "options": [
+        "Edom",
+        "Egypt",
+        "Babylon"
+      ],
+      "answer": 1,
+      "explain": "This was against God's word."
+    },
+    {
+      "id": "pp-21-36-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people reject Jeremiah's word",
+        "They take him to Egypt",
+        "They arrive at Tahpanhes",
+        "God gives a sign with great stones"
+      ],
+      "explain": "Jeremiah still served even in exile."
+    },
+    {
+      "id": "pp-21-36-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Johanan",
+          "right": "Led the people to Egypt"
+        },
+        {
+          "left": "Baruch",
+          "right": "Went with Jeremiah"
+        },
+        {
+          "left": "Tahpanhes",
+          "right": "Where Jeremiah hid stones"
+        },
+        {
+          "left": "Nebuchadrezzar",
+          "right": "Would set his throne there"
+        }
+      ],
+      "explain": "Escape cannot outrun God's word."
+    }
+  ],
+  "reflection": "When have you asked for guidance and then refused it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,27 +6,27 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "An errand to the camp",
-  "passageLabel": "David visits his brothers in the valley of Elah",
+  "title": "A giant and an errand",
+  "passageLabel": "The First Book of Samuel, the seventeenth chapter",
   "passageRef": {
     "book": "1SA",
     "chapter": 17,
-    "verses": "12-30"
+    "verses": "1-20"
   },
   "estMinutes": 4,
-  "summary": "Jesse sends David to the army with grain, bread and cheese, to see how his brothers are doing. There he hears the giant Goliath mocking Israel, and he sees grown soldiers running away. David asks how anyone can dare to insult the armies of the living God.",
+  "summary": "Goliath of Gath challenged Israel for forty days, and Saul and the army were dismayed. Jesse sent David to carry bread and cheese to his brothers at the front.",
   "exercises": [
     {
       "id": "pp-15-03-e1",
       "type": "fill_gap",
-      "text": "David called God the ___ God.",
+      "text": "The Philistines stood on a mountain on the one side, and Israel stood on a ___ on the other side.",
       "options": [
-        "distant",
-        "living",
-        "silent"
+        "wall",
+        "mountain",
+        "river"
       ],
       "answer": 1,
-      "explain": "The soldiers saw a giant, and David remembered who God is."
+      "explain": "A valley lay between them."
     },
     {
       "id": "pp-15-03-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
+          "left": "Goliath",
+          "right": "The champion from Gath"
+        },
+        {
+          "left": "Saul",
+          "right": "Was dismayed with all Israel"
+        },
+        {
           "left": "Jesse",
-          "right": "Wants news of his sons"
+          "right": "Sent David with corn and loaves"
         },
         {
-          "left": "Eliab",
-          "right": "Is angry with David"
-        },
-        {
-          "left": "The soldiers",
-          "right": "Run from Goliath"
-        },
-        {
-          "left": "David",
-          "right": "Asks questions"
+          "left": "Elah",
+          "right": "The valley where the armies faced each other"
         }
       ],
-      "explain": "Everyone hears the same shouting, but not everyone answers it in the same way."
+      "explain": "God's helper was coming with bread."
     },
     {
       "id": "pp-15-03-e3",
       "type": "true_false",
-      "statement": "David left his sheep with someone before he went to the camp.",
+      "statement": "Goliath presented himself morning and evening for forty days.",
       "answer": true,
-      "explain": "Even on an important errand he did not leave the sheep alone."
+      "explain": "Fear had settled on Israel day after day."
     },
     {
       "id": "pp-15-03-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "David rises early and takes the food",
-        "He greets his brothers",
-        "Goliath comes out and shouts",
-        "Eliab scolds David"
+        "The armies gather in the valley of Elah",
+        "Goliath challenges Israel",
+        "Jesse sends David to his brothers",
+        "David rises early and goes"
       ],
-      "explain": "A simple errand for his father became the start of something great."
+      "explain": "The shepherd arrived with food, not with a sword."
     },
     {
       "id": "pp-15-03-e5",
       "type": "multiple_choice",
-      "prompt": "What did Eliab say about David's coming?",
+      "prompt": "Why did Jesse send David to the camp?",
       "options": [
-        "That he came out of pride, to watch the battle",
-        "That he came at the right moment",
-        "That he had brought too little bread",
-        "That their father was ill"
+        "To bring food to his brothers and news back",
+        "To fight the giant",
+        "To become the king's guard",
+        "To count the soldiers"
       ],
       "answer": 0,
-      "explain": "His own brother judged his heart wrongly."
+      "explain": "An ordinary errand led to a great day."
     }
   ],
-  "reflection": "When has a small, ordinary task led you to something important?",
+  "reflection": "What small task has God used to open a bigger one?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

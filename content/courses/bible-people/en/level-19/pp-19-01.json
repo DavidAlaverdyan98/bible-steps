@@ -6,27 +6,27 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Running the other way",
-  "passageLabel": "Jonah on the ship in the book of Jonah",
+  "title": "A prophet for a hard reign",
+  "passageLabel": "The Second Book of the Kings, the fourteenth chapter",
   "passageRef": {
-    "book": "JON",
-    "chapter": 1,
-    "verses": "1-17"
+    "book": "2KI",
+    "chapter": 14,
+    "verses": "23-27"
   },
   "estMinutes": 4,
-  "summary": "God sends Jonah to the great city of Nineveh, but he goes down to the harbour and pays for a ship to Tarshish. A violent storm comes up, and the frightened sailors pray to their gods and throw the cargo overboard. Jonah is asleep below deck until the captain wakes him.",
+  "summary": "Jeroboam did evil in the sight of the Lord, yet he restored Israel's borders as God had spoken through Jonah. The Lord saw Israel's bitter affliction and saved them.",
   "exercises": [
     {
       "id": "pp-19-01-e1",
       "type": "fill_gap",
-      "text": "How can you ___? Get up and call on your God! said the captain.",
+      "text": "He saved them by the hand of Jeroboam the son of ___.",
       "options": [
-        "eat",
-        "sleep",
-        "sing"
+        "Nebat",
+        "Joash",
+        "Saul"
       ],
       "answer": 1,
-      "explain": "A sailor from another people called the prophet to prayer."
+      "explain": "Even an unfaithful king could be used."
     },
     {
       "id": "pp-19-01-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Nineveh",
-          "right": "Where God sends Jonah"
+          "left": "Jonah",
+          "right": "Prophet from Gath-hepher"
         },
         {
-          "left": "Tarshish",
-          "right": "Where Jonah wants to go"
+          "left": "Amittai",
+          "right": "Father of Jonah"
         },
         {
-          "left": "Joppa",
-          "right": "The harbour with the ship"
+          "left": "Samaria",
+          "right": "Where Jeroboam reigned"
         },
         {
-          "left": "The great fish",
-          "right": "Sent by God"
+          "left": "Affliction",
+          "right": "What the Lord saw"
         }
       ],
-      "explain": "Jonah ran from God, but God did not run from Jonah."
+      "explain": "Mercy reaches a people who do not deserve it."
     },
     {
       "id": "pp-19-01-e3",
       "type": "multiple_choice",
-      "prompt": "How did the sailors find out who was the cause of the storm?",
+      "prompt": "Why did God save Israel through Jeroboam?",
       "options": [
-        "They read a letter",
-        "They counted the passengers",
-        "They cast lots",
-        "They asked a prophet"
+        "Because the people paid tribute",
+        "Because Egypt helped",
+        "The Lord saw their bitter affliction",
+        "Because Jeroboam was righteous"
       ],
       "answer": 2,
-      "explain": "The lot fell on Jonah, and he told them everything."
+      "explain": "God's compassion moved him."
     },
     {
       "id": "pp-19-01-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jonah boards the ship",
-        "A storm rises",
-        "The sailors throw him into the sea",
-        "The fish swallows Jonah"
+        "Jeroboam begins to reign",
+        "He does evil in the sight of the Lord",
+        "The border is restored as God spoke by Jonah",
+        "The Lord saves Israel"
       ],
-      "explain": "The sea became calm, and the sailors honoured the Lord."
+      "explain": "God's word through Jonah was fulfilled."
     },
     {
       "id": "pp-19-01-e5",
       "type": "true_false",
-      "statement": "Jonah himself told the sailors to throw him into the sea.",
-      "answer": true,
-      "explain": "He knew that the storm had come because of him."
+      "statement": "Jonah the son of Amittai was a priest from Jerusalem.",
+      "answer": false,
+      "explain": "Jonah the son of Amittai was a prophet from Gath-hepher. He served in a difficult time."
     }
   ],
-  "reflection": "From which task or conversation are you running away?",
+  "reflection": "Where have you seen God's mercy in a hard time?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

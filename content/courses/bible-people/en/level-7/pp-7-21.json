@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "The night of leaving",
+  "passageLabel": "The Book of Exodus, the twelfth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 12,
+    "verses": "29-42"
+  },
+  "estMinutes": 4,
+  "summary": "At midnight the last plague came, and Pharaoh called Moses by night and told the people to go. Israel left in haste with their dough unleavened, and a mixed multitude went with them.",
+  "exercises": [
+    {
+      "id": "pp-7-21-e1",
+      "type": "true_false",
+      "statement": "The Israelites took their dough before it had time to rise.",
+      "answer": true,
+      "explain": "They left so quickly that there was no time to wait."
+    },
+    {
+      "id": "pp-7-21-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The last plague falls at midnight",
+        "Pharaoh tells Israel to leave",
+        "The Egyptians hurry the people away",
+        "Israel journeys toward Succoth"
+      ],
+      "explain": "The Lord kept his word and brought them out."
+    },
+    {
+      "id": "pp-7-21-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Midnight",
+          "right": "The firstborn of Egypt were struck"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "Called Moses and Aaron by night"
+        },
+        {
+          "left": "Kneading troughs",
+          "right": "Bound up in their clothes on their shoulders"
+        },
+        {
+          "left": "Mixed multitude",
+          "right": "Went up with Israel"
+        }
+      ],
+      "explain": "Hundreds of thousands set out on that night."
+    },
+    {
+      "id": "pp-7-21-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did the people travel first?",
+      "options": [
+        "From Goshen to Jericho",
+        "From Memphis to Hebron",
+        "From Midian to Sinai",
+        "From Rameses to Succoth"
+      ],
+      "answer": 3,
+      "explain": "The long-awaited journey finally began."
+    },
+    {
+      "id": "pp-7-21-e5",
+      "type": "fill_gap",
+      "text": "It is a night to be much observed unto the ___.",
+      "options": [
+        "Egyptians",
+        "king",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "Israel was to remember that night in every generation."
+    }
+  ],
+  "reflection": "What night or moment of deliverance do you remember with thanks?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

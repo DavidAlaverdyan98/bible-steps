@@ -1,0 +1,93 @@
+{
+  "id": "pp-10-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 10,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "The jawbone and the spring",
+  "passageLabel": "The Book of Judges, the fifteenth chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 15,
+    "verses": "9-20"
+  },
+  "estMinutes": 4,
+  "summary": "The men of Judah bound Samson to hand him over, but the Spirit came on him and the cords fell away. After the fight he was very thirsty and cried to the Lord, who gave him water.",
+  "exercises": [
+    {
+      "id": "pp-10-06-e1",
+      "type": "fill_gap",
+      "text": "The cords that were upon his arms became as ___ that was burnt with fire.",
+      "options": [
+        "stone",
+        "gold",
+        "flax"
+      ],
+      "answer": 2,
+      "explain": "The Spirit gave him great strength."
+    },
+    {
+      "id": "pp-10-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Men of Judah",
+          "right": "Bound him to hand him over"
+        },
+        {
+          "left": "Cords",
+          "right": "Became loose from his hands"
+        },
+        {
+          "left": "Thirst",
+          "right": "Made him cry to God"
+        },
+        {
+          "left": "The spring",
+          "right": "God split a hollow place and water came"
+        }
+      ],
+      "explain": "God answered the prayer of a tired man."
+    },
+    {
+      "id": "pp-10-06-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Judah binds Samson",
+        "He breaks free by the Spirit",
+        "He grows very thirsty",
+        "God gives him water to drink"
+      ],
+      "explain": "Samson judged Israel in the days of the Philistines."
+    },
+    {
+      "id": "pp-10-06-e4",
+      "type": "true_false",
+      "statement": "When Samson was thirsty he did not turn to the Lord.",
+      "answer": false,
+      "explain": "When Samson was thirsty he called on the Lord. The strong man needed God for even a drink."
+    },
+    {
+      "id": "pp-10-06-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Samson use to fight the Philistines?",
+      "options": [
+        "A bronze spear",
+        "A new jawbone of an ass",
+        "A sling and stones",
+        "A sword of iron"
+      ],
+      "answer": 1,
+      "explain": "An ordinary thing became a weapon in his hand."
+    }
+  ],
+  "reflection": "When did you need God after a moment of success?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

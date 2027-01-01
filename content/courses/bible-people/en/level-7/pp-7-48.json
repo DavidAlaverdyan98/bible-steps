@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-48",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 48,
+  "version": 1,
+  "status": "draft",
+  "title": "Too heavy to carry alone",
+  "passageLabel": "The Book of Numbers, the eleventh chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 11,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "The people complained and longed for the food of Egypt. Moses told the Lord that the burden of all these people was too heavy for him to bear alone.",
+  "exercises": [
+    {
+      "id": "pp-7-48-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Moses say about the burden of the people?",
+      "options": [
+        "It was too heavy for him alone",
+        "It should be given to Aaron only",
+        "It was lighter than a feather",
+        "It was none of his concern"
+      ],
+      "answer": 0,
+      "explain": "He spoke to God honestly about his weakness."
+    },
+    {
+      "id": "pp-7-48-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people complain",
+        "Fire burns at the edge of the camp",
+        "Moses prays and it is quenched",
+        "Moses cries that the burden is too heavy"
+      ],
+      "explain": "God's answer in the next part was to give help."
+    },
+    {
+      "id": "pp-7-48-e3",
+      "type": "true_false",
+      "statement": "Some of the people remembered the fish and melons of Egypt with longing.",
+      "answer": true,
+      "explain": "They forgot the slavery that went with them."
+    },
+    {
+      "id": "pp-7-48-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Complaint",
+          "right": "Displeased the Lord"
+        },
+        {
+          "left": "Moses' prayer",
+          "right": "The fire was quenched"
+        },
+        {
+          "left": "Cucumbers and leeks",
+          "right": "Foods the people longed for"
+        },
+        {
+          "left": "Moses",
+          "right": "Asked why he must carry them alone"
+        }
+      ],
+      "explain": "A leader may tell God that he is tired."
+    },
+    {
+      "id": "pp-7-48-e5",
+      "type": "fill_gap",
+      "text": "I am not able to bear all this people alone, because it is too ___ for me.",
+      "options": [
+        "small",
+        "heavy",
+        "bright"
+      ],
+      "answer": 1,
+      "explain": "God welcomed this honest prayer."
+    }
+  ],
+  "reflection": "What is too heavy for you and needs to be brought to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

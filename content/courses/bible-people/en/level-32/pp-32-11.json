@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Behold your mother",
+  "passageLabel": "The Gospel of John, the nineteenth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 19,
+    "verses": "25-27"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus saw his mother and the disciple he loved by the cross. He said, behold thy son, behold thy mother, and from that hour that disciple took her to his own home.",
+  "exercises": [
+    {
+      "id": "pp-32-11-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus give to the beloved disciple?",
+      "options": [
+        "Care for his mother",
+        "The keys of heaven",
+        "A book of sayings",
+        "His robe"
+      ],
+      "answer": 0,
+      "explain": "It was his last family charge."
+    },
+    {
+      "id": "pp-32-11-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They stand by the cross",
+        "Jesus sees his mother",
+        "He speaks to the disciple",
+        "The disciple takes her home"
+      ],
+      "explain": "John was trusted with what was most dear."
+    },
+    {
+      "id": "pp-32-11-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cross",
+          "right": "Where they stood"
+        },
+        {
+          "left": "Woman",
+          "right": "Jesus' address to his mother"
+        },
+        {
+          "left": "Home",
+          "right": "Where the disciple took her"
+        },
+        {
+          "left": "Hour",
+          "right": "From that time he cared for her"
+        }
+      ],
+      "explain": "Faith joins people as family."
+    },
+    {
+      "id": "pp-32-11-e4",
+      "type": "fill_gap",
+      "text": "Then saith he to the disciple, Behold thy ___!",
+      "options": [
+        "mother",
+        "master",
+        "father"
+      ],
+      "answer": 0,
+      "explain": "Love now had a new duty."
+    },
+    {
+      "id": "pp-32-11-e5",
+      "type": "true_false",
+      "statement": "The disciple cared for Mary after the cross.",
+      "answer": true,
+      "explain": "He took her to his own home."
+    }
+  ],
+  "reflection": "Whom has God given you to treat as family?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

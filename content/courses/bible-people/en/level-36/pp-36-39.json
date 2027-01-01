@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-39",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 39,
+  "version": 1,
+  "status": "draft",
+  "title": "Before Agrippa",
+  "passageLabel": "The Acts of the Apostles, the twenty-sixth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 26,
+    "verses": "1-23"
+  },
+  "estMinutes": 4,
+  "summary": "Paul told king Agrippa how he once fought against the name of Jesus and then saw a light from heaven. Jesus sent him to open people's eyes and turn them from darkness to light.",
+  "exercises": [
+    {
+      "id": "pp-36-39-e1",
+      "type": "true_false",
+      "statement": "Paul told Agrippa that he had refused to obey the heavenly vision.",
+      "answer": false,
+      "explain": "He said that he was not disobedient unto the heavenly vision."
+    },
+    {
+      "id": "pp-36-39-e2",
+      "type": "multiple_choice",
+      "prompt": "What did the voice say it was hard for Paul to do?",
+      "options": [
+        "To cross the sea",
+        "To climb the mountain",
+        "To kick against the pricks",
+        "To keep the feast"
+      ],
+      "answer": 2,
+      "explain": "Resisting God hurts the one who resists."
+    },
+    {
+      "id": "pp-36-39-e3",
+      "type": "fill_gap",
+      "text": "To open their eyes, and to turn them from darkness to ___.",
+      "options": [
+        "light",
+        "silence",
+        "money"
+      ],
+      "answer": 0,
+      "explain": "This was the task Jesus gave him."
+    },
+    {
+      "id": "pp-36-39-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Agrippa",
+          "right": "The king who heard him"
+        },
+        {
+          "left": "Pharisee",
+          "right": "Paul's former way of life"
+        },
+        {
+          "left": "Midday",
+          "right": "When the light shone"
+        },
+        {
+          "left": "Damascus",
+          "right": "Where the journey led"
+        }
+      ],
+      "explain": "Paul's message agreed with Moses and the prophets."
+    },
+    {
+      "id": "pp-36-39-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Agrippa lets Paul speak",
+        "Paul recalls his strict life",
+        "He tells of the light and the voice",
+        "He says Christ should rise and give light"
+      ],
+      "explain": "He spoke to a king with respect and courage."
+    }
+  ],
+  "reflection": "What darkness would you like God's light to reach?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

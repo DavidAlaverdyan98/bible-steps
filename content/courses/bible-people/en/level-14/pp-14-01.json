@@ -6,47 +6,47 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Two against an army",
-  "passageLabel": "Jonathan climbs to the enemy camp in the first book of Samuel",
+  "title": "Two against many",
+  "passageLabel": "The First Book of Samuel, the fourteenth chapter",
   "passageRef": {
     "book": "1SA",
     "chapter": 14,
-    "verses": "1-23"
+    "verses": "1-15"
   },
   "estMinutes": 4,
-  "summary": "Saul's army is small and afraid, and it sits still under a tree. Jonathan, the king's son, takes only the young man who carries his weapons and climbs up steep rocks to the enemy post. He believes that God can save with many people or with few.",
+  "summary": "Jonathan and his armour bearer went alone to the Philistine outpost. Jonathan said that the Lord could save by many or by few.",
   "exercises": [
     {
       "id": "pp-14-01-e1",
       "type": "true_false",
-      "statement": "Jonathan told his father about the plan before he left.",
-      "answer": false,
-      "explain": "Nobody in the camp knew that he had gone."
+      "statement": "Jonathan said there is no restraint to the Lord to save by many or by few.",
+      "answer": true,
+      "explain": "His courage rested on God, not on numbers."
     },
     {
       "id": "pp-14-01-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jonathan shares his idea",
-        "The two show themselves to the enemy",
-        "They climb on hands and feet",
-        "The enemy camp falls into confusion"
+        "Jonathan proposes to cross over",
+        "He asks for a sign",
+        "He climbs up on hands and feet",
+        "The Philistines fall before him"
       ],
-      "explain": "That day the Lord saved Israel, says the Bible."
+      "explain": "God honoured bold trust that sought his direction."
     },
     {
       "id": "pp-14-01-e3",
       "type": "multiple_choice",
-      "prompt": "Which words of the enemy were the sign for Jonathan to climb?",
+      "prompt": "Who went with Jonathan to the Philistine garrison?",
       "options": [
-        "Wait until we come down",
-        "Go back home",
-        "Who are you",
-        "Come up to us"
+        "His father Saul",
+        "The prophet Samuel",
+        "A whole army",
+        "His armour bearer"
       ],
       "answer": 3,
-      "explain": "He was ready to stay or to go, as God would show him."
+      "explain": "Two men stepped out while the army waited."
     },
     {
       "id": "pp-14-01-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Saul",
-          "right": "Waits under the tree"
-        },
-        {
           "left": "Jonathan",
-          "right": "Climbs the rocks"
+          "right": "Did not tell his father"
         },
         {
-          "left": "The armour bearer",
-          "right": "Goes with him"
+          "left": "Armour bearer",
+          "right": "Said, I am with thee"
         },
         {
-          "left": "The earth",
-          "right": "Trembles"
+          "left": "Sign",
+          "right": "The Philistines' call to come up"
+        },
+        {
+          "left": "Earthquake",
+          "right": "Followed, and the camp trembled"
         }
       ],
-      "explain": "God used two willing people while hundreds were waiting."
+      "explain": "A small act of faith started a great victory."
     },
     {
       "id": "pp-14-01-e5",
       "type": "fill_gap",
-      "text": "I am with you ___ and soul, answered his companion.",
+      "text": "It may be that the Lord will work for us: for there is no restraint to the Lord to save by many or by ___.",
       "options": [
-        "hand",
-        "tent",
-        "heart"
+        "force",
+        "gold",
+        "few"
       ],
       "answer": 2,
-      "explain": "Courage grows when somebody says: I am coming with you."
+      "explain": "Faith speaks humbly, saying it may be."
     }
   ],
-  "reflection": "What small step of faith could you take with one good friend?",
+  "reflection": "What step of faith have you delayed because you feel outnumbered?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-29",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 29,
+  "version": 1,
+  "status": "draft",
+  "title": "Jacob's well",
+  "passageLabel": "The Gospel of John, the fourth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 4,
+    "verses": "5-15"
+  },
+  "estMinutes": 4,
+  "summary": "Many centuries later Jesus, tired from his journey, sat beside Jacob's well in Samaria and asked a woman for a drink. He offered her living water, so that whoever drinks it will never thirst.",
+  "exercises": [
+    {
+      "id": "pp-5-29-e1",
+      "type": "true_false",
+      "statement": "The woman asked Jesus whether he was greater than their father Jacob.",
+      "answer": true,
+      "explain": "Jacob had given them the well, and she wondered who this stranger could be."
+    },
+    {
+      "id": "pp-5-29-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus sits beside the well",
+        "He asks the woman for a drink",
+        "He speaks of living water",
+        "She asks him to give her this water"
+      ],
+      "explain": "A simple request opened the way to eternal things."
+    },
+    {
+      "id": "pp-5-29-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jacob's well",
+          "right": "Where Jesus sat to rest"
+        },
+        {
+          "left": "The woman of Samaria",
+          "right": "Came to draw water"
+        },
+        {
+          "left": "Living water",
+          "right": "The gift Jesus offered"
+        },
+        {
+          "left": "Jacob",
+          "right": "Had given the well to his family"
+        }
+      ],
+      "explain": "The old gift of Jacob pointed to a greater gift."
+    },
+    {
+      "id": "pp-5-29-e4",
+      "type": "fill_gap",
+      "text": "Whosoever drinketh of the water that I shall give him shall never ___.",
+      "options": [
+        "thirst",
+        "fear",
+        "sleep"
+      ],
+      "answer": 0,
+      "explain": "He spoke of a need far deeper than the body's."
+    },
+    {
+      "id": "pp-5-29-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say the water he gives becomes in a person?",
+      "options": [
+        "A cup that is filled once a year",
+        "A stream that runs back to the well",
+        "A well of water springing up into everlasting life",
+        "A river that floods the whole valley"
+      ],
+      "answer": 2,
+      "explain": "His gift satisfies from within and does not run dry."
+    }
+  ],
+  "reflection": "What are you drinking from that leaves you thirsty again?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

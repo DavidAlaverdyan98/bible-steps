@@ -1,3 +1,4 @@
+import { LANGUAGES } from './languages.ts';
 import {
   CHALLENGE_CHANNEL,
   deadTokens,
@@ -56,8 +57,8 @@ describe('push channel', () => {
 });
 
 describe('push messages', () => {
-  it('R40: generic text in both languages, without usernames', () => {
-    for (const language of ['hy', 'en'] as const) {
+  it('R40, D99: generic text in every app language, without usernames', () => {
+    for (const language of LANGUAGES) {
       for (const kind of ['friend_joined', 'target_reached'] as const) {
         const m = pushMessage(kind, language);
         expect(m.title.length).toBeGreaterThan(0);
@@ -67,6 +68,7 @@ describe('push messages', () => {
       }
     }
     expect(pushMessage('friend_joined', 'en')).not.toEqual(pushMessage('friend_joined', 'hy'));
+    expect(pushMessage('friend_joined', 'ru').title).toMatch(/[А-яЁё]/);
   });
 });
 

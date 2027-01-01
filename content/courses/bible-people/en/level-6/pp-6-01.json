@@ -6,52 +6,52 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A coat that caused trouble",
-  "passageLabel": "Joseph and his brothers in Genesis",
+  "title": "The coat of many colours",
+  "passageLabel": "The Book of Genesis, the thirty-seventh chapter",
   "passageRef": {
     "book": "GEN",
     "chapter": 37,
-    "verses": "1-11"
+    "verses": "1-4"
   },
   "estMinutes": 4,
-  "summary": "Joseph is seventeen and looks after the flocks with his brothers. His father loves him more than the others and gives him a special coat, and the brothers cannot speak a kind word to him. When Joseph also tells them dreams in which they bow to him, their hatred grows.",
+  "summary": "Jacob loved Joseph more than his other sons and made him a coat of many colours. When the brothers saw it, they hated him and could not speak peaceably to him.",
   "exercises": [
     {
       "id": "pp-6-01-e1",
       "type": "fill_gap",
-      "text": "His brothers were ___ of him.",
+      "text": "They could not speak ___ unto him.",
       "options": [
-        "proud",
-        "jealous",
-        "tired"
+        "loudly",
+        "peaceably",
+        "often"
       ],
       "answer": 1,
-      "explain": "Jealousy will soon turn into something much worse."
+      "explain": "Jealousy had already poisoned their words."
     },
     {
       "id": "pp-6-01-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Joseph works with the flocks",
-        "He receives a special coat",
-        "He tells his first dream",
-        "His father scolds him"
+        "Joseph feeds the flock with his brothers",
+        "He brings his father a bad report",
+        "Jacob makes him a special coat",
+        "The brothers hate him for it"
       ],
-      "explain": "God had a plan for Joseph, but this family was not yet ready for it."
+      "explain": "Small things added up until hatred had taken root."
     },
     {
       "id": "pp-6-01-e3",
       "type": "multiple_choice",
-      "prompt": "Why did the brothers hate Joseph even before the dreams?",
+      "prompt": "What did Jacob make for Joseph?",
       "options": [
-        "He was stronger than they were",
-        "Their father loved him most",
-        "He refused to eat with them",
-        "He had stolen from them"
+        "A ring of pure gold",
+        "A coat of many colours",
+        "A tent of fine linen",
+        "A harp of olive wood"
       ],
       "answer": 1,
-      "explain": "A father's favouritism had already split the family."
+      "explain": "The coat showed openly that Joseph was the favourite."
     },
     {
       "id": "pp-6-01-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Jacob",
-          "right": "Shows whom he loves most"
+          "left": "Seventeen years",
+          "right": "Joseph's age"
         },
         {
-          "left": "Joseph",
-          "right": "Tells everything he dreams"
+          "left": "The flock",
+          "right": "What Joseph tended with his brothers"
         },
         {
-          "left": "The brothers",
-          "right": "Cannot speak peacefully"
+          "left": "Israel",
+          "right": "Loved Joseph most"
         },
         {
           "left": "The coat",
-          "right": "Reminds them every day"
+          "right": "A sign of special favour"
         }
       ],
-      "explain": "Joseph's gift was real, but he had not yet learned when to be silent."
+      "explain": "The story begins with a divided family that God will later heal."
     },
     {
       "id": "pp-6-01-e5",
       "type": "true_false",
-      "statement": "Jacob was happy when he heard the second dream and praised it.",
+      "statement": "Joseph's brothers thought their father loved them more than Joseph.",
       "answer": false,
-      "explain": "He scolded Joseph, but he kept the matter in mind."
+      "explain": "Joseph's brothers saw that their father loved him more than them. The favour was visible, and it bred hatred in the family."
     }
   ],
-  "reflection": "How do you use words about your own success around people who are hurting?",
+  "reflection": "Where have you seen favouritism cause harm?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

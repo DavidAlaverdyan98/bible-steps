@@ -6,28 +6,28 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "A sleepless night",
-  "passageLabel": "The king honours Mordecai in the book of Esther",
+  "title": "Sackcloth",
+  "passageLabel": "The Book of Esther, the fourth chapter",
   "passageRef": {
     "book": "EST",
-    "chapter": 6,
-    "verses": "1-14"
+    "chapter": 4,
+    "verses": "1-9"
   },
   "estMinutes": 4,
-  "summary": "That night the king cannot sleep and has the royal records read to him. So he hears that Mordecai once saved his life and was never rewarded. In the morning Haman comes to ask for Mordecai's death, but the king has a question for him first.",
+  "summary": "When Mordecai learned of the decree, he put on sackcloth and cried bitterly, and the Jews fasted and wept. Esther was deeply grieved and sent to find out what had happened.",
   "exercises": [
     {
       "id": "pp-25-06-e1",
       "type": "multiple_choice",
-      "prompt": "What did Haman suggest for the man whom the king wishes to honour?",
+      "prompt": "What did Mordecai put on when he heard the decree?",
       "options": [
-        "A sack of gold",
-        "A royal robe and a ride on the king's horse",
-        "A stone statue",
-        "A long holiday"
+        "A royal robe",
+        "Sackcloth with ashes",
+        "A white garment",
+        "Armour"
       ],
       "answer": 1,
-      "explain": "He was describing his own dream."
+      "explain": "It was a sign of great sorrow."
     },
     {
       "id": "pp-25-06-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The king",
-          "right": "Lies awake and listens"
-        },
-        {
-          "left": "The old record",
-          "right": "Is read at the right moment"
-        },
-        {
-          "left": "Haman",
-          "right": "Must lead the horse"
-        },
-        {
           "left": "Mordecai",
-          "right": "Goes back to his place at the gate"
+          "right": "Cried with a bitter cry"
+        },
+        {
+          "left": "Maids",
+          "right": "Told Esther"
+        },
+        {
+          "left": "Hatach",
+          "right": "Carried the messages"
+        },
+        {
+          "left": "Jews",
+          "right": "Fasted, wept and wailed"
         }
       ],
-      "explain": "A sleepless night became part of God's rescue."
+      "explain": "Sorrow shared is the beginning of help."
     },
     {
       "id": "pp-25-06-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The king asks for the book",
-        "Haman enters the court",
-        "Mordecai rides through the city",
-        "Haman hurries home in shame"
+        "Mordecai tears his clothes",
+        "The Jews mourn and fast",
+        "Esther hears of it",
+        "She sends to learn the reason"
       ],
-      "explain": "God can use even a night without sleep."
+      "explain": "Grief moved Esther from safety to concern."
     },
     {
       "id": "pp-25-06-e4",
       "type": "true_false",
-      "statement": "Haman guessed at once that the king was speaking of Mordecai.",
-      "answer": false,
-      "explain": "He thought that the king could only mean him."
+      "statement": "There was great mourning among the Jews in every province.",
+      "answer": true,
+      "explain": "The decree touched them all."
     },
     {
       "id": "pp-25-06-e5",
       "type": "fill_gap",
-      "text": "This is what is done for the man whom the king delights to ___!",
+      "text": "Then was the queen exceedingly ___; and she sent raiment to clothe Mordecai.",
       "options": [
-        "honour",
-        "punish",
-        "forget"
+        "grieved",
+        "angry",
+        "pleased"
       ],
       "answer": 0,
-      "explain": "Haman had to call these words through the streets."
+      "explain": "His sorrow reached her."
     }
   ],
-  "reflection": "Can you remember a small coincidence that turned out to be important?",
+  "reflection": "Whose sorrow do you need to notice more closely?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

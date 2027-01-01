@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "Showing the treasures",
+  "passageLabel": "The Book of Isaiah, the thirty-ninth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 39,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "Envoys came from Babylon, and Hezekiah proudly showed them all his treasures. Isaiah said that one day everything in his house would be carried to Babylon.",
+  "exercises": [
+    {
+      "id": "pp-20-18-e1",
+      "type": "true_false",
+      "statement": "Hezekiah kept his treasures hidden from the envoys.",
+      "answer": false,
+      "explain": "Hezekiah showed the envoys everything in his treasures. He did not hold anything back."
+    },
+    {
+      "id": "pp-20-18-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Envoys arrive from Babylon",
+        "Hezekiah shows his treasures",
+        "Isaiah asks what they saw",
+        "Isaiah foretells the exile"
+      ],
+      "explain": "The prophet did not flatter the king."
+    },
+    {
+      "id": "pp-20-18-e3",
+      "type": "fill_gap",
+      "text": "Behold, the days come, that all that is in thine house shall be carried to ___.",
+      "options": [
+        "Babylon",
+        "Nineveh",
+        "Damascus"
+      ],
+      "answer": 0,
+      "explain": "This pointed to the exile."
+    },
+    {
+      "id": "pp-20-18-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Merodach-baladan",
+          "right": "King of Babylon"
+        },
+        {
+          "left": "Present",
+          "right": "Sent with letters"
+        },
+        {
+          "left": "Treasures",
+          "right": "Shown to the envoys"
+        },
+        {
+          "left": "Sons",
+          "right": "Would serve in Babylon's palace"
+        }
+      ],
+      "explain": "Pride can open a door to loss."
+    },
+    {
+      "id": "pp-20-18-e5",
+      "type": "multiple_choice",
+      "prompt": "Where had the envoys come from?",
+      "options": [
+        "Babylon",
+        "Egypt",
+        "Tyre",
+        "Moab"
+      ],
+      "answer": 0,
+      "explain": "The visit seemed friendly."
+    }
+  ],
+  "reflection": "Where might pride be leading you to show off?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,4 +1,5 @@
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { Text } from 'react-native';
 
 import AccountRoute from '@/app/account';
 import LessonScreen from '@/app/lesson/[lessonId]';
@@ -25,7 +26,12 @@ jest.mock('@/config/env', () => ({
   },
 }));
 
+function HomeStub() {
+  return <Text>Home</Text>;
+}
+
 const routes = {
+  index: HomeStub,
   'onboarding/index': LanguageScreen,
   'lesson/[lessonId]': LessonScreen,
   'sign-up': SignUpRoute,
@@ -49,27 +55,76 @@ describe('sign-up routes', () => {
     expect(screen).toHavePathname('/lesson/sb-1-01');
   });
 
-  it('D34: after the first lesson, another one opens S11 instead', async () => {
+  it('D104: after the first lesson, the next one opens without an account', async () => {
     useProgress.setState({ results: [fakeResult()] });
     await renderRouter(routes, { initialUrl: '/lesson/sb-1-02' });
-    expect(screen).toHavePathname('/sign-up');
-    expect(screen.getByRole('header', { name: 'Save your progress' })).toBeOnTheScreen();
+    expect(screen).toHavePathname('/lesson/sb-1-02');
   });
 
-  it('D34: signed in, the next lesson opens', async () => {
+  it('D104: S11 signed out says progress is only on this phone, and "Not now" goes Home', async () => {
+    useProgress.setState({ results: [fakeResult()] });
+    await renderRouter(routes, { initialUrl: '/sign-up' });
+    expect(screen.getByRole('header', { name: 'Save your progress' })).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Without an account, your progress is only on this phone. If you delete the app, it’s lost.',
+      ),
+    ).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Not now' }));
+    expect(screen).toHavePathname('/');
+    // The Home reminder comes a week later.
+    expect(useSettings.getState().signUpAskedAt).not.toBeNull();
+  });
+
+  it('D104: signed in, waiting for consent, S11 has no "Not now"', async () => {
+    useAccount.setState({ ...SIGNED_OUT, userId: 'user-1', consent: 'first', checked: true });
+    await renderRouter(routes, { initialUrl: '/sign-up?mode=consent' });
+    expect(screen.queryByRole('button', { name: 'Not now' })).toBeNull();
+  });
+
+  it('D104: signed in, the next lesson opens', async () => {
     useAccount.setState({ ...SIGNED_OUT, userId: 'user-1', consent: 'none' });
     useProgress.setState({ results: [fakeResult()] });
     await renderRouter(routes, { initialUrl: '/lesson/sb-1-02' });
     expect(screen).toHavePathname('/lesson/sb-1-02');
   });
 
-  it('R25: S01 offers "I already have an account", which opens S11 to sign in', async () => {
+  it('D106: after the language, the start page: Google, email and "Continue as a guest", no boxes', async () => {
     useSettings.setState(DEFAULT_SETTINGS);
     await renderRouter(routes, { initialUrl: '/onboarding' });
-    await fireEvent.press(screen.getByRole('button', { name: 'I already have an account' }));
+    expect(screen.queryByRole('button', { name: 'I already have an account' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'English' }));
     expect(screen).toHavePathname('/sign-up');
-    expect(screen.getByRole('header', { name: 'Welcome back' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Welcome to Bible Steps' })).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: 'Sign in with Google' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Continue with email' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Continue as a guest' })).toBeOnTheScreen();
+    expect(screen.getByText('As a guest, your progress is only on this phone.')).toBeOnTheScreen();
+    // Consent and the age check come right after signing in, for a new account (D58).
     expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
+  });
+
+  it('D106: "Continue as a guest" works with no network: Home, nothing sent', async () => {
+    useSettings.setState(DEFAULT_SETTINGS);
+    const fetchSpy = jest.spyOn(globalThis, 'fetch');
+    await renderRouter(routes, { initialUrl: '/sign-up?mode=start' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Continue as a guest' }));
+    expect(screen).toHavePathname('/');
+    expect(useSettings.getState().onboardingDone).toBe(true);
+    expect(useSettings.getState().activeCourses.map((c) => c.courseId)).toEqual(['simple-bible']);
+    expect(useAccount.getState().userId).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+
+  it('D106: the email panel on the start page starts with a new account', async () => {
+    useSettings.setState(DEFAULT_SETTINGS);
+    await renderRouter(routes, { initialUrl: '/sign-up?mode=start' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Continue with email' }));
+    expect(screen.queryByRole('button', { name: 'Continue as a guest' })).toBeNull();
+    expect(
+      screen.getAllByRole('button', { name: /I already have an account|Sign in/ }).length,
+    ).toBeGreaterThan(0);
   });
 
   it('D77: leaving sign-up with Back forgets the remembered invite code', async () => {

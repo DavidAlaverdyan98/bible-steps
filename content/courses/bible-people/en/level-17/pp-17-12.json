@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "Have you found me",
+  "passageLabel": "The First Book of the Kings, the twenty-first chapter",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 21,
+    "verses": "17-29"
+  },
+  "estMinutes": 4,
+  "summary": "The Lord sent Elijah to meet Ahab in Naboth's vineyard and pronounce judgment. Ahab tore his clothes and humbled himself, and God delayed the disaster to his son's days.",
+  "exercises": [
+    {
+      "id": "pp-17-12-e1",
+      "type": "fill_gap",
+      "text": "Hast thou killed, and also taken ___?",
+      "options": [
+        "possession",
+        "pity",
+        "silver"
+      ],
+      "answer": 0,
+      "explain": "The charge was plain and direct."
+    },
+    {
+      "id": "pp-17-12-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Ahab call Elijah?",
+      "options": [
+        "My friend",
+        "Mine enemy",
+        "My helper",
+        "My father"
+      ],
+      "answer": 1,
+      "explain": "The prophet who told the truth seemed like an enemy."
+    },
+    {
+      "id": "pp-17-12-e3",
+      "type": "true_false",
+      "statement": "Ahab laughed at the words and held a feast.",
+      "answer": false,
+      "explain": "Ahab put on sackcloth and fasted after hearing the words. His humbling mattered to God."
+    },
+    {
+      "id": "pp-17-12-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The word of the Lord comes to Elijah",
+        "He meets Ahab in the vineyard",
+        "Ahab humbles himself",
+        "God delays the disaster"
+      ],
+      "explain": "Judgment gave way to patience."
+    },
+    {
+      "id": "pp-17-12-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Vineyard",
+          "right": "Where Elijah met Ahab"
+        },
+        {
+          "left": "Sackcloth",
+          "right": "Worn by Ahab in humility"
+        },
+        {
+          "left": "Son's days",
+          "right": "When the evil would come"
+        },
+        {
+          "left": "Jezebel",
+          "right": "The dogs would eat her by the wall"
+        }
+      ],
+      "explain": "God is both just and ready to see humility."
+    }
+  ],
+  "reflection": "How do you respond when a truth about you is hard to hear?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

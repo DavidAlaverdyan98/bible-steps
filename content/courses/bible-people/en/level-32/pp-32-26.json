@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-26",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 26,
+  "version": 1,
+  "status": "draft",
+  "title": "Do not be afraid",
+  "passageLabel": "The Book of Revelation, the first chapter",
+  "passageRef": {
+    "book": "REV",
+    "chapter": 1,
+    "verses": "9-20"
+  },
+  "estMinutes": 4,
+  "summary": "John was on the isle of Patmos for the word of God. He saw one like the Son of man among seven candlesticks, fell at his feet, and heard him say, fear not, I am the first and the last.",
+  "exercises": [
+    {
+      "id": "pp-32-26-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the one in the vision say to John?",
+      "options": [
+        "Sleep and rest now",
+        "Go back to Galilee",
+        "Build a temple here",
+        "Fear not, I am the first and the last"
+      ],
+      "answer": 3,
+      "explain": "The risen Jesus comforted him."
+    },
+    {
+      "id": "pp-32-26-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John is in the spirit on the Lord's day",
+        "He hears a great voice",
+        "He sees the Son of man",
+        "Jesus tells him not to fear"
+      ],
+      "explain": "Then he was told to write."
+    },
+    {
+      "id": "pp-32-26-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Patmos",
+          "right": "The island"
+        },
+        {
+          "left": "Seven candlesticks",
+          "right": "The seven churches"
+        },
+        {
+          "left": "Right hand",
+          "right": "Laid upon John"
+        },
+        {
+          "left": "Keys",
+          "right": "Of hell and of death"
+        }
+      ],
+      "explain": "Even in exile John met the risen Lord."
+    },
+    {
+      "id": "pp-32-26-e4",
+      "type": "fill_gap",
+      "text": "I am he that liveth, and was dead; and, behold, I am alive for ___.",
+      "options": [
+        "one day",
+        "a season",
+        "evermore"
+      ],
+      "answer": 2,
+      "explain": "Christ holds the keys of death."
+    },
+    {
+      "id": "pp-32-26-e5",
+      "type": "true_false",
+      "statement": "John went to Patmos to rest and trade.",
+      "answer": false,
+      "explain": "John was on Patmos because of the word of God. Faithfulness had brought him there."
+    }
+  ],
+  "reflection": "What fear do you need the risen Jesus to speak into?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

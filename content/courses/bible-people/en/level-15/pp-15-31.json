@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-31",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 31,
+  "version": 1,
+  "status": "draft",
+  "title": "Weeping for Abner",
+  "passageLabel": "The Second Book of Samuel, the third chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 3,
+    "verses": "31-39"
+  },
+  "estMinutes": 4,
+  "summary": "Abner, who had come to make peace, was slain by Joab. David wept at his grave and refused food, and the people understood that he had no part in it.",
+  "exercises": [
+    {
+      "id": "pp-15-31-e1",
+      "type": "true_false",
+      "statement": "David ordered the people to celebrate the death of Abner.",
+      "answer": false,
+      "explain": "David commanded the people to rend their clothes and mourn for Abner. He publicly honoured a former opponent."
+    },
+    {
+      "id": "pp-15-31-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joab kills Abner",
+        "David tells the people to mourn",
+        "He mourns and refuses food",
+        "The people see that he had no part"
+      ],
+      "explain": "Integrity shows in grief."
+    },
+    {
+      "id": "pp-15-31-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abner",
+          "right": "Captain of Saul's army"
+        },
+        {
+          "left": "Joab",
+          "right": "Slew him at the gate"
+        },
+        {
+          "left": "David",
+          "right": "Followed the bier"
+        },
+        {
+          "left": "Hebron",
+          "right": "Where Abner was buried"
+        }
+      ],
+      "explain": "Peace needs honesty about violence."
+    },
+    {
+      "id": "pp-15-31-e4",
+      "type": "multiple_choice",
+      "prompt": "What did all the people understand that day?",
+      "options": [
+        "David had ordered the death",
+        "Abner had betrayed them",
+        "Joab was now king",
+        "It was not the king's doing"
+      ],
+      "answer": 3,
+      "explain": "His sincere mourning cleared him."
+    },
+    {
+      "id": "pp-15-31-e5",
+      "type": "fill_gap",
+      "text": "Know ye not that there is a prince and a great man fallen this day in ___?",
+      "options": [
+        "Moab",
+        "Israel",
+        "Egypt"
+      ],
+      "answer": 1,
+      "explain": "David praised the man who had fought him."
+    }
+  ],
+  "reflection": "When must you publicly distance yourself from a wrong done in your name?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

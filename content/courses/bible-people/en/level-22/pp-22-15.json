@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Dry bones",
+  "passageLabel": "The Book of Ezekiel, the thirty-seventh chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 37,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "The Lord set Ezekiel in a valley full of dry bones and asked whether they could live. At God's word the bones came together, and when breath entered them they stood up, a great army, as a sign of hope for Israel.",
+  "exercises": [
+    {
+      "id": "pp-22-15-e1",
+      "type": "fill_gap",
+      "text": "O ye dry bones, hear the ___ of the Lord.",
+      "options": [
+        "voice",
+        "word",
+        "song"
+      ],
+      "answer": 1,
+      "explain": "The life came at God's command."
+    },
+    {
+      "id": "pp-22-15-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Valley",
+          "right": "Full of bones"
+        },
+        {
+          "left": "Noise",
+          "right": "The bones came together"
+        },
+        {
+          "left": "Wind",
+          "right": "Breath from the four winds"
+        },
+        {
+          "left": "Hope",
+          "right": "The people said it was lost"
+        }
+      ],
+      "explain": "God answers despair with life."
+    },
+    {
+      "id": "pp-22-15-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Ezekiel answer when asked if the bones could live?",
+      "options": [
+        "Yes, surely",
+        "I cannot say a word",
+        "No, never",
+        "O Lord God, thou knowest"
+      ],
+      "answer": 3,
+      "explain": "He left the answer to God."
+    },
+    {
+      "id": "pp-22-15-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God shows Ezekiel the valley",
+        "Ezekiel prophesies to the bones",
+        "The bones come together",
+        "Breath enters and they live"
+      ],
+      "explain": "Word and Spirit together bring life."
+    },
+    {
+      "id": "pp-22-15-e5",
+      "type": "true_false",
+      "statement": "The bones stood on their feet when breath came into them.",
+      "answer": true,
+      "explain": "God gives life where none is left."
+    }
+  ],
+  "reflection": "What seems dead in your life that you could bring to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

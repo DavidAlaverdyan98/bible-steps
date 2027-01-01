@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-26",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 26,
+  "version": 1,
+  "status": "draft",
+  "title": "Bitter water made sweet",
+  "passageLabel": "The Book of Exodus, the fifteenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 15,
+    "verses": "22-27"
+  },
+  "estMinutes": 4,
+  "summary": "After three days without water the people found only bitter water at Marah and grumbled. God showed Moses a tree that made the water sweet, and then led them to Elim with its wells and palm trees.",
+  "exercises": [
+    {
+      "id": "pp-7-26-e1",
+      "type": "fill_gap",
+      "text": "I am the Lord that ___ thee.",
+      "options": [
+        "tries",
+        "forgets",
+        "healeth"
+      ],
+      "answer": 2,
+      "explain": "God showed himself as the one who restores."
+    },
+    {
+      "id": "pp-7-26-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Israel walks three days without water",
+        "They murmur at Marah",
+        "Moses cries to the Lord and casts in a tree",
+        "They come to Elim with its wells"
+      ],
+      "explain": "Praise by the sea soon turned to complaint, and God was patient."
+    },
+    {
+      "id": "pp-7-26-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Marah",
+          "right": "Bitter water"
+        },
+        {
+          "left": "Three days",
+          "right": "Walked without finding water"
+        },
+        {
+          "left": "Elim",
+          "right": "Twelve wells and many palm trees"
+        },
+        {
+          "left": "The tree",
+          "right": "Cast into the waters"
+        }
+      ],
+      "explain": "God led them from a bitter place to a place of rest."
+    },
+    {
+      "id": "pp-7-26-e4",
+      "type": "true_false",
+      "statement": "The water at Marah was sweet, and the people drank it with joy.",
+      "answer": false,
+      "explain": "The water at Marah was so bitter that the people could not drink it. The place was named for its bitterness."
+    },
+    {
+      "id": "pp-7-26-e5",
+      "type": "multiple_choice",
+      "prompt": "What made the water sweet?",
+      "options": [
+        "A heavy rain from heaven",
+        "A new well dug by the elders",
+        "A tree that Moses cast into it",
+        "Salt poured from the sea"
+      ],
+      "answer": 2,
+      "explain": "God provided a simple answer to a great need."
+    }
+  ],
+  "reflection": "How quickly do you forget God's goodness when a new trouble comes?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,27 +6,27 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Three widows on a road",
-  "passageLabel": "Ruth leaves Moab with Naomi in the book of Ruth",
+  "title": "Loss in Moab",
+  "passageLabel": "The Book of Ruth, the first chapter",
   "passageRef": {
     "book": "RUT",
     "chapter": 1,
-    "verses": "1-22"
+    "verses": "1-5"
   },
   "estMinutes": 4,
-  "summary": "Naomi has lost her husband and both her sons in the foreign land of Moab. When she sets out for Bethlehem, she tells her two daughters-in-law to go back to their own families. Orpah kisses her goodbye, but Ruth holds on to her and will not leave her.",
+  "summary": "A famine drove Elimelech and Naomi to Moab with their two sons. Elimelech died, and later both sons died too, leaving Naomi with her daughters in law, Orpah and Ruth.",
   "exercises": [
     {
       "id": "pp-11-01-e1",
       "type": "fill_gap",
-      "text": "Where you go, I will go, and where you ___, I will stay.",
+      "text": "And they came into the country of ___, and continued there.",
       "options": [
-        "sing",
-        "stay",
-        "weep"
+        "Syria",
+        "Moab",
+        "Egypt"
       ],
       "answer": 1,
-      "explain": "Ruth gave her promise with no plan for her own future."
+      "explain": "Ruth's story begins far from Israel."
     },
     {
       "id": "pp-11-01-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Naomi",
-          "right": "Thinks she has nothing left"
+          "left": "Elimelech",
+          "right": "Naomi's husband"
         },
         {
-          "left": "Orpah",
-          "right": "Goes back to her mother's house"
+          "left": "Naomi",
+          "right": "Was left without husband and sons"
         },
         {
           "left": "Ruth",
-          "right": "Stays with Naomi"
+          "right": "A woman of Moab who married a son"
         },
         {
-          "left": "Bethlehem",
-          "right": "Has bread again"
+          "left": "Orpah",
+          "right": "The other daughter in law"
         }
       ],
-      "explain": "Naomi said she was empty, but Ruth was walking beside her."
+      "explain": "The story opens with great emptiness."
     },
     {
       "id": "pp-11-01-e3",
       "type": "multiple_choice",
-      "prompt": "Which name did Naomi want people to call her?",
+      "prompt": "Why did the family go to Moab?",
       "options": [
-        "Hannah, because she prayed",
-        "Sarah, because she laughed",
-        "Mara, because life had become bitter",
-        "Ruth, like her daughter-in-law"
+        "They wished to build a temple",
+        "They were looking for gold",
+        "There was a famine in the land",
+        "The king had sent them"
       ],
       "answer": 2,
-      "explain": "She said that she had gone away full and come back empty."
+      "explain": "Hunger drove them from Bethlehem."
     },
     {
       "id": "pp-11-01-e4",
       "type": "true_false",
-      "statement": "The whole town of Bethlehem was stirred when the two women arrived.",
+      "statement": "Naomi lost her husband and both of her sons.",
       "answer": true,
-      "explain": "People asked: is this Naomi?"
+      "explain": "Her home in Moab became a place of sorrow."
     },
     {
       "id": "pp-11-01-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Naomi's husband and sons die",
-        "The three women set out",
-        "Orpah turns back",
-        "Two women reach Bethlehem"
+        "A famine comes to the land",
+        "The family moves to Moab",
+        "Elimelech dies",
+        "The two sons die as well"
       ],
-      "explain": "They arrived at the beginning of the barley harvest, and the time was full of quiet hope."
+      "explain": "God was not absent, even in loss."
     }
   ],
-  "reflection": "Beside whom do you stay, even when it brings you no gain?",
+  "reflection": "Where has loss touched your life, and who stayed beside you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

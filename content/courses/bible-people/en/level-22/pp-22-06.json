@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "What happens in the temple",
+  "passageLabel": "The Book of Ezekiel, the eighth chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 8,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "In a vision the spirit carried Ezekiel to Jerusalem and showed him idolatry at the temple gate. God asked him to see the great abominations that drove him far from his sanctuary.",
+  "exercises": [
+    {
+      "id": "pp-22-06-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did the spirit carry Ezekiel in the visions of God?",
+      "options": [
+        "Babylon",
+        "Jerusalem",
+        "Egypt",
+        "Nineveh"
+      ],
+      "answer": 1,
+      "explain": "He was shown what was happening at home."
+    },
+    {
+      "id": "pp-22-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hand of the Lord",
+          "right": "Fell upon him"
+        },
+        {
+          "left": "Lock of hair",
+          "right": "Lifted up by the spirit"
+        },
+        {
+          "left": "North gate",
+          "right": "Where the image stood"
+        },
+        {
+          "left": "Glory",
+          "right": "The God of Israel was there"
+        }
+      ],
+      "explain": "Holiness and idols cannot live together."
+    },
+    {
+      "id": "pp-22-06-e3",
+      "type": "true_false",
+      "statement": "Ezekiel was shown that the temple was free from all idols.",
+      "answer": false,
+      "explain": "Ezekiel was shown idolatry at the temple. God sees what is hidden from others."
+    },
+    {
+      "id": "pp-22-06-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elders sit before Ezekiel",
+        "The hand of God falls on him",
+        "The spirit carries him to Jerusalem",
+        "God shows him the idol"
+      ],
+      "explain": "The vision uncovers what was hidden."
+    },
+    {
+      "id": "pp-22-06-e5",
+      "type": "fill_gap",
+      "text": "Son of man, seest thou what they ___? even the great abominations.",
+      "options": [
+        "build",
+        "eat",
+        "do"
+      ],
+      "answer": 2,
+      "explain": "God asks him to look honestly."
+    }
+  ],
+  "reflection": "Is there a private habit you would not want God to see?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

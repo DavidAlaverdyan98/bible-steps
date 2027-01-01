@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Under the sun",
+  "passageLabel": "Ecclesiastes, the first chapter",
+  "passageRef": {
+    "book": "ECC",
+    "chapter": 1,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "The Preacher, son of David and king in Jerusalem, says that all is vanity. The sun rises and sets, rivers run to the sea, and there is no new thing under the sun.",
+  "exercises": [
+    {
+      "id": "pp-16-23-e1",
+      "type": "fill_gap",
+      "text": "Vanity of vanities, saith the Preacher, all is ___.",
+      "options": [
+        "vanity",
+        "silence",
+        "gold"
+      ],
+      "answer": 0,
+      "explain": "The word means something fleeting like breath."
+    },
+    {
+      "id": "pp-16-23-e2",
+      "type": "multiple_choice",
+      "prompt": "How does the Preacher describe himself?",
+      "options": [
+        "A shepherd of Tekoa",
+        "A priest of Nob",
+        "A fisherman of Galilee",
+        "Son of David, king in Jerusalem"
+      ],
+      "answer": 3,
+      "explain": "The book is linked with Solomon."
+    },
+    {
+      "id": "pp-16-23-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Generations",
+          "right": "One passes, another comes"
+        },
+        {
+          "left": "Sun",
+          "right": "Rises and goes down"
+        },
+        {
+          "left": "Wind",
+          "right": "Goes about continually"
+        },
+        {
+          "left": "Rivers",
+          "right": "Run into the sea, yet it is not full"
+        }
+      ],
+      "explain": "The endless cycle prompts a deeper question."
+    },
+    {
+      "id": "pp-16-23-e4",
+      "type": "true_false",
+      "statement": "The Preacher says that every day brings things never seen before under the sun.",
+      "answer": false,
+      "explain": "The Preacher says there is no new thing under the sun. He looks at life as it repeats."
+    },
+    {
+      "id": "pp-16-23-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Vanity of vanities",
+        "One generation passes away",
+        "All the rivers run into the sea",
+        "There is no new thing under the sun"
+      ],
+      "explain": "The book begins by asking what lasts."
+    }
+  ],
+  "reflection": "What in your life feels like a circle, and what lasts?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

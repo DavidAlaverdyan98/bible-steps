@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-29",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 29,
+  "version": 1,
+  "status": "draft",
+  "title": "Arrested",
+  "passageLabel": "The Book of Jeremiah, the thirty-seventh chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 37,
+    "verses": "11-21"
+  },
+  "estMinutes": 4,
+  "summary": "As Jeremiah was leaving the city, a captain accused him of deserting to the Chaldeans. He was beaten and imprisoned, and King Zedekiah asked him secretly whether there was any word from the Lord.",
+  "exercises": [
+    {
+      "id": "pp-21-29-e1",
+      "type": "true_false",
+      "statement": "Jeremiah was wrongly accused of going over to the Chaldeans.",
+      "answer": true,
+      "explain": "He said the charge was false."
+    },
+    {
+      "id": "pp-21-29-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Irijah",
+          "right": "Captain who arrested him"
+        },
+        {
+          "left": "Jonathan the scribe",
+          "right": "His house was made the prison"
+        },
+        {
+          "left": "Zedekiah",
+          "right": "Asked him secretly"
+        },
+        {
+          "left": "Answer",
+          "right": "The king would be delivered to Babylon"
+        }
+      ],
+      "explain": "Even a fearful king seeks God's word."
+    },
+    {
+      "id": "pp-21-29-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jeremiah goes toward Benjamin",
+        "Irijah arrests him",
+        "The princes beat and imprison him",
+        "The king asks him secretly"
+      ],
+      "explain": "The truth did not change under pressure."
+    },
+    {
+      "id": "pp-21-29-e4",
+      "type": "fill_gap",
+      "text": "Then Jeremiah was entered into the ___, and into the cabins, and remained there many days.",
+      "options": [
+        "palace",
+        "dungeon",
+        "temple"
+      ],
+      "answer": 1,
+      "explain": "It was a harsh place."
+    },
+    {
+      "id": "pp-21-29-e5",
+      "type": "multiple_choice",
+      "prompt": "What did King Zedekiah ask Jeremiah secretly?",
+      "options": [
+        "How can I escape Egypt",
+        "Is there any word from the Lord",
+        "Where is the treasure",
+        "Who is your friend"
+      ],
+      "answer": 1,
+      "explain": "He wanted to know God's mind."
+    }
+  ],
+  "reflection": "When have you been blamed unfairly, and how did you respond?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-52",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 52,
+  "version": 1,
+  "status": "draft",
+  "title": "How it began",
+  "passageLabel": "Paul's letter to the Galatians, the first chapter",
+  "passageRef": {
+    "book": "GAL",
+    "chapter": 1,
+    "verses": "11-24"
+  },
+  "estMinutes": 4,
+  "summary": "Paul wrote that his gospel came by the revelation of Jesus Christ. Once he persecuted the church, but God called him by grace, and the churches in Judea glorified God because of the change in him.",
+  "exercises": [
+    {
+      "id": "pp-36-52-e1",
+      "type": "true_false",
+      "statement": "Churches in Judea praised God because of Paul.",
+      "answer": true,
+      "explain": "They had heard that the persecutor now preached the faith."
+    },
+    {
+      "id": "pp-36-52-e2",
+      "type": "fill_gap",
+      "text": "But when it pleased God, who separated me from my mother's womb, and called me by his ___.",
+      "options": [
+        "law",
+        "sword",
+        "grace"
+      ],
+      "answer": 2,
+      "explain": "God's call came as a gift."
+    },
+    {
+      "id": "pp-36-52-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul recalls how he persecuted the church",
+        "God calls him by grace",
+        "He goes into Arabia and back to Damascus",
+        "Later he visits Peter in Jerusalem"
+      ],
+      "explain": "He told the story to show God's hand."
+    },
+    {
+      "id": "pp-36-52-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did Paul go before returning to Damascus?",
+      "options": [
+        "Into Egypt",
+        "Into Babylon",
+        "Into Spain",
+        "Into Arabia"
+      ],
+      "answer": 3,
+      "explain": "He did not first go to Jerusalem."
+    },
+    {
+      "id": "pp-36-52-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Three years",
+          "right": "Before he went to Jerusalem"
+        },
+        {
+          "left": "Fifteen days",
+          "right": "He stayed with Peter"
+        },
+        {
+          "left": "James",
+          "right": "The Lord's brother"
+        },
+        {
+          "left": "Syria and Cilicia",
+          "right": "Regions he went to later"
+        }
+      ],
+      "explain": "Paul showed his gospel was not borrowed from men."
+    }
+  ],
+  "reflection": "Who might glorify God because of the change in you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

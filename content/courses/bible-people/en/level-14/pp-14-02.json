@@ -6,22 +6,22 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "The prince who gave his place away",
-  "passageLabel": "Jonathan and David become friends in the first book of Samuel",
+  "title": "God gives victory",
+  "passageLabel": "The First Book of Samuel, the fourteenth chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 18,
-    "verses": "1-4"
+    "chapter": 14,
+    "verses": "16-23"
   },
   "estMinutes": 4,
-  "summary": "After the fight with Goliath, Jonathan hears David speak with the king, and his heart is bound to him. Jonathan is the one who should follow Saul on the throne. Still he does not see a rival in David but a brother.",
+  "summary": "The Philistine camp was thrown into confusion and they fought each other. The Israelites who had hidden joined in, and the Lord saved Israel that day.",
   "exercises": [
     {
       "id": "pp-14-02-e1",
       "type": "true_false",
-      "statement": "Jonathan gave David his sword, his bow and his belt too.",
-      "answer": true,
-      "explain": "Weapons were precious, and he kept nothing back."
+      "statement": "The Philistines stayed in perfect order and stood firm together.",
+      "answer": false,
+      "explain": "The Philistines turned their swords on one another. The Lord sent confusion on the enemy."
     },
     {
       "id": "pp-14-02-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Jonathan",
-          "right": "The king's son and heir"
-        },
-        {
-          "left": "David",
-          "right": "A shepherd from Bethlehem"
-        },
-        {
-          "left": "The belt and bow",
-          "right": "What a prince gives away"
+          "left": "Watchmen",
+          "right": "Saw the camp melting away"
         },
         {
           "left": "Saul",
-          "right": "Keeps David at the court"
+          "right": "Numbered the people to see who was gone"
+        },
+        {
+          "left": "Hebrews with the Philistines",
+          "right": "Turned to join Israel"
+        },
+        {
+          "left": "Men hid in the hills",
+          "right": "Followed hard in the battle"
         }
       ],
-      "explain": "True friendship does not ask who is more important."
+      "explain": "One man's faith gave others courage."
     },
     {
       "id": "pp-14-02-e3",
       "type": "fill_gap",
-      "text": "Jonathan and David made a ___ with each other.",
+      "text": "So the Lord saved Israel that ___.",
       "options": [
-        "covenant",
-        "fire",
-        "song"
+        "day",
+        "night",
+        "year"
       ],
       "answer": 0,
-      "explain": "Their friendship was a promise and not only a feeling."
+      "explain": "The credit is given to God."
     },
     {
       "id": "pp-14-02-e4",
       "type": "multiple_choice",
-      "prompt": "How did Jonathan love David?",
+      "prompt": "What did Saul's watchmen see happening in the enemy camp?",
       "options": [
-        "As a distant relative",
-        "As his own soul",
-        "As a servant",
-        "As a teacher"
+        "A storm sinking their boats",
+        "The multitude melting away and fighting each other",
+        "The enemy building a wall",
+        "The Philistines feasting"
       ],
       "answer": 1,
-      "explain": "The Bible says it twice in a few lines."
+      "explain": "The victory had already begun."
     },
     {
       "id": "pp-14-02-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "David speaks with Saul",
-        "Jonathan's heart is bound to David",
-        "They make a covenant",
-        "Jonathan gives his own clothing"
+        "The watchmen see confusion",
+        "Saul finds Jonathan missing",
+        "The army joins the battle",
+        "Those in hiding come out to help"
       ],
-      "explain": "Giving someone else honour is a sign of a free heart."
+      "explain": "Courage is contagious."
     }
   ],
-  "reflection": "To which friend could you say today what you value in them?",
+  "reflection": "Whose faith has encouraged you to step out?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

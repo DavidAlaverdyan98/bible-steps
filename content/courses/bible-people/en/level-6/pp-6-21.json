@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "Joseph's last wish",
+  "passageLabel": "The Book of Genesis, the fiftieth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 50,
+    "verses": "22-26"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph lived to see the children of his grandchildren. Before he died he said that God would surely visit his people and bring them to the promised land, and he made them swear to carry his bones there.",
+  "exercises": [
+    {
+      "id": "pp-6-21-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Joseph ask the children of Israel to carry up with them?",
+      "options": [
+        "His bones",
+        "His coat",
+        "His ring",
+        "His silver cup"
+      ],
+      "answer": 0,
+      "explain": "He wished to rest in the land that God had promised."
+    },
+    {
+      "id": "pp-6-21-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "A hundred and ten years",
+          "right": "Joseph's age at death"
+        },
+        {
+          "left": "The oath",
+          "right": "To carry his bones away"
+        },
+        {
+          "left": "A coffin",
+          "right": "Where he was placed in Egypt"
+        },
+        {
+          "left": "The promise",
+          "right": "Sworn to Abraham, Isaac and Jacob"
+        }
+      ],
+      "explain": "A man who had all Egypt still longed for the land of promise."
+    },
+    {
+      "id": "pp-6-21-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph sees his great grandchildren",
+        "He speaks of God's visit to come",
+        "He takes an oath from Israel",
+        "He dies and is placed in a coffin"
+      ],
+      "explain": "His coffin became a silent reminder of the promise."
+    },
+    {
+      "id": "pp-6-21-e4",
+      "type": "fill_gap",
+      "text": "God will surely ___ you, and bring you out of this land.",
+      "options": [
+        "visit",
+        "forget",
+        "leave"
+      ],
+      "answer": 0,
+      "explain": "His dying words were full of hope."
+    },
+    {
+      "id": "pp-6-21-e5",
+      "type": "true_false",
+      "statement": "Joseph said that Israel would remain in Egypt for ever.",
+      "answer": false,
+      "explain": "Joseph was sure that God would bring Israel out of Egypt. He looked beyond his own death to God's promise."
+    }
+  ],
+  "reflection": "What hope would you like to leave to those who come after you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

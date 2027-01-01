@@ -6,22 +6,22 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "The one who came after Adam",
-  "passageLabel": "Paul compares Adam and Christ in the letter to the Romans",
+  "title": "Where are you?",
+  "passageLabel": "The Book of Genesis, the third chapter",
   "passageRef": {
-    "book": "ROM",
-    "chapter": 5,
-    "verses": "12-21"
+    "book": "GEN",
+    "chapter": 3,
+    "verses": "8-13"
   },
   "estMinutes": 4,
-  "summary": "Paul looks back at Adam and sees that one man's disobedience opened the door to sin and death for all. Then he looks at Jesus and sees that one man's obedience opened the door to life. The gift, Paul says, is far greater than the fall.",
+  "summary": "When Adam and Eve heard the Lord God walking in the garden, they hid among the trees. God called to them and asked what had happened, and each of them pointed to someone else.",
   "exercises": [
     {
       "id": "pp-1-05-e1",
       "type": "true_false",
-      "statement": "Paul says that death ruled only after the time of Moses.",
+      "statement": "When they heard God in the garden, Adam and Eve ran gladly to meet him.",
       "answer": false,
-      "explain": "He says that death ruled already from Adam to Moses."
+      "explain": "Fear and shame made them hide among the trees of the garden."
     },
     {
       "id": "pp-1-05-e2",
@@ -30,62 +30,62 @@
       "pairs": [
         {
           "left": "Adam",
-          "right": "Disobeyed"
+          "right": "Blamed the woman"
         },
         {
-          "left": "Christ",
-          "right": "Obeyed"
+          "left": "Eve",
+          "right": "Blamed the serpent"
         },
         {
-          "left": "The fall",
-          "right": "Brought death"
+          "left": "The trees",
+          "right": "Where they tried to hide"
         },
         {
-          "left": "The gift",
-          "right": "Brings life"
+          "left": "God's voice",
+          "right": "Called the man by a question"
         }
       ],
-      "explain": "Paul sets two men side by side in order to show how large God's grace is."
+      "explain": "Neither of them first said, I have done wrong."
     },
     {
       "id": "pp-1-05-e3",
       "type": "order_events",
-      "prompt": "Put Paul's thoughts in order.",
+      "prompt": "Put these events in order.",
       "items": [
-        "Sin came through one man",
-        "Death spread to all",
-        "The gift is not like the fall",
-        "Grace rules and leads to eternal life"
+        "They hear God walking in the garden",
+        "They hide among the trees",
+        "God calls and asks where the man is",
+        "Each of them puts the blame on another"
       ],
-      "explain": "The Bible's first pages find their answer in Jesus."
+      "explain": "Sin brought hiding and blaming, yet God came looking for them."
     },
     {
       "id": "pp-1-05-e4",
       "type": "fill_gap",
-      "text": "Through the obedience of one man many will be made ___.",
+      "text": "The man answered, I was afraid, because I was ___, and I hid myself.",
       "options": [
-        "strong",
-        "righteous",
-        "famous"
+        "tired",
+        "naked",
+        "hungry"
       ],
       "answer": 1,
-      "explain": "What one man broke, another man restored."
+      "explain": "What had once brought no shame now made him want to hide."
     },
     {
       "id": "pp-1-05-e5",
       "type": "multiple_choice",
-      "prompt": "What does Paul call Adam?",
+      "prompt": "What did God ask when he called the man?",
       "options": [
-        "A pattern of the one who was to come",
-        "The king of all nations",
-        "The first priest",
-        "The greatest of the prophets"
+        "Where are you",
+        "Why do you work",
+        "When did you wake",
+        "Who made you"
       ],
       "answer": 0,
-      "explain": "Adam's story points forward to someone else."
+      "explain": "God did not ask because he needed to learn, and his question invited the man to come out."
     }
   ],
-  "reflection": "What changes when you think that your story does not end with Adam's failure?",
+  "reflection": "When you have done wrong, are you more likely to hide, to blame or to come forward?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

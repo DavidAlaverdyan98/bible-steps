@@ -6,47 +6,47 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "A voice in the night",
-  "passageLabel": "God calls young Samuel in the first book of Samuel",
+  "title": "Hannah's song",
+  "passageLabel": "The First Book of Samuel, the second chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 3,
+    "chapter": 2,
     "verses": "1-10"
   },
   "estMinutes": 4,
-  "summary": "In those days messages from God are rare. Young Samuel is lying down in the house of the Lord when he hears his name, and each time he runs to the old priest. The third time Eli understands who is calling and teaches the boy how to answer.",
+  "summary": "Hannah prayed and rejoiced that there is none holy like the Lord. He lifts up the poor, brings down the proud and guards the feet of his saints.",
   "exercises": [
     {
       "id": "pp-12-04-e1",
       "type": "true_false",
-      "statement": "Eli was angry each time the boy came to him.",
-      "answer": false,
-      "explain": "He sent him kindly back to lie down."
+      "statement": "Hannah said that there is none holy as the Lord.",
+      "answer": true,
+      "explain": "Her joy turned into worship of God."
     },
     {
       "id": "pp-12-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Samuel lies down to sleep",
-        "He runs to Eli by mistake",
-        "Eli tells him what to answer",
-        "The Lord calls Samuel again"
+        "Hannah rejoices in the Lord",
+        "She says no one is holy like him",
+        "She speaks of the proud being brought low",
+        "She speaks of the king whom God will strengthen"
       ],
-      "explain": "Sometimes we need another person in order to recognise God's voice."
+      "explain": "Her song looks far ahead."
     },
     {
       "id": "pp-12-04-e3",
       "type": "multiple_choice",
-      "prompt": "What did Samuel answer when the Lord called again?",
+      "prompt": "What does Hannah say the Lord does for the poor?",
       "options": [
-        "Let me sleep a little",
-        "Who are you, and where are you from",
-        "Call Eli instead",
-        "Speak, for your servant is listening"
+        "Forgets their names",
+        "Sends them far away",
+        "Takes their bread",
+        "Raises them up from the dust"
       ],
       "answer": 3,
-      "explain": "The boy was ready to listen before he knew what he would hear."
+      "explain": "God is on the side of the lowly."
     },
     {
       "id": "pp-12-04-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Eli",
-          "right": "Is old and nearly blind"
+          "left": "Rock",
+          "right": "A picture of God's strength"
         },
         {
-          "left": "Samuel",
-          "right": "Does not know the voice yet"
+          "left": "Poor",
+          "right": "Lifted out of the dust"
         },
         {
-          "left": "The lamp of God",
-          "right": "Has not gone out"
+          "left": "Proud",
+          "right": "Warned not to talk arrogantly"
         },
         {
-          "left": "The Lord",
-          "right": "Comes and calls by name"
+          "left": "Anointed",
+          "right": "The king God would strengthen"
         }
       ],
-      "explain": "An old man could no longer see, but he could still guide a child to God."
+      "explain": "Mary's song later echoes many of these thoughts."
     },
     {
       "id": "pp-12-04-e5",
       "type": "fill_gap",
-      "text": "In those days the ___ of the Lord was rare.",
+      "text": "Neither is there any ___ like our God.",
       "options": [
-        "oil",
-        "word",
-        "house"
+        "wall",
+        "rock",
+        "river"
       ],
       "answer": 1,
-      "explain": "God broke the silence through a child."
+      "explain": "She compared God to a firm, safe place."
     }
   ],
-  "reflection": "Who has helped you to recognise what God might be saying to you?",
+  "reflection": "What could you sing about God's care for the lowly?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

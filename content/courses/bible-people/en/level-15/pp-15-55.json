@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-55",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 55,
+  "version": 1,
+  "status": "draft",
+  "title": "An old friend",
+  "passageLabel": "The Second Book of Samuel, the nineteenth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 19,
+    "verses": "31-39"
+  },
+  "estMinutes": 4,
+  "summary": "Barzillai, who had supplied David in exile, was old and declined to go to Jerusalem. He asked that Chimham go instead, and David kissed and blessed him.",
+  "exercises": [
+    {
+      "id": "pp-15-55-e1",
+      "type": "fill_gap",
+      "text": "And the king kissed Barzillai, and ___ him; and he returned unto his own place.",
+      "options": [
+        "paid",
+        "crowned",
+        "blessed"
+      ],
+      "answer": 2,
+      "explain": "Gratitude does not always need a reward."
+    },
+    {
+      "id": "pp-15-55-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Barzillai",
+          "right": "Provided for the king at Mahanaim"
+        },
+        {
+          "left": "Chimham",
+          "right": "Went on with the king"
+        },
+        {
+          "left": "Eighty",
+          "right": "Barzillai's age"
+        },
+        {
+          "left": "Own city",
+          "right": "Where he wished to die"
+        }
+      ],
+      "explain": "Old friends are a gift to be honoured."
+    },
+    {
+      "id": "pp-15-55-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Barzillai ask for instead of going himself?",
+      "options": [
+        "The crown of a city",
+        "A great sum of silver",
+        "That Chimham his servant go with the king",
+        "A place in the army"
+      ],
+      "answer": 2,
+      "explain": "He passed the honour to another."
+    },
+    {
+      "id": "pp-15-55-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Barzillai comes down to the Jordan",
+        "David invites him to Jerusalem",
+        "He declines because of his age",
+        "The king blesses him and he returns"
+      ],
+      "explain": "Faithful service in hard times was remembered."
+    },
+    {
+      "id": "pp-15-55-e5",
+      "type": "true_false",
+      "statement": "Barzillai was a young man when David invited him to Jerusalem.",
+      "answer": false,
+      "explain": "Barzillai was fourscore years old when David invited him to Jerusalem. He knew his own limits with grace."
+    }
+  ],
+  "reflection": "Who stood by you in hard times, and have you thanked them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

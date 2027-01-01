@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-31",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 31,
+  "version": 1,
+  "status": "draft",
+  "title": "Many healed",
+  "passageLabel": "The Acts of the Apostles, the fifth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 5,
+    "verses": "12-16"
+  },
+  "estMinutes": 4,
+  "summary": "By the apostles' hands many signs were done, and believers were added to the Lord. People brought the sick into the streets, hoping Peter's shadow might pass over them.",
+  "exercises": [
+    {
+      "id": "pp-31-31-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did people bring the sick into the streets?",
+      "options": [
+        "So Peter's shadow might fall on them",
+        "To wait for a feast",
+        "To sell goods to them",
+        "To hide them from rulers"
+      ],
+      "answer": 0,
+      "explain": "They hoped to be near God's work."
+    },
+    {
+      "id": "pp-31-31-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Porch",
+          "right": "Solomon's porch"
+        },
+        {
+          "left": "Couches",
+          "right": "Where the sick lay"
+        },
+        {
+          "left": "Cities round about",
+          "right": "Also brought their sick"
+        },
+        {
+          "left": "Healed",
+          "right": "Every one of them"
+        }
+      ],
+      "explain": "God's power drew people from far."
+    },
+    {
+      "id": "pp-31-31-e3",
+      "type": "true_false",
+      "statement": "Many believers joined after the signs.",
+      "answer": true,
+      "explain": "Multitudes of men and women were added."
+    },
+    {
+      "id": "pp-31-31-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Signs are done by the apostles",
+        "Believers are added",
+        "The sick are carried into the streets",
+        "They are healed"
+      ],
+      "explain": "Healing pointed beyond Peter to the Lord."
+    },
+    {
+      "id": "pp-31-31-e5",
+      "type": "fill_gap",
+      "text": "And believers were the more added to the Lord, multitudes both of men and ___.",
+      "options": [
+        "angels",
+        "elders only",
+        "women"
+      ],
+      "answer": 2,
+      "explain": "The church grew."
+    }
+  ],
+  "reflection": "Whom could you bring near to Jesus for help?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

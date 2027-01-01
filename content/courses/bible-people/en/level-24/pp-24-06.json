@@ -1,0 +1,93 @@
+{
+  "id": "pp-24-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 24,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "In the furnace",
+  "passageLabel": "The Book of Daniel, the third chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 3,
+    "verses": "19-25"
+  },
+  "estMinutes": 4,
+  "summary": "The furnace was heated far hotter than usual, and the three were thrown in bound. Then the astonished king saw four men walking loose in the fire, and the fourth was like the Son of God.",
+  "exercises": [
+    {
+      "id": "pp-24-06-e1",
+      "type": "true_false",
+      "statement": "The king saw four men walking in the fire.",
+      "answer": true,
+      "explain": "He had thrown only three into it."
+    },
+    {
+      "id": "pp-24-06-e2",
+      "type": "multiple_choice",
+      "prompt": "How were the three when they were cast in?",
+      "options": [
+        "Free",
+        "Asleep",
+        "Bound",
+        "Hidden"
+      ],
+      "answer": 2,
+      "explain": "The king then saw them loose."
+    },
+    {
+      "id": "pp-24-06-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Furnace",
+          "right": "Heated seven times more"
+        },
+        {
+          "left": "Men",
+          "right": "Three bound"
+        },
+        {
+          "left": "Fourth",
+          "right": "Like the Son of God"
+        },
+        {
+          "left": "King",
+          "right": "Astonied and rose in haste"
+        }
+      ],
+      "explain": "They were not alone in the fire."
+    },
+    {
+      "id": "pp-24-06-e4",
+      "type": "fill_gap",
+      "text": "I see four men ___, walking in the midst of the fire, and they have no hurt.",
+      "options": [
+        "loose",
+        "angry",
+        "silent"
+      ],
+      "answer": 0,
+      "explain": "God was with them."
+    },
+    {
+      "id": "pp-24-06-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king is full of fury",
+        "The furnace is heated",
+        "The three are cast in bound",
+        "The king sees four walking free"
+      ],
+      "explain": "God met them inside the trial."
+    }
+  ],
+  "reflection": "Where have you found that you were not alone in hard times?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

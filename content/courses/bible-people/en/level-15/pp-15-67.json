@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-67",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 67,
+  "version": 1,
+  "status": "draft",
+  "title": "What is man",
+  "passageLabel": "Psalms, the eighth psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 8,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "David marvelled at the excellent name of the Lord in all the earth. Looking at the heavens, he asked what man is that God is mindful of him.",
+  "exercises": [
+    {
+      "id": "pp-15-67-e1",
+      "type": "fill_gap",
+      "text": "O Lord our Lord, how excellent is thy ___ in all the earth!",
+      "options": [
+        "voice",
+        "throne",
+        "name"
+      ],
+      "answer": 2,
+      "explain": "The psalm begins and ends with this line."
+    },
+    {
+      "id": "pp-15-67-e2",
+      "type": "true_false",
+      "statement": "David looked at the moon and stars and wondered at God's care.",
+      "answer": true,
+      "explain": "The vast sky made him feel small and loved."
+    },
+    {
+      "id": "pp-15-67-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "How excellent is thy name",
+        "When I consider thy heavens",
+        "What is man that thou art mindful of him",
+        "Thou hast given him dominion"
+      ],
+      "explain": "The psalm moves from the sky to our calling."
+    },
+    {
+      "id": "pp-15-67-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Heavens",
+          "right": "The work of God's fingers"
+        },
+        {
+          "left": "Babes",
+          "right": "Out of their mouths came strength"
+        },
+        {
+          "left": "Crowned",
+          "right": "With glory and honour"
+        },
+        {
+          "left": "Dominion",
+          "right": "Over the works of God's hands"
+        }
+      ],
+      "explain": "God gave humans a place of honour and care."
+    },
+    {
+      "id": "pp-15-67-e5",
+      "type": "multiple_choice",
+      "prompt": "What does David ask in the psalm?",
+      "options": [
+        "What is man, that thou art mindful of him",
+        "Who will build my house",
+        "Where is the king of Gath",
+        "Why do the heavens fall"
+      ],
+      "answer": 0,
+      "explain": "Wonder led to praise."
+    }
+  ],
+  "reflection": "When did the night sky make you think about God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

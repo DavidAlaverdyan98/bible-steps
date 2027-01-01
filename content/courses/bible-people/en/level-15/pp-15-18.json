@@ -6,47 +6,47 @@
   "position": 18,
   "version": 1,
   "status": "draft",
-  "title": "A prayer from the bottom",
-  "passageLabel": "David's psalm after his great sin",
+  "title": "A friend in the forest",
+  "passageLabel": "The First Book of Samuel, the twenty-third chapter",
   "passageRef": {
-    "book": "PSA",
-    "chapter": 51,
-    "verses": "1-17"
+    "book": "1SA",
+    "chapter": 23,
+    "verses": "15-18"
   },
   "estMinutes": 4,
-  "summary": "The old heading of this psalm connects it with the day when Nathan came to David. The singer does not defend himself, but asks God to wash him clean and to renew him from within. He also promises that he will teach others the way back to God.",
+  "summary": "David was in a wood in the wilderness of Ziph when Jonathan came and strengthened his hand in God. Jonathan told him that he would be king and that Saul knew it.",
   "exercises": [
     {
       "id": "pp-15-18-e1",
       "type": "multiple_choice",
-      "prompt": "What does he promise to do when he is forgiven?",
+      "prompt": "What did Jonathan tell David about the throne?",
       "options": [
-        "To build a palace",
-        "To leave the kingdom",
-        "To punish his enemies",
-        "To teach others God's ways"
+        "That David must give up hope",
+        "That Saul would reign for ever",
+        "That another man would be king",
+        "That David would be king over Israel"
       ],
       "answer": 3,
-      "explain": "A forgiven person can help others who have fallen."
+      "explain": "Even Saul's own son saw it."
     },
     {
       "id": "pp-15-18-e2",
       "type": "order_events",
-      "prompt": "Put the thoughts in the order of the psalm.",
+      "prompt": "Put these events in order.",
       "items": [
-        "Have mercy on me",
-        "Wash me clean",
-        "Give me back my joy",
-        "A broken heart is my offering"
+        "David knows that Saul seeks his life",
+        "Jonathan comes into the wood",
+        "He speaks words of hope",
+        "They make a covenant and part"
       ],
-      "explain": "God wanted David's honest heart more than his animals."
+      "explain": "David would never forget this kindness."
     },
     {
       "id": "pp-15-18-e3",
       "type": "true_false",
-      "statement": "The singer asks God not to take his holy Spirit from him.",
+      "statement": "Jonathan encouraged David not to fear.",
       "answer": true,
-      "explain": "He had seen how Saul lost his way, and he did not want to live far from God."
+      "explain": "A true friend brought him courage in a hard place."
     },
     {
       "id": "pp-15-18-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Wash me",
-          "right": "Take away my guilt"
+          "left": "Wood",
+          "right": "Where David stayed in Ziph"
         },
         {
-          "left": "Create in me",
-          "right": "Give me something new"
+          "left": "Jonathan",
+          "right": "Travelled to find him"
         },
         {
-          "left": "Do not cast me away",
-          "right": "Stay near me"
+          "left": "Covenant",
+          "right": "Made before the Lord"
         },
         {
-          "left": "Open my lips",
-          "right": "Let me praise you"
+          "left": "Home",
+          "right": "Jonathan went back to his house"
         }
       ],
-      "explain": "The prayer begins with shame and moves toward praise."
+      "explain": "The meeting was short but strengthening."
     },
     {
       "id": "pp-15-18-e5",
       "type": "fill_gap",
-      "text": "Wash me, and I shall be whiter than ___.",
+      "text": "Fear not: for the hand of Saul my father shall not ___ thee.",
       "options": [
-        "wool",
-        "milk",
-        "snow"
+        "help",
+        "feed",
+        "find"
       ],
       "answer": 2,
-      "explain": "He believes that God can clean what he himself cannot."
+      "explain": "He reassured David of God's care."
     }
   ],
-  "reflection": "What would you say to God if you did not have to defend yourself?",
+  "reflection": "Who has strengthened you in God when you were discouraged?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

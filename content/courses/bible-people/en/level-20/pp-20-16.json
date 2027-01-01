@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "A letter spread before God",
+  "passageLabel": "The Book of Isaiah, the thirty-seventh chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 37,
+    "verses": "14-20,33-38"
+  },
+  "estMinutes": 4,
+  "summary": "Hezekiah spread the enemy's letter before the Lord and prayed for deliverance. God promised the king of Assyria would not enter the city, and the army was struck down and the king returned home.",
+  "exercises": [
+    {
+      "id": "pp-20-16-e1",
+      "type": "true_false",
+      "statement": "Hezekiah spread the letter before the Lord.",
+      "answer": true,
+      "explain": "He showed God exactly what troubled him."
+    },
+    {
+      "id": "pp-20-16-e2",
+      "type": "fill_gap",
+      "text": "O Lord our God, save us from his hand, that all the kingdoms of the earth may know that thou art the ___.",
+      "options": [
+        "king of Judah",
+        "stronger one",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "The prayer looked to God's glory."
+    },
+    {
+      "id": "pp-20-16-e3",
+      "type": "multiple_choice",
+      "prompt": "Why did God say he would defend the city?",
+      "options": [
+        "For his own sake and David's",
+        "Because the king was rich",
+        "Because Egypt would help",
+        "Because its walls were strong"
+      ],
+      "answer": 0,
+      "explain": "God's faithfulness was the reason."
+    },
+    {
+      "id": "pp-20-16-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sennacherib",
+          "right": "King of Assyria who reproached God"
+        },
+        {
+          "left": "Cherubims",
+          "right": "God dwells between them"
+        },
+        {
+          "left": "Nineveh",
+          "right": "Where Sennacherib returned"
+        },
+        {
+          "left": "Nisroch",
+          "right": "His god in whose house he died"
+        }
+      ],
+      "explain": "The one who mocked the living God fell."
+    },
+    {
+      "id": "pp-20-16-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hezekiah reads the letter",
+        "He spreads it before the Lord",
+        "Isaiah brings God's answer",
+        "The Assyrian king goes home"
+      ],
+      "explain": "The crisis ended in God's deliverance."
+    }
+  ],
+  "reflection": "What letter or message could you spread before God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-34",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 34,
+  "version": 1,
+  "status": "draft",
+  "title": "Tabitha rises",
+  "passageLabel": "The Acts of the Apostles, the ninth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 9,
+    "verses": "32-43"
+  },
+  "estMinutes": 4,
+  "summary": "At Lydda Peter told Aeneas that Jesus Christ made him whole. At Joppa Tabitha, full of good works, had died, and Peter knelt, prayed and said, Tabitha, arise.",
+  "exercises": [
+    {
+      "id": "pp-31-34-e1",
+      "type": "true_false",
+      "statement": "Peter prayed before speaking to Tabitha.",
+      "answer": true,
+      "explain": "He turned to God, not to his own power."
+    },
+    {
+      "id": "pp-31-34-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Aeneas is healed at Lydda",
+        "Messengers come from Joppa",
+        "Peter kneels and prays",
+        "Tabitha opens her eyes"
+      ],
+      "explain": "Many believed in the Lord."
+    },
+    {
+      "id": "pp-31-34-e3",
+      "type": "fill_gap",
+      "text": "And Peter said unto him, Aeneas, Jesus Christ maketh thee ___: arise.",
+      "options": [
+        "whole",
+        "rich",
+        "silent"
+      ],
+      "answer": 0,
+      "explain": "Peter named Jesus as healer."
+    },
+    {
+      "id": "pp-31-34-e4",
+      "type": "multiple_choice",
+      "prompt": "What was Tabitha known for?",
+      "options": [
+        "Singing in the temple",
+        "Selling purple cloth",
+        "Leading a prayer school",
+        "Good works and almsdeeds"
+      ],
+      "answer": 3,
+      "explain": "The widows showed the clothes she made."
+    },
+    {
+      "id": "pp-31-34-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Lydda",
+          "right": "Where Aeneas lay"
+        },
+        {
+          "left": "Joppa",
+          "right": "Where Tabitha lived"
+        },
+        {
+          "left": "Dorcas",
+          "right": "Tabitha's other name"
+        },
+        {
+          "left": "Coats",
+          "right": "Shown by the widows"
+        }
+      ],
+      "explain": "Quiet kindness is remembered."
+    }
+  ],
+  "reflection": "What good work will people remember you for?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

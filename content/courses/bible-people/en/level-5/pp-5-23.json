@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Father and son meet",
+  "passageLabel": "The Book of Genesis, the forty-sixth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 46,
+    "verses": "28-30"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob sent Judah ahead to lead the way to Goshen, and Joseph made ready his chariot and went up to meet his father. He fell on his neck and wept for a long time.",
+  "exercises": [
+    {
+      "id": "pp-5-23-e1",
+      "type": "true_false",
+      "statement": "Joseph wept on his father's neck a good while.",
+      "answer": true,
+      "explain": "After so many years the reunion could not be rushed."
+    },
+    {
+      "id": "pp-5-23-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Goshen",
+          "right": "Where they met and settled"
+        },
+        {
+          "left": "Judah",
+          "right": "Went ahead to show the way"
+        },
+        {
+          "left": "The chariot",
+          "right": "Made ready by Joseph"
+        },
+        {
+          "left": "The long weeping",
+          "right": "On his father's neck"
+        }
+      ],
+      "explain": "What had been broken for years was restored."
+    },
+    {
+      "id": "pp-5-23-e3",
+      "type": "multiple_choice",
+      "prompt": "Whom did Jacob send ahead of him to Joseph?",
+      "options": [
+        "Judah",
+        "Benjamin",
+        "Simeon",
+        "Reuben"
+      ],
+      "answer": 0,
+      "explain": "The brother who had once suggested selling Joseph now prepared their meeting."
+    },
+    {
+      "id": "pp-5-23-e4",
+      "type": "fill_gap",
+      "text": "Israel said to Joseph, now let me die, since I have seen thy ___.",
+      "options": [
+        "house",
+        "face",
+        "crown"
+      ],
+      "answer": 1,
+      "explain": "He felt that his deepest longing was fulfilled."
+    },
+    {
+      "id": "pp-5-23-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Judah is sent on ahead",
+        "Joseph makes ready his chariot",
+        "Father and son embrace and weep",
+        "Israel says that he can now die in peace"
+      ],
+      "explain": "The moment Jacob never expected had come."
+    }
+  ],
+  "reflection": "Which restored relationship are you grateful for?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

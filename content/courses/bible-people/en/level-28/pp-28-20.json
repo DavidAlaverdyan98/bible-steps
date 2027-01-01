@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "From heaven or from men",
+  "passageLabel": "The Gospel of Matthew, the twenty-first chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 21,
+    "verses": "23-27"
+  },
+  "estMinutes": 4,
+  "summary": "The chief priests asked Jesus by what authority he taught. He asked whether John's baptism was from heaven or of men, and they would not answer, for they feared the people.",
+  "exercises": [
+    {
+      "id": "pp-28-20-e1",
+      "type": "true_false",
+      "statement": "The leaders would not say where John's baptism came from.",
+      "answer": true,
+      "explain": "They thought about safety more than truth."
+    },
+    {
+      "id": "pp-28-20-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Question",
+          "right": "Who gave thee this authority"
+        },
+        {
+          "left": "Reasoning",
+          "right": "If we say from heaven"
+        },
+        {
+          "left": "Fear",
+          "right": "The people counted John a prophet"
+        },
+        {
+          "left": "Answer",
+          "right": "We cannot tell"
+        }
+      ],
+      "explain": "Dodging the truth does not make it disappear."
+    },
+    {
+      "id": "pp-28-20-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Leaders question Jesus",
+        "He asks about John's baptism",
+        "They argue among themselves",
+        "They say we cannot tell"
+      ],
+      "explain": "John's witness still spoke after his death."
+    },
+    {
+      "id": "pp-28-20-e4",
+      "type": "fill_gap",
+      "text": "The baptism of John, whence was it? from ___, or of men?",
+      "options": [
+        "heaven",
+        "Rome",
+        "Moses"
+      ],
+      "answer": 0,
+      "explain": "The question exposed their hearts."
+    },
+    {
+      "id": "pp-28-20-e5",
+      "type": "multiple_choice",
+      "prompt": "Why would the leaders not say it was from men?",
+      "options": [
+        "They loved John",
+        "They had no opinion",
+        "They forgot John",
+        "They feared the people"
+      ],
+      "answer": 3,
+      "explain": "All held John as a prophet."
+    }
+  ],
+  "reflection": "Do you avoid a question because of what others might think?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,35 +6,35 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Trouble in the pot",
-  "passageLabel": "Elisha feeds the hungry in the second book of Kings",
+  "title": "A valley full of water",
+  "passageLabel": "The Second Book of the Kings, the third chapter",
   "passageRef": {
     "book": "2KI",
-    "chapter": 4,
-    "verses": "38-44"
+    "chapter": 3,
+    "verses": "9-20"
   },
   "estMinutes": 4,
-  "summary": "There is hunger in the land, and Elisha has a large pot of soup cooked for the prophets. Someone adds wild fruits that he does not know, and the food becomes dangerous. A little later a man brings twenty loaves, and Elisha gives them to a hundred people.",
+  "summary": "Three kings marched for seven days and had no water for their army. Elisha told them to make ditches in the valley, and without wind or rain the valley was filled with water.",
   "exercises": [
     {
       "id": "pp-18-05-e1",
       "type": "multiple_choice",
-      "prompt": "What did Elisha throw into the pot?",
+      "prompt": "What did Elisha ask for before he spoke the word of the Lord?",
       "options": [
-        "Flour",
-        "Salt",
-        "Oil",
-        "Honey"
+        "A minstrel",
+        "A sword",
+        "A golden cup",
+        "A scroll"
       ],
       "answer": 0,
-      "explain": "After that the food did nobody any harm."
+      "explain": "The music came, and the hand of the Lord came upon him."
     },
     {
       "id": "pp-18-05-e2",
       "type": "true_false",
-      "statement": "Elisha kept the twenty loaves for himself.",
+      "statement": "The kings had plenty of water for the army and cattle.",
       "answer": false,
-      "explain": "He told his servant to give them to the people."
+      "explain": "The kings found no water for the army and cattle. They were in real danger."
     },
     {
       "id": "pp-18-05-e3",
@@ -42,50 +42,50 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The man who gathered herbs",
-          "right": "Makes a mistake"
+          "left": "Jehoshaphat",
+          "right": "Asked for a prophet of the Lord"
         },
         {
-          "left": "The hungry prophets",
-          "right": "Cry out in fear"
+          "left": "Minstrel",
+          "right": "Played before Elisha spoke"
         },
         {
-          "left": "The visitor",
-          "right": "Brings the first bread of his harvest"
+          "left": "Edom",
+          "right": "Way from which the water came"
         },
         {
-          "left": "The servant",
-          "right": "Doubts that it is enough"
+          "left": "Morning",
+          "right": "When the water arrived"
         }
       ],
-      "explain": "Centuries later Jesus also fed a crowd with a few loaves."
+      "explain": "God provided in an unusual way."
     },
     {
       "id": "pp-18-05-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The soup is cooked in the big pot",
-        "The people cry that there is death in it",
-        "The food becomes safe",
-        "Bread for a hundred is shared"
+        "The three kings run short of water",
+        "They go down to Elisha",
+        "Elisha tells them to dig ditches",
+        "Water fills the country"
       ],
-      "explain": "God cares about something as simple as a pot of soup."
+      "explain": "Faith made room before the gift came."
     },
     {
       "id": "pp-18-05-e5",
       "type": "fill_gap",
-      "text": "They will eat, and there will be some ___ over.",
+      "text": "Thus saith the Lord, Make this valley full of ___.",
       "options": [
-        "sold",
-        "left",
-        "thrown"
+        "tents",
+        "ditches",
+        "stones"
       ],
       "answer": 1,
-      "explain": "And that is exactly what happened."
+      "explain": "They had to act before they saw water."
     }
   ],
-  "reflection": "When have you thought that it was not enough, and then it was enough?",
+  "reflection": "Where do you need to prepare before you see the answer?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

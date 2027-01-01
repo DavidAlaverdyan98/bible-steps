@@ -34,6 +34,79 @@ mark an item `[x]` with its commit hash once fixed.
   "open from Jonathan's page", or leave as is. *(People of the Bible, Part 2, Dec 29, 2026)* —
   no longer applies: since D98 every person has their own lessons, so no lesson is shared.
 
+- [ ] **A store-test EAS Update is built with the `preview` EAS environment** (D102, D106;
+  `eas.json`, `scripts/metro-dev-content.js`). `EXPO_PUBLIC_BUILD_PROFILE=store-test` is set per
+  build profile, not in the environment, so a store-test update's bundle keeps the test payment
+  source (the installed build's channel keeps it off: payments stay real) and loses the store-test
+  marker (the "Test version" note and the preview tools switch back on after such an update).
+  *Fix:* a `store-test` EAS environment with the marker, used by store-test builds and updates.
+  *(start-screen, Jan 1, 2027)*
+- [ ] **Supabase's Auth server logs keep Google names** (D105, R26). The database is
+  cleaned by triggers, but the Auth service logs the name with each sign-in, outside our database,
+  for the plan's log retention. *Fix:* none in code; the privacy policy must say it (O7).
+  *(email-facebook-login, Dec 31, 2026)*
+- [ ] **Supabase's sign-up reply still shows an existing address to someone calling the API
+  directly** (D105): the fake user it returns has an empty `identities` list. The app never shows
+  it. *Fix if it matters:* send email sign-ups through an Edge Function that answers the same in
+  every case (it would need its own rate limit per person). *(email-facebook-login, Dec 31, 2026)*
+- [ ] **`delete-account` answers 500 on the local stack when it's served by `supabase start`, not
+  `supabase functions serve`** (local only; "challenge cleanup failed unknown",
+  `supabase/functions/delete-account/cleanup.ts`). Under `functions serve` (what `functions:test`
+  and `auth:test` use) it works. Likely the database connection of the start-served runtime. *Fix:*
+  find which call fails (log the error's code) and fix the local env. *(email-facebook-login,
+  Dec 31, 2026)*
+- [ ] **`supabase/.temp/rest-version` named PostgREST v17.1, an image that doesn't exist**, so
+  `supabase start` failed (local only; the file is a CLI cache from `supabase link`). Set back to
+  v16.6 on Dec 31, 2026. *Fix:* update the Supabase CLI (3.5.0 → 3.8.0), then re-link.
+  *(email-facebook-login, Dec 31, 2026)*
+- [ ] **`accountFlow.ts` is 337 lines** (over the ~300 rule; it was 326 before D105). *Fix:* move
+  `pushProfile`/`sendProfile` into their own file. *(email-facebook-login, Dec 31, 2026)*
+- [ ] **"Change password" shows only for accounts made with email** (D105,
+  `src/api/emailAuth.ts` `usesPassword`). An account made with Google that added a
+  password through "Forgot password" doesn't see it (Supabase still lists only its first provider),
+  but "Forgot password" works for it. *Fix if asked:* show it to everyone and explain a wrong
+  current password. *(email-facebook-login, Dec 31, 2026)*
+
+- [x] **The app icon and splash are still Expo's template (audit issue 1, P0)** (fixed in f34eb3f) (`app.json:10,14,20-25,39-40`;
+  `assets/expo.icon`). Not fixed on `fix/audit-1`: `bible-steps-app-icons.zip` was not in
+  Downloads, Desktop, Documents or OneDrive on Dec 31, 2026. *Fix:* put the zip in Downloads; then
+  replace the icon, the Android foreground, background and monochrome, and the splash image, set the
+  splash background for day and night (expo-splash-screen `dark`, from the tokens' backgrounds),
+  bump `version` (D90) and make new builds. *(Audit fixes, Dec 31, 2026)*
+- [ ] **Deploy `sync` before releasing an app with "Not now" (D104)** (`supabase/functions/sync/run.ts`,
+  `src/domain/beforeAccount.ts`). An older server judges lessons made before the account by the
+  48-hour rule: nothing is lost or counted twice, but their past streak days never count, and the
+  first verdict is final (D13). *Fix:* none in code; deploy order only. *(skip-signup, Dec 31, 2026)*
+- [ ] **Signed out, the Support card on Me shows without knowing the store's prices** (D104;
+  `src/app/(tabs)/me.tsx`, `useSupportStoreOn`). Prices load only for a signed-in user (D92), so a
+  phone whose store sells nothing still shows the card, which leads to sign-up and then hides.
+  *Fix if it matters:* load offers without an account (the store allows it) and require them here
+  too. *(skip-signup, Dec 31, 2026)*
+- [ ] **ESLint reports `__dirname` as undefined in `scripts/metro-dev-content.js` when the file is
+  linted on its own** (`scripts/metro-dev-content.js:5`). It predates the audit fixes; the full lint
+  doesn't check this file, so `verify` passes. *Fix:* give `scripts/**/*.js` the Node globals in
+  `eslint.config.js`. *(Audit fixes, Dec 31, 2026)*
+- [ ] **Store-test builds still carry draft lesson text** (D102 uses the preview channel, so testers
+  can read lessons under review). Production bundles have none since audit issue 12. Nothing to fix
+  unless store-test should show approved lessons only. *(Audit fixes, Dec 31, 2026)*
+- [x] **One result the server refuses blocks every result behind it** (fixed by D101, branch `fix/sync-refused`) (`src/data/sync.ts:117`, `pass`;
+  `supabase/functions/sync/handler.ts:28`). The sync request is checked as a whole, so a field the
+  server doesn't accept (a server older than D99 refuses `lang: 'ru'`) makes it answer 400 for the
+  whole batch: every waiting result, Armenian and English too, stays on the phone until the server is
+  updated. Nothing is lost, and Complete now says "Saved on this phone" (D100). *Fix:* judge an
+  unreadable result on its own (as D52 does for times) and reject only that one, or send results the
+  server can't read last. *(Lesson-complete and save-message fixes, Dec 31, 2026)*
+
+- [x] **A Status note with a `|` gains a backslash on every Armenian report** (fixed in d16f498) (`scripts/strings.ts:212`,
+  `earlierStatuses`). The status cell is read without unescaping, then escaped again, so
+  `a \\| b` grows each time `npm run strings:report` runs. The Russian report had the same bug and
+  is fixed (`scripts/ruReview.ts`, tested). *Fix:* `status: unescapeCell(status)`, plus a test.
+  *(Russian, Dec 30, 2026)*
+- [ ] **Production gate passes today only because no lesson is approved** (`npm run check:release`).
+  All 1,004 lessons are drafts, so there is nothing to compare; the first lesson approved in hy and
+  en without an approved ru version turns it red (D99). Nothing to fix: a reminder that Russian
+  lessons must be translated and approved with the others before the store build.
+  *(Russian, Dec 30, 2026)*
 - [ ] **In Expo Go, sign-up (S11) has no button to press** (`src/features/account/SignUpScreen.tsx`).
   D97 hides Google and Apple there, so after the first lesson (D34) Expo Go shows a sign-up screen
   with only the boxes, unless the local test accounts (D81) show. *Fix:* when neither button is
@@ -88,7 +161,7 @@ mark an item `[x]` with its commit hash once fixed.
   local gateway logged no phone request at all, and the local function accepts `{ username, avatarId }`
   (checked). The Step 2/3 schema is strict with no `username`/`avatarId`, which gives exactly that error.
   Until Step 4's functions and migrations reach the cloud, S18, Friends and challenges fail there.
-  *Fix:* when David is ready, `npx supabase db push --remote` then `npx supabase functions deploy` against
+  *Fix:* when David is ready, `npx supabase db push --remote --dry-run`, `npx supabase db push --remote`, then `npx supabase functions deploy` against
   `bible-steps-dev` (David runs them, non-negotiable 10). The server now names unknown fields and
   `start:local` refuses to start next to another Metro, so this shows up plainly next time.
   *(Dec 18, 2026)* **Done Dec 18, 2026:** David deployed every Step 4 migration and function to
@@ -203,13 +276,33 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Improvements & nits
 
+- [ ] **No sketch of the start page** (D106; `docs/sketches/`). S02 and S03 are gone and the
+  start page reuses S11's parts. *Fix:* add `Start-page.png` next to S01 when the design is
+  settled on phones. *(start-screen, Jan 1, 2027)*
+- [ ] **`courses.remove` is an unused string** in the three locale files (only
+  `courses.removeLabel` is used). *Fix:* delete it. *(start-screen, Jan 1, 2027)*
+- [ ] **A text field mixing Armenian and Cyrillic draws one of them in the system font**
+  (`src/ui/tokens.ts` `fontFamilyFor`, used by the TextInputs in AddFriendScreen, SafetySheets
+  and ProfileEditScreen). A TextInput has one font; Noto Sans Armenian has no Cyrillic and the
+  Noto Sans cut has no Armenian. Rare (usernames are Latin; report notes are free text). *Fix:* if
+  it matters, one subset font with Armenian, Latin and Cyrillic (about 40 KB more per weight).
+  *(Russian, Dec 30, 2026)*
+- [ ] **The Synodal map has a bible.com exception only for Daniel 3–4** (`scripts/synodal-map.ts`
+  `BIBLE_COM`). Other books where bible.com's Synodal text differs from the standard rsc map may
+  exist outside the chapters our lessons use. *Fix:* when a new lesson uses a chapter not in
+  `docs/progress/ru-reader-links.md`, open its Russian link once and add it to `reader.test.ts`.
+  *(Russian, Dec 30, 2026)*
+- [ ] **Jonah 2:1 in Russian is in neither Jonah lesson's link** (sb-34-01 opens JON.1.1-16,
+  sb-34-02 opens JON.2.2-11). bible.com can't link across chapters. *Fix, if wanted:* make the
+  Russian sb-34-02 link start at 2:1 (JON.2.1-11), a one-line rule in `src/config/reader.ts`. *(Russian, Dec 30, 2026)*
+
 - [ ] **A lamp choice stays after the account is deleted on another phone** (Dec 22, 2026, My lamps
   review). `src/features/account/accountFlow.ts:246` (`endAccountHere`, D63) can't tell a deleted
   account from a revoked session, so like unsent lessons it keeps that account's entry in
   `lampChoice.byUser` in case the same person signs in again. Only an ID and a lamp name stay, and
   only on this phone. Fix, if David prefers: call `stores.lamps.getState().forget(userId)` there too.
 
-- [ ] **"Support Bible Steps" on Me does nothing yet** (Dec 22, 2026, My lamps). In development
+- [x] **"Support Bible Steps" on Me does nothing yet** — done: the Support card opens the support screen (D92). (Dec 22, 2026, My lamps). In development
   builds with the support flag on, `src/app/(tabs)/me.tsx:20` shows the row with an empty action
   until Task 4b-2 builds the support screen. Fix: in 4b-2, point it at that screen.
 
@@ -379,8 +472,25 @@ mark an item `[x]` with its commit hash once fixed.
   status 404 (from `404.html`). Both usually work (Apple fetches through its CDN; browsers show the
   page), but check with Apple's and Google's validators after O10. *Fix if needed:* host the
   site on Cloudflare Pages or Netlify, which allow headers and rewrites. *(Task 4.4, Dec 15, 2026)*
+- [ ] **The payment sheet could wait forever** (`src/features/support/payments.ts`, `buy`) — the
+  button stays busy until the store sends a purchase or an error. expo-iap sends one for every
+  outcome we know of, but if a store ever sends neither, the screen waits until it is closed.
+  *Fix:* after a few minutes without an answer, stop waiting and show "try again"; a late purchase
+  is still checked by the listener. Check on real phones first. *(Support Step 4, Dec 24, 2026)*
+- [ ] **A cancelled plan in this store shows "Change" instead of "Resume"** (`src/domain/supportOffers.ts`,
+  `monthlyAction`) — buying the same amount again after cancelling isn't offered as "resume".
+  Google and Apple both let people resume in their own subscription page. *Fix:* a "resume" label
+  that opens Manage, once tested with license and sandbox testers. *(Support Step 4, Dec 24, 2026)*
+- [ ] **Screenshots of the support screens** (night, day, small phone, 200% text) — not made: the
+  screens open only on a phone with a store, not on web. *Fix:* take them on David's phone with the
+  fake store. *(Support Steps 2–4, Dec 24, 2026)*
 - [ ] **The D4 streak timing test fails on a busy PC** (`src/domain/streak.test.ts`, "D4: replaying
   2,000 days takes under 5 ms") — in `npm run verify` it measured 10.6 ms three times in a row while
   other apps used the CPU; alone it passes, and the next full run passed. *Fix:* run it in its own
   Jest project with one worker, or measure CPU time instead of wall time; keep the 5 ms limit.
   *(Support phone-test fixes, Dec 24, 2026)*
+- [ ] **The Support card stays hidden after starting offline** (`src/features/support/SupportPaymentsBoot.tsx`)
+  — prices are asked for once at start; if the phone was offline, Me shows no Support card until
+  the app starts again (the support screen itself has "Try again"). *Fix:* ask again when the app
+  returns to the foreground (AppState) while the prices are `offline`, at most once a minute.
+  *(Support first release, Dec 31, 2026)*

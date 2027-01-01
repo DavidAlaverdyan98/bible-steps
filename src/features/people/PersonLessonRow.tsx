@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -24,7 +25,7 @@ const STATE_LABEL = {
  * D98: one lesson on a person's page: done, open or locked, its passage in words and "Read in the
  * Bible" (never a reference, R14). Done lessons can be repeated (D9).
  */
-export function PersonLessonRow({
+export const PersonLessonRow = memo(function PersonLessonRow({
   lesson,
   next,
   onOpen,
@@ -92,7 +93,7 @@ export function PersonLessonRow({
       </Pressable>
     </SceneCard>
   );
-}
+});
 
 const styles = StyleSheet.create({
   card: { padding: spacing.m, gap: spacing.xs },

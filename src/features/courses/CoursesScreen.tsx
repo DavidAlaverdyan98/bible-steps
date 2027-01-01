@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { env } from '@/config/env';
-import { getCourses, getLessons } from '@/content/loader';
+import { emptyCourseMessage, getCourses, getLessons } from '@/content/loader';
+import { LANGUAGES } from '@/domain/languages.ts';
 import type { Course } from '@/content/schema';
 import { PEOPLE } from '@/content/peopleData';
 import { folderPeople } from '@/features/people/folderPeople';
@@ -20,8 +21,10 @@ import { CourseCard } from './CourseCard';
 import { useCourseActions } from './useCourseActions';
 
 /**
- * R2–R7: all courses stay open, with one shared goal. D98: the Bible Heroes folder has its own
- * place between "My courses" and "Add a course", since it isn't a course to add.
+ * R2–R7: all courses stay open, with one shared goal. D106: tapping a course (or its button) shows
+ * it on Home at its current lesson; a course not in my courses is added first (R2). D98: the
+ * Bible Heroes folder has its own place between "My courses" and "Add a course", since it isn't a
+ * course to add.
  */
 export function CoursesScreen({
   onOpenCourse,
@@ -65,7 +68,7 @@ export function CoursesScreen({
             active={active}
             added={!!enrollment}
             learning={active && current === course.id}
-            onContinue={() => onOpenCourse(course.id)}
+            onOpen={() => onOpenCourse(course.id)}
           />
         ))}
       </View>
@@ -94,25 +97,31 @@ function CatalogCourse({
   active,
   added,
   learning,
-  onContinue,
+  onOpen,
 }: {
   course: Course;
   active: boolean;
   added: boolean;
   learning: boolean;
-  onContinue: () => void;
+  onOpen: () => void;
 }) {
   const lang = useContentLanguage();
   const actions = useCourseActions();
   const lessons = useLessonStates(course.id);
   const current = lessons.find((l) => l.state === 'current') ?? lessons.at(-1);
-  // Don't promise both languages when a draft is available in only one.
-  const other = !added && getLessons(course.id, lang === 'hy' ? 'en' : 'hy', env.contentChannel);
-  const bilingual =
-    other &&
-    other.ok &&
+  // Don't promise every language when a lesson is missing in one (D99).
+  const allLanguages =
+    !added &&
+    lessons.length > 0 &&
     lessons.every((l) => !l.entry.isFallbackLanguage) &&
-    other.value.every((l) => !l.isFallbackLanguage);
+    LANGUAGES.filter((l) => l !== lang).every((other) => {
+      const theirs = getLessons(course.id, other, env.contentChannel);
+      return (
+        theirs.ok &&
+        theirs.value.length === lessons.length &&
+        theirs.value.every((l) => !l.isFallbackLanguage)
+      );
+    });
   return (
     <CourseCard
       id={course.id}
@@ -120,7 +129,8 @@ function CatalogCourse({
       description={course.description[lang]}
       levels={course.levels.length}
       total={lessons.length}
-      bilingual={bilingual}
+      allLanguages={allLanguages}
+      emptyMessage={emptyCourseMessage(course.id, lang, env.contentChannel)}
       progress={
         added && current
           ? {
@@ -130,7 +140,10 @@ function CatalogCourse({
           : undefined
       }
       learning={learning}
-      onAction={active ? onContinue : () => actions.add(course.id)}
+      onAction={() => {
+        if (!active) actions.add(course.id);
+        onOpen();
+      }}
       onRemove={active ? () => actions.remove(course.id) : undefined}
     />
   );

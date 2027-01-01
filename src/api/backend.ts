@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { AVATAR_IDS, type AvatarId } from '@/domain/avatars.ts';
 import type { ConsentRecord } from '@/domain/consent.ts';
 import type { GoalMinutes } from '@/domain/config.ts';
+import { LANGUAGES } from '@/domain/languages.ts';
 import type { Lang, SessionResult } from '@/domain/types.ts';
 import type { Result } from '@/lib/result';
 import { ReviewDeltaSchema, ServerStateSchema } from '@/state/schemas';
@@ -27,7 +28,7 @@ export type User = { userId: string; email: string | null };
 
 export const ProfileSchema = z.object({
   dailyGoal: z.union([z.literal(5), z.literal(10), z.literal(15), z.literal(20)]),
-  uiLanguage: z.enum(['hy', 'en']).nullable(),
+  uiLanguage: z.enum(LANGUAGES).nullable(),
   username: z.string().nullable().default(null),
   avatarId: z.enum(AVATAR_IDS).nullable().default(null),
   challengePushMuted: z.boolean().default(false),
@@ -79,6 +80,10 @@ export const SyncReplySchema = z.object({
   verdicts: z.array(VerdictSchema),
   /** D64: missing only from a server older than Task 3.4. */
   review: ReviewDeltaSchema.optional(),
+  /** D101: results the server couldn't read (kept on the phone); missing from older servers. */
+  unreadable: z.array(z.string()).optional(),
+  /** D101: lessons behind an unreadable one, not judged yet (sent again later). */
+  deferred: z.array(z.string()).optional(),
   /** Step 4 (D78): the challenge summaries ride along; never saved, never failing the reply. */
   state: ServerStateSchema.extend({ challenges: SyncChallengesSchema }),
 });
@@ -101,7 +106,8 @@ export type SyncRequest = {
 };
 
 export function toPayload(r: SessionResult): ResultPayload {
-  const { sync: _sync, flags: _flags, owner: _owner, ...payload } = r;
+  // D101: `held` is the phone's own note; the server refuses fields it doesn't know.
+  const { sync: _sync, flags: _flags, owner: _owner, held: _held, ...payload } = r;
   return payload;
 }
 

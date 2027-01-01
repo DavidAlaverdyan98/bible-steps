@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "God meant it for good",
+  "passageLabel": "The Book of Genesis, the fiftieth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 50,
+    "verses": "15-21"
+  },
+  "estMinutes": 4,
+  "summary": "After Jacob died, the brothers feared that Joseph would now repay them. He wept, told them not to fear, and said that though they had meant evil, God meant it for good.",
+  "exercises": [
+    {
+      "id": "pp-6-20-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Joseph ask his brothers?",
+      "options": [
+        "Where is the coat you took",
+        "Who gave you leave to speak",
+        "Why have you come to me again",
+        "Am I in the place of God"
+      ],
+      "answer": 3,
+      "explain": "He would not take upon himself the right to repay."
+    },
+    {
+      "id": "pp-6-20-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The brothers",
+          "right": "Feared that Joseph would hate them"
+        },
+        {
+          "left": "Joseph",
+          "right": "Wept when they spoke"
+        },
+        {
+          "left": "God",
+          "right": "Turned the evil to save many people"
+        },
+        {
+          "left": "Little ones",
+          "right": "Joseph promised to nourish them"
+        }
+      ],
+      "explain": "Forgiveness rested on trust in God's hand."
+    },
+    {
+      "id": "pp-6-20-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob dies and the brothers grow afraid",
+        "They send a message asking for pardon",
+        "Joseph weeps",
+        "He tells them not to fear and speaks kindly"
+      ],
+      "explain": "Old fear met settled forgiveness."
+    },
+    {
+      "id": "pp-6-20-e4",
+      "type": "fill_gap",
+      "text": "Ye thought evil against me; but God meant it unto ___.",
+      "options": [
+        "war",
+        "good",
+        "silence"
+      ],
+      "answer": 1,
+      "explain": "This is one of the great sentences about God's providence."
+    },
+    {
+      "id": "pp-6-20-e5",
+      "type": "true_false",
+      "statement": "Joseph comforted his brothers and promised to care for their children.",
+      "answer": true,
+      "explain": "He did not merely say that he forgave them, but he provided for them."
+    }
+  ],
+  "reflection": "Where have you seen God bring good out of something meant for harm?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-31",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 31,
+  "version": 1,
+  "status": "draft",
+  "title": "Fulfilled today",
+  "passageLabel": "The Gospel of Luke, the fourth chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 4,
+    "verses": "16-21"
+  },
+  "estMinutes": 4,
+  "summary": "In Nazareth Jesus stood to read from Isaiah about the Spirit of the Lord upon him. Then he sat down and said this day the scripture is fulfilled in your ears.",
+  "exercises": [
+    {
+      "id": "pp-20-31-e1",
+      "type": "true_false",
+      "statement": "Jesus refused to read from the prophet Isaiah in the synagogue.",
+      "answer": false,
+      "explain": "Jesus read from the book of the prophet Isaiah in the synagogue. He chose these words for his first message."
+    },
+    {
+      "id": "pp-20-31-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gospel",
+          "right": "Preach it to the poor"
+        },
+        {
+          "left": "Brokenhearted",
+          "right": "To be healed"
+        },
+        {
+          "left": "Blind",
+          "right": "Recovering of sight"
+        },
+        {
+          "left": "Captives",
+          "right": "Preach deliverance to them"
+        }
+      ],
+      "explain": "Isaiah's words find their answer in Jesus."
+    },
+    {
+      "id": "pp-20-31-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus comes to Nazareth",
+        "He is given the book of Isaiah",
+        "He reads the passage",
+        "He says it is fulfilled today"
+      ],
+      "explain": "All eyes were fastened on him."
+    },
+    {
+      "id": "pp-20-31-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did Jesus read from Isaiah?",
+      "options": [
+        "In Nazareth, where he had been brought up",
+        "In Damascus",
+        "On Mount Carmel",
+        "In Babylon"
+      ],
+      "answer": 0,
+      "explain": "He went to the synagogue as was his custom."
+    },
+    {
+      "id": "pp-20-31-e5",
+      "type": "fill_gap",
+      "text": "This day is this scripture ___ in your ears.",
+      "options": [
+        "written",
+        "fulfilled",
+        "hidden"
+      ],
+      "answer": 1,
+      "explain": "He spoke of himself."
+    }
+  ],
+  "reflection": "What part of Jesus' mission speaks to your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

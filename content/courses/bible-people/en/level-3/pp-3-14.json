@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Lot brought out",
+  "passageLabel": "The Book of Genesis, the nineteenth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 19,
+    "verses": "12-29"
+  },
+  "estMinutes": 4,
+  "summary": "Two angels urged Lot to leave Sodom with his family, and when he lingered they took them by the hand and led them out. Fire fell on the cities, Lot's wife looked back, and Abraham saw the smoke rising.",
+  "exercises": [
+    {
+      "id": "pp-3-14-e1",
+      "type": "true_false",
+      "statement": "God forgot Abraham when Lot was sent out of the overthrow.",
+      "answer": false,
+      "explain": "God remembered Abraham when he sent Lot out of the overthrow. The rescue of Lot was linked with Abraham's concern for him."
+    },
+    {
+      "id": "pp-3-14-e2",
+      "type": "fill_gap",
+      "text": "The angels said, escape for thy life; look not ___ thee.",
+      "options": [
+        "behind",
+        "beside",
+        "above"
+      ],
+      "answer": 0,
+      "explain": "The command was to go forward and not to linger."
+    },
+    {
+      "id": "pp-3-14-e3",
+      "type": "multiple_choice",
+      "prompt": "What happened to Lot's wife when she looked back?",
+      "options": [
+        "She fell into a deep well",
+        "She was carried off by robbers",
+        "She became a pillar of salt",
+        "She was turned into a stone tree"
+      ],
+      "answer": 2,
+      "explain": "Her backward look is a warning against clinging to what God is judging."
+    },
+    {
+      "id": "pp-3-14-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Two angels",
+          "right": "Took Lot by the hand"
+        },
+        {
+          "left": "Zoar",
+          "right": "The small city where Lot fled"
+        },
+        {
+          "left": "Lot's wife",
+          "right": "Looked back"
+        },
+        {
+          "left": "Abraham",
+          "right": "Saw the smoke in the morning"
+        }
+      ],
+      "explain": "The story shows both the seriousness of judgment and the mercy of rescue."
+    },
+    {
+      "id": "pp-3-14-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The angels warn Lot to leave",
+        "Lot lingers and they lead him out",
+        "Fire rains on the cities",
+        "Abraham looks and sees the smoke"
+      ],
+      "explain": "Mercy took Lot by the hand before the judgment fell."
+    }
+  ],
+  "reflection": "Is there anything you keep looking back to that you need to leave?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

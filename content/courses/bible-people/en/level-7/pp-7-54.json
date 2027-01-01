@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-54",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 54,
+  "version": 1,
+  "status": "draft",
+  "title": "Aaron's rod blossoms",
+  "passageLabel": "The Book of Numbers, the seventeenth chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 17,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Moses laid twelve rods before the testimony, one for each tribe. By the next day Aaron's rod had budded, blossomed and yielded almonds, showing that God had chosen him.",
+  "exercises": [
+    {
+      "id": "pp-7-54-e1",
+      "type": "true_false",
+      "statement": "Aaron's rod bore buds, blossoms and almonds.",
+      "answer": true,
+      "explain": "Dead wood showed life that only God could give."
+    },
+    {
+      "id": "pp-7-54-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Twelve rods",
+          "right": "One for each prince"
+        },
+        {
+          "left": "Aaron's name",
+          "right": "Written on the rod of Levi"
+        },
+        {
+          "left": "Almonds",
+          "right": "Grew on Aaron's rod"
+        },
+        {
+          "left": "A token",
+          "right": "The rod was kept against rebels"
+        }
+      ],
+      "explain": "The sign ended the quarrel about who should serve."
+    },
+    {
+      "id": "pp-7-54-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Moses to collect the rods",
+        "Each name is written on a rod",
+        "The rods are laid in the tabernacle",
+        "Aaron's rod has blossomed the next day"
+      ],
+      "explain": "Moses brought out all the rods for the people to see."
+    },
+    {
+      "id": "pp-7-54-e4",
+      "type": "fill_gap",
+      "text": "The rod of Aaron ___ and bloomed blossoms.",
+      "options": [
+        "burned",
+        "broke",
+        "budded"
+      ],
+      "answer": 2,
+      "explain": "It was a gentle sign after a hard judgment."
+    },
+    {
+      "id": "pp-7-54-e5",
+      "type": "multiple_choice",
+      "prompt": "How many rods were laid before the testimony?",
+      "options": [
+        "Three",
+        "Twelve",
+        "Seventy",
+        "One hundred"
+      ],
+      "answer": 1,
+      "explain": "Each tribe's prince gave a rod with his name."
+    }
+  ],
+  "reflection": "Where have you seen new life come from something that seemed dead?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

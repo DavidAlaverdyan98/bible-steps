@@ -6,59 +6,59 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "A promise at the closed gate",
-  "passageLabel": "Adam and Eve leave the garden in Genesis",
+  "title": "Not good to be alone",
+  "passageLabel": "The Book of Genesis, the second chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 3,
-    "verses": "14-24"
+    "chapter": 2,
+    "verses": "18-25"
   },
   "estMinutes": 4,
-  "summary": "God speaks to the serpent, to the woman and to the man about what their choice has brought: struggle, pain and hard work. Yet there is hope in these words, because a child of the woman will crush the serpent's head. God himself makes clothes of skin for Adam and Eve before they leave Eden.",
+  "summary": "God saw that it was not good for the man to be alone. The man named the animals but found no partner among them, so God made the woman from his side and brought her to him with great care.",
   "exercises": [
     {
       "id": "pp-1-03-e1",
       "type": "true_false",
-      "statement": "God told the serpent that it would win in the end.",
+      "statement": "Among the animals the man found a helper who was truly his match.",
       "answer": false,
-      "explain": "He said that its head would be crushed."
+      "explain": "He gave them all names, but none of them was a partner fit for him."
     },
     {
       "id": "pp-1-03-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The serpent hears its sentence",
-        "The man hears about thorns and sweat",
-        "He gives his wife the name Eve",
-        "The way to the tree of life is guarded"
+        "God says it is not good to be alone",
+        "The man names the living creatures",
+        "The man falls into a deep sleep",
+        "God brings the woman to the man"
       ],
-      "explain": "They lost the garden, but God did not leave them."
+      "explain": "The need is named first, and God answers it in his own way."
     },
     {
       "id": "pp-1-03-e3",
       "type": "multiple_choice",
-      "prompt": "What does the name Eve have to do with?",
+      "prompt": "How did God make the woman?",
       "options": [
-        "Life",
-        "A garden",
-        "A river",
-        "Sorrow"
+        "From a rib taken while the man slept",
+        "From the branch of a fruit tree",
+        "From a handful of shining sand",
+        "From the clay beside the four rivers"
       ],
       "answer": 0,
-      "explain": "Adam gave her this name just after hearing about death."
+      "explain": "God caused a deep sleep to fall on the man and built the woman from his rib."
     },
     {
       "id": "pp-1-03-e4",
       "type": "fill_gap",
-      "text": "God placed cherubim and a ___ sword on the way to the tree of life.",
+      "text": "The man said, this is now bone of my bones and flesh of my ___.",
       "options": [
-        "golden",
-        "broken",
-        "flaming"
+        "garden",
+        "house",
+        "flesh"
       ],
       "answer": 2,
-      "explain": "The way was closed, but it had not been destroyed."
+      "explain": "His words are a glad cry at finding someone who shares his very nature."
     },
     {
       "id": "pp-1-03-e5",
@@ -66,29 +66,28 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Thorns",
-          "right": "The ground becomes hard to work"
+          "left": "The animals",
+          "right": "The man gave them names"
         },
         {
-          "left": "Clothes of skin",
-          "right": "God still cares"
+          "left": "A deep sleep",
+          "right": "It came over the man"
         },
         {
-          "left": "The child of the woman",
-          "right": "Hope for the future"
+          "left": "The woman",
+          "right": "God brought her to him"
         },
         {
-          "left": "The guarded way",
-          "right": "They cannot go back"
+          "left": "One flesh",
+          "right": "What husband and wife become"
         }
       ],
-      "explain": "Many Christians hear the first promise of a Saviour in this chapter."
+      "explain": "The story moves from loneliness to a close and faithful union."
     }
   ],
-  "reflection": "Where have you seen God's care even when you were living with the results of a mistake?",
+  "reflection": "Who in your life has God given you so that you are not alone?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: Many Christians read the words about the woman's child as the first promise of Christ. Others read them more generally. The lesson says \"many Christians\"."
+    "reviewedBy": []
   }
 }

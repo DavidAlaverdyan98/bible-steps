@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-59",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 59,
+  "version": 1,
+  "status": "draft",
+  "title": "Hear, O Israel",
+  "passageLabel": "The Book of Deuteronomy, the sixth chapter",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 6,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "Moses told Israel that the Lord our God is one Lord and that they must love him with all their heart, soul and might. They were to teach these words to their children in every part of daily life.",
+  "exercises": [
+    {
+      "id": "pp-7-59-e1",
+      "type": "true_false",
+      "statement": "Israel was to teach God's words diligently to their children.",
+      "answer": true,
+      "explain": "Faith was meant to pass from parents to children."
+    },
+    {
+      "id": "pp-7-59-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses calls Israel to hear",
+        "He declares that the Lord is one",
+        "He commands love with the whole heart",
+        "He tells them to teach their children"
+      ],
+      "explain": "Love for God was to shape the whole day."
+    },
+    {
+      "id": "pp-7-59-e3",
+      "type": "multiple_choice",
+      "prompt": "How were they to love the Lord?",
+      "options": [
+        "With gold alone",
+        "Without ever speaking of him",
+        "With all their heart, soul and might",
+        "Only on holy days"
+      ],
+      "answer": 2,
+      "explain": "Jesus calls this the greatest commandment."
+    },
+    {
+      "id": "pp-7-59-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "One Lord",
+          "right": "The God of Israel"
+        },
+        {
+          "left": "All thine heart",
+          "right": "The way to love him"
+        },
+        {
+          "left": "Children",
+          "right": "Were to be taught diligently"
+        },
+        {
+          "left": "Posts of the house",
+          "right": "Where the words could be written"
+        }
+      ],
+      "explain": "The words were to fill home and road alike."
+    },
+    {
+      "id": "pp-7-59-e5",
+      "type": "fill_gap",
+      "text": "Hear, O Israel: The Lord our God is one ___.",
+      "options": [
+        "star",
+        "king",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "This sentence is treasured by God's people."
+    }
+  ],
+  "reflection": "When in your day could you speak naturally about God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

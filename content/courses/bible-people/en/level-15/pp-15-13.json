@@ -6,22 +6,22 @@
   "position": 13,
   "version": 1,
   "status": "draft",
-  "title": "Who builds for whom",
-  "passageLabel": "God's promise to David through Nathan",
+  "title": "Holy bread and feigned madness",
+  "passageLabel": "The First Book of Samuel, the twenty-first chapter",
   "passageRef": {
-    "book": "2SA",
-    "chapter": 7,
-    "verses": "1-17"
+    "book": "1SA",
+    "chapter": 21,
+    "verses": "1-15"
   },
   "estMinutes": 4,
-  "summary": "David lives in a house of cedar and wants to build a house for God. That night God answers through Nathan the prophet: it is not you who will build for me, but I will build for you. God promises a son of David whose kingdom will last for ever.",
+  "summary": "David received holy bread and Goliath's sword from Ahimelech the priest. At Gath he was afraid of King Achish and pretended to be mad to escape.",
   "exercises": [
     {
       "id": "pp-15-13-e1",
       "type": "true_false",
-      "statement": "God said that David himself would build the temple.",
+      "statement": "David felt no fear at all before Achish the king of Gath.",
       "answer": false,
-      "explain": "God said that David's son would build a house for his name."
+      "explain": "David was very afraid of Achish the king of Gath. The man who faced a giant still knew fear."
     },
     {
       "id": "pp-15-13-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "David",
-          "right": "Wants to give God a house"
+          "left": "Ahimelech",
+          "right": "Priest at Nob"
         },
         {
-          "left": "Nathan",
-          "right": "Carries God's answer"
+          "left": "Doeg",
+          "right": "Edomite who saw it all"
         },
         {
-          "left": "The son",
-          "right": "Will build the temple"
+          "left": "Sword",
+          "right": "That of Goliath, wrapped in a cloth"
         },
         {
-          "left": "The throne",
-          "right": "Will stand for ever"
+          "left": "Achish",
+          "right": "Said, have I need of mad men"
         }
       ],
-      "explain": "Christians see this promise fulfilled in Jesus, the son of David."
+      "explain": "Fear led David into pretence."
     },
     {
       "id": "pp-15-13-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "David thinks about God's house",
-        "Nathan first says: do it",
-        "God speaks to Nathan at night",
-        "David hears the promise"
+        "David comes to Nob alone",
+        "He receives bread and Goliath's sword",
+        "He flees to Gath",
+        "He pretends to be mad and escapes"
       ],
-      "explain": "David wanted to give, and he found out that he was receiving."
+      "explain": "God was patient with a frightened man."
     },
     {
       "id": "pp-15-13-e4",
       "type": "fill_gap",
-      "text": "Even if the son does wrong, God's ___ will not leave him.",
+      "text": "There is no common bread under mine hand, but there is ___ bread.",
       "options": [
-        "sword",
-        "love",
-        "voice"
+        "barley",
+        "hallowed",
+        "sweet"
       ],
       "answer": 1,
-      "explain": "God promises to correct him, but not to give him up."
+      "explain": "The priest gave what was set apart to meet a need."
     },
     {
       "id": "pp-15-13-e5",
       "type": "multiple_choice",
-      "prompt": "What did God remind David of?",
+      "prompt": "What did Ahimelech give David to eat?",
       "options": [
-        "That he had once lived in Egypt",
-        "That he had won without help",
-        "That he was the oldest son",
-        "That he took him from following the sheep"
+        "Wine and cheese",
+        "Honey from a rock",
+        "A roasted lamb",
+        "Hallowed bread"
       ],
       "answer": 3,
-      "explain": "Everything David had, from the field to the throne, was a gift."
+      "explain": "There was no common bread at hand."
     }
   ],
-  "reflection": "When have you wanted to do something for God and found that he had already done more for you?",
+  "reflection": "When has fear made you act in ways that were not like you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

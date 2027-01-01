@@ -6,46 +6,46 @@
   "position": 15,
   "version": 1,
   "status": "draft",
-  "title": "Asleep between two soldiers",
-  "passageLabel": "Peter is freed from prison in the Acts of the Apostles",
+  "title": "Could you not watch",
+  "passageLabel": "The Gospel of Mark, the fourteenth chapter",
   "passageRef": {
-    "book": "ACT",
-    "chapter": 12,
-    "verses": "1-17"
+    "book": "MRK",
+    "chapter": 14,
+    "verses": "32-42"
   },
   "estMinutes": 4,
-  "summary": "King Herod has had James killed, and now Peter lies in prison with two chains. The night before his trial he is sound asleep. An angel wakes him, and the iron gate opens by itself.",
+  "summary": "In Gethsemane Jesus took Peter, James and John and asked them to watch while he prayed. He found them sleeping and said to Peter, couldest not thou watch one hour?",
   "exercises": [
     {
       "id": "pp-31-15-e1",
       "type": "true_false",
-      "statement": "The friends in the house believed at once that Peter was at the door.",
+      "statement": "Peter stayed awake all the time that Jesus prayed.",
       "answer": false,
-      "explain": "They told Rhoda that she was out of her mind, although they had been praying for him."
+      "explain": "Peter fell asleep while Jesus prayed. His spirit was willing but his flesh weak."
     },
     {
       "id": "pp-31-15-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Peter sleeps in chains",
-        "The angel strikes his side",
-        "The iron gate opens",
-        "Peter tells his friends what happened"
+        "Jesus takes three disciples",
+        "He prays on the ground",
+        "He finds them sleeping",
+        "He wakes Peter"
       ],
-      "explain": "Peter, who once could not watch with Jesus, could now sleep in peace in the greatest danger."
+      "explain": "Even the strongest promise can tire."
     },
     {
       "id": "pp-31-15-e3",
       "type": "fill_gap",
-      "text": "Put on your cloak and ___ me, said the angel.",
+      "text": "The spirit truly is ready, but the flesh is ___.",
       "options": [
-        "carry",
-        "forget",
-        "follow"
+        "silent",
+        "brave",
+        "weak"
       ],
       "answer": 2,
-      "explain": "Step by step Peter was led into freedom."
+      "explain": "Jesus saw both their will and their weakness."
     },
     {
       "id": "pp-31-15-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The chains",
-          "right": "Fall from his hands"
+          "left": "Gethsemane",
+          "right": "Where Jesus prayed"
         },
         {
-          "left": "The guards",
-          "right": "Notice nothing"
+          "left": "Abba",
+          "right": "Jesus' cry to the Father"
         },
         {
-          "left": "Rhoda",
-          "right": "Leaves Peter standing at the door for joy"
+          "left": "One hour",
+          "right": "What they could not watch"
         },
         {
-          "left": "The house of Mary, the mother of Mark",
-          "right": "Where the friends are praying"
+          "left": "Temptation",
+          "right": "What prayer guards against"
         }
       ],
-      "explain": "God's answer stood at the door while they were still asking."
+      "explain": "The Son yielded to the Father's will."
     },
     {
       "id": "pp-31-15-e5",
       "type": "multiple_choice",
-      "prompt": "What did Peter think at first about what was happening?",
+      "prompt": "What did Jesus tell them to do?",
       "options": [
-        "That Rhoda had helped him",
-        "That it was a trap",
-        "That he was seeing a vision",
-        "That it was already day"
+        "Light a fire",
+        "Go home and rest",
+        "Watch and pray",
+        "Fight the soldiers"
       ],
       "answer": 2,
-      "explain": "Only when he stood alone in the street did he understand."
+      "explain": "He warned them of temptation."
     }
   ],
-  "reflection": "For which person in trouble could you pray together with others?",
+  "reflection": "When do you need to watch and pray?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

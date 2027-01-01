@@ -1,0 +1,93 @@
+{
+  "id": "pp-10-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 10,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "The city gates",
+  "passageLabel": "The Book of Judges, the sixteenth chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 16,
+    "verses": "1-3"
+  },
+  "estMinutes": 4,
+  "summary": "Samson stayed a night in Gaza while enemies lay in wait at the gate. At midnight he rose, took the city doors with their posts and carried them to a hilltop.",
+  "exercises": [
+    {
+      "id": "pp-10-07-e1",
+      "type": "true_false",
+      "statement": "Samson left the city gate untouched and climbed over the wall.",
+      "answer": false,
+      "explain": "Samson carried the doors of the city gate to the top of a hill. The strongest barrier could not hold him."
+    },
+    {
+      "id": "pp-10-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samson comes to Gaza",
+        "Enemies wait by the gate",
+        "He rises at midnight",
+        "He carries the gate doors away"
+      ],
+      "explain": "He played with danger again and again."
+    },
+    {
+      "id": "pp-10-07-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gaza",
+          "right": "A Philistine city"
+        },
+        {
+          "left": "Midnight",
+          "right": "When Samson got up"
+        },
+        {
+          "left": "Posts",
+          "right": "Taken away with the doors"
+        },
+        {
+          "left": "Hebron",
+          "right": "The hill was before this place"
+        }
+      ],
+      "explain": "Power without wisdom could not keep him safe forever."
+    },
+    {
+      "id": "pp-10-07-e4",
+      "type": "multiple_choice",
+      "prompt": "What did the men of Gaza plan to do in the morning?",
+      "options": [
+        "Give him gifts",
+        "Kill him",
+        "Make him their king",
+        "Let him go in peace"
+      ],
+      "answer": 1,
+      "explain": "Their plan failed because he left at midnight."
+    },
+    {
+      "id": "pp-10-07-e5",
+      "type": "fill_gap",
+      "text": "He arose at midnight, and took the ___ of the gate of the city.",
+      "options": [
+        "tiles",
+        "doors",
+        "bells"
+      ],
+      "answer": 1,
+      "explain": "The weight showed that his strength was beyond measure."
+    }
+  ],
+  "reflection": "Where do you trust your own strength and walk close to danger?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

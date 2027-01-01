@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-31",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 31,
+  "version": 1,
+  "status": "draft",
+  "title": "Farewell on the shore",
+  "passageLabel": "The Acts of the Apostles, the twentieth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 20,
+    "verses": "17-38"
+  },
+  "estMinutes": 4,
+  "summary": "At Miletus Paul called the Ephesian elders and reminded them how he served with humility and tears. He warned them to watch, and said it is more blessed to give than to receive.",
+  "exercises": [
+    {
+      "id": "pp-36-31-e1",
+      "type": "fill_gap",
+      "text": "And when he had thus spoken, he kneeled down, and ___ with them all.",
+      "options": [
+        "slept",
+        "prayed",
+        "argued"
+      ],
+      "answer": 1,
+      "explain": "They parted in prayer and tears."
+    },
+    {
+      "id": "pp-36-31-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul calls the elders",
+        "He recalls his service",
+        "He warns of dangers ahead",
+        "He kneels and prays with them"
+      ],
+      "explain": "They wept and accompanied him to the ship."
+    },
+    {
+      "id": "pp-36-31-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Paul quote as the words of the Lord Jesus?",
+      "options": [
+        "Seek and build",
+        "Let the dead bury their dead",
+        "Blessed are the strong",
+        "It is more blessed to give than to receive"
+      ],
+      "answer": 3,
+      "explain": "He gave them an example of labouring."
+    },
+    {
+      "id": "pp-36-31-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Miletus",
+          "right": "Where he called the elders"
+        },
+        {
+          "left": "Bound in spirit",
+          "right": "He went to Jerusalem"
+        },
+        {
+          "left": "Wolves",
+          "right": "Would enter the flock"
+        },
+        {
+          "left": "Humility",
+          "right": "How he served"
+        }
+      ],
+      "explain": "A true leader warns and prays."
+    },
+    {
+      "id": "pp-36-31-e5",
+      "type": "true_false",
+      "statement": "Paul said that saving his own life mattered most to him.",
+      "answer": false,
+      "explain": "Paul said he did not count his life dear to himself. He longed to finish his course."
+    }
+  ],
+  "reflection": "Who has served you with humility, and how can you thank them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

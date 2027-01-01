@@ -6,47 +6,47 @@
   "position": 10,
   "version": 1,
   "status": "draft",
-  "title": "Get up, fill your horn",
-  "passageLabel": "Samuel is sent to Bethlehem in the first book of Samuel",
+  "title": "The stone of help",
+  "passageLabel": "The First Book of Samuel, the seventh chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 16,
-    "verses": "1-13"
+    "chapter": 7,
+    "verses": "3-14"
   },
   "estMinutes": 4,
-  "summary": "Samuel has been grieving for Saul for a long time, because the king has lost his way. God asks him how long he will mourn and sends him to Bethlehem with new oil. The old prophet, who is afraid of Saul, goes and learns once more to see as God sees.",
+  "summary": "Samuel called Israel to put away strange gods and return to the Lord with all their hearts. God thundered against the Philistines, and Samuel set up a stone to remember God's help.",
   "exercises": [
     {
       "id": "pp-12-10-e1",
       "type": "multiple_choice",
-      "prompt": "How did the elders of Bethlehem receive Samuel?",
+      "prompt": "What did Samuel say as he set up the stone?",
       "options": [
-        "They trembled and asked if he came in peace",
-        "They closed the gate",
-        "They did not know him",
-        "They sang and danced"
+        "Hitherto hath the Lord helped us",
+        "Here the Lord has abandoned us",
+        "This is our own great victory",
+        "Let us go back to Egypt"
       ],
       "answer": 0,
-      "explain": "They respected the old prophet and were a little afraid of him."
+      "explain": "He gave God the credit for the help."
     },
     {
       "id": "pp-12-10-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God speaks to grieving Samuel",
-        "Samuel arrives in Bethlehem",
-        "God corrects his first impression",
-        "Samuel goes home to Ramah"
+        "Samuel calls the people to return",
+        "They gather at Mizpeh and confess",
+        "The Lord thunders upon the Philistines",
+        "Samuel sets up the stone"
       ],
-      "explain": "Samuel's last great task was to anoint a king whose reign he would not see."
+      "explain": "A new season began after honest turning."
     },
     {
       "id": "pp-12-10-e3",
       "type": "true_false",
-      "statement": "Samuel went to Bethlehem without any fear.",
+      "statement": "Samuel told the people to keep their strange gods beside the Lord.",
       "answer": false,
-      "explain": "He was afraid that Saul would kill him if he heard about it."
+      "explain": "Samuel told the people to put away their strange gods. Returning to God meant letting go of rivals."
     },
     {
       "id": "pp-12-10-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The horn of oil",
-          "right": "A new beginning"
+          "left": "Mizpeh",
+          "right": "Where Israel gathered and fasted"
         },
         {
-          "left": "The tall Eliab",
-          "right": "Samuel's own guess"
+          "left": "Lamb",
+          "right": "Offered by Samuel as a sacrifice"
         },
         {
-          "left": "The seven sons",
-          "right": "Not the ones"
+          "left": "Thunder",
+          "right": "The Lord answered against the enemy"
         },
         {
-          "left": "Ramah",
-          "right": "Where Samuel returns afterwards"
+          "left": "Stone",
+          "right": "A memorial of God's help"
         }
       ],
-      "explain": "Even an experienced prophet had to be corrected by God."
+      "explain": "Repentance, prayer and memory belong together."
     },
     {
       "id": "pp-12-10-e5",
       "type": "fill_gap",
-      "text": "How long will you ___ over Saul? asked the Lord.",
+      "text": "Hitherto hath the Lord ___ us.",
       "options": [
-        "mourn",
-        "laugh",
-        "rule"
+        "helped",
+        "forgotten",
+        "tested"
       ],
       "answer": 0,
-      "explain": "God respected his grief, but he did not want him to stay in it."
+      "explain": "The words remember the road already travelled."
     }
   ],
-  "reflection": "What sadness might God be asking you to leave behind in order to go on?",
+  "reflection": "What could be your stone of help today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

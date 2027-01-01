@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-55",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 55,
+  "version": 1,
+  "status": "draft",
+  "title": "Moses strikes the rock at Meribah",
+  "passageLabel": "The Book of Numbers, the twentieth chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 20,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "At Kadesh there was again no water, and God told Moses to speak to the rock. In anger Moses struck it twice, and though water came, God said he would not lead the people into the land.",
+  "exercises": [
+    {
+      "id": "pp-7-55-e1",
+      "type": "fill_gap",
+      "text": "Moses lifted up his hand, and with his rod he smote the rock ___.",
+      "options": [
+        "once",
+        "twice",
+        "seven times"
+      ],
+      "answer": 1,
+      "explain": "He did not follow the command exactly."
+    },
+    {
+      "id": "pp-7-55-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Moses say to the people in anger?",
+      "options": [
+        "Go back to your tents in peace",
+        "Be glad, my children",
+        "Ask your elders for water",
+        "Hear now, ye rebels"
+      ],
+      "answer": 3,
+      "explain": "His words and action did not honour God."
+    },
+    {
+      "id": "pp-7-55-e3",
+      "type": "true_false",
+      "statement": "God told Moses to strike the rock at Meribah.",
+      "answer": false,
+      "explain": "This time God told him to speak to the rock."
+    },
+    {
+      "id": "pp-7-55-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Kadesh",
+          "right": "Where Miriam died"
+        },
+        {
+          "left": "The word",
+          "right": "What God said to use"
+        },
+        {
+          "left": "The rod",
+          "right": "What Moses used to strike"
+        },
+        {
+          "left": "Meribah",
+          "right": "A name meaning strife"
+        }
+      ],
+      "explain": "Even the best leaders can fall, and God takes it seriously."
+    },
+    {
+      "id": "pp-7-55-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Miriam dies at Kadesh",
+        "The people quarrel for water",
+        "Moses strikes the rock twice",
+        "God says Moses will not bring them in"
+      ],
+      "explain": "Water still came, showing God's care for the people."
+    }
+  ],
+  "reflection": "What anger might keep you from honouring God before others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

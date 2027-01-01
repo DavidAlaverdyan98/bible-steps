@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-46",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 46,
+  "version": 1,
+  "status": "draft",
+  "title": "All things to all",
+  "passageLabel": "Paul's first letter to the Corinthians, the ninth chapter",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 9,
+    "verses": "19-27"
+  },
+  "estMinutes": 4,
+  "summary": "Though free, Paul made himself servant to all so that he might gain more. He became like those he spoke to, and he ran his race with self control, looking for a crown that does not perish.",
+  "exercises": [
+    {
+      "id": "pp-36-46-e1",
+      "type": "fill_gap",
+      "text": "I am made all things to all men, that I might by all means save ___.",
+      "options": [
+        "some",
+        "myself",
+        "none"
+      ],
+      "answer": 0,
+      "explain": "His aim was people, not praise."
+    },
+    {
+      "id": "pp-36-46-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul says he is free yet serves all",
+        "He becomes as a Jew to Jews",
+        "He speaks of runners in a race",
+        "He disciplines himself lest he be a castaway"
+      ],
+      "explain": "The race image closes the thought."
+    },
+    {
+      "id": "pp-36-46-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Free",
+          "right": "Yet he made himself a servant"
+        },
+        {
+          "left": "Weak",
+          "right": "To them he became as weak"
+        },
+        {
+          "left": "Race",
+          "right": "All run, one receives the prize"
+        },
+        {
+          "left": "Corruptible crown",
+          "right": "What athletes win"
+        }
+      ],
+      "explain": "Love adapts itself, while truth stays the same."
+    },
+    {
+      "id": "pp-36-46-e4",
+      "type": "multiple_choice",
+      "prompt": "What kind of crown did Paul say believers strive for?",
+      "options": [
+        "A royal one",
+        "A golden one",
+        "A leaf wreath only",
+        "An incorruptible one"
+      ],
+      "answer": 3,
+      "explain": "Athletes train for a crown that fades."
+    },
+    {
+      "id": "pp-36-46-e5",
+      "type": "true_false",
+      "statement": "Paul served only people who were like himself.",
+      "answer": false,
+      "explain": "He became all things to all men to save some."
+    }
+  ],
+  "reflection": "Where could you adapt yourself to reach someone with love?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

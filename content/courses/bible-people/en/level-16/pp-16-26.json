@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-26",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 26,
+  "version": 1,
+  "status": "draft",
+  "title": "Remember your Creator",
+  "passageLabel": "Ecclesiastes, the twelfth chapter",
+  "passageRef": {
+    "book": "ECC",
+    "chapter": 12,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "The book closes by urging the young to remember their Creator before old age comes. The whole matter is to fear God and keep his commandments, for God will judge every work.",
+  "exercises": [
+    {
+      "id": "pp-16-26-e1",
+      "type": "fill_gap",
+      "text": "Remember now thy Creator in the days of thy ___.",
+      "options": [
+        "travel",
+        "youth",
+        "wealth"
+      ],
+      "answer": 1,
+      "explain": "Youth is the time to begin."
+    },
+    {
+      "id": "pp-16-26-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Silver cord",
+          "right": "A picture of life coming to its end"
+        },
+        {
+          "left": "Dust",
+          "right": "Returns to the earth"
+        },
+        {
+          "left": "Spirit",
+          "right": "Returns to God who gave it"
+        },
+        {
+          "left": "Judgment",
+          "right": "God will bring every work into it"
+        }
+      ],
+      "explain": "Life is precious because it is brief."
+    },
+    {
+      "id": "pp-16-26-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Remember thy Creator in youth",
+        "The dust returns to the earth",
+        "Fear God and keep his commandments",
+        "God shall bring every work into judgment"
+      ],
+      "explain": "The long search ends in reverence."
+    },
+    {
+      "id": "pp-16-26-e4",
+      "type": "true_false",
+      "statement": "The Preacher calls on people to remember their Creator in youth.",
+      "answer": true,
+      "explain": "Faith should not wait for old age."
+    },
+    {
+      "id": "pp-16-26-e5",
+      "type": "multiple_choice",
+      "prompt": "What is the conclusion of the whole matter?",
+      "options": [
+        "Gather much gold",
+        "Seek only pleasure",
+        "Fear God and keep his commandments",
+        "Never ask questions"
+      ],
+      "answer": 2,
+      "explain": "The book ends with a clear answer."
+    }
+  ],
+  "reflection": "What would you change today if you remembered your Creator more?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

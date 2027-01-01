@@ -6,34 +6,34 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Women on the road with Jesus",
-  "passageLabel": "Mary Magdalene follows Jesus in the Gospel of Luke",
+  "title": "Set free and following",
+  "passageLabel": "The Gospel of Luke, the eighth chapter",
   "passageRef": {
     "book": "LUK",
     "chapter": 8,
     "verses": "1-3"
   },
   "estMinutes": 4,
-  "summary": "Jesus travels through towns and villages, and the twelve are with him. There are also women whom he has healed. Mary, called Magdalene, is named first, and she had once been freed from great darkness.",
+  "summary": "Jesus went through every city preaching, with the twelve and certain women who had been healed. Mary called Magdalene, out of whom went seven devils, and others ministered to him of their substance.",
   "exercises": [
     {
       "id": "pp-35-01-e1",
       "type": "true_false",
-      "statement": "The women supported Jesus and the disciples with what they owned.",
+      "statement": "Mary Magdalene followed Jesus after he healed her.",
       "answer": true,
-      "explain": "Without them the journey would hardly have been possible."
+      "explain": "Gratitude led to service."
     },
     {
       "id": "pp-35-01-e2",
       "type": "fill_gap",
-      "text": "Jesus went through towns and villages, bringing the ___ news of the kingdom.",
+      "text": "And Joanna... and Susanna, and many others, which ___ unto him of their substance.",
       "options": [
-        "secret",
-        "good",
-        "old"
+        "sold",
+        "ministered",
+        "argued"
       ],
       "answer": 1,
-      "explain": "Mary heard this message again and again on the way."
+      "explain": "The women supported the work."
     },
     {
       "id": "pp-35-01-e3",
@@ -41,54 +41,53 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Mary Magdalene",
-          "right": "Comes from Magdala by the lake"
+          "left": "Cities and villages",
+          "right": "Where Jesus preached"
+        },
+        {
+          "left": "Twelve",
+          "right": "Were with him"
         },
         {
           "left": "Joanna",
-          "right": "The wife of an official of Herod"
+          "right": "Wife of Chuza"
         },
         {
-          "left": "Susanna",
-          "right": "Helps with her possessions"
-        },
-        {
-          "left": "The twelve",
-          "right": "Travel with Jesus"
+          "left": "Substance",
+          "right": "What they gave"
         }
       ],
-      "explain": "Rich and poor, men and women belonged to this group."
+      "explain": "Many hands served quietly."
     },
     {
       "id": "pp-35-01-e4",
       "type": "multiple_choice",
-      "prompt": "From how many evil spirits had Mary Magdalene been freed?",
+      "prompt": "How many devils went out of Mary Magdalene?",
       "options": [
         "Seven",
-        "Two",
+        "Three",
         "Twelve",
-        "Forty"
+        "One"
       ],
       "answer": 0,
-      "explain": "We do not know her suffering in detail, but it must have been very great."
+      "explain": "Jesus set her free."
     },
     {
       "id": "pp-35-01-e5",
       "type": "order_events",
-      "prompt": "Put the steps of Mary's way in order.",
+      "prompt": "Put these events in order.",
       "items": [
-        "She lives in great distress",
-        "Jesus sets her free",
-        "She travels with him",
-        "She helps with what she has"
+        "Jesus goes preaching",
+        "The twelve are with him",
+        "Healed women follow",
+        "They serve with what they have"
       ],
-      "explain": "Thankfulness made her a faithful companion."
+      "explain": "Freedom became faithful support."
     }
   ],
-  "reflection": "How could you show your thanks for what Jesus has done for you?",
+  "reflection": "What has God freed you from, and how can you serve?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: The Bible does not call Mary Magdalene a sinful woman. The lesson keeps to what Luke says."
+    "reviewedBy": []
   }
 }

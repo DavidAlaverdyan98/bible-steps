@@ -2,6 +2,7 @@ import type { ApiError, Backend, IdToken, Provider, User } from '@/api/backend';
 import type { SignInError } from '@/api/nativeSignIn';
 import type { SyncEngine, SyncOutcome } from '@/data/sync';
 import { TERMS_VERSION } from '@/domain/config.ts';
+import type { Lang } from '@/domain/languages.ts';
 import { consentNeeded } from '@/domain/consent.ts';
 import { fromOtherAccounts } from '@/domain/ownership.ts';
 import { isUnsent } from '@/domain/preview.ts';
@@ -15,6 +16,7 @@ import type { createServerStore } from '@/state/server';
 import type { createSettingsStore } from '@/state/settings';
 import { sendLocalCourses } from '../courses/courseFlow';
 import { forgetPushToken } from '../push/pushFlow';
+import { noteSavedLessons } from './savedLessons';
 
 /* Signing in, consent and signing out (R25–R27, D18, D34, D56–D59). The server, the native sign-in
    sheets, the clock and the stores are passed in, so tests can run every path with fakes. */
@@ -23,6 +25,8 @@ export type AccountDeps = {
   backend: Backend;
   idToken: (provider: Provider) => Promise<Result<IdToken, SignInError>>;
   signOutNative: () => Promise<void>;
+  /** D105: the language of the account's code emails; never fails. */
+  setAuthLanguage?: (lang: Lang) => Promise<void>;
   stores: {
     account: ReturnType<typeof createAccountStore>;
     progress: ReturnType<typeof createProgressStore>;
@@ -42,7 +46,11 @@ export type FlowError = SignInError | ApiError;
 /** 'done': signed in with consent. 'consent': S11 must show the checkboxes first (D57, D58). */
 export type SignInOutcome = 'done' | 'consent';
 
-async function finishSignIn(
+/**
+ * After any sign-in (Apple, Google, email): reads the profile, then consent and the
+ * saved lessons as D58 and D104 say. Exported for emailFlow.ts.
+ */
+export async function finishSignIn(
   deps: AccountDeps,
   user: User,
   mode: 'sign_up' | 'sign_in',
@@ -54,6 +62,8 @@ async function finishSignIn(
   }
   const need = consentNeeded(profile.value, TERMS_VERSION);
   const { account } = deps.stores;
+  // D104: set before the account can sync, so no saved lesson leaves before the note.
+  if (need === 'none') noteSavedLessons(deps, user.userId);
   account.getState().signedIn(user.userId, user.email, need);
   account.getState().setProfile(profile.value);
   if (need === 'none') {
@@ -104,6 +114,9 @@ export async function acceptConsent(deps: AccountDeps): Promise<Result<SignInOut
     ...(first && s.uiLanguage !== null && { uiLanguage: s.uiLanguage }),
   });
   if (!profile.ok) return profile;
+  // D104: an existing account renewing its terms: the note first, as at sign-in.
+  const userId = account.getState().userId;
+  if (!first && userId !== null) noteSavedLessons(deps, userId);
   account.getState().consentGiven();
   account.getState().setProfile(profile.value);
   await afterConsent(deps, profile.value);
@@ -127,19 +140,20 @@ export function unsavedBeforeCancel(deps: AccountDeps): number {
  */
 export async function cancelConsent(deps: AccountDeps): Promise<Result<true, ApiError>> {
   const { account } = deps.stores;
-  const {userId, consent}=account.getState();
+  const { userId, consent } = account.getState();
   if (consent === 'new_terms') {
     await signOut(deps);
     return ok(true);
   }
-  if (!userId || consent !== 'first') return err({kind:'unauthorized'});
+  if (!userId || consent !== 'first') return err({ kind: 'unauthorized' });
   // A lost reply may mean deletion succeeded. The server treats an already
   // deleted user as success. Only retry under the original account.
-  const sameAccount = () => account.getState().userId === userId && account.getState().consent === 'first';
-  const remove = async ():Promise<Result<true, ApiError>> => {
+  const sameAccount = () =>
+    account.getState().userId === userId && account.getState().consent === 'first';
+  const remove = async (): Promise<Result<true, ApiError>> => {
     const user = await deps.backend.currentUser();
     if (!user.ok) return user;
-    if (user.value?.userId !== userId || !sameAccount()) return err({kind:'unauthorized'});
+    if (user.value?.userId !== userId || !sameAccount()) return err({ kind: 'unauthorized' });
     return deps.backend.deleteAccount();
   };
   let deleted = await remove();
@@ -149,7 +163,7 @@ export async function cancelConsent(deps: AccountDeps): Promise<Result<true, Api
     deleted = await remove();
   }
   if (!deleted.ok) return deleted;
-  if (!sameAccount()) return err({kind:'unauthorized'});
+  if (!sameAccount()) return err({ kind: 'unauthorized' });
   await deps.backend.signOut();
   if (sameAccount()) account.getState().resetAll();
   await signOutNativeSafely(deps);
@@ -158,7 +172,7 @@ export async function cancelConsent(deps: AccountDeps): Promise<Result<true, Api
 
 async function afterConsent(
   deps: AccountDeps,
-  profile: { dailyGoal: 5 | 10 | 15 | 20; uiLanguage: 'hy' | 'en' | null },
+  profile: { dailyGoal: 5 | 10 | 15 | 20; uiLanguage: Lang | null },
 ): Promise<void> {
   const { settings } = deps.stores;
   const restoring = !settings.getState().onboardingDone;
@@ -168,6 +182,9 @@ async function afterConsent(
   if (profile.uiLanguage !== null && s.uiLanguage !== profile.uiLanguage) {
     s.setUiLanguage(profile.uiLanguage);
   }
+  // D105: the code emails come in the app's language (in the background: never holds sign-in).
+  const lang = settings.getState().uiLanguage;
+  if (lang !== null) void deps.setAuthLanguage?.(lang);
   // D18: what was done before the account is sent under it, with the normal checks.
   const reply = await syncPending(deps);
   // R5: courses added on this phone before the account go to it too.
@@ -218,6 +235,8 @@ async function sendProfile(deps: AccountDeps): Promise<void> {
   }
   if (account.getState().userId !== userId) return;
   if (reply.ok) account.getState().profileSent(change);
+  // D105: a new app language also changes the language of the code emails.
+  if (reply.ok && change.uiLanguage !== undefined) void deps.setAuthLanguage?.(change.uiLanguage);
 }
 
 /**

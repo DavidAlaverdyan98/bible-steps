@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "A burial place in Canaan",
+  "passageLabel": "The Book of Genesis, the twenty-third chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 23,
+    "verses": "1-20"
+  },
+  "estMinutes": 4,
+  "summary": "Sarah died at Hebron, and Abraham mourned and wept for her. Though he called himself a stranger in the land, he insisted on paying for the cave of Machpelah and buried her there.",
+  "exercises": [
+    {
+      "id": "pp-3-20-e1",
+      "type": "multiple_choice",
+      "prompt": "How did Abraham obtain the burial cave?",
+      "options": [
+        "He won it after a long battle",
+        "He took it as a gift for nothing",
+        "He inherited it from his father",
+        "He paid the full price in silver"
+      ],
+      "answer": 3,
+      "explain": "He weighed out four hundred shekels of silver before witnesses."
+    },
+    {
+      "id": "pp-3-20-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Sarah dies and Abraham mourns",
+        "Abraham asks for a burial place",
+        "He pays Ephron in silver",
+        "He buries Sarah in the cave"
+      ],
+      "explain": "Grief was followed by an act of faith in the land of promise."
+    },
+    {
+      "id": "pp-3-20-e3",
+      "type": "true_false",
+      "statement": "Abraham did not mourn for Sarah when she died.",
+      "answer": false,
+      "explain": "Abraham wept for Sarah when she died. Faith did not keep him from grieving for the one he loved."
+    },
+    {
+      "id": "pp-3-20-e4",
+      "type": "fill_gap",
+      "text": "Abraham said, I am a ___ and a sojourner with you.",
+      "options": [
+        "ruler",
+        "master",
+        "stranger"
+      ],
+      "answer": 2,
+      "explain": "He lived by a promise and did not yet possess the land."
+    },
+    {
+      "id": "pp-3-20-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sarah",
+          "right": "Died at Hebron"
+        },
+        {
+          "left": "Ephron",
+          "right": "The owner of the field"
+        },
+        {
+          "left": "Machpelah",
+          "right": "The name of the cave"
+        },
+        {
+          "left": "The sons of Heth",
+          "right": "Witnesses to the sale"
+        }
+      ],
+      "explain": "The first piece of the promised land that Abraham owned was a grave."
+    }
+  ],
+  "reflection": "How do you let yourself grieve while still holding on to hope?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

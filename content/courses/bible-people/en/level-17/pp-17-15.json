@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Elijah will come",
+  "passageLabel": "The Book of Malachi, the fourth chapter",
+  "passageRef": {
+    "book": "MAL",
+    "chapter": 4,
+    "verses": "4-6"
+  },
+  "estMinutes": 4,
+  "summary": "Through Malachi the Lord told his people to remember the law of Moses. He promised to send Elijah before the great day of the Lord, to turn hearts of fathers and children to each other.",
+  "exercises": [
+    {
+      "id": "pp-17-15-e1",
+      "type": "fill_gap",
+      "text": "He shall turn the heart of the fathers to the ___.",
+      "options": [
+        "mountains",
+        "children",
+        "enemies"
+      ],
+      "answer": 1,
+      "explain": "Restored families are part of God's promise."
+    },
+    {
+      "id": "pp-17-15-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Malachi",
+          "right": "Prophet who spoke of Elijah"
+        },
+        {
+          "left": "Horeb",
+          "right": "Where the law was commanded"
+        },
+        {
+          "left": "Fathers and children",
+          "right": "Hearts turned to one another"
+        },
+        {
+          "left": "Great day",
+          "right": "The day of the Lord"
+        }
+      ],
+      "explain": "The closing words look forward."
+    },
+    {
+      "id": "pp-17-15-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Remember the law of Moses",
+        "Behold, I will send you Elijah",
+        "He shall turn the hearts of the fathers",
+        "Lest the earth be smitten"
+      ],
+      "explain": "The warning carries a promise."
+    },
+    {
+      "id": "pp-17-15-e4",
+      "type": "true_false",
+      "statement": "God promised to send Elijah before the great day of the Lord.",
+      "answer": true,
+      "explain": "The prophet would prepare the way."
+    },
+    {
+      "id": "pp-17-15-e5",
+      "type": "multiple_choice",
+      "prompt": "Whose law were the people told to remember?",
+      "options": [
+        "The law of Babylon",
+        "The law of the king",
+        "The law of Jericho",
+        "The law of Moses"
+      ],
+      "answer": 3,
+      "explain": "The old words still guided them."
+    }
+  ],
+  "reflection": "Is there a relationship in your family that needs a turned heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

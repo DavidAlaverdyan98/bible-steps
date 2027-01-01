@@ -7,6 +7,7 @@ import type { MatchPairs } from '@/domain/types.ts';
 import { Tile, type TileState } from '@/ui/Tile';
 import { motion, spacing } from '@/ui/tokens';
 
+import type { MarkAnswer } from './markAnswer';
 import { clearWrong, matchResponse, pickLeft, pickRight, startMatch } from './matchPairs';
 
 export type MatchPairsExerciseProps = {
@@ -19,6 +20,8 @@ export type MatchPairsExerciseProps = {
   onSelect: (cue?: 'match') => void;
   /** A wrong pair was tried (a gentle haptic, D36). */
   onMismatch: () => void;
+  /** S08: the pairs stay in view after Check. */
+  markAnswer?: MarkAnswer;
 };
 
 /** Match pairs (S07): tap a left item, then its partner on the right. */
@@ -29,6 +32,7 @@ export function MatchPairsExercise({
   onAnswer,
   onSelect,
   onMismatch,
+  markAnswer,
 }: MatchPairsExerciseProps) {
   const { t } = useTranslation();
   const [state, setState] = useState(() => startMatch(exercise.pairs.length));
@@ -41,7 +45,10 @@ export function MatchPairsExercise({
     return () => clearTimeout(timer);
   }, [state.wrong]);
 
+  // After Check, each left item shows whether its first try was right (D26).
+  const firstTryRight = (i: number) => state.firstTry[i] === i;
   const leftState = (i: number): TileState => {
+    if (checked) return firstTryRight(i) ? 'correct' : 'wrong';
     if (state.matched[i]) return 'locked';
     if (state.wrong?.left === i) return 'wrong';
     return state.left === i ? 'selected' : 'idle';
@@ -65,16 +72,18 @@ export function MatchPairsExercise({
   };
 
   return (
-    <View style={styles.columns}>
+    <View style={styles.columns} collapsable={false} ref={markAnswer?.('pairs')}>
       <View accessibilityLabel={t('lesson.items')} style={styles.column}>
         {exercise.pairs.map((pair, i) => (
           <Tile
             key={i}
             text={pair.left}
             label={
-              state.matched[i]
-                ? t('lesson.matchedWith', { text: pair.left, partner: pair.right })
-                : t('lesson.item', { text: pair.left, position: i + 1, total })
+              checked && !firstTryRight(i)
+                ? `${t('lesson.matchedWith', { text: pair.left, partner: pair.right })}, ${t('lesson.firstTryWrong')}`
+                : state.matched[i]
+                  ? t('lesson.matchedWith', { text: pair.left, partner: pair.right })
+                  : t('lesson.item', { text: pair.left, position: i + 1, total })
             }
             hint={t('lesson.pickPartner')}
             state={leftState(i)}

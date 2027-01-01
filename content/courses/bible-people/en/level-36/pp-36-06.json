@@ -6,28 +6,28 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "From gods to outcasts",
-  "passageLabel": "Paul in Lystra in the Acts of the Apostles",
+  "title": "A friend who vouches",
+  "passageLabel": "The Acts of the Apostles, the ninth chapter",
   "passageRef": {
     "book": "ACT",
-    "chapter": 14,
-    "verses": "8-20"
+    "chapter": 9,
+    "verses": "26-31"
   },
   "estMinutes": 4,
-  "summary": "In Lystra Paul heals a man who has never walked, and the people think that the gods have come down. They want to sacrifice oxen to Paul and Barnabas. A little later the same crowd lets itself be turned against them, and stones begin to fly.",
+  "summary": "In Jerusalem the disciples were afraid of Saul and did not believe he was one of them. Barnabas took him to the apostles and told how he had seen the Lord.",
   "exercises": [
     {
       "id": "pp-36-06-e1",
       "type": "multiple_choice",
-      "prompt": "What did the crowd call Paul, because he was the chief speaker?",
+      "prompt": "Why did the disciples at first avoid Saul?",
       "options": [
-        "Zeus",
-        "Moses",
-        "Caesar",
-        "Hermes"
+        "He was too quiet",
+        "He spoke no Greek",
+        "He asked for money",
+        "They were afraid of him"
       ],
       "answer": 3,
-      "explain": "Barnabas was taken for Zeus."
+      "explain": "His past made them wary."
     },
     {
       "id": "pp-36-06-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The healed man",
-          "right": "Jumps up and walks"
+          "left": "Barnabas",
+          "right": "Vouched for him"
         },
         {
-          "left": "The rain and the harvest",
-          "right": "Signs of God's kindness to all"
+          "left": "Grecians",
+          "right": "Disputed with him"
         },
         {
-          "left": "The visitors from other towns",
-          "right": "Stir up the crowd"
+          "left": "Caesarea",
+          "right": "Brethren brought him there"
         },
         {
-          "left": "The disciples",
-          "right": "Stand around Paul when he is hurt"
+          "left": "Tarsus",
+          "right": "Where he was sent"
         }
       ],
-      "explain": "The praise of people can change in a single day."
+      "explain": "Others helped him find his place."
     },
     {
       "id": "pp-36-06-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Paul heals a man",
-        "The crowd wants to worship him",
-        "Paul is stoned",
-        "He gets up and goes back into the city"
+        "Saul tries to join the disciples",
+        "They are afraid",
+        "Barnabas brings him to the apostles",
+        "He speaks boldly in Jerusalem"
       ],
-      "explain": "Paul depended neither on applause nor on the fear of stones."
+      "explain": "The churches then had rest and grew."
     },
     {
       "id": "pp-36-06-e4",
       "type": "fill_gap",
-      "text": "We are only ___, just like you! shouted the apostles.",
+      "text": "But Barnabas took him, and brought him to the ___.",
       "options": [
-        "kings",
-        "human beings",
-        "ghosts"
+        "priests",
+        "apostles",
+        "soldiers"
       ],
       "answer": 1,
-      "explain": "They tore their clothes, because the honour belongs to God alone."
+      "explain": "One friend opened a door."
     },
     {
       "id": "pp-36-06-e5",
       "type": "true_false",
-      "statement": "The people wanted to bring garlands and oxen for a sacrifice.",
-      "answer": true,
-      "explain": "Paul and Barnabas could hardly hold them back."
+      "statement": "Barnabas warned the apostles not to trust Saul.",
+      "answer": false,
+      "explain": "Barnabas spoke up for Saul. He trusted what God had done."
     }
   ],
-  "reflection": "How much do praise and criticism from others decide how you feel?",
+  "reflection": "Whom can you vouch for and help to belong?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

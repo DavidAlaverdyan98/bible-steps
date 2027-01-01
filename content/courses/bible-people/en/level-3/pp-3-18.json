@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "The well at Beersheba",
+  "passageLabel": "The Book of Genesis, the twenty-first chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 21,
+    "verses": "22-34"
+  },
+  "estMinutes": 4,
+  "summary": "King Abimelech saw that God was with Abraham and asked for an oath of peace. Abraham raised the matter of a well that had been seized, they made a covenant at Beersheba, and Abraham called on the everlasting God.",
+  "exercises": [
+    {
+      "id": "pp-3-18-e1",
+      "type": "multiple_choice",
+      "prompt": "What had Abimelech's servants taken by force?",
+      "options": [
+        "A well of water",
+        "A tent of skins",
+        "A flock of goats",
+        "A field of barley"
+      ],
+      "answer": 0,
+      "explain": "Water was precious in that dry land, and Abraham spoke up about it."
+    },
+    {
+      "id": "pp-3-18-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Abimelech asks for an oath of loyalty",
+        "Abraham complains about the well",
+        "They make a covenant together",
+        "Abraham calls on the everlasting God"
+      ],
+      "explain": "A dispute ended in peace and then in worship."
+    },
+    {
+      "id": "pp-3-18-e3",
+      "type": "true_false",
+      "statement": "Abimelech said that God had left Abraham and was no longer with him.",
+      "answer": false,
+      "explain": "Abimelech said that God was with Abraham in all that he did. Even a neighbouring king could see God's blessing on Abraham's life."
+    },
+    {
+      "id": "pp-3-18-e4",
+      "type": "fill_gap",
+      "text": "Abraham planted a grove in Beersheba and called there on the name of the ___ God.",
+      "options": [
+        "everlasting",
+        "silent",
+        "distant"
+      ],
+      "answer": 0,
+      "explain": "He worshipped in the place where peace had been made."
+    },
+    {
+      "id": "pp-3-18-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abimelech",
+          "right": "Asked Abraham to swear an oath"
+        },
+        {
+          "left": "Phichol",
+          "right": "The chief captain of his army"
+        },
+        {
+          "left": "Seven ewe lambs",
+          "right": "A witness that Abraham dug the well"
+        },
+        {
+          "left": "Beersheba",
+          "right": "The place of the oath"
+        }
+      ],
+      "explain": "An honest agreement settled a quarrel without violence."
+    }
+  ],
+  "reflection": "What quarrel could you settle by speaking honestly and calmly?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

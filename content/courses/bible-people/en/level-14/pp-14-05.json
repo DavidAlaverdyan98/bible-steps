@@ -6,46 +6,46 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "He strengthened his hand in God",
-  "passageLabel": "Jonathan visits David in the wilderness in the first book of Samuel",
+  "title": "Speaking up for David",
+  "passageLabel": "The First Book of Samuel, the nineteenth chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 23,
-    "verses": "15-18"
+    "chapter": 19,
+    "verses": "1-7"
   },
   "estMinutes": 4,
-  "summary": "David is hiding in the woods, because Saul is still hunting for him. Jonathan leaves the comfort of the palace and goes to find him. He brings no weapons and no army, but he gives his friend new courage in God.",
+  "summary": "Saul told Jonathan and his servants to kill David, but Jonathan delighted much in David. He warned David and spoke good of him to his father, and Saul listened.",
   "exercises": [
     {
       "id": "pp-14-05-e1",
       "type": "true_false",
-      "statement": "Jonathan stayed with David and never went home again.",
-      "answer": false,
-      "explain": "After their covenant he returned to his house."
+      "statement": "Saul swore that David would not be slain after hearing Jonathan.",
+      "answer": true,
+      "explain": "For a time Jonathan's words changed his father's mind."
     },
     {
       "id": "pp-14-05-e2",
       "type": "fill_gap",
-      "text": "Do not be afraid, my father's ___ will not find you.",
+      "text": "Let not the king ___ against his servant, against David.",
       "options": [
-        "dog",
-        "letter",
-        "hand"
+        "rise",
+        "speak",
+        "sin"
       ],
       "answer": 2,
-      "explain": "His words turned David's eyes from Saul to God."
+      "explain": "He spoke to his father with respect and truth."
     },
     {
       "id": "pp-14-05-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "David learns that Saul is hunting him",
-        "Jonathan goes to the woods",
-        "He speaks of David's future",
-        "The two part"
+        "Saul orders David's death",
+        "Jonathan warns David to hide",
+        "Jonathan pleads with Saul",
+        "David returns to serve as before"
       ],
-      "explain": "The Bible tells of no later meeting, but David never forgot this friend."
+      "explain": "Courageous love can risk a father's anger."
     },
     {
       "id": "pp-14-05-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "David",
-          "right": "Hides in the woods"
+          "left": "Warning",
+          "right": "David was told to hide"
         },
         {
-          "left": "Jonathan",
-          "right": "Comes to encourage him"
+          "left": "Field",
+          "right": "Jonathan stood with his father there"
         },
         {
-          "left": "Saul",
-          "right": "Hunts his own servant"
+          "left": "Innocent blood",
+          "right": "Saul was warned not to shed it"
         },
         {
-          "left": "The covenant",
-          "right": "Is renewed before the Lord"
+          "left": "Presence",
+          "right": "David came back as before"
         }
       ],
-      "explain": "Encouragement is one of the greatest gifts of friendship."
+      "explain": "A good friend speaks for you when you are absent."
     },
     {
       "id": "pp-14-05-e5",
       "type": "multiple_choice",
-      "prompt": "What place did Jonathan hope to have beside King David?",
+      "prompt": "What did Jonathan remind his father of?",
       "options": [
-        "The throne itself",
-        "No place at all",
-        "A place among the singers",
-        "The second place"
+        "That David was a foreigner",
+        "That David had fled to Egypt",
+        "That David owed a debt",
+        "That David had slain the Philistine and saved Israel"
       ],
       "answer": 3,
-      "explain": "Jonathan gave up the crown without bitterness."
+      "explain": "He spoke of the good David had done."
     }
   ],
-  "reflection": "Who needs you to come and strengthen their trust in God?",
+  "reflection": "Who needs you to speak up for them when they are not in the room?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

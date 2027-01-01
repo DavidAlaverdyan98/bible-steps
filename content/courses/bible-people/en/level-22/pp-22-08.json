@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Packing a bag",
+  "passageLabel": "The Book of Ezekiel, the twelfth chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 12,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "God told Ezekiel to pack what an exile carries and move by day, then dig through the wall at evening while the people watched. It was a sign that the people of Jerusalem would go into captivity.",
+  "exercises": [
+    {
+      "id": "pp-22-08-e1",
+      "type": "fill_gap",
+      "text": "They have eyes to see, and ___ not; they have ears to hear, and hear not.",
+      "options": [
+        "sleep",
+        "speak",
+        "see"
+      ],
+      "answer": 2,
+      "explain": "This was the reason for the sign."
+    },
+    {
+      "id": "pp-22-08-e2",
+      "type": "true_false",
+      "statement": "Ezekiel acted out going into exile.",
+      "answer": true,
+      "explain": "The people had eyes but did not see."
+    },
+    {
+      "id": "pp-22-08-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks of a rebellious house",
+        "Ezekiel prepares his belongings",
+        "He digs through the wall",
+        "The people ask what it means"
+      ],
+      "explain": "The action made the warning vivid."
+    },
+    {
+      "id": "pp-22-08-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Ezekiel do in the evening as the people watched?",
+      "options": [
+        "He dug through the wall",
+        "He sang a song",
+        "He burned a scroll",
+        "He built an altar"
+      ],
+      "answer": 0,
+      "explain": "The sign was done in their sight."
+    },
+    {
+      "id": "pp-22-08-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Day",
+          "right": "Carried out his belongings"
+        },
+        {
+          "left": "Evening",
+          "right": "Dug through the wall"
+        },
+        {
+          "left": "Face",
+          "right": "Covered so as not to see the ground"
+        },
+        {
+          "left": "Sign",
+          "right": "For the house of Israel"
+        }
+      ],
+      "explain": "God keeps reaching out to those who will not look."
+    }
+  ],
+  "reflection": "What have you seen but chosen not to notice?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

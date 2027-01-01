@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-46",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 46,
+  "version": 1,
+  "status": "draft",
+  "title": "Be holy and love your neighbour",
+  "passageLabel": "The Book of Leviticus, the nineteenth chapter",
+  "passageRef": {
+    "book": "LEV",
+    "chapter": 19,
+    "verses": "1-4,9-18"
+  },
+  "estMinutes": 4,
+  "summary": "God told Moses to say, Ye shall be holy, for I am holy. Holiness meant honouring parents, leaving gleanings for the poor, dealing honestly and loving your neighbour as yourself.",
+  "exercises": [
+    {
+      "id": "pp-7-46-e1",
+      "type": "fill_gap",
+      "text": "Ye shall be holy: for I the Lord your God am ___.",
+      "options": [
+        "angry",
+        "holy",
+        "rich"
+      ],
+      "answer": 1,
+      "explain": "God's own character is the reason."
+    },
+    {
+      "id": "pp-7-46-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Holy",
+          "right": "Because the Lord is holy"
+        },
+        {
+          "left": "Gleanings",
+          "right": "Left for the poor and the stranger"
+        },
+        {
+          "left": "Deaf and blind",
+          "right": "Were not to be wronged"
+        },
+        {
+          "left": "Neighbour",
+          "right": "To be loved as yourself"
+        }
+      ],
+      "explain": "Faith and daily conduct belong together."
+    },
+    {
+      "id": "pp-7-46-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God calls the people to be holy",
+        "He commands respect for parents",
+        "He tells them to leave food for the poor",
+        "He commands love for the neighbour"
+      ],
+      "explain": "Holiness is worked out in ordinary life."
+    },
+    {
+      "id": "pp-7-46-e4",
+      "type": "true_false",
+      "statement": "The poor and the stranger were to find food left in the corners of the fields.",
+      "answer": true,
+      "explain": "Holiness included care for those in need."
+    },
+    {
+      "id": "pp-7-46-e5",
+      "type": "multiple_choice",
+      "prompt": "Which saying does Jesus later call one of the great commandments?",
+      "options": [
+        "Love thy neighbour as thyself",
+        "Take an eye for an eye",
+        "Keep the best fruit for yourself",
+        "Do not speak to strangers"
+      ],
+      "answer": 0,
+      "explain": "These words come from this chapter of Leviticus."
+    }
+  ],
+  "reflection": "Who is the neighbour that God asks you to love this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

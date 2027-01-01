@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-32",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 32,
+  "version": 1,
+  "status": "draft",
+  "title": "Reading on the road",
+  "passageLabel": "The Acts of the Apostles, the eighth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 8,
+    "verses": "26-40"
+  },
+  "estMinutes": 4,
+  "summary": "Philip met an Ethiopian official reading Isaiah in his chariot. He asked if the man understood, preached Jesus from that passage, and the man was baptized and went on rejoicing.",
+  "exercises": [
+    {
+      "id": "pp-20-32-e1",
+      "type": "true_false",
+      "statement": "The Ethiopian was reading the prophet Isaiah.",
+      "answer": true,
+      "explain": "God sent Philip to meet him."
+    },
+    {
+      "id": "pp-20-32-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Philip",
+          "right": "Sent to the road to Gaza"
+        },
+        {
+          "left": "Eunuch",
+          "right": "Had charge of the queen's treasure"
+        },
+        {
+          "left": "Candace",
+          "right": "Queen of the Ethiopians"
+        },
+        {
+          "left": "Chariot",
+          "right": "Where Philip sat with him"
+        }
+      ],
+      "explain": "The passage led to Jesus and to baptism."
+    },
+    {
+      "id": "pp-20-32-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The angel sends Philip south",
+        "He hears the man reading Isaiah",
+        "Philip preaches Jesus to him",
+        "The man is baptized and rejoices"
+      ],
+      "explain": "Scripture and a guide met on a desert road."
+    },
+    {
+      "id": "pp-20-32-e4",
+      "type": "fill_gap",
+      "text": "How can I, except some man should ___ me?",
+      "options": [
+        "follow",
+        "guide",
+        "pay"
+      ],
+      "answer": 1,
+      "explain": "Learning often needs another person."
+    },
+    {
+      "id": "pp-20-32-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Philip ask the man?",
+      "options": [
+        "Who is your king",
+        "Why do you travel",
+        "Understandest thou what thou readest",
+        "Where is your gold"
+      ],
+      "answer": 2,
+      "explain": "The man said he needed a guide."
+    }
+  ],
+  "reflection": "Whom could you help to understand what they read?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "The holy ones receive",
+  "passageLabel": "The Book of Daniel, the seventh chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 7,
+    "verses": "15-28"
+  },
+  "estMinutes": 4,
+  "summary": "Daniel asked what the beasts meant, and was told that they were four kings. The saints of the most High would take the kingdom, even though a fierce power would make war on them for a time.",
+  "exercises": [
+    {
+      "id": "pp-23-14-e1",
+      "type": "multiple_choice",
+      "prompt": "What were the four great beasts explained to be?",
+      "options": [
+        "Four prophets",
+        "Four angels",
+        "Four priests",
+        "Four kings"
+      ],
+      "answer": 3,
+      "explain": "They were powers that arise from the earth."
+    },
+    {
+      "id": "pp-23-14-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Beasts",
+          "right": "Four kings"
+        },
+        {
+          "left": "Horn",
+          "right": "Made war with the saints"
+        },
+        {
+          "left": "Ancient of days",
+          "right": "Gave judgment"
+        },
+        {
+          "left": "Saints",
+          "right": "Possess the kingdom"
+        }
+      ],
+      "explain": "Endurance is not in vain."
+    },
+    {
+      "id": "pp-23-14-e3",
+      "type": "fill_gap",
+      "text": "But the saints of the most High shall take the ___, and possess it for ever.",
+      "options": [
+        "harvest",
+        "kingdom",
+        "river"
+      ],
+      "answer": 1,
+      "explain": "The end is victory for God's people."
+    },
+    {
+      "id": "pp-23-14-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel is troubled",
+        "He asks what it means",
+        "A fierce power makes war on the saints",
+        "Judgment is given to the saints"
+      ],
+      "explain": "Hope is the answer to fear."
+    },
+    {
+      "id": "pp-23-14-e5",
+      "type": "true_false",
+      "statement": "The saints of the most High will possess the kingdom for ever.",
+      "answer": true,
+      "explain": "The suffering was only for a time."
+    }
+  ],
+  "reflection": "Where do you need to endure because the end is secure?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

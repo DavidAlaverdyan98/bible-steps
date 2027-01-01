@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Remembering God's mercy",
+  "passageLabel": "The Book of Nehemiah, the ninth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 9,
+    "verses": "5-17"
+  },
+  "estMinutes": 4,
+  "summary": "The Levites led the people in blessing God and retelling their history from creation and Abraham onwards. Again and again the people turned away, yet God did not forsake them, being ready to pardon.",
+  "exercises": [
+    {
+      "id": "pp-26-14-e1",
+      "type": "true_false",
+      "statement": "The prayer remembers God's faithfulness despite the people's failures.",
+      "answer": true,
+      "explain": "His mercy was the theme."
+    },
+    {
+      "id": "pp-26-14-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Creation",
+          "right": "Heaven and earth"
+        },
+        {
+          "left": "Abraham",
+          "right": "Chosen and given a covenant"
+        },
+        {
+          "left": "Wilderness",
+          "right": "God guided them by day and night"
+        },
+        {
+          "left": "Mercy",
+          "right": "God did not forsake them"
+        }
+      ],
+      "explain": "Remembering history shows God's character."
+    },
+    {
+      "id": "pp-26-14-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God made heaven and earth",
+        "He chose Abraham",
+        "He led Israel out of Egypt",
+        "He was merciful when they rebelled"
+      ],
+      "explain": "The past teaches trust for the present."
+    },
+    {
+      "id": "pp-26-14-e4",
+      "type": "fill_gap",
+      "text": "But thou art a God ready to ___, gracious and merciful.",
+      "options": [
+        "forget",
+        "pardon",
+        "punish"
+      ],
+      "answer": 1,
+      "explain": "That is why they had hope."
+    },
+    {
+      "id": "pp-26-14-e5",
+      "type": "multiple_choice",
+      "prompt": "Who did God choose and give the name Abraham?",
+      "options": [
+        "Isaac",
+        "Abram",
+        "Lot",
+        "Jacob"
+      ],
+      "answer": 1,
+      "explain": "The prayer begins their story with him."
+    }
+  ],
+  "reflection": "Which mercy of God do you need to remember again?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

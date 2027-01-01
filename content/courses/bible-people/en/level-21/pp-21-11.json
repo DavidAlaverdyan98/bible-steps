@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "The potter",
+  "passageLabel": "The Book of Jeremiah, the eighteenth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 18,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Jeremiah watched a potter remake a marred vessel on the wheel. God said Israel was in his hand like clay, and called the people to turn from evil, but they refused.",
+  "exercises": [
+    {
+      "id": "pp-21-11-e1",
+      "type": "fill_gap",
+      "text": "Behold, as the ___ is in the potter's hand, so are ye in mine hand.",
+      "options": [
+        "gold",
+        "iron",
+        "clay"
+      ],
+      "answer": 2,
+      "explain": "They were in God's care and rule."
+    },
+    {
+      "id": "pp-21-11-e2",
+      "type": "multiple_choice",
+      "prompt": "To whom did God compare himself?",
+      "options": [
+        "To a potter",
+        "To a builder",
+        "To a shepherd",
+        "To a farmer"
+      ],
+      "answer": 0,
+      "explain": "He shapes nations in his hand."
+    },
+    {
+      "id": "pp-21-11-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Wheels",
+          "right": "Where the potter worked"
+        },
+        {
+          "left": "Marred vessel",
+          "right": "Made again"
+        },
+        {
+          "left": "Turn",
+          "right": "What God asked the people to do"
+        },
+        {
+          "left": "No hope",
+          "right": "What they replied"
+        }
+      ],
+      "explain": "God is willing to remake, but we must turn."
+    },
+    {
+      "id": "pp-21-11-e4",
+      "type": "true_false",
+      "statement": "The potter threw the marred vessel away and stopped working.",
+      "answer": false,
+      "explain": "The potter made the marred vessel again into another vessel. A spoiled beginning need not be the end."
+    },
+    {
+      "id": "pp-21-11-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jeremiah goes to the potter's house",
+        "The vessel is marred on the wheel",
+        "The potter makes it again",
+        "God asks the people to return"
+      ],
+      "explain": "Mercy remains open to those who turn."
+    }
+  ],
+  "reflection": "What part of you do you need God to reshape?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

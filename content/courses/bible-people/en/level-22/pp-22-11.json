@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Warn them",
+  "passageLabel": "The Book of Ezekiel, the thirty-third chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 33,
+    "verses": "7-16"
+  },
+  "estMinutes": 4,
+  "summary": "God again made Ezekiel a watchman, to warn the wicked to turn. The people were worried about their sins, and God answered that he has no pleasure in the death of the wicked and called them to turn.",
+  "exercises": [
+    {
+      "id": "pp-22-11-e1",
+      "type": "multiple_choice",
+      "prompt": "What did God ask the house of Israel?",
+      "options": [
+        "Why do you rest?",
+        "Why do you build?",
+        "Why will ye die?",
+        "Why do you sing?"
+      ],
+      "answer": 2,
+      "explain": "He called them to turn from their ways."
+    },
+    {
+      "id": "pp-22-11-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Watchman",
+          "right": "Warn them from God"
+        },
+        {
+          "left": "Turn",
+          "right": "From your evil ways"
+        },
+        {
+          "left": "Pine away",
+          "right": "The people feared their sins"
+        },
+        {
+          "left": "Righteousness",
+          "right": "Cannot excuse new transgression"
+        }
+      ],
+      "explain": "Warning and mercy belong together."
+    },
+    {
+      "id": "pp-22-11-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God appoints a watchman",
+        "The people fear their sins",
+        "God says he takes no pleasure in death",
+        "He calls them to turn"
+      ],
+      "explain": "The call to turn is a call to life."
+    },
+    {
+      "id": "pp-22-11-e4",
+      "type": "true_false",
+      "statement": "God said that the wicked who turns shall live.",
+      "answer": true,
+      "explain": "No one need stay in sin."
+    },
+    {
+      "id": "pp-22-11-e5",
+      "type": "fill_gap",
+      "text": "As I live, saith the Lord God, I have no pleasure in the ___ of the wicked.",
+      "options": [
+        "gold",
+        "death",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "God wants life for people."
+    }
+  ],
+  "reflection": "What does it mean for you that God wants you to live?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

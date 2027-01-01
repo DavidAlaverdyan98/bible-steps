@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-36",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 36,
+  "version": 1,
+  "status": "draft",
+  "title": "The covenant sealed",
+  "passageLabel": "The Book of Exodus, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 24,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Moses wrote down the words of the Lord, built an altar with twelve pillars and read the book of the covenant. The people promised to obey, and Moses sprinkled the blood of the covenant.",
+  "exercises": [
+    {
+      "id": "pp-7-36-e1",
+      "type": "true_false",
+      "statement": "The people said that they would not do what the Lord had spoken.",
+      "answer": false,
+      "explain": "The people promised to do all that the Lord had said. They answered with one voice."
+    },
+    {
+      "id": "pp-7-36-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Book of the covenant",
+          "right": "Read in the hearing of the people"
+        },
+        {
+          "left": "Twelve pillars",
+          "right": "For the twelve tribes"
+        },
+        {
+          "left": "Blood",
+          "right": "Sealed the covenant"
+        },
+        {
+          "left": "Seventy elders",
+          "right": "Went up with Moses and saw God's glory"
+        }
+      ],
+      "explain": "The covenant bound the Lord and his people together."
+    },
+    {
+      "id": "pp-7-36-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses writes the words of the Lord",
+        "He builds an altar and pillars",
+        "The people promise obedience",
+        "The leaders go up and eat and drink before God"
+      ],
+      "explain": "Jesus later speaks of a new covenant in his blood."
+    },
+    {
+      "id": "pp-7-36-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Moses build under the hill?",
+      "options": [
+        "A wall around the camp",
+        "A palace of cedar wood",
+        "An altar and twelve pillars",
+        "A tower to reach heaven"
+      ],
+      "answer": 2,
+      "explain": "The pillars stood for the twelve tribes."
+    },
+    {
+      "id": "pp-7-36-e5",
+      "type": "fill_gap",
+      "text": "All that the Lord hath said will we do, and be ___.",
+      "options": [
+        "obedient",
+        "wealthy",
+        "silent"
+      ],
+      "answer": 0,
+      "explain": "Their words would soon be tested."
+    }
+  ],
+  "reflection": "What promise to God do you want to renew today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

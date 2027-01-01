@@ -1,17 +1,10 @@
 import { router } from 'expo-router';
 
-import { env } from '@/config/env';
 import { LanguageStep } from '@/features/onboarding/LanguageStep';
 
+/** S01, then the start page (D106): sign in, or continue as a guest. */
 export default function LanguageScreen() {
   return (
-    <LanguageStep
-      onDone={() => router.push('/onboarding/course')}
-      onHaveAccount={
-        env.supabase
-          ? () => router.push({ pathname: '/sign-up', params: { mode: 'sign_in' } })
-          : undefined
-      }
-    />
+    <LanguageStep onDone={() => router.push({ pathname: '/sign-up', params: { mode: 'start' } })} />
   );
 }

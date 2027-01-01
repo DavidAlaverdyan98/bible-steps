@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Know that you have life",
+  "passageLabel": "The First Letter of John, the fifth chapter",
+  "passageRef": {
+    "book": "1JN",
+    "chapter": 5,
+    "verses": "11-15"
+  },
+  "estMinutes": 4,
+  "summary": "God has given us eternal life in his Son, and whoever has the Son has life. John wrote so that believers may know this, and may ask with confidence according to God's will.",
+  "exercises": [
+    {
+      "id": "pp-32-23-e1",
+      "type": "fill_gap",
+      "text": "He that hath the Son hath ___.",
+      "options": [
+        "life",
+        "debt",
+        "doubt"
+      ],
+      "answer": 0,
+      "explain": "It is a short and clear promise."
+    },
+    {
+      "id": "pp-32-23-e2",
+      "type": "true_false",
+      "statement": "John wrote that believers can never know if they have eternal life.",
+      "answer": false,
+      "explain": "John wrote so believers could know they have eternal life. He wanted them to have assurance."
+    },
+    {
+      "id": "pp-32-23-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God gives eternal life",
+        "It is in his Son",
+        "Believers may know they have it",
+        "They ask with confidence"
+      ],
+      "explain": "Knowing leads to trusting prayer."
+    },
+    {
+      "id": "pp-32-23-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Record",
+          "right": "God's testimony"
+        },
+        {
+          "left": "Confidence",
+          "right": "In asking"
+        },
+        {
+          "left": "According to his will",
+          "right": "How we should ask"
+        },
+        {
+          "left": "Petitions",
+          "right": "What we desire of him"
+        }
+      ],
+      "explain": "Assurance leads to prayer."
+    },
+    {
+      "id": "pp-32-23-e5",
+      "type": "multiple_choice",
+      "prompt": "Where is the eternal life God gives?",
+      "options": [
+        "In the temple",
+        "In wealth",
+        "In his Son",
+        "In good deeds alone"
+      ],
+      "answer": 2,
+      "explain": "Whoever has the Son has life."
+    }
+  ],
+  "reflection": "Do you rest on the Son for your assurance?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

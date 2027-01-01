@@ -1,0 +1,93 @@
+{
+  "id": "pp-24-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 24,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Faith that faced fire",
+  "passageLabel": "The Letter to the Hebrews, the eleventh chapter",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 11,
+    "verses": "32-34"
+  },
+  "estMinutes": 4,
+  "summary": "The Letter to the Hebrews remembers those who through faith stopped the mouths of lions and quenched the violence of fire. Their trust still speaks to those who suffer today.",
+  "exercises": [
+    {
+      "id": "pp-24-08-e1",
+      "type": "multiple_choice",
+      "prompt": "By what did these people subdue kingdoms and quench fire?",
+      "options": [
+        "Through cleverness",
+        "Through gold",
+        "Through weapons only",
+        "Through faith"
+      ],
+      "answer": 3,
+      "explain": "The chapter praises faith."
+    },
+    {
+      "id": "pp-24-08-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Lions",
+          "right": "Mouths were stopped"
+        },
+        {
+          "left": "Fire",
+          "right": "Violence was quenched"
+        },
+        {
+          "left": "Sword",
+          "right": "Edge was escaped"
+        },
+        {
+          "left": "Weakness",
+          "right": "Made strong"
+        }
+      ],
+      "explain": "Faith looks to God in danger."
+    },
+    {
+      "id": "pp-24-08-e3",
+      "type": "true_false",
+      "statement": "Hebrews says nothing at all about faith in the face of fire.",
+      "answer": false,
+      "explain": "Hebrews speaks of faith that quenched the violence of fire. The three friends fit that picture."
+    },
+    {
+      "id": "pp-24-08-e4",
+      "type": "fill_gap",
+      "text": "Quenched the violence of fire, escaped the edge of the sword, out of weakness were made ___.",
+      "options": [
+        "rich",
+        "strong",
+        "silent"
+      ],
+      "answer": 1,
+      "explain": "God gives strength to the weak."
+    },
+    {
+      "id": "pp-24-08-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The writer names heroes of faith",
+        "He speaks of prophets",
+        "He tells of mouths of lions stopped",
+        "He tells of fire quenched"
+      ],
+      "explain": "Their stories strengthen our own."
+    }
+  ],
+  "reflection": "Whose story of faith gives you courage?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

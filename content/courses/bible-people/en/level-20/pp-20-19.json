@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Comfort my people",
+  "passageLabel": "The Book of Isaiah, the fortieth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 40,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "God tells his messengers to comfort his people and prepare the way of the Lord in the wilderness. Grass withers, but his word stands for ever, and he feeds his flock like a shepherd.",
+  "exercises": [
+    {
+      "id": "pp-20-19-e1",
+      "type": "true_false",
+      "statement": "Isaiah heard a voice crying in the wilderness to prepare the way of the Lord.",
+      "answer": true,
+      "explain": "God comes to his people."
+    },
+    {
+      "id": "pp-20-19-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Comfort ye my people",
+        "Prepare the way of the Lord",
+        "The grass withers",
+        "He feeds his flock like a shepherd"
+      ],
+      "explain": "Comfort leads to trust in God's care."
+    },
+    {
+      "id": "pp-20-19-e3",
+      "type": "fill_gap",
+      "text": "He shall feed his flock like a ___.",
+      "options": [
+        "king",
+        "shepherd",
+        "soldier"
+      ],
+      "answer": 1,
+      "explain": "God gathers the lambs with his arm."
+    },
+    {
+      "id": "pp-20-19-e4",
+      "type": "multiple_choice",
+      "prompt": "What stands for ever?",
+      "options": [
+        "The walls of Babylon",
+        "The grass of the field",
+        "The crown of kings",
+        "The word of our God"
+      ],
+      "answer": 3,
+      "explain": "Human glory fades, but God's word remains."
+    },
+    {
+      "id": "pp-20-19-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Comfort",
+          "right": "Comfort ye my people"
+        },
+        {
+          "left": "Voice",
+          "right": "Crying in the wilderness"
+        },
+        {
+          "left": "Grass",
+          "right": "Withers and fades"
+        },
+        {
+          "left": "Lambs",
+          "right": "Gathered and carried in his bosom"
+        }
+      ],
+      "explain": "The Lord is both strong and gentle."
+    }
+  ],
+  "reflection": "Who needs comfort from you this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

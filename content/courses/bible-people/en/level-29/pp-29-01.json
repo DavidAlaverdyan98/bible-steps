@@ -6,22 +6,22 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A visitor in Nazareth",
-  "passageLabel": "Gabriel speaks to Mary in the Gospel of Luke",
+  "title": "Let it be",
+  "passageLabel": "The Gospel of Luke, the first chapter",
   "passageRef": {
     "book": "LUK",
     "chapter": 1,
     "verses": "26-38"
   },
   "estMinutes": 4,
-  "summary": "Mary is a young woman in a small town, and she is engaged to Joseph. An angel greets her with words that trouble her, and she wonders what they mean. He tells her that she will have a son whose kingdom will never end.",
+  "summary": "The angel Gabriel came to Mary in Nazareth and said she would bear a son named Jesus. Troubled at first, she asked how, and then answered, be it unto me according to thy word.",
   "exercises": [
     {
       "id": "pp-29-01-e1",
       "type": "true_false",
-      "statement": "Mary was troubled by the greeting and thought about it.",
-      "answer": true,
-      "explain": "She did not answer quickly but listened carefully."
+      "statement": "Mary refused to believe and rejected God's word.",
+      "answer": false,
+      "explain": "Mary accepted God's word with trust. She did not fully know what it would cost."
     },
     {
       "id": "pp-29-01-e2",
@@ -29,23 +29,23 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Nazareth",
-          "right": "A small town in Galilee"
-        },
-        {
           "left": "Gabriel",
-          "right": "Brings God's message"
+          "right": "Sent from God"
         },
         {
-          "left": "The throne of David",
-          "right": "Promised to her son"
+          "left": "Nazareth",
+          "right": "Where Mary lived"
         },
         {
-          "left": "Mary's yes",
-          "right": "The answer of trust"
+          "left": "Joseph",
+          "right": "Her espoused husband"
+        },
+        {
+          "left": "Highest",
+          "right": "Her son would be called his Son"
         }
       ],
-      "explain": "God did not begin in a palace but with a young woman in a village."
+      "explain": "A quiet girl received a great calling."
     },
     {
       "id": "pp-29-01-e3",
@@ -54,38 +54,38 @@
       "items": [
         "The angel greets Mary",
         "She is troubled",
-        "She asks how it can happen",
-        "She says yes to God"
+        "He promises a son",
+        "She says be it unto me"
       ],
-      "explain": "Mary did not see the whole way, but she knew who was leading her."
+      "explain": "Faith grew from hearing God's word."
     },
     {
       "id": "pp-29-01-e4",
       "type": "fill_gap",
-      "text": "I am the ___ of the Lord, said Mary, let it be as you have said.",
+      "text": "Behold the handmaid of the Lord; be it unto me according to thy ___.",
       "options": [
-        "teacher",
-        "servant",
-        "sister"
+        "time",
+        "word",
+        "wish"
       ],
       "answer": 1,
-      "explain": "With this yes she put her whole life in God's hands."
+      "explain": "Her answer is simple trust."
     },
     {
       "id": "pp-29-01-e5",
       "type": "multiple_choice",
-      "prompt": "What news about her relative did the angel give Mary?",
+      "prompt": "What did the angel tell Mary to name her son?",
       "options": [
-        "Elizabeth has moved away",
-        "Elizabeth is ill",
-        "Elizabeth is angry",
-        "Elizabeth is expecting a child in her old age"
+        "Joseph",
+        "John",
+        "Emmanuel only",
+        "Jesus"
       ],
       "answer": 3,
-      "explain": "It was a sign to strengthen Mary's trust."
+      "explain": "He shall be called the Son of the Highest."
     }
   ],
-  "reflection": "To what is God asking you to say yes, although you do not see the whole way?",
+  "reflection": "What is God asking you to say yes to?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

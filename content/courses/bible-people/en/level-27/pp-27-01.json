@@ -6,46 +6,46 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A day of terrible news",
-  "passageLabel": "Job loses everything in the book of Job",
+  "title": "Blameless",
+  "passageLabel": "The Book of Job, the first chapter",
   "passageRef": {
     "book": "JOB",
     "chapter": 1,
-    "verses": "1-22"
+    "verses": "1-5"
   },
   "estMinutes": 4,
-  "summary": "Job is honest, honours God and is the richest man in the East. In heaven the accuser claims that Job is good only because life is good to him. In one single day messenger after messenger comes, and Job loses his animals, his servants and all his children.",
+  "summary": "In the land of Uz lived Job, a man who was upright, feared God and turned from evil. He had a large family and great wealth, and he rose early to pray for his children.",
   "exercises": [
     {
       "id": "pp-27-01-e1",
       "type": "true_false",
-      "statement": "Job blamed God and cursed him on that day.",
-      "answer": false,
-      "explain": "In all this Job did not sin, says the Bible."
+      "statement": "Job was perfect and upright, and feared God.",
+      "answer": true,
+      "explain": "The book begins with his character."
     },
     {
       "id": "pp-27-01-e2",
       "type": "fill_gap",
-      "text": "Naked I came from my mother's womb, and naked I will ___.",
+      "text": "And that man was perfect and upright, and one that feared God, and eschewed ___.",
       "options": [
-        "work",
-        "sleep",
-        "return"
+        "crowds",
+        "food",
+        "evil"
       ],
       "answer": 2,
-      "explain": "Job knew that all he owned had only been lent to him."
+      "explain": "This is Job's description."
     },
     {
       "id": "pp-27-01-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Job lives in happiness",
-        "The accuser speaks in heaven",
-        "The messengers arrive",
-        "Job falls down and worships"
+        "Job is described as upright",
+        "His children are named and feast",
+        "He sanctifies them",
+        "He offers burnt offerings"
       ],
-      "explain": "Job never heard the conversation in heaven, and we often do not know the reasons either."
+      "explain": "Faith was part of his daily life."
     },
     {
       "id": "pp-27-01-e4",
@@ -54,38 +54,38 @@
       "pairs": [
         {
           "left": "Uz",
-          "right": "The land where Job lives"
+          "right": "Where Job lived"
         },
         {
-          "left": "The messengers",
-          "right": "Arrive one after another"
+          "left": "Sons",
+          "right": "Seven"
         },
         {
-          "left": "The strong wind",
-          "right": "Destroys the house"
+          "left": "Daughters",
+          "right": "Three"
         },
         {
-          "left": "The torn robe",
-          "right": "Shows Job's grief"
+          "left": "Greatest",
+          "right": "Of all the men of the east"
         }
       ],
-      "explain": "Faith does not mean having no tears, for Job wept and worshipped."
+      "explain": "He had much, yet kept his heart with God."
     },
     {
       "id": "pp-27-01-e5",
       "type": "multiple_choice",
-      "prompt": "What did Job regularly do for his children?",
+      "prompt": "What did Job do after his children's feast days?",
       "options": [
-        "He sent them abroad",
-        "He punished them",
-        "He counted their money",
-        "He prayed and offered sacrifices for them"
+        "Sold his cattle",
+        "Held a contest",
+        "Left the country",
+        "Offered sacrifices for them"
       ],
       "answer": 3,
-      "explain": "He thought about their hearts and not only about their success."
+      "explain": "He cared for their hearts."
     }
   ],
-  "reflection": "What would remain of your faith if you lost what you love?",
+  "reflection": "Whom do you pray for regularly?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

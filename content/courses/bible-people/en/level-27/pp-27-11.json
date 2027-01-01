@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Will a man live again",
+  "passageLabel": "The Book of Job, the fourteenth chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 14,
+    "verses": "7-15"
+  },
+  "estMinutes": 4,
+  "summary": "Job noted that a tree cut down can sprout again, but a man lies down and does not rise. Still he longed that God would call and he would answer.",
+  "exercises": [
+    {
+      "id": "pp-27-11-e1",
+      "type": "fill_gap",
+      "text": "For there is ___ of a tree, if it be cut down, that it will sprout again.",
+      "options": [
+        "hope",
+        "fear",
+        "proof"
+      ],
+      "answer": 0,
+      "explain": "He used nature to think about death."
+    },
+    {
+      "id": "pp-27-11-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Job say a cut tree may do?",
+      "options": [
+        "Speak",
+        "Walk away",
+        "Sprout again",
+        "Turn to stone"
+      ],
+      "answer": 2,
+      "explain": "Water can make it bud."
+    },
+    {
+      "id": "pp-27-11-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Tree",
+          "right": "Will sprout at the scent of water"
+        },
+        {
+          "left": "Man",
+          "right": "Wastes away and dies"
+        },
+        {
+          "left": "Grave",
+          "right": "Job wished to be hidden there"
+        },
+        {
+          "left": "Call",
+          "right": "Thou shalt call, and I will answer"
+        }
+      ],
+      "explain": "Even in grief, Job hoped God would remember him."
+    },
+    {
+      "id": "pp-27-11-e4",
+      "type": "true_false",
+      "statement": "Job asked whether a person who dies can live again.",
+      "answer": true,
+      "explain": "The question reaches toward hope."
+    },
+    {
+      "id": "pp-27-11-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job speaks of a cut tree",
+        "He speaks of man's death",
+        "He asks to be hidden",
+        "He expects God to call"
+      ],
+      "explain": "The longing for life after death is very old."
+    }
+  ],
+  "reflection": "What do you hope for beyond this life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

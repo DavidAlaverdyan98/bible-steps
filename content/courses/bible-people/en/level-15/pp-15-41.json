@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-41",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 41,
+  "version": 1,
+  "status": "draft",
+  "title": "The great fall",
+  "passageLabel": "The Second Book of Samuel, the eleventh chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 11,
+    "verses": "1-27"
+  },
+  "estMinutes": 4,
+  "summary": "At the time when kings go out to battle, David stayed in Jerusalem. He took Bathsheba, another man's wife, and then arranged for her husband Uriah to die in battle.",
+  "exercises": [
+    {
+      "id": "pp-15-41-e1",
+      "type": "true_false",
+      "statement": "David stayed at home while his army went out to war.",
+      "answer": true,
+      "explain": "The fall began when he was not where he should have been."
+    },
+    {
+      "id": "pp-15-41-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David sees Bathsheba from the roof",
+        "He takes her and she conceives",
+        "He calls Uriah home",
+        "He orders that Uriah be left to die"
+      ],
+      "explain": "The Bible does not hide the sins of its heroes."
+    },
+    {
+      "id": "pp-15-41-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Uriah refuse to do while the ark and the army were in tents?",
+      "options": [
+        "Eat the king's bread at all",
+        "Go to his own house to rest",
+        "Return to the battle",
+        "Carry a letter"
+      ],
+      "answer": 1,
+      "explain": "His faithfulness stood in contrast with David's sin."
+    },
+    {
+      "id": "pp-15-41-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bathsheba",
+          "right": "Wife of Uriah"
+        },
+        {
+          "left": "Uriah",
+          "right": "Carried the letter to Joab"
+        },
+        {
+          "left": "Joab",
+          "right": "Set Uriah where the fighting was fierce"
+        },
+        {
+          "left": "Jerusalem",
+          "right": "Where David stayed"
+        }
+      ],
+      "explain": "Hiding one sin led to worse ones."
+    },
+    {
+      "id": "pp-15-41-e5",
+      "type": "fill_gap",
+      "text": "But the thing that David had done displeased the ___.",
+      "options": [
+        "priests",
+        "Lord",
+        "army"
+      ],
+      "answer": 1,
+      "explain": "The story ends with God's view of it."
+    }
+  ],
+  "reflection": "Where do small compromises lead when left unchecked?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

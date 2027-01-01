@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "The bow in the cloud",
+  "passageLabel": "The Book of Genesis, the ninth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 9,
+    "verses": "8-17"
+  },
+  "estMinutes": 4,
+  "summary": "God made a covenant with Noah, his descendants and every living creature that a flood would never again destroy the earth. He set his bow in the cloud as the sign of this promise.",
+  "exercises": [
+    {
+      "id": "pp-2-09-e1",
+      "type": "true_false",
+      "statement": "God's promise after the flood was made only with Noah's own family.",
+      "answer": false,
+      "explain": "It was made with their descendants and with every living creature as well."
+    },
+    {
+      "id": "pp-2-09-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The covenant",
+          "right": "With all living creatures"
+        },
+        {
+          "left": "The bow",
+          "right": "The sign in the cloud"
+        },
+        {
+          "left": "The flood",
+          "right": "Would never again destroy the earth"
+        },
+        {
+          "left": "God",
+          "right": "Said he would remember his promise"
+        }
+      ],
+      "explain": "The rainbow turns the threat of rain into a reminder of mercy."
+    },
+    {
+      "id": "pp-2-09-e3",
+      "type": "multiple_choice",
+      "prompt": "What did God give as the sign of the covenant?",
+      "options": [
+        "A tree that never withers",
+        "A star above the mountain",
+        "His bow in the cloud",
+        "A stone beside the river"
+      ],
+      "answer": 2,
+      "explain": "Whenever the bow appears, it recalls the promise."
+    },
+    {
+      "id": "pp-2-09-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks to Noah and his sons",
+        "God promises that no flood will destroy the earth again",
+        "God sets his bow in the cloud",
+        "God says he will remember the covenant"
+      ],
+      "explain": "The promise is spoken first and then given a sign that can be seen."
+    },
+    {
+      "id": "pp-2-09-e5",
+      "type": "fill_gap",
+      "text": "I do set my bow in the ___, and it shall be for a token of a covenant.",
+      "options": [
+        "field",
+        "cloud",
+        "sea"
+      ],
+      "answer": 1,
+      "explain": "The sign appears where storm clouds gather, and it speaks of peace."
+    }
+  ],
+  "reflection": "What reminds you of God's promises when storm clouds gather?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

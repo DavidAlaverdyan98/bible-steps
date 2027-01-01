@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "Confession",
+  "passageLabel": "The Book of Daniel, the ninth chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 9,
+    "verses": "1-19"
+  },
+  "estMinutes": 4,
+  "summary": "Daniel understood from the word given to Jeremiah that the desolation would last seventy years. He fasted and confessed the sins of the whole people, trusting not their own righteousness but God's great mercy.",
+  "exercises": [
+    {
+      "id": "pp-23-16-e1",
+      "type": "fill_gap",
+      "text": "For we do not present our supplications before thee for our ___, but for thy great mercies.",
+      "options": [
+        "strength",
+        "wealth",
+        "righteousness"
+      ],
+      "answer": 2,
+      "explain": "The appeal is to God's mercy."
+    },
+    {
+      "id": "pp-23-16-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel reads the word of Jeremiah",
+        "He turns to God with fasting",
+        "He confesses the people's sins",
+        "He pleads for God's mercy"
+      ],
+      "explain": "Reading led to repentance, and repentance to hope."
+    },
+    {
+      "id": "pp-23-16-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Daniel read that moved him to pray?",
+      "options": [
+        "The word to Jeremiah about seventy years",
+        "The stars of heaven",
+        "A letter from a king",
+        "The laws of Babylon"
+      ],
+      "answer": 0,
+      "explain": "Scripture led him to prayer."
+    },
+    {
+      "id": "pp-23-16-e4",
+      "type": "true_false",
+      "statement": "Daniel blamed others and said that he himself had not sinned.",
+      "answer": false,
+      "explain": "Daniel included himself in the confession. He said we have sinned."
+    },
+    {
+      "id": "pp-23-16-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Books",
+          "right": "The number of the years"
+        },
+        {
+          "left": "Fasting",
+          "right": "With sackcloth and ashes"
+        },
+        {
+          "left": "Confession",
+          "right": "We have sinned"
+        },
+        {
+          "left": "Mercy",
+          "right": "God's great compassion"
+        }
+      ],
+      "explain": "Honest prayer holds both guilt and hope."
+    }
+  ],
+  "reflection": "What do you need to confess honestly, without excuses?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

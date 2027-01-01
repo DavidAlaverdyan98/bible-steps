@@ -6,40 +6,40 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "Why have you done this to us?",
-  "passageLabel": "Mary searches for Jesus in the Gospel of Luke",
+  "title": "Anna's thanks",
+  "passageLabel": "The Gospel of Luke, the second chapter",
   "passageRef": {
     "book": "LUK",
     "chapter": 2,
-    "verses": "41-52"
+    "verses": "36-40"
   },
   "estMinutes": 4,
-  "summary": "On the way home from the Passover feast Mary notices that her twelve-year-old son is not with the group. She and Joseph hurry back and search the whole city in fear. When they find him, he answers with words that they do not understand.",
+  "summary": "Anna, an aged widow and prophetess who served God with fasting and prayer, gave thanks and spoke of the child to those looking for redemption. Then the family returned to Nazareth.",
   "exercises": [
     {
       "id": "pp-29-07-e1",
       "type": "multiple_choice",
-      "prompt": "With what feeling had Mary and Joseph searched?",
+      "prompt": "Where did Anna spend her days?",
       "options": [
-        "Great joy",
-        "Pride",
-        "Great worry",
-        "Boredom"
+        "In Herod's palace",
+        "By the sea",
+        "In the temple",
+        "In Bethlehem fields"
       ],
       "answer": 2,
-      "explain": "Every parent can understand Mary here."
+      "explain": "She served God night and day."
     },
     {
       "id": "pp-29-07-e2",
       "type": "fill_gap",
-      "text": "Did you not know that I must be in my Father's ___? asked Jesus.",
+      "text": "And she coming in that instant gave thanks likewise unto the ___.",
       "options": [
-        "garden",
-        "boat",
-        "house"
+        "king",
+        "crowd",
+        "Lord"
       ],
       "answer": 2,
-      "explain": "These are the first words of Jesus that the Bible tells us."
+      "explain": "Her thanks overflowed into speech."
     },
     {
       "id": "pp-29-07-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The Passover",
-          "right": "Why they came to Jerusalem"
+          "left": "Anna",
+          "right": "A prophetess"
         },
         {
-          "left": "The relatives",
-          "right": "Where they looked first"
+          "left": "Aser",
+          "right": "Her tribe"
         },
         {
-          "left": "The teachers",
-          "right": "Were amazed at his answers"
+          "left": "Fasting",
+          "right": "With prayers night and day"
         },
         {
-          "left": "Mary's heart",
-          "right": "Kept all these things"
+          "left": "Nazareth",
+          "right": "Where they returned"
         }
       ],
-      "explain": "Mary had to learn that her son belonged first of all to his Father in heaven."
+      "explain": "God used the young and the old."
     },
     {
       "id": "pp-29-07-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The feast ends",
-        "They search among the travellers",
-        "They return to Jerusalem",
-        "They go home to Nazareth together"
+        "Anna sees the child",
+        "She gives thanks",
+        "She speaks of him to many",
+        "The family returns home"
       ],
-      "explain": "Not understanding everything did not stop Mary from loving."
+      "explain": "The child grew in wisdom and grace."
     },
     {
       "id": "pp-29-07-e5",
       "type": "true_false",
-      "statement": "They had travelled a whole day before they noticed that he was missing.",
-      "answer": true,
-      "explain": "Each of them thought that he was with relatives or friends."
+      "statement": "Anna told no one anything about the child.",
+      "answer": false,
+      "explain": "Anna gave thanks and spoke of the child. Even in old age she was a witness."
     }
   ],
-  "reflection": "What do you find hard to understand about God, and can you keep it in your heart for now?",
+  "reflection": "Who in your life shows faith that has lasted?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

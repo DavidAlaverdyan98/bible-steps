@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-61",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 61,
+  "version": 1,
+  "status": "draft",
+  "title": "What costs nothing",
+  "passageLabel": "The Second Book of Samuel, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 24,
+    "verses": "18-25"
+  },
+  "estMinutes": 4,
+  "summary": "Gad told David to build an altar on Araunah's threshingfloor. Araunah offered everything freely, but David insisted on paying for it.",
+  "exercises": [
+    {
+      "id": "pp-15-61-e1",
+      "type": "true_false",
+      "statement": "David gladly took the oxen as a free gift for his offering.",
+      "answer": false,
+      "explain": "David refused to offer burnt offerings that cost him nothing. Worship that costs nothing is not worthy of God."
+    },
+    {
+      "id": "pp-15-61-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Araunah offer to give David?",
+      "options": [
+        "A golden crown",
+        "A thousand horses",
+        "A new temple",
+        "Oxen and wood for the sacrifice"
+      ],
+      "answer": 3,
+      "explain": "His generosity was sincere."
+    },
+    {
+      "id": "pp-15-61-e3",
+      "type": "fill_gap",
+      "text": "Neither will I offer burnt offerings unto the Lord my God of that which doth cost me ___.",
+      "options": [
+        "much",
+        "nothing",
+        "little"
+      ],
+      "answer": 1,
+      "explain": "David would not give God a free gift from another."
+    },
+    {
+      "id": "pp-15-61-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gad tells David to go up",
+        "Araunah offers his oxen freely",
+        "David insists on paying",
+        "He offers and the plague is stayed"
+      ],
+      "explain": "Love gives something real."
+    },
+    {
+      "id": "pp-15-61-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gad",
+          "right": "Told David to raise an altar"
+        },
+        {
+          "left": "Araunah",
+          "right": "Owner of the threshingfloor"
+        },
+        {
+          "left": "Fifty shekels",
+          "right": "Price David paid for threshingfloor and oxen"
+        },
+        {
+          "left": "Plague",
+          "right": "Stayed from Israel"
+        }
+      ],
+      "explain": "Costly worship ended the plague."
+    }
+  ],
+  "reflection": "Does your giving to God cost you anything?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

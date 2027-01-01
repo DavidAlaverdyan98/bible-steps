@@ -6,40 +6,40 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Why do you look so sad?",
-  "passageLabel": "Nehemiah asks the king in the book of Nehemiah",
+  "title": "Asking the king",
+  "passageLabel": "The Book of Nehemiah, the second chapter",
   "passageRef": {
     "book": "NEH",
     "chapter": 2,
-    "verses": "1-20"
+    "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "One day the king notices that Nehemiah is sad, and Nehemiah is very frightened. Still he tells the truth and asks for permission to rebuild the city of his fathers. He has thought about everything: time, letters and wood for the gates.",
+  "summary": "The king saw that Nehemiah was sad and asked why. Nehemiah, afraid, prayed silently and asked to be sent to Judah to rebuild the city, and the king granted his request.",
   "exercises": [
     {
       "id": "pp-26-02-e1",
       "type": "multiple_choice",
-      "prompt": "What did Nehemiah request from the king besides time?",
+      "prompt": "What did Nehemiah ask the king for?",
       "options": [
-        "Letters for the governors and wood",
-        "A thousand singers",
-        "Gold for himself",
-        "A new name"
+        "To be sent to Judah to build the city",
+        "To be given a palace",
+        "To be made king",
+        "To be released from all work"
       ],
       "answer": 0,
-      "explain": "He had prayed, and he had also planned well."
+      "explain": "He also asked for letters and timber."
     },
     {
       "id": "pp-26-02-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The king asks a question",
-        "Nehemiah receives letters",
-        "He rides around the walls",
-        "The people decide to build"
+        "Nehemiah brings wine",
+        "The king notices his sadness",
+        "Nehemiah prays and asks",
+        "The king grants his request"
       ],
-      "explain": "Prayer and planning went hand in hand."
+      "explain": "God opens doors that look closed."
     },
     {
       "id": "pp-26-02-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The king",
-          "right": "Asks why he is sad"
+          "left": "Cupbearer",
+          "right": "Gave the king wine"
         },
         {
-          "left": "The queen",
-          "right": "Sits beside the king"
+          "left": "Sorrow",
+          "right": "The king noticed it"
         },
         {
-          "left": "Sanballat",
-          "right": "Is annoyed that someone is coming to help"
+          "left": "Letters",
+          "right": "For safe passage"
         },
         {
-          "left": "The people",
-          "right": "Take courage for the good work"
+          "left": "Good hand",
+          "right": "Of his God upon him"
         }
       ],
-      "explain": "The good hand of God was upon me, Nehemiah says about his success."
+      "explain": "Preparation and prayer work together."
     },
     {
       "id": "pp-26-02-e4",
       "type": "true_false",
-      "statement": "Nehemiah told everybody about his plan on the first day in Jerusalem.",
-      "answer": false,
-      "explain": "First he was silent and looked at the damage for himself."
+      "statement": "Nehemiah prayed before he answered the king.",
+      "answer": true,
+      "explain": "A short prayer came in the middle of a talk."
     },
     {
       "id": "pp-26-02-e5",
       "type": "fill_gap",
-      "text": "Come, let us rebuild the ___ of Jerusalem!",
+      "text": "So I prayed to the God of ___.",
       "options": [
-        "wall",
-        "harbour",
-        "bridge"
+        "heaven",
+        "gold",
+        "Persia"
       ],
       "answer": 0,
-      "explain": "And the people answered: let us begin!"
+      "explain": "Then he spoke to the king."
     }
   ],
-  "reflection": "Which honest question or request have you been putting off?",
+  "reflection": "When did you need to pray in the middle of a difficult conversation?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

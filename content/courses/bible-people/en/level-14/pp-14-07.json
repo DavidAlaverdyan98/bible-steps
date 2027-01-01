@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Anger at the table",
+  "passageLabel": "The First Book of Samuel, the twentieth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 20,
+    "verses": "24-34"
+  },
+  "estMinutes": 4,
+  "summary": "At the new moon feast David's place was empty, and Saul was furious with Jonathan. Saul threw a javelin at him, and Jonathan left the table grieved.",
+  "exercises": [
+    {
+      "id": "pp-14-07-e1",
+      "type": "true_false",
+      "statement": "Saul cast a javelin at his own son.",
+      "answer": true,
+      "explain": "Jealousy turned him against those closest to him."
+    },
+    {
+      "id": "pp-14-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David's seat is empty",
+        "Saul asks where he is",
+        "Jonathan defends him",
+        "Saul throws a javelin at his son"
+      ],
+      "explain": "Standing for truth can bring conflict at home."
+    },
+    {
+      "id": "pp-14-07-e3",
+      "type": "fill_gap",
+      "text": "So Jonathan arose from the table in fierce ___, and did eat no meat.",
+      "options": [
+        "silence",
+        "joy",
+        "anger"
+      ],
+      "answer": 2,
+      "explain": "He was angry and grieved at injustice."
+    },
+    {
+      "id": "pp-14-07-e4",
+      "type": "multiple_choice",
+      "prompt": "Why was Jonathan grieved as he left the table?",
+      "options": [
+        "For David, because his father had done him shame",
+        "Because the food was poor",
+        "Because Samuel had died",
+        "Because he had lost a battle"
+      ],
+      "answer": 0,
+      "explain": "His heart was with his friend."
+    },
+    {
+      "id": "pp-14-07-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Empty place",
+          "right": "David's seat at the feast"
+        },
+        {
+          "left": "Abner",
+          "right": "Sat by Saul's side"
+        },
+        {
+          "left": "Jonathan",
+          "right": "Asked why David should be slain"
+        },
+        {
+          "left": "Javelin",
+          "right": "Saul threw it at Jonathan"
+        }
+      ],
+      "explain": "Loyalty to a friend had a price."
+    }
+  ],
+  "reflection": "When has loyalty to what is right caused tension in your family?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

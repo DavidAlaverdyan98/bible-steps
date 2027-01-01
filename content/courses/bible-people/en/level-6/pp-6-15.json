@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Judah offers himself",
+  "passageLabel": "The Book of Genesis, the forty-fourth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 44,
+    "verses": "18-34"
+  },
+  "estMinutes": 4,
+  "summary": "Judah told how much their father loved the boy and how his life was bound up with him. Then he asked to stay as a slave in Benjamin's place so that the lad could go home.",
+  "exercises": [
+    {
+      "id": "pp-6-15-e1",
+      "type": "fill_gap",
+      "text": "Now therefore, I pray thee, let thy servant abide instead of the ___.",
+      "options": [
+        "lad",
+        "king",
+        "steward"
+      ],
+      "answer": 0,
+      "explain": "This plea shows how deeply Judah had changed."
+    },
+    {
+      "id": "pp-6-15-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Judah",
+          "right": "Had become surety for the boy"
+        },
+        {
+          "left": "The father",
+          "right": "His life was bound up in the lad's life"
+        },
+        {
+          "left": "Benjamin",
+          "right": "The child of his old age"
+        },
+        {
+          "left": "Joseph",
+          "right": "Listened to the whole speech"
+        }
+      ],
+      "explain": "A willing substitute is one of the great pictures in Scripture."
+    },
+    {
+      "id": "pp-6-15-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Judah fear would happen if Benjamin did not return?",
+      "options": [
+        "Pharaoh would send an army",
+        "The famine would grow worse",
+        "Their father would die of sorrow",
+        "The brothers would lose their land"
+      ],
+      "answer": 2,
+      "explain": "He could not bear to see the evil that would come upon his father."
+    },
+    {
+      "id": "pp-6-15-e4",
+      "type": "true_false",
+      "statement": "Judah asked to remain a slave instead of Benjamin.",
+      "answer": true,
+      "explain": "The man who had proposed selling Joseph now offered himself for his brother."
+    },
+    {
+      "id": "pp-6-15-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Judah draws near to speak",
+        "He tells of their father's love",
+        "He speaks of the promise he made",
+        "He offers himself in the boy's place"
+      ],
+      "explain": "His words broke through Joseph's last restraint."
+    }
+  ],
+  "reflection": "For whom would you be willing to take the harder place?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

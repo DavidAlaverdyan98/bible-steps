@@ -1,3 +1,5 @@
+import { LANGUAGES, type Lang } from '@/domain/languages.ts';
+
 import type { Course, Exercise, Lesson } from './schema';
 
 export type FieldText = { field: string; value: string };
@@ -27,20 +29,14 @@ function exerciseTexts(e: Exercise, at: string): FieldText[] {
 /** Every user-visible string of a course or lesson (never ids, passageRef or meta). */
 export const userTexts = {
   course(course: Course): FieldText[] {
+    const each = (field: string, text: Record<Lang, string>) =>
+      LANGUAGES.map((lang) => ({ field: `${field}.${lang}`, value: text[lang] }));
     return [
-      { field: 'title.hy', value: course.title.hy },
-      { field: 'title.en', value: course.title.en },
-      { field: 'description.hy', value: course.description.hy },
-      { field: 'description.en', value: course.description.en },
+      ...each('title', course.title),
+      ...each('description', course.description),
       ...course.levels.flatMap((l, i) => [
-        { field: `levels.${i}.title.hy`, value: l.title.hy },
-        { field: `levels.${i}.title.en`, value: l.title.en },
-        ...(l.about
-          ? [
-              { field: `levels.${i}.about.hy`, value: l.about.hy },
-              { field: `levels.${i}.about.en`, value: l.about.en },
-            ]
-          : []),
+        ...each(`levels.${i}.title`, l.title),
+        ...(l.about ? each(`levels.${i}.about`, l.about) : []),
       ]),
     ];
   },

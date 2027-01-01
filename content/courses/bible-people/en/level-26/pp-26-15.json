@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "A promise signed",
+  "passageLabel": "The Book of Nehemiah, the tenth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 10,
+    "verses": "28-39"
+  },
+  "estMinutes": 4,
+  "summary": "The people entered into an oath to walk in God's law. They promised to keep the sabbath and to care for the house of God, saying they would not forsake it.",
+  "exercises": [
+    {
+      "id": "pp-26-15-e1",
+      "type": "true_false",
+      "statement": "The people refused to make any promise about God's law.",
+      "answer": false,
+      "explain": "The people promised together to keep God's law. Commitment followed confession."
+    },
+    {
+      "id": "pp-26-15-e2",
+      "type": "multiple_choice",
+      "prompt": "What did the people promise not to forsake?",
+      "options": [
+        "The house of their God",
+        "The king's palace",
+        "The river",
+        "Their old city"
+      ],
+      "answer": 0,
+      "explain": "They gave offerings for its service."
+    },
+    {
+      "id": "pp-26-15-e3",
+      "type": "fill_gap",
+      "text": "They entered into a curse, and into an ___, to walk in God's law.",
+      "options": [
+        "oath",
+        "journey",
+        "argument"
+      ],
+      "answer": 0,
+      "explain": "They bound themselves seriously."
+    },
+    {
+      "id": "pp-26-15-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They confess their sins",
+        "They make a sure covenant",
+        "They promise to keep the sabbath",
+        "They promise to support God's house"
+      ],
+      "explain": "Words became commitments."
+    },
+    {
+      "id": "pp-26-15-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Priests and Levites",
+          "right": "Signed among them"
+        },
+        {
+          "left": "Sabbath",
+          "right": "Not to buy on that day"
+        },
+        {
+          "left": "Seventh year",
+          "right": "Leave it and its debts"
+        },
+        {
+          "left": "House of God",
+          "right": "Not to be forsaken"
+        }
+      ],
+      "explain": "Faith shows in concrete promises."
+    }
+  ],
+  "reflection": "What promise to God could you put into practice?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-72",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 72,
+  "version": 1,
+  "status": "draft",
+  "title": "Jesus speaks of David",
+  "passageLabel": "The Gospel of Matthew, the twelfth chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 12,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "The Pharisees objected when hungry disciples plucked ears of corn on the sabbath. Jesus reminded them that David and his men ate the shewbread, and said that he is Lord of the sabbath.",
+  "exercises": [
+    {
+      "id": "pp-15-72-e1",
+      "type": "true_false",
+      "statement": "The Pharisees praised David's deed, and Jesus said it had never happened.",
+      "answer": false,
+      "explain": "Jesus used David's eating of the shewbread to answer the Pharisees. He read David's story with mercy."
+    },
+    {
+      "id": "pp-15-72-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pharisees",
+          "right": "Said the disciples were doing what was not lawful"
+        },
+        {
+          "left": "Shewbread",
+          "right": "Bread David and his men ate"
+        },
+        {
+          "left": "Temple",
+          "right": "Jesus said one greater than it was here"
+        },
+        {
+          "left": "Son of man",
+          "right": "Lord even of the sabbath"
+        }
+      ],
+      "explain": "David's story points beyond itself."
+    },
+    {
+      "id": "pp-15-72-e3",
+      "type": "multiple_choice",
+      "prompt": "What were the disciples doing that the Pharisees objected to?",
+      "options": [
+        "Building a booth",
+        "Fishing on the lake",
+        "Plucking ears of corn and eating",
+        "Buying bread in the market"
+      ],
+      "answer": 2,
+      "explain": "Hunger led them to eat in the fields."
+    },
+    {
+      "id": "pp-15-72-e4",
+      "type": "fill_gap",
+      "text": "I will have ___, and not sacrifice.",
+      "options": [
+        "mercy",
+        "silver",
+        "silence"
+      ],
+      "answer": 0,
+      "explain": "God's heart for people stands above bare rules."
+    },
+    {
+      "id": "pp-15-72-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The disciples pluck corn",
+        "The Pharisees accuse them",
+        "Jesus speaks of David",
+        "He says the Son of man is Lord of the sabbath"
+      ],
+      "explain": "Jesus is greater than David and the temple."
+    }
+  ],
+  "reflection": "Where might mercy need to come before a rule in your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

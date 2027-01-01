@@ -6,59 +6,59 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "The long-awaited child",
-  "passageLabel": "Isaac is born in Genesis",
+  "title": "The child of laughter",
+  "passageLabel": "The Book of Genesis, the twenty-first chapter",
   "passageRef": {
     "book": "GEN",
     "chapter": 21,
     "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "The Lord does for Sarah what he said he would do. A child is born to parents who are far too old, and they call him Isaac. When he is weaned, his father gives a great feast.",
+  "summary": "Isaac was born to parents who were very old, just as God had promised. Abraham circumcised him on the eighth day and made a great feast when the child was weaned.",
   "exercises": [
     {
       "id": "pp-4-01-e1",
       "type": "true_false",
-      "statement": "Isaac was born at the very time God had named.",
-      "answer": true,
-      "explain": "The story says twice that God did as he had spoken."
+      "statement": "Sarah said that everyone who heard of the birth would be angry with her.",
+      "answer": false,
+      "explain": "Sarah said that all who heard of the birth would laugh with her. Her private laughter had become a joy to share with others."
     },
     {
       "id": "pp-4-01-e2",
       "type": "fill_gap",
-      "text": "Who would have told Abraham that Sarah would nurse ___?",
+      "text": "Abraham circumcised his son Isaac being ___ days old, as God had commanded him.",
       "options": [
-        "strangers",
-        "lambs",
-        "children"
+        "twelve",
+        "forty",
+        "eight"
       ],
       "answer": 2,
-      "explain": "Sarah is amazed at her own happiness."
+      "explain": "This was the sign of the covenant that God had given."
     },
     {
       "id": "pp-4-01-e3",
       "type": "multiple_choice",
-      "prompt": "When was Isaac circumcised?",
+      "prompt": "When did Abraham make a great feast?",
       "options": [
-        "On the day he was weaned",
-        "When he was thirteen",
-        "On the eighth day",
-        "After his wedding"
+        "On the day Isaac was married",
+        "On the day Isaac dug a well",
+        "On the day Isaac was weaned",
+        "On the day Ishmael was born"
       ],
       "answer": 2,
-      "explain": "In this way he was marked as a child of the covenant."
+      "explain": "The family celebrated as the child of promise grew."
     },
     {
       "id": "pp-4-01-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The Lord visits Sarah",
+        "God keeps his word to Sarah",
         "Isaac is born",
-        "He is circumcised",
-        "The family holds a feast"
+        "He is circumcised on the eighth day",
+        "A great feast is made when he is weaned"
       ],
-      "explain": "Isaac did nothing to earn the promise; he was born into it."
+      "explain": "The story follows the first steps of a long-awaited child."
     },
     {
       "id": "pp-4-01-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Sarah",
-          "right": "Speaks about joy"
-        },
-        {
-          "left": "Abraham",
-          "right": "Gives the child his name"
-        },
-        {
           "left": "Isaac",
           "right": "The son of the promise"
         },
         {
-          "left": "The feast",
-          "right": "Marks the day he was weaned"
+          "left": "Sarah",
+          "right": "His mother"
+        },
+        {
+          "left": "The eighth day",
+          "right": "The sign of the covenant was given"
+        },
+        {
+          "left": "The great feast",
+          "right": "Held when he was weaned"
         }
       ],
-      "explain": "From his first day Isaac is living proof that God keeps his word."
+      "explain": "From his first days Isaac belonged to God's covenant."
     }
   ],
-  "reflection": "Which gift in your life came late but at the right time?",
+  "reflection": "What events in your family are worth celebrating as gifts from God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

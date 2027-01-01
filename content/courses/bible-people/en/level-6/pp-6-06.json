@@ -6,46 +6,46 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "They did not know him",
-  "passageLabel": "Joseph's brothers come for grain in Genesis",
+  "title": "Two troubled prisoners",
+  "passageLabel": "The Book of Genesis, the fortieth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 42,
-    "verses": "1-24"
+    "chapter": 40,
+    "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "Hunger brings the brothers to Egypt, and they bow to the ground before the governor without knowing who he is. Joseph remembers his dreams, speaks harshly to them and tests them. When they talk about their old guilt, he turns away and weeps.",
+  "summary": "Pharaoh's butler and baker were put in the prison where Joseph served them. One morning he saw that they were sad, and when he learned that they had dreamed, he said that interpretations belong to God.",
   "exercises": [
     {
       "id": "pp-6-06-e1",
       "type": "true_false",
-      "statement": "The brothers felt no guilt about Joseph after so many years.",
+      "statement": "Joseph paid no attention to the two sad men in the prison.",
       "answer": false,
-      "explain": "They said that this trouble came because they had not listened to his cry."
+      "explain": "Joseph noticed that the two men looked sad and asked them why. Even in prison he paid attention to the trouble of others."
     },
     {
       "id": "pp-6-06-e2",
       "type": "fill_gap",
-      "text": "Joseph spoke to them through an ___, so they did not know that he understood.",
+      "text": "Joseph saw that they were ___, and asked, wherefore look ye so?",
       "options": [
-        "angel",
-        "officer",
-        "interpreter"
+        "angry",
+        "asleep",
+        "sad"
       ],
       "answer": 2,
-      "explain": "He heard every word of their regret."
+      "explain": "His question was a small act of kindness in a hard place."
     },
     {
       "id": "pp-6-06-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jacob sends ten sons for grain",
-        "They bow before the governor",
-        "He accuses them of spying",
-        "He keeps one of them"
+        "The two officers are put in prison",
+        "Joseph is charged with serving them",
+        "Each of them dreams in one night",
+        "Joseph sees their sadness and asks why"
       ],
-      "explain": "Forgiveness was already growing in Joseph, but trust needed time."
+      "explain": "Caring for others opened the next door in his life."
     },
     {
       "id": "pp-6-06-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The bowed brothers",
-          "right": "Joseph's dream comes true"
+          "left": "The chief butler",
+          "right": "Served the king's cup"
         },
         {
-          "left": "The harsh words",
-          "right": "A test"
+          "left": "The chief baker",
+          "right": "Prepared the king's bread"
         },
         {
-          "left": "The hidden tears",
-          "right": "Joseph still loves them"
+          "left": "Joseph",
+          "right": "Cared for the two prisoners"
         },
         {
-          "left": "The brothers' fear",
-          "right": "Old guilt wakes up"
+          "left": "God",
+          "right": "The one who interprets"
         }
       ],
-      "explain": "Joseph wanted to know whether their hearts had changed."
+      "explain": "A prison became the place where God would use Joseph."
     },
     {
       "id": "pp-6-06-e5",
       "type": "multiple_choice",
-      "prompt": "Which brother did Joseph keep in Egypt?",
+      "prompt": "What did Joseph say about the meaning of dreams?",
       "options": [
-        "Reuben",
-        "Judah",
-        "Levi",
-        "Simeon"
+        "Dreams are only idle pictures",
+        "The magicians know them best",
+        "Pharaoh alone can tell them",
+        "Interpretations belong to God"
       ],
       "answer": 3,
-      "explain": "He was to stay until they came back with the youngest."
+      "explain": "He gave the credit to God before hearing a word."
     }
   ],
-  "reflection": "What old guilt or old hurt still speaks up in you?",
+  "reflection": "Who around you looks troubled, and how could you ask about it?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

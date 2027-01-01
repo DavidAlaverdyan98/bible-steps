@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Is there no God in Israel",
+  "passageLabel": "The Second Book of the Kings, the first chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 1,
+    "verses": "2-17"
+  },
+  "estMinutes": 4,
+  "summary": "Ahaziah fell and sent to ask Baal-zebub whether he would recover. Elijah met the messengers, and after two captains and their men were consumed by fire, the third humbly pleaded for his life.",
+  "exercises": [
+    {
+      "id": "pp-17-13-e1",
+      "type": "true_false",
+      "statement": "Ahaziah sent to ask the god of Ekron about his sickness.",
+      "answer": true,
+      "explain": "He turned away from the Lord."
+    },
+    {
+      "id": "pp-17-13-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ahaziah falls and is sick",
+        "Elijah meets the messengers",
+        "The captains come to Elijah",
+        "The king dies as the Lord had spoken"
+      ],
+      "explain": "The word of the Lord stood."
+    },
+    {
+      "id": "pp-17-13-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ahaziah",
+          "right": "King who fell through a lattice"
+        },
+        {
+          "left": "Baal-zebub",
+          "right": "God of Ekron"
+        },
+        {
+          "left": "Hairy man with a leather girdle",
+          "right": "How messengers described Elijah"
+        },
+        {
+          "left": "Third captain",
+          "right": "Fell on his knees"
+        }
+      ],
+      "explain": "God is not to be treated as one option among many."
+    },
+    {
+      "id": "pp-17-13-e4",
+      "type": "multiple_choice",
+      "prompt": "How did the third captain approach Elijah?",
+      "options": [
+        "He brought an army",
+        "He gave a loud command",
+        "He offered silver",
+        "He fell on his knees and begged for his life"
+      ],
+      "answer": 3,
+      "explain": "Humility spared him."
+    },
+    {
+      "id": "pp-17-13-e5",
+      "type": "fill_gap",
+      "text": "Is it not because there is not a God in ___, that ye go to enquire of Baal-zebub?",
+      "options": [
+        "Ekron",
+        "Israel",
+        "Moab"
+      ],
+      "answer": 1,
+      "explain": "The Lord was the true God to ask."
+    }
+  ],
+  "reflection": "Whom do you turn to first when you are worried?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

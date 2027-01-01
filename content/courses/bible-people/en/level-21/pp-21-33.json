@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-33",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 33,
+  "version": 1,
+  "status": "draft",
+  "title": "A promise to Ebedmelech",
+  "passageLabel": "The Book of Jeremiah, the thirty-ninth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 39,
+    "verses": "15-18"
+  },
+  "estMinutes": 4,
+  "summary": "While still in the prison court, Jeremiah received a word for Ebedmelech. God promised to deliver him when the city fell, because he had put his trust in the Lord.",
+  "exercises": [
+    {
+      "id": "pp-21-33-e1",
+      "type": "true_false",
+      "statement": "God said Ebedmelech would be handed over to the men he feared.",
+      "answer": false,
+      "explain": "God promised to deliver Ebedmelech. The one who helped the prophet was not forgotten."
+    },
+    {
+      "id": "pp-21-33-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ebedmelech",
+          "right": "An Ethiopian in the king's house"
+        },
+        {
+          "left": "Court of the prison",
+          "right": "Where Jeremiah was"
+        },
+        {
+          "left": "Life",
+          "right": "Given to him as a prey"
+        },
+        {
+          "left": "Fear",
+          "right": "God knew whom he feared"
+        }
+      ],
+      "explain": "God remembers courage and trust."
+    },
+    {
+      "id": "pp-21-33-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jeremiah is in the prison court",
+        "God speaks of the city's fall",
+        "He promises to deliver Ebedmelech",
+        "Because he trusted"
+      ],
+      "explain": "A short word of comfort came amid judgment."
+    },
+    {
+      "id": "pp-21-33-e4",
+      "type": "fill_gap",
+      "text": "For I will surely deliver thee, and thou shalt not fall by the ___.",
+      "options": [
+        "river",
+        "sword",
+        "tree"
+      ],
+      "answer": 1,
+      "explain": "The promise was for the day of trouble."
+    },
+    {
+      "id": "pp-21-33-e5",
+      "type": "multiple_choice",
+      "prompt": "Why did God say Ebedmelech would be saved?",
+      "options": [
+        "Because he was rich",
+        "Because he was a soldier",
+        "Because he had put his trust in the Lord",
+        "Because he gave money to the king"
+      ],
+      "answer": 2,
+      "explain": "Trust was what God saw."
+    }
+  ],
+  "reflection": "Who has helped you, and how can you bless them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

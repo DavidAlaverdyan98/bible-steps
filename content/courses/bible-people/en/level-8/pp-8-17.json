@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-17",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 17,
+  "version": 1,
+  "status": "draft",
+  "title": "Do not be afraid at Ai",
+  "passageLabel": "The Book of Joshua, the eighth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 8,
+    "verses": "1-8,18-19"
+  },
+  "estMinutes": 4,
+  "summary": "After the sin was dealt with, God told Joshua not to fear or be dismayed and to go up again to Ai. Joshua set an ambush, lifted his spear at God's word, and the city was taken.",
+  "exercises": [
+    {
+      "id": "pp-8-17-e1",
+      "type": "fill_gap",
+      "text": "Fear not, neither be thou ___.",
+      "options": [
+        "hungry",
+        "praised",
+        "dismayed"
+      ],
+      "answer": 2,
+      "explain": "Failure did not end God's calling for him."
+    },
+    {
+      "id": "pp-8-17-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Fear not",
+          "right": "God's word after defeat"
+        },
+        {
+          "left": "Ambush",
+          "right": "Men placed behind the city"
+        },
+        {
+          "left": "Spear",
+          "right": "Stretched toward Ai"
+        },
+        {
+          "left": "The city",
+          "right": "Taken by the hidden men"
+        }
+      ],
+      "explain": "God gave a wise plan along with his encouragement."
+    },
+    {
+      "id": "pp-8-17-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Joshua to go up again",
+        "Joshua hides men behind the city",
+        "He stretches out his spear",
+        "The men rise and take the city"
+      ],
+      "explain": "God can turn a defeat into a lesson and a victory."
+    },
+    {
+      "id": "pp-8-17-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Joshua stretch out toward Ai at God's command?",
+      "options": [
+        "The rod of Aaron",
+        "A golden trumpet",
+        "A white cloth",
+        "The spear that he had in his hand"
+      ],
+      "answer": 3,
+      "explain": "The signal told the hidden men to rise."
+    },
+    {
+      "id": "pp-8-17-e5",
+      "type": "true_false",
+      "statement": "God told Joshua not to fear or be dismayed after the failure.",
+      "answer": true,
+      "explain": "God gave him a fresh start."
+    }
+  ],
+  "reflection": "Where do you need to get up again after a failure?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

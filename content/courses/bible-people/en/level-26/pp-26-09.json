@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "I cannot come down",
+  "passageLabel": "The Book of Nehemiah, the sixth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 6,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "Sanballat and Geshem tried to draw Nehemiah away to harm him. He answered that he was doing a great work and could not come down, and he answered the same way again and again.",
+  "exercises": [
+    {
+      "id": "pp-26-09-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Nehemiah say about his work?",
+      "options": [
+        "I have finished everything",
+        "I am too tired",
+        "I am waiting for the king",
+        "I am doing a great work"
+      ],
+      "answer": 3,
+      "explain": "Focus protected him."
+    },
+    {
+      "id": "pp-26-09-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Enemies invite him to meet",
+        "He refuses",
+        "They repeat the invitation",
+        "He asks God to strengthen him"
+      ],
+      "explain": "Perseverance kept the work going."
+    },
+    {
+      "id": "pp-26-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sanballat",
+          "right": "Sent messages again and again"
+        },
+        {
+          "left": "Ono",
+          "right": "The plain for the meeting"
+        },
+        {
+          "left": "Great work",
+          "right": "Reason he could not come"
+        },
+        {
+          "left": "Prayer",
+          "right": "Strengthen my hands"
+        }
+      ],
+      "explain": "Not every invitation should be accepted."
+    },
+    {
+      "id": "pp-26-09-e4",
+      "type": "fill_gap",
+      "text": "Why should the work ___, whilst I leave it, and come down to you?",
+      "options": [
+        "shine",
+        "grow",
+        "cease"
+      ],
+      "answer": 2,
+      "explain": "His priority was clear."
+    },
+    {
+      "id": "pp-26-09-e5",
+      "type": "true_false",
+      "statement": "Nehemiah stopped the work at once and went to meet his enemies.",
+      "answer": false,
+      "explain": "Nehemiah refused to leave the work to meet his enemies. He saw through their plan."
+    }
+  ],
+  "reflection": "What invitations pull you away from what God gave you to do?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

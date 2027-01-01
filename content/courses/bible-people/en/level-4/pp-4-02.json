@@ -6,22 +6,22 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "The girl with the water jar",
-  "passageLabel": "Abraham's servant meets Rebekah in Genesis",
+  "title": "Isaac on the mountain",
+  "passageLabel": "The Book of Genesis, the twenty-second chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 24,
-    "verses": "1-28"
+    "chapter": 22,
+    "verses": "6-14"
   },
   "estMinutes": 4,
-  "summary": "Abraham sends his oldest servant to his homeland to find a wife for Isaac. By a well at evening the servant prays silently for God's help. Then Rebekah comes with her jar, gives him water, and runs again and again until all the camels have had enough.",
+  "summary": "Isaac carried the wood as he walked beside his father up the mountain, and he asked where the lamb was. He was bound on the altar, but the angel of the Lord stopped Abraham, and a ram took Isaac's place.",
   "exercises": [
     {
       "id": "pp-4-02-e1",
       "type": "true_false",
-      "statement": "Abraham wanted Isaac to move back to the old homeland.",
-      "answer": false,
-      "explain": "He told the servant twice not to take his son back there."
+      "statement": "Isaac noticed that they had fire and wood but no lamb.",
+      "answer": true,
+      "explain": "His question shows that he did not yet know what his father had been told."
     },
     {
       "id": "pp-4-02-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
+          "left": "Isaac",
+          "right": "Carried the wood"
+        },
+        {
           "left": "Abraham",
-          "right": "Sends the servant"
+          "right": "Took the fire and the knife"
         },
         {
-          "left": "The servant",
-          "right": "Prays by the well"
+          "left": "The angel",
+          "right": "Called out from heaven"
         },
         {
-          "left": "Rebekah",
-          "right": "Runs to help"
-        },
-        {
-          "left": "The gold bracelets",
-          "right": "A gift of thanks"
+          "left": "The ram",
+          "right": "Was offered in place of Isaac"
         }
       ],
-      "explain": "God answered a quiet prayer through one person's kindness."
+      "explain": "Many Christians see in this a picture that points to Christ."
     },
     {
       "id": "pp-4-02-e3",
       "type": "multiple_choice",
-      "prompt": "What did Rebekah's work for the camels show?",
+      "prompt": "What did Isaac carry up the mountain?",
       "options": [
-        "That she knew who the man was",
-        "That she was a servant",
-        "Her generous and willing heart",
-        "That she wanted payment"
+        "The stones for the altar",
+        "A basket of bread and fruit",
+        "The wood for the offering",
+        "A jar of oil for lamps"
       ],
       "answer": 2,
-      "explain": "Ten thirsty camels meant a great deal of water to carry."
+      "explain": "Abraham took the fire and the knife, and the son carried the wood."
     },
     {
       "id": "pp-4-02-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The servant makes a promise",
-        "He stops by the well",
-        "Rebekah draws water",
-        "He asks whose daughter she is"
+        "Father and son walk on together",
+        "Isaac asks about the lamb",
+        "Isaac is laid upon the altar",
+        "A ram is offered in his place"
       ],
-      "explain": "Rebekah did not know that her whole future was standing beside that well."
+      "explain": "Trust, obedience and rescue meet on the mountain."
     },
     {
       "id": "pp-4-02-e5",
       "type": "fill_gap",
-      "text": "The servant thanked God, who had ___ him to the house of his master's family.",
+      "text": "My father, behold the fire and the wood: but where is the ___ for a burnt offering?",
       "options": [
-        "led",
-        "followed",
-        "sold"
+        "lamb",
+        "knife",
+        "altar"
       ],
       "answer": 0,
-      "explain": "His first response to the good news was worship."
+      "explain": "Abraham answered that God himself would provide it."
     }
   ],
-  "reflection": "What small kindness could you do today without being asked twice?",
+  "reflection": "What does it mean to you that God gave a substitute?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

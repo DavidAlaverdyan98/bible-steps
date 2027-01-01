@@ -1,0 +1,93 @@
+{
+  "id": "pp-33-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 33,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "The price of the sign",
+  "passageLabel": "The Gospel of John, the eleventh chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 11,
+    "verses": "45-53"
+  },
+  "estMinutes": 4,
+  "summary": "Many believed after seeing the sign, but some told the Pharisees. Caiaphas said it was expedient that one man should die for the people, and from that day they took counsel to put Jesus to death.",
+  "exercises": [
+    {
+      "id": "pp-33-07-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the high priest say?",
+      "options": [
+        "All should go home",
+        "Jesus should be made king",
+        "Lazarus should be honoured",
+        "One man should die for the people"
+      ],
+      "answer": 3,
+      "explain": "He spoke more than he knew."
+    },
+    {
+      "id": "pp-33-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Many believe",
+        "Some go to the Pharisees",
+        "A council gathers",
+        "They take counsel to kill him"
+      ],
+      "explain": "Opposition grew after the miracle."
+    },
+    {
+      "id": "pp-33-07-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Council",
+          "right": "Gathered by priests and Pharisees"
+        },
+        {
+          "left": "Caiaphas",
+          "right": "High priest that year"
+        },
+        {
+          "left": "Romans",
+          "right": "Feared by the council"
+        },
+        {
+          "left": "Scattered",
+          "right": "Children of God to be gathered"
+        }
+      ],
+      "explain": "Human plans served a larger purpose."
+    },
+    {
+      "id": "pp-33-07-e4",
+      "type": "true_false",
+      "statement": "After Lazarus was raised all the leaders welcomed Jesus gladly.",
+      "answer": false,
+      "explain": "Raising Lazarus led leaders to plot Jesus' death. Giving life cost him his own."
+    },
+    {
+      "id": "pp-33-07-e5",
+      "type": "fill_gap",
+      "text": "Nor consider that it is expedient for us, that one man should die for the ___.",
+      "options": [
+        "temple",
+        "law",
+        "people"
+      ],
+      "answer": 2,
+      "explain": "John saw in this a prophecy."
+    }
+  ],
+  "reflection": "Do you stand by Jesus when it costs something?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

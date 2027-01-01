@@ -24,6 +24,7 @@ import { spacing } from '@/ui/tokens';
 import { AmountGrid, KindSwitch } from './AmountChoice';
 import { OffersStatus, ResultLine, SupportLinks, type Message } from './SupportParts';
 import { OnceNote, OtherStoreCard, PerksCard } from './SupportNotes';
+import { TestPaymentNote } from './TestPaymentNote';
 import type {
   PurchaseDone,
   PurchaseResult,
@@ -47,6 +48,8 @@ export type SupportScreenProps = {
   termsUrl: string | undefined;
   privacyUrl: string | undefined;
   onBack: () => void;
+  /** D106: the test payment source is in use (preview and development builds): say so. */
+  testPayments?: boolean;
 };
 
 const CHANGE_NOTES = {
@@ -78,14 +81,20 @@ export function SupportScreen(props: SupportScreenProps) {
   const storeName = t(store === 'google' ? 'support.storeGoogle' : 'support.storeApple');
   const ready = offers.state === 'ready' ? offers : null;
   const list = ready ? (kind === 'monthly' ? ready.monthly : ready.once) : [];
-  const offer = list.find((o) => o.amount === amount[kind]) ?? null;
+  // D92: the chosen amount, else the usual one, else the first the store sells (a store may not
+  // sell every amount yet). Null only when it sells none of this kind.
+  const offer =
+    list.find((o) => o.amount === amount[kind]) ??
+    list.find((o) => o.amount === DEFAULT_AMOUNT[kind]) ??
+    list[0] ??
+    null;
   const action =
     kind === 'monthly'
       ? monthlyAction({
           status: info.status,
           plan: info.plan,
           phoneStore: store,
-          amount: amount.monthly,
+          amount: offer?.amount ?? amount.monthly,
         })
       : 'buy';
 
@@ -174,6 +183,7 @@ export function SupportScreen(props: SupportScreenProps) {
       <Text color="textMuted" align="center">
         {t('support.intro')}
       </Text>
+      {props.testPayments ? <TestPaymentNote /> : null}
       <KindSwitch
         kind={kind}
         onChange={(k) => {
@@ -191,10 +201,19 @@ export function SupportScreen(props: SupportScreenProps) {
                 otherPlan.store === 'google' ? 'support.deviceGoogle' : 'support.deviceApple',
               )}
             />
+          ) : list.length === 0 ? (
+            <OffersStatus
+              // D106: nothing at all came back is a store problem ("Try again"); one kind missing
+              // (e.g. gifts only) is what this store sells here.
+              state={
+                ready && ready.monthly.length + ready.once.length === 0 ? 'unavailable' : 'not_sold'
+              }
+              onReload={props.onReload}
+            />
           ) : (
             <AmountGrid
               offers={list}
-              selected={amount[kind]}
+              selected={offer?.amount ?? amount[kind]}
               current={kind === 'monthly' ? planHere : null}
               columns={kind === 'monthly' ? 4 : 3}
               onSelect={(a) => {
@@ -203,7 +222,11 @@ export function SupportScreen(props: SupportScreenProps) {
               }}
             />
           )}
-          {kind === 'monthly' ? <PerksCard /> : <OnceNote />}
+          {list.length === 0 && !otherPlan ? null : kind === 'monthly' ? (
+            <PerksCard />
+          ) : (
+            <OnceNote />
+          )}
         </>
       ) : (
         <OffersStatus state={offers.state} onReload={props.onReload} />

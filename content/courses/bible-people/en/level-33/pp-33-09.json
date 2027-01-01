@@ -1,0 +1,93 @@
+{
+  "id": "pp-33-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 33,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "A living witness",
+  "passageLabel": "The Gospel of John, the twelfth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 12,
+    "verses": "9-11"
+  },
+  "estMinutes": 4,
+  "summary": "Many came to see Jesus and also Lazarus, whom he had raised. The chief priests consulted to put Lazarus to death as well, because many believed on Jesus because of him.",
+  "exercises": [
+    {
+      "id": "pp-33-09-e1",
+      "type": "fill_gap",
+      "text": "Because that by reason of him many of the Jews went away, and ___ on Jesus.",
+      "options": [
+        "looked away",
+        "believed",
+        "laughed"
+      ],
+      "answer": 1,
+      "explain": "A changed life speaks loudly."
+    },
+    {
+      "id": "pp-33-09-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "People hear he is there",
+        "They come to see Jesus and Lazarus",
+        "The priests consult to kill Lazarus",
+        "Many believe on Jesus"
+      ],
+      "explain": "Opposition could not silence what God did."
+    },
+    {
+      "id": "pp-33-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Much people",
+          "right": "Came to see"
+        },
+        {
+          "left": "Lazarus",
+          "right": "Raised from the dead"
+        },
+        {
+          "left": "Chief priests",
+          "right": "Plotted against him"
+        },
+        {
+          "left": "Jesus",
+          "right": "The one many believed on"
+        }
+      ],
+      "explain": "This family's story drew many to faith."
+    },
+    {
+      "id": "pp-33-09-e4",
+      "type": "multiple_choice",
+      "prompt": "Why did the chief priests want Lazarus dead?",
+      "options": [
+        "Because he spoke against Rome",
+        "Because he had stolen gold",
+        "Because of him many believed on Jesus",
+        "Because he broke the sabbath"
+      ],
+      "answer": 2,
+      "explain": "His new life was hard to explain away."
+    },
+    {
+      "id": "pp-33-09-e5",
+      "type": "true_false",
+      "statement": "Lazarus' life was a witness to Jesus.",
+      "answer": true,
+      "explain": "People believed because of him."
+    }
+  ],
+  "reflection": "Can your life be a quiet witness to Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

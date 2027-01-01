@@ -17,7 +17,12 @@ import {
   type SupportSource,
 } from './supportSource';
 
-/** D92: test data only, until Step 4f. Chosen in the dev gallery; "not a supporter" by default. */
+/**
+ * D92: the test payment source, for development builds only (imported by `devSupport.ts` and the
+ * dev gallery's panel; Metro leaves both out of preview and production bundles). Chosen in the
+ * dev gallery; "not a supporter" by default. The marker lets check:release-bundle find it.
+ */
+export const TEST_SOURCE_MARKER = 'dev-test-payment-source';
 export const FAKE_SUPPORT_STATES = ['none', 'active', 'cancelled', 'ended'] as const;
 export type FakeSupportState = (typeof FAKE_SUPPORT_STATES)[number];
 /** What the fake store answers: prices, the next payment, "Restore purchases". */
@@ -179,6 +184,7 @@ export const fakeSupportSource: SupportSource = {
       useFakeSupport.setState({ offers: 'ready' });
   },
   buy: fakeBuy,
+  manage: () => Promise.resolve(true),
   restore: async () => {
     const s = useFakeSupport.getState();
     await wait(s.delayMs);

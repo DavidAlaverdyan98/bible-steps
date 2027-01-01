@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "Death on Gilboa",
+  "passageLabel": "The First Book of Samuel, the thirty-first chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 31,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "The Philistines fought Israel on Mount Gilboa, and Saul's sons were slain. Wounded and unwilling to be mocked, Saul fell upon his own sword.",
+  "exercises": [
+    {
+      "id": "pp-13-21-e1",
+      "type": "fill_gap",
+      "text": "So Saul died, and his three sons, and his armourbearer, and all his men, that same day ___.",
+      "options": [
+        "alone",
+        "asleep",
+        "together"
+      ],
+      "answer": 2,
+      "explain": "It was a dark day for Israel."
+    },
+    {
+      "id": "pp-13-21-e2",
+      "type": "multiple_choice",
+      "prompt": "Who refused to strike Saul when he asked?",
+      "options": [
+        "A Philistine archer",
+        "A passing priest",
+        "His youngest son",
+        "His armour bearer"
+      ],
+      "answer": 3,
+      "explain": "The young man was greatly afraid."
+    },
+    {
+      "id": "pp-13-21-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Philistines press upon Israel",
+        "Saul's sons are killed",
+        "The archers wound Saul",
+        "Saul takes his own sword and falls on it"
+      ],
+      "explain": "We should read this with sorrow, not with triumph."
+    },
+    {
+      "id": "pp-13-21-e4",
+      "type": "true_false",
+      "statement": "All of Saul's sons lived through the battle in which he died.",
+      "answer": false,
+      "explain": "Saul's sons, including Jonathan, died in the same battle. A whole house fell on one day."
+    },
+    {
+      "id": "pp-13-21-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gilboa",
+          "right": "The mountain of the battle"
+        },
+        {
+          "left": "Archers",
+          "right": "Hit Saul and wounded him"
+        },
+        {
+          "left": "Sword",
+          "right": "Saul fell upon it"
+        },
+        {
+          "left": "Three sons",
+          "right": "Jonathan, Abinadab and Malchishua"
+        }
+      ],
+      "explain": "The long struggle of Saul's reign ended in defeat."
+    }
+  ],
+  "reflection": "What warning and what compassion does Saul's end give you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

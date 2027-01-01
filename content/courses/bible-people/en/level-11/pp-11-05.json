@@ -6,27 +6,27 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Full arms again",
-  "passageLabel": "The end of the book of Ruth",
+  "title": "The kindness of Boaz",
+  "passageLabel": "The Book of Ruth, the second chapter",
   "passageRef": {
     "book": "RUT",
-    "chapter": 4,
-    "verses": "13-22"
+    "chapter": 2,
+    "verses": "8-16"
   },
   "estMinutes": 4,
-  "summary": "The Lord gives Ruth and Boaz a son. The women of Bethlehem come to Naomi and praise God, who has not left her without family. Naomi takes the child in her arms, and the last word of the book is a name that all Israel will know: David.",
+  "summary": "Boaz told Ruth to stay in his field, drink with his servants and eat with them. He had heard of all she did for Naomi and wished that the Lord, under whose wings she had come, would reward her.",
   "exercises": [
     {
       "id": "pp-11-05-e1",
       "type": "fill_gap",
-      "text": "Naomi laid the child on her ___ and cared for him.",
+      "text": "The Lord recompense thy work, and a full reward be given thee of the Lord God of Israel, under whose ___ thou art come to trust.",
       "options": [
-        "bed",
-        "lap",
-        "field"
+        "roof",
+        "wings",
+        "shadow only"
       ],
       "answer": 1,
-      "explain": "The hands that had been empty were full again."
+      "explain": "Boaz saw her faith and blessed her."
     },
     {
       "id": "pp-11-05-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The first chapter",
-          "right": "Three funerals"
+          "left": "Water",
+          "right": "Ruth could drink what the young men drew"
         },
         {
-          "left": "The last chapter",
-          "right": "A birth"
+          "left": "Handfuls",
+          "right": "Let fall on purpose for her"
         },
         {
-          "left": "Ruth",
-          "right": "A foreigner who became family"
+          "left": "Grace",
+          "right": "Why have I found it in thine eyes"
         },
         {
-          "left": "The names at the end",
-          "right": "Lead to King David"
+          "left": "Mealtime",
+          "right": "Boaz invited her to eat"
         }
       ],
-      "explain": "There is no great miracle in the book, only faithful people and a faithful God."
+      "explain": "Generosity protected her dignity."
     },
     {
       "id": "pp-11-05-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Ruth becomes the wife of Boaz",
-        "A son is born",
-        "The women bless the Lord",
-        "The book names the family line"
+        "Boaz tells Ruth to stay in his field",
+        "She bows and asks why she is shown grace",
+        "He blesses her for her kindness",
+        "He lets extra grain fall for her"
       ],
-      "explain": "Ruth never knew how far her faithfulness would reach."
+      "explain": "Kindness to a stranger reflects God's own."
     },
     {
       "id": "pp-11-05-e4",
       "type": "true_false",
-      "statement": "The women told Naomi that Ruth loved her.",
-      "answer": true,
-      "explain": "They saw that Ruth's love had changed Naomi's life."
+      "statement": "Boaz knew nothing at all about what Ruth had done for Naomi.",
+      "answer": false,
+      "explain": "Boaz had heard how Ruth had left her own land for Naomi. Her loyalty had become known in the town."
     },
     {
       "id": "pp-11-05-e5",
       "type": "multiple_choice",
-      "prompt": "What did the women say the child would be for Naomi?",
+      "prompt": "Under whose wings did Boaz say Ruth had come to trust?",
       "options": [
-        "A strong soldier",
-        "A priest in the temple",
-        "A rich trader",
-        "One who gives her new life and cares for her old age"
+        "The king of Moab",
+        "The elders of the city",
+        "Her own father",
+        "The Lord God of Israel"
       ],
       "answer": 3,
-      "explain": "Naomi had thought that her life was over."
+      "explain": "This beautiful picture speaks of shelter."
     }
   ],
-  "reflection": "Where has God filled something in your life that was empty?",
+  "reflection": "Whom can you quietly help without shaming them?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

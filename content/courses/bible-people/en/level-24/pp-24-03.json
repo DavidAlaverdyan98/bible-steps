@@ -6,40 +6,40 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Everyone bows, three stand",
-  "passageLabel": "The golden statue in the book of Daniel",
+  "title": "Friends who pray",
+  "passageLabel": "The Book of Daniel, the second chapter",
   "passageRef": {
     "book": "DAN",
-    "chapter": 3,
-    "verses": "1-12"
+    "chapter": 2,
+    "verses": "14-23"
   },
   "estMinutes": 4,
-  "summary": "King Nebuchadnezzar sets up a huge statue and calls all his officials to its dedication. When the horns and harps sound, everyone must fall down and worship it. In the great crowd three men remain standing, and it does not go unnoticed.",
+  "summary": "When the king ordered the wise men destroyed, Daniel told his three companions and asked them to seek God's mercy. God revealed the secret, and Daniel blessed him.",
   "exercises": [
     {
       "id": "pp-24-03-e1",
       "type": "multiple_choice",
-      "prompt": "Who accused the three men before the king?",
+      "prompt": "What did the friends pray for?",
       "options": [
-        "Daniel",
-        "Their own families",
-        "The musicians",
-        "Certain Chaldeans"
+        "A bigger house",
+        "A new army",
+        "More gold",
+        "Mercy concerning the secret"
       ],
       "answer": 3,
-      "explain": "Envy may have played a part, for they mentioned the high positions of the three."
+      "explain": "Their lives depended on the answer."
     },
     {
       "id": "pp-24-03-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The statue is set up",
-        "The officials gather",
-        "The music begins",
-        "The three are reported to the king"
+        "A hasty decree goes out",
+        "Daniel asks for time",
+        "He shares it with his friends",
+        "God reveals the secret"
       ],
-      "explain": "They made no speech and simply did not bow."
+      "explain": "Faithful friends carry burdens together."
     },
     {
       "id": "pp-24-03-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The plain of Dura",
-          "right": "Where the statue stands"
+          "left": "Decree",
+          "right": "The wise men were to be slain"
         },
         {
-          "left": "The herald",
-          "right": "Calls out the order"
+          "left": "Mercy",
+          "right": "What they asked of God"
         },
         {
-          "left": "The crowd",
-          "right": "Falls down together"
+          "left": "Night vision",
+          "right": "How the secret came"
         },
         {
-          "left": "The three friends",
-          "right": "Remain standing"
+          "left": "Blessing",
+          "right": "Daniel praised God"
         }
       ],
-      "explain": "It takes courage to stand when everybody else bows."
+      "explain": "Prayer together brought an answer."
     },
     {
       "id": "pp-24-03-e4",
       "type": "fill_gap",
-      "text": "Whoever does not fall down will be thrown into a blazing ___.",
+      "text": "He went to his house, and made the thing ___ to Hananiah, Mishael, and Azariah.",
       "options": [
-        "den",
-        "river",
-        "furnace"
+        "sold",
+        "hidden",
+        "known"
       ],
       "answer": 2,
-      "explain": "It was a threat meant to silence every conscience."
+      "explain": "Daniel did not keep the burden to himself."
     },
     {
       "id": "pp-24-03-e5",
       "type": "true_false",
-      "statement": "The three friends had high positions in the province of Babylon.",
+      "statement": "Daniel shared the danger with his friends and asked them to pray.",
       "answer": true,
-      "explain": "They had much to lose when they refused."
+      "explain": "He did not face it alone."
     }
   ],
-  "reflection": "When is it hard for you to be the only one who does something differently?",
+  "reflection": "Whom could you ask to pray with you this week?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

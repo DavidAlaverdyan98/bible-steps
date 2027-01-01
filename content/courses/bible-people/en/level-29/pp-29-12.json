@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "Do whatever he tells you",
+  "passageLabel": "The Gospel of John, the second chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 2,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "At a wedding in Cana the wine ran out, and Mary told Jesus. She told the servants to do whatever he said, and Jesus turned water into wine, his first sign.",
+  "exercises": [
+    {
+      "id": "pp-29-12-e1",
+      "type": "fill_gap",
+      "text": "Whatsoever he saith unto you, ___ it.",
+      "options": [
+        "delay",
+        "doubt",
+        "do"
+      ],
+      "answer": 2,
+      "explain": "This is wise counsel for all."
+    },
+    {
+      "id": "pp-29-12-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cana",
+          "right": "Where the wedding was"
+        },
+        {
+          "left": "Waterpots",
+          "right": "Six of stone"
+        },
+        {
+          "left": "Governor",
+          "right": "Tasted the wine"
+        },
+        {
+          "left": "Sign",
+          "right": "The beginning of miracles"
+        }
+      ],
+      "explain": "Mary's faith led others to obey."
+    },
+    {
+      "id": "pp-29-12-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The wine runs out",
+        "Mary tells Jesus",
+        "The servants fill the jars",
+        "The water becomes wine"
+      ],
+      "explain": "Obedience opened the way for the sign."
+    },
+    {
+      "id": "pp-29-12-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Mary tell the servants?",
+      "options": [
+        "Wait until morning",
+        "Whatsoever he saith unto you, do it",
+        "Leave at once",
+        "Buy more wine"
+      ],
+      "answer": 1,
+      "explain": "These are her last recorded words in John."
+    },
+    {
+      "id": "pp-29-12-e5",
+      "type": "true_false",
+      "statement": "Mary told the servants not to do anything Jesus said.",
+      "answer": false,
+      "explain": "Mary trusted Jesus to help at the wedding. She pointed the servants to him."
+    }
+  ],
+  "reflection": "Where is Jesus asking you simply to do what he says?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Marching round Jericho",
+  "passageLabel": "The Book of Joshua, the sixth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 6,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Jericho was shut up, but God said he had given it into Joshua's hand. For six days the people were to march round the city once a day, with seven priests blowing trumpets before the ark.",
+  "exercises": [
+    {
+      "id": "pp-8-14-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the seven priests carry before the ark?",
+      "options": [
+        "Torches of olive oil",
+        "Baskets of bread",
+        "Trumpets of rams' horns",
+        "Swords of bronze"
+      ],
+      "answer": 2,
+      "explain": "The sound was part of God's plan."
+    },
+    {
+      "id": "pp-8-14-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God gives instructions to Joshua",
+        "Priests take the ark with trumpets",
+        "The people march in silence",
+        "They return to the camp each night"
+      ],
+      "explain": "The plan seemed strange, yet they followed it."
+    },
+    {
+      "id": "pp-8-14-e3",
+      "type": "true_false",
+      "statement": "God told Joshua that he had already given Jericho into his hand.",
+      "answer": true,
+      "explain": "The victory was spoken before the walls fell."
+    },
+    {
+      "id": "pp-8-14-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jericho",
+          "right": "The city that was shut up"
+        },
+        {
+          "left": "Six days",
+          "right": "The city was circled once each day"
+        },
+        {
+          "left": "Seven priests",
+          "right": "Blew the trumpets"
+        },
+        {
+          "left": "The ark",
+          "right": "Went with the procession"
+        }
+      ],
+      "explain": "God's ways are not always what we expect."
+    },
+    {
+      "id": "pp-8-14-e5",
+      "type": "fill_gap",
+      "text": "Ye shall not ___, nor make any noise with your voice, until the day I bid you shout.",
+      "options": [
+        "walk",
+        "shout",
+        "sleep"
+      ],
+      "answer": 1,
+      "explain": "Waiting in silence was also obedience."
+    }
+  ],
+  "reflection": "Where is God asking you to keep going without seeing results yet?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

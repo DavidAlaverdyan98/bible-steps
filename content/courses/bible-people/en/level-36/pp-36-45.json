@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-45",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 45,
+  "version": 1,
+  "status": "draft",
+  "title": "Nothing can separate us",
+  "passageLabel": "Paul's letter to the Romans, the eighth chapter",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 8,
+    "verses": "31-39"
+  },
+  "estMinutes": 4,
+  "summary": "God did not spare his own Son but gave him up for us all. Paul was sure that neither death nor life, nor things present nor to come, nor any creature can separate us from the love of God in Christ.",
+  "exercises": [
+    {
+      "id": "pp-36-45-e1",
+      "type": "multiple_choice",
+      "prompt": "If God be for us, who did Paul ask can be against us?",
+      "options": [
+        "Who can be against us",
+        "Who can be with us",
+        "Who can be before us",
+        "Who can be above us"
+      ],
+      "answer": 0,
+      "explain": "His question expects the answer that no one finally can."
+    },
+    {
+      "id": "pp-36-45-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul asks who can be against us",
+        "He speaks of Christ who died and rose",
+        "He lists hardships",
+        "He declares that nothing can separate us"
+      ],
+      "explain": "The passage rises to a strong song of trust."
+    },
+    {
+      "id": "pp-36-45-e3",
+      "type": "true_false",
+      "statement": "Paul listed hardships that cannot part us from Christ's love.",
+      "answer": true,
+      "explain": "Tribulation, distress and persecution are among them."
+    },
+    {
+      "id": "pp-36-45-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Son",
+          "right": "God did not spare him"
+        },
+        {
+          "left": "Right hand of God",
+          "right": "Where Christ makes intercession"
+        },
+        {
+          "left": "Death and life",
+          "right": "Cannot separate us"
+        },
+        {
+          "left": "Love of God",
+          "right": "Found in Christ Jesus our Lord"
+        }
+      ],
+      "explain": "This confidence rests on God, not on our feelings."
+    },
+    {
+      "id": "pp-36-45-e5",
+      "type": "fill_gap",
+      "text": "In all these things we are more than ___ through him that loved us.",
+      "options": [
+        "strangers",
+        "conquerors",
+        "sufferers"
+      ],
+      "answer": 1,
+      "explain": "Victory comes through Christ's love."
+    }
+  ],
+  "reflection": "Which fear do you need to place inside this love?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Justice inside the walls",
+  "passageLabel": "The Book of Nehemiah, the fifth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 5,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "The poor cried out because their lands and children were pledged to richer Jews for debt. Nehemiah was very angry, rebuked the nobles, and made them promise to give back what they had taken.",
+  "exercises": [
+    {
+      "id": "pp-26-07-e1",
+      "type": "true_false",
+      "statement": "Nehemiah confronted the nobles for exploiting their own people.",
+      "answer": true,
+      "explain": "Justice mattered as much as the wall."
+    },
+    {
+      "id": "pp-26-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The poor cry out",
+        "Nehemiah is angry",
+        "He rebukes the nobles",
+        "They promise to restore"
+      ],
+      "explain": "Reform began with honest words."
+    },
+    {
+      "id": "pp-26-07-e3",
+      "type": "multiple_choice",
+      "prompt": "Why did the people cry out?",
+      "options": [
+        "Their king died",
+        "The wall fell down",
+        "Their lands and children were pledged for debt",
+        "Their food was stolen by strangers"
+      ],
+      "answer": 2,
+      "explain": "The wrong came from inside."
+    },
+    {
+      "id": "pp-26-07-e4",
+      "type": "fill_gap",
+      "text": "And I was very ___ when I heard their cry and these words.",
+      "options": [
+        "glad",
+        "tired",
+        "angry"
+      ],
+      "answer": 2,
+      "explain": "He took their side."
+    },
+    {
+      "id": "pp-26-07-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mortgage",
+          "right": "Lands, vineyards, houses"
+        },
+        {
+          "left": "Dearth",
+          "right": "A time of hunger"
+        },
+        {
+          "left": "Restore",
+          "right": "Give them back"
+        },
+        {
+          "left": "Shook his lap",
+          "right": "A sign against those who broke their word"
+        }
+      ],
+      "explain": "A strong city must be a just city."
+    }
+  ],
+  "reflection": "Where might your own group be treating someone unfairly?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

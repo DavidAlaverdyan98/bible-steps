@@ -6,59 +6,59 @@
   "position": 23,
   "version": 1,
   "status": "draft",
-  "title": "When David was hungry",
-  "passageLabel": "Jesus speaks about David in the Gospel of Matthew",
+  "title": "The spear and the jug",
+  "passageLabel": "The First Book of Samuel, the twenty-sixth chapter",
   "passageRef": {
-    "book": "MAT",
-    "chapter": 12,
-    "verses": "1-8"
+    "book": "1SA",
+    "chapter": 26,
+    "verses": "1-25"
   },
   "estMinutes": 4,
-  "summary": "On a Sabbath the hungry disciples pick ears of grain, and the Pharisees accuse them. Jesus reminds them of David, who was fleeing and hungry, and who ate the holy bread that only priests were allowed to eat. God wants mercy, Jesus says, and not only offerings.",
+  "summary": "David and Abishai came by night to the sleeping camp of Saul. David would not strike the Lord's anointed, and he took the spear and the water jar as proof.",
   "exercises": [
     {
       "id": "pp-15-23-e1",
       "type": "multiple_choice",
-      "prompt": "For whom was the holy bread normally kept?",
+      "prompt": "What did David take from beside Saul's head?",
       "options": [
-        "For the soldiers",
-        "For the guests of the city",
-        "Only for the priests",
-        "Only for the king"
+        "His armour and sword",
+        "His bow and arrows",
+        "The spear and the cruse of water",
+        "His crown and ring"
       ],
       "answer": 2,
-      "explain": "Jesus shows that a person's need matters to God."
+      "explain": "These showed how close he had been."
     },
     {
       "id": "pp-15-23-e2",
       "type": "true_false",
-      "statement": "David shared the holy bread with those who were with him.",
-      "answer": true,
-      "explain": "Jesus speaks of David and of his companions, who were hungry too."
+      "statement": "David told Abishai to strike Saul with the spear while he slept.",
+      "answer": false,
+      "explain": "David refused Abishai's offer to strike Saul with the spear. He would not take the kingdom by his own hand."
     },
     {
       "id": "pp-15-23-e3",
       "type": "fill_gap",
-      "text": "Jesus says: the ___ of Man is Lord of the Sabbath.",
+      "text": "As the Lord liveth, the Lord shall ___ him; or his day shall come to die.",
       "options": [
-        "Son",
-        "friend",
-        "king"
+        "smite",
+        "bless",
+        "crown"
       ],
       "answer": 0,
-      "explain": "He speaks with an authority that is greater than David's."
+      "explain": "David trusted God to deal with Saul."
     },
     {
       "id": "pp-15-23-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The disciples are hungry",
-        "They pick the grain",
-        "The Pharisees complain",
-        "Jesus reminds them of David"
+        "The Ziphites tell Saul where David is",
+        "David goes down to the camp at night",
+        "He takes the spear and jar",
+        "He calls to Abner and Saul admits his fault"
       ],
-      "explain": "Knowing the Scripture means understanding what God wants most."
+      "explain": "For the second time David spared him."
     },
     {
       "id": "pp-15-23-e5",
@@ -66,29 +66,28 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The disciples",
-          "right": "Pick grain because of hunger"
+          "left": "Abishai",
+          "right": "Wanted to strike Saul"
         },
         {
-          "left": "The Pharisees",
-          "right": "Accuse them"
+          "left": "Abner",
+          "right": "Should have guarded the king"
         },
         {
-          "left": "David",
-          "right": "Ate the holy bread"
+          "left": "Saul",
+          "right": "Confessed that he had sinned"
         },
         {
-          "left": "Jesus",
-          "right": "Speaks of mercy"
+          "left": "Reward",
+          "right": "The Lord renders to every man his righteousness"
         }
       ],
-      "explain": "Even a thousand years later David's story helped to explain God's heart."
+      "explain": "David placed his life in God's hands."
     }
   ],
-  "reflection": "When have you put a rule above a person in need?",
+  "reflection": "Where must you wait for God to act instead of forcing things?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: Matthew speaks of the holy bread in the days of David. The story itself is in the first book of Samuel, when David comes to the priest Ahimelech."
+    "reviewedBy": []
   }
 }

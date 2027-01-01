@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Only three hundred",
+  "passageLabel": "The Book of Judges, the seventh chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 7,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "God said that Gideon's army was too large, lest Israel boast that they had saved themselves. The fearful went home, and God chose the three hundred who lapped the water.",
+  "exercises": [
+    {
+      "id": "pp-9-06-e1",
+      "type": "fill_gap",
+      "text": "By the three ___ men that lapped will I save you.",
+      "options": [
+        "thousand",
+        "dozen",
+        "hundred"
+      ],
+      "answer": 2,
+      "explain": "God's strength does not depend on numbers."
+    },
+    {
+      "id": "pp-9-06-e2",
+      "type": "true_false",
+      "statement": "God wanted a smaller army so that Israel would not boast.",
+      "answer": true,
+      "explain": "The victory was to be clearly from the Lord."
+    },
+    {
+      "id": "pp-9-06-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gideon gathers a large army",
+        "The fearful return home",
+        "The rest are tested at the water",
+        "Three hundred remain with Gideon"
+      ],
+      "explain": "Trust had to grow as the numbers shrank."
+    },
+    {
+      "id": "pp-9-06-e4",
+      "type": "multiple_choice",
+      "prompt": "Who was told first to return home?",
+      "options": [
+        "Whoever had a wife",
+        "Whoever was rich",
+        "Whoever was young",
+        "Whoever was fearful and afraid"
+      ],
+      "answer": 3,
+      "explain": "Fear can spread through an army."
+    },
+    {
+      "id": "pp-9-06-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Too many",
+          "right": "The reason God reduced the army"
+        },
+        {
+          "left": "Fearful",
+          "right": "Allowed to leave"
+        },
+        {
+          "left": "Water",
+          "right": "Where the men were tested"
+        },
+        {
+          "left": "Three hundred",
+          "right": "Those God chose"
+        }
+      ],
+      "explain": "God often works through small things."
+    }
+  ],
+  "reflection": "Where do you trust numbers or strength more than God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

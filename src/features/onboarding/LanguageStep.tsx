@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { Lang } from '@/domain/types.ts';
-import { Button } from '@/ui/Button';
+import { toLang } from '@/domain/languages.ts';
 import { useSettings } from '@/state/settings';
 import { Hero } from '@/ui/hero/Hero';
 import { Screen } from '@/ui/Screen';
@@ -12,19 +12,13 @@ import { spacing } from '@/ui/tokens';
 import { LanguageOptions } from './LanguageOptions';
 
 /**
- * S01: the hero waves; choosing a language switches the app at once and moves on (R1). With accounts
- * on (Step 2), "I already have an account" opens S11 in sign-in mode.
+ * S01: the hero waves; choosing a language switches the app at once and moves on to the start page
+ * (R1, D106), which has the ways to sign in.
  */
-export function LanguageStep({
-  onDone,
-  onHaveAccount,
-}: {
-  onDone: () => void;
-  onHaveAccount?: (() => void) | undefined;
-}) {
+export function LanguageStep({ onDone }: { onDone: () => void }) {
   const { t, i18n } = useTranslation();
   // Before a choice, i18n follows the phone's language: that button is the highlighted one.
-  const current: Lang = i18n.language === 'hy' ? 'hy' : 'en';
+  const current: Lang = toLang(i18n.language);
   const choose = (language: Lang) => {
     useSettings.getState().setUiLanguage(language);
     onDone();
@@ -42,14 +36,6 @@ export function LanguageStep({
         </Text>
       </View>
       <LanguageOptions current={current} onChoose={choose} />
-      {onHaveAccount ? (
-        <Button
-          label={t('onboarding.haveAccount')}
-          variant="ghost"
-          onPress={onHaveAccount}
-          fullWidth
-        />
-      ) : null}
     </Screen>
   );
 }

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-27",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 27,
+  "version": 1,
+  "status": "draft",
+  "title": "Share alike",
+  "passageLabel": "The First Book of Samuel, the thirtieth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 30,
+    "verses": "21-31"
+  },
+  "estMinutes": 4,
+  "summary": "Some of David's men did not want to share the spoil with those who had stayed by the stuff. David ruled that those who stayed should share alike with those who fought.",
+  "exercises": [
+    {
+      "id": "pp-15-27-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did David say they must share the spoil?",
+      "options": [
+        "Saul had ordered it",
+        "The Lord had given it and preserved them",
+        "The spoil would spoil otherwise",
+        "The Philistines demanded it"
+      ],
+      "answer": 1,
+      "explain": "The victory was God's gift, not their property."
+    },
+    {
+      "id": "pp-15-27-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Faint",
+          "right": "Two hundred who stayed behind"
+        },
+        {
+          "left": "Wicked men",
+          "right": "Refused to share"
+        },
+        {
+          "left": "David",
+          "right": "Called them my brethren"
+        },
+        {
+          "left": "Judah",
+          "right": "Elders received gifts from the spoil"
+        }
+      ],
+      "explain": "Generosity grew from gratitude."
+    },
+    {
+      "id": "pp-15-27-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David returns to the brook Besor",
+        "Selfish men refuse to share",
+        "David rules that all share alike",
+        "He sends gifts to the elders of Judah"
+      ],
+      "explain": "Grace received became grace shared."
+    },
+    {
+      "id": "pp-15-27-e4",
+      "type": "true_false",
+      "statement": "David made it a rule that both groups should share equally.",
+      "answer": true,
+      "explain": "He treated support work as real service."
+    },
+    {
+      "id": "pp-15-27-e5",
+      "type": "fill_gap",
+      "text": "As his part is that goeth down to the battle, so shall his part be that tarrieth by the ___.",
+      "options": [
+        "stuff",
+        "gate",
+        "river"
+      ],
+      "answer": 0,
+      "explain": "Those who guard the baggage matter too."
+    }
+  ],
+  "reflection": "Whose quiet work do you need to honour and share with?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

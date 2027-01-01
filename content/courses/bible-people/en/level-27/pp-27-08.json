@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Where is kindness",
+  "passageLabel": "The Book of Job, the sixth chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 6,
+    "verses": "8-15"
+  },
+  "estMinutes": 4,
+  "summary": "Job said that a suffering person should receive pity from a friend, but his brethren had dealt deceitfully like a brook that dries up. He longed for real kindness.",
+  "exercises": [
+    {
+      "id": "pp-27-08-e1",
+      "type": "true_false",
+      "statement": "Job longed for compassion from his friends.",
+      "answer": true,
+      "explain": "Sufferers need gentleness."
+    },
+    {
+      "id": "pp-27-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job says what he wishes for",
+        "He speaks of his weakness",
+        "He says friends should show pity",
+        "He compares them to a dry brook"
+      ],
+      "explain": "He asked for mercy, not lectures."
+    },
+    {
+      "id": "pp-27-08-e3",
+      "type": "multiple_choice",
+      "prompt": "To what did Job compare his friends?",
+      "options": [
+        "A brook that dries up",
+        "A warm fire",
+        "A bright star",
+        "A strong tower"
+      ],
+      "answer": 0,
+      "explain": "Water that fails when needed."
+    },
+    {
+      "id": "pp-27-08-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Afflicted",
+          "right": "Needs pity"
+        },
+        {
+          "left": "Friend",
+          "right": "Should show it"
+        },
+        {
+          "left": "Brook",
+          "right": "Deceitful and failing"
+        },
+        {
+          "left": "Fear of the Almighty",
+          "right": "Forsaken by the unkind"
+        }
+      ],
+      "explain": "Kindness is part of honouring God."
+    },
+    {
+      "id": "pp-27-08-e5",
+      "type": "fill_gap",
+      "text": "To him that is afflicted ___ should be shewed from his friend.",
+      "options": [
+        "pity",
+        "silver",
+        "silence"
+      ],
+      "answer": 0,
+      "explain": "This is a plain duty of friendship."
+    }
+  ],
+  "reflection": "Who needs patient kindness from you right now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

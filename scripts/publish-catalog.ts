@@ -6,7 +6,14 @@ import { z } from 'zod';
 import { filesForChannel } from '../src/content/devOnly';
 import { formatIssue, validateContent } from '../src/content/rules';
 import { LessonSchema, type Lesson } from '../src/content/schema';
-import { catalogChanges, catalogRows, type CatalogTarget, type ServerRow } from './catalog';
+import {
+  catalogChanges,
+  catalogRows,
+  chunk,
+  readAllPages,
+  type CatalogTarget,
+  type ServerRow,
+} from './catalog';
 import { connectionFor } from './connection';
 import { jsonPaths, readJsonFiles } from './content-files';
 
@@ -54,9 +61,16 @@ const db = createClient(connection.url, connection.key, {
 
 // 3. What changes, a confirmation for the cloud, then the upsert.
 async function main() {
-  const { data, error } = await db.from('lessons_catalog').select('*');
-  if (error) fail(`Could not read lessons_catalog: ${error.message}`);
-  const server = (data ?? []) as ServerRow[];
+  // PostgREST returns at most 1,000 rows per select; paginate so 1,350+ lessons are all read.
+  const server = await readAllPages<ServerRow>(async (from, to) => {
+    const { data, error } = await db
+      .from('lessons_catalog')
+      .select('*')
+      .order('lesson_id', { ascending: true })
+      .range(from, to);
+    if (error) fail(`Could not read lessons_catalog: ${error.message}`);
+    return (data ?? []) as ServerRow[];
+  });
   if (!built.ok) return;
   const changes = catalogChanges(built.rows, server);
 
@@ -80,10 +94,12 @@ async function main() {
     if (answer.trim() !== 'yes') fail('Nothing published.');
   }
 
-  const { error: writeError } = await db
-    .from('lessons_catalog')
-    .upsert(toWrite, { onConflict: 'lesson_id' });
-  if (writeError) fail(`Publishing failed: ${writeError.message}`);
+  for (const batch of chunk(toWrite)) {
+    const { error: writeError } = await db
+      .from('lessons_catalog')
+      .upsert(batch, { onConflict: 'lesson_id' });
+    if (writeError) fail(`Publishing failed: ${writeError.message}`);
+  }
   out(`Published ${toWrite.length} rows to ${target}.`);
 }
 

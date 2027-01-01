@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Remember me",
+  "passageLabel": "The Book of Nehemiah, the thirteenth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 13,
+    "verses": "23-31"
+  },
+  "estMinutes": 4,
+  "summary": "Nehemiah found that some had married women of other nations and their children could not speak the Jews' language. He confronted them strongly, and he ended by asking God to remember him for good.",
+  "exercises": [
+    {
+      "id": "pp-26-19-e1",
+      "type": "true_false",
+      "statement": "Nehemiah's last words were a boast before his enemies.",
+      "answer": false,
+      "explain": "Nehemiah's last words were a prayer. He left the judgment of his work to God."
+    },
+    {
+      "id": "pp-26-19-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ashdod",
+          "right": "Speech of some children"
+        },
+        {
+          "left": "Solomon",
+          "right": "Example of the danger"
+        },
+        {
+          "left": "Priesthood",
+          "right": "Must be kept clean"
+        },
+        {
+          "left": "Prayer",
+          "right": "Remember me for good"
+        }
+      ],
+      "explain": "Faithfulness continues until the end."
+    },
+    {
+      "id": "pp-26-19-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nehemiah sees the problem",
+        "He confronts the men",
+        "He reminds them of Solomon",
+        "He prays to be remembered"
+      ],
+      "explain": "A life of reform ends in humble prayer."
+    },
+    {
+      "id": "pp-26-19-e4",
+      "type": "multiple_choice",
+      "prompt": "What language could some children not speak?",
+      "options": [
+        "Greek",
+        "Latin",
+        "The Jews' language",
+        "Persian court speech"
+      ],
+      "answer": 2,
+      "explain": "The people's faith was in danger."
+    },
+    {
+      "id": "pp-26-19-e5",
+      "type": "fill_gap",
+      "text": "Remember me, O my God, for ___.",
+      "options": [
+        "good",
+        "rest",
+        "gold"
+      ],
+      "answer": 0,
+      "explain": "This is how his story ends."
+    }
+  ],
+  "reflection": "What would you ask God to remember about your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

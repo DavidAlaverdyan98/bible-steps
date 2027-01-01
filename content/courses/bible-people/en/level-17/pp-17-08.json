@@ -6,34 +6,34 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "The stolen vineyard",
-  "passageLabel": "Elijah speaks for Naboth in the first book of Kings",
+  "title": "Under the broom tree",
+  "passageLabel": "The First Book of the Kings, the nineteenth chapter",
   "passageRef": {
     "book": "1KI",
-    "chapter": 21,
-    "verses": "1-24"
+    "chapter": 19,
+    "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "King Ahab wants the vineyard of his neighbour Naboth, but Naboth will not sell the land of his fathers. Queen Jezebel has him killed with the help of false witnesses. When Ahab goes to take the garden, Elijah is already standing there with God's word.",
+  "summary": "Jezebel threatened Elijah, and he fled into the wilderness and asked the Lord to take his life. An angel woke him twice with food and water, and he walked in that strength to Horeb.",
   "exercises": [
     {
       "id": "pp-17-08-e1",
       "type": "fill_gap",
-      "text": "Have you found me, my ___? asked Ahab.",
+      "text": "And as he lay and slept under a juniper tree, behold, then an ___ touched him.",
       "options": [
+        "angel",
         "enemy",
-        "brother",
         "servant"
       ],
       "answer": 0,
-      "explain": "To the king, the man who told the truth looked like an enemy."
+      "explain": "Comfort came in his lowest hour."
     },
     {
       "id": "pp-17-08-e2",
       "type": "true_false",
-      "statement": "Ahab lay down on his bed and refused to eat, because he did not get the vineyard.",
-      "answer": true,
-      "explain": "A king with everything was sulking over one small garden."
+      "statement": "Elijah sat under a palm tree and sang for joy.",
+      "answer": false,
+      "explain": "Elijah sat under a juniper tree and wanted to die. Even a great prophet grew weary and afraid."
     },
     {
       "id": "pp-17-08-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Naboth",
-          "right": "Keeps his family's land"
-        },
-        {
           "left": "Jezebel",
-          "right": "Writes letters in the king's name"
+          "right": "Sent a messenger with a threat"
         },
         {
-          "left": "The false witnesses",
-          "right": "Tell lies for money or favour"
+          "left": "Beer-sheba",
+          "right": "Where Elijah left his servant"
         },
         {
-          "left": "Elijah",
-          "right": "Speaks for a dead man"
+          "left": "Cake and water",
+          "right": "Found at his head"
+        },
+        {
+          "left": "Horeb",
+          "right": "The mount of God"
         }
       ],
-      "explain": "God sees injustice, even when the powerful cover it up."
+      "explain": "Rest and food came before the next task."
     },
     {
       "id": "pp-17-08-e4",
       "type": "multiple_choice",
-      "prompt": "What did Ahab do when he heard Elijah's words?",
+      "prompt": "What did the angel tell Elijah to do?",
       "options": [
-        "He gave him the vineyard",
-        "He tore his clothes and fasted",
-        "He left the country",
-        "He laughed at him"
+        "Build an altar",
+        "Arise and eat",
+        "Write a letter",
+        "Return to the king"
       ],
       "answer": 1,
-      "explain": "God saw that he humbled himself and delayed the disaster."
+      "explain": "God cared for his body first."
     },
     {
       "id": "pp-17-08-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Ahab asks for the vineyard",
-        "Letters go out with the king's seal",
-        "Naboth is killed",
-        "Elijah meets the king in the vineyard"
+        "Jezebel threatens Elijah",
+        "Elijah flees and sits under a tree",
+        "An angel gives him food",
+        "He walks forty days to Horeb"
       ],
-      "explain": "The little garden mattered to the God of heaven and earth."
+      "explain": "God strengthened him for the journey."
     }
   ],
-  "reflection": "Who around you needs someone to speak up for them?",
+  "reflection": "When you are exhausted, what care do you need before going on?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,3 +1,5 @@
+import type { Lang } from '@/domain/languages.ts';
+
 import { lampStyleColors as c } from '../tokens';
 
 /**
@@ -32,7 +34,8 @@ export type LampPattern =
 
 export type LampStyle = {
   id: string;
-  name: { en: string; hy: string };
+  /** In every app language (D99). */
+  name: Record<Lang, string>;
   colors: LampColors;
   pattern: LampPattern;
 };
@@ -40,19 +43,19 @@ export type LampStyle = {
 export const LAMP_STYLES = [
   {
     id: 'original',
-    name: { en: 'Original', hy: 'Սկզբնական' },
+    name: { en: 'Original', hy: 'Սկզբնական', ru: 'Классический' },
     colors: c.original,
     pattern: { kind: 'plain' },
   },
   {
     id: 'pomegranate',
-    name: { en: 'Pomegranate', hy: 'Նուռ' },
+    name: { en: 'Pomegranate', hy: 'Նուռ', ru: 'Гранат' },
     colors: c.pomegranate,
     pattern: { kind: 'seeds', seed: c.pomegranate.seed, crown: c.pomegranate.crown },
   },
   {
     id: 'apricot',
-    name: { en: 'Apricot', hy: 'Ծիրան' },
+    name: { en: 'Apricot', hy: 'Ծիրան', ru: 'Абрикос' },
     colors: c.apricot,
     pattern: {
       kind: 'cheeksAndLeaf',
@@ -63,25 +66,25 @@ export const LAMP_STYLES = [
   },
   {
     id: 'sevan',
-    name: { en: 'Lake Sevan', hy: 'Սևանա լիճ' },
+    name: { en: 'Lake Sevan', hy: 'Սևանա լիճ', ru: 'Озеро Севан' },
     colors: c.sevan,
     pattern: { kind: 'waves', water: c.sevan.water, foam: c.sevan.foam },
   },
   {
     id: 'stone',
-    name: { en: 'Carved stone', hy: 'Քանդակազարդ քար' },
+    name: { en: 'Carved stone', hy: 'Քանդակազարդ քար', ru: 'Резной камень' },
     colors: c.stone,
     pattern: { kind: 'carving', line: c.stone.edge, dot: c.stone.highlight },
   },
   {
     id: 'stars',
-    name: { en: 'Starry night', hy: 'Աստղազարդ գիշեր' },
+    name: { en: 'Starry night', hy: 'Աստղազարդ գիշեր', ru: 'Звёздная ночь' },
     colors: c.stars,
     pattern: { kind: 'stars', star: c.stars.star, starWhite: c.stars.starWhite },
   },
   {
     id: 'olive',
-    name: { en: 'Olive branch', hy: 'Ձիթենու ճյուղ' },
+    name: { en: 'Olive branch', hy: 'Ձիթենու ճյուղ', ru: 'Масличная ветвь' },
     colors: c.olive,
     pattern: { kind: 'olive', leaf: c.olive.leaf },
   },

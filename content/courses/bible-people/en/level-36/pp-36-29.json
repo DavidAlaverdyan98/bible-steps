@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-29",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 29,
+  "version": 1,
+  "status": "draft",
+  "title": "The riot",
+  "passageLabel": "The Acts of the Apostles, the nineteenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 19,
+    "verses": "23-41"
+  },
+  "estMinutes": 4,
+  "summary": "Demetrius, a silversmith who made shrines for Diana, stirred up his fellow workers against Paul. The city was filled with confusion and cries, until the townclerk quietened the people.",
+  "exercises": [
+    {
+      "id": "pp-36-29-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the crowd cry?",
+      "options": [
+        "Long live Caesar",
+        "Give us bread",
+        "Away with the Romans",
+        "Great is Diana of the Ephesians"
+      ],
+      "answer": 3,
+      "explain": "They shouted for hours."
+    },
+    {
+      "id": "pp-36-29-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Demetrius",
+          "right": "A silversmith"
+        },
+        {
+          "left": "Diana",
+          "right": "Goddess of the Ephesians"
+        },
+        {
+          "left": "Theatre",
+          "right": "Where the people rushed"
+        },
+        {
+          "left": "Townclerk",
+          "right": "Calmed the crowd"
+        }
+      ],
+      "explain": "Truth can disturb an unjust trade."
+    },
+    {
+      "id": "pp-36-29-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Demetrius gathers the craftsmen",
+        "The city is filled with confusion",
+        "Paul is held back by friends",
+        "The townclerk quietens the people"
+      ],
+      "explain": "God kept Paul through ordinary officials."
+    },
+    {
+      "id": "pp-36-29-e4",
+      "type": "true_false",
+      "statement": "The riot began because Paul had set fire to the temple of Diana.",
+      "answer": false,
+      "explain": "The riot began over loss of profit. Demetrius feared for his craft."
+    },
+    {
+      "id": "pp-36-29-e5",
+      "type": "fill_gap",
+      "text": "So that not only this our craft is in ___ to be set at nought.",
+      "options": [
+        "love",
+        "danger",
+        "haste"
+      ],
+      "answer": 1,
+      "explain": "Money and religion were mixed."
+    }
+  ],
+  "reflection": "Where might your faith unsettle an unhealthy habit or trade?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

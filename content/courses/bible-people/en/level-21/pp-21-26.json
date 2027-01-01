@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-26",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 26,
+  "version": 1,
+  "status": "draft",
+  "title": "A family that kept its word",
+  "passageLabel": "The Book of Jeremiah, the thirty-fifth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 35,
+    "verses": "1-19"
+  },
+  "estMinutes": 4,
+  "summary": "Jeremiah set wine before the Rechabites, but they would not drink, for their ancestor had commanded them not to. God used their faithfulness to rebuke Judah, which did not listen to him.",
+  "exercises": [
+    {
+      "id": "pp-21-26-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did Jeremiah bring the Rechabites?",
+      "options": [
+        "To a field in Anathoth",
+        "Into a chamber of the Lord's house",
+        "To the king's palace",
+        "To the valley of Hinnom"
+      ],
+      "answer": 1,
+      "explain": "He set cups before them there."
+    },
+    {
+      "id": "pp-21-26-e2",
+      "type": "fill_gap",
+      "text": "We will drink no wine: for Jonadab the son of Rechab our ___ commanded us.",
+      "options": [
+        "king",
+        "father",
+        "prophet"
+      ],
+      "answer": 1,
+      "explain": "They honoured their father's word."
+    },
+    {
+      "id": "pp-21-26-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rechabites",
+          "right": "Lived in tents"
+        },
+        {
+          "left": "Jonadab",
+          "right": "Gave the command"
+        },
+        {
+          "left": "Wine",
+          "right": "Set before them and refused"
+        },
+        {
+          "left": "Judah",
+          "right": "Did not listen to God"
+        }
+      ],
+      "explain": "Faithfulness to a human word shames disobedience to God."
+    },
+    {
+      "id": "pp-21-26-e4",
+      "type": "true_false",
+      "statement": "The Rechabites kept their ancestor's command about wine.",
+      "answer": true,
+      "explain": "They had obeyed him for generations."
+    },
+    {
+      "id": "pp-21-26-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jeremiah brings the family into the temple",
+        "He offers them wine",
+        "They refuse",
+        "God contrasts them with Judah"
+      ],
+      "explain": "The sign teaches obedience."
+    }
+  ],
+  "reflection": "What promise or instruction are you keeping faithfully?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

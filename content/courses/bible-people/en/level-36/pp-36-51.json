@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-51",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 51,
+  "version": 1,
+  "status": "draft",
+  "title": "Grace is enough",
+  "passageLabel": "Paul's second letter to the Corinthians, the twelfth chapter",
+  "passageRef": {
+    "book": "2CO",
+    "chapter": 12,
+    "verses": "7-10"
+  },
+  "estMinutes": 4,
+  "summary": "Paul was given a thorn in the flesh and asked the Lord three times to take it away. The Lord answered, my grace is sufficient for thee, and Paul learned that when he is weak, then is he strong.",
+  "exercises": [
+    {
+      "id": "pp-36-51-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the Lord say about his strength?",
+      "options": [
+        "It comes only with riches",
+        "It is made perfect in weakness",
+        "It ends with age",
+        "It is kept for the strong"
+      ],
+      "answer": 1,
+      "explain": "Christ's power rests on the weak."
+    },
+    {
+      "id": "pp-36-51-e2",
+      "type": "true_false",
+      "statement": "The Lord took the thorn away the first time Paul asked.",
+      "answer": false,
+      "explain": "Paul asked three times, and the answer was that God's grace is sufficient."
+    },
+    {
+      "id": "pp-36-51-e3",
+      "type": "fill_gap",
+      "text": "For when I am weak, then am I ___.",
+      "options": [
+        "strong",
+        "rich",
+        "silent"
+      ],
+      "answer": 0,
+      "explain": "God meets us where we lack."
+    },
+    {
+      "id": "pp-36-51-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A thorn is given to Paul",
+        "He asks the Lord three times",
+        "The Lord speaks of grace",
+        "Paul takes pleasure in weakness for Christ"
+      ],
+      "explain": "Paul's view changed as he listened."
+    },
+    {
+      "id": "pp-36-51-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Thorn",
+          "right": "Given lest he be exalted"
+        },
+        {
+          "left": "Three times",
+          "right": "How often he prayed"
+        },
+        {
+          "left": "Grace",
+          "right": "Enough for him"
+        },
+        {
+          "left": "Infirmities",
+          "right": "In these he would glory"
+        }
+      ],
+      "explain": "The unanswered wish brought a better answer."
+    }
+  ],
+  "reflection": "What unanswered prayer might God be answering with grace?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

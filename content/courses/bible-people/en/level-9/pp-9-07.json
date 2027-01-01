@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "A dream overheard",
+  "passageLabel": "The Book of Judges, the seventh chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 7,
+    "verses": "9-15"
+  },
+  "estMinutes": 4,
+  "summary": "God sent Gideon by night to the enemy camp to strengthen his courage. He overheard a man tell of a loaf of barley bread that overturned a tent, and Gideon worshipped.",
+  "exercises": [
+    {
+      "id": "pp-9-07-e1",
+      "type": "fill_gap",
+      "text": "A cake of ___ bread tumbled into the host of Midian.",
+      "options": [
+        "golden",
+        "honey",
+        "barley"
+      ],
+      "answer": 2,
+      "explain": "A humble loaf stood for a humble army."
+    },
+    {
+      "id": "pp-9-07-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "By night",
+          "right": "When Gideon went down"
+        },
+        {
+          "left": "Phurah",
+          "right": "The servant who went with him"
+        },
+        {
+          "left": "Dream",
+          "right": "Told by a Midianite soldier"
+        },
+        {
+          "left": "Worship",
+          "right": "What Gideon did after hearing it"
+        }
+      ],
+      "explain": "God encourages even through an enemy's mouth."
+    },
+    {
+      "id": "pp-9-07-e3",
+      "type": "multiple_choice",
+      "prompt": "What tumbled into the camp in the man's dream?",
+      "options": [
+        "A cake of barley bread",
+        "A flaming sword",
+        "A great eagle",
+        "A wall of water"
+      ],
+      "answer": 0,
+      "explain": "The dream was read as a sign of Gideon's victory."
+    },
+    {
+      "id": "pp-9-07-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Gideon to go down to the camp",
+        "He goes with his servant",
+        "He hears the dream and its meaning",
+        "He worships and returns to his men"
+      ],
+      "explain": "He came back with new courage."
+    },
+    {
+      "id": "pp-9-07-e5",
+      "type": "true_false",
+      "statement": "God told Gideon that he must go down alone if he was afraid.",
+      "answer": false,
+      "explain": "God allowed Gideon to take his servant if he was afraid to go down. God understood his fear and helped him."
+    }
+  ],
+  "reflection": "How has God encouraged you when you felt weak?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

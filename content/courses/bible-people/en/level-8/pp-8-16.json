@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "Achan's secret",
+  "passageLabel": "The Book of Joshua, the seventh chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 7,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "Israel was defeated at Ai because Achan had secretly taken what had been devoted to God. Joshua fell on his face, and God told him to get up, deal with the sin and sanctify the people.",
+  "exercises": [
+    {
+      "id": "pp-8-16-e1",
+      "type": "true_false",
+      "statement": "Joshua fell on his face before the Lord after the defeat.",
+      "answer": true,
+      "explain": "He brought his trouble and questions to God."
+    },
+    {
+      "id": "pp-8-16-e2",
+      "type": "multiple_choice",
+      "prompt": "Why did Israel flee before Ai?",
+      "options": [
+        "The city was too high to reach",
+        "The ark was left behind in Egypt",
+        "Someone had taken of the devoted thing",
+        "Joshua had gone back to Moab"
+      ],
+      "answer": 2,
+      "explain": "The sin of one affected the whole camp."
+    },
+    {
+      "id": "pp-8-16-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Men go up against Ai",
+        "Israel is defeated",
+        "Joshua prays with torn clothes",
+        "God tells him that Israel has sinned"
+      ],
+      "explain": "Before victory could return, the wrong had to be faced."
+    },
+    {
+      "id": "pp-8-16-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Achan",
+          "right": "Took what was devoted and hid it"
+        },
+        {
+          "left": "Ai",
+          "right": "Where Israel was driven back"
+        },
+        {
+          "left": "Joshua",
+          "right": "Tore his clothes and fell before the ark"
+        },
+        {
+          "left": "Sanctify",
+          "right": "What the people were told to do"
+        }
+      ],
+      "explain": "Hidden sin can hurt many people."
+    },
+    {
+      "id": "pp-8-16-e5",
+      "type": "fill_gap",
+      "text": "Israel hath ___, and they have also transgressed my covenant.",
+      "options": [
+        "wandered",
+        "waited",
+        "sinned"
+      ],
+      "answer": 2,
+      "explain": "God showed Joshua the real cause."
+    }
+  ],
+  "reflection": "Is there something hidden that you need to bring honestly to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-36",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 36,
+  "version": 1,
+  "status": "draft",
+  "title": "God shows no favourites",
+  "passageLabel": "The Acts of the Apostles, the tenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 10,
+    "verses": "34-48"
+  },
+  "estMinutes": 4,
+  "summary": "In Cornelius' house Peter said he saw that God is no respecter of persons. As he preached Jesus, the Holy Ghost fell on those who heard, and they were baptized.",
+  "exercises": [
+    {
+      "id": "pp-31-36-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Peter say about God?",
+      "options": [
+        "He dwells only in the temple",
+        "He is no respecter of persons",
+        "He loves only Israel",
+        "He rejects strangers"
+      ],
+      "answer": 1,
+      "explain": "Peter learned this through the vision."
+    },
+    {
+      "id": "pp-31-36-e2",
+      "type": "fill_gap",
+      "text": "In every nation he that feareth him, and worketh righteousness, is ___ with him.",
+      "options": [
+        "feared",
+        "accepted",
+        "hidden"
+      ],
+      "answer": 1,
+      "explain": "Grace crosses borders."
+    },
+    {
+      "id": "pp-31-36-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cornelius",
+          "right": "Centurion at Caesarea"
+        },
+        {
+          "left": "Galilee",
+          "right": "Where the word began"
+        },
+        {
+          "left": "Third day",
+          "right": "God raised Jesus"
+        },
+        {
+          "left": "Witnesses",
+          "right": "Who ate and drank with him"
+        }
+      ],
+      "explain": "Peter told the story of Jesus simply."
+    },
+    {
+      "id": "pp-31-36-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter enters the house",
+        "He speaks of Jesus",
+        "The Spirit falls on them",
+        "They are baptized"
+      ],
+      "explain": "The gospel was for all."
+    },
+    {
+      "id": "pp-31-36-e5",
+      "type": "true_false",
+      "statement": "Peter saw that God accepts only people of one nation.",
+      "answer": false,
+      "explain": "Peter saw that God accepts people from every nation. This opened the door to the Gentiles."
+    }
+  ],
+  "reflection": "How can you show that God welcomes everyone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

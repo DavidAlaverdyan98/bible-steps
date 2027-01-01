@@ -6,59 +6,59 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Four voices in the night",
-  "passageLabel": "The friends pray with Daniel in the book of Daniel",
+  "title": "Ten days",
+  "passageLabel": "The Book of Daniel, the first chapter",
   "passageRef": {
     "book": "DAN",
-    "chapter": 2,
-    "verses": "14-23"
+    "chapter": 1,
+    "verses": "8-16"
   },
   "estMinutes": 4,
-  "summary": "The order has gone out that all the wise men of Babylon must die, and the three friends are among them. Daniel comes home and tells them everything. Together they ask the God of heaven for mercy, and the same night the secret is made known.",
+  "summary": "With Daniel, the three friends asked to eat pulse and drink water instead of the king's food. After ten days they looked fairer than the others, and the test was granted.",
   "exercises": [
     {
       "id": "pp-24-02-e1",
       "type": "fill_gap",
-      "text": "God changes times and seasons, he removes kings and sets up ___.",
+      "text": "Prove thy servants, I beseech thee, ten ___.",
       "options": [
-        "kings",
-        "walls",
-        "stars"
+        "days",
+        "months",
+        "men"
       ],
       "answer": 0,
-      "explain": "After this night they no longer feared any king on earth."
+      "explain": "They asked for a fair trial."
     },
     {
       "id": "pp-24-02-e2",
       "type": "multiple_choice",
-      "prompt": "For what did the friends ask God?",
+      "prompt": "What were they given instead of the king's meat?",
       "options": [
-        "A quick escape from the city",
-        "A new home",
-        "The death of the king",
-        "Mercy concerning the secret"
+        "Bread and wine",
+        "Fish and figs",
+        "Honey and milk",
+        "Pulse and water"
       ],
       "answer": 3,
-      "explain": "Four young men in danger did the best thing they could do."
+      "explain": "It was a simple test."
     },
     {
       "id": "pp-24-02-e3",
       "type": "true_false",
-      "statement": "Daniel kept the danger secret from his friends.",
-      "answer": false,
-      "explain": "He told them everything and asked them to pray."
+      "statement": "The friends stayed faithful together.",
+      "answer": true,
+      "explain": "One friend's courage helped the others."
     },
     {
       "id": "pp-24-02-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The order to kill is given",
-        "Daniel goes home",
-        "The four pray",
-        "Daniel says: you have shown us the king's secret"
+        "They refuse to be defiled",
+        "They ask for a ten-day test",
+        "The test is granted",
+        "They look healthier than the others"
       ],
-      "explain": "Daniel said we, because the answer had come to all four."
+      "explain": "This was training for the furnace to come."
     },
     {
       "id": "pp-24-02-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The friends",
-          "right": "Pray in the background"
+          "left": "Pulse",
+          "right": "What they ate"
         },
         {
-          "left": "Arioch",
-          "right": "Explains the hurried order"
+          "left": "Water",
+          "right": "What they drank"
         },
         {
-          "left": "The morning",
-          "right": "Begins with praise"
+          "left": "Ten days",
+          "right": "The length of the test"
         },
         {
-          "left": "The song of thanks",
-          "right": "Honours God for wisdom"
+          "left": "Fairer",
+          "right": "How they looked afterwards"
         }
       ],
-      "explain": "We often hear Daniel's name, but he did not pray alone."
+      "explain": "Small faithfulness prepared them for a greater one."
     }
   ],
-  "reflection": "Who prays for you in the background, and have you thanked them?",
+  "reflection": "What small choice today trains you for bigger ones?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

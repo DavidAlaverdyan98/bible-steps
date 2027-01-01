@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-57",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 57,
+  "version": 1,
+  "status": "draft",
+  "title": "The serpent on a pole",
+  "passageLabel": "The Book of Numbers, the twenty-first chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 21,
+    "verses": "4-9"
+  },
+  "estMinutes": 4,
+  "summary": "The people grew discouraged and spoke against God and Moses, and fiery serpents came among them. God told Moses to set a serpent of brass on a pole, and whoever looked at it lived.",
+  "exercises": [
+    {
+      "id": "pp-7-57-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the people say when they were bitten?",
+      "options": [
+        "Send us back to the river",
+        "Let us make new idols",
+        "We have sinned, pray unto the Lord",
+        "We have done nothing wrong"
+      ],
+      "answer": 2,
+      "explain": "Confession opened the way to mercy."
+    },
+    {
+      "id": "pp-7-57-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people complain on the way",
+        "Serpents bite many of them",
+        "They confess and ask Moses to pray",
+        "Moses lifts up a serpent of brass"
+      ],
+      "explain": "Those who looked were healed and lived."
+    },
+    {
+      "id": "pp-7-57-e3",
+      "type": "true_false",
+      "statement": "Whoever looked at the serpent of brass after being bitten lived.",
+      "answer": true,
+      "explain": "Healing came by looking in trust at God's provision."
+    },
+    {
+      "id": "pp-7-57-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Manna",
+          "right": "The people said they loathed this light bread"
+        },
+        {
+          "left": "Fiery serpents",
+          "right": "Came because of the rebellion"
+        },
+        {
+          "left": "Moses",
+          "right": "Prayed for the people"
+        },
+        {
+          "left": "Looking",
+          "right": "The way to live"
+        }
+      ],
+      "explain": "Jesus said that he must be lifted up in the same way."
+    },
+    {
+      "id": "pp-7-57-e5",
+      "type": "fill_gap",
+      "text": "Make thee a fiery serpent, and set it upon a ___.",
+      "options": [
+        "pole",
+        "rock",
+        "wall"
+      ],
+      "answer": 0,
+      "explain": "Jesus later spoke of this when talking with Nicodemus."
+    }
+  ],
+  "reflection": "What does it mean to look to Christ in trust?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

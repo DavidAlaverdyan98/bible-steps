@@ -14,6 +14,44 @@ async function open(kv = memoryKeyValue()) {
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('progress store', () => {
+  it('D101: a held result survives a restart; closing removes only held waiting ones', async () => {
+    const kv = memoryKeyValue();
+    const first = await open(kv);
+    first.getState().addResult(fakeResult({ sync: 'pending' }));
+    first
+      .getState()
+      .addResult(fakeResult({ clientResultId: 'id-2', lessonId: 'sb-1-02', sync: 'pending' }));
+    first
+      .getState()
+      .holdResults([fakeResult().clientResultId], '2027-01-11T10:00:00.000Z', '1.0.0');
+    await flush();
+    const reopened = await open(kv);
+    const [held, other] = reopened.getState().results;
+    expect(held?.held).toEqual({
+      appVersion: '1.0.0',
+      lastTry: '2027-01-11T10:00:00.000Z',
+      tries: 1,
+    });
+    expect(other?.held).toBeUndefined();
+    reopened.getState().closeResults([fakeResult().clientResultId, 'id-2']);
+    expect(reopened.getState().results.map((r) => r.clientResultId)).toEqual(['id-2']);
+  });
+
+  it('D101: a held result judged at last is no longer held', async () => {
+    const store = await open();
+    store.getState().addResult(fakeResult({ sync: 'pending' }));
+    store
+      .getState()
+      .holdResults([fakeResult().clientResultId], '2027-01-11T10:00:00.000Z', '1.0.0');
+    store
+      .getState()
+      .applyVerdicts([
+        { clientResultId: fakeResult().clientResultId, status: 'accepted', flags: [] },
+      ]);
+    expect(store.getState().results[0]).toMatchObject({ sync: 'accepted' });
+    expect(store.getState().results[0]?.held).toBeUndefined();
+  });
+
   it('R8, D31: results added are still there after a restart', async () => {
     const kv = memoryKeyValue();
     const first = await open(kv);
@@ -27,7 +65,7 @@ describe('progress store', () => {
 
   it('D31: a failed offline write can retry the same result and survive restart', async () => {
     const kv = memoryKeyValue();
-    const write = jest.spyOn(kv,'setItem').mockRejectedValueOnce(new Error('disk'));
+    const write = jest.spyOn(kv, 'setItem').mockRejectedValueOnce(new Error('disk'));
     const store = await open(kv);
     store.getState().addResult(fakeResult());
     await flush();
@@ -41,15 +79,23 @@ describe('progress store', () => {
 
   it('D13: a delayed retry cannot overwrite a newer result or a reset', async () => {
     const kv = memoryKeyValue();
-    const original=kv.setItem;
-    let release=()=>{};
-    const pending=new Promise<void>(resolve=>{release=resolve;});
-    jest.spyOn(kv,'setItem').mockRejectedValueOnce(new Error('offline')).mockImplementationOnce(async (key,value)=>{await pending; await original(key,value);});
-    const store=await open(kv);
+    const original = kv.setItem;
+    let release = () => {};
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    jest
+      .spyOn(kv, 'setItem')
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockImplementationOnce(async (key, value) => {
+        await pending;
+        await original(key, value);
+      });
+    const store = await open(kv);
     store.getState().addResult(fakeResult());
     await flush();
-    const retry=store.disk.getState().retry();
-    store.getState().addResult(fakeResult({clientResultId:'second'}));
+    const retry = store.disk.getState().retry();
+    store.getState().addResult(fakeResult({ clientResultId: 'second' }));
     store.getState().resetAll();
     release();
     await retry;

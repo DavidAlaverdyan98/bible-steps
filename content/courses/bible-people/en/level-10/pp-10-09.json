@@ -1,0 +1,93 @@
+{
+  "id": "pp-10-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 10,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "The secret is lost",
+  "passageLabel": "The Book of Judges, the sixteenth chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 16,
+    "verses": "15-21"
+  },
+  "estMinutes": 4,
+  "summary": "Delilah pressed Samson daily until he told her all, and she had his hair cut as he slept. He did not know that the Lord had left him, and the Philistines seized him and blinded him.",
+  "exercises": [
+    {
+      "id": "pp-10-09-e1",
+      "type": "true_false",
+      "statement": "Samson did not know that the Lord had departed from him.",
+      "answer": true,
+      "explain": "He thought he could go out as before."
+    },
+    {
+      "id": "pp-10-09-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Delilah",
+          "right": "Pressed him daily with words"
+        },
+        {
+          "left": "Seven locks",
+          "right": "Were shaved while he slept"
+        },
+        {
+          "left": "Gaza",
+          "right": "Where he was taken as a prisoner"
+        },
+        {
+          "left": "Mill",
+          "right": "Where he ground in the prison house"
+        }
+      ],
+      "explain": "He lost his strength when he gave up his trust."
+    },
+    {
+      "id": "pp-10-09-e3",
+      "type": "fill_gap",
+      "text": "And he wist not that the Lord was ___ from him.",
+      "options": [
+        "silent",
+        "hidden",
+        "departed"
+      ],
+      "answer": 2,
+      "explain": "This is one of the saddest lines in the story."
+    },
+    {
+      "id": "pp-10-09-e4",
+      "type": "multiple_choice",
+      "prompt": "What was the sign of Samson's vow that was cut off?",
+      "options": [
+        "His ring",
+        "His cloak",
+        "His hair",
+        "His beard only"
+      ],
+      "answer": 2,
+      "explain": "The vow had set him apart to God."
+    },
+    {
+      "id": "pp-10-09-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Delilah urges him every day",
+        "He tells her his heart",
+        "She cuts his hair while he sleeps",
+        "The Philistines take him away"
+      ],
+      "explain": "Slowly and then suddenly he was brought low."
+    }
+  ],
+  "reflection": "Is there a small compromise that could lead you far from God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-26",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 26,
+  "version": 1,
+  "status": "draft",
+  "title": "Priscilla, Aquila and Apollos",
+  "passageLabel": "The Acts of the Apostles, the eighteenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 18,
+    "verses": "18-28"
+  },
+  "estMinutes": 4,
+  "summary": "Paul sailed with Priscilla and Aquila to Ephesus and left them there. When eloquent Apollos spoke, they took him aside and expounded the way of God more perfectly, and he greatly helped believers.",
+  "exercises": [
+    {
+      "id": "pp-36-26-e1",
+      "type": "fill_gap",
+      "text": "They took him unto them, and expounded unto him the way of God more ___.",
+      "options": [
+        "perfectly",
+        "quickly",
+        "loudly"
+      ],
+      "answer": 0,
+      "explain": "Gentle teaching made him stronger."
+    },
+    {
+      "id": "pp-36-26-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul sails with Priscilla and Aquila",
+        "He leaves them at Ephesus",
+        "Apollos preaches boldly",
+        "They teach him more fully"
+      ],
+      "explain": "Private encouragement served the public ministry."
+    },
+    {
+      "id": "pp-36-26-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cenchrea",
+          "right": "Where Paul shaved his head"
+        },
+        {
+          "left": "Ephesus",
+          "right": "Where he left them"
+        },
+        {
+          "left": "Alexandria",
+          "right": "Apollos' birthplace"
+        },
+        {
+          "left": "Achaia",
+          "right": "Where Apollos went on to help"
+        }
+      ],
+      "explain": "Paul's team multiplied the work."
+    },
+    {
+      "id": "pp-36-26-e4",
+      "type": "multiple_choice",
+      "prompt": "What was Apollos known for?",
+      "options": [
+        "Eloquence and power in the Scriptures",
+        "Writing songs",
+        "Building ships",
+        "Selling purple"
+      ],
+      "answer": 0,
+      "explain": "He was fervent in spirit."
+    },
+    {
+      "id": "pp-36-26-e5",
+      "type": "true_false",
+      "statement": "Priscilla and Aquila told Apollos to stop speaking altogether.",
+      "answer": false,
+      "explain": "Priscilla and Aquila taught Apollos more fully. Even a gifted speaker could learn."
+    }
+  ],
+  "reflection": "Who could you gently help to grow?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

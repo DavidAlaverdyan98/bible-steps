@@ -20,6 +20,8 @@ const data = (s: ReturnType<typeof createSettingsStore>) => {
     activeCourses,
     reminders,
     soundEffects,
+    signUpAskedAt,
+    homeCourseId,
   } = s.getState();
   return {
     uiLanguage,
@@ -29,6 +31,8 @@ const data = (s: ReturnType<typeof createSettingsStore>) => {
     activeCourses,
     reminders,
     soundEffects,
+    signUpAskedAt,
+    homeCourseId,
   };
 };
 
@@ -57,7 +61,20 @@ describe('settings store', () => {
       ],
       reminders: DEFAULT_SETTINGS.reminders,
       soundEffects: true,
+      signUpAskedAt: null,
+      homeCourseId: null,
     });
+  });
+
+  it('D106: the course Home shows is still there after a restart, and sign-out forgets it', async () => {
+    const kv = memoryKeyValue();
+    const store = await open(kv);
+    store.getState().setHomeCourse('deeper-bible');
+    await flush();
+    const again = await open(kv);
+    expect(again.getState().homeCourseId).toBe('deeper-bible');
+    again.getState().resetAll();
+    expect(again.getState().homeCourseId).toBeNull();
   });
 
   it('D1: changing the goal adds an entry from today; the same day twice keeps the last', async () => {
@@ -101,6 +118,8 @@ describe('settings store', () => {
       ],
       reminders: { enabled: false, time: '19:00', asked: false },
       soundEffects: true,
+      signUpAskedAt: null,
+      homeCourseId: null,
     });
     await flush();
     expect(JSON.parse(kv.snapshot().settings ?? '').version).toBe(SETTINGS_VERSION);
@@ -120,11 +139,21 @@ describe('settings store', () => {
       version: SETTINGS_VERSION,
     };
     const store = await open(memoryKeyValue({ settings: JSON.stringify(saved) }));
-    expect(data(store)).toEqual({ ...saved.state, activeCourses: [] });
+    // D104, D106: settings saved before them have no signUpAskedAt or homeCourseId.
+    expect(data(store)).toEqual({
+      ...saved.state,
+      activeCourses: [],
+      signUpAskedAt: null,
+      homeCourseId: null,
+    });
   });
 
   it('D66: version-1 settings get reminders, off and not asked yet; the rest is kept', async () => {
-    const { reminders: _r, soundEffects: _s, ...v1 } = {
+    const {
+      reminders: _r,
+      soundEffects: _s,
+      ...v1
+    } = {
       ...DEFAULT_SETTINGS,
       uiLanguage: 'hy' as const,
       onboardingDone: true,
@@ -169,6 +198,16 @@ describe('settings store', () => {
       expect(data(await open(memoryKeyValue({ settings: text })))).toEqual(DEFAULT_SETTINGS);
     }
   });
+  it('D104: when sign-up was last asked persists, and sign-out forgets it', async () => {
+    const kv = memoryKeyValue();
+    const store = await open(kv);
+    store.getState().markSignUpAsked('2027-01-11T08:00:00.000Z');
+    await flush();
+    expect((await open(kv)).getState().signUpAskedAt).toBe('2027-01-11T08:00:00.000Z');
+    store.getState().resetAll();
+    expect(store.getState().signUpAskedAt).toBeNull();
+  });
+
   it('D59: sign-out clears every setting, also after a restart', async () => {
     const kv = memoryKeyValue();
     const store = await open(kv);

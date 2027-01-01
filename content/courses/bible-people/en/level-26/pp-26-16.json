@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "Joy heard far away",
+  "passageLabel": "The Book of Nehemiah, the twelfth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 12,
+    "verses": "27-43"
+  },
+  "estMinutes": 4,
+  "summary": "At the dedication of the wall, the Levites and singers gathered with thanksgiving, cymbals and harps. Two great companies went along the wall, and the joy of Jerusalem was heard even afar off.",
+  "exercises": [
+    {
+      "id": "pp-26-16-e1",
+      "type": "multiple_choice",
+      "prompt": "How did they walk at the dedication?",
+      "options": [
+        "In silence underground",
+        "Only on horses",
+        "In two great companies on the wall",
+        "Alone one by one"
+      ],
+      "answer": 2,
+      "explain": "They met at the house of God."
+    },
+    {
+      "id": "pp-26-16-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Levites are sought out",
+        "They purify people and wall",
+        "Two companies walk the wall",
+        "Great joy is heard far off"
+      ],
+      "explain": "The day ended in praise."
+    },
+    {
+      "id": "pp-26-16-e3",
+      "type": "true_false",
+      "statement": "The dedication was kept in silence and mourning.",
+      "answer": false,
+      "explain": "The dedication was kept with thanksgiving and singing. God's work was celebrated."
+    },
+    {
+      "id": "pp-26-16-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Instruments",
+          "right": "Cymbals, psalteries and harps"
+        },
+        {
+          "left": "Companies",
+          "right": "Gave thanks"
+        },
+        {
+          "left": "Wall",
+          "right": "Purified and walked upon"
+        },
+        {
+          "left": "Children",
+          "right": "Rejoiced with the women"
+        }
+      ],
+      "explain": "Completed work calls for thanksgiving."
+    },
+    {
+      "id": "pp-26-16-e5",
+      "type": "fill_gap",
+      "text": "So that the joy of Jerusalem was heard even ___ off.",
+      "options": [
+        "long",
+        "low",
+        "afar"
+      ],
+      "answer": 2,
+      "explain": "The joy was great."
+    }
+  ],
+  "reflection": "What finished work should you give thanks for?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,28 +6,28 @@
   "position": 17,
   "version": 1,
   "status": "draft",
-  "title": "When your own family speaks against you",
-  "passageLabel": "Miriam and Aaron criticise Moses in Numbers",
+  "title": "A cloud of locusts",
+  "passageLabel": "The Book of Exodus, the tenth chapter",
   "passageRef": {
-    "book": "NUM",
-    "chapter": 12,
-    "verses": "1-15"
+    "book": "EXO",
+    "chapter": 10,
+    "verses": "1-20"
   },
   "estMinutes": 4,
-  "summary": "Miriam and Aaron speak against Moses because of his wife, and they ask whether God has spoken only through him. Moses says nothing to defend himself, but the Lord speaks for him. When Miriam becomes ill, Moses prays at once for the sister who has hurt him.",
+  "summary": "Pharaoh's servants begged him to let the Israelites go, but he would send only the men. An east wind brought locusts that ate every green thing, and a west wind later carried them away.",
   "exercises": [
     {
       "id": "pp-7-17-e1",
       "type": "multiple_choice",
-      "prompt": "How is Moses described in this chapter?",
+      "prompt": "What brought the locusts over Egypt?",
       "options": [
-        "As the strongest man in Israel",
-        "As the most humble man on earth",
-        "As a man without friends",
-        "As a man who loved to argue"
+        "A great flood",
+        "An east wind",
+        "A new star",
+        "A long drought"
       ],
       "answer": 1,
-      "explain": "He did not need to prove his greatness."
+      "explain": "God used the wind to bring them and to take them away."
     },
     {
       "id": "pp-7-17-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Miriam",
-          "right": "Speaks against her brother"
+          "left": "East wind",
+          "right": "Brought the locusts"
         },
         {
-          "left": "Aaron",
-          "right": "Admits that they acted foolishly"
+          "left": "West wind",
+          "right": "Carried the locusts away"
         },
         {
-          "left": "The Lord",
-          "right": "Defends Moses"
+          "left": "Servants",
+          "right": "Said that Egypt was destroyed"
         },
         {
-          "left": "Moses",
-          "right": "Prays for his sister"
+          "left": "Pharaoh",
+          "right": "Wanted only the men to go"
         }
       ],
-      "explain": "God said that he speaks with Moses face to face."
+      "explain": "Moses insisted that young and old must go."
     },
     {
       "id": "pp-7-17-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Miriam and Aaron criticise Moses",
-        "God calls the three of them",
-        "Miriam becomes ill",
-        "Moses prays for her"
+        "Moses warns of locusts",
+        "Pharaoh offers to send only the men",
+        "Locusts cover the land",
+        "Pharaoh admits that he has sinned"
       ],
-      "explain": "Moses answered an insult with a prayer."
+      "explain": "He asked for mercy and then hardened his heart again."
     },
     {
       "id": "pp-7-17-e4",
       "type": "true_false",
-      "statement": "The people did not travel on until Miriam was brought back.",
+      "statement": "Pharaoh's own servants urged him to let the men go.",
       "answer": true,
-      "explain": "They waited for her for seven days."
+      "explain": "They said that Egypt was already destroyed."
     },
     {
       "id": "pp-7-17-e5",
       "type": "fill_gap",
-      "text": "God, please ___ her! cried Moses.",
+      "text": "How long wilt thou refuse to ___ thyself before me?",
       "options": [
-        "send",
-        "judge",
-        "heal"
+        "rest",
+        "prepare",
+        "humble"
       ],
       "answer": 2,
-      "explain": "His prayer for his sister is only a few words long."
+      "explain": "God asked a proud ruler to bow before him."
     }
   ],
-  "reflection": "For whom who has hurt you could you pray one short prayer?",
+  "reflection": "Where might pride be keeping you from bowing before God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

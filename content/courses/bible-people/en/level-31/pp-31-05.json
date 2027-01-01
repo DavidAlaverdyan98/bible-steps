@@ -6,27 +6,27 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "A shining cloud",
-  "passageLabel": "Peter on the mountain in the Gospel of Matthew",
+  "title": "On the water",
+  "passageLabel": "The Gospel of Matthew, the fourteenth chapter",
   "passageRef": {
     "book": "MAT",
-    "chapter": 17,
-    "verses": "1-8"
+    "chapter": 14,
+    "verses": "22-33"
   },
   "estMinutes": 4,
-  "summary": "Jesus takes Peter, James and John up a high mountain. There his face shines like the sun, and two great men of old speak with him. Peter is still making plans when a bright cloud interrupts him.",
+  "summary": "The ship was tossed, and Jesus came walking on the sea. Peter walked on the water to him, but seeing the wind he was afraid and began to sink, and Jesus caught him.",
   "exercises": [
     {
       "id": "pp-31-05-e1",
       "type": "fill_gap",
-      "text": "His clothes became white as the ___.",
+      "text": "O thou of little faith, wherefore didst thou ___?",
       "options": [
-        "sand",
-        "light",
-        "bread"
+        "sleep",
+        "doubt",
+        "shout"
       ],
       "answer": 1,
-      "explain": "For a moment the disciples saw who Jesus really is."
+      "explain": "Jesus caught him first, then asked."
     },
     {
       "id": "pp-31-05-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Moses",
-          "right": "Stands for the law"
+          "left": "Fourth watch",
+          "right": "When Jesus came"
         },
         {
-          "left": "Elijah",
-          "right": "Stands for the prophets"
+          "left": "Come",
+          "right": "His invitation"
         },
         {
-          "left": "The bright cloud",
-          "right": "God's presence"
+          "left": "Wind",
+          "right": "What frightened Peter"
         },
         {
-          "left": "Peter",
-          "right": "Says that it is good to be here"
+          "left": "Worshipped",
+          "right": "The disciples' response"
         }
       ],
-      "explain": "Years later Peter still wrote about what he had seen on that mountain."
+      "explain": "Jesus' hand is quick to rescue."
     },
     {
       "id": "pp-31-05-e3",
       "type": "multiple_choice",
-      "prompt": "How did Jesus help the frightened disciples up?",
+      "prompt": "What did Peter cry as he began to sink?",
       "options": [
-        "He went away",
-        "He touched them and said: do not be afraid",
-        "He gave them water",
-        "He called an angel"
+        "I cannot swim",
+        "Lord, save me",
+        "Turn the ship round",
+        "Bring me a rope"
       ],
       "answer": 1,
-      "explain": "The shining Lord had a gentle hand."
+      "explain": "It was a short and honest prayer."
     },
     {
       "id": "pp-31-05-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "They climb the mountain",
-        "Moses and Elijah appear",
-        "The voice comes from the cloud",
-        "Jesus touches them"
+        "The ship is tossed by waves",
+        "Jesus walks on the sea",
+        "Peter steps out",
+        "Jesus catches him as he sinks"
       ],
-      "explain": "They could not stay on the mountain, but the memory went down with them."
+      "explain": "Faith that fails can still cry out."
     },
     {
       "id": "pp-31-05-e5",
       "type": "true_false",
-      "statement": "The disciples fell face down when they heard the voice.",
-      "answer": true,
-      "explain": "They were filled with awe and could not look up."
+      "statement": "Peter walked all the way to Jesus without ever being afraid.",
+      "answer": false,
+      "explain": "Peter began to sink when he saw the wind. Fear turned his eyes from Jesus."
     }
   ],
-  "reflection": "Which bright moment with God gives you strength for ordinary days?",
+  "reflection": "Which wave is taking your eyes off Jesus?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

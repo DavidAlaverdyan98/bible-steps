@@ -6,27 +6,27 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "Take me instead of him",
-  "passageLabel": "Judah speaks for Benjamin in Genesis",
+  "title": "Dreams explained and a friend who forgot",
+  "passageLabel": "The Book of Genesis, the fortieth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 44,
-    "verses": "1-34"
+    "chapter": 40,
+    "verses": "9-23"
   },
   "estMinutes": 4,
-  "summary": "Joseph has his silver cup hidden in Benjamin's sack and says that Benjamin must stay as his slave. Now the brothers could leave the favourite son behind, as they once did. But Judah steps forward and offers himself as a slave, so that the boy can go home to his father.",
+  "summary": "Joseph told the butler that in three days he would be restored, and the baker that he would be put to death. It happened as he said, but the butler did not remember Joseph.",
   "exercises": [
     {
       "id": "pp-6-07-e1",
       "type": "fill_gap",
-      "text": "Let me stay as a slave in ___ of the boy, said Judah.",
+      "text": "Yet did not the chief butler remember Joseph, but ___ him.",
       "options": [
-        "place",
-        "praise",
-        "spite"
+        "forgat",
+        "visited",
+        "praised"
       ],
       "answer": 0,
-      "explain": "The man who once sold a brother now gives himself for one."
+      "explain": "Joseph had to wait still longer in prison."
     },
     {
       "id": "pp-6-07-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The silver cup",
-          "right": "Joseph's last test"
+          "left": "Three branches",
+          "right": "The butler's dream"
         },
         {
-          "left": "Benjamin",
-          "right": "Is accused without guilt"
+          "left": "Three baskets",
+          "right": "The baker's dream"
         },
         {
-          "left": "Judah",
-          "right": "Offers his own freedom"
+          "left": "Pharaoh's birthday",
+          "right": "When both men were dealt with"
         },
         {
-          "left": "Jacob",
-          "right": "Waits at home in fear"
+          "left": "Joseph",
+          "right": "Remained in prison"
         }
       ],
-      "explain": "The test shows that the brothers' hearts have truly changed."
+      "explain": "Every word came to pass, yet relief was delayed."
     },
     {
       "id": "pp-6-07-e3",
       "type": "multiple_choice",
-      "prompt": "Why did Judah plead so strongly for Benjamin?",
+      "prompt": "What did Joseph ask the butler to do?",
       "options": [
-        "He wanted the cup",
-        "Pharaoh had asked him to",
-        "Their father would die of grief without him",
-        "Benjamin was the strongest"
+        "To send word to his father",
+        "To pay the price of his freedom",
+        "To speak of him to Pharaoh",
+        "To bring him new clothes"
       ],
       "answer": 2,
-      "explain": "This time Judah thought first of his father's pain."
+      "explain": "He had done nothing to deserve the dungeon and hoped for help."
     },
     {
       "id": "pp-6-07-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The cup is hidden in the sack",
-        "The steward searches the bags",
-        "The brothers return in sorrow",
-        "Judah offers himself"
+        "The butler tells his dream",
+        "Joseph asks him to remember him",
+        "Pharaoh restores the butler on his birthday",
+        "The butler forgets Joseph"
       ],
-      "explain": "From Judah's family King David and later Jesus would come."
+      "explain": "God's timing was longer than Joseph had hoped."
     },
     {
       "id": "pp-6-07-e5",
       "type": "true_false",
-      "statement": "All the brothers returned to the city with Benjamin.",
-      "answer": true,
-      "explain": "They could have gone home free, but they did not leave him."
+      "statement": "As soon as he was free, the butler spoke up for Joseph.",
+      "answer": false,
+      "explain": "The chief butler did not remember Joseph but forgot him."
     }
   ],
-  "reflection": "For whom would you be ready to stand up at your own cost?",
+  "reflection": "How do you keep faith when people forget their promises to you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

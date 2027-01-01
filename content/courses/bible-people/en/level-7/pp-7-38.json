@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-38",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 38,
+  "version": 1,
+  "status": "draft",
+  "title": "Gifted workers",
+  "passageLabel": "The Book of Exodus, the thirty-first chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 31,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "God told Moses that he had called Bezaleel by name and filled him with his spirit, with skill in every kind of work. Aholiab and other wise workers would help make the tabernacle.",
+  "exercises": [
+    {
+      "id": "pp-7-38-e1",
+      "type": "true_false",
+      "statement": "Bezaleel learned all his skill from the craftsmen of Moab.",
+      "answer": false,
+      "explain": "God filled Bezaleel with wisdom for skilled work in gold and wood. Craft can also be a gift of God's spirit."
+    },
+    {
+      "id": "pp-7-38-e2",
+      "type": "multiple_choice",
+      "prompt": "Which tribe was Bezaleel from?",
+      "options": [
+        "Levi",
+        "Judah",
+        "Reuben",
+        "Benjamin"
+      ],
+      "answer": 1,
+      "explain": "His helper Aholiab was from the tribe of Dan."
+    },
+    {
+      "id": "pp-7-38-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks to Moses",
+        "He names Bezaleel",
+        "He gives Aholiab as a helper",
+        "Skilled people make what God commanded"
+      ],
+      "explain": "God honours both prayer and careful work."
+    },
+    {
+      "id": "pp-7-38-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bezaleel",
+          "right": "Called by name to do skilled work"
+        },
+        {
+          "left": "Aholiab",
+          "right": "Given as his helper"
+        },
+        {
+          "left": "Wisdom",
+          "right": "Put into the hearts of the skilled"
+        },
+        {
+          "left": "Tabernacle",
+          "right": "The work they were to make"
+        }
+      ],
+      "explain": "Gifts of many kinds built one holy place."
+    },
+    {
+      "id": "pp-7-38-e5",
+      "type": "fill_gap",
+      "text": "I have filled him with the ___ of God.",
+      "options": [
+        "spirit",
+        "field",
+        "house"
+      ],
+      "answer": 0,
+      "explain": "His ability served God's purpose."
+    }
+  ],
+  "reflection": "What practical skill could you offer in God's service?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

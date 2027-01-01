@@ -6,59 +6,59 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Mail for the exiles",
-  "passageLabel": "Jeremiah's letter to Babylon in the book of Jeremiah",
+  "title": "Tears for the people",
+  "passageLabel": "The Book of Jeremiah, the eighth chapter",
   "passageRef": {
     "book": "JER",
-    "chapter": 29,
-    "verses": "4-14"
+    "chapter": 8,
+    "verses": "18-22"
   },
   "estMinutes": 4,
-  "summary": "Many people have been taken away to Babylon and hope to come home very soon. Jeremiah writes them a letter with surprising advice: build houses, plant gardens and have families. They should even pray for the city that has taken them captive.",
+  "summary": "Jeremiah's heart was faint for his people, whose cry came from a far land. He mourned that the harvest was past and asked if there is no balm in Gilead.",
   "exercises": [
     {
       "id": "pp-21-05-e1",
       "type": "true_false",
-      "statement": "Jeremiah wrote that they would be home again within a few months.",
-      "answer": false,
-      "explain": "He wrote that seventy years would pass."
+      "statement": "Jeremiah said for the hurt of the daughter of my people am I hurt.",
+      "answer": true,
+      "explain": "He shared their pain."
     },
     {
       "id": "pp-21-05-e2",
       "type": "fill_gap",
-      "text": "Build houses and live in them, plant ___ and eat their fruit.",
+      "text": "The harvest is past, the summer is ended, and we are not ___.",
       "options": [
-        "gardens",
-        "swords",
-        "stones"
+        "saved",
+        "fed",
+        "ready"
       ],
       "answer": 0,
-      "explain": "Life was not to wait until everything was perfect."
+      "explain": "The chance seemed to have passed."
     },
     {
       "id": "pp-21-05-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The people are taken to Babylon",
-        "Jeremiah writes to them",
-        "They build and plant",
-        "God brings them back"
+        "His heart is faint",
+        "He hears the people's cry",
+        "He mourns that the harvest is past",
+        "He asks about balm in Gilead"
       ],
-      "explain": "Hope for the future gives strength for today."
+      "explain": "Compassion lies behind his warnings."
     },
     {
       "id": "pp-21-05-e4",
       "type": "multiple_choice",
-      "prompt": "Why should the exiles seek the good of the foreign city?",
+      "prompt": "What did Jeremiah ask about Gilead?",
       "options": [
-        "The king had paid them",
-        "It was their old home",
-        "Its peace would also be their peace",
-        "It had good food"
+        "Is there no king there",
+        "Is there no temple there",
+        "Is there no balm there",
+        "Is there no water there"
       ],
       "answer": 2,
-      "explain": "Whoever blesses his surroundings is blessed as well."
+      "explain": "He longed for healing."
     },
     {
       "id": "pp-21-05-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The letter",
-          "right": "Travels from Jerusalem to Babylon"
+          "left": "Balm",
+          "right": "Healing ointment asked for"
         },
         {
-          "left": "The false prophets",
-          "right": "Promise a quick return"
+          "left": "Physician",
+          "right": "Also asked about"
         },
         {
-          "left": "The seventy years",
-          "right": "God's time"
+          "left": "Harvest",
+          "right": "Is past"
         },
         {
-          "left": "The prayer for the city",
-          "right": "A sign of trust"
+          "left": "Daughter of my people",
+          "right": "Whose hurt grieved him"
         }
       ],
-      "explain": "God was with his people even in a foreign land."
+      "explain": "A prophet's tears are part of his message."
     }
   ],
-  "reflection": "How could you do good to the place where you live, even if it is not where you want to be?",
+  "reflection": "For whose pain can you pray today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "Letting Benjamin go",
+  "passageLabel": "The Book of Genesis, the forty-third chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 43,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "When the food ran out, Judah promised to be surety for Benjamin. Jacob agreed to let him go, sent gifts of balm, honey, spices and nuts with double money, and committed them to God's mercy.",
+  "exercises": [
+    {
+      "id": "pp-5-20-e1",
+      "type": "true_false",
+      "statement": "Judah refused to take any responsibility for Benjamin.",
+      "answer": false,
+      "explain": "Judah offered to take personal responsibility for Benjamin. He said that his father could require the boy from his hand."
+    },
+    {
+      "id": "pp-5-20-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The grain is eaten up",
+        "Judah promises to answer for Benjamin",
+        "Jacob tells them to take a present",
+        "He asks God to show them mercy"
+      ],
+      "explain": "At last he let go of what he most wanted to hold."
+    },
+    {
+      "id": "pp-5-20-e3",
+      "type": "fill_gap",
+      "text": "If I be bereaved of my children, I am ___.",
+      "options": [
+        "gathered",
+        "blessed",
+        "bereaved"
+      ],
+      "answer": 2,
+      "explain": "He accepted the risk and left the outcome with God."
+    },
+    {
+      "id": "pp-5-20-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Judah",
+          "right": "Became surety for Benjamin"
+        },
+        {
+          "left": "Balm and honey",
+          "right": "Part of the present"
+        },
+        {
+          "left": "Double money",
+          "right": "Carried down to Egypt"
+        },
+        {
+          "left": "God Almighty",
+          "right": "The one Jacob asked for mercy"
+        }
+      ],
+      "explain": "Wisdom, generosity and prayer went together."
+    },
+    {
+      "id": "pp-5-20-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Jacob ask God to give his sons before the man?",
+      "options": [
+        "Strength",
+        "Mercy",
+        "Riches",
+        "Fame"
+      ],
+      "answer": 1,
+      "explain": "He could do no more, so he placed them in God's hands."
+    }
+  ],
+  "reflection": "What do you need to release into God's hands?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

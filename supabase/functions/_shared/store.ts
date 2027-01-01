@@ -22,13 +22,16 @@ export type Profile = {
   goal: number;
   /** R27: learning data is stored only after this consent. */
   consented: boolean;
+  /** D104: when the account was made (the profile is made with it). */
+  createdAt: string;
 };
 
 export async function readProfile(tx: Tx, userId: string): Promise<Profile | null> {
   const rows = await tx<
-    { time_zone: string | null; changed: Date | null; goal: number; consent: Date | null; terms: Date | null; age: Date | null; terms_version: string | null }[]
+    { time_zone: string | null; changed: Date | null; goal: number; consent: Date | null; terms: Date | null; age: Date | null; terms_version: string | null; created_at: Date }[]
   >`select time_zone, time_zone_changed_at as changed, daily_goal_minutes as goal,
-       consent_learning_data_at as consent, terms_version, terms_accepted_at as terms, age_confirmed_at as age
+       consent_learning_data_at as consent, terms_version, terms_accepted_at as terms, age_confirmed_at as age,
+       created_at
       from public.profiles where user_id = ${userId}`;
   const row = rows[0];
   if (!row) return null;
@@ -42,6 +45,7 @@ export async function readProfile(tx: Tx, userId: string): Promise<Profile | nul
       termsAcceptedAt: iso(row.terms),
       ageConfirmedAt: iso(row.age),
     }, TERMS_VERSION) === 'none',
+    createdAt: row.created_at.toISOString(),
   };
 }
 

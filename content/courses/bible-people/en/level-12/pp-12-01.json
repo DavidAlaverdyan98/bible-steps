@@ -6,34 +6,34 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Tears at the feast",
-  "passageLabel": "Hannah's sorrow in the first book of Samuel",
+  "title": "Hannah's sorrow",
+  "passageLabel": "The First Book of Samuel, the first chapter",
   "passageRef": {
     "book": "1SA",
     "chapter": 1,
-    "verses": "1-20"
+    "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "Every year Elkanah's family goes to worship, and every year the other wife hurts Hannah because she has no children. Hannah cries and cannot eat. At last she goes to pray alone, tells God everything and makes a vow.",
+  "summary": "Hannah was loved by her husband Elkanah but had no children, and her rival provoked her. Each year at Shiloh she wept and would not eat.",
   "exercises": [
     {
       "id": "pp-12-01-e1",
       "type": "true_false",
-      "statement": "Elkanah's love was enough to take away Hannah's pain.",
-      "answer": false,
-      "explain": "He loved her and tried to comfort her, but she still wept."
+      "statement": "Elkanah loved Hannah although she had no children.",
+      "answer": true,
+      "explain": "His love did not depend on what she could give him."
     },
     {
       "id": "pp-12-01-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The family travels to the feast",
-        "Hannah is mocked and weeps",
-        "She prays with all her heart",
-        "A son is born to her"
+        "The family goes up to Shiloh",
+        "Peninnah provokes Hannah",
+        "Hannah weeps and will not eat",
+        "Elkanah asks why she is sad"
       ],
-      "explain": "The name Samuel reminded her that she had asked God for him."
+      "explain": "Her story starts with an honest sorrow."
     },
     {
       "id": "pp-12-01-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Elkanah",
-          "right": "Gives Hannah a special portion"
+          "left": "Hannah",
+          "right": "Had no children"
         },
         {
           "left": "Peninnah",
-          "right": "Mocks her year after year"
+          "right": "Had children and provoked her"
         },
         {
-          "left": "Eli",
-          "right": "Wishes her peace"
+          "left": "Elkanah",
+          "right": "Gave Hannah a worthy portion"
         },
         {
-          "left": "Hannah",
-          "right": "Makes a vow to God"
+          "left": "Shiloh",
+          "right": "Where the family worshipped"
         }
       ],
-      "explain": "The Lord remembered Hannah, says the Bible."
+      "explain": "God saw a woman whom others hurt."
     },
     {
       "id": "pp-12-01-e4",
       "type": "fill_gap",
-      "text": "Hannah told Eli that she was pouring out her ___ before the Lord.",
+      "text": "Therefore she wept, and did not ___.",
       "options": [
-        "oil",
-        "wine",
-        "soul"
+        "sing",
+        "sleep",
+        "eat"
       ],
       "answer": 2,
-      "explain": "Prayer can be more than polite words."
+      "explain": "Grief took even her appetite."
     },
     {
       "id": "pp-12-01-e5",
       "type": "multiple_choice",
-      "prompt": "What did Hannah do after the priest's blessing?",
+      "prompt": "Where did Elkanah go each year to worship the Lord?",
       "options": [
-        "She wept even more",
-        "She ate, and her face was no longer sad",
-        "She stopped coming to worship",
-        "She left her husband"
+        "To Damascus",
+        "To Shiloh",
+        "To Bethel only",
+        "To Jericho"
       ],
       "answer": 1,
-      "explain": "Nothing had changed outside, but she had given her pain to God."
+      "explain": "Hannah's pain came with her on the journey."
     }
   ],
-  "reflection": "What would you say to God if you poured out your whole soul?",
+  "reflection": "Which sorrow do you carry that others may not understand?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

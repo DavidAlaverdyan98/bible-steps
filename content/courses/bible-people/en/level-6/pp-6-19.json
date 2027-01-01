@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Keeping a nation alive",
+  "passageLabel": "The Book of Genesis, the forty-seventh chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 47,
+    "verses": "13-26"
+  },
+  "estMinutes": 4,
+  "summary": "As the famine went on, the people gave their money, their herds and at last their land in exchange for bread. Joseph gave them seed to sow, with a fifth of the harvest for Pharaoh, and they said he had saved their lives.",
+  "exercises": [
+    {
+      "id": "pp-6-19-e1",
+      "type": "fill_gap",
+      "text": "They said, thou hast saved our ___.",
+      "options": [
+        "lives",
+        "cattle",
+        "houses"
+      ],
+      "answer": 0,
+      "explain": "Survival mattered most in those terrible years."
+    },
+    {
+      "id": "pp-6-19-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Money",
+          "right": "Was spent first"
+        },
+        {
+          "left": "Cattle",
+          "right": "Were given next for bread"
+        },
+        {
+          "left": "Land",
+          "right": "Became Pharaoh's"
+        },
+        {
+          "left": "Seed",
+          "right": "Given so the people could sow again"
+        }
+      ],
+      "explain": "The story shows both wise care and the heavy cost of famine."
+    },
+    {
+      "id": "pp-6-19-e3",
+      "type": "multiple_choice",
+      "prompt": "What part of the harvest was to go to Pharaoh?",
+      "options": [
+        "The tenth part",
+        "The half",
+        "The seventh part",
+        "The fifth part"
+      ],
+      "answer": 3,
+      "explain": "The rest was for seed and for feeding their households."
+    },
+    {
+      "id": "pp-6-19-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The money fails in the land",
+        "The people bring their cattle",
+        "They offer themselves and their land",
+        "Joseph gives them seed to sow"
+      ],
+      "explain": "Step by step the famine took everything but life."
+    },
+    {
+      "id": "pp-6-19-e5",
+      "type": "true_false",
+      "statement": "The people told Joseph that he had saved their lives.",
+      "answer": true,
+      "explain": "His planning carried Egypt through years of hunger."
+    }
+  ],
+  "reflection": "How can those with responsibility care for people in a time of need?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

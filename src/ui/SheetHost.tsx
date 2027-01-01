@@ -22,6 +22,8 @@ type Entry = {
   id: string;
   scheme: ColorScheme;
   lamp: LampStyleId;
+  /** S08: touches outside the panel reach the screen below (it can still be scrolled). */
+  passThrough: boolean;
   render: (closing: boolean) => ReactNode;
 };
 type State = { entry: Entry; closing: boolean } | null;
@@ -61,7 +63,7 @@ export function SheetHost({ children }: { children: ReactNode }) {
         <View
           key={state.entry.id}
           style={StyleSheet.absoluteFill}
-          pointerEvents={active ? 'auto' : 'none'}
+          pointerEvents={active ? (state.entry.passThrough ? 'box-none' : 'auto') : 'none'}
           accessibilityViewIsModal={active}
           accessibilityElementsHidden={!active}
           importantForAccessibility={active ? 'auto' : 'no-hide-descendants'}
@@ -77,7 +79,15 @@ export function SheetHost({ children }: { children: ReactNode }) {
   );
 }
 
-export function SheetLayer({ visible, render }: { visible: boolean; render: Entry['render'] }) {
+export function SheetLayer({
+  visible,
+  render,
+  passThrough = false,
+}: {
+  visible: boolean;
+  render: Entry['render'];
+  passThrough?: boolean;
+}) {
   const host = useContext(Host);
   const focused = useScreenInView();
   const id = useId();
@@ -85,9 +95,9 @@ export function SheetLayer({ visible, render }: { visible: boolean; render: Entr
   const lamp = useLampStyle();
   useLayoutEffect(() => {
     if (!focused || !visible || !host) return;
-    host({ entry: { id, scheme, lamp, render }, closing: false });
+    host({ entry: { id, scheme, lamp, passThrough, render }, closing: false });
     return () => host((state) => (state?.entry.id === id ? { ...state, closing: true } : state));
-  }, [focused, visible, host, id, scheme, lamp, render]);
+  }, [focused, visible, host, id, scheme, lamp, passThrough, render]);
   return visible && !host ? render(false) : null;
 }
 const styles = StyleSheet.create({ fill: { flex: 1 } });

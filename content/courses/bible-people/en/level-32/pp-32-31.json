@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-31",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 31,
+  "version": 1,
+  "status": "draft",
+  "title": "All things new",
+  "passageLabel": "The Book of Revelation, the twenty-first chapter",
+  "passageRef": {
+    "book": "REV",
+    "chapter": 21,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "John saw a new heaven and a new earth and the new Jerusalem coming down. God shall dwell with men and wipe away all tears, and he who sits on the throne said, I make all things new.",
+  "exercises": [
+    {
+      "id": "pp-32-31-e1",
+      "type": "fill_gap",
+      "text": "And God shall wipe away all ___ from their eyes.",
+      "options": [
+        "tears",
+        "sleep",
+        "dust"
+      ],
+      "answer": 0,
+      "explain": "Comfort is promised by God himself."
+    },
+    {
+      "id": "pp-32-31-e2",
+      "type": "true_false",
+      "statement": "John saw a future where death and crying go on for ever.",
+      "answer": false,
+      "explain": "John saw a future with no more death or crying. The former things are passed away."
+    },
+    {
+      "id": "pp-32-31-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John sees a new heaven and earth",
+        "He sees the holy city",
+        "A voice says God dwells with men",
+        "God makes all things new"
+      ],
+      "explain": "The Bible ends with God and his people together."
+    },
+    {
+      "id": "pp-32-31-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "New Jerusalem",
+          "right": "Came down from God"
+        },
+        {
+          "left": "Tabernacle",
+          "right": "God dwelling with men"
+        },
+        {
+          "left": "Death",
+          "right": "No more"
+        },
+        {
+          "left": "Athirst",
+          "right": "Given the water of life freely"
+        }
+      ],
+      "explain": "Hope is the end of the story."
+    },
+    {
+      "id": "pp-32-31-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the one on the throne say?",
+      "options": [
+        "Nothing will change",
+        "The sea will rise again",
+        "I leave all things as before",
+        "I make all things new"
+      ],
+      "answer": 3,
+      "explain": "He said these words are true and faithful."
+    }
+  ],
+  "reflection": "Which sorrow do you long for God to end?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

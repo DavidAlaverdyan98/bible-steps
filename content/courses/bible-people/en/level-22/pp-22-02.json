@@ -6,22 +6,22 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Sweet as honey",
-  "passageLabel": "Ezekiel eats the scroll in the book of Ezekiel",
+  "title": "Stand up",
+  "passageLabel": "The Book of Ezekiel, the second chapter",
   "passageRef": {
     "book": "EZK",
-    "chapter": 3,
-    "verses": "1-21"
+    "chapter": 2,
+    "verses": "1-10"
   },
   "estMinutes": 4,
-  "summary": "God gives Ezekiel a scroll and tells him to eat it, and it tastes sweet. Then he sends him to his own people, who will be harder to reach than strangers. For seven days Ezekiel sits silently among the exiles before he says anything.",
+  "summary": "God told Ezekiel to stand on his feet, and the spirit set him up. He was sent to a rebellious people, to speak whether they would hear or not, without being afraid of their words.",
   "exercises": [
     {
       "id": "pp-22-02-e1",
       "type": "true_false",
-      "statement": "God said that foreigners would be less willing to listen than Israel.",
-      "answer": false,
-      "explain": "He said that foreigners would listen, but his own people had a hard forehead."
+      "statement": "God sent Ezekiel to people who had rebelled.",
+      "answer": true,
+      "explain": "The mission would not be easy."
     },
     {
       "id": "pp-22-02-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The scroll",
-          "right": "God's words taken deep inside"
+          "left": "Rebellious",
+          "right": "A house that had turned away"
         },
         {
-          "left": "The honey",
-          "right": "The taste of God's word"
+          "left": "Hear",
+          "right": "Whether they will or not"
         },
         {
-          "left": "The river Chebar",
-          "right": "Where the exiles live"
+          "left": "Afraid",
+          "right": "Be not afraid of their words"
         },
         {
-          "left": "The silence",
-          "right": "Time spent beside sufferers"
+          "left": "Prophet",
+          "right": "They shall know one was among them"
         }
       ],
-      "explain": "Only what we have taken in ourselves can we pass on."
+      "explain": "Faithfulness does not depend on the response."
     },
     {
       "id": "pp-22-02-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Ezekiel eats the scroll",
-        "The Spirit lifts him up",
-        "He sits with the exiles",
-        "He is given the duty to warn"
+        "God calls him to stand",
+        "The spirit sets him up",
+        "God sends him to Israel",
+        "He tells him not to fear"
       ],
-      "explain": "A good messenger first listens, then sits with people, and then speaks."
+      "explain": "Courage comes from the one who sends."
     },
     {
       "id": "pp-22-02-e4",
       "type": "fill_gap",
-      "text": "I sat there among them for seven ___, overwhelmed.",
+      "text": "Son of man, stand upon thy ___, and I will speak unto thee.",
       "options": [
-        "years",
-        "hours",
-        "days"
+        "hands",
+        "knees",
+        "feet"
       ],
       "answer": 2,
-      "explain": "Before he spoke to the people, he shared their sorrow."
+      "explain": "God called him to stand and listen."
     },
     {
       "id": "pp-22-02-e5",
       "type": "multiple_choice",
-      "prompt": "To what did God make Ezekiel's forehead like?",
+      "prompt": "What set Ezekiel on his feet?",
       "options": [
-        "A soft wool",
-        "A hard stone",
-        "A mirror",
-        "A golden plate"
+        "His own strength",
+        "The spirit",
+        "A guard",
+        "A staff"
       ],
       "answer": 1,
-      "explain": "He would need firmness among stubborn people."
+      "explain": "God gives what his command requires."
     }
   ],
-  "reflection": "Which word of God has tasted sweet to you?",
+  "reflection": "What hard word have you avoided saying kindly and truthfully?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-41",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 41,
+  "version": 1,
+  "status": "draft",
+  "title": "A living hope",
+  "passageLabel": "The First Letter of Peter, the first chapter",
+  "passageRef": {
+    "book": "1PE",
+    "chapter": 1,
+    "verses": "3-9"
+  },
+  "estMinutes": 4,
+  "summary": "Peter blessed God, who in mercy gave us new birth to a lively hope by the resurrection of Jesus. Our inheritance is kept in heaven, and faith tried by fire is more precious than gold.",
+  "exercises": [
+    {
+      "id": "pp-31-41-e1",
+      "type": "multiple_choice",
+      "prompt": "To what is our faith compared when tried?",
+      "options": [
+        "Water poured out",
+        "Gold tried with fire",
+        "A cracked jar",
+        "Grass that withers"
+      ],
+      "answer": 1,
+      "explain": "Faith is far more precious."
+    },
+    {
+      "id": "pp-31-41-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mercy",
+          "right": "God's abundant gift"
+        },
+        {
+          "left": "Lively hope",
+          "right": "By the resurrection"
+        },
+        {
+          "left": "Inheritance",
+          "right": "Reserved in heaven"
+        },
+        {
+          "left": "Trial",
+          "right": "Of your faith"
+        }
+      ],
+      "explain": "The one who failed now encouraged others in trials."
+    },
+    {
+      "id": "pp-31-41-e3",
+      "type": "fill_gap",
+      "text": "To an inheritance incorruptible, and undefiled, and that fadeth not ___.",
+      "options": [
+        "over",
+        "away",
+        "out"
+      ],
+      "answer": 1,
+      "explain": "It is kept for us."
+    },
+    {
+      "id": "pp-31-41-e4",
+      "type": "true_false",
+      "statement": "Peter linked hope to the resurrection of Jesus.",
+      "answer": true,
+      "explain": "It is a living hope."
+    },
+    {
+      "id": "pp-31-41-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God gives new birth",
+        "An inheritance is reserved",
+        "Faith is tested",
+        "It ends in salvation"
+      ],
+      "explain": "Suffering is seen in the light of glory."
+    }
+  ],
+  "reflection": "What gives you hope in a hard season?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-28",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 28,
+  "version": 1,
+  "status": "draft",
+  "title": "We cannot but speak",
+  "passageLabel": "The Acts of the Apostles, the fourth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 4,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "The rulers arrested Peter and John and asked by what name they had healed. Peter, filled with the Holy Ghost, named Jesus, and they said they could not but speak what they had seen and heard.",
+  "exercises": [
+    {
+      "id": "pp-31-28-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the council command them?",
+      "options": [
+        "To heal no one for a week",
+        "To pay a fine of silver",
+        "Not to speak or teach in Jesus' name",
+        "To leave the country"
+      ],
+      "answer": 2,
+      "explain": "Peter and John refused to be silent."
+    },
+    {
+      "id": "pp-31-28-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Annas",
+          "right": "High priest"
+        },
+        {
+          "left": "Caiaphas",
+          "right": "Present at the council"
+        },
+        {
+          "left": "Stone",
+          "right": "Set at nought by builders"
+        },
+        {
+          "left": "Five thousand",
+          "right": "Number of men believing"
+        }
+      ],
+      "explain": "There is salvation in no other name."
+    },
+    {
+      "id": "pp-31-28-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter and John are arrested",
+        "They are brought before the council",
+        "Peter speaks of Jesus",
+        "They refuse to be silent"
+      ],
+      "explain": "Courage came from being with Jesus."
+    },
+    {
+      "id": "pp-31-28-e4",
+      "type": "fill_gap",
+      "text": "For we cannot but speak the things which we have ___ and heard.",
+      "options": [
+        "sung",
+        "sold",
+        "seen"
+      ],
+      "answer": 2,
+      "explain": "Their witness was first hand."
+    },
+    {
+      "id": "pp-31-28-e5",
+      "type": "true_false",
+      "statement": "Peter was too afraid to say anything before the council.",
+      "answer": false,
+      "explain": "Peter spoke boldly before the council. The rulers marvelled at unlearned men."
+    }
+  ],
+  "reflection": "What have you seen God do that you cannot keep quiet about?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,46 +6,46 @@
   "position": 12,
   "version": 1,
   "status": "draft",
-  "title": "Ten words at the mountain",
-  "passageLabel": "Moses and the commandments in Exodus",
+  "title": "Water turned to blood",
+  "passageLabel": "The Book of Exodus, the seventh chapter",
   "passageRef": {
     "book": "EXO",
-    "chapter": 20,
-    "verses": "1-21"
+    "chapter": 7,
+    "verses": "14-25"
   },
   "estMinutes": 4,
-  "summary": "At the mountain God first says who he is: the one who brought the people out of slavery. Then he gives them ten commands about loving God and treating other people rightly. The people are afraid of the thunder and ask Moses to speak to them instead of God.",
+  "summary": "Moses met Pharaoh by the river in the morning and said, Let my people go. When the water was struck it turned to blood, the fish died and the river stank, and Pharaoh went home unmoved.",
   "exercises": [
     {
       "id": "pp-7-12-e1",
       "type": "fill_gap",
-      "text": "Moses went near to the thick ___ where God was.",
+      "text": "In this thou shalt know that I am the ___.",
       "options": [
-        "darkness",
-        "forest",
-        "wall"
+        "Lord",
+        "king",
+        "Maker of Egypt only"
       ],
       "answer": 0,
-      "explain": "While others stepped back, Moses went closer."
+      "explain": "The plagues were meant to make God known."
     },
     {
       "id": "pp-7-12-e2",
       "type": "true_false",
-      "statement": "Moses told the people that God had come to frighten them away.",
+      "statement": "The Egyptians could still drink the water of the river.",
       "answer": false,
-      "explain": "He told them not to be afraid, because God had come to keep them from sin."
+      "explain": "The river stank and they could not drink from it."
     },
     {
       "id": "pp-7-12-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God says who he is",
-        "He gives his commands",
-        "The people tremble at the thunder",
-        "Moses goes near to God"
+        "Moses warns Pharaoh by the river",
+        "The rod is lifted and the water struck",
+        "The water turns to blood",
+        "Pharaoh goes into his house unmoved"
       ],
-      "explain": "The rules came after the rescue, so they are an answer to love."
+      "explain": "Seven days passed after the Lord had struck the river."
     },
     {
       "id": "pp-7-12-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "No other gods",
-          "right": "Give God the first place"
+          "left": "The fish",
+          "right": "Died in the river"
         },
         {
-          "left": "No false witness",
-          "right": "Speak the truth about others"
+          "left": "The river",
+          "right": "Stank"
         },
         {
-          "left": "Do not covet",
-          "right": "Guard your heart"
+          "left": "The Egyptians",
+          "right": "Dug around the river for water to drink"
         },
         {
-          "left": "Rest on the seventh day",
-          "right": "Make time for God and people"
+          "left": "The magicians",
+          "right": "Did so with their enchantments"
         }
       ],
-      "explain": "The commands show free people how to stay free."
+      "explain": "The river that Egypt trusted became a source of grief."
     },
     {
       "id": "pp-7-12-e5",
       "type": "multiple_choice",
-      "prompt": "Which command comes with a promise of long life in the land?",
+      "prompt": "Where was Moses told to stand to meet Pharaoh?",
       "options": [
-        "Do not kill",
-        "Honour your father and your mother",
-        "Do not steal",
-        "Do not covet"
+        "In the market of the city",
+        "By the brink of the river",
+        "At the door of a temple",
+        "On the roof of the palace"
       ],
       "answer": 1,
-      "explain": "The apostle Paul later calls it the first command with a promise."
+      "explain": "Pharaoh went out to the water in the morning."
     }
   ],
-  "reflection": "Which of the ten commands speaks most clearly to your life now?",
+  "reflection": "What do you rely on that could fail you if God were not with you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

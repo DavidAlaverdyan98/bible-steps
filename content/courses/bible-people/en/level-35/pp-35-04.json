@@ -6,28 +6,28 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Running with bad news",
-  "passageLabel": "Mary Magdalene finds the open tomb in the Gospel of John",
+  "title": "Spices at sunrise",
+  "passageLabel": "The Gospel of Mark, the sixteenth chapter",
   "passageRef": {
-    "book": "JHN",
-    "chapter": 20,
-    "verses": "1-10"
+    "book": "MRK",
+    "chapter": 16,
+    "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "It is still dark when Mary Magdalene comes to the tomb. She sees that the stone has been taken away, and she draws the only conclusion that seems possible. She runs to Peter and the other disciple, and they in turn run back to the tomb.",
+  "summary": "After the sabbath Mary Magdalene and others bought sweet spices and came early to anoint Jesus. They found the great stone rolled away, and a young man told them he was risen.",
   "exercises": [
     {
       "id": "pp-35-04-e1",
       "type": "multiple_choice",
-      "prompt": "To whom did Mary run first with the news?",
+      "prompt": "What did the women ask on the way?",
       "options": [
-        "To Simon Peter and the disciple whom Jesus loved",
-        "To her family in Magdala",
-        "To the temple guards",
-        "To Pilate"
+        "Who shall roll us away the stone",
+        "What shall we eat",
+        "Where is the gardener",
+        "Who will carry the spices"
       ],
       "answer": 0,
-      "explain": "She did not want to carry her fear alone."
+      "explain": "The stone was very great."
     },
     {
       "id": "pp-35-04-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The darkness",
-          "right": "The hour of her coming"
+          "left": "Sweet spices",
+          "right": "To anoint him"
         },
         {
-          "left": "The missing stone",
-          "right": "Gives her a fright"
+          "left": "Rising of the sun",
+          "right": "When they came"
         },
         {
-          "left": "Her running",
-          "right": "Sets the others in motion"
+          "left": "Young man",
+          "right": "In a long white garment"
         },
         {
-          "left": "The empty tomb",
-          "right": "A riddle for all of them"
+          "left": "Galilee",
+          "right": "Where they would see him"
         }
       ],
-      "explain": "Mary understood it wrongly, and yet she did the right thing: she went and told."
+      "explain": "They came to mourn and heard good news."
     },
     {
       "id": "pp-35-04-e3",
       "type": "true_false",
-      "statement": "Mary waited until sunrise because she was afraid of the dark.",
-      "answer": false,
-      "explain": "Love had brought her there before daylight."
+      "statement": "The women came to anoint a dead body.",
+      "answer": true,
+      "explain": "They did not yet expect a risen Lord."
     },
     {
       "id": "pp-35-04-e4",
       "type": "fill_gap",
-      "text": "We do not ___ where they have laid him, said Mary.",
+      "text": "He is risen; he is not ___: behold the place where they laid him.",
       "options": [
-        "ask",
-        "know",
-        "care"
+        "true",
+        "here",
+        "old"
       ],
       "answer": 1,
-      "explain": "At this moment she was looking for a dead body and not for a living Lord."
+      "explain": "The tomb was empty."
     },
     {
       "id": "pp-35-04-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Mary comes in the dark",
-        "She sees the open tomb",
-        "She tells the two disciples",
-        "The two run to look for themselves"
+        "The sabbath ends",
+        "They buy spices",
+        "They see the stone rolled away",
+        "They hear that he is risen"
       ],
-      "explain": "Before the great joy came a moment of confusion."
+      "explain": "The problem they feared was already solved."
     }
   ],
-  "reflection": "What do you do when you do not understand what God is doing?",
+  "reflection": "What stone do you worry about before you arrive?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

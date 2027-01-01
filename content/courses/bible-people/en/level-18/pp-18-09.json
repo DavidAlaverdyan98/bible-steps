@@ -6,59 +6,59 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "Open his eyes",
-  "passageLabel": "Elisha in Dothan in the second book of Kings",
+  "title": "Death in the pot",
+  "passageLabel": "The Second Book of the Kings, the fourth chapter",
   "passageRef": {
     "book": "2KI",
-    "chapter": 6,
-    "verses": "8-23"
+    "chapter": 4,
+    "verses": "38-41"
   },
   "estMinutes": 4,
-  "summary": "The king of Syria sends an army at night to catch Elisha, because the prophet always knows his secret plans. In the morning the servant sees horses and chariots around the town and is terrified. Elisha prays, and the servant sees the hills full of horses and chariots of fire.",
+  "summary": "During a famine the sons of the prophets cooked a stew that had wild gourds in it. Elisha cast meal into the pot, and there was no more harm in it.",
   "exercises": [
     {
       "id": "pp-18-09-e1",
       "type": "true_false",
-      "statement": "Elisha had the captured soldiers killed.",
-      "answer": false,
-      "explain": "He asked the king to give them food and water and to let them go home."
+      "statement": "Someone gathered wild gourds without knowing what they were.",
+      "answer": true,
+      "explain": "An honest mistake put them all at risk."
     },
     {
       "id": "pp-18-09-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The army surrounds the town at night",
-        "The servant sees the chariots of fire",
-        "Elisha leads the soldiers away",
-        "They eat and return to their master"
+        "Elisha tells the servant to set on a great pot",
+        "Wild gourds are shred into it",
+        "The men cry out about the danger",
+        "Elisha casts in meal"
       ],
-      "explain": "Elisha defeated his enemies with a prayer and a meal."
+      "explain": "The harm was turned to good."
     },
     {
       "id": "pp-18-09-e3",
       "type": "fill_gap",
-      "text": "Lord, open his ___, so that he may see.",
+      "text": "O thou man of God, there is ___ in the pot.",
       "options": [
-        "book",
-        "eyes",
-        "gate"
+        "silver",
+        "death",
+        "gold"
       ],
       "answer": 1,
-      "explain": "Elisha prayed not for more help but for his friend to see it."
+      "explain": "The men could not eat it."
     },
     {
       "id": "pp-18-09-e4",
       "type": "multiple_choice",
-      "prompt": "What did Elisha say to calm his servant?",
+      "prompt": "What did Elisha put into the pot?",
       "options": [
-        "We must run at once",
-        "The king will pay them",
-        "The enemy is asleep",
-        "Those with us are more than those with them"
+        "Salt",
+        "Honey",
+        "Oil",
+        "Meal"
       ],
       "answer": 3,
-      "explain": "He could see what the servant could not yet see."
+      "explain": "A simple act made the food safe."
     },
     {
       "id": "pp-18-09-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The Syrian king",
-          "right": "Wonders who betrays his plans"
+          "left": "Gilgal",
+          "right": "Where Elisha came again"
         },
         {
-          "left": "The servant",
-          "right": "Sees only the danger"
+          "left": "Dearth",
+          "right": "Hunger in the land"
         },
         {
-          "left": "The blinded soldiers",
-          "right": "Are led into Samaria"
+          "left": "Wild vine",
+          "right": "Where the gourds were found"
         },
         {
-          "left": "The great meal",
-          "right": "Ends the fighting"
+          "left": "Meal",
+          "right": "Cast into the pot"
         }
       ],
-      "explain": "Kindness did what no battle had done."
+      "explain": "God cared for his servants in a time of want."
     }
   ],
-  "reflection": "Whom could you surprise with kindness instead of paying them back?",
+  "reflection": "Who can you call on when something goes wrong?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

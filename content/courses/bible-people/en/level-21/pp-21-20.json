@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "A false hope",
+  "passageLabel": "The Book of Jeremiah, the twenty-eighth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 28,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "Hananiah promised that the yoke of Babylon would be broken within two years. Jeremiah wished it were so, but warned that the word of peace is proven only when it comes to pass.",
+  "exercises": [
+    {
+      "id": "pp-21-20-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Jeremiah say in reply to Hananiah?",
+      "options": [
+        "Amen: the Lord do so",
+        "You are a great prophet",
+        "I was wrong",
+        "Let us flee to Egypt"
+      ],
+      "answer": 0,
+      "explain": "He wished the good, but doubted the promise."
+    },
+    {
+      "id": "pp-21-20-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hananiah",
+          "right": "The prophet of Gibeon"
+        },
+        {
+          "left": "Two full years",
+          "right": "His promise of return"
+        },
+        {
+          "left": "Jeconiah",
+          "right": "Captive king he said would come back"
+        },
+        {
+          "left": "Sent not",
+          "right": "God had not sent Hananiah"
+        }
+      ],
+      "explain": "Pleasant words are not always true words."
+    },
+    {
+      "id": "pp-21-20-e3",
+      "type": "fill_gap",
+      "text": "The prophet which prophesieth of peace, when the word of the prophet shall come to ___, then shall the prophet be known.",
+      "options": [
+        "pass",
+        "end",
+        "mind"
+      ],
+      "answer": 0,
+      "explain": "Time would test the message."
+    },
+    {
+      "id": "pp-21-20-e4",
+      "type": "true_false",
+      "statement": "Hananiah promised the temple vessels would return within two years.",
+      "answer": true,
+      "explain": "His words sounded hopeful."
+    },
+    {
+      "id": "pp-21-20-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hananiah promises quick freedom",
+        "Jeremiah says amen, may it be so",
+        "He gives a test of a true prophet",
+        "God later says Hananiah was not sent"
+      ],
+      "explain": "Hope must rest on God's word."
+    }
+  ],
+  "reflection": "Which comforting message should you test carefully?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

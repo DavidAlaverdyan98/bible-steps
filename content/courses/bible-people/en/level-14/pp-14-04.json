@@ -6,47 +6,47 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Between a father and a friend",
-  "passageLabel": "Jonathan and David part in the first book of Samuel",
+  "title": "A covenant of friends",
+  "passageLabel": "The First Book of Samuel, the eighteenth chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 20,
-    "verses": "1-42"
+    "chapter": 18,
+    "verses": "1-5"
   },
   "estMinutes": 4,
-  "summary": "David says that there is only a step between him and death. Jonathan cannot believe it, and at the new moon feast he tests his father's heart. That evening he learns the truth, and the next morning he has to send his best friend away.",
+  "summary": "Jonathan's soul was knit with David's soul, and he loved him as his own soul. They made a covenant, and Jonathan gave David his robe and weapons.",
   "exercises": [
     {
       "id": "pp-14-04-e1",
       "type": "true_false",
-      "statement": "Jonathan ate nothing on the second day of the feast.",
+      "statement": "Jonathan gave David his robe, sword, bow and belt.",
       "answer": true,
-      "explain": "He was grieved because his father had treated David shamefully."
+      "explain": "He honoured the man who might one day replace him."
     },
     {
       "id": "pp-14-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "David asks what he has done wrong",
-        "Saul notices the empty place",
-        "Jonathan leaves the table",
-        "The friends weep and part"
+        "David finishes speaking to Saul",
+        "Jonathan's soul is knit with David's",
+        "They make a covenant",
+        "Jonathan gives him his robe and arms"
       ],
-      "explain": "Go in peace, said Jonathan, though his own heart was breaking."
+      "explain": "Jonathan did not envy David's gifts."
     },
     {
       "id": "pp-14-04-e3",
       "type": "multiple_choice",
-      "prompt": "What did Jonathan ask David to promise?",
+      "prompt": "How did Jonathan love David?",
       "options": [
-        "A revenge on Saul",
-        "A house in Bethlehem",
-        "Half of the kingdom",
-        "Kindness to his family for ever"
+        "As a rival to be watched",
+        "Only for his songs",
+        "Only as a servant",
+        "As his own soul"
       ],
       "answer": 3,
-      "explain": "Jonathan already believed that God would give David victory."
+      "explain": "The friendship was deep and loyal."
     },
     {
       "id": "pp-14-04-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The empty seat",
-          "right": "Makes Saul ask questions"
+          "left": "Covenant",
+          "right": "Made between the two"
         },
         {
-          "left": "The new moon",
-          "right": "The time of the feast"
+          "left": "Robe",
+          "right": "Jonathan took it off and gave it"
         },
         {
-          "left": "The boy",
-          "right": "Knows nothing of the plan"
+          "left": "Saul",
+          "right": "Would not let David go home"
         },
         {
-          "left": "The stone in the field",
-          "right": "Where David waits"
+          "left": "People",
+          "right": "Accepted David in their sight"
         }
       ],
-      "explain": "Everyday things carried a secret that saved a life."
+      "explain": "Love showed itself in generous gifts."
     },
     {
       "id": "pp-14-04-e5",
       "type": "fill_gap",
-      "text": "Whatever your soul ___, I will do it for you, said Jonathan.",
+      "text": "The soul of Jonathan was ___ with the soul of David.",
       "options": [
-        "desires",
-        "forgets",
-        "loses"
+        "knit",
+        "compared",
+        "weighed"
       ],
       "answer": 0,
-      "explain": "These are words of a friend who holds nothing back."
+      "explain": "Their hearts were joined closely."
     }
   ],
-  "reflection": "When were you torn between two people whom you love?",
+  "reflection": "Is there someone whose success you can celebrate without envy?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

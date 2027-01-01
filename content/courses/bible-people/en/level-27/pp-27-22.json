@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "Praying for friends",
+  "passageLabel": "The Book of Job, the forty-second chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 42,
+    "verses": "7-9"
+  },
+  "estMinutes": 4,
+  "summary": "The Lord was angry with the three friends for not speaking rightly about him. He told them to go to Job and offer a sacrifice, and Job would pray for them, and the Lord accepted him.",
+  "exercises": [
+    {
+      "id": "pp-27-22-e1",
+      "type": "true_false",
+      "statement": "God asked Job to pray for the friends who had hurt him.",
+      "answer": true,
+      "explain": "Forgiveness followed the pain."
+    },
+    {
+      "id": "pp-27-22-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Eliphaz",
+          "right": "First to be spoken to"
+        },
+        {
+          "left": "Bildad",
+          "right": "One of the friends"
+        },
+        {
+          "left": "Zophar",
+          "right": "The third friend"
+        },
+        {
+          "left": "Offering",
+          "right": "Seven bullocks and seven rams"
+        }
+      ],
+      "explain": "God restores relationships through prayer."
+    },
+    {
+      "id": "pp-27-22-e3",
+      "type": "fill_gap",
+      "text": "My servant Job shall ___ for you: for him will I accept.",
+      "options": [
+        "build",
+        "pray",
+        "pay"
+      ],
+      "answer": 1,
+      "explain": "God chose Job to intercede."
+    },
+    {
+      "id": "pp-27-22-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Lord speaks to Eliphaz",
+        "The friends offer a sacrifice",
+        "Job prays for them",
+        "The Lord accepts Job"
+      ],
+      "explain": "Grace worked in both directions."
+    },
+    {
+      "id": "pp-27-22-e5",
+      "type": "multiple_choice",
+      "prompt": "Why was God angry with the three friends?",
+      "options": [
+        "They had not wept enough",
+        "They had not spoken of him rightly",
+        "They had left too soon",
+        "They had refused to eat"
+      ],
+      "answer": 1,
+      "explain": "Job had spoken what was right."
+    }
+  ],
+  "reflection": "Whom do you need to pray for although they hurt you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

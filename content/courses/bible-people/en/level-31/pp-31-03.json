@@ -6,59 +6,59 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Eyes on Jesus",
-  "passageLabel": "Peter on the water in the Gospel of Matthew",
+  "title": "Sickness at home",
+  "passageLabel": "The Gospel of Mark, the first chapter",
   "passageRef": {
-    "book": "MAT",
-    "chapter": 14,
-    "verses": "22-33"
+    "book": "MRK",
+    "chapter": 1,
+    "verses": "29-31"
   },
   "estMinutes": 4,
-  "summary": "The disciples are fighting against wind and waves in the dark, while Jesus prays on the mountain. Shortly before dawn he comes to them across the water. Peter wants to go to him, and Jesus says only one word: come.",
+  "summary": "In the house of Simon and Andrew, Simon's wife's mother lay sick of a fever. Jesus took her by the hand and lifted her up, and the fever left, and she ministered unto them.",
   "exercises": [
     {
       "id": "pp-31-03-e1",
       "type": "fill_gap",
-      "text": "Take ___! It is I, said Jesus to the frightened men.",
+      "text": "And immediately the fever left her, and she ___ unto them.",
       "options": [
-        "turns",
-        "bread",
-        "heart"
+        "slept",
+        "complained",
+        "ministered"
       ],
       "answer": 2,
-      "explain": "His voice reached them before the storm stopped."
+      "explain": "She served once she was healed."
     },
     {
       "id": "pp-31-03-e2",
       "type": "true_false",
-      "statement": "Peter began to sink when he noticed the wind.",
-      "answer": true,
-      "explain": "As long as he looked at Jesus, the water held him."
+      "statement": "Peter lived alone and had no family at all.",
+      "answer": false,
+      "explain": "Peter had a wife, and her mother was sick. The gospel shows he had a family at home."
     },
     {
       "id": "pp-31-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The boat struggles in the waves",
-        "Peter climbs out",
-        "Peter is afraid and sinks",
-        "They worship Jesus in the boat"
+        "They leave the synagogue",
+        "They enter Simon's house",
+        "They tell Jesus of her",
+        "He lifts her up and she serves"
       ],
-      "explain": "Even little faith is caught by a strong hand."
+      "explain": "Jesus cared about Peter's home too."
     },
     {
       "id": "pp-31-03-e4",
       "type": "multiple_choice",
-      "prompt": "What did Jesus ask Peter when he had caught him?",
+      "prompt": "What did Jesus do for the sick woman?",
       "options": [
-        "Can you swim",
-        "Why did you doubt",
-        "Where is your boat",
-        "Who pushed you"
+        "Sent her to the priest",
+        "Took her by the hand and lifted her up",
+        "Gave her medicine",
+        "Told her to fast"
       ],
       "answer": 1,
-      "explain": "His hand was quicker than his question."
+      "explain": "The fever left her immediately."
     },
     {
       "id": "pp-31-03-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The mountain",
-          "right": "Where Jesus prayed alone"
+          "left": "House",
+          "right": "Of Simon and Andrew"
         },
         {
-          "left": "The other disciples",
-          "right": "Stay in the boat"
+          "left": "Fever",
+          "right": "Her sickness"
         },
         {
-          "left": "The hand of Jesus",
-          "right": "Holds Peter at once"
+          "left": "Hand",
+          "right": "Jesus lifted her"
         },
         {
-          "left": "The wind",
-          "right": "Stops when they climb in"
+          "left": "Ministered",
+          "right": "Her response"
         }
       ],
-      "explain": "Peter failed after a few steps, but he was the only one who had stepped out."
+      "explain": "Healing led to service."
     }
   ],
-  "reflection": "What is the wind that takes your eyes off Jesus?",
+  "reflection": "What concern at home can you bring to Jesus?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

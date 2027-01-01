@@ -1,0 +1,93 @@
+{
+  "id": "pp-30-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 30,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Leaving by night",
+  "passageLabel": "The Gospel of Matthew, the second chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 2,
+    "verses": "13-15"
+  },
+  "estMinutes": 4,
+  "summary": "Warned in a dream, Joseph rose by night and took the child and his mother into Egypt. There they stayed until Herod died, so the word Out of Egypt have I called my son was fulfilled.",
+  "exercises": [
+    {
+      "id": "pp-30-06-e1",
+      "type": "fill_gap",
+      "text": "When he arose, he took the young child and his mother by ___, and departed into Egypt.",
+      "options": [
+        "boat",
+        "night",
+        "day"
+      ],
+      "answer": 1,
+      "explain": "He did not wait for morning."
+    },
+    {
+      "id": "pp-30-06-e2",
+      "type": "multiple_choice",
+      "prompt": "Where did Joseph take his family?",
+      "options": [
+        "To Babylon",
+        "To Samaria",
+        "Into Egypt",
+        "To the desert of Sinai"
+      ],
+      "answer": 2,
+      "explain": "The angel told him where to go."
+    },
+    {
+      "id": "pp-30-06-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The wise men depart",
+        "The angel warns Joseph",
+        "Joseph leaves by night",
+        "The family stays in Egypt"
+      ],
+      "explain": "Protecting others may mean leaving everything."
+    },
+    {
+      "id": "pp-30-06-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Herod",
+          "right": "Sought the child"
+        },
+        {
+          "left": "Dream",
+          "right": "Brought the warning"
+        },
+        {
+          "left": "Egypt",
+          "right": "Place of safety"
+        },
+        {
+          "left": "Hosea",
+          "right": "The prophet whose words came true"
+        }
+      ],
+      "explain": "A father's quick obedience saved the child."
+    },
+    {
+      "id": "pp-30-06-e5",
+      "type": "true_false",
+      "statement": "Joseph waited many months before he left.",
+      "answer": false,
+      "explain": "Joseph left at once, even by night. He protected those entrusted to him."
+    }
+  ],
+  "reflection": "Whom has God trusted to your care, and how do you protect them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

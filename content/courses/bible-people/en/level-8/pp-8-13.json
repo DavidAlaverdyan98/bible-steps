@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "The captain of the Lord's army",
+  "passageLabel": "The Book of Joshua, the fifth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 5,
+    "verses": "13-15"
+  },
+  "estMinutes": 4,
+  "summary": "Near Jericho Joshua saw a man with a drawn sword who said he came as captain of the Lord's army. Joshua fell on his face, and was told to take off his shoes, for the place was holy.",
+  "exercises": [
+    {
+      "id": "pp-8-13-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Joshua ask the man with the sword?",
+      "options": [
+        "Where have you come from today",
+        "Art thou for us, or for our adversaries",
+        "How many soldiers are with you",
+        "When will the walls fall"
+      ],
+      "answer": 1,
+      "explain": "The answer turned his question around."
+    },
+    {
+      "id": "pp-8-13-e2",
+      "type": "fill_gap",
+      "text": "Loose thy shoe from off thy foot; for the place whereon thou standest is ___.",
+      "options": [
+        "empty",
+        "holy",
+        "rough"
+      ],
+      "answer": 1,
+      "explain": "Moses had heard the same words at the bush."
+    },
+    {
+      "id": "pp-8-13-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Near Jericho",
+          "right": "Where Joshua lifted up his eyes"
+        },
+        {
+          "left": "Drawn sword",
+          "right": "In the man's hand"
+        },
+        {
+          "left": "Captain",
+          "right": "Of the host of the Lord"
+        },
+        {
+          "left": "Holy ground",
+          "right": "Where Joshua took off his shoe"
+        }
+      ],
+      "explain": "The real leader of the battle was the Lord."
+    },
+    {
+      "id": "pp-8-13-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joshua looks and sees a man",
+        "He asks whose side the man is on",
+        "The man says he is captain of the Lord's host",
+        "Joshua falls down and worships"
+      ],
+      "explain": "Joshua had to bow before he could lead."
+    },
+    {
+      "id": "pp-8-13-e5",
+      "type": "true_false",
+      "statement": "Joshua ran away from the captain of the Lord's host.",
+      "answer": false,
+      "explain": "Joshua fell on his face to the earth and worshipped. He knew that he stood before someone greater."
+    }
+  ],
+  "reflection": "Are you asking God to join your plan, or are you joining his?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

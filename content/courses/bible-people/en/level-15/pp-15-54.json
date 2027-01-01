@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-54",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 54,
+  "version": 1,
+  "status": "draft",
+  "title": "Back to the gate",
+  "passageLabel": "The Second Book of Samuel, the nineteenth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 19,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "Joab rebuked David for grieving so that his loyal army felt ashamed. David rose and sat in the gate, and the people came before him.",
+  "exercises": [
+    {
+      "id": "pp-15-54-e1",
+      "type": "true_false",
+      "statement": "Joab told David that his grief had shamed those who saved him.",
+      "answer": true,
+      "explain": "Even a king needs honest counsel."
+    },
+    {
+      "id": "pp-15-54-e2",
+      "type": "multiple_choice",
+      "prompt": "What did David do after Joab spoke to him?",
+      "options": [
+        "He imprisoned Joab",
+        "He arose and sat in the gate",
+        "He fled to Moab",
+        "He refused to eat for a month"
+      ],
+      "answer": 1,
+      "explain": "He took up his duty despite his sorrow."
+    },
+    {
+      "id": "pp-15-54-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people hear that the king grieves",
+        "They creep back ashamed",
+        "Joab confronts David",
+        "David sits in the gate again"
+      ],
+      "explain": "Grief should not blind us to others."
+    },
+    {
+      "id": "pp-15-54-e4",
+      "type": "fill_gap",
+      "text": "Then the king arose, and sat in the ___. And they told unto all the people.",
+      "options": [
+        "temple",
+        "field",
+        "gate"
+      ],
+      "answer": 2,
+      "explain": "His presence reassured the people."
+    },
+    {
+      "id": "pp-15-54-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joab",
+          "right": "Told David to speak to his servants"
+        },
+        {
+          "left": "Victory",
+          "right": "Turned into mourning that day"
+        },
+        {
+          "left": "People",
+          "right": "Stole back into the city as if ashamed"
+        },
+        {
+          "left": "King",
+          "right": "Covered his face and cried"
+        }
+      ],
+      "explain": "A leader must also care for those who serve."
+    }
+  ],
+  "reflection": "Has your own pain made you neglect those who stood by you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

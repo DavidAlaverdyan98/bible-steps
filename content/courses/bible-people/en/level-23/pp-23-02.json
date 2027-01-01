@@ -6,40 +6,40 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "A dream nobody could tell",
-  "passageLabel": "Daniel and the king's secret in the book of Daniel",
+  "title": "Vegetables and water",
+  "passageLabel": "The Book of Daniel, the first chapter",
   "passageRef": {
     "book": "DAN",
-    "chapter": 2,
-    "verses": "1-30"
+    "chapter": 1,
+    "verses": "8-21"
   },
   "estMinutes": 4,
-  "summary": "King Nebuchadnezzar has a dream that robs him of his sleep. He wants his wise men to tell him both the dream and its meaning, and when they cannot, he orders them all to be killed. Daniel asks for time and goes home to pray with his friends.",
+  "summary": "Daniel decided not to defile himself with the king's food and wine. He asked for a ten-day test with pulse and water, and at the end he and his friends looked better than the rest.",
   "exercises": [
     {
       "id": "pp-23-02-e1",
       "type": "multiple_choice",
-      "prompt": "What did Daniel do first after the secret was shown to him?",
+      "prompt": "How long did the test last?",
       "options": [
-        "He asked for money",
-        "He praised God",
-        "He went to sleep",
-        "He ran to the king"
+        "A year",
+        "Ten days",
+        "One day",
+        "Forty days"
       ],
       "answer": 1,
-      "explain": "Before he told anyone, he thanked the giver."
+      "explain": "He asked to be proved."
     },
     {
       "id": "pp-23-02-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The king cannot sleep",
-        "He threatens the wise men",
-        "Daniel asks for time",
-        "Daniel stands before the king"
+        "Daniel decides to stay faithful",
+        "He asks for a test",
+        "They eat pulse and water",
+        "They look healthier than the others"
       ],
-      "explain": "Prayer gave Daniel calm in a deadly hurry."
+      "explain": "Respectful courage opened a way."
     },
     {
       "id": "pp-23-02-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Arioch",
-          "right": "Is sent to kill the wise men"
+          "left": "Daniel",
+          "right": "Purposed in his heart"
         },
         {
-          "left": "The astrologers",
-          "right": "Have no answer"
+          "left": "Prince of eunuchs",
+          "right": "Feared the king"
         },
         {
-          "left": "The three friends",
-          "right": "Pray with Daniel"
+          "left": "Melzar",
+          "right": "Agreed to the test"
         },
         {
-          "left": "The night",
-          "right": "When God shows the dream"
+          "left": "God",
+          "right": "Gave them knowledge and skill"
         }
       ],
-      "explain": "Daniel saved even the wise men who served other gods."
+      "explain": "Faithfulness can be gentle and wise."
     },
     {
       "id": "pp-23-02-e4",
       "type": "fill_gap",
-      "text": "There is a God in ___ who reveals secrets, said Daniel to the king.",
+      "text": "Let them give us pulse to eat, and ___ to drink.",
       "options": [
-        "Babylon",
-        "dreams",
-        "heaven"
+        "wine",
+        "milk",
+        "water"
       ],
       "answer": 2,
-      "explain": "Daniel did not take the honour for himself."
+      "explain": "It was a simple diet."
     },
     {
       "id": "pp-23-02-e5",
       "type": "true_false",
-      "statement": "The wise men said that only the gods could do what the king asked.",
-      "answer": true,
-      "explain": "Without wanting to, they prepared the way for Daniel's God."
+      "statement": "Daniel decided to eat whatever the king sent without a second thought.",
+      "answer": false,
+      "explain": "Daniel purposed in his heart not to defile himself. The decision came before the test."
     }
   ],
-  "reflection": "Whom do you ask to pray with you when things become difficult?",
+  "reflection": "Where can you be faithful without being harsh?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -22,7 +22,7 @@ export function CourseSample() {
           total={15}
           levels={3}
           learning
-          bilingual
+          allLanguages
           onAction={noop}
           onRemove={noop}
         />
@@ -34,7 +34,7 @@ export function CourseSample() {
           total={5}
           levels={1}
           learning={false}
-          bilingual
+          allLanguages
           onAction={noop}
           onRemove={noop}
         />
@@ -45,7 +45,7 @@ export function CourseSample() {
           total={30}
           levels={3}
           learning={false}
-          bilingual
+          allLanguages
           onAction={noop}
         />
       </View>

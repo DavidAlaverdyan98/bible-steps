@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-45",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 45,
+  "version": 1,
+  "status": "draft",
+  "title": "The joy of forgiveness",
+  "passageLabel": "Psalms, the thirty-second psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 32,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "David sang that the one whose sin is forgiven is blessed. While he kept silent his strength dried up, but when he acknowledged his sin, God forgave him.",
+  "exercises": [
+    {
+      "id": "pp-15-45-e1",
+      "type": "true_false",
+      "statement": "David says he felt strong and happy while he hid his sin.",
+      "answer": false,
+      "explain": "David says his bones waxed old while he kept silence. Hidden sin weighed on him."
+    },
+    {
+      "id": "pp-15-45-e2",
+      "type": "fill_gap",
+      "text": "Thou art my hiding ___; thou shalt preserve me from trouble.",
+      "options": [
+        "place",
+        "song",
+        "stone"
+      ],
+      "answer": 0,
+      "explain": "Forgiveness turned God into a refuge."
+    },
+    {
+      "id": "pp-15-45-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Blessed is the one forgiven",
+        "While I kept silence, my bones grew old",
+        "I acknowledged my sin",
+        "Rejoice in the Lord"
+      ],
+      "explain": "Honesty ends in joy."
+    },
+    {
+      "id": "pp-15-45-e4",
+      "type": "multiple_choice",
+      "prompt": "What happened when David acknowledged his sin?",
+      "options": [
+        "God sent him away",
+        "Nothing changed at all",
+        "His enemies won",
+        "God forgave its iniquity"
+      ],
+      "answer": 3,
+      "explain": "Confession brought relief."
+    },
+    {
+      "id": "pp-15-45-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Blessed",
+          "right": "The one whose sin is covered"
+        },
+        {
+          "left": "Silence",
+          "right": "His moisture turned into drought"
+        },
+        {
+          "left": "Confess",
+          "right": "I said, I will confess"
+        },
+        {
+          "left": "Horse or mule",
+          "right": "Warning against being without understanding"
+        }
+      ],
+      "explain": "Psalm teaches both comfort and warning."
+    }
+  ],
+  "reflection": "What are you keeping silent that you need to bring to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

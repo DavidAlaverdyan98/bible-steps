@@ -1,0 +1,93 @@
+{
+  "id": "pp-30-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 30,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "The carpenter's son",
+  "passageLabel": "The Gospel of Matthew, the thirteenth chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 13,
+    "verses": "53-58"
+  },
+  "estMinutes": 4,
+  "summary": "When Jesus taught in his own country, people asked, is not this the carpenter's son? They were offended in him, and he did few mighty works there because of their unbelief.",
+  "exercises": [
+    {
+      "id": "pp-30-09-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did the people stumble over Jesus?",
+      "options": [
+        "He came from Egypt",
+        "He spoke a foreign language",
+        "They thought they knew him too well",
+        "He asked for money"
+      ],
+      "answer": 2,
+      "explain": "Familiarity led to unbelief."
+    },
+    {
+      "id": "pp-30-09-e2",
+      "type": "true_false",
+      "statement": "People knew Jesus as the carpenter's son.",
+      "answer": true,
+      "explain": "Joseph's work was well known."
+    },
+    {
+      "id": "pp-30-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Synagogue",
+          "right": "Where he taught"
+        },
+        {
+          "left": "Carpenter",
+          "right": "The trade of Joseph in their eyes"
+        },
+        {
+          "left": "Astonished",
+          "right": "The people's response"
+        },
+        {
+          "left": "Unbelief",
+          "right": "Why few works were done"
+        }
+      ],
+      "explain": "A humble family can hold great things."
+    },
+    {
+      "id": "pp-30-09-e4",
+      "type": "fill_gap",
+      "text": "A prophet is not without honour, save in his own ___, and in his own house.",
+      "options": [
+        "country",
+        "temple",
+        "garden"
+      ],
+      "answer": 0,
+      "explain": "Those nearest can miss the truth."
+    },
+    {
+      "id": "pp-30-09-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus comes home",
+        "He teaches in the synagogue",
+        "The people ask about his family",
+        "He does few works there"
+      ],
+      "explain": "Ordinary roots hid an extraordinary life."
+    }
+  ],
+  "reflection": "Do you overlook God's work in people you know well?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

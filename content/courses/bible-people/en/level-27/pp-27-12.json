@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "My redeemer lives",
+  "passageLabel": "The Book of Job, the nineteenth chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 19,
+    "verses": "13-27"
+  },
+  "estMinutes": 4,
+  "summary": "Job felt abandoned by relatives and friends and asked for pity. Then he declared that he knew his redeemer lives and that in his flesh he would see God.",
+  "exercises": [
+    {
+      "id": "pp-27-12-e1",
+      "type": "multiple_choice",
+      "prompt": "How did Job feel about his relatives and friends?",
+      "options": [
+        "Well cared for",
+        "Praised and honoured",
+        "Envied",
+        "Forsaken and forgotten"
+      ],
+      "answer": 3,
+      "explain": "He cried out for pity."
+    },
+    {
+      "id": "pp-27-12-e2",
+      "type": "true_false",
+      "statement": "Job declared that no one would ever take his side.",
+      "answer": false,
+      "explain": "Job declared that his redeemer lives. Hope shone in the darkest part."
+    },
+    {
+      "id": "pp-27-12-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job says friends have left him",
+        "He asks for pity",
+        "He declares his redeemer lives",
+        "He expects to see God"
+      ],
+      "explain": "Out of loneliness came a great confession."
+    },
+    {
+      "id": "pp-27-12-e4",
+      "type": "fill_gap",
+      "text": "For I know that my ___ liveth, and that he shall stand at the latter day upon the earth.",
+      "options": [
+        "redeemer",
+        "servant",
+        "king"
+      ],
+      "answer": 0,
+      "explain": "These words are loved by many believers."
+    },
+    {
+      "id": "pp-27-12-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Kinsfolk",
+          "right": "Have failed him"
+        },
+        {
+          "left": "Maids",
+          "right": "Count him a stranger"
+        },
+        {
+          "left": "Pity",
+          "right": "What Job asked for"
+        },
+        {
+          "left": "Redeemer",
+          "right": "Lives and will stand"
+        }
+      ],
+      "explain": "Loneliness did not silence faith."
+    }
+  ],
+  "reflection": "What would it mean for you that your redeemer lives?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

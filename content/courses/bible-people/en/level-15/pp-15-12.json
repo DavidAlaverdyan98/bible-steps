@@ -6,39 +6,39 @@
   "position": 12,
   "version": 1,
   "status": "draft",
-  "title": "Joy without shame",
-  "passageLabel": "David brings the ark to Jerusalem in the second book of Samuel",
+  "title": "Saying goodbye",
+  "passageLabel": "The First Book of Samuel, the twentieth chapter",
   "passageRef": {
-    "book": "2SA",
-    "chapter": 6,
-    "verses": "12-23"
+    "book": "1SA",
+    "chapter": 20,
+    "verses": "35-42"
   },
   "estMinutes": 4,
-  "summary": "David brings the ark of God into his city with shouting and trumpets, and he dances with all his strength. His wife Michal thinks that a king should not behave like this. David answers that he did it before the Lord, and that he is ready to become even smaller in his own eyes.",
+  "summary": "Jonathan shot arrows as a signal, and David came from his hiding place. They kissed and wept together, and David wept the most.",
   "exercises": [
     {
       "id": "pp-15-12-e1",
       "type": "fill_gap",
-      "text": "After the offerings David ___ the people in the name of the Lord.",
+      "text": "Jonathan said to David, Go in ___.",
       "options": [
-        "counted",
-        "judged",
-        "blessed"
+        "haste",
+        "silence",
+        "peace"
       ],
       "answer": 2,
-      "explain": "His joy flowed over to everyone who had come."
+      "explain": "Even a sad parting can carry a blessing."
     },
     {
       "id": "pp-15-12-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The ark sets out with joy",
-        "David dances before the Lord",
-        "He gives food to everyone",
-        "Michal comes out to scold him"
+        "Jonathan goes out with a lad",
+        "The arrows are shot beyond him",
+        "David comes out and bows",
+        "They weep and David departs"
       ],
-      "explain": "David was a king to the people, but a child before God."
+      "explain": "From now on David was a fugitive."
     },
     {
       "id": "pp-15-12-e3",
@@ -46,46 +46,46 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The ark",
-          "right": "Sign of God's presence"
+          "left": "Arrows",
+          "right": "Shot as a signal"
         },
         {
-          "left": "The trumpets",
-          "right": "Sound of joy"
+          "left": "Lad",
+          "right": "Did not understand the signal"
         },
         {
-          "left": "Michal",
-          "right": "Is ashamed of the king"
+          "left": "David",
+          "right": "Rose from a place toward the south"
         },
         {
-          "left": "The gifts of bread",
-          "right": "Joy that is shared"
+          "left": "Covenant",
+          "right": "Stood between them and their seed"
         }
       ],
-      "explain": "Two people see the same dance, and one sees worship, while the other sees disgrace."
+      "explain": "Their friendship was stronger than their fear."
     },
     {
       "id": "pp-15-12-e4",
       "type": "multiple_choice",
-      "prompt": "What was David wearing when he danced?",
+      "prompt": "Who wept the most at the parting?",
       "options": [
-        "A golden crown",
-        "A simple linen garment",
-        "Saul's armour",
-        "A purple cloak"
+        "The lad",
+        "David",
+        "Jonathan",
+        "Saul"
       ],
       "answer": 1,
-      "explain": "He stood before God like the servants of the holy place, and not like a proud ruler."
+      "explain": "The loss of a friend was hard for David."
     },
     {
       "id": "pp-15-12-e5",
       "type": "true_false",
-      "statement": "David said that he was ready to be humbled even more before God.",
+      "statement": "David fell on his face and bowed three times before Jonathan.",
       "answer": true,
-      "explain": "He cared more about God's honour than about looking important."
+      "explain": "He showed deep respect to the king's son."
     }
   ],
-  "reflection": "What keeps you from showing joy before God?",
+  "reflection": "How do you say goodbye in faith when life forces you apart?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

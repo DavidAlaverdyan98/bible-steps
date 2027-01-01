@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Guards and names",
+  "passageLabel": "The Book of Nehemiah, the seventh chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 7,
+    "verses": "1-5"
+  },
+  "estMinutes": 4,
+  "summary": "With the wall built, Nehemiah set his brother Hanani and a faithful man over Jerusalem and appointed watches. God put it in his heart to gather the people and record them by families.",
+  "exercises": [
+    {
+      "id": "pp-26-11-e1",
+      "type": "fill_gap",
+      "text": "For he was a faithful man, and feared God above ___.",
+      "options": [
+        "none",
+        "kings",
+        "many"
+      ],
+      "answer": 2,
+      "explain": "This was why he was trusted."
+    },
+    {
+      "id": "pp-26-11-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The wall is built",
+        "Leaders are appointed",
+        "Watches are set",
+        "The people are counted by genealogy"
+      ],
+      "explain": "Finishing is the start of looking after."
+    },
+    {
+      "id": "pp-26-11-e3",
+      "type": "true_false",
+      "statement": "Nehemiah chose the richest man he could find, whatever his character.",
+      "answer": false,
+      "explain": "Nehemiah chose a faithful, God-fearing man to help lead. Character mattered more than rank."
+    },
+    {
+      "id": "pp-26-11-e4",
+      "type": "multiple_choice",
+      "prompt": "Whom did Nehemiah put over Jerusalem with his brother?",
+      "options": [
+        "Hananiah, a faithful man",
+        "A foreign general",
+        "Sanballat",
+        "Tobiah"
+      ],
+      "answer": 0,
+      "explain": "He feared God above many."
+    },
+    {
+      "id": "pp-26-11-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gates",
+          "right": "Not opened until the sun be hot"
+        },
+        {
+          "left": "Watches",
+          "right": "Each over against his house"
+        },
+        {
+          "left": "City",
+          "right": "Large, with few people"
+        },
+        {
+          "left": "Register",
+          "right": "Families recorded"
+        }
+      ],
+      "explain": "The work goes on after the wall stands."
+    }
+  ],
+  "reflection": "Whom do you trust because of their faithfulness?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

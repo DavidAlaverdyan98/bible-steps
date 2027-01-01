@@ -6,89 +6,88 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "A prisoner sees heaven",
-  "passageLabel": "John on the island of Patmos in the book of Revelation",
+  "title": "He is not one of us",
+  "passageLabel": "The Gospel of Mark, the ninth chapter",
   "passageRef": {
-    "book": "REV",
-    "chapter": 1,
-    "verses": "9-20"
+    "book": "MRK",
+    "chapter": 9,
+    "verses": "38-41"
   },
   "estMinutes": 4,
-  "summary": "John is a prisoner on a small island because he has spoken about Jesus. On the Lord's day he hears a voice behind him, loud as a trumpet. He turns round and sees someone whose face shines like the sun.",
+  "summary": "John told Jesus that they had forbidden a man casting out devils in his name because he did not follow them. Jesus said forbid him not, for he that is not against us is on our part.",
   "exercises": [
     {
       "id": "pp-32-05-e1",
       "type": "multiple_choice",
-      "prompt": "What was John to do with what he saw?",
+      "prompt": "Why had the disciples forbidden the man?",
       "options": [
-        "Sell it to the soldiers",
-        "Hide it in a cave",
-        "Write it in a book for seven churches",
-        "Forget it"
+        "He came by night",
+        "He was a Roman",
+        "He did not follow them",
+        "He asked for payment"
       ],
       "answer": 2,
-      "explain": "The island could hold John, but not his message."
+      "explain": "They wanted to keep the circle closed."
     },
     {
       "id": "pp-32-05-e2",
       "type": "match_pairs",
-      "prompt": "Match the picture with its meaning.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The seven lampstands",
-          "right": "The seven churches"
+          "left": "Devils",
+          "right": "Cast out in Jesus' name"
         },
         {
-          "left": "The seven stars",
-          "right": "The angels of the churches"
+          "left": "John",
+          "right": "Reported it"
         },
         {
-          "left": "The keys",
-          "right": "Power over death"
+          "left": "Cup of water",
+          "right": "Rewarded when given in his name"
         },
         {
-          "left": "The trumpet voice",
-          "right": "Calls John to write"
+          "left": "Forbid him not",
+          "right": "Jesus' answer"
         }
       ],
-      "explain": "The risen Lord walks among the lampstands, close to his churches."
+      "explain": "Good done for Christ is not lost."
     },
     {
       "id": "pp-32-05-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "John is on the island",
-        "He hears a loud voice",
-        "He turns and falls down",
-        "He is told to write"
+        "John reports what they saw",
+        "He says they forbade him",
+        "Jesus says forbid him not",
+        "He speaks of a cup of water"
       ],
-      "explain": "In the loneliest place John saw most clearly who holds the world."
+      "explain": "Jesus taught him to welcome."
     },
     {
       "id": "pp-32-05-e4",
       "type": "fill_gap",
-      "text": "I am the first and the ___, says the one who lives.",
+      "text": "For he that is not against us is on our ___.",
       "options": [
-        "second",
-        "oldest",
-        "last"
+        "roof",
+        "list",
+        "part"
       ],
       "answer": 2,
-      "explain": "Everything is held in his hands from beginning to end."
+      "explain": "Jesus widened their view."
     },
     {
       "id": "pp-32-05-e5",
       "type": "true_false",
-      "statement": "John calls himself a brother who shares the suffering of his readers.",
-      "answer": true,
-      "explain": "He did not write as a great lord but as one of them."
+      "statement": "John invited the man who worked in Jesus' name to lead them.",
+      "answer": false,
+      "explain": "John tried to stop someone who worked in Jesus' name. Jesus corrected him."
     }
   ],
-  "reflection": "In which lonely time has God shown you something?",
+  "reflection": "Whom do you shut out because they are not in your group?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: The Book of Revelation names its writer only as John. Tradition sees the apostle in him, and some readers disagree."
+    "reviewedBy": []
   }
 }

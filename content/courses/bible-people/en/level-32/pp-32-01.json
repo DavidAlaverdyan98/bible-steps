@@ -6,28 +6,28 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Nets left behind",
-  "passageLabel": "John is called at the lake in the Gospel of Mark",
+  "title": "Leaving the nets",
+  "passageLabel": "The Gospel of Mark, the first chapter",
   "passageRef": {
     "book": "MRK",
     "chapter": 1,
     "verses": "16-20"
   },
   "estMinutes": 4,
-  "summary": "John is sitting in the boat with his brother James and mending nets. Jesus walks along the shore of Galilee and calls them. They leave their father Zebedee with the hired men and go with him.",
+  "summary": "Jesus called James and John as they mended their nets in the ship. Straightway they left their father Zebedee with the hired servants and went after him.",
   "exercises": [
     {
       "id": "pp-32-01-e1",
       "type": "multiple_choice",
-      "prompt": "What were John and James doing when Jesus called them?",
+      "prompt": "What were the brothers doing when Jesus called them?",
       "options": [
-        "Eating",
-        "Sleeping",
-        "Selling fish",
+        "Building a boat",
+        "Selling fish at market",
+        "Praying in the temple",
         "Mending their nets"
       ],
       "answer": 3,
-      "explain": "Jesus often calls people in the middle of their work."
+      "explain": "They were at their ordinary work."
     },
     {
       "id": "pp-32-01-e2",
@@ -36,56 +36,56 @@
       "pairs": [
         {
           "left": "Zebedee",
-          "right": "The father who stays in the boat"
+          "right": "Their father"
         },
         {
-          "left": "James",
-          "right": "John's brother"
+          "left": "Simon",
+          "right": "Casting a net"
         },
         {
-          "left": "Simon and Andrew",
-          "right": "Called just before"
+          "left": "Nets",
+          "right": "They were mending them"
         },
         {
-          "left": "The hired men",
-          "right": "Go on with the work"
+          "left": "Hired servants",
+          "right": "Stayed with the father"
         }
       ],
-      "explain": "John was perhaps still very young, and this day decided his life."
+      "explain": "Following cost them their familiar life."
     },
     {
       "id": "pp-32-01-e3",
       "type": "fill_gap",
-      "text": "He called them, and at ___ they followed him.",
+      "text": "Come ye after me, and I will make you to become fishers of ___.",
       "options": [
-        "once",
-        "night",
-        "last"
+        "men",
+        "pearls",
+        "coins"
       ],
       "answer": 0,
-      "explain": "John did not ask for time to think it over."
+      "explain": "Jesus gave their skill a new purpose."
     },
     {
       "id": "pp-32-01-e4",
       "type": "true_false",
-      "statement": "John was a poor man without a family business.",
-      "answer": false,
-      "explain": "His father had a boat and even hired workers."
+      "statement": "James and John left their father and followed Jesus.",
+      "answer": true,
+      "explain": "Their answer was quick."
     },
     {
       "id": "pp-32-01-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jesus walks by the lake",
+        "Jesus walks by the sea",
         "He calls Simon and Andrew",
-        "He sees the sons of Zebedee",
-        "John leaves the boat"
+        "He sees James and John",
+        "They leave and follow"
       ],
-      "explain": "At the end of his long life John still wrote about the one who had called him."
+      "explain": "The call came to them at work."
     }
   ],
-  "reflection": "What did you have to leave in order to begin something important?",
+  "reflection": "What might Jesus be calling you to leave?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

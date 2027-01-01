@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Joy is your strength",
+  "passageLabel": "The Book of Nehemiah, the eighth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 8,
+    "verses": "9-18"
+  },
+  "estMinutes": 4,
+  "summary": "When the people wept at the words of the law, Nehemiah told them the day was holy and sent them to eat and share with those who had nothing. The joy of the Lord was their strength.",
+  "exercises": [
+    {
+      "id": "pp-26-13-e1",
+      "type": "true_false",
+      "statement": "Nehemiah told the people to share food with those who had nothing.",
+      "answer": true,
+      "explain": "Joy was generous."
+    },
+    {
+      "id": "pp-26-13-e2",
+      "type": "fill_gap",
+      "text": "For the ___ of the Lord is your strength.",
+      "options": [
+        "fear",
+        "joy",
+        "word"
+      ],
+      "answer": 1,
+      "explain": "Sorrow turned into gladness."
+    },
+    {
+      "id": "pp-26-13-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people weep at the words",
+        "The leaders comfort them",
+        "They eat and send portions",
+        "They make great mirth"
+      ],
+      "explain": "Understanding brought gladness."
+    },
+    {
+      "id": "pp-26-13-e4",
+      "type": "multiple_choice",
+      "prompt": "What is the strength of God's people, as Nehemiah said?",
+      "options": [
+        "The joy of the Lord",
+        "Their gold",
+        "Their number",
+        "Their high walls"
+      ],
+      "answer": 0,
+      "explain": "He said this when they wept."
+    },
+    {
+      "id": "pp-26-13-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Weeping",
+          "right": "At the words of the law"
+        },
+        {
+          "left": "Eat the fat",
+          "right": "Feast on the holy day"
+        },
+        {
+          "left": "Portions",
+          "right": "For those with nothing prepared"
+        },
+        {
+          "left": "Levites",
+          "right": "Stilled all the people"
+        }
+      ],
+      "explain": "God's word can lead through tears to joy."
+    }
+  ],
+  "reflection": "Who needs a portion of your joy today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

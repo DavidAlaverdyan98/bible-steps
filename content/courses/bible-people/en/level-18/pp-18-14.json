@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "More with us",
+  "passageLabel": "The Second Book of the Kings, the sixth chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 6,
+    "verses": "8-23"
+  },
+  "estMinutes": 4,
+  "summary": "The king of Syria surrounded Dothan with horses and chariots to seize Elisha. Elisha prayed for his servant's eyes to be opened, and the young man saw the mountain full of horses and chariots of fire.",
+  "exercises": [
+    {
+      "id": "pp-18-14-e1",
+      "type": "fill_gap",
+      "text": "Fear not: for they that be with us are ___ than they that be with them.",
+      "options": [
+        "more",
+        "weaker",
+        "fewer"
+      ],
+      "answer": 0,
+      "explain": "God's protection is not always seen."
+    },
+    {
+      "id": "pp-18-14-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Dothan",
+          "right": "City that was surrounded"
+        },
+        {
+          "left": "Young man",
+          "right": "Saw the mountain full of horses"
+        },
+        {
+          "left": "Blindness",
+          "right": "Fell upon the Syrians"
+        },
+        {
+          "left": "Bread and water",
+          "right": "Set before the captives"
+        }
+      ],
+      "explain": "God can end conflict with kindness."
+    },
+    {
+      "id": "pp-18-14-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Syrian king hears that Elisha reveals his plans",
+        "He surrounds Dothan by night",
+        "Elisha prays for his servant to see",
+        "The Syrians are fed and sent home"
+      ],
+      "explain": "Fear gave way to trust."
+    },
+    {
+      "id": "pp-18-14-e4",
+      "type": "true_false",
+      "statement": "Elisha told his servant not to fear.",
+      "answer": true,
+      "explain": "He saw more than the servant did."
+    },
+    {
+      "id": "pp-18-14-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Elisha do with the captured Syrians in Samaria?",
+      "options": [
+        "Kept them as hostages",
+        "Had them put to death",
+        "Made them slaves",
+        "Had them fed and sent home"
+      ],
+      "answer": 3,
+      "explain": "Mercy ended the raids."
+    }
+  ],
+  "reflection": "Where do you need eyes to see God's help?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

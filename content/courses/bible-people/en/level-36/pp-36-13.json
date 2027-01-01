@@ -6,27 +6,27 @@
   "position": 13,
   "version": 1,
   "status": "draft",
-  "title": "Almost persuaded",
-  "passageLabel": "Paul before King Agrippa in the Acts of the Apostles",
+  "title": "Up again",
+  "passageLabel": "The Acts of the Apostles, the fourteenth chapter",
   "passageRef": {
     "book": "ACT",
-    "chapter": 26,
-    "verses": "1-32"
+    "chapter": 14,
+    "verses": "19-28"
   },
   "estMinutes": 4,
-  "summary": "Paul has been a prisoner for years when King Agrippa wants to hear him. In front of the king, his sister and many important guests Paul stretches out his hand and tells the story of his life. The governor interrupts him loudly, but Paul stays friendly.",
+  "summary": "Enemies stoned Paul and dragged him out, thinking he was dead. As the disciples stood round him he rose, and he later returned to strengthen the churches and appoint elders.",
   "exercises": [
     {
       "id": "pp-36-13-e1",
       "type": "fill_gap",
-      "text": "I was not disobedient to the heavenly ___, said Paul.",
+      "text": "We must through much ___ enter into the kingdom of God.",
       "options": [
-        "king",
-        "vision",
-        "book"
+        "silence",
+        "tribulation",
+        "trading"
       ],
       "answer": 1,
-      "explain": "His whole life had followed from that one meeting."
+      "explain": "Paul was honest about the cost."
     },
     {
       "id": "pp-36-13-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Agrippa",
-          "right": "Knows the customs of the Jews"
+          "left": "Derbe",
+          "right": "Where they went next"
         },
         {
-          "left": "Bernice",
-          "right": "Comes with great display"
+          "left": "Elders",
+          "right": "Ordained in every church"
         },
         {
-          "left": "Festus",
-          "right": "Does not understand Paul"
+          "left": "Fasting",
+          "right": "With prayer they commended them"
         },
         {
-          "left": "The chains",
-          "right": "What Paul would not wish on anyone"
+          "left": "Confirming",
+          "right": "The souls of disciples"
         }
       ],
-      "explain": "Paul wished for all of them what he had, except his chains."
+      "explain": "He went back to the place that had hurt him."
     },
     {
       "id": "pp-36-13-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Paul is allowed to speak",
-        "He tells of his life as a persecutor",
-        "He tells of the light at midday",
-        "Agrippa and Festus talk alone"
+        "Paul is stoned",
+        "The disciples stand round",
+        "He rises and goes on",
+        "He returns to encourage the churches"
       ],
-      "explain": "The prisoner was freer than the powerful people who listened to him."
+      "explain": "Courage can walk back to hard places."
     },
     {
       "id": "pp-36-13-e4",
       "type": "true_false",
-      "statement": "Agrippa said that Paul could have been set free if he had not appealed to the emperor.",
-      "answer": true,
-      "explain": "They found nothing that deserved death or prison."
+      "statement": "Paul fled far away and never went near the city again.",
+      "answer": false,
+      "explain": "Paul got up and went back into the city. He did not give up."
     },
     {
       "id": "pp-36-13-e5",
       "type": "multiple_choice",
-      "prompt": "What did the governor Festus shout at Paul?",
+      "prompt": "What did the enemies suppose after stoning Paul?",
       "options": [
-        "You are out of your mind",
-        "Give him water",
-        "Speak louder",
-        "You are free"
+        "That he had been dead",
+        "That he had repented",
+        "That he was a god",
+        "That he had fled"
       ],
       "answer": 0,
-      "explain": "Paul answered politely that his words were true and sensible."
+      "explain": "He rose and went on."
     }
   ],
-  "reflection": "How would you tell in a few sentences what Jesus has changed in your life?",
+  "reflection": "What hard place might you return to for the sake of others?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

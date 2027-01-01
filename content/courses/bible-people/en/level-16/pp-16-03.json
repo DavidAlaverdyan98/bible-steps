@@ -6,22 +6,22 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Cedars from Lebanon",
-  "passageLabel": "Solomon and Hiram in the first book of Kings",
+  "title": "Be a man of God's ways",
+  "passageLabel": "The First Book of the Kings, the second chapter",
   "passageRef": {
     "book": "1KI",
-    "chapter": 5,
-    "verses": "1-12"
+    "chapter": 2,
+    "verses": "1-4"
   },
   "estMinutes": 4,
-  "summary": "Hiram, the king of Tyre, was always a friend of David, and he sends his men to greet the new king. Solomon tells him that there is peace on every side, so the time has come to build a house for the Lord. The two kings work together, and there is peace between them.",
+  "summary": "Before he died, David charged Solomon to be strong and to keep the charge of the Lord. Walking in God's ways was the condition for prospering.",
   "exercises": [
     {
       "id": "pp-16-03-e1",
       "type": "true_false",
-      "statement": "David could not build the temple because of the wars around him.",
+      "statement": "David told Solomon that he would prosper if he kept God's charge.",
       "answer": true,
-      "explain": "The son was able to finish what the father had longed for."
+      "explain": "Success was tied to faithfulness."
     },
     {
       "id": "pp-16-03-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Hiram",
-          "right": "Gives cedar and fir"
+          "left": "Strong",
+          "right": "David's first word of counsel"
         },
         {
-          "left": "Solomon",
-          "right": "Sends wheat and oil"
+          "left": "Law of Moses",
+          "right": "What Solomon was to keep"
         },
         {
-          "left": "The workers",
-          "right": "Cut the trees together"
+          "left": "Prosper",
+          "right": "Promised in all that he did"
         },
         {
-          "left": "The peace",
-          "right": "Makes building possible"
+          "left": "Heart",
+          "right": "To walk before God in truth with all of it"
         }
       ],
-      "explain": "God's house was built with the help of a neighbour from another nation."
+      "explain": "A throne stands on more than power."
     },
     {
       "id": "pp-16-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Hiram sends his servants",
-        "Solomon explains his plan",
-        "Hiram rejoices and agrees",
-        "The two kings make a treaty"
+        "David's death draws near",
+        "He calls Solomon",
+        "He charges him to be strong",
+        "He tells him to keep God's word"
       ],
-      "explain": "Hiram praised the Lord for giving David a wise son."
+      "explain": "Solomon began with a serious charge."
     },
     {
       "id": "pp-16-03-e4",
       "type": "fill_gap",
-      "text": "No one among us knows how to cut ___ like the Sidonians, said Solomon.",
+      "text": "And keep the charge of the Lord thy God, to walk in his ___.",
       "options": [
-        "bread",
-        "timber",
-        "cloth"
+        "gardens",
+        "ways",
+        "palaces"
       ],
       "answer": 1,
-      "explain": "A wise man knows what others can do better."
+      "explain": "The king was to walk with God, not only rule."
     },
     {
       "id": "pp-16-03-e5",
       "type": "multiple_choice",
-      "prompt": "How did the logs reach Solomon from Lebanon?",
+      "prompt": "What did David tell Solomon to show himself?",
       "options": [
-        "As rafts on the sea",
-        "On camels through the desert",
-        "On ships down the Nile",
-        "Carried by soldiers"
+        "A man",
+        "A prophet",
+        "A soldier of fortune",
+        "A guest"
       ],
       "answer": 0,
-      "explain": "The people of Tyre knew the sea and the forest well."
+      "explain": "He needed courage and character."
     }
   ],
-  "reflection": "Whose skill could you ask for instead of doing everything alone?",
+  "reflection": "What charge from an older believer has shaped you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -6,22 +6,22 @@
   "position": 25,
   "version": 1,
   "status": "draft",
-  "title": "A man after God's heart",
-  "passageLabel": "Paul sums up David's life in the book of Acts",
+  "title": "Sent home",
+  "passageLabel": "The First Book of Samuel, the twenty-ninth chapter",
   "passageRef": {
-    "book": "ACT",
-    "chapter": 13,
-    "verses": "16-23"
+    "book": "1SA",
+    "chapter": 29,
+    "verses": "1-11"
   },
   "estMinutes": 4,
-  "summary": "In a synagogue far from Israel Paul tells the history of his people in a few sentences. When he comes to David, he repeats what God said about him: a man after my own heart. Then he names what matters most: from David's family God brought a Saviour, Jesus.",
+  "summary": "The Philistine lords did not want David in their army when they went against Israel. Achish had to send him back, and David was kept from fighting his own people.",
   "exercises": [
     {
       "id": "pp-15-25-e1",
       "type": "true_false",
-      "statement": "Paul says that Saul became king after David.",
-      "answer": false,
-      "explain": "Saul was first, and when God removed him, he raised up David."
+      "statement": "The Philistine princes feared that David would turn against them in battle.",
+      "answer": true,
+      "explain": "Their distrust spared David a terrible choice."
     },
     {
       "id": "pp-15-25-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Egypt",
-          "right": "Where God led the people out"
+          "left": "Achish",
+          "right": "Trusted David and defended him"
         },
         {
-          "left": "The judges",
-          "right": "Led them until Samuel"
+          "left": "Lords",
+          "right": "Insisted that he go home"
         },
         {
-          "left": "Saul",
-          "right": "The king they asked for"
+          "left": "Morning",
+          "right": "David departed early"
         },
         {
-          "left": "David",
-          "right": "The king God found"
+          "left": "Aphek",
+          "right": "Where the armies gathered"
         }
       ],
-      "explain": "Paul sees one hand at work through the whole story."
+      "explain": "God's providence can work through other people's suspicion."
     },
     {
       "id": "pp-15-25-e3",
       "type": "order_events",
-      "prompt": "Put Paul's history in order.",
+      "prompt": "Put these events in order.",
       "items": [
-        "God leads the people out of Egypt",
-        "He gives them judges",
-        "He raises up David",
-        "He brings Jesus the Saviour"
+        "The Philistines gather at Aphek",
+        "Their lords ask what David is doing there",
+        "Achish praises David but gives way",
+        "David rises early and leaves"
       ],
-      "explain": "David is a bridge between the old promise and the Saviour."
+      "explain": "A door closed, and David was spared."
     },
     {
       "id": "pp-15-25-e4",
       "type": "multiple_choice",
-      "prompt": "Why did God call David a man after his heart?",
+      "prompt": "What song did the Philistine lords remember?",
       "options": [
-        "Because he was the strongest",
-        "Because he never made a mistake",
-        "Because he was rich",
-        "Because he would do what God wanted"
+        "A song of Hannah",
+        "A song of the Red Sea",
+        "A psalm of the temple",
+        "Saul slew his thousands, and David his ten thousands"
       ],
       "answer": 3,
-      "explain": "David fell badly, but he always turned back to God."
+      "explain": "His old victories were not forgotten."
     },
     {
       "id": "pp-15-25-e5",
       "type": "fill_gap",
-      "text": "From David's family God brought to Israel a ___.",
+      "text": "Make this fellow return, that he may go again to his place which thou hast appointed him; and let him not go down with us to ___.",
       "options": [
-        "builder",
-        "singer",
-        "Saviour"
+        "Gilgal",
+        "Egypt",
+        "battle"
       ],
       "answer": 2,
-      "explain": "The long story of David leads to one person."
+      "explain": "They would not risk him in the fight."
     }
   ],
-  "reflection": "If someone summed up your life in one sentence, what would you want it to say?",
+  "reflection": "When was a closed door actually a mercy?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

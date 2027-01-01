@@ -6,27 +6,27 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Bake for me first",
-  "passageLabel": "Elijah in Zarephath in the first book of Kings",
+  "title": "The widow's jar",
+  "passageLabel": "The First Book of the Kings, the seventeenth chapter",
   "passageRef": {
     "book": "1KI",
     "chapter": 17,
-    "verses": "8-24"
+    "verses": "8-16"
   },
   "estMinutes": 4,
-  "summary": "God sends Elijah to a foreign town, to a widow who is gathering sticks for a last meal. He asks her for bread and gives her a promise from the Lord. She trusts it, and from then on there is enough for her, for her son and for the prophet.",
+  "summary": "God sent Elijah to Zarephath, where a poor widow was gathering sticks for a last meal. She made him a cake first, and the meal and the oil did not fail, as the Lord had said.",
   "exercises": [
     {
       "id": "pp-17-02-e1",
       "type": "fill_gap",
-      "text": "The jar of flour was not used ___, and the jug of oil did not run dry.",
+      "text": "The barrel of ___ shall not waste, neither shall the cruse of oil fail.",
       "options": [
-        "up",
-        "twice",
-        "well"
+        "meal",
+        "wine",
+        "water"
       ],
       "answer": 0,
-      "explain": "It was a daily gift, just enough for each day."
+      "explain": "The promise was for the whole time without rain."
     },
     {
       "id": "pp-17-02-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The sticks",
-          "right": "For a small fire"
+          "left": "Zarephath",
+          "right": "A town belonging to Zidon"
         },
         {
-          "left": "The upper room",
-          "right": "Where Elijah lived and prayed"
+          "left": "Two sticks",
+          "right": "What the widow was gathering"
         },
         {
-          "left": "The boy",
-          "right": "Falls ill later"
+          "left": "A little cake",
+          "right": "Made first for Elijah"
         },
         {
-          "left": "The mother",
-          "right": "Says that God's word is true"
+          "left": "Many days",
+          "right": "They all ate"
         }
       ],
-      "explain": "God also cared for Elijah through one of the poorest."
+      "explain": "God keeps his word in small daily things."
     },
     {
       "id": "pp-17-02-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Elijah meets the widow at the gate",
-        "She bakes a small loaf",
-        "The boy becomes ill",
-        "Elijah brings him down alive to his mother"
+        "Elijah goes to Zarephath",
+        "He asks for water and bread",
+        "The widow does as Elijah said",
+        "The meal and oil do not run out"
       ],
-      "explain": "Sharing the last bread became the beginning of life."
+      "explain": "Generosity met God's faithfulness."
     },
     {
       "id": "pp-17-02-e4",
       "type": "true_false",
-      "statement": "Zarephath was outside Israel, in the land of Sidon.",
+      "statement": "The widow said she had only a handful of meal and a little oil.",
       "answer": true,
-      "explain": "God cared for a woman whom nobody in Israel would have thought of."
+      "explain": "She was near the end of her food."
     },
     {
       "id": "pp-17-02-e5",
       "type": "multiple_choice",
-      "prompt": "What did the widow plan to do after her last meal?",
+      "prompt": "What did Elijah say first when the widow told of her need?",
       "options": [
-        "To sell her house",
-        "To visit the king",
-        "To move to Israel",
-        "To die with her son"
+        "Wait until tomorrow",
+        "Sell your oil",
+        "Go away",
+        "Fear not"
       ],
       "answer": 3,
-      "explain": "She had no hope left when Elijah met her."
+      "explain": "Faith was asked of her before the sign came."
     }
   ],
-  "reflection": "What could you share, even when you have only a little?",
+  "reflection": "What small thing could you trust God with today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

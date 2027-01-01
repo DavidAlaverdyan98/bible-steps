@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "A new start for the world",
+  "passageLabel": "The Book of Genesis, the ninth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 9,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "God blessed Noah and his sons and told them to fill the earth again. He gave them food to eat, forbade eating flesh with its blood, and declared that human life is precious because people are made in his image.",
+  "exercises": [
+    {
+      "id": "pp-2-08-e1",
+      "type": "true_false",
+      "statement": "God told Noah and his sons to stay together in one small place.",
+      "answer": false,
+      "explain": "God told Noah and his sons to be fruitful and fill the earth. The blessing given at creation is spoken again after the flood."
+    },
+    {
+      "id": "pp-2-08-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Noah and his sons",
+          "right": "Were blessed by God"
+        },
+        {
+          "left": "The animals",
+          "right": "Would fear human beings"
+        },
+        {
+          "left": "Green herbs and living things",
+          "right": "Given for food"
+        },
+        {
+          "left": "The image of God",
+          "right": "The reason life is precious"
+        }
+      ],
+      "explain": "The new beginning comes with gifts and also with limits."
+    },
+    {
+      "id": "pp-2-08-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God blesses Noah and his sons",
+        "God gives them food to eat",
+        "God forbids eating flesh with blood",
+        "God speaks of the worth of human life"
+      ],
+      "explain": "After the gift comes the guard around life."
+    },
+    {
+      "id": "pp-2-08-e4",
+      "type": "multiple_choice",
+      "prompt": "Why is the taking of human life so serious, according to this passage?",
+      "options": [
+        "Because people are stronger than animals",
+        "Because God made people in his image",
+        "Because there were few tools left",
+        "Because the earth was still wet"
+      ],
+      "answer": 1,
+      "explain": "Every human life bears God's image and must be respected."
+    },
+    {
+      "id": "pp-2-08-e5",
+      "type": "fill_gap",
+      "text": "Flesh with the life thereof, which is the ___ thereof, shall ye not eat.",
+      "options": [
+        "bone",
+        "blood",
+        "skin"
+      ],
+      "answer": 1,
+      "explain": "Blood stood for life, which belongs to God."
+    }
+  ],
+  "reflection": "How can you show that you value the life of another person today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

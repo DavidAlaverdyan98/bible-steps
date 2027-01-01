@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "A promise of kindness",
+  "passageLabel": "The First Book of Samuel, the twentieth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 20,
+    "verses": "1-23"
+  },
+  "estMinutes": 4,
+  "summary": "David fled and said there was but a step between him and death. Jonathan promised to tell him the truth, and asked David to show kindness to his house for ever.",
+  "exercises": [
+    {
+      "id": "pp-14-06-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Jonathan ask David to show to his house?",
+      "options": [
+        "A share of the treasure",
+        "No mercy at all",
+        "Military power",
+        "Kindness for ever"
+      ],
+      "answer": 3,
+      "explain": "Jonathan was thinking of his family's future."
+    },
+    {
+      "id": "pp-14-06-e2",
+      "type": "fill_gap",
+      "text": "Thou shalt not cut off thy ___ from my house for ever.",
+      "options": [
+        "shadow",
+        "kindness",
+        "anger"
+      ],
+      "answer": 1,
+      "explain": "The covenant looked beyond their own lives."
+    },
+    {
+      "id": "pp-14-06-e3",
+      "type": "true_false",
+      "statement": "David told Jonathan that he was in no danger at all.",
+      "answer": false,
+      "explain": "David told Jonathan there was only a step between him and death. He spoke honestly about his fear."
+    },
+    {
+      "id": "pp-14-06-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "New moon",
+          "right": "The feast David was to miss"
+        },
+        {
+          "left": "Stone Ezel",
+          "right": "Where David was to wait"
+        },
+        {
+          "left": "Arrows",
+          "right": "The sign Jonathan would shoot"
+        },
+        {
+          "left": "Covenant",
+          "right": "Made between Jonathan and David's house"
+        }
+      ],
+      "explain": "They planned a secret signal for a dangerous moment."
+    },
+    {
+      "id": "pp-14-06-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David asks what he has done",
+        "Jonathan promises to find out",
+        "They make a covenant for their houses",
+        "They arrange a sign with arrows"
+      ],
+      "explain": "Love made plans to protect."
+    }
+  ],
+  "reflection": "What promise of loyalty have you made, and are you keeping it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

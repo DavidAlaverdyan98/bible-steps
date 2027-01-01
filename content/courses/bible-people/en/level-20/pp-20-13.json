@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "This is the way",
+  "passageLabel": "The Book of Isaiah, the thirtieth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 30,
+    "verses": "15-21"
+  },
+  "estMinutes": 4,
+  "summary": "God offered salvation in returning and rest, and strength in quietness and trust, but the people wanted swift horses. Yet he waits to be gracious, and a voice will say, this is the way.",
+  "exercises": [
+    {
+      "id": "pp-20-13-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the people want to flee on?",
+      "options": [
+        "Horses",
+        "Ships",
+        "Camels",
+        "Chariots of fire"
+      ],
+      "answer": 0,
+      "explain": "They refused to rest in God."
+    },
+    {
+      "id": "pp-20-13-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Returning and rest",
+          "right": "Ye shall be saved"
+        },
+        {
+          "left": "Quietness and confidence",
+          "right": "Your strength"
+        },
+        {
+          "left": "Bread of adversity",
+          "right": "Still God keeps teachers near"
+        },
+        {
+          "left": "Word behind thee",
+          "right": "This is the way"
+        }
+      ],
+      "explain": "God is patient with a hurried people."
+    },
+    {
+      "id": "pp-20-13-e3",
+      "type": "fill_gap",
+      "text": "This is the way, walk ye in it, when ye turn to the right hand, and when ye turn to the ___.",
+      "options": [
+        "left",
+        "city",
+        "sky"
+      ],
+      "answer": 0,
+      "explain": "God gives guidance at every turn."
+    },
+    {
+      "id": "pp-20-13-e4",
+      "type": "true_false",
+      "statement": "God offered strength in quietness and confidence.",
+      "answer": true,
+      "explain": "Trust is better than hurried escape."
+    },
+    {
+      "id": "pp-20-13-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God offers rest",
+        "The people refuse and want horses",
+        "The Lord waits to be gracious",
+        "A voice says this is the way"
+      ],
+      "explain": "Mercy outlasts their refusal."
+    }
+  ],
+  "reflection": "Where are you rushing when you should be quiet?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-10-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 10,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Delilah asks",
+  "passageLabel": "The Book of Judges, the sixteenth chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 16,
+    "verses": "4-14"
+  },
+  "estMinutes": 4,
+  "summary": "Samson loved Delilah in the valley of Sorek, and the Philistine lords offered her silver to find his secret. Three times he gave her false answers while the enemy waited.",
+  "exercises": [
+    {
+      "id": "pp-10-08-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did the lords of the Philistines want Delilah to ask him?",
+      "options": [
+        "To learn where his home was",
+        "To learn the name of his God",
+        "To learn where the gold was",
+        "To learn the source of his strength"
+      ],
+      "answer": 3,
+      "explain": "They wished to bind and overcome him."
+    },
+    {
+      "id": "pp-10-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The lords bribe Delilah",
+        "Samson speaks of green cords",
+        "He speaks of new ropes",
+        "He speaks of weaving his hair"
+      ],
+      "explain": "Each answer came closer to the truth."
+    },
+    {
+      "id": "pp-10-08-e3",
+      "type": "fill_gap",
+      "text": "Tell me, I pray thee, wherein thy great ___ lieth.",
+      "options": [
+        "riches",
+        "strength",
+        "wisdom"
+      ],
+      "answer": 1,
+      "explain": "This repeated question was a trap."
+    },
+    {
+      "id": "pp-10-08-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Valley of Sorek",
+          "right": "Where Delilah lived"
+        },
+        {
+          "left": "Silver",
+          "right": "Offered by the Philistine lords"
+        },
+        {
+          "left": "Green withs",
+          "right": "One false answer"
+        },
+        {
+          "left": "New ropes",
+          "right": "Another false answer"
+        }
+      ],
+      "explain": "Danger grew while he treated it as a game."
+    },
+    {
+      "id": "pp-10-08-e5",
+      "type": "true_false",
+      "statement": "Samson told Delilah the truth the very first time she asked.",
+      "answer": false,
+      "explain": "Three times Samson gave Delilah a false answer. He played with a question that was meant to harm him."
+    }
+  ],
+  "reflection": "What temptation are you playing with instead of leaving?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

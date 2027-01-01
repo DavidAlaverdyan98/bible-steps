@@ -1,0 +1,93 @@
+{
+  "id": "pp-35-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 35,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "The stone rolled away",
+  "passageLabel": "The Gospel of John, the twentieth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "Mary Magdalene came while it was yet dark and saw the stone taken away. She ran to Peter and the other disciple and said they had taken away the Lord and she knew not where.",
+  "exercises": [
+    {
+      "id": "pp-35-06-e1",
+      "type": "fill_gap",
+      "text": "The first day of the week cometh Mary Magdalene early, when it was yet ___.",
+      "options": [
+        "crowded",
+        "dark",
+        "cold"
+      ],
+      "answer": 1,
+      "explain": "She did not wait for daylight."
+    },
+    {
+      "id": "pp-35-06-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Mary think had happened?",
+      "options": [
+        "The Lord had been arrested again",
+        "Someone had taken the Lord away",
+        "The guards had slept",
+        "The garden had flooded"
+      ],
+      "answer": 1,
+      "explain": "She did not yet understand."
+    },
+    {
+      "id": "pp-35-06-e3",
+      "type": "true_false",
+      "statement": "Mary came to the tomb at midday in bright sunlight.",
+      "answer": false,
+      "explain": "Mary came while it was still dark. Her love drew her early."
+    },
+    {
+      "id": "pp-35-06-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "She comes early",
+        "She sees the stone taken away",
+        "She runs to Peter",
+        "They run to the sepulchre"
+      ],
+      "explain": "Grief moved her to seek help."
+    },
+    {
+      "id": "pp-35-06-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "First day",
+          "right": "When she came"
+        },
+        {
+          "left": "Stone",
+          "right": "Taken away"
+        },
+        {
+          "left": "Simon Peter",
+          "right": "To whom she ran"
+        },
+        {
+          "left": "Other disciple",
+          "right": "Whom Jesus loved"
+        }
+      ],
+      "explain": "She shared her worry at once."
+    }
+  ],
+  "reflection": "When you are troubled, whom do you run to?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

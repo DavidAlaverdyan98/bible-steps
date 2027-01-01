@@ -39,6 +39,12 @@ export const MAX_PRACTICE_PER_HOUR = 10;
 export const FUTURE_CLOCK_TOLERANCE_MINUTES = 5;
 /** R31, D12: results older than this many hours add progress but no minutes. */
 export const LATE_WINDOW_HOURS = 48;
+/** D101: a result the server couldn't read is tried again this many hours after it was held… */
+export const HELD_FIRST_RETRY_HOURS = 6;
+/** D101: …then once every this many hours, and at once after an app update. */
+export const HELD_RETRY_HOURS = 24;
+/** D101: at most this many calls to find the results an old server refuses in one upload. */
+export const SPLIT_CALL_LIMIT = 12;
 /** D8: Practice items answered per minute counted. */
 export const PRACTICE_ITEMS_PER_MINUTE = 3;
 /** D8: the largest Practice session the app makes; a bigger one is flagged `too_long`. */
@@ -50,6 +56,12 @@ export const MIN_ACCOUNT_AGE = 16;
 export const TERMS_VERSION = '2026-12-09';
 /** D60: synced results kept on the phone, in days; the server keeps them all. */
 export const KEEP_SYNCED_DAYS = 60;
+/** D104: after "Not now", the Home reminder to save progress comes back after this many days. */
+export const SIGNUP_REMINDER_DAYS = 7;
+/** D104: results from before an account count in full only while it is at most this many days old… */
+export const BEFORE_ACCOUNT_DAYS = 7;
+/** D104: …and only if they are at most this many days old when they arrive. */
+export const BEFORE_ACCOUNT_MAX_AGE_DAYS = 365;
 
 /* Review and Practice (R16–R20, D8, D15). */
 
@@ -125,3 +137,18 @@ export const CHALLENGE_PRACTICE_MIN_ITEMS = PRACTICE_MIN_ITEMS;
 export const MAX_CHALLENGE_ACTIONS_PER_HOUR = 10;
 /** D78: an ended challenge stays in the summaries for this many days. */
 export const CHALLENGE_SHOW_ENDED_DAYS = 7;
+
+/* Email sign-in (D105). */
+
+/** D105: the shortest password, in characters. */
+export const PASSWORD_MIN_CHARS = 8;
+/** D105: the longest password, in UTF-8 bytes (Supabase Auth's limit; an Armenian or Russian letter takes 2). */
+export const PASSWORD_MAX_BYTES = 72;
+/** D105: the digits in an email code. */
+export const EMAIL_CODE_LENGTH = 6;
+/** D105: how long an email code works (Supabase Auth: OTP expiry 900 s). */
+export const EMAIL_CODE_MINUTES = 15;
+/** D105: the wait before another code can be sent (Supabase Auth: max frequency 60 s). */
+export const EMAIL_CODE_RESEND_SECONDS = 60;
+/** D105: the longest email address (RFC 5321). */
+export const EMAIL_MAX_LENGTH = 254;

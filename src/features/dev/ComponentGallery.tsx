@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { LANGUAGE_INFO } from '@/domain/languages.ts';
 import { AVATAR_IDS } from '@/domain/avatars.ts';
 import { setUiLanguage, UI_LANGUAGES } from '@/i18n';
 import { Avatar } from '@/ui/Avatar';
@@ -54,7 +55,7 @@ function GalleryContent({ theme, onThemeChange }: Props) {
         {UI_LANGUAGES.map((lang) => (
           <Button
             key={lang}
-            label={t(`common.languageName.${lang}`)}
+            label={LANGUAGE_INFO[lang].nativeName}
             variant={i18n.language === lang ? 'primary' : 'secondary'}
             onPress={() => setUiLanguage(lang)}
           />

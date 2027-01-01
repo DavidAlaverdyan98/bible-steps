@@ -6,46 +6,46 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "Abigail stops a disaster",
-  "passageLabel": "Abigail meets David in the first book of Samuel",
+  "title": "Michal",
+  "passageLabel": "The First Book of Samuel, the eighteenth chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 25,
-    "verses": "14-35"
+    "chapter": 18,
+    "verses": "20-30"
   },
   "estMinutes": 4,
-  "summary": "David and his men protected the shepherds of rich Nabal, but Nabal insulted them. David sets out in anger to destroy Nabal's whole house. Abigail, Nabal's wife, hurries to meet him with food and wise words, and David listens to her.",
+  "summary": "Saul wanted David to be slain by the Philistines and set the bride price high. David succeeded, and Saul gave him Michal, who loved him.",
   "exercises": [
     {
       "id": "pp-15-09-e1",
       "type": "true_false",
-      "statement": "David thanked Abigail for keeping him from shedding blood.",
-      "answer": true,
-      "explain": "He blessed God for sending her and blessed her for her good sense."
+      "statement": "David said that he fully deserved to be the king's son in law.",
+      "answer": false,
+      "explain": "David said he was a poor man and lightly esteemed. He did not presume on a royal marriage."
     },
     {
       "id": "pp-15-09-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Nabal insults David's messengers",
-        "A servant tells Abigail",
-        "Abigail bows before David",
-        "David accepts her gift and sends her in peace"
+        "Michal loves David",
+        "Saul's servants speak with David",
+        "David goes out with his men",
+        "Saul gives him Michal"
       ],
-      "explain": "David spared Saul in the cave, yet here he needed someone to stop him."
+      "explain": "The plan to destroy David failed."
     },
     {
       "id": "pp-15-09-e3",
       "type": "fill_gap",
-      "text": "Abigail asked David not to ___ himself with his own hand.",
+      "text": "Seemeth it to you a light thing to be a king's son in law, seeing that I am a ___ man?",
       "options": [
-        "avenge",
-        "praise",
-        "feed"
+        "poor",
+        "great",
+        "wise"
       ],
       "answer": 0,
-      "explain": "She saw that David would regret this blood when he became king."
+      "explain": "David's humility was real."
     },
     {
       "id": "pp-15-09-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Nabal",
-          "right": "Answers good with insults"
+          "left": "Michal",
+          "right": "Saul's daughter who loved David"
         },
         {
-          "left": "The servant",
-          "right": "Warns Abigail"
+          "left": "Saul",
+          "right": "Planned David's harm"
         },
         {
-          "left": "Abigail",
-          "right": "Brings food and peace"
+          "left": "Servants",
+          "right": "Carried the king's words to David"
         },
         {
           "left": "David",
-          "right": "Turns back from his plan"
+          "right": "Went and did more than was asked"
         }
       ],
-      "explain": "One person who acts quickly and wisely can stop much evil."
+      "explain": "God was with David even in a trap."
     },
     {
       "id": "pp-15-09-e5",
       "type": "multiple_choice",
-      "prompt": "How did Nabal's servant describe David's men?",
+      "prompt": "What did Saul ask as the price for Michal?",
       "options": [
-        "They stole our sheep",
-        "They asked for gold every day",
-        "They never spoke to us",
-        "They were like a wall around us"
+        "A hundred talents of gold",
+        "All of David's flock",
+        "A new palace",
+        "Proof of victory over the Philistines"
       ],
       "answer": 3,
-      "explain": "The men had guarded the flocks by night and by day."
+      "explain": "Saul hoped David would fall in the fight."
     }
   ],
-  "reflection": "Who can tell you the truth when you are angry, and do you listen?",
+  "reflection": "How has God turned a trap into a blessing?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

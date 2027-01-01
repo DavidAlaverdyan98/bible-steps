@@ -6,35 +6,35 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Bad news from home",
-  "passageLabel": "Nehemiah hears about Jerusalem in the book of Nehemiah",
+  "title": "Tears and prayer",
+  "passageLabel": "The Book of Nehemiah, the first chapter",
   "passageRef": {
     "book": "NEH",
     "chapter": 1,
     "verses": "1-11"
   },
   "estMinutes": 4,
-  "summary": "Nehemiah lives in the Persian palace, far away from Jerusalem. His brother arrives and tells him that the walls are broken and the gates burned. Nehemiah sits down and weeps, and for days he fasts and prays.",
+  "summary": "Nehemiah heard that the remnant in Judah were in great trouble and that the wall of Jerusalem was broken down. He wept, fasted and prayed, and he served as the king's cupbearer.",
   "exercises": [
     {
       "id": "pp-26-01-e1",
       "type": "true_false",
-      "statement": "Nehemiah included himself and his family when he confessed the sins of Israel.",
-      "answer": true,
-      "explain": "He did not look for the guilty somewhere else."
+      "statement": "Nehemiah heard the news and thought no more about it.",
+      "answer": false,
+      "explain": "Nehemiah wept and prayed when he heard the news. He carried the city in his heart."
     },
     {
       "id": "pp-26-01-e2",
       "type": "multiple_choice",
-      "prompt": "Who brought Nehemiah the news?",
+      "prompt": "What news troubled Nehemiah?",
       "options": [
-        "Hanani, one of his brothers",
-        "A royal messenger",
-        "An angel",
-        "The prophet Daniel"
+        "The wall of Jerusalem was broken down",
+        "The temple was new",
+        "A famine had ended",
+        "The king had died"
       ],
       "answer": 0,
-      "explain": "Nehemiah had asked how the people at home were doing."
+      "explain": "He asked about those who had escaped."
     },
     {
       "id": "pp-26-01-e3",
@@ -42,50 +42,50 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The broken wall",
-          "right": "No protection for the people"
+          "left": "Hanani",
+          "right": "Brought the news"
         },
         {
-          "left": "The burned gates",
-          "right": "A sign of shame"
+          "left": "Wall",
+          "right": "Broken down"
         },
         {
-          "left": "The palace",
-          "right": "Nehemiah's safe and pleasant place"
+          "left": "Gates",
+          "right": "Burned with fire"
         },
         {
-          "left": "The prayer",
-          "right": "His first answer to the news"
+          "left": "Nehemiah",
+          "right": "Served as cupbearer"
         }
       ],
-      "explain": "Before he did anything with his hands, he bent his knees."
+      "explain": "Concern for others is the start of service."
     },
     {
       "id": "pp-26-01-e4",
       "type": "fill_gap",
-      "text": "When I heard these words, I sat down and ___.",
+      "text": "I sat down and wept, and mourned certain days, and fasted, and ___ before the God of heaven.",
       "options": [
         "slept",
-        "wept",
-        "laughed"
+        "prayed",
+        "sang"
       ],
       "answer": 1,
-      "explain": "The need of others touched his heart deeply."
+      "explain": "He took his sorrow to God."
     },
     {
       "id": "pp-26-01-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Visitors come from Judah",
+        "Men arrive from Judah",
         "Nehemiah asks about Jerusalem",
         "He weeps and fasts",
-        "He asks God for success with the king"
+        "He prays and confesses"
       ],
-      "explain": "Every great work begins with a heart that cares."
+      "explain": "Prayer came before action."
     }
   ],
-  "reflection": "Which news touches you so much that you want to pray about it?",
+  "reflection": "What broken thing moves your heart to pray?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

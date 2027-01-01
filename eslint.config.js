@@ -13,7 +13,8 @@ module.exports = defineConfig([
   {
     // D97: the Google sign-in package is loaded on first use with require(), never at app start,
     // because Expo Go lacks its native module. import() would do too, but Jest can't run it.
-    files: ['src/api/nativeSignIn.ts'],
+    // D92: likewise expo-iap (src/features/support/loadStore.ts): older builds lack its module.
+    files: ['src/api/nativeSignIn.ts', 'src/features/support/loadStore.ts'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {

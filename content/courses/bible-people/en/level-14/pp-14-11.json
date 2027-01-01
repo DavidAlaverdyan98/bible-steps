@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "David's grief",
+  "passageLabel": "The Second Book of Samuel, the first chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 1,
+    "verses": "25-27"
+  },
+  "estMinutes": 4,
+  "summary": "David cried that Jonathan was slain in the high places and that he was distressed for him as for a brother. Jonathan's love had been wonderful to him.",
+  "exercises": [
+    {
+      "id": "pp-14-11-e1",
+      "type": "fill_gap",
+      "text": "I am distressed for thee, my ___ Jonathan.",
+      "options": [
+        "father",
+        "brother",
+        "captain"
+      ],
+      "answer": 1,
+      "explain": "Grief is the price of love."
+    },
+    {
+      "id": "pp-14-11-e2",
+      "type": "true_false",
+      "statement": "David called Jonathan his brother in his lament.",
+      "answer": true,
+      "explain": "Their bond was as close as family."
+    },
+    {
+      "id": "pp-14-11-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "High places",
+          "right": "Where Jonathan was slain"
+        },
+        {
+          "left": "Brother",
+          "right": "How David named him"
+        },
+        {
+          "left": "Weapons of war",
+          "right": "Said to have perished"
+        },
+        {
+          "left": "Mighty",
+          "right": "Said to be fallen"
+        }
+      ],
+      "explain": "The lament honours a faithful friend."
+    },
+    {
+      "id": "pp-14-11-e4",
+      "type": "multiple_choice",
+      "prompt": "What did David say Jonathan's love to him was?",
+      "options": [
+        "Dangerous",
+        "Forgettable",
+        "Ordinary",
+        "Wonderful"
+      ],
+      "answer": 3,
+      "explain": "Their friendship was deeply valued."
+    },
+    {
+      "id": "pp-14-11-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David laments the mighty",
+        "He names Jonathan with sorrow",
+        "He speaks of their love",
+        "He says the weapons of war are perished"
+      ],
+      "explain": "It is good to mourn openly."
+    }
+  ],
+  "reflection": "Who was a faithful friend to you, and how do you remember them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

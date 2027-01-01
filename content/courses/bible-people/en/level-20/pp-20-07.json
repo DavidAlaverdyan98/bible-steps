@@ -6,86 +6,86 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "Shout it from the mountain",
-  "passageLabel": "A message of comfort in the book of Isaiah",
+  "title": "A child is born",
+  "passageLabel": "The Book of Isaiah, the ninth chapter",
   "passageRef": {
     "book": "ISA",
-    "chapter": 40,
-    "verses": "1-11"
+    "chapter": 9,
+    "verses": "2-7"
   },
   "estMinutes": 4,
-  "summary": "A new tone begins in the book of Isaiah: comfort, comfort my people. Hard years are over, and a voice calls for a road on which God himself will come. The messenger is told to climb a high mountain and shout to the towns: here is your God!",
+  "summary": "People walking in darkness see a great light, for a child is born and a son is given. He is called Wonderful, Counsellor and the Prince of Peace, and his kingdom has no end.",
   "exercises": [
     {
       "id": "pp-20-07-e1",
       "type": "true_false",
-      "statement": "The message says that the people must suffer still longer for their guilt.",
-      "answer": false,
-      "explain": "It says that their hard service is over and their guilt is forgiven."
+      "statement": "The child's government would have no end.",
+      "answer": true,
+      "explain": "This king reigns for ever."
     },
     {
       "id": "pp-20-07-e2",
       "type": "multiple_choice",
-      "prompt": "In what way is God's messenger to speak to Jerusalem?",
+      "prompt": "Which is one of the names given to the child?",
       "options": [
-        "Not at all",
-        "In secret signs",
-        "Tenderly, to her heart",
-        "Angrily and loudly"
+        "Son of Jesse only",
+        "Captain of the host",
+        "Prince of Peace",
+        "King of Babylon"
       ],
       "answer": 2,
-      "explain": "God knows that wounded people need gentle words."
+      "explain": "His names show who he is."
     },
     {
       "id": "pp-20-07-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God says: comfort my people",
-        "A voice calls to prepare the way",
-        "A voice speaks of the grass",
-        "The messenger cries: here is your God"
+        "A great light shines",
+        "The yoke is broken",
+        "A child is born",
+        "His kingdom of peace has no end"
       ],
-      "explain": "Long afterwards John the Baptist used these words to announce Jesus."
+      "explain": "From darkness God leads to peace."
     },
     {
       "id": "pp-20-07-e4",
       "type": "match_pairs",
-      "prompt": "Match the picture with its message.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The levelled road",
-          "right": "God is coming"
+          "left": "Darkness",
+          "right": "Where the people walked"
         },
         {
-          "left": "The grass",
-          "right": "People are weak and pass away"
+          "left": "Yoke",
+          "right": "Broken off the people"
         },
         {
-          "left": "The high mountain",
-          "right": "Good news must be heard everywhere"
+          "left": "Government",
+          "right": "Upon his shoulder"
         },
         {
-          "left": "The lambs in his arms",
-          "right": "God is strong and tender"
+          "left": "Throne of David",
+          "right": "Where he rules with justice"
         }
       ],
-      "explain": "The God who comes with power gently leads those with young."
+      "explain": "The promise is certain because God is zealous."
     },
     {
       "id": "pp-20-07-e5",
       "type": "fill_gap",
-      "text": "Every ___ shall be raised up, and every mountain made low.",
+      "text": "The people that walked in darkness have seen a great ___.",
       "options": [
-        "house",
-        "tree",
-        "valley"
+        "storm",
+        "city",
+        "light"
       ],
       "answer": 2,
-      "explain": "Nothing should stand in the way when God comes to his people."
+      "explain": "God breaks into the shadow of death."
     }
   ],
-  "reflection": "Who needs a word from you today that speaks to the heart?",
+  "reflection": "Which name of the child speaks to you today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

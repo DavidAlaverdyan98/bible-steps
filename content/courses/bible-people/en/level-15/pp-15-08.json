@@ -6,39 +6,39 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "The enemy in the cave",
-  "passageLabel": "David spares Saul at En Gedi",
+  "title": "Songs and jealousy",
+  "passageLabel": "The First Book of Samuel, the eighteenth chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 24,
-    "verses": "1-22"
+    "chapter": 18,
+    "verses": "5-16"
   },
   "estMinutes": 4,
-  "summary": "Saul hunts David with three thousand men and walks alone into the very cave where David is hiding. David's men say that this is his chance. David will not touch the king, and outside he calls to Saul and shows him that he means no harm.",
+  "summary": "David behaved wisely and was loved by the people, but the women's songs angered Saul. Saul threw a javelin at David and was afraid of him because the Lord was with him.",
   "exercises": [
     {
       "id": "pp-15-08-e1",
       "type": "fill_gap",
-      "text": "David called himself a dead dog and a ___.",
+      "text": "David behaved himself wisely in all his ways; and the ___ was with him.",
       "options": [
-        "king",
-        "flea",
-        "lion"
+        "crowd",
+        "Lord",
+        "king"
       ],
       "answer": 1,
-      "explain": "He asked why the king of Israel should chase someone so small."
+      "explain": "This was the secret of his success."
     },
     {
       "id": "pp-15-08-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Saul enters the cave",
-        "David holds his men back",
-        "David calls after Saul",
-        "Saul asks for an oath about his family"
+        "The women sing of David",
+        "Saul becomes angry",
+        "David escapes the javelin",
+        "David serves wisely and is loved"
       ],
-      "explain": "David wanted the kingdom from God's hand and not by murder."
+      "explain": "David did not strike back at the king."
     },
     {
       "id": "pp-15-08-e3",
@@ -46,46 +46,46 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "David's men",
-          "right": "Want to use the moment"
+          "left": "Women",
+          "right": "Sang and danced"
         },
         {
-          "left": "David",
-          "right": "Refuses to harm the king"
+          "left": "Javelin",
+          "right": "Thrown twice and escaped"
         },
         {
-          "left": "Saul",
-          "right": "Admits that he has done evil"
+          "left": "Thousand",
+          "right": "David became their captain"
         },
         {
-          "left": "The cave",
-          "right": "The place of the choice"
+          "left": "Israel and Judah",
+          "right": "Loved David"
         }
       ],
-      "explain": "Having power over someone shows what is in our heart."
+      "explain": "Popularity brought danger as well as honour."
     },
     {
       "id": "pp-15-08-e4",
       "type": "multiple_choice",
-      "prompt": "How did Saul answer David's words outside the cave?",
+      "prompt": "Why was Saul afraid of David?",
       "options": [
-        "He attacked at once",
-        "He wept and said that David was more righteous",
-        "He said nothing and left",
-        "He laughed at him"
+        "David had a bigger army",
+        "The Lord was with David and had left Saul",
+        "David had threatened him",
+        "David was older than him"
       ],
       "answer": 1,
-      "explain": "Good given in place of evil reached even Saul's heart for a moment."
+      "explain": "Fear came from seeing God's favour on another."
     },
     {
       "id": "pp-15-08-e5",
       "type": "true_false",
-      "statement": "David's men advised him to let Saul go.",
-      "answer": false,
-      "explain": "They told him that God had given his enemy into his hand."
+      "statement": "David behaved himself wisely in all his ways.",
+      "answer": true,
+      "explain": "Success did not make him careless."
     }
   ],
-  "reflection": "When could you have paid someone back, and what did you choose?",
+  "reflection": "How can you act wisely when someone resents your success?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

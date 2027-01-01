@@ -6,59 +6,59 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Strangers with treasures",
-  "passageLabel": "The wise men find Mary and the child in the Gospel of Matthew",
+  "title": "Kept in her heart",
+  "passageLabel": "The Gospel of Luke, the second chapter",
   "passageRef": {
-    "book": "MAT",
+    "book": "LUK",
     "chapter": 2,
-    "verses": "1-12"
+    "verses": "8-20"
   },
   "estMinutes": 4,
-  "summary": "Wise men from the East follow a star and look for a newborn king. In Jerusalem King Herod is alarmed by their question and secretly makes his own plans. The star leads them to a house, and there they see the child with Mary his mother.",
+  "summary": "Angels told shepherds of the Saviour, and they hurried to Bethlehem. They found the child and told what they had heard, and Mary kept all these things and pondered them in her heart.",
   "exercises": [
     {
       "id": "pp-29-05-e1",
       "type": "true_false",
-      "statement": "Herod told the wise men honestly what he wanted to do with the child.",
-      "answer": false,
-      "explain": "He said that he wanted to worship him, but it was a lie."
+      "statement": "Mary pondered these things in her heart.",
+      "answer": true,
+      "explain": "She thought deeply about what God did."
     },
     {
       "id": "pp-29-05-e2",
       "type": "multiple_choice",
-      "prompt": "Where did the teachers of the law say that the Messiah would be born?",
+      "prompt": "Who first heard the good news from the angel that night?",
       "options": [
-        "In Nazareth",
-        "In Rome",
-        "In Bethlehem",
-        "In Babylon"
+        "Priests",
+        "Soldiers",
+        "Shepherds",
+        "Merchants"
       ],
       "answer": 2,
-      "explain": "They knew the answer, but they did not go to see."
+      "explain": "They kept watch over their flock."
     },
     {
       "id": "pp-29-05-e3",
       "type": "fill_gap",
-      "text": "When they saw the ___, they rejoiced with very great joy.",
+      "text": "But Mary kept all these things, and ___ them in her heart.",
       "options": [
-        "river",
-        "palace",
-        "star"
+        "forgot",
+        "hid",
+        "pondered"
       ],
       "answer": 2,
-      "explain": "After a long search they were almost there."
+      "explain": "She treasured and considered them."
     },
     {
       "id": "pp-29-05-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The wise men come to Jerusalem",
-        "The star goes before them",
-        "They kneel before the child",
-        "They go home by another way"
+        "An angel appears to shepherds",
+        "They go to Bethlehem",
+        "They tell what they heard",
+        "Mary ponders it all"
       ],
-      "explain": "Mary saw that her son belonged not only to her but to the whole world."
+      "explain": "Wonder led the shepherds to tell and Mary to think."
     },
     {
       "id": "pp-29-05-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Gold, incense and myrrh",
-          "right": "The gifts of the wise men"
+          "left": "Shepherds",
+          "right": "Kept watch by night"
         },
         {
-          "left": "Herod",
-          "right": "Is afraid for his throne"
+          "left": "Angel",
+          "right": "Brought good tidings"
         },
         {
-          "left": "The dream",
-          "right": "Warns the wise men"
+          "left": "Host",
+          "right": "Praised God"
         },
         {
-          "left": "The other road",
-          "right": "Takes them home safely"
+          "left": "Mary",
+          "right": "Pondered in her heart"
         }
       ],
-      "explain": "The first visitors from far away brought their best to a child in his mother's care."
+      "explain": "Quiet reflection is a kind of worship."
     }
   ],
-  "reflection": "What treasure could you lay before Jesus?",
+  "reflection": "What moment with God do you need to sit with quietly?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

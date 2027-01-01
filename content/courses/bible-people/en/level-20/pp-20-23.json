@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Called by name",
+  "passageLabel": "The Book of Isaiah, the forty-third chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 43,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "God tells Israel not to fear, for he has redeemed them and called them by name. When they pass through waters and fire, he will be with them.",
+  "exercises": [
+    {
+      "id": "pp-20-23-e1",
+      "type": "fill_gap",
+      "text": "Fear not: for I have redeemed thee, I have called thee by thy name; thou art ___.",
+      "options": [
+        "alone",
+        "lost",
+        "mine"
+      ],
+      "answer": 2,
+      "explain": "These words are full of belonging."
+    },
+    {
+      "id": "pp-20-23-e2",
+      "type": "multiple_choice",
+      "prompt": "What will God do when they pass through the waters?",
+      "options": [
+        "Be with them",
+        "Stay far away",
+        "Turn away",
+        "Make them swim alone"
+      ],
+      "answer": 0,
+      "explain": "He does not promise no waters, but his presence."
+    },
+    {
+      "id": "pp-20-23-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "I created and formed you",
+        "I have called you by name",
+        "I will be with you in the waters",
+        "I will gather you from afar"
+      ],
+      "explain": "From creation to gathering, God cares."
+    },
+    {
+      "id": "pp-20-23-e4",
+      "type": "true_false",
+      "statement": "God says I have called thee by thy name.",
+      "answer": true,
+      "explain": "He knows his people one by one."
+    },
+    {
+      "id": "pp-20-23-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Waters",
+          "right": "Shall not overflow thee"
+        },
+        {
+          "left": "Fire",
+          "right": "Shall not burn thee"
+        },
+        {
+          "left": "Precious",
+          "right": "Thou wast in my sight"
+        },
+        {
+          "left": "East and west",
+          "right": "From where God gathers them"
+        }
+      ],
+      "explain": "God gathers his people from everywhere."
+    }
+  ],
+  "reflection": "What does it mean to you to be called by name?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

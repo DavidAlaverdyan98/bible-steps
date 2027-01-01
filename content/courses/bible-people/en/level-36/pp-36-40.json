@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-40",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 40,
+  "version": 1,
+  "status": "draft",
+  "title": "Almost persuaded",
+  "passageLabel": "The Acts of the Apostles, the twenty-sixth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 26,
+    "verses": "24-32"
+  },
+  "estMinutes": 4,
+  "summary": "Festus cried that much learning had made Paul mad, but Paul said he spoke words of truth. Agrippa said Paul almost persuaded him to be a Christian, and agreed that he had done nothing worthy of death.",
+  "exercises": [
+    {
+      "id": "pp-36-40-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Festus say had made Paul mad?",
+      "options": [
+        "Bad dreams",
+        "Much learning",
+        "Too much wine",
+        "Long travel"
+      ],
+      "answer": 1,
+      "explain": "Paul calmly answered that he spoke truth and soberness."
+    },
+    {
+      "id": "pp-36-40-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Festus",
+          "right": "Called Paul mad"
+        },
+        {
+          "left": "Agrippa",
+          "right": "Almost persuaded"
+        },
+        {
+          "left": "Bernice",
+          "right": "Rose up with the king"
+        },
+        {
+          "left": "Bonds",
+          "right": "What Paul wished others did not share"
+        }
+      ],
+      "explain": "Paul cared for his hearers more than for his own case."
+    },
+    {
+      "id": "pp-36-40-e3",
+      "type": "fill_gap",
+      "text": "For this thing was not done in a ___.",
+      "options": [
+        "hurry",
+        "corner",
+        "dream"
+      ],
+      "answer": 1,
+      "explain": "The events were public and could be checked."
+    },
+    {
+      "id": "pp-36-40-e4",
+      "type": "true_false",
+      "statement": "Paul wished his hearers could share his faith without his chains.",
+      "answer": true,
+      "explain": "He said except these bonds."
+    },
+    {
+      "id": "pp-36-40-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul speaks of Christ rising",
+        "Festus interrupts loudly",
+        "Paul turns to Agrippa",
+        "The rulers say Paul did nothing deserving death"
+      ],
+      "explain": "An appeal to Caesar kept him from release."
+    }
+  ],
+  "reflection": "What keeps people almost persuaded from taking the next step?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

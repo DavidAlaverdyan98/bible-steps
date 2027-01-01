@@ -6,22 +6,22 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "The last walk",
-  "passageLabel": "Elijah is taken up in the second book of Kings",
+  "title": "A still small voice",
+  "passageLabel": "The First Book of the Kings, the nineteenth chapter",
   "passageRef": {
-    "book": "2KI",
-    "chapter": 2,
-    "verses": "1-12"
+    "book": "1KI",
+    "chapter": 19,
+    "verses": "9-18"
   },
   "estMinutes": 4,
-  "summary": "Elijah knows that his work on earth is ending, and he visits the groups of prophets one last time. Three times he tells Elisha that he may stay behind. On the other side of the Jordan they are still talking when a chariot of fire comes between them.",
+  "summary": "At Horeb a great wind, an earthquake and a fire passed, but the Lord was not in them. Then came a still small voice, and God gave Elijah new tasks and said he was not alone.",
   "exercises": [
     {
       "id": "pp-17-09-e1",
       "type": "true_false",
-      "statement": "Elijah and Elisha crossed the Jordan in a boat.",
-      "answer": false,
-      "explain": "Elijah struck the water with his cloak, and they crossed on dry ground."
+      "statement": "The Lord was not in the wind, the earthquake or the fire.",
+      "answer": true,
+      "explain": "God spoke quietly."
     },
     {
       "id": "pp-17-09-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Bethel and Jericho",
-          "right": "Places on the way"
+          "left": "Hazael",
+          "right": "To be anointed king over Syria"
         },
         {
-          "left": "Fifty prophets",
-          "right": "Watch from far away"
+          "left": "Jehu",
+          "right": "To be king over Israel"
         },
         {
-          "left": "The rolled cloak",
-          "right": "Divides the water"
+          "left": "Elisha",
+          "right": "To be prophet in Elijah's place"
         },
         {
-          "left": "The horses of fire",
-          "right": "Separate the two friends"
+          "left": "Seven thousand",
+          "right": "Had not bowed to Baal"
         }
       ],
-      "explain": "A good teacher prepares others to continue without him."
+      "explain": "God had a plan beyond Elijah's fear."
     },
     {
       "id": "pp-17-09-e3",
       "type": "multiple_choice",
-      "prompt": "How did Elijah go up to heaven?",
+      "prompt": "What did God ask Elijah at the cave?",
       "options": [
-        "On a ladder",
-        "On a cloud from the sea",
-        "On the back of an eagle",
-        "In a whirlwind"
+        "Where is your sword",
+        "Where is your servant",
+        "Why did you leave the brook",
+        "What doest thou here"
       ],
       "answer": 3,
-      "explain": "The prophet of fire left in a storm with fire around him."
+      "explain": "God invited him to speak."
     },
     {
       "id": "pp-17-09-e4",
       "type": "fill_gap",
-      "text": "What shall I do for you before I am ___ from you? asked Elijah.",
+      "text": "And after the fire a still small ___.",
       "options": [
-        "taken",
-        "sold",
-        "hidden"
+        "voice",
+        "stream",
+        "light"
       ],
       "answer": 0,
-      "explain": "Until the last moment he thought about the one who would go on."
+      "explain": "Elijah wrapped his face and went out."
     },
     {
       "id": "pp-17-09-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "They leave Gilgal",
-        "They come to Jericho",
-        "They cross the river",
-        "Elijah goes up in the storm"
+        "A great wind passes",
+        "An earthquake follows",
+        "A fire follows",
+        "A still small voice speaks"
       ],
-      "explain": "Elijah once wished to die alone in the desert, but God had a very different ending for him."
+      "explain": "Quiet came after noise."
     }
   ],
-  "reflection": "What would you like to leave behind for those who come after you?",
+  "reflection": "Where do you need to be quiet enough to hear?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "Get wisdom",
+  "passageLabel": "The Book of Proverbs, the fourth chapter",
+  "passageRef": {
+    "book": "PRO",
+    "chapter": 4,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "A father recalls what his own father taught him. Wisdom is the principal thing, so get wisdom, love her and she will keep you and bring you honour.",
+  "exercises": [
+    {
+      "id": "pp-16-20-e1",
+      "type": "multiple_choice",
+      "prompt": "What does wisdom promise the one who embraces her?",
+      "options": [
+        "A palace",
+        "Honour",
+        "Easy days",
+        "Sleep"
+      ],
+      "answer": 1,
+      "explain": "Wisdom rewards those who love it."
+    },
+    {
+      "id": "pp-16-20-e2",
+      "type": "true_false",
+      "statement": "Proverbs says wisdom is a small matter that can wait.",
+      "answer": false,
+      "explain": "Proverbs says wisdom is the principal thing. It is worth seeking before all else."
+    },
+    {
+      "id": "pp-16-20-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Father",
+          "right": "Taught the son as he was taught"
+        },
+        {
+          "left": "Forsake not",
+          "right": "Wisdom will preserve you"
+        },
+        {
+          "left": "Love her",
+          "right": "And she shall keep thee"
+        },
+        {
+          "left": "Crown of glory",
+          "right": "She shall deliver it to thee"
+        }
+      ],
+      "explain": "Wisdom passes from generation to generation."
+    },
+    {
+      "id": "pp-16-20-e4",
+      "type": "fill_gap",
+      "text": "Wisdom is the principal thing; therefore get wisdom: and with all thy getting get ___.",
+      "options": [
+        "silver",
+        "gold",
+        "understanding"
+      ],
+      "answer": 2,
+      "explain": "The aim is not mere knowledge."
+    },
+    {
+      "id": "pp-16-20-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hear the instruction of a father",
+        "I was my father's son",
+        "Get wisdom and do not forsake her",
+        "She will crown you with glory"
+      ],
+      "explain": "The lesson is handed on."
+    }
+  ],
+  "reflection": "Who passed wisdom to you, and to whom will you pass it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

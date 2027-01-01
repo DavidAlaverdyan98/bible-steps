@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "Unless the Lord builds",
+  "passageLabel": "Psalms, the one hundred and twenty-seventh psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 127,
+    "verses": "1-5"
+  },
+  "estMinutes": 4,
+  "summary": "This psalm of Solomon says that unless the Lord builds the house, the builders labour in vain. Children are a heritage of the Lord, like arrows in the hand of a mighty man.",
+  "exercises": [
+    {
+      "id": "pp-16-22-e1",
+      "type": "true_false",
+      "statement": "The psalm says work is vain without the Lord's building.",
+      "answer": true,
+      "explain": "God's blessing gives work its worth."
+    },
+    {
+      "id": "pp-16-22-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Except the Lord build the house",
+        "It is vain to rise up early",
+        "Children are a heritage",
+        "Happy is the man with his quiver full"
+      ],
+      "explain": "The psalm ends in hope for the home."
+    },
+    {
+      "id": "pp-16-22-e3",
+      "type": "multiple_choice",
+      "prompt": "What does the psalm call children?",
+      "options": [
+        "An heritage of the Lord",
+        "A royal treasure",
+        "A passing shadow",
+        "A heavy burden"
+      ],
+      "answer": 0,
+      "explain": "They are a gift, not a trouble."
+    },
+    {
+      "id": "pp-16-22-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "House",
+          "right": "Built by the Lord"
+        },
+        {
+          "left": "City",
+          "right": "Kept by the Lord"
+        },
+        {
+          "left": "Beloved",
+          "right": "He giveth sleep"
+        },
+        {
+          "left": "Arrows",
+          "right": "Children of one's youth"
+        }
+      ],
+      "explain": "Work and rest both rest on God."
+    },
+    {
+      "id": "pp-16-22-e5",
+      "type": "fill_gap",
+      "text": "Except the Lord build the house, they labour in ___ that build it.",
+      "options": [
+        "peace",
+        "silence",
+        "vain"
+      ],
+      "answer": 2,
+      "explain": "Effort alone is not enough."
+    }
+  ],
+  "reflection": "What work are you doing without asking God's blessing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

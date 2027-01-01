@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-27",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 27,
+  "version": 1,
+  "status": "draft",
+  "title": "Carried home to Canaan",
+  "passageLabel": "The Book of Genesis, the fiftieth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 50,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph wept over his father and had him embalmed, and Egypt mourned him. With Pharaoh's leave a great company carried Jacob to Canaan and buried him in the cave of Machpelah.",
+  "exercises": [
+    {
+      "id": "pp-5-27-e1",
+      "type": "fill_gap",
+      "text": "Joseph fell upon his father's face, and wept upon him, and ___ him.",
+      "options": [
+        "kissed",
+        "crowned",
+        "blessed"
+      ],
+      "answer": 0,
+      "explain": "A powerful ruler showed the tenderness of a son."
+    },
+    {
+      "id": "pp-5-27-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Forty days",
+          "right": "Taken for the embalming"
+        },
+        {
+          "left": "Seventy days",
+          "right": "The Egyptians mourned"
+        },
+        {
+          "left": "The threshingfloor of Atad",
+          "right": "A place of great lamentation"
+        },
+        {
+          "left": "Machpelah",
+          "right": "Where Jacob was buried"
+        }
+      ],
+      "explain": "The journey to the grave pointed back to the promised land."
+    },
+    {
+      "id": "pp-5-27-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph weeps over his father",
+        "Jacob is embalmed",
+        "Pharaoh gives Joseph leave",
+        "The sons bury him in Canaan"
+      ],
+      "explain": "Even in death Jacob held to the promise."
+    },
+    {
+      "id": "pp-5-27-e4",
+      "type": "true_false",
+      "statement": "Jacob was buried in Egypt, where he died.",
+      "answer": false,
+      "explain": "Jacob was buried in the land of Canaan and not in Egypt. He had asked to lie with his fathers, and his sons kept their word."
+    },
+    {
+      "id": "pp-5-27-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Joseph ask of Pharaoh?",
+      "options": [
+        "Leave to go and bury his father",
+        "A new office in the north",
+        "An army to conquer Canaan",
+        "Gold to build a great tomb"
+      ],
+      "answer": 0,
+      "explain": "He had sworn to his father and wished to keep the oath."
+    }
+  ],
+  "reflection": "What does it mean to honour a parent, even at the very end?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

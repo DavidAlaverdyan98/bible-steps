@@ -6,59 +6,59 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Joy and a sword",
-  "passageLabel": "Mary in the temple in the Gospel of Luke",
+  "title": "Born in Bethlehem",
+  "passageLabel": "The Gospel of Luke, the second chapter",
   "passageRef": {
     "book": "LUK",
     "chapter": 2,
-    "verses": "21-40"
+    "verses": "1-7"
   },
   "estMinutes": 4,
-  "summary": "Forty days after the birth Mary and Joseph carry the child to the temple in Jerusalem. Old Simeon takes him in his arms and blesses God. Then he turns to Mary and says something that she will not understand until many years later.",
+  "summary": "A decree sent Joseph to Bethlehem, the city of David, with Mary, who was expecting. There she brought forth her firstborn son and laid him in a manger, for there was no room in the inn.",
   "exercises": [
     {
       "id": "pp-29-04-e1",
       "type": "true_false",
-      "statement": "Simeon promised Mary a life without pain.",
+      "statement": "The inn gave them its best room.",
       "answer": false,
-      "explain": "He told her that a sword would pierce her own soul."
+      "explain": "There was no room for them in the inn. The King's birth was humble."
     },
     {
       "id": "pp-29-04-e2",
       "type": "fill_gap",
-      "text": "Lord, now let your servant go in ___, said Simeon.",
+      "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a ___.",
       "options": [
-        "haste",
-        "peace",
-        "anger"
+        "bed",
+        "manger",
+        "basket"
       ],
       "answer": 1,
-      "explain": "He had seen what he had been waiting for all his life."
+      "explain": "There was no room elsewhere."
     },
     {
       "id": "pp-29-04-e3",
       "type": "multiple_choice",
-      "prompt": "What did the prophetess Anna do when she saw the child?",
+      "prompt": "Why did Joseph go to Bethlehem?",
       "options": [
-        "She said nothing",
-        "She asked for money",
-        "She thanked God and spoke about him to others",
-        "She left the temple at once"
+        "He was fleeing Herod",
+        "He had a new job",
+        "He was of the house of David",
+        "He wished to trade there"
       ],
       "answer": 2,
-      "explain": "Anna was very old and served God day and night."
+      "explain": "The decree required it."
     },
     {
       "id": "pp-29-04-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The parents come to Jerusalem",
-        "Simeon holds the child",
-        "Anna gives thanks",
-        "The family returns to Nazareth"
+        "A decree goes out",
+        "Joseph and Mary travel",
+        "The child is born",
+        "She lays him in a manger"
       ],
-      "explain": "From the beginning Mary's way was a way of love that can be hurt."
+      "explain": "God's plan worked through ordinary events."
     },
     {
       "id": "pp-29-04-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Simeon",
-          "right": "Was led to the temple by the Spirit"
+          "left": "Caesar Augustus",
+          "right": "Issued the decree"
         },
         {
-          "left": "Anna",
-          "right": "Fasts and prays day and night"
+          "left": "Bethlehem",
+          "right": "City of David"
         },
         {
-          "left": "Mary",
-          "right": "Hears about a sword"
+          "left": "Firstborn",
+          "right": "Mary's son"
         },
         {
-          "left": "The child",
-          "right": "Grows and becomes strong"
+          "left": "Inn",
+          "right": "No room for them"
         }
       ],
-      "explain": "Mary's joy and Mary's pain both belong to the story of Jesus."
+      "explain": "Greatness came in a lowly place."
     }
   ],
-  "reflection": "When have joy and pain come to you at the same time?",
+  "reflection": "Is there room for Jesus in your busy life?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

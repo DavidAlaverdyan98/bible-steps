@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "The wooden yoke",
+  "passageLabel": "The Book of Jeremiah, the twenty-seventh chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 27,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "God told Jeremiah to make yokes and put them on his neck as a sign to the nations. He urged them to serve the king of Babylon and not to trust prophets who said otherwise.",
+  "exercises": [
+    {
+      "id": "pp-21-19-e1",
+      "type": "true_false",
+      "statement": "Jeremiah wore a crown as a sign.",
+      "answer": false,
+      "explain": "Jeremiah wore a yoke as a sign. The sign was for several nations."
+    },
+    {
+      "id": "pp-21-19-e2",
+      "type": "fill_gap",
+      "text": "Make thee bonds and ___, and put them upon thy neck.",
+      "options": [
+        "harps",
+        "yokes",
+        "crowns"
+      ],
+      "answer": 1,
+      "explain": "The yoke stood for submission."
+    },
+    {
+      "id": "pp-21-19-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Edom and Moab",
+          "right": "Nations that received the message"
+        },
+        {
+          "left": "Nebuchadnezzar",
+          "right": "Lands given into his hand"
+        },
+        {
+          "left": "False prophets",
+          "right": "Spoke not to serve Babylon"
+        },
+        {
+          "left": "Yoke",
+          "right": "Sign of submission"
+        }
+      ],
+      "explain": "Honest messages can be unwelcome."
+    },
+    {
+      "id": "pp-21-19-e4",
+      "type": "multiple_choice",
+      "prompt": "Whom did God call my servant in this message?",
+      "options": [
+        "Pharaoh",
+        "Nebuchadnezzar",
+        "Zedekiah",
+        "Hananiah"
+      ],
+      "answer": 1,
+      "explain": "God used him for a time."
+    },
+    {
+      "id": "pp-21-19-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Jeremiah to make yokes",
+        "He sends them to the neighbouring kings",
+        "He says to serve the king of Babylon",
+        "He warns against lying prophets"
+      ],
+      "explain": "God is ruler over all the nations."
+    }
+  ],
+  "reflection": "What hard truth do you prefer not to hear?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

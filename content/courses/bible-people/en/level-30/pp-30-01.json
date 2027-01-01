@@ -6,34 +6,34 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A just man's hard night",
-  "passageLabel": "Joseph's decision in the Gospel of Matthew",
+  "title": "A family line",
+  "passageLabel": "The Gospel of Matthew, the first chapter",
   "passageRef": {
     "book": "MAT",
     "chapter": 1,
-    "verses": "18-25"
+    "verses": "1-17"
   },
   "estMinutes": 4,
-  "summary": "Joseph learns that Mary is expecting a child, and the child is not his. He is a just man and does not want to hurt her, so he plans to separate from her quietly. While he is still thinking, God shows him another way in a dream.",
+  "summary": "Matthew opens with the family line from Abraham through David to Joseph, the husband of Mary, of whom was born Jesus. The list holds kings and outsiders, showing God kept his promise across many generations.",
   "exercises": [
     {
       "id": "pp-30-01-e1",
       "type": "true_false",
-      "statement": "Joseph discussed everything with the angel for a long time.",
+      "statement": "Joseph came from the family of Aaron the priest.",
       "answer": false,
-      "explain": "The Bible does not give a single word of Joseph, only what he did."
+      "explain": "Joseph was descended from David. Jesus came as the promised son of David through this line."
     },
     {
       "id": "pp-30-01-e2",
       "type": "fill_gap",
-      "text": "When Joseph woke up, he ___ as the angel had told him.",
+      "text": "The book of the generation of Jesus Christ, the son of David, the son of ___.",
       "options": [
-        "did",
-        "laughed",
-        "wrote"
+        "Abraham",
+        "Moses",
+        "Noah"
       ],
       "answer": 0,
-      "explain": "His faith showed in what he did in the morning."
+      "explain": "The line reaches back to the promise."
     },
     {
       "id": "pp-30-01-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
+          "left": "Abraham",
+          "right": "Start of the line"
+        },
+        {
+          "left": "David",
+          "right": "The king"
+        },
+        {
+          "left": "Babylon",
+          "right": "Where the people were carried"
+        },
+        {
           "left": "Joseph",
-          "right": "Is just and gentle"
-        },
-        {
-          "left": "Mary",
-          "right": "Carries the promised child"
-        },
-        {
-          "left": "The dream",
-          "right": "Changes Joseph's plan"
-        },
-        {
-          "left": "The name Jesus",
-          "right": "Is given by Joseph"
+          "right": "Husband of Mary"
         }
       ],
-      "explain": "Joseph protected Mary's honour with his own good name."
+      "explain": "God's plan ran through long history."
     },
     {
       "id": "pp-30-01-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Joseph hears about the child",
-        "He plans a quiet separation",
-        "An angel comes in his sleep",
-        "He takes Mary into his home"
+        "Abraham begat Isaac",
+        "Jesse begat David the king",
+        "The people were carried to Babylon",
+        "Jacob begat Joseph"
       ],
-      "explain": "Quiet obedience can be as great as a famous speech."
+      "explain": "Each name is a step toward Christ."
     },
     {
       "id": "pp-30-01-e5",
       "type": "multiple_choice",
-      "prompt": "What did the angel tell Joseph not to fear?",
+      "prompt": "Whom does Matthew call Joseph?",
       "options": [
-        "To travel at night",
-        "To meet the king",
-        "To speak in the synagogue",
-        "To take Mary home as his wife"
+        "The king of Judah",
+        "The brother of Jesus",
+        "The priest of the temple",
+        "The husband of Mary"
       ],
       "answer": 3,
-      "explain": "Joseph's plan was kind, but God's plan was greater."
+      "explain": "Jesus was born of Mary."
     }
   ],
-  "reflection": "When were you ready to change your plan because God showed you something better?",
+  "reflection": "What do you carry forward from those who came before you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -6,46 +6,46 @@
   "position": 14,
   "version": 1,
   "status": "draft",
-  "title": "Show me your glory",
-  "passageLabel": "Moses speaks with God as with a friend in Exodus",
+  "title": "Gnats and flies",
+  "passageLabel": "The Book of Exodus, the eighth chapter",
   "passageRef": {
     "book": "EXO",
-    "chapter": 33,
-    "verses": "12-23"
+    "chapter": 8,
+    "verses": "16-32"
   },
   "estMinutes": 4,
-  "summary": "After the golden calf Moses does not want to go on unless God himself goes with them. God promises that his presence will go along and give him rest. Then Moses asks for even more: to see God's glory.",
+  "summary": "Dust became lice, or gnats, and the magicians said, This is the finger of God. Then came swarms of flies, but Goshen, where Israel lived, was kept free.",
   "exercises": [
     {
       "id": "pp-7-14-e1",
       "type": "true_false",
-      "statement": "Moses saw God's face clearly that day.",
-      "answer": false,
-      "explain": "God covered him with his hand and let him see only his back."
+      "statement": "The magicians could not copy the plague of lice.",
+      "answer": true,
+      "explain": "They told Pharaoh that it was the finger of God."
     },
     {
       "id": "pp-7-14-e2",
       "type": "fill_gap",
-      "text": "If your ___ does not go with us, do not send us up from here.",
+      "text": "This is the ___ of God.",
       "options": [
-        "army",
-        "presence",
-        "gold"
+        "face",
+        "finger",
+        "voice"
       ],
       "answer": 1,
-      "explain": "Moses wanted God more than an easy road."
+      "explain": "Even Pharaoh's own experts saw a greater power."
     },
     {
       "id": "pp-7-14-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Moses asks God to go with them",
-        "God promises rest",
-        "Moses asks to see his glory",
-        "God shows him a place in the rock"
+        "Dust turns to lice",
+        "The magicians admit God's power",
+        "Swarms of flies come upon Egypt",
+        "Pharaoh hardens his heart again"
       ],
-      "explain": "Moses had met God many times, and still he longed to know him better."
+      "explain": "Each time he was warned, and each time he refused."
     },
     {
       "id": "pp-7-14-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
+          "left": "The dust",
+          "right": "Became lice on people and animals"
+        },
+        {
+          "left": "Goshen",
+          "right": "Was set apart from the swarms"
+        },
+        {
+          "left": "Pharaoh",
+          "right": "Offered sacrifice inside the land"
+        },
+        {
           "left": "Moses",
-          "right": "Asks for more of God"
-        },
-        {
-          "left": "The Lord",
-          "right": "Makes his goodness pass by"
-        },
-        {
-          "left": "The rock",
-          "right": "A place of safety"
-        },
-        {
-          "left": "The hand",
-          "right": "Covers and protects"
+          "right": "Asked to go three days into the wilderness"
         }
       ],
-      "explain": "We often see God best when we look back."
+      "explain": "Moses would not accept a half answer."
     },
     {
       "id": "pp-7-14-e5",
       "type": "multiple_choice",
-      "prompt": "Where did God place Moses while his glory passed by?",
+      "prompt": "What did God promise about the land of Goshen?",
       "options": [
-        "On the roof of a tent",
-        "Under a tree",
-        "Beside the sea",
-        "In a cleft of the rock"
+        "It would be given a new river",
+        "Its people would sleep through the plague",
+        "Its houses would become palaces",
+        "No swarms of flies would be there"
       ],
       "answer": 3,
-      "explain": "He was safely hidden and close at the same time."
+      "explain": "God made a division between his people and Pharaoh's people."
     }
   ],
-  "reflection": "What would you ask God for, if you could ask as boldly as Moses?",
+  "reflection": "Where do you offer God only part of what he asks?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -6,22 +6,22 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "The road to his fathers' town",
-  "passageLabel": "Joseph travels to Bethlehem in the Gospel of Luke",
+  "title": "A dream",
+  "passageLabel": "The Gospel of Matthew, the first chapter",
   "passageRef": {
-    "book": "LUK",
-    "chapter": 2,
-    "verses": "1-7"
+    "book": "MAT",
+    "chapter": 1,
+    "verses": "18-21"
   },
   "estMinutes": 4,
-  "summary": "The emperor in Rome wants to count all the people of his empire. Joseph belongs to the family of David, and so he must go from Nazareth to Bethlehem. He takes Mary with him, although her child is due very soon.",
+  "summary": "Joseph found that Mary was with child and, being a just man, planned to put her away quietly. An angel told him in a dream not to fear to take her, for the child was of the Holy Ghost.",
   "exercises": [
     {
       "id": "pp-30-02-e1",
       "type": "true_false",
-      "statement": "Joseph went to Bethlehem because of his family line.",
+      "statement": "Joseph wished to protect Mary from public shame.",
       "answer": true,
-      "explain": "An order from Rome brought him to the town that the prophets had named."
+      "explain": "He was just and merciful."
     },
     {
       "id": "pp-30-02-e2",
@@ -30,62 +30,62 @@
       "pairs": [
         {
           "left": "Joseph",
-          "right": "Cares for his family on the way"
+          "right": "A just man"
         },
         {
-          "left": "The town of David",
-          "right": "Bethlehem"
+          "left": "Angel",
+          "right": "Spoke in a dream"
         },
         {
-          "left": "The counting",
-          "right": "Ordered by the emperor"
+          "left": "Holy Ghost",
+          "right": "The source of the child"
         },
         {
-          "left": "The first child",
-          "right": "Is wrapped in cloths"
+          "left": "Jesus",
+          "right": "He shall save his people"
         }
       ],
-      "explain": "Joseph could offer little, but he was there."
+      "explain": "Mercy came before the angel spoke."
     },
     {
       "id": "pp-30-02-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The order comes from Rome",
-        "Joseph leaves Nazareth",
-        "They reach Bethlehem",
-        "The child is born"
+        "Joseph learns Mary is with child",
+        "He thinks of putting her away quietly",
+        "An angel appears in a dream",
+        "He is told to take her as wife"
       ],
-      "explain": "God trusted a simple craftsman with his greatest gift."
+      "explain": "God guided a good man in a hard moment."
     },
     {
       "id": "pp-30-02-e4",
       "type": "multiple_choice",
-      "prompt": "Which emperor gave the order to count the people?",
+      "prompt": "What was Joseph's first plan?",
       "options": [
-        "Pharaoh",
-        "Cyrus",
-        "Augustus",
-        "Nero"
+        "To leave the country",
+        "To ask Herod for help",
+        "To put her away privily",
+        "To accuse her before the people"
       ],
       "answer": 2,
-      "explain": "The mighty emperor did not know that he was serving God's plan."
+      "explain": "He did not want to disgrace her."
     },
     {
       "id": "pp-30-02-e5",
       "type": "fill_gap",
-      "text": "There was no ___ for them in the inn.",
+      "text": "Thou shalt call his name JESUS: for he shall save his people from their ___.",
       "options": [
-        "light",
-        "room",
-        "bread"
+        "poverty",
+        "sins",
+        "enemies"
       ],
       "answer": 1,
-      "explain": "Joseph had to look for a place where nobody would expect one."
+      "explain": "The name tells his mission."
     }
   ],
-  "reflection": "Who relies on you to walk a hard road with them?",
+  "reflection": "How can you be both just and kind toward someone?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

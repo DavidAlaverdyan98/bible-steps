@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "Faith before the rain",
+  "passageLabel": "The Letter to the Hebrews, the eleventh chapter",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 11,
+    "verses": "7"
+  },
+  "estMinutes": 4,
+  "summary": "Noah was warned about things not yet seen, and with godly fear he built an ark to save his household. By this faith he became an heir of the righteousness that comes by faith.",
+  "exercises": [
+    {
+      "id": "pp-2-12-e1",
+      "type": "true_false",
+      "statement": "Noah built the ark only after he had seen the flood begin.",
+      "answer": false,
+      "explain": "He was warned of things not yet seen, and he acted on that warning."
+    },
+    {
+      "id": "pp-2-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God warns Noah of things not yet seen",
+        "Noah takes the warning with godly fear",
+        "He prepares an ark",
+        "His household is saved"
+      ],
+      "explain": "Faith moved from hearing, to reverence, to action."
+    },
+    {
+      "id": "pp-2-12-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Faith",
+          "right": "How Noah acted"
+        },
+        {
+          "left": "The ark",
+          "right": "Saved his household"
+        },
+        {
+          "left": "The world",
+          "right": "Was condemned by his example"
+        },
+        {
+          "left": "Righteousness",
+          "right": "What he inherited by faith"
+        }
+      ],
+      "explain": "The letter places Noah among those who trusted God without seeing."
+    },
+    {
+      "id": "pp-2-12-e4",
+      "type": "multiple_choice",
+      "prompt": "What moved Noah to prepare the ark, according to this passage?",
+      "options": [
+        "Faith and godly fear",
+        "A command from a king",
+        "The advice of his friends",
+        "Hope for reward and fame"
+      ],
+      "answer": 0,
+      "explain": "He took God's word seriously before there was anything to see."
+    },
+    {
+      "id": "pp-2-12-e5",
+      "type": "fill_gap",
+      "text": "By faith Noah, being warned of God of things not ___ as yet, prepared an ark.",
+      "options": [
+        "seen",
+        "heard",
+        "known"
+      ],
+      "answer": 0,
+      "explain": "Faith holds to God's word when the eyes cannot confirm it."
+    }
+  ],
+  "reflection": "What is something God has said that you trust even without seeing it yet?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,59 +6,59 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "A man who asks for a city",
-  "passageLabel": "Abraham prays for Sodom in Genesis",
+  "title": "Count the stars",
+  "passageLabel": "The Book of Genesis, the fifteenth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 18,
-    "verses": "16-33"
+    "chapter": 15,
+    "verses": "1-6"
   },
   "estMinutes": 4,
-  "summary": "The Lord tells Abraham that the cry against Sodom is very great. Abraham stays before God and asks him to spare the city for the sake of fifty good people. Again and again he lowers the number, down to ten, and each time God agrees.",
+  "summary": "Abram told God that he had no child and that a servant of his house would be his heir. God took him outside, showed him the stars and said that his offspring would be as many, and Abram believed.",
   "exercises": [
     {
       "id": "pp-3-07-e1",
       "type": "fill_gap",
-      "text": "For the sake of ___ righteous people God would have spared the city.",
+      "text": "Fear not, Abram: I am thy ___, and thy exceeding great reward.",
       "options": [
-        "a thousand",
-        "a hundred",
-        "ten"
+        "judge",
+        "shadow",
+        "shield"
       ],
       "answer": 2,
-      "explain": "That was the last number that Abraham dared to name."
+      "explain": "God himself is the protection and the gift."
     },
     {
       "id": "pp-3-07-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The visitors look toward Sodom",
-        "God tells Abraham what he will do",
-        "Abraham begins to ask",
-        "He returns to his place"
+        "God says, fear not",
+        "Abram speaks of having no child",
+        "God shows him the stars",
+        "Abram believes the Lord"
       ],
-      "explain": "God had called him to be a blessing to others, and here he acts like one."
+      "explain": "Abram spoke honestly about his pain before he trusted the answer."
     },
     {
       "id": "pp-3-07-e3",
       "type": "true_false",
-      "statement": "Abraham called himself dust and ashes while he was praying.",
-      "answer": true,
-      "explain": "He was bold and humble at the same time."
+      "statement": "God counted Abram's riches to him as righteousness.",
+      "answer": false,
+      "explain": "God counted Abram's faith to him as righteousness. This short sentence became one of the most important in the whole Bible."
     },
     {
       "id": "pp-3-07-e4",
       "type": "multiple_choice",
-      "prompt": "What did Abraham call God in his prayer?",
+      "prompt": "What did God ask Abram to try to count?",
       "options": [
-        "King of Sodom",
-        "Lord of the sea",
-        "Father of the stars",
-        "Judge of all the earth"
+        "The sheep in his flock",
+        "The stones of the valley",
+        "The days of his life",
+        "The stars of heaven"
       ],
       "answer": 3,
-      "explain": "He trusted that such a judge would do what is right."
+      "explain": "The sky itself became a picture of the promise."
     },
     {
       "id": "pp-3-07-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The outcry",
-          "right": "Reaches God from Sodom"
+          "left": "Abram",
+          "right": "Had no child yet"
         },
         {
-          "left": "Abraham",
-          "right": "Stands between God and the city"
+          "left": "Eliezer",
+          "right": "The servant who might be his heir"
         },
         {
-          "left": "The visitors",
-          "right": "Go on toward Sodom"
+          "left": "The stars",
+          "right": "A picture of his offspring"
         },
         {
-          "left": "God",
-          "right": "Listens patiently each time"
+          "left": "Faith",
+          "right": "Counted to him as righteousness"
         }
       ],
-      "explain": "Abraham prayed for people who were not his own."
+      "explain": "God answered a sorrow with a promise."
     }
   ],
-  "reflection": "For which city, family or person could you keep asking God?",
+  "reflection": "What disappointment can you tell God about honestly today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

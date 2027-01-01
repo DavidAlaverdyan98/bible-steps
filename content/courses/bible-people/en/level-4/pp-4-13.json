@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Esau's bitter cry",
+  "passageLabel": "The Book of Genesis, the twenty-seventh chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 27,
+    "verses": "30-40"
+  },
+  "estMinutes": 4,
+  "summary": "Esau came in from hunting only to learn that the blessing was gone, and Isaac trembled greatly. Esau wept and begged for a blessing of his own, and received a harder word about living by the sword.",
+  "exercises": [
+    {
+      "id": "pp-4-13-e1",
+      "type": "multiple_choice",
+      "prompt": "How did Esau react when he heard what had happened?",
+      "options": [
+        "He gave thanks for his brother",
+        "He fell asleep beside the meal",
+        "He smiled and went back to hunting",
+        "He cried with a great and bitter cry"
+      ],
+      "answer": 3,
+      "explain": "He felt the weight of what he had lost."
+    },
+    {
+      "id": "pp-4-13-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Esau brings his savoury food",
+        "Isaac learns that another came first",
+        "Esau cries and begs to be blessed",
+        "Isaac speaks a word over Esau's future"
+      ],
+      "explain": "The truth came to light too late to change the words."
+    },
+    {
+      "id": "pp-4-13-e3",
+      "type": "true_false",
+      "statement": "Isaac did not take back the blessing he had given to Jacob.",
+      "answer": true,
+      "explain": "He said that Jacob had been blessed and that he would indeed be blessed."
+    },
+    {
+      "id": "pp-4-13-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Isaac",
+          "right": "Trembled very exceedingly"
+        },
+        {
+          "left": "Esau",
+          "right": "Wept and asked for a blessing"
+        },
+        {
+          "left": "Jacob",
+          "right": "Had come with subtlety"
+        },
+        {
+          "left": "The yoke",
+          "right": "Esau would one day break it"
+        }
+      ],
+      "explain": "The deception left deep pain behind it."
+    },
+    {
+      "id": "pp-4-13-e5",
+      "type": "fill_gap",
+      "text": "Esau said, Bless me, even me also, O my ___.",
+      "options": [
+        "brother",
+        "master",
+        "father"
+      ],
+      "answer": 2,
+      "explain": "His plea is one of the most moving moments in the book."
+    }
+  ],
+  "reflection": "Who has been hurt by something you did, and what could you do now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

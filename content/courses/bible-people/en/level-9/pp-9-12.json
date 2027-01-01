@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "After Gideon",
+  "passageLabel": "The Book of Judges, the eighth chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 8,
+    "verses": "28-35"
+  },
+  "estMinutes": 4,
+  "summary": "Midian was subdued and the land was quiet forty years in Gideon's days. After he died in a good old age, Israel turned again to Baalim and forgot the Lord and his house.",
+  "exercises": [
+    {
+      "id": "pp-9-12-e1",
+      "type": "true_false",
+      "statement": "The country was in quietness forty years in Gideon's days.",
+      "answer": true,
+      "explain": "The peace lasted a long time."
+    },
+    {
+      "id": "pp-9-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Midian is subdued",
+        "The land is quiet",
+        "Gideon dies",
+        "Israel forgets the Lord again"
+      ],
+      "explain": "Each generation must choose for itself."
+    },
+    {
+      "id": "pp-9-12-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Forty years",
+          "right": "Time of quiet"
+        },
+        {
+          "left": "Old age",
+          "right": "Gideon died after a long life"
+        },
+        {
+          "left": "Baalim",
+          "right": "Idols Israel returned to"
+        },
+        {
+          "left": "Abimelech",
+          "right": "One of Gideon's sons who troubled the land"
+        }
+      ],
+      "explain": "A good start is not kept without daily remembrance."
+    },
+    {
+      "id": "pp-9-12-e4",
+      "type": "fill_gap",
+      "text": "The children of Israel remembered not the ___ their God.",
+      "options": [
+        "prophet",
+        "king",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "Forgetfulness is the start of wandering."
+    },
+    {
+      "id": "pp-9-12-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Israel do after Gideon died?",
+      "options": [
+        "Built the temple in Jerusalem",
+        "Made peace with every nation",
+        "Served the Lord more faithfully",
+        "Turned again to Baalim"
+      ],
+      "answer": 3,
+      "explain": "They forgot the God who had delivered them."
+    }
+  ],
+  "reflection": "What helps you remember what God has done for you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,39 +6,39 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Four friends far from home",
-  "passageLabel": "Hananiah, Mishael and Azariah in the book of Daniel",
+  "title": "New names in a new land",
+  "passageLabel": "The Book of Daniel, the first chapter",
   "passageRef": {
     "book": "DAN",
     "chapter": 1,
-    "verses": "3-21"
+    "verses": "3-7"
   },
   "estMinutes": 4,
-  "summary": "Three young men from Judah come to Babylon together with Daniel. At home they were called Hananiah, Mishael and Azariah, and each of these names spoke of God. In Babylon they are called Shadrach, Meshach and Abednego, but they stay together and stay faithful.",
+  "summary": "Hananiah, Mishael and Azariah were taken to Babylon with Daniel. They were given new names, Shadrach, Meshach and Abed-nego, and trained to serve the king.",
   "exercises": [
     {
       "id": "pp-24-01-e1",
       "type": "true_false",
-      "statement": "The three friends looked thin and pale after the ten days.",
+      "statement": "The three friends came to Babylon freely as traders, without Daniel.",
       "answer": false,
-      "explain": "They looked healthier than all who ate the king's food."
+      "explain": "The three friends were taken from Judah with Daniel. They shared the same exile."
     },
     {
       "id": "pp-24-01-e2",
       "type": "fill_gap",
-      "text": "The young men were taught the language and the ___ of the Chaldeans.",
+      "text": "Now among these were of the children of ___, Daniel, Hananiah, Mishael, and Azariah.",
       "options": [
-        "dances",
-        "recipes",
-        "writings"
+        "Babylon",
+        "Egypt",
+        "Judah"
       ],
       "answer": 2,
-      "explain": "They learned everything about Babylon without losing their own faith."
+      "explain": "The friends were from Judah."
     },
     {
       "id": "pp-24-01-e3",
       "type": "match_pairs",
-      "prompt": "Match the old name with the new one.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
           "left": "Hananiah",
@@ -50,42 +50,42 @@
         },
         {
           "left": "Azariah",
-          "right": "Abednego"
+          "right": "Abed-nego"
         },
         {
           "left": "Daniel",
           "right": "Belteshazzar"
         }
       ],
-      "explain": "Their new names were on the lists, but God knew who they were."
+      "explain": "The new names pointed to a new court."
     },
     {
       "id": "pp-24-01-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The young men are chosen",
-        "Their names are changed",
-        "They eat simple food",
-        "They enter the king's service"
+        "The king asks for gifted young men",
+        "Judah's youths are chosen",
+        "They are given food from the king",
+        "They receive new names"
       ],
-      "explain": "It is easier to be faithful when friends are faithful with you."
+      "explain": "The change of names did not change their faith."
     },
     {
       "id": "pp-24-01-e5",
       "type": "multiple_choice",
-      "prompt": "How much wiser were the four than the wise men of the kingdom?",
+      "prompt": "What was Hananiah's new name?",
       "options": [
-        "Twice",
-        "Ten times",
-        "Not at all",
-        "A hundred times"
+        "Meshach",
+        "Shadrach",
+        "Abed-nego",
+        "Belteshazzar"
       ],
       "answer": 1,
-      "explain": "The king himself found this out when he questioned them."
+      "explain": "The names were given by the prince of the eunuchs."
     }
   ],
-  "reflection": "Which friends help you to stay true to yourself and to God?",
+  "reflection": "Who stands with you when you feel far from home?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

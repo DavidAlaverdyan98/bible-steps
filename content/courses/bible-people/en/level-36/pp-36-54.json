@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-54",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 54,
+  "version": 1,
+  "status": "draft",
+  "title": "The armour of God",
+  "passageLabel": "Paul's letter to the Ephesians, the sixth chapter",
+  "passageRef": {
+    "book": "EPH",
+    "chapter": 6,
+    "verses": "10-20"
+  },
+  "estMinutes": 4,
+  "summary": "Paul told believers to be strong in the Lord and put on the whole armour of God, for the struggle is not against flesh and blood. He asked them to pray, and to pray for him, an ambassador in chains.",
+  "exercises": [
+    {
+      "id": "pp-36-54-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Paul call the sword of the Spirit?",
+      "options": [
+        "The helmet of salvation",
+        "The shield of faith",
+        "The word of God",
+        "The girdle of truth"
+      ],
+      "answer": 2,
+      "explain": "Each piece has its own use."
+    },
+    {
+      "id": "pp-36-54-e2",
+      "type": "fill_gap",
+      "text": "Taking the shield of faith, wherewith ye shall be able to quench all the fiery ___ of the wicked.",
+      "options": [
+        "songs",
+        "darts",
+        "waters"
+      ],
+      "answer": 1,
+      "explain": "Faith protects against attacks."
+    },
+    {
+      "id": "pp-36-54-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Be strong in the Lord",
+        "Put on the whole armour",
+        "Stand with truth and faith",
+        "Pray always with all perseverance"
+      ],
+      "explain": "The armour ends in prayer."
+    },
+    {
+      "id": "pp-36-54-e4",
+      "type": "true_false",
+      "statement": "Paul asked for prayer so that he could keep silent.",
+      "answer": false,
+      "explain": "Paul asked for prayer so that he could speak boldly. Even in chains he wanted to make the gospel known."
+    },
+    {
+      "id": "pp-36-54-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Truth",
+          "right": "Girdle about the loins"
+        },
+        {
+          "left": "Righteousness",
+          "right": "Breastplate"
+        },
+        {
+          "left": "Salvation",
+          "right": "Helmet"
+        },
+        {
+          "left": "Peace",
+          "right": "The gospel that shod the feet"
+        }
+      ],
+      "explain": "Every part is needed to stand."
+    }
+  ],
+  "reflection": "Which piece of the armour do you neglect most?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

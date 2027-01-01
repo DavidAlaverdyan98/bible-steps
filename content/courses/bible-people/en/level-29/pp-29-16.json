@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "Praying with the church",
+  "passageLabel": "The Acts of the Apostles, the first chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 1,
+    "verses": "12-14"
+  },
+  "estMinutes": 4,
+  "summary": "After Jesus ascended, the disciples returned to Jerusalem to an upper room. There they continued in prayer, with the women, Mary the mother of Jesus, and his brethren.",
+  "exercises": [
+    {
+      "id": "pp-29-16-e1",
+      "type": "fill_gap",
+      "text": "These all continued with one ___ in prayer and supplication.",
+      "options": [
+        "accord",
+        "song",
+        "voice only"
+      ],
+      "answer": 0,
+      "explain": "Unity marked the waiting church."
+    },
+    {
+      "id": "pp-29-16-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Olivet",
+          "right": "The mount they came from"
+        },
+        {
+          "left": "Upper room",
+          "right": "Where they stayed"
+        },
+        {
+          "left": "Women",
+          "right": "Prayed with them"
+        },
+        {
+          "left": "Brethren",
+          "right": "His relatives, now with them"
+        }
+      ],
+      "explain": "The church began as a praying family."
+    },
+    {
+      "id": "pp-29-16-e3",
+      "type": "multiple_choice",
+      "prompt": "Where did they gather to pray?",
+      "options": [
+        "By the sea",
+        "In Bethlehem",
+        "In the temple courtyard only",
+        "In an upper room"
+      ],
+      "answer": 3,
+      "explain": "They continued with one accord."
+    },
+    {
+      "id": "pp-29-16-e4",
+      "type": "true_false",
+      "statement": "Mary left the disciples and was not with them after the ascension.",
+      "answer": false,
+      "explain": "Mary prayed with the disciples after the ascension. She remained part of the community."
+    },
+    {
+      "id": "pp-29-16-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus ascends",
+        "The disciples return to Jerusalem",
+        "They gather in an upper room",
+        "They pray with Mary and the others"
+      ],
+      "explain": "The waiting was full of prayer."
+    }
+  ],
+  "reflection": "Who prays with you while you wait on God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

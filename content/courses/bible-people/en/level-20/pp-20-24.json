@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Written on my hands",
+  "passageLabel": "The Book of Isaiah, the forty-ninth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 49,
+    "verses": "13-16"
+  },
+  "estMinutes": 4,
+  "summary": "Zion said the Lord had forgotten her. God answered that even if a mother forgot her child, he would not forget, for he has graven her upon the palms of his hands.",
+  "exercises": [
+    {
+      "id": "pp-20-24-e1",
+      "type": "true_false",
+      "statement": "Zion was sure that the Lord would never seem far away.",
+      "answer": false,
+      "explain": "Zion felt forgotten by the Lord. Feelings can differ from the truth."
+    },
+    {
+      "id": "pp-20-24-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Heavens",
+          "right": "Told to sing"
+        },
+        {
+          "left": "Woman",
+          "right": "May forget her sucking child"
+        },
+        {
+          "left": "Walls",
+          "right": "Continually before God"
+        },
+        {
+          "left": "Comforted",
+          "right": "The Lord's mercy on the afflicted"
+        }
+      ],
+      "explain": "God's love is more faithful than a mother's."
+    },
+    {
+      "id": "pp-20-24-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The heavens are called to sing",
+        "Zion says she is forsaken",
+        "God speaks of a mother and child",
+        "He says I will not forget thee"
+      ],
+      "explain": "Doubt is answered with tenderness."
+    },
+    {
+      "id": "pp-20-24-e4",
+      "type": "fill_gap",
+      "text": "Behold, I have graven thee upon the palms of my ___.",
+      "options": [
+        "walls",
+        "doors",
+        "hands"
+      ],
+      "answer": 2,
+      "explain": "His memory is permanent."
+    },
+    {
+      "id": "pp-20-24-e5",
+      "type": "multiple_choice",
+      "prompt": "What does God say he has done with his people?",
+      "options": [
+        "Graven them upon the palms of his hands",
+        "Left them in Babylon",
+        "Written them on a scroll to be burned",
+        "Given them to others"
+      ],
+      "answer": 0,
+      "explain": "They are always before him."
+    }
+  ],
+  "reflection": "When you feel forgotten, what can you remember about God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,28 +6,28 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "What will this child become?",
-  "passageLabel": "The birth of John in the Gospel of Luke",
+  "title": "Months of silence",
+  "passageLabel": "The Gospel of Luke, the first chapter",
   "passageRef": {
     "book": "LUK",
     "chapter": 1,
-    "verses": "57-80"
+    "verses": "18-25"
   },
   "estMinutes": 4,
-  "summary": "Elizabeth gives birth to a son, and the neighbours rejoice with her. They want to name him after his father, but Elizabeth says no. When Zechariah agrees with her in writing, he can speak again, and the whole hill country talks about the child.",
+  "summary": "Zacharias doubted because he and his wife were old, and Gabriel said he would be silent until the promise came true. Elisabeth conceived and gave thanks for God's kindness.",
   "exercises": [
     {
       "id": "pp-28-02-e1",
       "type": "multiple_choice",
-      "prompt": "Where did John grow up before he appeared in public?",
+      "prompt": "What was the angel's name?",
       "options": [
-        "In the palace",
-        "In the desert",
-        "On a ship",
-        "In Egypt"
+        "Michael",
+        "Gabriel",
+        "Elias",
+        "Raphael"
       ],
       "answer": 1,
-      "explain": "In the silence he became strong in spirit."
+      "explain": "He stands in the presence of God."
     },
     {
       "id": "pp-28-02-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The neighbours",
-          "right": "Share Elizabeth's joy"
+          "left": "Doubt",
+          "right": "Whereby shall I know this"
         },
         {
-          "left": "Elizabeth",
-          "right": "Stands firm about the name"
+          "left": "Silence",
+          "right": "Until the promise was fulfilled"
         },
         {
-          "left": "The writing tablet",
-          "right": "Carries Zechariah's answer"
+          "left": "Temple",
+          "right": "The people waited for him"
         },
         {
-          "left": "The hill country",
-          "right": "Hears the news"
+          "left": "Elisabeth",
+          "right": "Hid herself five months"
         }
       ],
-      "explain": "A name can tell a whole story: John means that God is gracious."
+      "explain": "Waiting can teach us to trust."
     },
     {
       "id": "pp-28-02-e3",
       "type": "true_false",
-      "statement": "Everyone in the family already had a relative named John.",
-      "answer": false,
-      "explain": "The neighbours objected because nobody in the family had this name."
+      "statement": "Zacharias was made unable to speak until the promise was fulfilled.",
+      "answer": true,
+      "explain": "His doubt met a quiet season."
     },
     {
       "id": "pp-28-02-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The child is born",
-        "The family discusses the name",
-        "Zechariah begins to speak",
-        "John grows up in lonely places"
+        "Zacharias asks how he can know",
+        "Gabriel says he will be silent",
+        "He comes out unable to speak",
+        "Elisabeth conceives"
       ],
-      "explain": "A whole neighbourhood learned that God had come near."
+      "explain": "God kept his word despite doubt."
     },
     {
       "id": "pp-28-02-e5",
       "type": "fill_gap",
-      "text": "What then will this ___ be? the people asked.",
+      "text": "Behold, thou shalt be ___, and not able to speak, until the day that these things shall be performed.",
       "options": [
-        "king",
-        "child",
-        "house"
+        "blind",
+        "dumb",
+        "deaf"
       ],
       "answer": 1,
-      "explain": "They felt that the hand of the Lord was with him."
+      "explain": "Because he did not believe the words."
     }
   ],
-  "reflection": "Whose birth or growing up has given you hope?",
+  "reflection": "Has silence or waiting ever deepened your faith?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-35-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 35,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Not believed",
+  "passageLabel": "The Gospel of Mark, the sixteenth chapter",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 16,
+    "verses": "9-11"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus appeared first to Mary Magdalene, out of whom he had cast seven devils. She told those who mourned, but when they heard that he was alive and had been seen by her, they did not believe.",
+  "exercises": [
+    {
+      "id": "pp-35-09-e1",
+      "type": "fill_gap",
+      "text": "And they, when they had heard that he was alive, and had been seen of her, ___ not.",
+      "options": [
+        "wept",
+        "believed",
+        "slept"
+      ],
+      "answer": 1,
+      "explain": "Faith did not come easily."
+    },
+    {
+      "id": "pp-35-09-e2",
+      "type": "true_false",
+      "statement": "Mary's news was not believed at first.",
+      "answer": true,
+      "explain": "The disciples were slow to believe."
+    },
+    {
+      "id": "pp-35-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "First day",
+          "right": "When he rose"
+        },
+        {
+          "left": "Seven devils",
+          "right": "Cast out before"
+        },
+        {
+          "left": "Mourned",
+          "right": "The disciples' state"
+        },
+        {
+          "left": "Alive",
+          "right": "Her message"
+        }
+      ],
+      "explain": "God chose a woman once freed to carry the news."
+    },
+    {
+      "id": "pp-35-09-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus rises early",
+        "He appears to Mary",
+        "She tells the mourners",
+        "They do not believe"
+      ],
+      "explain": "A faithful witness may be doubted and still be true."
+    },
+    {
+      "id": "pp-35-09-e5",
+      "type": "multiple_choice",
+      "prompt": "To whom did Jesus appear first, according to Mark?",
+      "options": [
+        "Pilate",
+        "Mary Magdalene",
+        "Peter",
+        "Thomas"
+      ],
+      "answer": 1,
+      "explain": "She was chosen as first witness."
+    }
+  ],
+  "reflection": "How do you keep witnessing when others doubt?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

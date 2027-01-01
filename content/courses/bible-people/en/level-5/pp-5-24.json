@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Jacob before Pharaoh",
+  "passageLabel": "The Book of Genesis, the forty-seventh chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 47,
+    "verses": "7-12"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph brought his father before Pharaoh, and the old shepherd blessed the king of Egypt. He spoke of his life as a pilgrimage, and Joseph settled his family in the best of the land.",
+  "exercises": [
+    {
+      "id": "pp-5-24-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Jacob call the years of his life?",
+      "options": [
+        "The years of my pilgrimage",
+        "The days of my harvest",
+        "The seasons of my kingdom",
+        "The nights of my watching"
+      ],
+      "answer": 0,
+      "explain": "He saw himself as a traveller, not yet at home."
+    },
+    {
+      "id": "pp-5-24-e2",
+      "type": "true_false",
+      "statement": "Pharaoh blessed Jacob, and Jacob gave no blessing in return.",
+      "answer": false,
+      "explain": "Jacob blessed Pharaoh. The aged stranger gave a blessing to the mightiest man of the land."
+    },
+    {
+      "id": "pp-5-24-e3",
+      "type": "fill_gap",
+      "text": "Few and ___ have the days of the years of my life been.",
+      "options": [
+        "golden",
+        "silent",
+        "evil"
+      ],
+      "answer": 2,
+      "explain": "He did not hide how hard his road had been."
+    },
+    {
+      "id": "pp-5-24-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pharaoh",
+          "right": "Asked Jacob his age"
+        },
+        {
+          "left": "Jacob",
+          "right": "Blessed the king"
+        },
+        {
+          "left": "Joseph",
+          "right": "Gave his family a possession"
+        },
+        {
+          "left": "Rameses",
+          "right": "The region where they were settled"
+        }
+      ],
+      "explain": "Even in Egypt the family of promise was a channel of blessing."
+    },
+    {
+      "id": "pp-5-24-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph presents his father",
+        "Jacob blesses Pharaoh",
+        "Pharaoh asks how old he is",
+        "Joseph provides land and bread for the family"
+      ],
+      "explain": "Blessing flowed to others from a man who had struggled much."
+    }
+  ],
+  "reflection": "How can your own hard road make you a blessing to others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

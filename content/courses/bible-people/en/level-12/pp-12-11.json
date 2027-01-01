@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Give us a king",
+  "passageLabel": "The First Book of Samuel, the eighth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 8,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "When Samuel was old and his sons took bribes, the elders asked for a king like all the nations. God told Samuel that they had rejected him, but to hear them and warn them.",
+  "exercises": [
+    {
+      "id": "pp-12-11-e1",
+      "type": "true_false",
+      "statement": "God told Samuel that the people had rejected him as king.",
+      "answer": true,
+      "explain": "The request was about more than a new leader."
+    },
+    {
+      "id": "pp-12-11-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Old Samuel",
+          "right": "His sons did not walk in his ways"
+        },
+        {
+          "left": "Bribes",
+          "right": "Taken by the sons"
+        },
+        {
+          "left": "Warning",
+          "right": "Samuel told what a king would take"
+        },
+        {
+          "left": "The people",
+          "right": "Said, nay, but we will have a king"
+        }
+      ],
+      "explain": "Sometimes God lets people learn through what they ask."
+    },
+    {
+      "id": "pp-12-11-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The elders come to Samuel",
+        "Samuel prays and is hurt",
+        "God tells him to hear them",
+        "Samuel warns them of the cost"
+      ],
+      "explain": "The choice was made against clear warning."
+    },
+    {
+      "id": "pp-12-11-e4",
+      "type": "fill_gap",
+      "text": "They have not rejected thee, but they have rejected ___.",
+      "options": [
+        "them",
+        "nobody",
+        "me"
+      ],
+      "answer": 2,
+      "explain": "God reassured the hurting Samuel."
+    },
+    {
+      "id": "pp-12-11-e5",
+      "type": "multiple_choice",
+      "prompt": "Why did the people want a king?",
+      "options": [
+        "To be like all the nations",
+        "To return to Egypt",
+        "To build a great ship",
+        "To stop offering sacrifices"
+      ],
+      "answer": 0,
+      "explain": "They wished to copy others."
+    }
+  ],
+  "reflection": "What do you want only because others have it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-27",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 27,
+  "version": 1,
+  "status": "draft",
+  "title": "Choose you this day",
+  "passageLabel": "The Book of Joshua, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 24,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Joshua gathered the tribes at Shechem and retold how God had led them since Abraham's family. Then he said that they must choose whom they would serve, and that he and his house would serve the Lord.",
+  "exercises": [
+    {
+      "id": "pp-8-27-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did Joshua gather all the tribes?",
+      "options": [
+        "At Jerusalem",
+        "At Shechem",
+        "At Damascus",
+        "At Babylon"
+      ],
+      "answer": 1,
+      "explain": "This was a place of old memories for Israel."
+    },
+    {
+      "id": "pp-8-27-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joshua gathers the tribes",
+        "He tells how God led them from Abraham",
+        "He calls them to fear the Lord",
+        "He declares his own choice"
+      ],
+      "explain": "The example of a leader invites others to follow."
+    },
+    {
+      "id": "pp-8-27-e3",
+      "type": "fill_gap",
+      "text": "Choose you this day whom ye will serve; but as for me and my ___, we will serve the Lord.",
+      "options": [
+        "sword",
+        "army",
+        "house"
+      ],
+      "answer": 2,
+      "explain": "Faith is personal, and it touches the whole family."
+    },
+    {
+      "id": "pp-8-27-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Terah",
+          "right": "Abraham's father who served other gods"
+        },
+        {
+          "left": "Shechem",
+          "right": "Where the tribes gathered"
+        },
+        {
+          "left": "This day",
+          "right": "The time for choosing"
+        },
+        {
+          "left": "My house",
+          "right": "Would serve the Lord with him"
+        }
+      ],
+      "explain": "God's history of grace came before the call to choose."
+    },
+    {
+      "id": "pp-8-27-e5",
+      "type": "true_false",
+      "statement": "Joshua said that he and his house would serve the Lord.",
+      "answer": true,
+      "explain": "He did not wait for others to decide first."
+    }
+  ],
+  "reflection": "Whom will you serve today, and what will it look like at home?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

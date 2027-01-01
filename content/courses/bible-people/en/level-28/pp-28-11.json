@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Who are you",
+  "passageLabel": "The Gospel of John, the first chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 1,
+    "verses": "19-28"
+  },
+  "estMinutes": 4,
+  "summary": "Priests and Levites asked John who he was. He said he was not the Christ, not Elias, but the voice crying in the wilderness, and that one stood among them whom they did not know.",
+  "exercises": [
+    {
+      "id": "pp-28-11-e1",
+      "type": "fill_gap",
+      "text": "I am the voice of one crying in the ___, Make straight the way of the Lord.",
+      "options": [
+        "city",
+        "temple",
+        "wilderness"
+      ],
+      "answer": 2,
+      "explain": "He described his role simply."
+    },
+    {
+      "id": "pp-28-11-e2",
+      "type": "true_false",
+      "statement": "John said he was the prophet who had no message of preparing.",
+      "answer": false,
+      "explain": "John said he was the voice preparing the way. He took Isaiah's words for his own task."
+    },
+    {
+      "id": "pp-28-11-e3",
+      "type": "multiple_choice",
+      "prompt": "What did John confess to the messengers?",
+      "options": [
+        "I am Moses",
+        "I am the high priest",
+        "I am the king",
+        "I am not the Christ"
+      ],
+      "answer": 3,
+      "explain": "He did not claim more than was true."
+    },
+    {
+      "id": "pp-28-11-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Leaders send messengers",
+        "They ask who John is",
+        "He denies being the Christ",
+        "He speaks of one standing among them"
+      ],
+      "explain": "He knew who he was and who he was not."
+    },
+    {
+      "id": "pp-28-11-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Priests",
+          "right": "Sent from Jerusalem"
+        },
+        {
+          "left": "Elias",
+          "right": "John said I am not"
+        },
+        {
+          "left": "Water",
+          "right": "John baptised with it"
+        },
+        {
+          "left": "Among you",
+          "right": "One whom ye know not"
+        }
+      ],
+      "explain": "Honesty about who we are points to Christ."
+    }
+  ],
+  "reflection": "How would you answer if asked who you are?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

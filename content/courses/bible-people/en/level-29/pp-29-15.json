@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "At the cross",
+  "passageLabel": "The Gospel of John, the nineteenth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 19,
+    "verses": "25-27"
+  },
+  "estMinutes": 4,
+  "summary": "Mary stood by the cross with other women. Jesus saw her and the disciple he loved, and said behold thy son, behold thy mother, and the disciple took her to his own home.",
+  "exercises": [
+    {
+      "id": "pp-29-15-e1",
+      "type": "true_false",
+      "statement": "Jesus said nothing about his mother from the cross.",
+      "answer": false,
+      "explain": "Jesus cared for his mother from the cross. Even in agony he thought of her."
+    },
+    {
+      "id": "pp-29-15-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cross",
+          "right": "Where Mary stood"
+        },
+        {
+          "left": "Sister",
+          "right": "His mother's sister"
+        },
+        {
+          "left": "Wife of Cleophas",
+          "right": "Another Mary"
+        },
+        {
+          "left": "Disciple",
+          "right": "Took her to his home"
+        }
+      ],
+      "explain": "Love does not abandon in the darkest hour."
+    },
+    {
+      "id": "pp-29-15-e3",
+      "type": "multiple_choice",
+      "prompt": "To whom did Jesus entrust his mother?",
+      "options": [
+        "A soldier",
+        "The disciple whom he loved",
+        "Mary Magdalene",
+        "Pilate"
+      ],
+      "answer": 1,
+      "explain": "That disciple took her home."
+    },
+    {
+      "id": "pp-29-15-e4",
+      "type": "fill_gap",
+      "text": "Woman, behold thy son! Then saith he to the disciple, Behold thy ___!",
+      "options": [
+        "master",
+        "mother",
+        "sister"
+      ],
+      "answer": 1,
+      "explain": "Jesus gave them to each other."
+    },
+    {
+      "id": "pp-29-15-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Mary stands by the cross",
+        "Jesus sees her",
+        "He speaks to her and to the disciple",
+        "The disciple takes her home"
+      ],
+      "explain": "Simeon's sword pierced her heart."
+    }
+  ],
+  "reflection": "Whom can you care for in their deepest grief?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

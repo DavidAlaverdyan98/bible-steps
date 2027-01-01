@@ -1,0 +1,93 @@
+{
+  "id": "pp-11-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 11,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Hope returns",
+  "passageLabel": "The Book of Ruth, the second chapter",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 2,
+    "verses": "17-23"
+  },
+  "estMinutes": 4,
+  "summary": "Ruth gathered about an ephah of barley and brought it home to Naomi. Naomi blessed Boaz and said that the Lord had not left off his kindness to the living and to the dead.",
+  "exercises": [
+    {
+      "id": "pp-11-06-e1",
+      "type": "multiple_choice",
+      "prompt": "How did Naomi react to the news of Boaz?",
+      "options": [
+        "She wept without ceasing",
+        "She blessed him of the Lord",
+        "She asked to go back to Moab",
+        "She warned Ruth to stop going"
+      ],
+      "answer": 1,
+      "explain": "Her bitterness began to turn into praise."
+    },
+    {
+      "id": "pp-11-06-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ruth gleans until evening",
+        "She brings the barley home",
+        "Naomi asks where she worked",
+        "Naomi blesses Boaz"
+      ],
+      "explain": "Hope returned through a daily task."
+    },
+    {
+      "id": "pp-11-06-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ephah of barley",
+          "right": "What Ruth brought home"
+        },
+        {
+          "left": "Kinsman",
+          "right": "Boaz was one of them"
+        },
+        {
+          "left": "Barley and wheat harvest",
+          "right": "Ruth stayed until they ended"
+        },
+        {
+          "left": "Maidens",
+          "right": "Ruth was told to keep close to them"
+        }
+      ],
+      "explain": "God was providing for two widows."
+    },
+    {
+      "id": "pp-11-06-e4",
+      "type": "true_false",
+      "statement": "Naomi said that Boaz was a stranger with no tie to their family.",
+      "answer": false,
+      "explain": "Naomi said that Boaz was near of kin to them. This opened the door to hope."
+    },
+    {
+      "id": "pp-11-06-e5",
+      "type": "fill_gap",
+      "text": "Blessed be he of the Lord, who hath not left off his ___ to the living and to the dead.",
+      "options": [
+        "kindness",
+        "anger",
+        "silence"
+      ],
+      "answer": 0,
+      "explain": "Naomi saw God's mercy again."
+    }
+  ],
+  "reflection": "Where have you seen God's kindness return after hard times?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

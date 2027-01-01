@@ -6,59 +6,59 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "The letter on the temple floor",
-  "passageLabel": "Isaiah and King Hezekiah in the second book of Kings",
+  "title": "Holy, holy, holy",
+  "passageLabel": "The Book of Isaiah, the sixth chapter",
   "passageRef": {
-    "book": "2KI",
-    "chapter": 19,
-    "verses": "14-37"
+    "book": "ISA",
+    "chapter": 6,
+    "verses": "1-7"
   },
   "estMinutes": 4,
-  "summary": "The king of Assyria sends Hezekiah a letter full of threats and mocks the living God. Hezekiah takes the letter to the temple, spreads it out before the Lord and prays. Isaiah sends him God's answer: the enemy will not enter the city.",
+  "summary": "In the year that King Uzziah died Isaiah saw the Lord on a high throne with seraphim crying holy. He felt unclean, and a seraph touched his lips with a live coal to take away his guilt.",
   "exercises": [
     {
       "id": "pp-20-04-e1",
       "type": "true_false",
-      "statement": "Hezekiah won the war with a clever attack.",
-      "answer": false,
-      "explain": "He prayed, and that night the Assyrian army was struck without his army fighting."
+      "statement": "Isaiah saw the Lord in the year King Uzziah died.",
+      "answer": true,
+      "explain": "God reigns when earthly kings pass away."
     },
     {
       "id": "pp-20-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The threatening letter arrives",
-        "Hezekiah prays",
-        "Isaiah sends his message",
-        "The Assyrian king goes home"
+        "Isaiah sees the Lord on a throne",
+        "The seraphim cry holy",
+        "Isaiah confesses his uncleanness",
+        "A seraph touches his lips"
       ],
-      "explain": "A piece of paper laid before God was stronger than an army."
+      "explain": "Grace came to a man who owned his sin."
     },
     {
       "id": "pp-20-04-e3",
       "type": "fill_gap",
-      "text": "Not one ___ will be shot into this city, said the Lord through Isaiah.",
+      "text": "Woe is me! for I am undone; because I am a man of unclean ___.",
       "options": [
-        "song",
-        "arrow",
-        "coin"
+        "hands",
+        "lips",
+        "feet"
       ],
       "answer": 1,
-      "explain": "The strongest army of that time had to turn back."
+      "explain": "Isaiah saw himself truthfully."
     },
     {
       "id": "pp-20-04-e4",
       "type": "multiple_choice",
-      "prompt": "Why did Hezekiah want God to save the city?",
+      "prompt": "What did the seraphim cry to one another?",
       "options": [
-        "So that all kingdoms would know that he alone is God",
-        "So that he could be famous",
-        "So that he could sleep",
-        "So that he could take their gold"
+        "Holy, holy, holy",
+        "Peace, peace, peace",
+        "Glory to the king",
+        "Rise, rise, rise"
       ],
       "answer": 0,
-      "explain": "His prayer looked beyond his own safety."
+      "explain": "God's holiness fills the whole earth."
     },
     {
       "id": "pp-20-04-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The letter",
-          "right": "Is spread out before God"
+          "left": "Uzziah",
+          "right": "King who died that year"
         },
         {
-          "left": "Sennacherib",
-          "right": "Mocks the living God"
+          "left": "Seraphims",
+          "right": "Had six wings"
         },
         {
-          "left": "Isaiah",
-          "right": "Sends the answer"
+          "left": "Live coal",
+          "right": "Taken from the altar"
         },
         {
-          "left": "The angel of the Lord",
-          "right": "Acts in the night"
+          "left": "Iniquity",
+          "right": "Was taken away"
         }
       ],
-      "explain": "Isaiah stood by a frightened king with a word from God."
+      "explain": "God first cleanses, then sends."
     }
   ],
-  "reflection": "Which letter, bill or message could you lay before God today?",
+  "reflection": "What do you see differently when you remember how holy God is?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

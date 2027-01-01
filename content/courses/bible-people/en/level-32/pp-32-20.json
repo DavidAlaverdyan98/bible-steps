@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "Walking in the light",
+  "passageLabel": "The First Letter of John, the first chapter",
+  "passageRef": {
+    "book": "1JN",
+    "chapter": 1,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "John declared what they had heard, seen and handled of the Word of life. God is light, and if we confess our sins, he is faithful and just to forgive and to cleanse us.",
+  "exercises": [
+    {
+      "id": "pp-32-20-e1",
+      "type": "true_false",
+      "statement": "John said that he only repeated rumours about things he never saw.",
+      "answer": false,
+      "explain": "John said he wrote about what he had seen and handled. His message was rooted in experience."
+    },
+    {
+      "id": "pp-32-20-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John declares what he saw",
+        "He says God is light",
+        "He warns against lying in darkness",
+        "He speaks of confession and forgiveness"
+      ],
+      "explain": "The light exposes and also heals."
+    },
+    {
+      "id": "pp-32-20-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Word of life",
+          "right": "What they handled"
+        },
+        {
+          "left": "Fellowship",
+          "right": "With the Father and Son"
+        },
+        {
+          "left": "Light",
+          "right": "God's nature"
+        },
+        {
+          "left": "Blood",
+          "right": "Cleanses from all sin"
+        }
+      ],
+      "explain": "Honesty and grace walk together."
+    },
+    {
+      "id": "pp-32-20-e4",
+      "type": "fill_gap",
+      "text": "If we confess our sins, he is faithful and just to ___ us our sins.",
+      "options": [
+        "forget to show",
+        "forgive",
+        "count"
+      ],
+      "answer": 1,
+      "explain": "Confession opens the way to cleansing."
+    },
+    {
+      "id": "pp-32-20-e5",
+      "type": "multiple_choice",
+      "prompt": "What does John say about God in this chapter?",
+      "options": [
+        "God is light, and in him is no darkness",
+        "God is a fire only",
+        "God is far off",
+        "God is silent"
+      ],
+      "answer": 0,
+      "explain": "So we are called to walk in the light."
+    }
+  ],
+  "reflection": "Is there something you need to bring into the light?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

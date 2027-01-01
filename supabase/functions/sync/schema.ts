@@ -1,8 +1,12 @@
 import type { ChallengeSummary } from '../_shared/challenges.ts';
 import { z } from '../_shared/deps.ts';
+import { DEFAULT_LANG, LANGUAGES } from '../_shared/domain/languages.ts';
 
 /* The sync request (docs/architecture.md, "Sync API"). Unknown fields are refused. Times are any
-   short string: an unreadable one is judged and rejected on its own (D52), not refused. */
+   short string: an unreadable one is judged and rejected on its own (D52), not refused.
+   D101: each result is read on its own (read_results.ts), so one the server can't read never
+   blocks the others. Strict: the fields needed to judge a result or to store what the review
+   queue uses. Lenient (a new or bad value becomes a safe one): fields the server never judges by. */
 
 export const MAX_RESULTS = 50;
 
@@ -23,16 +27,17 @@ export const ResultPayloadSchema = z
     kind: z.enum(['lesson', 'practice']),
     courseId: id,
     lessonId: id.nullable(),
-    lang: z.enum(['hy', 'en']),
+    // D101: lenient. The server doesn't use them to judge: a new or bad value gets a safe one.
+    lang: z.enum(LANGUAGES).catch(DEFAULT_LANG),
     startedAt: z.string().max(40),
     finishedAt: z.string().max(40),
-    timeZone: z.string().max(64),
-    localDate: z.string().max(10),
-    estMinutes: z.int().min(0).max(60),
+    timeZone: z.string().max(64).catch(''),
+    localDate: z.string().max(10).catch(''),
+    estMinutes: z.int().min(0).max(60).catch(0),
+    mistakes: z.int().min(0).max(1000).catch(0),
+    isRepeat: z.boolean().catch(false),
     exerciseCount: z.int().min(0).max(200),
-    mistakes: z.int().min(0).max(1000),
     wrongExerciseIds: z.array(id).max(200),
-    isRepeat: z.boolean(),
     practiceAnswers: z
       .array(z.strictObject({ exerciseId: id, correct: z.boolean() }))
       .max(200)
@@ -63,13 +68,17 @@ export const ResultPayloadSchema = z
 export const SyncRequestSchema = z.strictObject({
   timeZone: z.string().max(64).refine(isTimeZone, 'must be an IANA time zone'),
   appVersion: z.string().min(1).max(32),
-  results: z.array(ResultPayloadSchema).max(MAX_RESULTS),
+  /** D101: read one by one in read_results.ts. */
+  results: z.array(z.unknown()).max(MAX_RESULTS),
   /** D64: the last review change this phone has; without it the whole queue comes back. */
   reviewCursor: z.int().min(0).optional(),
 });
 
 export type ResultPayload = z.infer<typeof ResultPayloadSchema>;
-export type SyncRequest = z.infer<typeof SyncRequestSchema>;
+/** The request with only the results the server could read. */
+export type SyncRequest = Omit<z.infer<typeof SyncRequestSchema>, 'results'> & {
+  results: ResultPayload[];
+};
 
 export type VerdictOut = {
   clientResultId: string;
@@ -107,6 +116,10 @@ export type ReviewOut = {
 
 export type SyncResponse = {
   verdicts: VerdictOut[];
+  /** D101: results the server couldn't read: not judged, not stored; the phone keeps them. */
+  unreadable: string[];
+  /** D101: lessons behind an unreadable one of their course: not judged yet, sent again later. */
+  deferred: string[];
   review: ReviewOut;
   state: {
     serverTime: string;

@@ -6,34 +6,34 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "A good word at the right time",
-  "passageLabel": "Jonathan speaks up for David in the first book of Samuel",
+  "title": "The honey",
+  "passageLabel": "The First Book of Samuel, the fourteenth chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 19,
-    "verses": "1-7"
+    "chapter": 14,
+    "verses": "27-30,43-45"
   },
   "estMinutes": 4,
-  "summary": "Saul tells Jonathan and all his servants to kill David. Jonathan warns his friend and then goes to speak with his father in the field. He reminds the king of the good that David has done, and Saul listens and promises that David will live.",
+  "summary": "Jonathan tasted honey without knowing of his father's oath, and said his father had troubled the land. Saul meant to kill him, but the people rescued him.",
   "exercises": [
     {
       "id": "pp-14-03-e1",
       "type": "true_false",
-      "statement": "Jonathan kept quiet because Saul was the king.",
-      "answer": false,
-      "explain": "He respected his father and still told him that he would be doing wrong."
+      "statement": "Jonathan said that the people would have struck the enemy harder if they had eaten.",
+      "answer": true,
+      "explain": "He saw that the oath weakened the army."
     },
     {
       "id": "pp-14-03-e2",
       "type": "fill_gap",
-      "text": "Why sin against innocent ___ by killing David without a cause? asked Jonathan.",
+      "text": "Jonathan said, My father hath troubled the ___.",
       "options": [
-        "bread",
-        "blood",
-        "land"
+        "sheep",
+        "land",
+        "river"
       ],
       "answer": 1,
-      "explain": "Jonathan spoke clearly, but without insulting his father."
+      "explain": "He spoke frankly about his father's mistake."
     },
     {
       "id": "pp-14-03-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Saul",
-          "right": "Gives a cruel order"
+          "left": "Honey",
+          "right": "Dipped from the comb with a rod"
         },
         {
-          "left": "Jonathan",
-          "right": "Speaks good of David"
+          "left": "Oath",
+          "right": "Jonathan had not heard it"
         },
         {
-          "left": "David",
-          "right": "Hides until morning"
+          "left": "Confession",
+          "right": "Jonathan admitted what he did"
         },
         {
-          "left": "The oath",
-          "right": "Saul's promise that David will live"
+          "left": "People",
+          "right": "Said, as the Lord liveth, he shall not die"
         }
       ],
-      "explain": "A calm word can sometimes stop great harm."
+      "explain": "Honesty did not save him, but friends did."
     },
     {
       "id": "pp-14-03-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Saul orders David's death",
-        "Jonathan warns David",
-        "Jonathan speaks to his father",
-        "David serves Saul again"
+        "Jonathan tastes honey",
+        "A man tells him of the oath",
+        "Jonathan admits it to Saul",
+        "The people rescue him"
       ],
-      "explain": "Jonathan loved both men, and so he worked for peace between them."
+      "explain": "Jonathan did not hide what he had done."
     },
     {
       "id": "pp-14-03-e5",
       "type": "multiple_choice",
-      "prompt": "Of what did Jonathan remind his father?",
+      "prompt": "What happened to Jonathan's eyes when he tasted the honey?",
       "options": [
-        "David owned nothing",
-        "David was a good singer",
-        "David had risked his life for Israel",
-        "David was very young"
+        "They turned away",
+        "They were closed",
+        "They were enlightened",
+        "They filled with tears"
       ],
       "answer": 2,
-      "explain": "Saul himself had been glad on that day."
+      "explain": "Food revived him in the heat of the fight."
     }
   ],
-  "reflection": "For whom could you put in a good word this week?",
+  "reflection": "Can you be honest even when it might cost you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

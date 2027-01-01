@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-28",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 28,
+  "version": 1,
+  "status": "draft",
+  "title": "The fast God chooses",
+  "passageLabel": "The Book of Isaiah, the fifty-eighth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 58,
+    "verses": "6-12"
+  },
+  "estMinutes": 4,
+  "summary": "God describes the fast he chooses: loosing bonds, feeding the hungry and clothing the naked. Then light will break forth, and the Lord will guide and satisfy them like a watered garden.",
+  "exercises": [
+    {
+      "id": "pp-20-28-e1",
+      "type": "multiple_choice",
+      "prompt": "To what will the person be like whom God guides?",
+      "options": [
+        "A silent city",
+        "A watered garden",
+        "A closed gate",
+        "A dry field"
+      ],
+      "answer": 1,
+      "explain": "A spring whose waters do not fail."
+    },
+    {
+      "id": "pp-20-28-e2",
+      "type": "fill_gap",
+      "text": "Is it not to deal thy bread to the ___, and that thou bring the poor to thy house?",
+      "options": [
+        "rich",
+        "mighty",
+        "hungry"
+      ],
+      "answer": 2,
+      "explain": "True religion is practical."
+    },
+    {
+      "id": "pp-20-28-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Loose the bands of wickedness",
+        "Share your bread and shelter the poor",
+        "Your light shall break forth",
+        "You shall be like a watered garden"
+      ],
+      "explain": "Giving leads to blessing."
+    },
+    {
+      "id": "pp-20-28-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Yoke",
+          "right": "To be broken"
+        },
+        {
+          "left": "Light",
+          "right": "Shall break forth as the morning"
+        },
+        {
+          "left": "Call",
+          "right": "And the Lord shall answer"
+        },
+        {
+          "left": "Spring",
+          "right": "Waters fail not"
+        }
+      ],
+      "explain": "God answers a merciful life."
+    },
+    {
+      "id": "pp-20-28-e5",
+      "type": "true_false",
+      "statement": "The fast God chooses includes feeding the hungry.",
+      "answer": true,
+      "explain": "Worship and mercy belong together."
+    }
+  ],
+  "reflection": "What act of mercy could you do this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

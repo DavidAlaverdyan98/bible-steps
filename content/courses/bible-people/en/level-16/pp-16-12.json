@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "A glad feast",
+  "passageLabel": "The First Book of the Kings, the eighth chapter",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 8,
+    "verses": "54-66"
+  },
+  "estMinutes": 4,
+  "summary": "Solomon rose from his knees and blessed the people, saying that not one word of God's promise had failed. The whole nation kept a feast and went home joyful.",
+  "exercises": [
+    {
+      "id": "pp-16-12-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Solomon do after his long prayer?",
+      "options": [
+        "Closed the temple",
+        "Blessed all the congregation",
+        "Left for Egypt",
+        "Took a census"
+      ],
+      "answer": 1,
+      "explain": "He stood and blessed the people with a loud voice."
+    },
+    {
+      "id": "pp-16-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Solomon rises from prayer",
+        "He blesses the people",
+        "He offers many sacrifices",
+        "The people go home joyful"
+      ],
+      "explain": "Worship became a feast for all."
+    },
+    {
+      "id": "pp-16-12-e3",
+      "type": "true_false",
+      "statement": "Solomon said that not one word of God's good promise had failed.",
+      "answer": true,
+      "explain": "He recalled God's faithfulness as a foundation."
+    },
+    {
+      "id": "pp-16-12-e4",
+      "type": "fill_gap",
+      "text": "There hath not failed one ___ of all his good promise.",
+      "options": [
+        "stone",
+        "day",
+        "word"
+      ],
+      "answer": 2,
+      "explain": "This is the testimony of a whole generation."
+    },
+    {
+      "id": "pp-16-12-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Blessing",
+          "right": "That the Lord be with us as with our fathers"
+        },
+        {
+          "left": "Heart",
+          "right": "Incline it to walk in his ways"
+        },
+        {
+          "left": "Sacrifices",
+          "right": "Offered before the Lord"
+        },
+        {
+          "left": "Joyful",
+          "right": "How the people went to their tents"
+        }
+      ],
+      "explain": "Gratitude made the people glad."
+    }
+  ],
+  "reflection": "Which promise of God has never failed you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

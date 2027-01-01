@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "The broken jar",
+  "passageLabel": "The Book of Jeremiah, the nineteenth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 19,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "God told Jeremiah to take a potter's bottle and stand before the elders in the valley of Hinnom. He warned that the people had forsaken the Lord and shed innocent blood, and judgment would come.",
+  "exercises": [
+    {
+      "id": "pp-21-12-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did God say judgment was coming?",
+      "options": [
+        "They built new houses",
+        "They left the city",
+        "They had forsaken him and done great evil",
+        "They were too poor"
+      ],
+      "answer": 2,
+      "explain": "The evil included harm to their own children."
+    },
+    {
+      "id": "pp-21-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Jeremiah to get a jar",
+        "He takes elders to the valley",
+        "He announces the evil they have done",
+        "He warns of the city's ruin"
+      ],
+      "explain": "Solemn signs make the warning clear."
+    },
+    {
+      "id": "pp-21-12-e3",
+      "type": "true_false",
+      "statement": "Jeremiah went out alone and told no one.",
+      "answer": false,
+      "explain": "Jeremiah took some of the elders with him. The message was public and solemn."
+    },
+    {
+      "id": "pp-21-12-e4",
+      "type": "fill_gap",
+      "text": "Go and get a potter's earthen ___, and take of the ancients of the people.",
+      "options": [
+        "bottle",
+        "altar",
+        "lamp"
+      ],
+      "answer": 0,
+      "explain": "The clay jar became a sign."
+    },
+    {
+      "id": "pp-21-12-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bottle",
+          "right": "Potter's earthen vessel"
+        },
+        {
+          "left": "Valley of Hinnom",
+          "right": "Where he spoke"
+        },
+        {
+          "left": "Baal",
+          "right": "False god they served"
+        },
+        {
+          "left": "Innocent blood",
+          "right": "Filled the place"
+        }
+      ],
+      "explain": "Judgment is the answer to deep evil."
+    }
+  ],
+  "reflection": "What evil around you should you not be silent about?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

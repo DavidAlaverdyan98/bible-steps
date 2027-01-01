@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Athens",
+  "passageLabel": "The Acts of the Apostles, the seventeenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 17,
+    "verses": "22-34"
+  },
+  "estMinutes": 4,
+  "summary": "On Mars' hill Paul spoke about an altar to the unknown God, whom he declared as maker of all. Some mocked at the resurrection, some wished to hear again, and certain believed.",
+  "exercises": [
+    {
+      "id": "pp-36-24-e1",
+      "type": "true_false",
+      "statement": "Paul began from what the Athenians already knew.",
+      "answer": true,
+      "explain": "He used their own altar."
+    },
+    {
+      "id": "pp-36-24-e2",
+      "type": "multiple_choice",
+      "prompt": "What inscription had Paul seen on an altar?",
+      "options": [
+        "To the sea",
+        "To the unknown God",
+        "To the great king",
+        "To the Roman Caesar"
+      ],
+      "answer": 1,
+      "explain": "He proclaimed this unknown One."
+    },
+    {
+      "id": "pp-36-24-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mars' hill",
+          "right": "Where Paul stood"
+        },
+        {
+          "left": "Temples made with hands",
+          "right": "God does not dwell there"
+        },
+        {
+          "left": "One blood",
+          "right": "All nations made from it"
+        },
+        {
+          "left": "Resurrection",
+          "right": "Where some mocked"
+        }
+      ],
+      "explain": "Paul spoke to thinkers in their own setting."
+    },
+    {
+      "id": "pp-36-24-e4",
+      "type": "fill_gap",
+      "text": "For in him we live, and move, and have our ___.",
+      "options": [
+        "rest only",
+        "being",
+        "trade"
+      ],
+      "answer": 1,
+      "explain": "God is not far from any of us."
+    },
+    {
+      "id": "pp-36-24-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul sees the altars",
+        "He stands in the midst of Mars' hill",
+        "He declares the true God",
+        "Some mock and some believe"
+      ],
+      "explain": "Reaction varied, yet some came to faith."
+    }
+  ],
+  "reflection": "How can you begin a conversation about God from where others stand?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

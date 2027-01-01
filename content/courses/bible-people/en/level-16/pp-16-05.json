@@ -6,86 +6,86 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "A king with open hands",
-  "passageLabel": "Solomon prays at the altar in the first book of Kings",
+  "title": "The true mother",
+  "passageLabel": "The First Book of the Kings, the third chapter",
   "passageRef": {
     "book": "1KI",
-    "chapter": 8,
-    "verses": "22-40"
+    "chapter": 3,
+    "verses": "16-28"
   },
   "estMinutes": 4,
-  "summary": "Before the whole nation Solomon spreads out his hands towards heaven. He praises God, who keeps his promises, and thinks of every trouble that may come: war, drought, hunger and sickness. For each of them he asks the same thing: hear, Lord, and help.",
+  "summary": "Two women came to the king, each claiming the living child. Solomon called for a sword, and the real mother showed herself by giving up the child to save its life.",
   "exercises": [
     {
       "id": "pp-16-05-e1",
       "type": "true_false",
-      "statement": "Solomon prayed only for his own family and his throne.",
-      "answer": false,
-      "explain": "Most of his prayer was about the needs of the people."
+      "statement": "The real mother was willing to give up the child so that it would live.",
+      "answer": true,
+      "explain": "Her love revealed the truth."
     },
     {
       "id": "pp-16-05-e2",
       "type": "multiple_choice",
-      "prompt": "What did Solomon say that only God knows?",
+      "prompt": "What did Solomon ask to be brought?",
       "options": [
-        "The names of the kings",
-        "The heart of every human being",
-        "The number of the stones",
-        "The age of the earth"
+        "A rod",
+        "A sword",
+        "A scroll",
+        "A cup of oil"
       ],
       "answer": 1,
-      "explain": "That is why he asked God to act justly with each person."
+      "explain": "The shocking order brought truth to light."
     },
     {
       "id": "pp-16-05-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Solomon lifts his hands",
-        "He remembers the promise to his father David",
-        "He asks for justice between neighbours",
-        "He asks for rain in time of drought"
+        "Two women bring a dispute",
+        "Solomon calls for a sword",
+        "The true mother pleads for the child's life",
+        "Israel marvels at the king's wisdom"
       ],
-      "explain": "Solomon taught Israel where to turn when life becomes hard."
+      "explain": "The people feared the king."
     },
     {
       "id": "pp-16-05-e4",
       "type": "fill_gap",
-      "text": "Lord, there is no God ___ you in heaven or on earth.",
+      "text": "Give her the living child, and in no wise slay it: she is the ___ thereof.",
       "options": [
-        "under",
-        "like",
-        "near"
+        "nurse",
+        "mother",
+        "sister"
       ],
       "answer": 1,
-      "explain": "Before he asked for anything, Solomon praised."
+      "explain": "The king judged by love."
     },
     {
       "id": "pp-16-05-e5",
       "type": "match_pairs",
-      "prompt": "Match the trouble with what Solomon asked.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Drought",
-          "right": "Send rain on the land"
+          "left": "Two women",
+          "right": "Lived in one house"
         },
         {
-          "left": "Defeat in war",
-          "right": "Bring the people home"
+          "left": "Other woman",
+          "right": "Said, let it be neither mine nor thine"
         },
         {
-          "left": "A quarrel between neighbours",
-          "right": "Judge what is right"
+          "left": "Living child",
+          "right": "Both claimed it"
         },
         {
-          "left": "Hunger or sickness",
-          "right": "Hear each one's prayer"
+          "left": "All Israel",
+          "right": "Saw that God's wisdom was in the king"
         }
       ],
-      "explain": "No trouble was too great or too small for this prayer."
+      "explain": "Wisdom finds the truth where words conflict."
     }
   ],
-  "reflection": "For whose trouble do you want to spread out your hands today?",
+  "reflection": "How can love help you see what is true?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

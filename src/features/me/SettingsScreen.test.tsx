@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import * as WebBrowser from 'expo-web-browser';
 import { Linking } from 'react-native';
 
 import { env } from '@/config/env';
@@ -9,6 +10,7 @@ import { SIGNED_OUT, useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
 import { useServer } from '@/state/server';
 import { DEFAULT_SETTINGS, useSettings } from '@/state/settings';
+import { followSavedLanguage } from '@/state/language';
 import { fakeResult } from '@/state/testing';
 
 import { SettingsScreen, type SettingsScreenProps } from './SettingsScreen';
@@ -30,11 +32,57 @@ describe('Settings (D87)', () => {
     await i18n.changeLanguage('en');
   });
 
+  it('D101: a lesson still refused after its retry gets one line; a tap opens it', async () => {
+    const held = { appVersion: '1.0.0', lastTry: '2027-01-11T10:00:00.000Z', tries: 2 };
+    useAccount.getState().signedIn('user-1', null, 'none');
+    useProgress.setState({ results: [fakeResult({ sync: 'pending', held })] });
+    const onOpenLesson = jest.fn();
+    try {
+      await render(<MeScreen onOpenLesson={onOpenLesson} />);
+      const line = screen.getByText(/^One lesson couldn't be saved\. Please do it again: /);
+      await fireEvent.press(line);
+      expect(onOpenLesson).toHaveBeenCalledWith('sb-1-01');
+    } finally {
+      useAccount.setState({ ...SIGNED_OUT });
+    }
+  });
+
+  it('D101: a lesson held only once (its retry not yet refused) gets no line', async () => {
+    const held = { appVersion: '1.0.0', lastTry: '2027-01-11T10:00:00.000Z', tries: 1 };
+    useAccount.getState().signedIn('user-1', null, 'none');
+    useProgress.setState({ results: [fakeResult({ sync: 'pending', held })] });
+    try {
+      await render(<MeScreen onOpenLesson={jest.fn()} />);
+      expect(screen.queryByText(/couldn't be saved\. Please do it again/)).toBeNull();
+    } finally {
+      useAccount.setState({ ...SIGNED_OUT });
+    }
+  });
+
   it('R1: the language switches at once', async () => {
     await render(<MeScreen />);
     await fireEvent.press(screen.getByRole('button', { name: /^App language/ }));
     await fireEvent.press(screen.getByRole('button', { name: 'Հայերեն' }));
     expect(useSettings.getState().uiLanguage).toBe('hy');
+    await i18n.changeLanguage('en');
+  });
+
+  it('R1, D99: Русский is offered with the others, each in its own language; switching keeps progress', async () => {
+    const stop = followSavedLanguage();
+    const results = useProgress.getState().results;
+    await render(<MeScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /^App language, English/ }));
+    const names = ['Հայերեն', 'English', 'Русский'];
+    for (const name of names) expect(screen.getByRole('button', { name })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Русский' }));
+    expect(useSettings.getState().uiLanguage).toBe('ru');
+    // Every text changes at once, and nothing learned is lost.
+    expect(i18n.language).toBe('ru');
+    expect(
+      await screen.findByRole('button', { name: /^Язык приложения, Русский/ }),
+    ).toBeOnTheScreen();
+    expect(useProgress.getState().results).toBe(results);
+    stop();
     await i18n.changeLanguage('en');
   });
 
@@ -80,6 +128,33 @@ describe('Settings (D87)', () => {
     expect(useProgress.getState().results).toHaveLength(1);
     await fireEvent.press(screen.getByRole('button', { name: 'Yes, delete my progress' }));
     expect(useProgress.getState().results).toEqual([]);
+  });
+
+  it('R27: Privacy policy and Terms of use open the links from the build settings', async () => {
+    const open = jest
+      .spyOn(WebBrowser, 'openBrowserAsync')
+      .mockResolvedValue({ type: WebBrowser.WebBrowserResultType.OPENED });
+    const saved = { privacyUrl: env.privacyUrl, termsUrl: env.termsUrl };
+    env.privacyUrl = 'https://biblesteps.test/privacy';
+    env.termsUrl = 'https://biblesteps.test/terms';
+    try {
+      await render(<MeScreen />);
+      await fireEvent.press(screen.getByRole('button', { name: 'Privacy policy' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Terms of use' }));
+      expect(open.mock.calls.map(([url]) => url)).toEqual([
+        'https://biblesteps.test/privacy',
+        'https://biblesteps.test/terms',
+      ]);
+    } finally {
+      Object.assign(env, saved);
+      open.mockRestore();
+    }
+  });
+
+  it('R27: without the links in the build, the two rows are hidden', async () => {
+    await render(<MeScreen />);
+    expect(screen.queryByRole('button', { name: 'Privacy policy' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Terms of use' })).toBeNull();
   });
 
   it('Reset progress is not offered in production builds', async () => {

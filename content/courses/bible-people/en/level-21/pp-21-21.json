@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "A letter to the exiles",
+  "passageLabel": "The Book of Jeremiah, the twenty-ninth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 29,
+    "verses": "4-14"
+  },
+  "estMinutes": 4,
+  "summary": "Jeremiah wrote to the captives in Babylon to build houses, plant gardens and pray for the city. God promised that after seventy years he would visit them, with thoughts of peace.",
+  "exercises": [
+    {
+      "id": "pp-21-21-e1",
+      "type": "fill_gap",
+      "text": "Then shall ye call upon me, and ye shall go and pray unto me, and I will ___ unto you.",
+      "options": [
+        "hearken",
+        "send",
+        "answer not"
+      ],
+      "answer": 0,
+      "explain": "God promised to listen."
+    },
+    {
+      "id": "pp-21-21-e2",
+      "type": "multiple_choice",
+      "prompt": "What did God say his thoughts toward them were?",
+      "options": [
+        "Thoughts of war",
+        "Thoughts of peace, and not of evil",
+        "Thoughts of anger",
+        "No thoughts at all"
+      ],
+      "answer": 1,
+      "explain": "He gave them a hopeful end."
+    },
+    {
+      "id": "pp-21-21-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Settle and plant in Babylon",
+        "Pray for the city",
+        "Do not trust false dreams",
+        "Seek God with all your heart"
+      ],
+      "explain": "The captives could live well while waiting."
+    },
+    {
+      "id": "pp-21-21-e4",
+      "type": "true_false",
+      "statement": "The exiles were told to seek the peace of the city.",
+      "answer": true,
+      "explain": "Even in exile they could do good."
+    },
+    {
+      "id": "pp-21-21-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Build houses",
+          "right": "Dwell in them"
+        },
+        {
+          "left": "Plant gardens",
+          "right": "Eat the fruit"
+        },
+        {
+          "left": "Seek peace",
+          "right": "Of the city where you are"
+        },
+        {
+          "left": "Seventy years",
+          "right": "Then God will visit"
+        }
+      ],
+      "explain": "God gives hope for the long wait."
+    }
+  ],
+  "reflection": "Where is God asking you to bloom where you are planted?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

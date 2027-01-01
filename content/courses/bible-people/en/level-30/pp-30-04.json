@@ -6,27 +6,27 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Home to a quiet town",
-  "passageLabel": "Joseph brings the family back in the Gospel of Matthew",
+  "title": "The journey",
+  "passageLabel": "The Gospel of Luke, the second chapter",
   "passageRef": {
-    "book": "MAT",
+    "book": "LUK",
     "chapter": 2,
-    "verses": "19-23"
+    "verses": "1-7"
   },
   "estMinutes": 4,
-  "summary": "Herod is dead, and an angel tells Joseph that it is time to go home. On the way he hears that Herod's son now rules in Judea, and he is afraid. Warned once more in a dream, he goes north and settles in a little town in Galilee.",
+  "summary": "A decree for a census sent Joseph from Nazareth to Bethlehem, because he was of David's house. With Mary great with child he made the journey, and there the child was born.",
   "exercises": [
     {
       "id": "pp-30-04-e1",
       "type": "fill_gap",
-      "text": "Those who wanted to take the child's ___ are dead, said the angel.",
+      "text": "Because he was of the house and ___ of David.",
       "options": [
-        "gold",
-        "life",
-        "name"
+        "temple",
+        "lineage",
+        "army"
       ],
       "answer": 1,
-      "explain": "The danger was over, and the way was open."
+      "explain": "His family line mattered."
     },
     {
       "id": "pp-30-04-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Egypt",
-          "right": "A shelter for a time"
-        },
-        {
-          "left": "Judea",
-          "right": "Still dangerous"
+          "left": "Decree",
+          "right": "All should be taxed"
         },
         {
           "left": "Galilee",
-          "right": "The region in the north"
+          "right": "Where Joseph lived"
         },
         {
-          "left": "Nazareth",
-          "right": "Where Jesus grows up"
+          "left": "Bethlehem",
+          "right": "City of David"
+        },
+        {
+          "left": "Manger",
+          "right": "Where the child lay"
         }
       ],
-      "explain": "Joseph found a safe place in which Jesus could become big and strong."
+      "explain": "God used an emperor's order."
     },
     {
       "id": "pp-30-04-e3",
       "type": "true_false",
-      "statement": "Joseph was afraid to settle in Judea.",
-      "answer": true,
-      "explain": "Even a man who trusts God may be careful."
+      "statement": "Joseph travelled because he was of the house of Levi.",
+      "answer": false,
+      "explain": "Joseph travelled because he was of David's house. This brought the birth to Bethlehem."
     },
     {
       "id": "pp-30-04-e4",
       "type": "multiple_choice",
-      "prompt": "Who ruled in Judea after Herod?",
+      "prompt": "From which town did Joseph go up?",
       "options": [
-        "Archelaus",
-        "Augustus",
-        "Agrippa",
-        "Pilate"
+        "Nazareth",
+        "Jericho",
+        "Jerusalem",
+        "Capernaum"
       ],
       "answer": 0,
-      "explain": "He was Herod's son, and Joseph did not feel safe under him."
+      "explain": "He went up to Bethlehem in Judaea."
     },
     {
       "id": "pp-30-04-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Herod dies",
-        "An angel appears to Joseph in Egypt",
-        "Joseph hears who rules in Judea",
-        "The family settles in Nazareth"
+        "A decree is made",
+        "Joseph goes up from Galilee",
+        "They arrive in Bethlehem",
+        "Mary brings forth her son"
       ],
-      "explain": "Again and again God spoke at night, and in the morning Joseph obeyed."
+      "explain": "A hard journey served God's promise."
     }
   ],
-  "reflection": "For whom are you building a safe place to grow?",
+  "reflection": "Have you seen God use an inconvenient task for good?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

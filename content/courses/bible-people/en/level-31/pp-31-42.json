@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-42",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 42,
+  "version": 1,
+  "status": "draft",
+  "title": "Living stones",
+  "passageLabel": "The First Letter of Peter, the second chapter",
+  "passageRef": {
+    "book": "1PE",
+    "chapter": 2,
+    "verses": "4-10"
+  },
+  "estMinutes": 4,
+  "summary": "Peter called believers lively stones built up into a spiritual house around Christ, the chief corner stone. He said they were a chosen generation and a royal priesthood, to show forth God's praises.",
+  "exercises": [
+    {
+      "id": "pp-31-42-e1",
+      "type": "multiple_choice",
+      "prompt": "What does Peter call Christ in this passage?",
+      "options": [
+        "The chief corner stone",
+        "A milestone",
+        "The lost stone",
+        "The smallest pebble"
+      ],
+      "answer": 0,
+      "explain": "Builders rejected him but God chose him."
+    },
+    {
+      "id": "pp-31-42-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Living stone",
+          "right": "Christ, chosen of God"
+        },
+        {
+          "left": "Spiritual house",
+          "right": "What believers form"
+        },
+        {
+          "left": "Sacrifices",
+          "right": "Spiritual, through Jesus"
+        },
+        {
+          "left": "Marvellous light",
+          "right": "Where God called us"
+        }
+      ],
+      "explain": "The man named a stone speaks of stones."
+    },
+    {
+      "id": "pp-31-42-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Christ is the living stone",
+        "Believers are built into a house",
+        "They offer spiritual sacrifices",
+        "They show forth God's praises"
+      ],
+      "explain": "The church is made of people, not walls."
+    },
+    {
+      "id": "pp-31-42-e4",
+      "type": "true_false",
+      "statement": "Peter described believers as dry dust.",
+      "answer": false,
+      "explain": "Peter described believers as living stones. They are built together on Christ."
+    },
+    {
+      "id": "pp-31-42-e5",
+      "type": "fill_gap",
+      "text": "But ye are a chosen generation, a royal ___, an holy nation.",
+      "options": [
+        "priesthood",
+        "army",
+        "family only"
+      ],
+      "answer": 0,
+      "explain": "Each believer shares in this calling."
+    }
+  ],
+  "reflection": "What part do you play in God's house?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

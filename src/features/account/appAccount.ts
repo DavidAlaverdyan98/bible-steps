@@ -1,12 +1,14 @@
 import Constants from 'expo-constants';
 
 import type { ChallengesApi } from '@/api/challengesApi';
+import type { EmailAuthApi } from '@/api/emailAuth';
+import type { SupportApi } from '@/api/supportApi';
 import type { FriendsApi } from '@/api/friendsApi';
 import { appleAvailable, googleAvailable, nativeIdToken, nativeSignOut } from '@/api/nativeSignIn';
 import { supabaseBackend } from '@/api/supabaseBackend';
 import { env } from '@/config/env';
 import { createSyncEngine } from '@/data/sync';
-import { appSyncSources } from '@/data/syncSources';
+import { appSyncSources, isOnline } from '@/data/syncSources';
 import { followSyncTriggers } from '@/data/syncTriggers';
 import { useChallenges } from '@/features/challenges/challengesFlow';
 import { deviceTimeZone, now, today } from '@/lib/clock';
@@ -26,6 +28,8 @@ import { syncAccount } from './upkeep';
 let deps: AccountDeps | null | undefined;
 let friends: FriendsApi | null = null;
 let challenges: ChallengesApi | null = null;
+let support: SupportApi | null = null;
+let emailAuth: EmailAuthApi | null = null;
 
 export function accountDeps(): AccountDeps | null {
   if (deps === undefined) {
@@ -36,6 +40,8 @@ export function accountDeps(): AccountDeps | null {
     const backend = supabaseBackend(env.supabase);
     friends = backend.friends;
     challenges = backend.challenges;
+    support = backend.support;
+    emailAuth = backend.emailAuth;
     const stores = {
       account: useAccount,
       progress: useProgress,
@@ -47,6 +53,7 @@ export function accountDeps(): AccountDeps | null {
       backend,
       idToken: nativeIdToken,
       signOutNative: nativeSignOut,
+      setAuthLanguage: backend.emailAuth.setLanguage,
       stores,
       sync: createSyncEngine({
         backend,
@@ -63,12 +70,26 @@ export function accountDeps(): AccountDeps | null {
         // than a local leave/join/create so a stale sync never brings back a left challenge.
         challengesRevision: () => useChallenges.getState().revision,
         onChallenges: (list, rev) => useChallenges.getState().loaded(list, rev),
+        // D100: a sync that got no answer tells "no network" from "server out of reach".
+        isOnline,
       }),
       now,
       today,
     };
   }
   return deps;
+}
+
+/** D92: the support server, on the same Supabase session; null when accounts are off. */
+export function supportApi(): SupportApi | null {
+  accountDeps();
+  return support;
+}
+
+/** D105: email sign-in, on the same Supabase session; null when accounts are off. */
+export function emailAuthApi(): EmailAuthApi | null {
+  accountDeps();
+  return emailAuth;
 }
 
 /** The friends API (R34–R36), on the same Supabase session; null when accounts are off. */

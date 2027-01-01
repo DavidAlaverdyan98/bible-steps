@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Cities of refuge",
+  "passageLabel": "The Book of Joshua, the twentieth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 20,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "God told Joshua to appoint cities of refuge where someone who had killed by accident could flee and be heard. Even the stranger living among them could find safety there.",
+  "exercises": [
+    {
+      "id": "pp-8-23-e1",
+      "type": "fill_gap",
+      "text": "They appointed cities of refuge, that the slayer might ___ thither.",
+      "options": [
+        "flee",
+        "march",
+        "sail"
+      ],
+      "answer": 0,
+      "explain": "The city gave a safe place until the case was heard."
+    },
+    {
+      "id": "pp-8-23-e2",
+      "type": "true_false",
+      "statement": "The cities of refuge were meant for those who had planned a murder.",
+      "answer": false,
+      "explain": "The cities of refuge were for one who had killed unawares. God provided protection against hasty revenge."
+    },
+    {
+      "id": "pp-8-23-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cities of refuge",
+          "right": "Places of safety"
+        },
+        {
+          "left": "Elders",
+          "right": "Heard the case at the gate"
+        },
+        {
+          "left": "Unawares",
+          "right": "Without hatred or planning"
+        },
+        {
+          "left": "Hebron",
+          "right": "One of the appointed cities"
+        }
+      ],
+      "explain": "Justice and mercy were joined together."
+    },
+    {
+      "id": "pp-8-23-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks to Joshua",
+        "The cities are chosen",
+        "A person flees there and tells the case",
+        "The elders receive the person into the city"
+      ],
+      "explain": "Many see a picture of finding refuge in God."
+    },
+    {
+      "id": "pp-8-23-e5",
+      "type": "multiple_choice",
+      "prompt": "Who could also find refuge in these cities?",
+      "options": [
+        "The stranger that sojourneth among them",
+        "Only the rich families",
+        "Only the priests",
+        "Only the sons of kings"
+      ],
+      "answer": 0,
+      "explain": "The mercy was meant for all who lived in the land."
+    }
+  ],
+  "reflection": "Where do you run for safety when things go wrong?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

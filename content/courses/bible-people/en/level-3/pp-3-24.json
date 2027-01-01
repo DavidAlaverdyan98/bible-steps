@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Faith on a journey",
+  "passageLabel": "The Letter to the Hebrews, the eleventh chapter",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 11,
+    "verses": "8-19"
+  },
+  "estMinutes": 4,
+  "summary": "By faith Abraham obeyed and went out without knowing where he was going, living in tents and looking for the city whose builder is God. By faith Sarah received strength, and Abraham was ready to give back his son.",
+  "exercises": [
+    {
+      "id": "pp-3-24-e1",
+      "type": "true_false",
+      "statement": "Abraham went out, not knowing where he was going.",
+      "answer": true,
+      "explain": "He trusted the one who called him more than a clear plan."
+    },
+    {
+      "id": "pp-3-24-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Abraham is called and obeys",
+        "He lives as a stranger in tents",
+        "Sarah receives strength to have a son",
+        "Abraham offers Isaac when tested"
+      ],
+      "explain": "Faith started with a journey and was proved in a great test."
+    },
+    {
+      "id": "pp-3-24-e3",
+      "type": "fill_gap",
+      "text": "Through faith also Sarah herself received strength to ___ seed.",
+      "options": [
+        "conceive",
+        "gather",
+        "plant"
+      ],
+      "answer": 0,
+      "explain": "She judged God faithful who had promised."
+    },
+    {
+      "id": "pp-3-24-e4",
+      "type": "multiple_choice",
+      "prompt": "What city was Abraham looking for?",
+      "options": [
+        "The old city from which he came",
+        "A city with walls of shining gold",
+        "A city whose builder and maker is God",
+        "The largest city of the Egyptians"
+      ],
+      "answer": 2,
+      "explain": "He lived in tents while waiting for something lasting."
+    },
+    {
+      "id": "pp-3-24-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Going out",
+          "right": "Abraham obeyed without knowing the way"
+        },
+        {
+          "left": "Tents",
+          "right": "How he lived in the land of promise"
+        },
+        {
+          "left": "Sarah",
+          "right": "Received strength by faith"
+        },
+        {
+          "left": "Offering Isaac",
+          "right": "Abraham believed God could raise the dead"
+        }
+      ],
+      "explain": "The letter shows faith in one step after another."
+    }
+  ],
+  "reflection": "Where is God asking you to walk before you can see the destination?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

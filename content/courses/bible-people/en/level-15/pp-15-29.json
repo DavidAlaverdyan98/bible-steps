@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-29",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 29,
+  "version": 1,
+  "status": "draft",
+  "title": "How the mighty fell",
+  "passageLabel": "The Second Book of Samuel, the first chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 1,
+    "verses": "17-27"
+  },
+  "estMinutes": 4,
+  "summary": "David made a lament for Saul and Jonathan and taught it to Judah. He praised their strength and love and wept for his friend as for a brother.",
+  "exercises": [
+    {
+      "id": "pp-15-29-e1",
+      "type": "multiple_choice",
+      "prompt": "Who did David call to weep over Saul?",
+      "options": [
+        "The men of Gath",
+        "The elders of Moab",
+        "The daughters of Israel",
+        "The priests of Nob"
+      ],
+      "answer": 2,
+      "explain": "The whole people was to share the grief."
+    },
+    {
+      "id": "pp-15-29-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David laments the fallen beauty of Israel",
+        "He forbids telling it in Gath",
+        "He praises Saul and Jonathan",
+        "He weeps for Jonathan as a brother"
+      ],
+      "explain": "Song carried the sorrow of a nation."
+    },
+    {
+      "id": "pp-15-29-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gath and Askelon",
+          "right": "David asked that the news not be told there"
+        },
+        {
+          "left": "Eagles",
+          "right": "Saul and Jonathan were swifter than them"
+        },
+        {
+          "left": "Scarlet",
+          "right": "Saul clothed Israel's daughters in it"
+        },
+        {
+          "left": "Brother",
+          "right": "How David called Jonathan"
+        }
+      ],
+      "explain": "Grace spoke of the dead with honour."
+    },
+    {
+      "id": "pp-15-29-e4",
+      "type": "fill_gap",
+      "text": "The beauty of Israel is slain upon thy high places: how are the mighty ___!",
+      "options": [
+        "fallen",
+        "gone",
+        "weak"
+      ],
+      "answer": 0,
+      "explain": "This refrain opens the lament."
+    },
+    {
+      "id": "pp-15-29-e5",
+      "type": "true_false",
+      "statement": "David asked that the news not be published in the streets of the Philistines.",
+      "answer": true,
+      "explain": "He did not want the enemy to rejoice."
+    }
+  ],
+  "reflection": "How can grief be expressed honestly before God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

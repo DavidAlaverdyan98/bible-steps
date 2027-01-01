@@ -6,59 +6,59 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "From prison to the palace in one day",
-  "passageLabel": "Joseph stands before Pharaoh in Genesis",
+  "title": "Faithful under temptation",
+  "passageLabel": "The Book of Genesis, the thirty-ninth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 41,
-    "verses": "1-40"
+    "chapter": 39,
+    "verses": "7-20"
   },
   "estMinutes": 4,
-  "summary": "After two long years Pharaoh has a dream that no one can explain, and the cupbearer finally remembers Joseph. Joseph is shaved, dressed and brought before the king. He explains that years of plenty and years of hunger are coming, and Pharaoh puts him over the whole land.",
+  "summary": "Potiphar's wife tried day after day to draw Joseph into sin, but he refused her. He fled, leaving his garment in her hand, and was falsely accused and thrown into prison.",
   "exercises": [
     {
       "id": "pp-6-05-e1",
       "type": "multiple_choice",
-      "prompt": "Why was the dream given to Pharaoh twice?",
+      "prompt": "What did Joseph do when she caught him by his garment?",
       "options": [
-        "The wise men had asked for it",
-        "He had not listened the first time",
-        "The matter was decided by God and would come soon",
-        "He had two sons"
+        "He called the servants to help",
+        "He argued with her at length",
+        "He left the garment and fled",
+        "He hid inside the house"
       ],
       "answer": 2,
-      "explain": "Joseph saw that there was no time to lose."
+      "explain": "Sometimes the wisest answer is to leave at once."
     },
     {
       "id": "pp-6-05-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Pharaoh wakes up troubled",
-        "Joseph is brought from prison",
-        "He explains the dreams",
-        "Pharaoh puts him in charge"
+        "Joseph refuses her",
+        "She seizes his garment and he flees",
+        "She accuses him falsely",
+        "He is put into prison"
       ],
-      "explain": "Thirteen years lay between the dreams of the boy and this day."
+      "explain": "Innocence did not spare him, yet God did not leave him."
     },
     {
       "id": "pp-6-05-e3",
       "type": "fill_gap",
-      "text": "Can we find anyone like this, in whom is the ___ of God?",
+      "text": "How then can I do this great wickedness, and sin against ___?",
       "options": [
-        "book",
-        "Spirit",
-        "anger"
+        "Pharaoh",
+        "God",
+        "Egypt"
       ],
       "answer": 1,
-      "explain": "A foreign king noticed that God was at work in Joseph."
+      "explain": "His loyalty reached beyond human eyes."
     },
     {
       "id": "pp-6-05-e4",
       "type": "true_false",
-      "statement": "Joseph gave Pharaoh practical advice as well as the meaning of the dream.",
+      "statement": "Joseph saw that sin against his master would also be sin against God.",
       "answer": true,
-      "explain": "He told him to choose a wise man and to store part of every harvest."
+      "explain": "He asked how he could do such a great wickedness against God."
     },
     {
       "id": "pp-6-05-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The cupbearer",
-          "right": "Remembers his mistake"
+          "left": "Day by day",
+          "right": "She pressed him"
         },
         {
-          "left": "The magicians",
-          "right": "Have no answer"
+          "left": "The garment",
+          "right": "Was used as false proof"
         },
         {
-          "left": "Joseph",
-          "right": "Gives the honour to God"
+          "left": "Potiphar",
+          "right": "Became angry"
         },
         {
-          "left": "Pharaoh",
-          "right": "Hands over the rule of the land"
+          "left": "The prison",
+          "right": "Where the king's prisoners were bound"
         }
       ],
-      "explain": "Joseph rose because he served, not because he pushed himself forward."
+      "explain": "Doing right brought Joseph suffering for a time."
     }
   ],
-  "reflection": "What are these hard or quiet years preparing you for?",
+  "reflection": "What temptation do you need to walk away from rather than discuss?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

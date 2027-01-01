@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-10",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 10,
+  "version": 1,
+  "status": "draft",
+  "title": "The prophet's loss",
+  "passageLabel": "The Book of Ezekiel, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 24,
+    "verses": "15-27"
+  },
+  "estMinutes": 4,
+  "summary": "God told Ezekiel that the delight of his eyes would be taken, and he was not to mourn openly. His wife died that evening, and his quiet grief became a sign of the greater sorrow coming to Jerusalem.",
+  "exercises": [
+    {
+      "id": "pp-22-10-e1",
+      "type": "true_false",
+      "statement": "Ezekiel's own loss became a sign for the people.",
+      "answer": true,
+      "explain": "His life itself carried the message."
+    },
+    {
+      "id": "pp-22-10-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Desire of thine eyes",
+          "right": "Ezekiel's wife"
+        },
+        {
+          "left": "Forbear to cry",
+          "right": "No open mourning"
+        },
+        {
+          "left": "Sanctuary",
+          "right": "The people's great delight"
+        },
+        {
+          "left": "Sign",
+          "right": "Ezekiel is a sign unto you"
+        }
+      ],
+      "explain": "Sorrow can speak when words cannot."
+    },
+    {
+      "id": "pp-22-10-e3",
+      "type": "fill_gap",
+      "text": "Son of man, behold, I take away from thee the desire of thine ___.",
+      "options": [
+        "eyes",
+        "heart",
+        "house"
+      ],
+      "answer": 0,
+      "explain": "The phrase speaks of someone very dear."
+    },
+    {
+      "id": "pp-22-10-e4",
+      "type": "multiple_choice",
+      "prompt": "What did the people ask Ezekiel when they saw what he did?",
+      "options": [
+        "Where he would go",
+        "When the feast would be",
+        "Why he was late",
+        "What these things meant for them"
+      ],
+      "answer": 3,
+      "explain": "They knew it was a message for them."
+    },
+    {
+      "id": "pp-22-10-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God warns him of the loss",
+        "His wife dies at evening",
+        "He obeys and does not mourn openly",
+        "The people ask what it means"
+      ],
+      "explain": "Even grief was given to God's service."
+    }
+  ],
+  "reflection": "How can you honour both your grief and your calling?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

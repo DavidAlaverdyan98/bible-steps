@@ -16,6 +16,7 @@ import { refreshPushToken } from '@/features/push/pushFlow';
 import { followServerCourses } from '@/features/courses/courseFlow';
 import { HeroStreakBridge } from '@/features/hero/HeroStreakBridge';
 import { SupportLampProvider } from '@/features/support/SupportLampProvider';
+import { SupportPaymentsBoot } from '@/features/support/SupportPaymentsBoot';
 import { initI18n } from '@/i18n';
 import { useHydrated } from '@/state/hydration';
 import { followSavedLanguage } from '@/state/language';
@@ -95,6 +96,7 @@ export default function RootLayout() {
   return (
     <HeroStreakBridge>
       <SupportLampProvider>
+        <SupportPaymentsBoot />
         <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
         <SheetHost>
           <Stack

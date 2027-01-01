@@ -6,52 +6,52 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "Afraid of tomorrow",
-  "passageLabel": "Jacob prepares to meet Esau in Genesis",
+  "title": "Seven years that seemed a few days",
+  "passageLabel": "The Book of Genesis, the twenty-ninth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 32,
-    "verses": "1-21"
+    "chapter": 29,
+    "verses": "15-30"
   },
   "estMinutes": 4,
-  "summary": "Jacob hears that Esau is coming with four hundred men, and he is terrified. He divides his family into two camps, sends rich gifts ahead and prays. In his prayer he admits that he does not deserve all the kindness God has shown him.",
+  "summary": "Jacob agreed to serve Laban seven years for Rachel, and the years seemed to him only a few days because of his love. At the wedding Laban gave him Leah instead, and he served seven more years.",
   "exercises": [
     {
       "id": "pp-5-06-e1",
       "type": "multiple_choice",
-      "prompt": "With what had Jacob once crossed the Jordan?",
+      "prompt": "Why did the seven years seem only a few days to Jacob?",
       "options": [
-        "A bag of gold",
-        "Only his staff",
-        "A herd of camels",
-        "Two camps"
+        "Because he slept through the winters",
+        "Because of the love he had for her",
+        "Because Laban paid him richly",
+        "Because the work was very light"
       ],
       "answer": 1,
-      "explain": "Now he saw how much God had given him."
+      "explain": "Love made the long service bearable."
     },
     {
       "id": "pp-5-06-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jacob sends messengers to Esau",
-        "He hears of the many men",
-        "He prays to God",
-        "He sends herds as gifts"
+        "Jacob offers to serve for Rachel",
+        "He works for seven years",
+        "Laban gives him Leah at the feast",
+        "Jacob agrees to serve seven years more"
       ],
-      "explain": "Fear did not stop Jacob from going forward."
+      "explain": "The man who once deceived now learned how deception feels."
     },
     {
       "id": "pp-5-06-e3",
       "type": "fill_gap",
-      "text": "I am not ___ of all your faithful love, he prayed.",
+      "text": "And Jacob served seven years for ___.",
       "options": [
-        "worthy",
-        "tired",
-        "afraid"
+        "Rachel",
+        "Dinah",
+        "Rebekah"
       ],
       "answer": 0,
-      "explain": "The proud young man had become humble."
+      "explain": "She was the one he had chosen from the start."
     },
     {
       "id": "pp-5-06-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The messengers",
-          "right": "Bring frightening news"
+          "left": "Leah",
+          "right": "The elder daughter"
         },
         {
-          "left": "The two camps",
-          "right": "A plan in case of attack"
+          "left": "Rachel",
+          "right": "The younger daughter"
         },
         {
-          "left": "The gifts",
-          "right": "Should soften Esau"
+          "left": "Laban",
+          "right": "Changed the brides"
         },
         {
-          "left": "The prayer",
-          "right": "Jacob's true help"
+          "left": "Seven more years",
+          "right": "The price of marrying Rachel"
         }
       ],
-      "explain": "Jacob planned like a man who is afraid and prayed like a man who trusts."
+      "explain": "The story shows both steadfast love and a painful trick."
     },
     {
       "id": "pp-5-06-e5",
       "type": "true_false",
-      "statement": "In his prayer Jacob reminded God of his promises.",
+      "statement": "Jacob himself was deceived, just as he had deceived his father.",
       "answer": true,
-      "explain": "He said: you told me to return, and you said that you would do me good."
+      "explain": "The younger son who had taken the elder's place now received the elder daughter."
     }
   ],
-  "reflection": "Which fear about tomorrow could you turn into a prayer tonight?",
+  "reflection": "When have you learned something by having your own fault turned back on you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

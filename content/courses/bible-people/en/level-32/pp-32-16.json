@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "They had been with Jesus",
+  "passageLabel": "The Acts of the Apostles, the fourth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 4,
+    "verses": "13-22"
+  },
+  "estMinutes": 4,
+  "summary": "The council saw the boldness of Peter and John, unlearned men, and took knowledge that they had been with Jesus. Commanded to be silent, they said they could not but speak what they had seen.",
+  "exercises": [
+    {
+      "id": "pp-32-16-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the council notice about them?",
+      "options": [
+        "That they had been with Jesus",
+        "That they had studied law",
+        "That they were afraid",
+        "That they were rich"
+      ],
+      "answer": 0,
+      "explain": "Their lives showed whom they knew."
+    },
+    {
+      "id": "pp-32-16-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Unlearned",
+          "right": "How they seemed"
+        },
+        {
+          "left": "Miracle",
+          "right": "Could not be denied"
+        },
+        {
+          "left": "Threatened",
+          "right": "What the council did"
+        },
+        {
+          "left": "Seen and heard",
+          "right": "What they would speak"
+        }
+      ],
+      "explain": "Time with Jesus shapes a person."
+    },
+    {
+      "id": "pp-32-16-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The council sees their boldness",
+        "They confer among themselves",
+        "They threaten them",
+        "Peter and John refuse silence"
+      ],
+      "explain": "Faithful witness could not be ended by threats."
+    },
+    {
+      "id": "pp-32-16-e4",
+      "type": "fill_gap",
+      "text": "They took knowledge of them, that they had been with ___.",
+      "options": [
+        "Herod",
+        "Jesus",
+        "Moses"
+      ],
+      "answer": 1,
+      "explain": "This was the source of their courage."
+    },
+    {
+      "id": "pp-32-16-e5",
+      "type": "true_false",
+      "statement": "The two apostles spoke boldly about their own power.",
+      "answer": false,
+      "explain": "Their boldness pointed back to Jesus. The council noticed they had been with him."
+    }
+  ],
+  "reflection": "Can others see from your life that you spend time with Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

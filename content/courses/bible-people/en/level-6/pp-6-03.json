@@ -6,52 +6,52 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Faithful when nobody is watching",
-  "passageLabel": "Joseph in the house of Potiphar in Genesis",
+  "title": "The pit and the sale",
+  "passageLabel": "The Book of Genesis, the thirty-seventh chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 39,
-    "verses": "1-23"
+    "chapter": 37,
+    "verses": "12-28"
   },
   "estMinutes": 4,
-  "summary": "In Egypt Joseph is a slave, but the Lord is with him, and his master trusts him with the whole house. The master's wife wants him to do wrong, and he refuses day after day. She accuses him falsely, and he ends up in prison, where God is still near him.",
+  "summary": "Joseph went to find his brothers, and they stripped off his coat and threw him into an empty pit. At Judah's word they drew him out and sold him to passing traders for twenty pieces of silver.",
   "exercises": [
     {
       "id": "pp-6-03-e1",
       "type": "multiple_choice",
-      "prompt": "What did Joseph have charge of in Potiphar's house?",
+      "prompt": "For how much was Joseph sold?",
       "options": [
-        "Nothing at all",
-        "Only the horses",
-        "Only the gardens",
-        "Everything except the master's own food"
+        "A hundred gold coins",
+        "Thirty pieces of silver",
+        "Four hundred shekels",
+        "Twenty pieces of silver"
       ],
       "answer": 3,
-      "explain": "His master did not worry about anything as long as Joseph was there."
+      "explain": "He was sold as a slave by his own brothers."
     },
     {
       "id": "pp-6-03-e2",
       "type": "fill_gap",
-      "text": "The keeper of the ___ also put Joseph in charge.",
+      "text": "The brothers said, behold, this ___ cometh.",
       "options": [
-        "temple",
-        "harbour",
-        "prison"
+        "shepherd",
+        "soldier",
+        "dreamer"
       ],
       "answer": 2,
-      "explain": "Wherever Joseph was, people learned to rely on him."
+      "explain": "Their mockery showed how much the dreams angered them."
     },
     {
       "id": "pp-6-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Joseph comes to Potiphar's house",
-        "He is put in charge",
-        "He is falsely accused",
-        "He helps to run the prison"
+        "Jacob sends Joseph to his brothers",
+        "They strip off his coat",
+        "They throw him into a pit",
+        "They sell him to traders going to Egypt"
       ],
-      "explain": "The Bible repeats it four times in this chapter: the Lord was with Joseph."
+      "explain": "The favoured son was taken far from home in a single day."
     },
     {
       "id": "pp-6-03-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Potiphar",
-          "right": "Trusts Joseph with his house"
+          "left": "Dothan",
+          "right": "Where Joseph found his brothers"
         },
         {
-          "left": "Potiphar's wife",
-          "right": "Tells a lie"
+          "left": "The pit",
+          "right": "Had no water in it"
         },
         {
-          "left": "The prison",
-          "right": "An unfair punishment"
+          "left": "Judah",
+          "right": "Proposed to sell him"
         },
         {
-          "left": "The Lord",
-          "right": "Stays with Joseph"
+          "left": "Ishmeelites",
+          "right": "Traders with spices and balm"
         }
       ],
-      "explain": "Doing right did not make Joseph's life easier, but it kept his heart free."
+      "explain": "Evil was planned, but God's purpose was not defeated."
     },
     {
       "id": "pp-6-03-e5",
       "type": "true_false",
-      "statement": "Potiphar's house became poorer after Joseph came.",
-      "answer": false,
-      "explain": "The Lord blessed the house because of Joseph."
+      "statement": "Reuben wanted to save Joseph and bring him back to his father.",
+      "answer": true,
+      "explain": "He persuaded the others not to shed blood."
     }
   ],
-  "reflection": "How do you act when doing the right thing seems to cost you something?",
+  "reflection": "When have you been hurt by people who should have cared for you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

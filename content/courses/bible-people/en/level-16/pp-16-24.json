@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Trying everything",
+  "passageLabel": "Ecclesiastes, the second chapter",
+  "passageRef": {
+    "book": "ECC",
+    "chapter": 2,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "The Preacher tried laughter, wine, great works, gardens, servants and treasures. When he looked on all he had done, it was vanity and no profit under the sun.",
+  "exercises": [
+    {
+      "id": "pp-16-24-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the Preacher conclude about all his works?",
+      "options": [
+        "Others should do the work",
+        "All was vanity and vexation of spirit",
+        "All was perfect happiness",
+        "Nothing was worth eating"
+      ],
+      "answer": 1,
+      "explain": "Pleasure could not fill the soul."
+    },
+    {
+      "id": "pp-16-24-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Laughter",
+          "right": "Called mad"
+        },
+        {
+          "left": "Vineyards",
+          "right": "Planted by the Preacher"
+        },
+        {
+          "left": "Silver and gold",
+          "right": "Gathered for himself"
+        },
+        {
+          "left": "Profit",
+          "right": "There was none under the sun"
+        }
+      ],
+      "explain": "Getting more is not the same as being full."
+    },
+    {
+      "id": "pp-16-24-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "I said in my heart, I will prove mirth",
+        "I made great works",
+        "I gathered silver and gold",
+        "All was vanity"
+      ],
+      "explain": "Experiments led to honest emptiness."
+    },
+    {
+      "id": "pp-16-24-e4",
+      "type": "true_false",
+      "statement": "The Preacher built houses and planted vineyards, yet found vanity.",
+      "answer": true,
+      "explain": "Achievement alone did not satisfy him."
+    },
+    {
+      "id": "pp-16-24-e5",
+      "type": "fill_gap",
+      "text": "Then I looked on all the works that my hands had wrought, and behold, all was vanity and vexation of ___.",
+      "options": [
+        "body",
+        "mind only",
+        "spirit"
+      ],
+      "answer": 2,
+      "explain": "The search for meaning went through everything."
+    }
+  ],
+  "reflection": "What have you chased that did not satisfy?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Sending Jacob away",
+  "passageLabel": "The Book of Genesis, the twenty-seventh chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 27,
+    "verses": "41-46"
+  },
+  "estMinutes": 4,
+  "summary": "Esau hated Jacob and planned to kill him once the days of mourning for his father had come. Rebekah heard of it, told Jacob to flee to her brother Laban, and spoke to Isaac about a wife for him.",
+  "exercises": [
+    {
+      "id": "pp-4-14-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did Rebekah tell Jacob to flee?",
+      "options": [
+        "To the priests in Egypt",
+        "To King Abimelech in Gerar",
+        "To Ishmael in the wilderness",
+        "To her brother Laban in Haran"
+      ],
+      "answer": 3,
+      "explain": "He was to stay there until his brother's fury turned away."
+    },
+    {
+      "id": "pp-4-14-e2",
+      "type": "fill_gap",
+      "text": "Tarry with him a few days, until thy brother's ___ turn away.",
+      "options": [
+        "shadow",
+        "fury",
+        "flock"
+      ],
+      "answer": 1,
+      "explain": "She hoped that time would cool Esau's anger."
+    },
+    {
+      "id": "pp-4-14-e3",
+      "type": "true_false",
+      "statement": "Rebekah thought that Jacob would need to stay away only a few days.",
+      "answer": true,
+      "explain": "She did not know how long the separation would really last."
+    },
+    {
+      "id": "pp-4-14-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Esau plans to kill his brother",
+        "Someone tells Rebekah his words",
+        "She urges Jacob to flee to Laban",
+        "She speaks to Isaac about Jacob's marriage"
+      ],
+      "explain": "A mother's plan to gain much led her to send her son far away."
+    },
+    {
+      "id": "pp-4-14-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Esau",
+          "right": "Comforted himself with the thought of revenge"
+        },
+        {
+          "left": "Rebekah",
+          "right": "Warned Jacob of the danger"
+        },
+        {
+          "left": "Laban",
+          "right": "Rebekah's brother in Haran"
+        },
+        {
+          "left": "Isaac",
+          "right": "Heard her concern about a wife for Jacob"
+        }
+      ],
+      "explain": "The price of the deception was a broken home."
+    }
+  ],
+  "reflection": "What broken relationship in your life needs time and care?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

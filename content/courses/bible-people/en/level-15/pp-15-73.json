@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-73",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 73,
+  "version": 1,
+  "status": "draft",
+  "title": "David's son and Lord",
+  "passageLabel": "The Gospel of Luke, the twentieth chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 20,
+    "verses": "41-44"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus asked how Christ can be called David's son when David himself calls him Lord in the psalms. The question showed that the Messiah is more than a descendant.",
+  "exercises": [
+    {
+      "id": "pp-15-73-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did David say, The Lord said unto my Lord?",
+      "options": [
+        "In the book of Kings",
+        "In the law of Moses",
+        "In the book of Isaiah",
+        "In the book of Psalms"
+      ],
+      "answer": 3,
+      "explain": "David wrote about one greater than himself."
+    },
+    {
+      "id": "pp-15-73-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Christ",
+          "right": "Called David's son"
+        },
+        {
+          "left": "Right hand",
+          "right": "The Lord said, sit on it"
+        },
+        {
+          "left": "Enemies",
+          "right": "To be made thy footstool"
+        },
+        {
+          "left": "Psalms",
+          "right": "Where David wrote these words"
+        }
+      ],
+      "explain": "Jesus shows that Scripture speaks of him."
+    },
+    {
+      "id": "pp-15-73-e3",
+      "type": "fill_gap",
+      "text": "David therefore calleth him Lord, how is he then his ___?",
+      "options": [
+        "friend",
+        "king",
+        "son"
+      ],
+      "answer": 2,
+      "explain": "The question opens the mystery of Christ."
+    },
+    {
+      "id": "pp-15-73-e4",
+      "type": "true_false",
+      "statement": "Jesus quoted David's psalm to show that the Christ is only David's servant.",
+      "answer": false,
+      "explain": "Jesus quoted David's psalm to show that the Christ is David's Lord. He is both David's son and David's Lord."
+    },
+    {
+      "id": "pp-15-73-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus asks about the Christ",
+        "He quotes the psalm",
+        "He says David calls him Lord",
+        "He asks how he can be his son"
+      ],
+      "explain": "Some things about Christ pass our simple labels."
+    }
+  ],
+  "reflection": "Who is Jesus to you, and how do you call him?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

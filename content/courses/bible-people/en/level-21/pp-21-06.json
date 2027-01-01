@@ -6,28 +6,28 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "Not on stone this time",
-  "passageLabel": "The promise of a new covenant in the book of Jeremiah",
+  "title": "What to boast in",
+  "passageLabel": "The Book of Jeremiah, the ninth chapter",
   "passageRef": {
     "book": "JER",
-    "chapter": 31,
-    "verses": "31-34"
+    "chapter": 9,
+    "verses": "23-24"
   },
   "estMinutes": 4,
-  "summary": "The people have broken the covenant that God made with them when he led them out of Egypt. In the middle of dark years Jeremiah hears a promise: God will make a new covenant. This time he will write his teaching inside them, and all of them will know him.",
+  "summary": "God says the wise should not glory in wisdom, the mighty in might or the rich in riches. Whoever glories should glory in knowing him, who delights in lovingkindness, justice and righteousness.",
   "exercises": [
     {
       "id": "pp-21-06-e1",
       "type": "multiple_choice",
-      "prompt": "Where had God's commandments been written before?",
+      "prompt": "Which is one thing God delights in?",
       "options": [
-        "On the city walls",
-        "On leaves",
-        "On tablets of stone",
-        "On gold coins"
+        "Proud speech",
+        "Heaps of gold",
+        "Lovingkindness",
+        "Big armies"
       ],
       "answer": 2,
-      "explain": "What is outside us can be forgotten, but what is in the heart moves us from within."
+      "explain": "He also delights in justice and righteousness."
     },
     {
       "id": "pp-21-06-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The first covenant",
-          "right": "Made on the way out of Egypt"
+          "left": "Wise man",
+          "right": "Not to glory in wisdom"
         },
         {
-          "left": "The new covenant",
-          "right": "Written within people"
+          "left": "Mighty man",
+          "right": "Not to glory in might"
         },
         {
-          "left": "The old teaching",
-          "right": "Know the Lord, says one to another"
+          "left": "Rich man",
+          "right": "Not to glory in riches"
         },
         {
-          "left": "The new knowing",
-          "right": "From the least to the greatest"
+          "left": "He that glorieth",
+          "right": "Let him know the Lord"
         }
       ],
-      "explain": "Jesus spoke of the new covenant at the last supper with his disciples."
+      "explain": "Only knowing God is worth boasting of."
     },
     {
       "id": "pp-21-06-e3",
       "type": "true_false",
-      "statement": "The new covenant is promised to the least and to the greatest alike.",
-      "answer": true,
-      "explain": "Nobody is too small to know God."
+      "statement": "God says to glory in wisdom, might and riches.",
+      "answer": false,
+      "explain": "God says to glory in knowing and understanding him. This is the greatest thing to have."
     },
     {
       "id": "pp-21-06-e4",
       "type": "fill_gap",
-      "text": "I will remember their sins no ___.",
+      "text": "Let not the rich man glory in his ___.",
       "options": [
-        "less",
-        "more",
-        "later"
+        "prayer",
+        "riches",
+        "faith"
       ],
       "answer": 1,
-      "explain": "God promises to forgive completely."
+      "explain": "Riches do not give lasting worth."
     },
     {
       "id": "pp-21-06-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God leads Israel out of Egypt",
-        "The people break the covenant",
-        "Jeremiah hears the new promise",
-        "Jesus lifts the cup of the new covenant"
+        "Wise are warned against boasting",
+        "Mighty and rich are warned too",
+        "Glory in knowing God",
+        "God delights in love and justice"
       ],
-      "explain": "Where people failed, God began again."
+      "explain": "The passage reorders what we value."
     }
   ],
-  "reflection": "What would you like God to write on your heart?",
+  "reflection": "What are you tempted to take pride in?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

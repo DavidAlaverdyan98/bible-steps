@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "Keeping the Sabbath",
+  "passageLabel": "The Book of Nehemiah, the thirteenth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 13,
+    "verses": "15-22"
+  },
+  "estMinutes": 4,
+  "summary": "Nehemiah saw people treading wine presses and selling goods on the sabbath. He rebuked the nobles and had the gates shut before the sabbath so no loads could come in.",
+  "exercises": [
+    {
+      "id": "pp-26-18-e1",
+      "type": "true_false",
+      "statement": "Nehemiah ordered the gates closed before the sabbath.",
+      "answer": true,
+      "explain": "Rest needed to be guarded."
+    },
+    {
+      "id": "pp-26-18-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nehemiah sees trade on the sabbath",
+        "He rebukes the nobles",
+        "He orders the gates shut",
+        "Merchants stop coming"
+      ],
+      "explain": "Firm habits protect what is holy."
+    },
+    {
+      "id": "pp-26-18-e3",
+      "type": "fill_gap",
+      "text": "Did not our God bring all this evil upon us, and upon this city? yet ye bring more wrath upon Israel by profaning the ___.",
+      "options": [
+        "wall",
+        "sabbath",
+        "temple"
+      ],
+      "answer": 1,
+      "explain": "He warned them from their past."
+    },
+    {
+      "id": "pp-26-18-e4",
+      "type": "multiple_choice",
+      "prompt": "What did people do on the sabbath that troubled Nehemiah?",
+      "options": [
+        "Traded and carried burdens",
+        "Prayed too long",
+        "Sang too loud",
+        "Visited the temple"
+      ],
+      "answer": 0,
+      "explain": "Merchants came into Jerusalem."
+    },
+    {
+      "id": "pp-26-18-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Wine presses",
+          "right": "Trodden on the sabbath"
+        },
+        {
+          "left": "Men of Tyre",
+          "right": "Sold fish and wares"
+        },
+        {
+          "left": "Gates",
+          "right": "Shut when dark"
+        },
+        {
+          "left": "Levites",
+          "right": "Kept the gates holy"
+        }
+      ],
+      "explain": "A day for God needs to be kept."
+    }
+  ],
+  "reflection": "How can you protect a time of rest with God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

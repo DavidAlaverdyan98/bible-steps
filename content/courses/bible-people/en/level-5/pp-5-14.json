@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Wrestling until daybreak",
+  "passageLabel": "The Book of Genesis, the thirty-second chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 32,
+    "verses": "22-32"
+  },
+  "estMinutes": 4,
+  "summary": "Left alone by the ford of Jabbok, Jacob wrestled with a man until the breaking of day and would not let him go without a blessing. He received the name Israel and went on limping as the sun rose.",
+  "exercises": [
+    {
+      "id": "pp-5-14-e1",
+      "type": "multiple_choice",
+      "prompt": "What new name was Jacob given?",
+      "options": [
+        "Peniel",
+        "Ephraim",
+        "Abraham",
+        "Israel"
+      ],
+      "answer": 3,
+      "explain": "The name speaks of striving with God and prevailing."
+    },
+    {
+      "id": "pp-5-14-e2",
+      "type": "true_false",
+      "statement": "Jacob would not let go until he was blessed.",
+      "answer": true,
+      "explain": "He clung on even after his hip was put out of joint."
+    },
+    {
+      "id": "pp-5-14-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jabbok",
+          "right": "The ford Jacob had crossed"
+        },
+        {
+          "left": "Israel",
+          "right": "The new name"
+        },
+        {
+          "left": "Peniel",
+          "right": "The name of the place"
+        },
+        {
+          "left": "Limping",
+          "right": "The mark Jacob carried away"
+        }
+      ],
+      "explain": "He came out of the night both wounded and blessed."
+    },
+    {
+      "id": "pp-5-14-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob is left alone at night",
+        "He wrestles until the breaking of day",
+        "He asks for a blessing and receives a new name",
+        "He passes on, limping at sunrise"
+      ],
+      "explain": "Before meeting Esau, Jacob had to meet God."
+    },
+    {
+      "id": "pp-5-14-e5",
+      "type": "fill_gap",
+      "text": "Jacob called the name of the place Peniel: for I have seen God face to ___.",
+      "options": [
+        "heart",
+        "hand",
+        "face"
+      ],
+      "answer": 2,
+      "explain": "He was amazed that his life had been spared."
+    }
+  ],
+  "reflection": "What struggle with God has left you changed?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

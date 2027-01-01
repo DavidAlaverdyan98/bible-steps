@@ -6,52 +6,52 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "Back to Bethel",
-  "passageLabel": "Jacob returns to the place of his dream in Genesis",
+  "title": "Wages and flocks",
+  "passageLabel": "The Book of Genesis, the thirtieth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 35,
-    "verses": "1-15"
+    "chapter": 30,
+    "verses": "25-43"
   },
   "estMinutes": 4,
-  "summary": "God tells Jacob to go back to Bethel, where he once slept on a stone. Before they leave, Jacob asks his household to give up their foreign gods, and he buries these under a tree. At Bethel God appears again, blesses him and repeats the name Israel.",
+  "summary": "After Joseph was born Jacob asked to go home, but Laban wanted him to stay because he had been blessed through him. They agreed that the spotted and speckled animals would be Jacob's wages, and his flocks grew greatly.",
   "exercises": [
     {
       "id": "pp-5-09-e1",
       "type": "multiple_choice",
-      "prompt": "How did Jacob describe God to his family?",
+      "prompt": "What were Jacob's wages to be?",
       "options": [
-        "The one who answered me in my trouble",
-        "The one who made me rich in one day",
-        "The one who lives only at Bethel",
-        "The one I have never understood"
+        "The speckled and spotted animals",
+        "All the camels and the asses",
+        "A room in Laban's own house",
+        "A tenth of all the harvest"
       ],
       "answer": 0,
-      "explain": "He told them what he himself had experienced."
+      "explain": "Laban tried to remove such animals first, but the flocks still increased."
     },
     {
       "id": "pp-5-09-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God calls Jacob to Bethel",
-        "The idols are buried",
-        "The family travels in safety",
-        "God blesses Jacob again"
+        "Jacob asks Laban to let him go",
+        "They agree upon new wages",
+        "Laban takes the marked animals far away",
+        "Jacob's flocks still grow greatly"
       ],
-      "explain": "Jacob came back to the same place as a different man."
+      "explain": "The promise of blessing held even in another man's land."
     },
     {
       "id": "pp-5-09-e3",
       "type": "fill_gap",
-      "text": "Jacob buried the idols under an ___ near Shechem.",
+      "text": "And the man increased ___, and had much cattle.",
       "options": [
-        "oak",
-        "altar",
-        "arch"
+        "exceedingly",
+        "slowly",
+        "secretly"
       ],
       "answer": 0,
-      "explain": "Something had to stay behind before they could go on."
+      "explain": "He became rich despite Laban's attempts to hold him back."
     },
     {
       "id": "pp-5-09-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Bethel",
-          "right": "Where the dream had been"
+          "left": "Jacob",
+          "right": "Asked to be sent home"
         },
         {
-          "left": "The idols",
-          "right": "Left under the tree"
+          "left": "Laban",
+          "right": "Asked him to stay"
         },
         {
-          "left": "The altar",
-          "right": "Thanks for God's help"
+          "left": "Peeled rods",
+          "right": "Set before the flocks"
         },
         {
-          "left": "The name Israel",
-          "right": "Given once again"
+          "left": "The flocks",
+          "right": "Became Jacob's wealth"
         }
       ],
-      "explain": "Jacob kept the vow he had made when he was young."
+      "explain": "God's blessing outweighed an unfair arrangement."
     },
     {
       "id": "pp-5-09-e5",
       "type": "true_false",
-      "statement": "Jacob's household kept its idols in secret.",
-      "answer": false,
-      "explain": "They gave him all the foreign gods and also their earrings."
+      "statement": "Laban admitted that the Lord had blessed him for Jacob's sake.",
+      "answer": true,
+      "explain": "Even Jacob's difficult employer saw that God was with him."
     }
   ],
-  "reflection": "To which place or promise should you return?",
+  "reflection": "How do you keep working faithfully when others deal unfairly with you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

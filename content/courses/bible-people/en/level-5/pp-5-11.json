@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "The heap of witness",
+  "passageLabel": "The Book of Genesis, the thirty-first chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 31,
+    "verses": "22-55"
+  },
+  "estMinutes": 4,
+  "summary": "Laban pursued Jacob, but God warned him in a dream to speak neither good nor bad to him. After sharp words the two men raised a heap of stones, made a covenant and asked the Lord to watch between them.",
+  "exercises": [
+    {
+      "id": "pp-5-11-e1",
+      "type": "fill_gap",
+      "text": "The Lord ___ between me and thee, when we are absent one from another.",
+      "options": [
+        "sleep",
+        "fight",
+        "watch"
+      ],
+      "answer": 2,
+      "explain": "The words ask God to be the judge when no person is looking."
+    },
+    {
+      "id": "pp-5-11-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Laban",
+          "right": "Searched the tents for his gods"
+        },
+        {
+          "left": "Rachel",
+          "right": "Sat upon the hidden images"
+        },
+        {
+          "left": "Jacob",
+          "right": "Spoke of twenty years of hard service"
+        },
+        {
+          "left": "Mizpah",
+          "right": "The watch post of the covenant"
+        }
+      ],
+      "explain": "A bitter chase ended in a boundary of peace."
+    },
+    {
+      "id": "pp-5-11-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Laban pursues Jacob",
+        "God warns him in a dream",
+        "Jacob answers him with strong words",
+        "They raise a heap and make a covenant"
+      ],
+      "explain": "God turned an angry meeting into a parting without violence."
+    },
+    {
+      "id": "pp-5-11-e4",
+      "type": "multiple_choice",
+      "prompt": "What did the heap of stones stand for?",
+      "options": [
+        "A witness of their agreement",
+        "A tower to watch enemies",
+        "A grave for their fathers",
+        "A table for their meals"
+      ],
+      "answer": 0,
+      "explain": "Neither was to pass it in order to do harm."
+    },
+    {
+      "id": "pp-5-11-e5",
+      "type": "true_false",
+      "statement": "God warned Laban not to speak harshly to Jacob.",
+      "answer": true,
+      "explain": "Before the two men met, God had already set a limit to the quarrel."
+    }
+  ],
+  "reflection": "Where do you need God to be the witness between you and another?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Excuses",
+  "passageLabel": "The First Book of Samuel, the fifteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 15,
+    "verses": "12-31"
+  },
+  "estMinutes": 4,
+  "summary": "Saul told Samuel that he had performed the Lord's commandment, while the sheep could be heard bleating. When confronted, he blamed the people and then asked only to be honoured before them.",
+  "exercises": [
+    {
+      "id": "pp-13-09-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Saul fear more than obeying God?",
+      "options": [
+        "The priests of Shiloh",
+        "The sea",
+        "His own shadow",
+        "The people"
+      ],
+      "answer": 3,
+      "explain": "Fear of people led him astray."
+    },
+    {
+      "id": "pp-13-09-e2",
+      "type": "true_false",
+      "statement": "Saul built nothing to honour himself after the campaign.",
+      "answer": false,
+      "explain": "Saul set up a monument for himself after the campaign. He was more concerned with his own name than with God."
+    },
+    {
+      "id": "pp-13-09-e3",
+      "type": "fill_gap",
+      "text": "I have sinned: for I have transgressed the commandment of the Lord: because I feared the ___.",
+      "options": [
+        "night",
+        "king",
+        "people"
+      ],
+      "answer": 2,
+      "explain": "He admitted what moved him."
+    },
+    {
+      "id": "pp-13-09-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Carmel",
+          "right": "Where Saul set up a place for himself"
+        },
+        {
+          "left": "Sheep",
+          "right": "Their bleating exposed Saul"
+        },
+        {
+          "left": "Honour me",
+          "right": "Saul's request even after confessing"
+        },
+        {
+          "left": "Samuel",
+          "right": "Turned back with him to worship"
+        }
+      ],
+      "explain": "Saul wanted to keep face more than to be changed."
+    },
+    {
+      "id": "pp-13-09-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul greets Samuel boasting of obedience",
+        "Samuel asks about the sheep",
+        "Saul blames the people",
+        "He confesses and asks to be honoured"
+      ],
+      "explain": "A half confession is not yet a change of heart."
+    }
+  ],
+  "reflection": "What do you do when someone points out a fault?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,4 +1,5 @@
 import { Redirect, router } from 'expo-router';
+import { useEffect } from 'react';
 import * as WebBrowser from 'expo-web-browser';
 
 import { env } from '@/config/env';
@@ -6,6 +7,7 @@ import { SupportScreen } from '@/features/support/SupportScreen';
 import {
   phoneStore,
   supportSource,
+  useFakeStore,
   useSupportInfo,
   useSupportScreensOpen,
 } from '@/features/support/useSupport';
@@ -20,6 +22,11 @@ export default function SupportRoute() {
   const info = useSupportInfo();
   const offers = supportSource.useOffers();
   const store = phoneStore();
+  const testPayments = useFakeStore();
+  // The store's prices, asked for each time the screen opens.
+  useEffect(() => {
+    if (open) supportSource.reloadOffers();
+  }, [open]);
   if (!open || store === null) return <Redirect href="/me" />;
   return (
     <SupportScreen
@@ -47,6 +54,7 @@ export default function SupportRoute() {
       termsUrl={env.termsUrl}
       privacyUrl={env.privacyUrl}
       onBack={() => router.back()}
+      testPayments={testPayments}
     />
   );
 }

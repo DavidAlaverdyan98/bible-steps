@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-28",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 28,
+  "version": 1,
+  "status": "draft",
+  "title": "The king burns it",
+  "passageLabel": "The Book of Jeremiah, the thirty-sixth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 36,
+    "verses": "20-32"
+  },
+  "estMinutes": 4,
+  "summary": "Jehudi read the roll before the king, who cut it piece by piece and burned it in the fire. God told Jeremiah to write another roll with the same words, and more were added.",
+  "exercises": [
+    {
+      "id": "pp-21-28-e1",
+      "type": "multiple_choice",
+      "prompt": "What did God tell Jeremiah to do after the roll was burned?",
+      "options": [
+        "Write the words again",
+        "Speak no more",
+        "Give up his calling",
+        "Flee to Babylon"
+      ],
+      "answer": 0,
+      "explain": "The same words, and more, were written."
+    },
+    {
+      "id": "pp-21-28-e2",
+      "type": "fill_gap",
+      "text": "He cut it with the penknife, and cast it into the ___.",
+      "options": [
+        "river",
+        "well",
+        "fire"
+      ],
+      "answer": 2,
+      "explain": "The king did not tremble at the words."
+    },
+    {
+      "id": "pp-21-28-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Winterhouse",
+          "right": "Where the king sat"
+        },
+        {
+          "left": "Penknife",
+          "right": "Used to cut the leaves"
+        },
+        {
+          "left": "Elnathan and others",
+          "right": "Urged him not to burn it"
+        },
+        {
+          "left": "The Lord",
+          "right": "Hid Jeremiah and Baruch"
+        }
+      ],
+      "explain": "God protected his servants."
+    },
+    {
+      "id": "pp-21-28-e4",
+      "type": "true_false",
+      "statement": "The king burned the roll while it was being read.",
+      "answer": true,
+      "explain": "Fire could not destroy God's message."
+    },
+    {
+      "id": "pp-21-28-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The roll is read to the king",
+        "He cuts and burns the leaves",
+        "The Lord hides Jeremiah and Baruch",
+        "Jeremiah writes another roll"
+      ],
+      "explain": "God's word outlasts the fire."
+    }
+  ],
+  "reflection": "What do you do when a hard truth makes you want to close the book?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

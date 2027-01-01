@@ -6,39 +6,39 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "The second call",
-  "passageLabel": "Jonah in Nineveh in the book of Jonah",
+  "title": "The storm",
+  "passageLabel": "The Book of Jonah, the first chapter",
   "passageRef": {
     "book": "JON",
-    "chapter": 3,
-    "verses": "1-10"
+    "chapter": 1,
+    "verses": "4-16"
   },
   "estMinutes": 4,
-  "summary": "God speaks to Jonah a second time, with nearly the same words as before. Now Jonah goes, walks into the huge city and says that it will be destroyed in forty days. To everyone's surprise the people believe God, from the greatest to the least.",
+  "summary": "God sent a great storm, and the sailors cast lots to find who had brought it. Jonah asked to be thrown into the sea, and the sea grew calm.",
   "exercises": [
     {
       "id": "pp-19-03-e1",
       "type": "fill_gap",
-      "text": "Who knows? God may ___ and have compassion, said the king.",
+      "text": "I fear the Lord, the God of heaven, which hath made the sea and the dry ___.",
       "options": [
-        "leave",
-        "turn",
-        "sleep"
+        "mountain",
+        "land",
+        "sky"
       ],
       "answer": 1,
-      "explain": "The king had no promise, only hope."
+      "explain": "The God he fled from ruled the sea."
     },
     {
       "id": "pp-19-03-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God calls Jonah again",
-        "Jonah walks into the city",
-        "The people fast",
-        "God does not bring the disaster"
+        "A great wind comes",
+        "The lot falls on Jonah",
+        "The men throw him into the sea",
+        "The sea stops raging"
       ],
-      "explain": "God saw what they did and how they turned from evil."
+      "explain": "God used even Jonah's flight."
     },
     {
       "id": "pp-19-03-e3",
@@ -46,46 +46,46 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The first call",
-          "right": "Jonah runs away"
+          "left": "Mariners",
+          "right": "Cried each to his god"
         },
         {
-          "left": "The second call",
-          "right": "Jonah obeys"
+          "left": "Lot",
+          "right": "Fell upon Jonah"
         },
         {
-          "left": "Sackcloth",
-          "right": "Shows sorrow"
+          "left": "Rowed hard",
+          "right": "The men tried to reach land"
         },
         {
-          "left": "The animals",
-          "right": "Share in the fast"
+          "left": "Vows",
+          "right": "Made by the sailors after the calm"
         }
       ],
-      "explain": "God gives second chances, both to prophets and to cities."
+      "explain": "Strangers came to fear the Lord."
     },
     {
       "id": "pp-19-03-e4",
       "type": "true_false",
-      "statement": "God scolded Jonah for a long time before he sent him again.",
-      "answer": false,
-      "explain": "He simply gave him the task a second time."
+      "statement": "Jonah was fast asleep in the side of the ship while the storm raged.",
+      "answer": true,
+      "explain": "He was unaware while others feared."
     },
     {
       "id": "pp-19-03-e5",
       "type": "multiple_choice",
-      "prompt": "What did the king of Nineveh do when he heard the message?",
+      "prompt": "What did Jonah tell the sailors about himself?",
       "options": [
-        "He prepared for war",
-        "He put Jonah in prison",
-        "He left the city",
-        "He sat down in ashes"
+        "He was a merchant",
+        "He was a sailor",
+        "He was a prince of Tarshish",
+        "He was a Hebrew who feared the Lord"
       ],
       "answer": 3,
-      "explain": "A powerful king came down from his throne."
+      "explain": "Even fleeing, he knew who the Lord was."
     }
   ],
-  "reflection": "Where has God given you a second chance?",
+  "reflection": "Whom might your choices be affecting right now?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

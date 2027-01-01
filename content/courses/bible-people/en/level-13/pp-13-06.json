@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Impatience",
+  "passageLabel": "The First Book of Samuel, the thirteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 13,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Facing a great Philistine army, Saul's soldiers hid and trembled. Saul waited seven days, then offered the sacrifice himself, and lost his dynasty.",
+  "exercises": [
+    {
+      "id": "pp-13-06-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Samuel say the Lord would have done if Saul had obeyed?",
+      "options": [
+        "Made him a priest too",
+        "Established his kingdom for ever",
+        "Taken away his army",
+        "Given him all of Egypt"
+      ],
+      "answer": 1,
+      "explain": "The cost of disobedience was great."
+    },
+    {
+      "id": "pp-13-06-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jonathan strikes a garrison",
+        "The Philistines gather in force",
+        "Saul offers sacrifice before Samuel arrives",
+        "Samuel says the kingdom will not continue"
+      ],
+      "explain": "Fear is a poor counsellor."
+    },
+    {
+      "id": "pp-13-06-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Saul",
+          "right": "Offered the burnt offering"
+        },
+        {
+          "left": "Jonathan",
+          "right": "Had smitten the Philistine garrison"
+        },
+        {
+          "left": "Gilgal",
+          "right": "Where Saul waited"
+        },
+        {
+          "left": "Six hundred",
+          "right": "The men left with him"
+        }
+      ],
+      "explain": "A king must obey even when everything shakes."
+    },
+    {
+      "id": "pp-13-06-e4",
+      "type": "fill_gap",
+      "text": "The Lord hath sought him a man after his own ___.",
+      "options": [
+        "strength",
+        "heart",
+        "wealth"
+      ],
+      "answer": 1,
+      "explain": "God looks for a willing heart."
+    },
+    {
+      "id": "pp-13-06-e5",
+      "type": "true_false",
+      "statement": "Saul's people hid themselves in caves and thickets from fear.",
+      "answer": true,
+      "explain": "The pressure on Saul was real."
+    }
+  ],
+  "reflection": "What fear pushes you to act before God's time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

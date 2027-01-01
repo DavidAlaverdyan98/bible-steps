@@ -6,34 +6,34 @@
   "position": 16,
   "version": 1,
   "status": "draft",
-  "title": "Too heavy for one man",
-  "passageLabel": "Moses is exhausted in Numbers",
+  "title": "The great hail",
+  "passageLabel": "The Book of Exodus, the ninth chapter",
   "passageRef": {
-    "book": "NUM",
-    "chapter": 11,
-    "verses": "10-30"
+    "book": "EXO",
+    "chapter": 9,
+    "verses": "13-35"
   },
   "estMinutes": 4,
-  "summary": "The people weep because they want meat, and Moses can bear it no longer. He tells God that he would rather die than carry them all alone. God does not scold him, but gives him seventy elders to share the burden.",
+  "summary": "God warned of a terrible hail, and those servants who feared his word brought their people and cattle indoors. Pharaoh confessed that he had sinned, but when the storm stopped he hardened his heart.",
   "exercises": [
     {
       "id": "pp-7-16-e1",
       "type": "true_false",
-      "statement": "Moses compared himself to a nurse carrying a baby.",
-      "answer": true,
-      "explain": "He asked God whether he was the mother of all these people."
+      "statement": "None of Pharaoh's servants believed the warning or brought in their cattle.",
+      "answer": false,
+      "explain": "Some of Pharaoh's servants took God's warning seriously and saved their cattle. Their fear of God's word protected their households."
     },
     {
       "id": "pp-7-16-e2",
       "type": "fill_gap",
-      "text": "Is the Lord's ___ too short? asked God.",
+      "text": "The Lord is ___, and I and my people are wicked.",
       "options": [
-        "arm",
-        "day",
-        "road"
+        "righteous",
+        "far away",
+        "weary"
       ],
       "answer": 0,
-      "explain": "God's power had not become smaller in the desert."
+      "explain": "Pharaoh spoke truth only while he was afraid."
     },
     {
       "id": "pp-7-16-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The weeping people",
-          "right": "Long for the food of Egypt"
+          "left": "Flax and barley",
+          "right": "Struck by the hail"
+        },
+        {
+          "left": "Wheat and rye",
+          "right": "Not yet grown and spared"
+        },
+        {
+          "left": "Goshen",
+          "right": "Had no hail"
         },
         {
           "left": "Moses",
-          "right": "Complains to God honestly"
-        },
-        {
-          "left": "The seventy elders",
-          "right": "Share the burden"
-        },
-        {
-          "left": "The Spirit",
-          "right": "Is given to them too"
+          "right": "Spread out his hands and the storm ceased"
         }
       ],
-      "explain": "God's answer to a tired leader was company."
+      "explain": "God's power could strike and also hold back."
     },
     {
       "id": "pp-7-16-e4",
       "type": "multiple_choice",
-      "prompt": "What did Moses find hard to believe?",
+      "prompt": "What did Pharaoh say during the hail?",
       "options": [
-        "That the cloud would return",
-        "That Aaron would help",
-        "That the elders were old",
-        "That God could give meat to so many people"
+        "Bring me more magicians",
+        "The storm will pass by tonight",
+        "I am stronger than any god",
+        "I have sinned this time"
       ],
       "answer": 3,
-      "explain": "Even Moses had an hour when he counted and doubted."
+      "explain": "His words sounded right, but his heart did not change."
     },
     {
       "id": "pp-7-16-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The people weep at their tents",
-        "Moses pours out his heart",
-        "God promises helpers and meat",
-        "The elders gather at the tent"
+        "God warns of a very heavy hail",
+        "Some bring their servants and cattle indoors",
+        "Thunder and hail fall on Egypt",
+        "Pharaoh sins again when it stops"
       ],
-      "explain": "Moses could tell God everything, even that he had no strength left."
+      "explain": "The rain stopped, and his promise stopped with it."
     }
   ],
-  "reflection": "What burden would you like to lay honestly before God?",
+  "reflection": "When has fear made you sorry without changing you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

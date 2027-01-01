@@ -6,86 +6,86 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Names for a newborn king",
-  "passageLabel": "The promise of a child in the book of Isaiah",
+  "title": "The vineyard song",
+  "passageLabel": "The Book of Isaiah, the fifth chapter",
   "passageRef": {
     "book": "ISA",
-    "chapter": 9,
+    "chapter": 5,
     "verses": "1-7"
   },
   "estMinutes": 4,
-  "summary": "Isaiah speaks to people who live in gloom, in the northern land of Zebulun and Naphtali. He sees joy like the joy at harvest time, because the heavy yoke is broken. The reason for it all is a child, and this child receives four wonderful names.",
+  "summary": "Isaiah sang of a vineyard planted with care that brought forth only wild grapes. The vineyard is the house of Israel, where God looked for justice and found oppression.",
   "exercises": [
     {
       "id": "pp-20-03-e1",
       "type": "fill_gap",
-      "text": "Unto us a child is born, unto us a ___ is given.",
+      "text": "He looked for judgment, but behold ___; for righteousness, but behold a cry.",
       "options": [
-        "crown",
-        "son",
-        "song"
+        "joy",
+        "oppression",
+        "silence"
       ],
       "answer": 1,
-      "explain": "This gift is meant for us."
+      "explain": "God values justice among his people."
     },
     {
       "id": "pp-20-03-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Gloom lies over the land",
-        "A light shines",
-        "The yoke is broken",
-        "A child is born"
+        "The beloved has a vineyard",
+        "He plants it with choice vines",
+        "It brings wild grapes",
+        "God explains that it is Israel"
       ],
-      "explain": "Christians read these words at Christmas, because they see Jesus in them."
+      "explain": "The parable opens eyes to a painful truth."
     },
     {
       "id": "pp-20-03-e3",
       "type": "multiple_choice",
-      "prompt": "What rests on the shoulder of the promised child?",
+      "prompt": "What did the vineyard bring forth?",
       "options": [
-        "A sword",
-        "The rule",
-        "A lamb",
-        "A heavy sack"
+        "Fine wheat",
+        "Wild grapes",
+        "Good olives",
+        "Sweet figs"
       ],
       "answer": 1,
-      "explain": "He carries responsibility for the world, and he is only a child."
+      "explain": "The care was not answered."
     },
     {
       "id": "pp-20-03-e4",
       "type": "match_pairs",
-      "prompt": "Match the name with its meaning.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Wonderful Counsellor",
-          "right": "He knows the right way"
+          "left": "Vineyard",
+          "right": "House of Israel"
         },
         {
-          "left": "Mighty God",
-          "right": "He has power to save"
+          "left": "Pleasant plant",
+          "right": "Men of Judah"
         },
         {
-          "left": "Everlasting Father",
-          "right": "He cares for ever"
+          "left": "Hedge",
+          "right": "Taken away in judgment"
         },
         {
-          "left": "Prince of Peace",
-          "right": "He brings peace without end"
+          "left": "Clouds",
+          "right": "Commanded to rain no rain"
         }
       ],
-      "explain": "Each name answers a different need of the human heart."
+      "explain": "The song ends with a solemn warning."
     },
     {
       "id": "pp-20-03-e5",
       "type": "true_false",
-      "statement": "The place that Isaiah names first is Galilee, where Jesus would later grow up.",
-      "answer": true,
-      "explain": "Matthew remembers this when Jesus begins to preach there."
+      "statement": "The vineyard was left unfenced and full of stones.",
+      "answer": false,
+      "explain": "The vineyard was fenced, cleared of stones and planted with choice vines. God did everything for his people."
     }
   ],
-  "reflection": "Which of the four names do you need most today?",
+  "reflection": "What fruit does God look for in your life?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

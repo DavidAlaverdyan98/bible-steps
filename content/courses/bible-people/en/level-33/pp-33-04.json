@@ -6,22 +6,22 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Come out!",
-  "passageLabel": "Lazarus is called from the tomb in the Gospel of John",
+  "title": "The resurrection and the life",
+  "passageLabel": "The Gospel of John, the eleventh chapter",
   "passageRef": {
     "book": "JHN",
     "chapter": 11,
-    "verses": "38-44"
+    "verses": "17-27"
   },
   "estMinutes": 4,
-  "summary": "Jesus stands before a cave with a stone in front of it. Martha is worried, because her brother has been dead for days. Jesus looks up, thanks his Father and calls into the darkness with a loud voice.",
+  "summary": "Martha met Jesus and said that if he had been there her brother would not have died. Jesus said, I am the resurrection and the life, and Martha confessed that he was the Christ, the Son of God.",
   "exercises": [
     {
       "id": "pp-33-04-e1",
       "type": "true_false",
-      "statement": "Jesus rolled away the stone with his own hands.",
+      "statement": "Martha stayed in the house and refused to meet Jesus.",
       "answer": false,
-      "explain": "He asked the people to do it, and they did what they could."
+      "explain": "Martha went out to meet Jesus. Mary stayed in the house."
     },
     {
       "id": "pp-33-04-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
+          "left": "Four days",
+          "right": "Time in the grave"
+        },
+        {
+          "left": "Fifteen furlongs",
+          "right": "Bethany from Jerusalem"
+        },
+        {
           "left": "Martha",
-          "right": "Objects that it is too late"
+          "right": "Went to meet him"
         },
         {
-          "left": "The stone",
-          "right": "Is moved by the people"
-        },
-        {
-          "left": "The prayer",
-          "right": "Begins with thanks"
-        },
-        {
-          "left": "The bandages",
-          "right": "Still hold hands and feet"
+          "left": "Mary",
+          "right": "Sat still in the house"
         }
       ],
-      "explain": "What was too late for people was not too late for Jesus."
+      "explain": "Martha's grief became a confession of faith."
     },
     {
       "id": "pp-33-04-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jesus comes to the tomb",
-        "The stone is taken away",
-        "He calls Lazarus by name",
-        "Lazarus comes out alive"
+        "Jesus comes to Bethany",
+        "Martha goes to meet him",
+        "He says her brother will rise",
+        "She confesses him as the Christ"
       ],
-      "explain": "Many who had come to comfort the sisters now believed in Jesus."
+      "explain": "Faith spoke in the middle of sorrow."
     },
     {
       "id": "pp-33-04-e4",
       "type": "fill_gap",
-      "text": "Did I not tell you that if you ___, you would see the glory of God?",
+      "text": "He that believeth in me, though he were dead, yet shall he ___.",
       "options": [
-        "believe",
-        "hurry",
-        "sleep"
+        "live",
+        "sleep",
+        "weep"
       ],
       "answer": 0,
-      "explain": "Jesus spoke these words to Martha beside the grave."
+      "explain": "This is the promise of life in Jesus."
     },
     {
       "id": "pp-33-04-e5",
       "type": "multiple_choice",
-      "prompt": "What did Jesus tell the people to do when Lazarus came out?",
+      "prompt": "What did Jesus say of himself to Martha?",
       "options": [
-        "Bring him a crown",
-        "Take him to Jerusalem",
-        "Unbind him and let him go",
-        "Close the tomb again"
+        "I am the bread of heaven only",
+        "I am a teacher from Bethany",
+        "I am the resurrection, and the life",
+        "I am the light of Judaea"
       ],
       "answer": 2,
-      "explain": "Jesus gives life, and others may help to loosen the bands."
+      "explain": "He asked whether she believed it."
     }
   ],
-  "reflection": "From what do you need to be unbound?",
+  "reflection": "What does it mean that Jesus is the life for you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

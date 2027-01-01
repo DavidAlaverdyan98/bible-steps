@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-34",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 34,
+  "version": 1,
+  "status": "draft",
+  "title": "Telling his story",
+  "passageLabel": "The Acts of the Apostles, the twenty-second chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 22,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "Speaking in Hebrew, Paul told the crowd how he was brought up in Jerusalem, persecuted the believers, and met Jesus on the road to Damascus. Then the Lord sent him far away to the Gentiles.",
+  "exercises": [
+    {
+      "id": "pp-36-34-e1",
+      "type": "multiple_choice",
+      "prompt": "At whose feet was Paul brought up?",
+      "options": [
+        "Ananias",
+        "Barnabas",
+        "Gamaliel",
+        "Caiaphas"
+      ],
+      "answer": 2,
+      "explain": "He was taught strictly in the law of the fathers."
+    },
+    {
+      "id": "pp-36-34-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hebrew tongue",
+          "right": "Made the crowd keep silent"
+        },
+        {
+          "left": "Great light",
+          "right": "Shone about noon"
+        },
+        {
+          "left": "Ananias",
+          "right": "A devout man in Damascus"
+        },
+        {
+          "left": "Temple",
+          "right": "Where Paul saw the Lord in a trance"
+        }
+      ],
+      "explain": "His story showed how God had changed him."
+    },
+    {
+      "id": "pp-36-34-e3",
+      "type": "fill_gap",
+      "text": "And now why tarriest thou? arise, and be ___, and wash away thy sins.",
+      "options": [
+        "rich",
+        "silent",
+        "baptized"
+      ],
+      "answer": 2,
+      "explain": "Ananias urged him to act on what he had seen."
+    },
+    {
+      "id": "pp-36-34-e4",
+      "type": "true_false",
+      "statement": "Paul spoke openly about his past as a persecutor.",
+      "answer": true,
+      "explain": "He did not hide what he had done."
+    },
+    {
+      "id": "pp-36-34-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul speaks of his youth",
+        "He tells of persecuting believers",
+        "He tells of the light near Damascus",
+        "He says the Lord sent him to the Gentiles"
+      ],
+      "explain": "A changed life is a clear witness."
+    }
+  ],
+  "reflection": "What part of your story could help someone understand God's grace?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

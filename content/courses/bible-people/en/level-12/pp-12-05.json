@@ -6,59 +6,59 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "The hard message",
-  "passageLabel": "Samuel must tell Eli the truth in the first book of Samuel",
+  "title": "The little coat",
+  "passageLabel": "The First Book of Samuel, the second chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 3,
+    "chapter": 2,
     "verses": "11-21"
   },
   "estMinutes": 4,
-  "summary": "God's first message to Samuel is a sad one: Eli's sons have done evil, and their father did not stop them. In the morning the boy opens the doors and is afraid to speak. Eli asks him to hide nothing, and Samuel tells him everything.",
+  "summary": "Samuel served before the Lord as a child, wearing a linen ephod, and his mother brought him a little coat each year. Eli blessed the parents, and Hannah had more children.",
   "exercises": [
     {
       "id": "pp-12-05-e1",
       "type": "fill_gap",
-      "text": "Samuel opened the ___ of the house of the Lord in the morning.",
+      "text": "And the child Samuel ___ before the Lord.",
       "options": [
-        "books",
-        "doors",
-        "jars"
+        "slept",
+        "grew",
+        "fled"
       ],
       "answer": 1,
-      "explain": "Even after such a night he did his ordinary work."
+      "explain": "His life developed in God's presence."
     },
     {
       "id": "pp-12-05-e2",
       "type": "true_false",
-      "statement": "Eli was offended and sent Samuel away.",
+      "statement": "Samuel's mother never came to see him again after she left him.",
       "answer": false,
-      "explain": "He accepted the message and said: he is the Lord, let him do what is good."
+      "explain": "Samuel's mother made him a little coat and brought it year by year. She still loved and cared for him from afar."
     },
     {
       "id": "pp-12-05-e3",
       "type": "multiple_choice",
-      "prompt": "What did all Israel recognise as Samuel grew up?",
+      "prompt": "What did Samuel wear while he ministered before the Lord?",
       "options": [
-        "That he would be king",
-        "That he was Eli's son",
-        "That he was a true prophet of the Lord",
-        "That he was the richest"
+        "A golden crown",
+        "A purple cloak",
+        "A linen ephod",
+        "A soldier's armour"
       ],
       "answer": 2,
-      "explain": "None of his words fell to the ground."
+      "explain": "He served as a child in simple priestly dress."
     },
     {
       "id": "pp-12-05-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God speaks about Eli's house",
-        "Samuel lies awake until morning",
-        "Eli asks what God has said",
-        "Samuel tells him everything"
+        "Samuel serves before Eli",
+        "His mother brings a little coat",
+        "Eli blesses the parents",
+        "Hannah receives more children"
       ],
-      "explain": "Honesty and respect can live together."
+      "explain": "Love continued after the gift was given."
     },
     {
       "id": "pp-12-05-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Eli's sons",
-          "right": "Did evil without shame"
+          "left": "Coat",
+          "right": "Brought by his mother each year"
+        },
+        {
+          "left": "Ephod",
+          "right": "Worn by the boy in service"
         },
         {
           "left": "Eli",
-          "right": "Knew it and did not stop them"
+          "right": "Blessed Elkanah and his wife"
         },
         {
-          "left": "Samuel",
-          "right": "Tells the truth with fear"
-        },
-        {
-          "left": "The Lord",
-          "right": "Continues to speak at Shiloh"
+          "left": "Sons and daughters",
+          "right": "Born to Hannah later"
         }
       ],
-      "explain": "The boy learned that a prophet must also carry heavy words."
+      "explain": "The Lord visited Hannah with more children."
     }
   ],
-  "reflection": "Whom should you tell a hard truth with respect?",
+  "reflection": "How can you show steady care for someone you have let go?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

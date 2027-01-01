@@ -6,28 +6,28 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "A tool in one hand",
-  "passageLabel": "The wall rises in the book of Nehemiah",
+  "title": "The night ride",
+  "passageLabel": "The Book of Nehemiah, the second chapter",
   "passageRef": {
     "book": "NEH",
-    "chapter": 4,
-    "verses": "1-23"
+    "chapter": 2,
+    "verses": "9-20"
   },
   "estMinutes": 4,
-  "summary": "Enemies laugh at the builders, and when that does not help, they plan an attack. The people are tired, and there is still so much rubble. Nehemiah places families at the open places, and the builders work with one hand and hold a weapon in the other.",
+  "summary": "Nehemiah came to Jerusalem and, without telling anyone, rode out by night to see the broken walls. Then he said, let us build, and the people strengthened their hands for the good work.",
   "exercises": [
     {
       "id": "pp-26-03-e1",
       "type": "multiple_choice",
-      "prompt": "What was the signal to gather in one place?",
+      "prompt": "How did the people respond to his call to build?",
       "options": [
-        "A white flag",
-        "A bird's cry",
-        "The sound of the trumpet",
-        "A fire on the hill"
+        "We will wait",
+        "We cannot help",
+        "Let us rise up and build",
+        "It is too late"
       ],
       "answer": 2,
-      "explain": "The workers were spread far along the wall."
+      "explain": "Their hands were strengthened."
     },
     {
       "id": "pp-26-03-e2",
@@ -36,56 +36,56 @@
       "pairs": [
         {
           "left": "Sanballat",
-          "right": "Mocks the weak Jews"
+          "right": "Grieved that help had come"
         },
         {
-          "left": "The rubble",
-          "right": "Makes the work hard"
+          "left": "Night ride",
+          "right": "Viewing the broken walls"
         },
         {
-          "left": "The families",
-          "right": "Guard the open places"
+          "left": "Dung port",
+          "right": "One of the gates he viewed"
         },
         {
-          "left": "The trumpeter",
-          "right": "Stays beside Nehemiah"
+          "left": "People",
+          "right": "Said, let us build"
         }
       ],
-      "explain": "From dawn until the stars came out they were at work."
+      "explain": "A good plan begins by seeing clearly."
     },
     {
       "id": "pp-26-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The enemies mock",
-        "The builders lose strength",
-        "Nehemiah gives them courage",
-        "They sleep in their clothes at night"
+        "Nehemiah arrives at Jerusalem",
+        "He surveys the walls by night",
+        "He tells the people",
+        "They agree to build"
       ],
-      "explain": "Prayer did not replace the watchmen, and the watchmen did not replace prayer."
+      "explain": "Careful looking led to shared work."
     },
     {
       "id": "pp-26-03-e4",
       "type": "true_false",
-      "statement": "Half of the men kept watch while the other half worked.",
-      "answer": true,
-      "explain": "Nobody had to do everything, but everybody did something."
+      "statement": "Nehemiah announced his plan before he had looked at the walls.",
+      "answer": false,
+      "explain": "Nehemiah inspected the walls by night before speaking. He looked at the facts first."
     },
     {
       "id": "pp-26-03-e5",
       "type": "fill_gap",
-      "text": "Our God will ___ for us! said Nehemiah.",
+      "text": "The God of heaven, he will prosper us; therefore we his servants will arise and ___.",
       "options": [
-        "fight",
-        "sleep",
-        "build"
+        "build",
+        "flee",
+        "rest"
       ],
       "answer": 0,
-      "explain": "The people trusted God and still kept their eyes open."
+      "explain": "This was his answer to mockers."
     }
   ],
-  "reflection": "What do you have to build and what do you have to protect at the same time?",
+  "reflection": "Where do you need to look honestly before you plan?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

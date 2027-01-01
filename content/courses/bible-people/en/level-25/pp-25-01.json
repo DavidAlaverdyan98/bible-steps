@@ -6,59 +6,59 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "An orphan in the palace",
-  "passageLabel": "Esther is chosen in the book of Esther",
+  "title": "A queen refuses",
+  "passageLabel": "The Book of Esther, the first chapter",
   "passageRef": {
     "book": "EST",
-    "chapter": 2,
-    "verses": "1-18"
+    "chapter": 1,
+    "verses": "10-22"
   },
   "estMinutes": 4,
-  "summary": "Esther has lost her father and mother, and her older cousin Mordecai has raised her like a daughter. She is brought to the palace with many other young women, because the Persian king is looking for a queen. Everybody who meets her likes her, but on Mordecai's advice she hides which people she belongs to.",
+  "summary": "At a great feast King Ahasuerus ordered Queen Vashti to appear before the people, and she refused. The king grew angry, took counsel with his princes, and set the stage for a new queen.",
   "exercises": [
     {
       "id": "pp-25-01-e1",
       "type": "true_false",
-      "statement": "Esther demanded many jewels before she went to the king.",
+      "statement": "Vashti came at once when the king commanded her.",
       "answer": false,
-      "explain": "She took only what the official advised her to take."
+      "explain": "Vashti would not come at the king's command. Her refusal led to great consequences."
     },
     {
       "id": "pp-25-01-e2",
       "type": "fill_gap",
-      "text": "Mordecai took her as his own ___ when her parents died.",
+      "text": "But the queen Vashti refused to come at the king's commandment, therefore was the king very ___.",
       "options": [
-        "servant",
-        "student",
-        "daughter"
+        "merry",
+        "wise",
+        "wroth"
       ],
       "answer": 2,
-      "explain": "One man's kindness prepared the rescue of a whole people."
+      "explain": "His anger shaped the next events."
     },
     {
       "id": "pp-25-01-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The king looks for a queen",
-        "Hegai takes care of Esther",
-        "Esther keeps her people secret",
-        "The king gives a banquet for Esther"
+        "A great feast is held",
+        "The king calls for Vashti",
+        "She refuses to come",
+        "The king consults his wise men"
       ],
-      "explain": "Nobody could yet see why Esther had come to this place."
+      "explain": "The story begins before Esther appears."
     },
     {
       "id": "pp-25-01-e4",
       "type": "multiple_choice",
-      "prompt": "What was Esther's Hebrew name?",
+      "prompt": "What was the name of the queen who refused?",
       "options": [
-        "Deborah",
+        "Zeresh",
+        "Vashti",
         "Hadassah",
-        "Hannah",
-        "Miriam"
+        "Esther"
       ],
       "answer": 1,
-      "explain": "Even her two names tell of a life between two worlds."
+      "explain": "This opened the way for Esther."
     },
     {
       "id": "pp-25-01-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Mordecai",
-          "right": "Walks near the court each day for news"
+          "left": "Ahasuerus",
+          "right": "King of Persia"
         },
         {
-          "left": "Hegai",
-          "right": "Looks after the young women"
+          "left": "Vashti",
+          "right": "The queen who refused"
         },
         {
-          "left": "The king",
-          "right": "Loves Esther more than the others"
+          "left": "Memucan",
+          "right": "Gave counsel"
         },
         {
-          "left": "The great banquet",
-          "right": "Given in Esther's honour"
+          "left": "Feast",
+          "right": "Where the command was given"
         }
       ],
-      "explain": "The book never mentions God's name, but his care is felt on every page."
+      "explain": "God's providence can work through hidden paths."
     }
   ],
-  "reflection": "Who cared for you when you needed someone?",
+  "reflection": "Can you see God at work even in events he is not named in?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "Two baskets of figs",
+  "passageLabel": "The Book of Jeremiah, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 24,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Jeremiah saw good figs and bad figs before the temple. The good figs were the exiles God would watch over and bring back, and the bad figs were the king and those who stayed in sin.",
+  "exercises": [
+    {
+      "id": "pp-21-16-e1",
+      "type": "multiple_choice",
+      "prompt": "What would God give the returned exiles?",
+      "options": [
+        "A new king from Babylon",
+        "A heart to know him",
+        "Piles of silver",
+        "A stronger army"
+      ],
+      "answer": 1,
+      "explain": "He wanted a change within."
+    },
+    {
+      "id": "pp-21-16-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Good figs",
+          "right": "Exiles God will bring back"
+        },
+        {
+          "left": "Bad figs",
+          "right": "Those too bad to eat"
+        },
+        {
+          "left": "Zedekiah",
+          "right": "King among the bad figs"
+        },
+        {
+          "left": "Build and plant",
+          "right": "What God promises the exiles"
+        }
+      ],
+      "explain": "God's view differs from appearances."
+    },
+    {
+      "id": "pp-21-16-e3",
+      "type": "true_false",
+      "statement": "God said he had turned his eyes away from the exiles for ever.",
+      "answer": false,
+      "explain": "God said he would set his eyes upon the exiles for good. The captives were not forgotten."
+    },
+    {
+      "id": "pp-21-16-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nebuchadrezzar carries captives away",
+        "Jeremiah sees two baskets of figs",
+        "God explains the good figs",
+        "God explains the bad figs"
+      ],
+      "explain": "Hope was found among the exiled."
+    },
+    {
+      "id": "pp-21-16-e5",
+      "type": "fill_gap",
+      "text": "I will give them an heart to ___ me, that I am the Lord.",
+      "options": [
+        "forget",
+        "know",
+        "fear only"
+      ],
+      "answer": 1,
+      "explain": "Knowing God is the deepest gift."
+    }
+  ],
+  "reflection": "Where might God be at work in something that looks like loss?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

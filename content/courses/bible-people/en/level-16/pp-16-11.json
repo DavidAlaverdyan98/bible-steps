@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "When the foreigner prays",
+  "passageLabel": "The First Book of the Kings, the eighth chapter",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 8,
+    "verses": "41-53"
+  },
+  "estMinutes": 4,
+  "summary": "Solomon asked God to hear a stranger who comes from a far country for his name's sake. He prayed also for his people in battle and in exile, that God would forgive them.",
+  "exercises": [
+    {
+      "id": "pp-16-11-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did Solomon ask God to hear the stranger?",
+      "options": [
+        "That all people of the earth may know thy name",
+        "That the stranger might stay away",
+        "That Israel might grow rich",
+        "That armies might be hired"
+      ],
+      "answer": 0,
+      "explain": "God's name was meant to be known everywhere."
+    },
+    {
+      "id": "pp-16-11-e2",
+      "type": "true_false",
+      "statement": "Solomon asked God to turn away every foreigner who came to pray.",
+      "answer": false,
+      "explain": "Solomon prayed for the foreigner who comes for God's name. The temple was not only for one people."
+    },
+    {
+      "id": "pp-16-11-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Stranger",
+          "right": "Prays toward the house"
+        },
+        {
+          "left": "Battle",
+          "right": "Where God is asked to maintain their cause"
+        },
+        {
+          "left": "Captivity",
+          "right": "They turn back with all their heart"
+        },
+        {
+          "left": "Forgive",
+          "right": "What God was asked to do for sinners"
+        }
+      ],
+      "explain": "Mercy is wider than one nation."
+    },
+    {
+      "id": "pp-16-11-e4",
+      "type": "fill_gap",
+      "text": "For they shall hear of thy great name, and of thy ___ hand, and of thy stretched out arm.",
+      "options": [
+        "hidden",
+        "strong",
+        "small"
+      ],
+      "answer": 1,
+      "explain": "Stories of God's power would reach far lands."
+    },
+    {
+      "id": "pp-16-11-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Solomon prays for the foreigner",
+        "He prays for the people in war",
+        "He speaks of sin and exile",
+        "He asks God to hear and forgive when they return"
+      ],
+      "explain": "There is no man that sinneth not."
+    }
+  ],
+  "reflection": "Who from far off could come to know God through your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

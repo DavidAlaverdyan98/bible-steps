@@ -6,86 +6,86 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "God goes looking himself",
-  "passageLabel": "The good shepherd in the book of Ezekiel",
+  "title": "Eating the scroll",
+  "passageLabel": "The Book of Ezekiel, the third chapter",
   "passageRef": {
     "book": "EZK",
-    "chapter": 34,
-    "verses": "11-16"
+    "chapter": 3,
+    "verses": "1-11"
   },
   "estMinutes": 4,
-  "summary": "The leaders of Israel were meant to be shepherds, but they cared only for themselves. The sheep are scattered over all the mountains. Then God says something wonderful: I myself will search for my sheep and take care of them.",
+  "summary": "God gave Ezekiel a scroll to eat, and in his mouth it was sweet as honey. He was to speak God's words to the house of Israel, which would not listen, but God made his face strong against them.",
   "exercises": [
     {
       "id": "pp-22-03-e1",
       "type": "multiple_choice",
-      "prompt": "Where will God let his sheep rest?",
+      "prompt": "Why would Israel not listen to Ezekiel?",
       "options": [
-        "In a dark cave",
-        "On a busy road",
-        "In the desert",
-        "On good pasture on the mountains of Israel"
+        "He spoke another language",
+        "He spoke too softly",
+        "They were far away",
+        "They would not listen to God"
       ],
       "answer": 3,
-      "explain": "He gives them food, safety and peace."
+      "explain": "The problem was the heart, not the words."
     },
     {
       "id": "pp-22-03-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The bad shepherds feed themselves",
-        "The flock is scattered",
-        "God says that he will search",
-        "The sheep lie down in peace"
+        "God shows him a roll",
+        "He eats it",
+        "God sends him to Israel",
+        "God strengthens his forehead"
       ],
-      "explain": "Jesus later said: I am the good shepherd."
+      "explain": "First take in the word, then speak it."
     },
     {
       "id": "pp-22-03-e3",
       "type": "true_false",
-      "statement": "God promises to bring the sheep back from many different countries.",
+      "statement": "The scroll was sweet as honey in Ezekiel's mouth.",
       "answer": true,
-      "explain": "No distance is too great for this shepherd."
+      "explain": "God's word can be sweet even when the task is hard."
     },
     {
       "id": "pp-22-03-e4",
       "type": "fill_gap",
-      "text": "I will search for the lost and bring ___ the strays.",
+      "text": "Then did I eat it; and it was in my mouth as ___ for sweetness.",
       "options": [
-        "back",
-        "down",
-        "in"
+        "honey",
+        "milk",
+        "wine"
       ],
       "answer": 0,
-      "explain": "God does not wait until the lost find the way alone."
+      "explain": "The word became part of him."
     },
     {
       "id": "pp-22-03-e5",
       "type": "match_pairs",
-      "prompt": "Match the sheep with God's care.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The lost one",
-          "right": "He looks for it"
+          "left": "Scroll",
+          "right": "Filled with the word"
         },
         {
-          "left": "The stray",
-          "right": "He brings it back"
+          "left": "Forehead",
+          "right": "Made strong"
         },
         {
-          "left": "The hurt one",
-          "right": "He puts on a bandage"
+          "left": "Flint",
+          "right": "Less hard than what God gave him"
         },
         {
-          "left": "The weak one",
-          "right": "He makes it strong"
+          "left": "Fear",
+          "right": "Fear them not"
         }
       ],
-      "explain": "Each sheep receives exactly what it needs."
+      "explain": "God prepares those he sends."
     }
   ],
-  "reflection": "Which of these sheep is most like you today?",
+  "reflection": "What part of God's word do you need to take in before you share it?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

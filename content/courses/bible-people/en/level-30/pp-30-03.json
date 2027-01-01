@@ -6,34 +6,34 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Get up and go",
-  "passageLabel": "Joseph saves the child in the Gospel of Matthew",
+  "title": "He did as told",
+  "passageLabel": "The Gospel of Matthew, the first chapter",
   "passageRef": {
     "book": "MAT",
-    "chapter": 2,
-    "verses": "13-18"
+    "chapter": 1,
+    "verses": "22-25"
   },
   "estMinutes": 4,
-  "summary": "The wise men have left, and Joseph is asleep. An angel tells him to take the child and his mother and flee, because Herod wants to kill him. Joseph gets up while it is still night and sets out for a land that he does not know.",
+  "summary": "Matthew says this fulfilled the prophet's word that a virgin would bear a son called Emmanuel, God with us. Joseph woke, did as the angel had said, and named the child Jesus.",
   "exercises": [
     {
       "id": "pp-30-03-e1",
       "type": "fill_gap",
-      "text": "Get up, take the child and his mother, and ___ to Egypt.",
+      "text": "Then Joseph being raised from sleep did as the angel of the Lord had ___ him.",
       "options": [
-        "sail",
-        "write",
-        "flee"
+        "forbidden",
+        "warned against",
+        "bidden"
       ],
       "answer": 2,
-      "explain": "Joseph received a command and no explanation of what would come next."
+      "explain": "Obedience followed the dream."
     },
     {
       "id": "pp-30-03-e2",
       "type": "true_false",
-      "statement": "The angel told Joseph the exact day on which he could return.",
-      "answer": false,
-      "explain": "He only said: stay there until I tell you."
+      "statement": "Joseph obeyed the angel's message.",
+      "answer": true,
+      "explain": "He acted as soon as he woke."
     },
     {
       "id": "pp-30-03-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Joseph",
-          "right": "Acts without delay"
+          "left": "Prophet",
+          "right": "Spoke of the virgin"
         },
         {
-          "left": "Herod",
-          "right": "Fears a small child"
+          "left": "Emmanuel",
+          "right": "God with us"
         },
         {
-          "left": "Ramah",
-          "right": "Where weeping is heard"
+          "left": "Sleep",
+          "right": "He rose from it"
         },
         {
-          "left": "The night road",
-          "right": "Hides the family"
+          "left": "Jesus",
+          "right": "The name Joseph gave"
         }
       ],
-      "explain": "God protected his Son through the quick feet of Joseph."
+      "explain": "Naming the child showed Joseph accepted him."
     },
     {
       "id": "pp-30-03-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Joseph is warned in a dream",
-        "He wakes his family",
-        "They travel to Egypt",
-        "They wait for God's next word"
+        "The prophet's word is recalled",
+        "Joseph wakes",
+        "He takes Mary as his wife",
+        "He calls the child Jesus"
       ],
-      "explain": "Joseph did not know how long it would last, but he did the next right thing."
+      "explain": "Quiet obedience was his answer."
     },
     {
       "id": "pp-30-03-e5",
       "type": "multiple_choice",
-      "prompt": "Why did Herod become so angry?",
+      "prompt": "What does Emmanuel mean?",
       "options": [
-        "The wise men had not come back to him",
-        "The gold had been stolen",
-        "The star had gone out",
-        "His soldiers were asleep"
+        "God with us",
+        "A gift of God",
+        "Prince of peace",
+        "The Lord reigns"
       ],
       "answer": 0,
-      "explain": "He had wanted to use them to find the child."
+      "explain": "The prophet had spoken it long before."
     }
   ],
-  "reflection": "What is the next right thing that you can do, even without knowing the whole plan?",
+  "reflection": "What have you heard from God that you need to act on?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

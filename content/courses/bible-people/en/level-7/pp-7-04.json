@@ -6,52 +6,52 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Not me, Lord",
-  "passageLabel": "Moses makes excuses in Exodus",
+  "title": "A shepherd in Midian",
+  "passageLabel": "The Book of Exodus, the second chapter",
   "passageRef": {
     "book": "EXO",
-    "chapter": 4,
-    "verses": "1-17"
+    "chapter": 2,
+    "verses": "16-25"
   },
   "estMinutes": 4,
-  "summary": "Moses is afraid that nobody will believe him, and he says that he cannot speak well. God turns the staff into a snake and back again, and he reminds Moses who gave people their mouths. When Moses still begs him to send another, God gives him his brother Aaron as a helper.",
+  "summary": "Moses defended seven sisters at a well and was welcomed by their father, who gave him Zipporah as his wife. Meanwhile Israel groaned in bondage, and God heard and remembered his covenant.",
   "exercises": [
     {
       "id": "pp-7-04-e1",
       "type": "multiple_choice",
-      "prompt": "What did God say about Moses' weakness in speaking?",
+      "prompt": "Why did Moses name his son Gershom?",
       "options": [
-        "That it would soon make him famous",
-        "That it did not exist",
-        "That he himself would help him and teach him what to say",
-        "That he must practise more"
+        "Because the shepherds had fled away",
+        "Because he was born beside a well",
+        "Because he was a stranger in a strange land",
+        "Because he had found a great treasure"
       ],
       "answer": 2,
-      "explain": "God did not take away the weakness but promised to be with him in it."
+      "explain": "The name reflects how far from home Moses felt."
     },
     {
       "id": "pp-7-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Moses says they will not believe him",
-        "God gives him signs",
-        "Moses speaks of his slow tongue",
-        "God promises him Aaron's help"
+        "Shepherds drive the sisters away",
+        "Moses helps them and waters their flock",
+        "He marries Zipporah",
+        "God hears the cry of his people"
       ],
-      "explain": "God was angry at Moses' refusal, and still he did not let him go alone."
+      "explain": "The story returns from Midian to the sorrow in Egypt."
     },
     {
       "id": "pp-7-04-e3",
       "type": "fill_gap",
-      "text": "Who made man's ___? asked the Lord.",
+      "text": "God looked upon the children of Israel, and God had ___ unto them.",
       "options": [
-        "staff",
-        "road",
-        "mouth"
+        "anger",
+        "silence",
+        "respect"
       ],
       "answer": 2,
-      "explain": "The one who sends also knows whom he is sending."
+      "explain": "God saw their trouble and took it to heart."
     },
     {
       "id": "pp-7-04-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The staff",
-          "right": "Becomes a snake"
+          "left": "Seven sisters",
+          "right": "Came to draw water"
         },
         {
-          "left": "The hand",
-          "right": "Turns white and is healed"
+          "left": "Reuel",
+          "right": "Their father, the priest of Midian"
         },
         {
-          "left": "The river water",
-          "right": "Would turn to blood"
+          "left": "Zipporah",
+          "right": "Became the wife of Moses"
         },
         {
-          "left": "Aaron",
-          "right": "Will speak for Moses"
+          "left": "Gershom",
+          "right": "The son born in exile"
         }
       ],
-      "explain": "God answered each fear with help that Moses could see."
+      "explain": "God gave Moses a family while he waited."
     },
     {
       "id": "pp-7-04-e5",
       "type": "true_false",
-      "statement": "Moses picked up the snake without having felt any fear.",
-      "answer": false,
-      "explain": "First he ran away from it, and then he took it by the tail as God told him."
+      "statement": "God heard the groaning of the Israelites and remembered his covenant.",
+      "answer": true,
+      "explain": "Even while Moses was far away, God had not forgotten his people."
     }
   ],
-  "reflection": "What excuse do you often use when you are asked to do something good?",
+  "reflection": "How has God used a quiet season in your life to prepare you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

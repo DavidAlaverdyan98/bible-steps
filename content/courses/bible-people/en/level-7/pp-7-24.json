@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Through the sea",
+  "passageLabel": "The Book of Exodus, the fourteenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 14,
+    "verses": "15-31"
+  },
+  "estMinutes": 4,
+  "summary": "God told Moses to tell the people to go forward and to stretch out his hand over the sea. A strong east wind made dry ground, Israel walked through, and the returning waters covered the chariots.",
+  "exercises": [
+    {
+      "id": "pp-7-24-e1",
+      "type": "true_false",
+      "statement": "The waters were like a wall on the right hand and on the left.",
+      "answer": true,
+      "explain": "Israel walked through the sea on dry ground."
+    },
+    {
+      "id": "pp-7-24-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses' hand",
+          "right": "Stretched over the sea"
+        },
+        {
+          "left": "East wind",
+          "right": "Made the sea dry land"
+        },
+        {
+          "left": "The angel of God",
+          "right": "Went behind the camp"
+        },
+        {
+          "left": "The Egyptians",
+          "right": "Their chariot wheels came off"
+        }
+      ],
+      "explain": "The same sea saved Israel and overthrew Egypt."
+    },
+    {
+      "id": "pp-7-24-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells the people to go forward",
+        "The sea is divided",
+        "Israel walks across on dry ground",
+        "The waters return upon the Egyptians"
+      ],
+      "explain": "Not one of the pursuers remained."
+    },
+    {
+      "id": "pp-7-24-e4",
+      "type": "multiple_choice",
+      "prompt": "What did God say when Moses cried to him?",
+      "options": [
+        "Wait here until the morning",
+        "Build a boat for everyone",
+        "Turn back and return to Egypt",
+        "Speak to the people that they go forward"
+      ],
+      "answer": 3,
+      "explain": "There was a time to pray and a time to move."
+    },
+    {
+      "id": "pp-7-24-e5",
+      "type": "fill_gap",
+      "text": "The people feared the Lord, and believed the Lord, and his ___ Moses.",
+      "options": [
+        "servant",
+        "son",
+        "king"
+      ],
+      "answer": 0,
+      "explain": "The deliverance strengthened their trust."
+    }
+  ],
+  "reflection": "What step of faith is God asking you to take now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,59 +6,59 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "Between the army and the sea",
-  "passageLabel": "Moses leads the people through the sea in Exodus",
+  "title": "Back with Aaron",
+  "passageLabel": "The Book of Exodus, the fourth chapter",
   "passageRef": {
     "book": "EXO",
-    "chapter": 14,
-    "verses": "10-31"
+    "chapter": 4,
+    "verses": "18-31"
   },
   "estMinutes": 4,
-  "summary": "Pharaoh's chariots are behind them, the sea is in front of them, and the people cry out in panic. Moses tells them to stand still and see how the Lord will save them. He stretches out his hand, and a road opens where there was none.",
+  "summary": "Moses took leave of Jethro and set out for Egypt with the rod of God in his hand. Aaron met him at the mountain, and when they spoke to the elders, the people believed and worshipped.",
   "exercises": [
     {
       "id": "pp-7-08-e1",
       "type": "true_false",
-      "statement": "The people blamed Pharaoh, not Moses, when they saw the army.",
-      "answer": false,
-      "explain": "They asked Moses whether there had been no graves in Egypt."
+      "statement": "The people believed when they heard that the Lord had seen their affliction.",
+      "answer": true,
+      "explain": "They bowed their heads and worshipped."
     },
     {
       "id": "pp-7-08-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Pharaoh's army comes near",
-        "Moses calms the people",
-        "They cross in the night",
-        "They see their rescue and trust God"
+        "Moses asks Jethro to let him go",
+        "He sets out for Egypt with the rod",
+        "Aaron meets him and kisses him",
+        "The people hear and believe"
       ],
-      "explain": "That day they put their trust in the Lord and in his servant Moses."
+      "explain": "A long exile ended with a hopeful return."
     },
     {
       "id": "pp-7-08-e3",
       "type": "multiple_choice",
-      "prompt": "What moved behind the people to protect them at night?",
+      "prompt": "Where did Aaron meet Moses?",
       "options": [
-        "The pillar of cloud",
-        "A flock of birds",
-        "A wall of fire from Egypt",
-        "A line of soldiers"
+        "At the mountain of God",
+        "On the bank of the Nile",
+        "At the gate of Pharaoh's palace",
+        "Beside the well in Midian"
       ],
       "answer": 0,
-      "explain": "It gave light to Israel and darkness to the Egyptians."
+      "explain": "He went to meet his brother there and kissed him."
     },
     {
       "id": "pp-7-08-e4",
       "type": "fill_gap",
-      "text": "The Lord will ___ for you, and you need only be still.",
+      "text": "They bowed their heads and ___.",
       "options": [
-        "sing",
-        "hide",
-        "fight"
+        "slept",
+        "quarrelled",
+        "worshipped"
       ],
       "answer": 2,
-      "explain": "At that moment courage meant trusting, not running."
+      "explain": "Good news turned a weary people toward God."
     },
     {
       "id": "pp-7-08-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The chariots",
-          "right": "Get stuck in the sea"
+          "left": "Jethro",
+          "right": "Said, go in peace"
         },
         {
-          "left": "The cloud",
-          "right": "Stands between the two camps"
+          "left": "The rod of God",
+          "right": "Moses took it in his hand"
         },
         {
-          "left": "The raised hand",
-          "right": "Moses' part"
+          "left": "Aaron",
+          "right": "Spoke the words to the people"
         },
         {
-          "left": "The morning",
-          "right": "The people see that they are safe"
+          "left": "The elders",
+          "right": "Were gathered together"
         }
       ],
-      "explain": "The people were saved not by their own strength."
+      "explain": "Moses did not go alone, for God gave him a brother and a people."
     }
   ],
-  "reflection": "In what situation do you need to stop running and be still?",
+  "reflection": "Who walks beside you in the work God has given you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

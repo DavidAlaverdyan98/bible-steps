@@ -6,86 +6,86 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "The statue and the small stone",
-  "passageLabel": "Daniel explains the dream in the book of Daniel",
+  "title": "A forgotten dream",
+  "passageLabel": "The Book of Daniel, the second chapter",
   "passageRef": {
     "book": "DAN",
     "chapter": 2,
-    "verses": "31-49"
+    "verses": "1-16"
   },
   "estMinutes": 4,
-  "summary": "The king saw a huge statue with a golden head, a silver chest, a bronze belly and legs of iron. A stone that no human hand had cut hit the feet, and the whole statue turned to dust. Daniel explains that kingdoms come and go, but God will set up one that never ends.",
+  "summary": "The king dreamed a dream and demanded that the wise men tell him both the dream and its meaning. They could not, and the king ordered them destroyed, so Daniel asked for time.",
   "exercises": [
     {
       "id": "pp-23-03-e1",
       "type": "multiple_choice",
-      "prompt": "Who is the golden head, as Daniel explains?",
+      "prompt": "What did Daniel ask the king to give him?",
       "options": [
-        "The king of Egypt",
-        "Nebuchadnezzar",
-        "The high priest",
-        "Daniel"
+        "An army",
+        "Time",
+        "A horse",
+        "Gold"
       ],
       "answer": 1,
-      "explain": "Daniel told the king that his power was a gift from heaven."
+      "explain": "He wanted to seek God before answering."
     },
     {
       "id": "pp-23-03-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The king hears his own dream",
-        "Daniel explains the metals",
-        "The king bows down",
-        "Daniel receives a high office"
+        "The king has a dream",
+        "The wise men cannot tell it",
+        "A decree of death goes out",
+        "Daniel asks for time"
       ],
-      "explain": "What looks great can fall, and what looks small may fill the earth."
+      "explain": "Faith does not panic before a crisis."
     },
     {
       "id": "pp-23-03-e3",
       "type": "fill_gap",
-      "text": "The stone was cut out without human ___.",
+      "text": "The king answered and said, The thing is ___ from me.",
       "options": [
-        "hands",
-        "eyes",
-        "words"
+        "gone",
+        "written",
+        "hidden"
       ],
       "answer": 0,
-      "explain": "God's kingdom is not built by human strength."
+      "explain": "He insisted they tell him everything."
     },
     {
       "id": "pp-23-03-e4",
       "type": "true_false",
-      "statement": "Daniel kept all the honour for himself and forgot his friends.",
-      "answer": false,
-      "explain": "He asked the king to give them positions too."
+      "statement": "The king wanted the dream as well as its meaning.",
+      "answer": true,
+      "explain": "The wise men said no man could do it."
     },
     {
       "id": "pp-23-03-e5",
       "type": "match_pairs",
-      "prompt": "Match the part of the statue with its material.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The head",
-          "right": "Gold"
+          "left": "Nebuchadnezzar",
+          "right": "Dreamed and was troubled"
         },
         {
-          "left": "The chest and arms",
-          "right": "Silver"
+          "left": "Chaldeans",
+          "right": "Could not tell the dream"
         },
         {
-          "left": "The belly",
-          "right": "Bronze"
+          "left": "Arioch",
+          "right": "Was to destroy the wise men"
         },
         {
-          "left": "The legs",
-          "right": "Iron"
+          "left": "Daniel",
+          "right": "Asked for time"
         }
       ],
-      "explain": "All of it looked strong, but it stood on weak feet."
+      "explain": "An impossible demand became a place for God."
     }
   ],
-  "reflection": "What in your life is built on something that will last?",
+  "reflection": "What impossible situation do you need to take to God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

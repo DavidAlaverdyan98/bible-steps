@@ -27,6 +27,14 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
     /** Answers wait until `release()` is called. */
     hold: false,
     decide: (_r: ResultPayload): Status => 'accepted',
+    /** The flags of a result `decide` rejects (default: `locked`). */
+    rejectFlags: (_r: ResultPayload): string[] => ['locked'],
+    /** D101: results this server can't read. */
+    unreadable: (_r: ResultPayload): boolean => false,
+    /** D101: a server older than D101 refuses the whole upload (400) for one it can't read. */
+    oldServer: false,
+    /** When set, a lesson is `locked` (rejected) until the one before it in this list is done. */
+    lessonOrder: null as string[] | null,
     /** Overrides the replayed streak (e.g. "the server corrects the streak"). */
     streak: null as ServerState['streak'] | null,
     refreshes: 0,
@@ -80,14 +88,23 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
     };
   }
 
+  function lockedNow(r: ResultPayload): boolean {
+    const order = control.lessonOrder;
+    if (!order || !r.lessonId) return false;
+    const at = order.indexOf(r.lessonId);
+    const before = order[at - 1];
+    return at > 0 && before !== undefined && !(completed.get(r.courseId)?.has(before) ?? false);
+  }
+
   function judge(r: ResultPayload): Verdict {
     const seen = verdicts.get(r.clientResultId);
     if (seen) return seen;
-    const status = control.decide(r);
+    const locked = lockedNow(r);
+    const status = locked ? 'rejected' : control.decide(r);
     const v: Verdict = {
       clientResultId: r.clientResultId,
       status,
-      flags: status === 'rejected' ? ['locked'] : [],
+      flags: locked ? ['locked'] : status === 'rejected' ? control.rejectFlags(r) : [],
       localDate: r.localDate,
       minutes: status === 'accepted' ? r.estMinutes : 0,
     };
@@ -113,8 +130,37 @@ export function fakeSyncServer(today: LocalDate = localDate('2027-01-11')) {
       if (control.hold) await new Promise<void>((resolve) => waiting.push(resolve));
       const failure = control.failures.shift();
       if (failure) return err(failure);
-      const verdictsOut = request.results.map(judge);
-      const reply = { verdicts: verdictsOut, review: review(request.reviewCursor), state: state() };
+      const bad = request.results.filter((r) => control.unreadable(r));
+      if (bad.length > 0 && control.oldServer) {
+        return err({ kind: 'server', status: 400, code: 'invalid_request' });
+      }
+      // D101, like read_results.ts: later lessons of a bad one's course wait (not the redo).
+      const deferred = request.results.filter(
+        (r) =>
+          !bad.includes(r) &&
+          r.kind === 'lesson' &&
+          bad.some(
+            (b) =>
+              b.kind === 'lesson' &&
+              b.courseId === r.courseId &&
+              b.lessonId !== r.lessonId &&
+              r.finishedAt > b.finishedAt,
+          ),
+      );
+      const verdictsOut = request.results
+        .filter((r) => !bad.includes(r) && !deferred.includes(r))
+        .map(judge);
+      const reply = {
+        verdicts: verdictsOut,
+        ...(control.oldServer
+          ? {}
+          : {
+              unreadable: bad.map((r) => r.clientResultId),
+              deferred: deferred.map((r) => r.clientResultId),
+            }),
+        review: review(request.reviewCursor),
+        state: state(),
+      };
       if (control.loseNextReply) {
         control.loseNextReply = false;
         return err({ kind: 'offline' });

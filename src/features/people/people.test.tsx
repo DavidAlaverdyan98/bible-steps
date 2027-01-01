@@ -23,8 +23,10 @@ import { CoursesScreen } from '../courses/CoursesScreen';
 import { useLessonEntry } from '../lesson/useLessonEntry';
 import { completionFor } from '../milestones/completion';
 import { PersonComplete } from '../milestones/PersonComplete';
+import { PeopleFolderCard } from './PeopleFolderCard';
 import { PeopleScreen } from './PeopleScreen';
 import { PersonScreen } from './PersonScreen';
+import { personIconColors } from '@/ui/tokens';
 
 /* People of the Bible (D98) with the sample people of src/content/testing/samplePeople.ts until
    the real files arrive: Adam and Eve and Noah on the phone, Abraham in a pack. */
@@ -68,7 +70,7 @@ const abrahamPack: ManifestEntry = {
   path: 'packs/bible-people-3.json',
   lessons: 1,
   bytes: 1000,
-  title: { en: 'Abraham and Sarah', hy: 'Աբրահամ և Սառա' },
+  title: { en: 'Abraham and Sarah', hy: 'Աբրահամ և Սառա', ru: 'Авраам и Сарра' },
 };
 
 const done = (...lessonIds: string[]) =>
@@ -83,7 +85,7 @@ const done = (...lessonIds: string[]) =>
     ),
   });
 
-const lang = () => (i18n.language === 'hy' ? 'hy' : 'en');
+const lang = () => (i18n.language === 'hy' ? 'hy' : i18n.language === 'ru' ? 'ru' : 'en');
 const title = (level: number, position: number) => sampleTitle(level, position, lang());
 
 type Node = { type: string; props: Record<string, unknown>; children: (Node | string)[] | null };
@@ -162,8 +164,8 @@ describe('People of the Bible screens (D98)', () => {
     expect(getCourse('bible-people')?.code).toBe('pp');
   });
 
-  it.each(['en', 'hy'] as const)(
-    'D98: the Courses tab shows the folder, not a course card (%s)',
+  it.each(['en', 'hy', 'ru'] as const)(
+    'D98, D99: the Courses tab shows the folder, not a course card (%s)',
     async (l) => {
       await i18n.changeLanguage(l);
       const onOpenPeople = jest.fn();
@@ -183,8 +185,9 @@ describe('People of the Bible screens (D98)', () => {
   it.each([
     ['en', 'Bible Heroes', '2 heroes', 'Open Bible Heroes'],
     ['hy', 'Աստվածաշնչի հերոսներ', '2 հերոս', 'Բացել Աստվածաշնչի հերոսների ցանկը'],
+    ['ru', 'Герои Библии', '2 героя', 'Открыть «Герои Библии»'],
   ] as const)(
-    "D98: the folder is called Bible Heroes from the app's strings, not course.json (%s)",
+    "D98, D99: the folder is called Bible Heroes from the app's strings, not course.json (%s)",
     async (l, title, count, open) => {
       await i18n.changeLanguage(l);
       expect(getCourse('bible-people')?.title[l]).not.toBe(title);
@@ -197,10 +200,13 @@ describe('People of the Bible screens (D98)', () => {
     },
   );
 
-  it('D98: one hero is "1 hero" in English', () => {
+  it('D98, D99: hero count plurals work in hy, en and ru', () => {
     expect(i18n.t('people.count', { count: 1, lng: 'en' })).toBe('1 hero');
     expect(i18n.t('people.count', { count: 36, lng: 'en' })).toBe('36 heroes');
     expect(i18n.t('people.count', { count: 36, lng: 'hy' })).toBe('36 հերոս');
+    expect(i18n.t('people.count', { count: 1, lng: 'ru' })).toBe('1 герой');
+    expect(i18n.t('people.count', { count: 2, lng: 'ru' })).toBe('2 героя');
+    expect(i18n.t('people.count', { count: 36, lng: 'ru' })).toBe('36 героев');
   });
 
   it('D98: the folder sits between "My courses" and "Add a course"', async () => {
@@ -239,14 +245,14 @@ describe('People of the Bible screens (D98)', () => {
     expect((await renderHook(() => usePeople())).result.current).toEqual([]);
   });
 
-  it.each(['en', 'hy'] as const)(
-    'D98: the list shows each person with logo, name and progress (%s)',
+  it.each(['en', 'hy', 'ru'] as const)(
+    'D98, D99: the list shows each person with logo, name and progress (%s)',
     async (l) => {
       await i18n.changeLanguage(l);
       done('pp-1-01');
       const onOpenPerson = jest.fn();
       await render(<PeoplePage onOpenPerson={onOpenPerson} />);
-      const name = l === 'hy' ? 'Ադամ և Եվա' : 'Adam and Eve';
+      const name = l === 'hy' ? 'Ադամ և Եվա' : l === 'ru' ? 'Адам и Ева' : 'Adam and Eve';
       expect(screen.getByText(name)).toBeOnTheScreen();
       expect(screen.getByText(i18n.t('people.progress', { count: 1, total: 2 }))).toBeOnTheScreen();
       expect(screen.getByTestId('person-icon-leaf', { includeHiddenElements: true })).toBeTruthy();
@@ -301,8 +307,8 @@ describe('People of the Bible screens (D98)', () => {
     expect(lessonButton('lessonOpen', title(2, 2), true)).toBeEnabled();
   });
 
-  it.each(['en', 'hy'] as const)(
-    'R14, D25: "Read in the Bible" names the passage in words and opens the reader (%s)',
+  it.each(['en', 'hy', 'ru'] as const)(
+    'R14, D25, D99: "Read in the Bible" names the passage in words and opens the reader (%s)',
     async (l) => {
       await i18n.changeLanguage(l);
       await render(<PersonPage id="adam-and-eve" />);
@@ -373,8 +379,8 @@ describe('People of the Bible screens (D98)', () => {
     expect(completionFor({ id: 'pp-2-01', course: 'bible-people', lang: 'en' })).toBeNull();
   });
 
-  it.each(['en', 'hy'] as const)(
-    'D98: the finished screen shows the name, "You finished this story.", the logo, the lessons and people to read next (%s)',
+  it.each(['en', 'hy', 'ru'] as const)(
+    'D98, D99: the finished screen shows the name, "You finished this story.", the logo, the lessons and people to read next (%s)',
     async (l) => {
       await i18n.changeLanguage(l);
       done('pp-1-01', 'pp-1-02');
@@ -388,17 +394,21 @@ describe('People of the Bible screens (D98)', () => {
           onContinue={jest.fn()}
         />,
       );
-      const name = l === 'hy' ? 'Ադամ և Եվա' : 'Adam and Eve';
+      const name = l === 'hy' ? 'Ադամ և Եվա' : l === 'ru' ? 'Адам и Ева' : 'Adam and Eve';
       expect(screen.getByRole('header', { name })).toBeOnTheScreen();
       expect(screen.getByText(i18n.t('people.completeStory'))).toBeOnTheScreen();
       expect(i18n.t('people.completeStory')).toBe(
-        l === 'hy' ? 'Դուք ավարտեցիք այս պատմությունը։' : 'You finished this story.',
+        l === 'hy'
+          ? 'Դուք ավարտեցիք այս պատմությունը։'
+          : l === 'ru'
+            ? 'Вы прошли эту историю.'
+            : 'You finished this story.',
       );
       expect(screen.getByText(i18n.t('people.completeCount', { count: 2 }))).toBeOnTheScreen();
       expect(screen.queryByText(i18n.t('milestone.levelTitle', { number: 1 }))).toBeNull();
-      const noah = l === 'hy' ? 'Նոյ' : 'Noah';
+      const noah = l === 'hy' ? 'Նոյ' : l === 'ru' ? 'Ной' : 'Noah';
       // Moses is related too, but has no lessons yet: never suggested.
-      expect(screen.getAllByRole('button', { name: /^(Open|Բացել)/ })).toHaveLength(1);
+      expect(screen.getAllByRole('button', { name: /^(Open|Բացել|Открыть)/ })).toHaveLength(1);
       fireEvent.press(
         screen.getByRole('button', { name: i18n.t('people.completeNextLabel', { name: noah }) }),
       );
@@ -445,7 +455,7 @@ describe('People of the Bible screens (D98)', () => {
     expect(useSettings.getState().activeCourses).toEqual([]);
   });
 
-  it.each(['en', 'hy'] as const)(
+  it.each(['en', 'hy', 'ru'] as const)(
     'Accessibility: on a small phone at 200% text nothing is cut off (%s)',
     async (l) => {
       jest
@@ -458,4 +468,93 @@ describe('People of the Bible screens (D98)', () => {
       for (const { numberOfLines } of texts()) expect(numberOfLines).toBeUndefined();
     },
   );
+
+  it.each(['light', 'dark'] as const)(
+    'D98, D107: Bible Heroes card uses day and night theme colours and renders 4 mini logos (%s)',
+    async (scheme) => {
+      jest.spyOn(RN, 'useColorScheme').mockReturnValue(scheme);
+      const onOpen = jest.fn();
+      await render(
+        <PeopleFolderCard count={36} icons={['crown', 'ark', 'tablets', 'lily']} onOpen={onOpen} />,
+      );
+      expect(screen.getByRole('header', { name: 'Bible Heroes' })).toBeOnTheScreen();
+      expect(screen.getByText('36 heroes')).toBeOnTheScreen();
+      const hidden = { includeHiddenElements: true };
+      for (const icon of ['crown', 'ark', 'tablets', 'lily']) {
+        expect(screen.getByTestId(`person-icon-${icon}`, hidden)).toBeTruthy();
+      }
+      expect(personIconColors[scheme].accent).toBeTruthy();
+      fireEvent.press(screen.getByTestId('people-folder-card'));
+      expect(onOpen).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it('D98: a person with 75 lessons uses a virtualized FlatList and keeps header and related links', async () => {
+    const sample = getLesson('pp-1-01', 'en', 'development');
+    if (!sample.ok) throw new Error('pp-1-01');
+    const manyLessons = Array.from({ length: 75 }, (_, i) => {
+      const n = String(i + 1).padStart(2, '0');
+      const lessonId = `pp-15-${n}`;
+      return {
+        lessonId,
+        state: i === 0 ? ('open' as const) : ('locked' as const),
+        entry: {
+          ...sample.value,
+          lesson: {
+            ...sample.value.lesson,
+            id: lessonId,
+            level: 15,
+            position: i + 1,
+            title: `Lesson item ${i + 1}`,
+          },
+        },
+      };
+    });
+    const davidView = {
+      person: {
+        id: 'david',
+        order: 15,
+        name: { en: 'David', hy: 'Դավիթ', ru: 'Давид' },
+        subtitle: { en: 'Shepherd and king', hy: 'Հովիվ և թագավոր', ru: 'Пастух и царь' },
+        icon: 'crown',
+        lessons: manyLessons.map((l) => l.lessonId),
+        related: ['adam-and-eve'],
+      },
+      lessons: manyLessons,
+      done: 0,
+      finished: false,
+      onPhone: true,
+    };
+    const onOpenLesson = jest.fn();
+    const relatedView = {
+      person: {
+        id: 'adam-and-eve',
+        order: 1,
+        name: { en: 'Adam and Eve', hy: 'Ադամ և Եվա', ru: 'Адам и Ева' },
+        subtitle: { en: 'The first people', hy: 'Առաջին մարդիկ', ru: 'Первые люди' },
+        icon: 'leaf',
+        lessons: ['pp-1-01'],
+        related: [],
+      },
+      lessons: [],
+      done: 0,
+      finished: false,
+      onPhone: true,
+    };
+    await render(
+      <PersonScreen
+        view={davidView}
+        people={[davidView, relatedView]}
+        onOpenLesson={onOpenLesson}
+        onOpenPerson={jest.fn()}
+        onBack={jest.fn()}
+      />,
+    );
+    const list = screen.getByTestId('person-lessons-list');
+    expect(list.props.data).toHaveLength(75);
+    expect(screen.getByText('0 of 75')).toBeOnTheScreen();
+    fireEvent.press(lessonButton('lessonOpen', 'Lesson item 1', true));
+    expect(onOpenLesson).toHaveBeenCalledWith('pp-15-01');
+    expect(screen.getByRole('link', { name: 'Open Adam and Eve' })).toBeOnTheScreen();
+  });
 });

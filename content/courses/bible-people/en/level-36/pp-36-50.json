@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-50",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 50,
+  "version": 1,
+  "status": "draft",
+  "title": "Hardships",
+  "passageLabel": "Paul's second letter to the Corinthians, the eleventh chapter",
+  "passageRef": {
+    "book": "2CO",
+    "chapter": 11,
+    "verses": "23-30"
+  },
+  "estMinutes": 4,
+  "summary": "Answering those who boasted, Paul listed his labours, beatings, prisons, shipwrecks and dangers, and the daily care of all the churches. If he had to glory, he would glory in his weakness.",
+  "exercises": [
+    {
+      "id": "pp-36-50-e1",
+      "type": "multiple_choice",
+      "prompt": "What would Paul glory in, if he must glory?",
+      "options": [
+        "His family name",
+        "His infirmities",
+        "His riches",
+        "His learning"
+      ],
+      "answer": 1,
+      "explain": "He turned boasting upside down."
+    },
+    {
+      "id": "pp-36-50-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul says he has laboured more",
+        "He recalls beatings and shipwrecks",
+        "He lists many dangers",
+        "He says he will glory in weakness"
+      ],
+      "explain": "The list ends not in pride but in humility."
+    },
+    {
+      "id": "pp-36-50-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Five times",
+          "right": "He received forty stripes save one"
+        },
+        {
+          "left": "Night and a day",
+          "right": "He spent in the deep"
+        },
+        {
+          "left": "Churches",
+          "right": "His daily care"
+        },
+        {
+          "left": "Weak",
+          "right": "He felt their weakness"
+        }
+      ],
+      "explain": "Love for others was part of his burden."
+    },
+    {
+      "id": "pp-36-50-e4",
+      "type": "fill_gap",
+      "text": "Thrice was I beaten with rods, once was I ___, thrice I suffered shipwreck.",
+      "options": [
+        "crowned",
+        "stoned",
+        "praised"
+      ],
+      "answer": 1,
+      "explain": "His service cost him much."
+    },
+    {
+      "id": "pp-36-50-e5",
+      "type": "true_false",
+      "statement": "Paul gave no thought to the churches once he had left them.",
+      "answer": false,
+      "explain": "Paul carried a daily concern for the churches. It came on him every day."
+    }
+  ],
+  "reflection": "What burden do you carry for others, and can you share it with God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-10",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 10,
+  "version": 1,
+  "status": "draft",
+  "title": "Tired but still pursuing",
+  "passageLabel": "The Book of Judges, the eighth chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 8,
+    "verses": "4-12"
+  },
+  "estMinutes": 4,
+  "summary": "Gideon and his three hundred crossed the Jordan, faint yet still pursuing. Some towns refused them bread, but they pressed on and captured the two kings of Midian.",
+  "exercises": [
+    {
+      "id": "pp-9-10-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Gideon ask the men of Succoth for?",
+      "options": [
+        "A place to sleep",
+        "Horses for the chase",
+        "Money for the army",
+        "Bread for his tired men"
+      ],
+      "answer": 3,
+      "explain": "The people refused and doubted him."
+    },
+    {
+      "id": "pp-9-10-e2",
+      "type": "true_false",
+      "statement": "Gideon and his men were faint but still pursuing.",
+      "answer": true,
+      "explain": "They did not stop when they grew weary."
+    },
+    {
+      "id": "pp-9-10-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gideon crosses the Jordan",
+        "He asks Succoth for bread and is refused",
+        "He goes on to Penuel",
+        "He captures the two kings of Midian"
+      ],
+      "explain": "Finishing well often demands endurance."
+    },
+    {
+      "id": "pp-9-10-e4",
+      "type": "fill_gap",
+      "text": "He came to Jordan, faint, yet ___ them.",
+      "options": [
+        "fearing",
+        "forgetting",
+        "pursuing"
+      ],
+      "answer": 2,
+      "explain": "Perseverance carried the work through."
+    },
+    {
+      "id": "pp-9-10-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Three hundred",
+          "right": "Gideon's weary band"
+        },
+        {
+          "left": "Succoth",
+          "right": "Refused to give bread"
+        },
+        {
+          "left": "Penuel",
+          "right": "Also refused to help"
+        },
+        {
+          "left": "Zebah and Zalmunna",
+          "right": "Kings of Midian who were captured"
+        }
+      ],
+      "explain": "Unhelpful neighbours did not stop the mission."
+    }
+  ],
+  "reflection": "Where are you weary but called to keep going?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

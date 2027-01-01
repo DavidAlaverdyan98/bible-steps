@@ -6,47 +6,47 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Looking for donkeys, finding a prophet",
-  "passageLabel": "Saul meets Samuel in the first book of Samuel",
+  "title": "Looking for donkeys",
+  "passageLabel": "The First Book of Samuel, the ninth chapter",
   "passageRef": {
     "book": "1SA",
     "chapter": 9,
-    "verses": "1-27"
+    "verses": "1-14"
   },
   "estMinutes": 4,
-  "summary": "Saul's father sends him to look for lost donkeys. After a long search Saul wants to turn back, but his servant knows of a man of God in the next town. So an ordinary errand leads the young man to Samuel, who has already been told that he is coming.",
+  "summary": "Saul was a tall young man of Benjamin, and his father Kish sent him to find lost donkeys. A servant suggested asking the man of God, and so Saul came near to Samuel.",
   "exercises": [
     {
       "id": "pp-13-01-e1",
       "type": "true_false",
-      "statement": "The Lord had told Samuel the day before that a man from Benjamin would come.",
+      "statement": "Saul went out to search for his father's lost donkeys.",
       "answer": true,
-      "explain": "What looked like chance was already known to God."
+      "explain": "The search led him to an unexpected meeting."
     },
     {
       "id": "pp-13-01-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The donkeys are lost",
-        "Saul wants to go home",
-        "The girls point to the town",
-        "Saul eats as Samuel's guest"
+        "Kish's donkeys are lost",
+        "Saul and a servant search",
+        "The servant suggests a man of God",
+        "They go up to the city"
       ],
-      "explain": "Saul was given the best place at the table."
+      "explain": "God can work through an ordinary errand."
     },
     {
       "id": "pp-13-01-e3",
       "type": "multiple_choice",
-      "prompt": "What was the servant ready to give the man of God?",
+      "prompt": "Who suggested asking the man of God for help?",
       "options": [
-        "His cloak",
-        "Fresh bread",
-        "A small piece of silver",
-        "A donkey"
+        "The king of Moab",
+        "A passing priest",
+        "Saul's servant",
+        "Saul's mother"
       ],
       "answer": 2,
-      "explain": "The bread in their bags was finished."
+      "explain": "A simple suggestion changed Saul's life."
     },
     {
       "id": "pp-13-01-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
+          "left": "Saul",
+          "right": "A choice young man and handsome"
+        },
+        {
           "left": "Kish",
-          "right": "Saul's father"
+          "right": "Father who lost his donkeys"
         },
         {
-          "left": "The servant",
-          "right": "Has good advice"
+          "left": "Servant",
+          "right": "Had a quarter shekel of silver"
         },
         {
-          "left": "The girls at the well",
-          "right": "Show the way"
-        },
-        {
-          "left": "The cook",
-          "right": "Brings the piece that was set aside"
+          "left": "Maidens",
+          "right": "Told them the seer had come"
         }
       ],
-      "explain": "God used many small helpers on Saul's road."
+      "explain": "God used small details to guide Saul."
     },
     {
       "id": "pp-13-01-e5",
       "type": "fill_gap",
-      "text": "Saul said that he came from the ___ tribe of Israel.",
+      "text": "There is in this city a man of God, and he is an honourable man; all that he saith cometh surely to ___.",
       "options": [
-        "richest",
-        "oldest",
-        "smallest"
+        "nothing",
+        "silence",
+        "pass"
       ],
       "answer": 2,
-      "explain": "He could not understand why Samuel honoured him."
+      "explain": "The servant trusted the prophet's word."
     }
   ],
-  "reflection": "When did an ordinary day lead you to something important?",
+  "reflection": "What unplanned turn in your day might God be using?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

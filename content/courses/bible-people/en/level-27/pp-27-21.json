@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "Now my eye sees you",
+  "passageLabel": "The Book of Job, the forty-second chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 42,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "Job confessed that God can do everything and that he had spoken of things he did not understand. He had heard of God, but now his eyes saw him, and he repented.",
+  "exercises": [
+    {
+      "id": "pp-27-21-e1",
+      "type": "multiple_choice",
+      "prompt": "What had Job spoken about, as he now admits?",
+      "options": [
+        "The price of cattle",
+        "Things too wonderful for him",
+        "The names of stars",
+        "Only good advice"
+      ],
+      "answer": 1,
+      "explain": "He did not fully understand."
+    },
+    {
+      "id": "pp-27-21-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "All things",
+          "right": "God can do them"
+        },
+        {
+          "left": "Hearing",
+          "right": "Before, by the ear"
+        },
+        {
+          "left": "Seeing",
+          "right": "Now, with the eye"
+        },
+        {
+          "left": "Dust",
+          "right": "Job repented in dust and ashes"
+        }
+      ],
+      "explain": "Encountering God changes us."
+    },
+    {
+      "id": "pp-27-21-e3",
+      "type": "fill_gap",
+      "text": "I have heard of thee by the hearing of the ear: but now mine eye ___ thee.",
+      "options": [
+        "leaves",
+        "seeth",
+        "fears"
+      ],
+      "answer": 1,
+      "explain": "Knowing God became personal."
+    },
+    {
+      "id": "pp-27-21-e4",
+      "type": "true_false",
+      "statement": "Job said that he had still only heard of God at a distance.",
+      "answer": false,
+      "explain": "Job said that now his eye saw God. He moved from hearing to seeing."
+    },
+    {
+      "id": "pp-27-21-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job says God can do all things",
+        "He admits he spoke without understanding",
+        "He says his eye now sees God",
+        "He repents in dust and ashes"
+      ],
+      "explain": "The story moves from argument to worship."
+    }
+  ],
+  "reflection": "Have you moved from hearing about God to knowing him?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

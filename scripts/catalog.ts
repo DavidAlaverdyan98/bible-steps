@@ -122,3 +122,28 @@ export function catalogChanges(
     .sort();
   return changes;
 }
+
+/** PostgREST caps a single select at 1,000 rows; the catalog now has 1,350+ lessons. */
+export const CATALOG_PAGE_SIZE = 1000;
+/** Keep each upsert request comfortably sized when publishing hundreds of lessons. */
+export const CATALOG_UPSERT_BATCH = 500;
+
+/** Reads every page of a table ordered deterministically until a page is shorter than `pageSize`. */
+export async function readAllPages<T>(
+  fetchPage: (from: number, to: number) => Promise<T[]>,
+  pageSize = CATALOG_PAGE_SIZE,
+): Promise<T[]> {
+  const all: T[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const page = await fetchPage(from, from + pageSize - 1);
+    all.push(...page);
+    if (page.length < pageSize) return all;
+  }
+}
+
+/** Splits `items` into slices of at most `size`. */
+export function chunk<T>(items: readonly T[], size = CATALOG_UPSERT_BATCH): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+}

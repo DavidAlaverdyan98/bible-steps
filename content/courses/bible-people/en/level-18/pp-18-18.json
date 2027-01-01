@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "The prophet weeps",
+  "passageLabel": "The Second Book of the Kings, the eighth chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 8,
+    "verses": "7-15"
+  },
+  "estMinutes": 4,
+  "summary": "Elisha came to Damascus, and Ben-hadad sent Hazael to ask whether he would recover. Elisha wept, knowing the harm Hazael would do to Israel, and Hazael soon took the throne.",
+  "exercises": [
+    {
+      "id": "pp-18-18-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Hazael ask about for the king?",
+      "options": [
+        "Whether the famine would end",
+        "Whether he would win a battle",
+        "Whether he would recover from his disease",
+        "Whether he would have a son"
+      ],
+      "answer": 2,
+      "explain": "The sick king wanted to know his future."
+    },
+    {
+      "id": "pp-18-18-e2",
+      "type": "fill_gap",
+      "text": "And the man of God ___.",
+      "options": [
+        "wept",
+        "laughed",
+        "slept"
+      ],
+      "answer": 0,
+      "explain": "Knowing the future did not make him cold."
+    },
+    {
+      "id": "pp-18-18-e3",
+      "type": "true_false",
+      "statement": "Elisha laughed because Hazael would bring peace to Israel.",
+      "answer": false,
+      "explain": "Elisha wept because he saw the evil Hazael would do. A prophet can grieve over what he foresees."
+    },
+    {
+      "id": "pp-18-18-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hazael goes to meet Elisha",
+        "Elisha says the king will surely die",
+        "Elisha weeps",
+        "Hazael takes the throne"
+      ],
+      "explain": "The story is told with grief, not triumph."
+    },
+    {
+      "id": "pp-18-18-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Damascus",
+          "right": "City Elisha came to"
+        },
+        {
+          "left": "Ben-hadad",
+          "right": "Sick king of Syria"
+        },
+        {
+          "left": "Forty camels",
+          "right": "Carried the present"
+        },
+        {
+          "left": "Hazael",
+          "right": "Reigned in Ben-hadad's stead"
+        }
+      ],
+      "explain": "God sees both the rise and the sorrow."
+    }
+  ],
+  "reflection": "What breaks your heart when you look at your world?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Buying a field",
+  "passageLabel": "The Book of Jeremiah, the thirty-second chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 32,
+    "verses": "6-15"
+  },
+  "estMinutes": 4,
+  "summary": "While the city was besieged, Jeremiah was in prison and bought a field from his cousin. He put the deed in a jar, showing that houses and fields would be bought again.",
+  "exercises": [
+    {
+      "id": "pp-21-24-e1",
+      "type": "fill_gap",
+      "text": "Take these evidences, and put them in an earthen ___, that they may continue many days.",
+      "options": [
+        "vessel",
+        "book",
+        "tower"
+      ],
+      "answer": 0,
+      "explain": "The papers were to be preserved."
+    },
+    {
+      "id": "pp-21-24-e2",
+      "type": "multiple_choice",
+      "prompt": "Who wrote down the purchase papers and kept them for Jeremiah?",
+      "options": [
+        "Pashur",
+        "Hananiah",
+        "Baruch",
+        "Zedekiah"
+      ],
+      "answer": 2,
+      "explain": "Baruch was the faithful scribe."
+    },
+    {
+      "id": "pp-21-24-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hanameel comes to the prison court",
+        "Jeremiah buys the field",
+        "Baruch receives the deed",
+        "It is put in a jar"
+      ],
+      "explain": "The sign spoke of restoration."
+    },
+    {
+      "id": "pp-21-24-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hanameel",
+          "right": "Cousin who sold the field"
+        },
+        {
+          "left": "Anathoth",
+          "right": "Where the field was"
+        },
+        {
+          "left": "Seventeen shekels",
+          "right": "Price paid"
+        },
+        {
+          "left": "Baruch",
+          "right": "Kept the deed"
+        }
+      ],
+      "explain": "Faith acts on the future God promised."
+    },
+    {
+      "id": "pp-21-24-e5",
+      "type": "true_false",
+      "statement": "Jeremiah sold all his land before the siege and bought nothing.",
+      "answer": false,
+      "explain": "Jeremiah bought a field while the city was under siege. The act looked hopeless but showed faith."
+    }
+  ],
+  "reflection": "What act of hope could you take when things look dark?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

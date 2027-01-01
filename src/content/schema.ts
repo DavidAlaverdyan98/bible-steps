@@ -1,10 +1,13 @@
 import { z } from 'zod';
 
+import { LANGUAGES, type Lang } from '@/domain/languages.ts';
+
 /* The lesson format (docs/content-format.md) as Zod schemas. Objects are strict: a misspelt key is
    an error. Rules about one file live here; rules across files live in rules.ts. */
 
-export const CONTENT_LANGUAGES = ['hy', 'en'] as const;
-export type ContentLanguage = (typeof CONTENT_LANGUAGES)[number];
+/** D99: lessons exist in every app language. */
+export const CONTENT_LANGUAGES = LANGUAGES;
+export type ContentLanguage = Lang;
 
 /** USFM book codes, including deuterocanonical books. Used only to build the reader link (R14). */
 export const BOOKS = [
@@ -21,7 +24,10 @@ export const BOOKS = [
 ] as const;
 
 const text = z.string().min(1, 'must not be empty');
-const localized = z.strictObject({ hy: text, en: text });
+/** A text in every app language (D99). */
+export const localized = z.strictObject(
+  Object.fromEntries(LANGUAGES.map((lang) => [lang, text])) as { [L in Lang]: typeof text },
+);
 const positiveInt = z.int().positive();
 
 function unique(values: readonly string[]): boolean {

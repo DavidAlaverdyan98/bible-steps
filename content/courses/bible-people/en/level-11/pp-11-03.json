@@ -6,47 +6,47 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "A brave question at midnight",
-  "passageLabel": "Ruth speaks to Boaz at the threshing floor",
+  "title": "Call me bitter",
+  "passageLabel": "The Book of Ruth, the first chapter",
   "passageRef": {
     "book": "RUT",
-    "chapter": 3,
-    "verses": "1-18"
+    "chapter": 1,
+    "verses": "19-22"
   },
   "estMinutes": 4,
-  "summary": "Naomi wants Ruth to have a home of her own, and she tells her what to do. At night, by the heap of barley, Ruth asks Boaz to take her under his protection, as a close relative may do. Boaz praises her, promises to help and says that everyone in town knows what a fine woman she is.",
+  "summary": "Naomi returned to Bethlehem and asked to be called Mara, because the Almighty had dealt bitterly with her. It was the start of the barley harvest.",
   "exercises": [
     {
       "id": "pp-11-03-e1",
       "type": "true_false",
-      "statement": "Boaz was the closest relative and could decide at once.",
+      "statement": "Naomi said that she went out empty and came home full.",
       "answer": false,
-      "explain": "There was a closer relative, who had to be asked first."
+      "explain": "Naomi said that she went out full and came home empty. She spoke honestly about her grief."
     },
     {
       "id": "pp-11-03-e2",
       "type": "multiple_choice",
-      "prompt": "What did Boaz give Ruth to carry home?",
+      "prompt": "What season was it when they came to Bethlehem?",
       "options": [
-        "Six measures of barley",
-        "A new sandal",
-        "A golden ring",
-        "A letter to Naomi"
+        "The barley harvest",
+        "The feast of booths",
+        "The depth of winter",
+        "The time of the first snow"
       ],
       "answer": 0,
-      "explain": "He did not want her to go back to Naomi with empty hands."
+      "explain": "This detail prepares for the next part."
     },
     {
       "id": "pp-11-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Naomi explains her plan",
-        "Boaz falls asleep by the grain",
-        "Ruth asks for his protection",
-        "Naomi tells her to wait"
+        "Naomi and Ruth walk to Bethlehem",
+        "The city is stirred about them",
+        "Naomi speaks of her bitterness",
+        "The barley harvest begins"
       ],
-      "explain": "Naomi had come home empty, and now she received more than bread."
+      "explain": "She did not yet see what God was preparing."
     },
     {
       "id": "pp-11-03-e4",
@@ -55,40 +55,39 @@
       "pairs": [
         {
           "left": "Naomi",
-          "right": "Thinks of Ruth's future"
+          "right": "Means pleasant"
         },
         {
-          "left": "Ruth",
-          "right": "Asks with courage"
+          "left": "Mara",
+          "right": "Means bitter"
         },
         {
-          "left": "Boaz",
-          "right": "Acts with respect"
+          "left": "Bethlehem",
+          "right": "The town that was moved at their coming"
         },
         {
-          "left": "The closer relative",
-          "right": "Has the first right"
+          "left": "Barley harvest",
+          "right": "The season of their return"
         }
       ],
-      "explain": "Boaz used his power to protect, not to take."
+      "explain": "God allowed her to speak her pain."
     },
     {
       "id": "pp-11-03-e5",
       "type": "fill_gap",
-      "text": "Ruth asked Boaz to spread the corner of his ___ over her.",
+      "text": "Call me not Naomi, call me ___: for the Almighty hath dealt very bitterly with me.",
       "options": [
-        "tent",
-        "field",
-        "cloak"
+        "Ruth",
+        "Anna",
+        "Mara"
       ],
       "answer": 2,
-      "explain": "With these words she asked him to marry her and care for her."
+      "explain": "Mara means bitter, and Naomi means pleasant."
     }
   ],
-  "reflection": "When did you need courage to ask for help or for something good?",
+  "reflection": "When have you spoken to God honestly about bitterness?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: This night scene can be misunderstood. The lesson says that both acted with respect. Please check that the wording suits your readers."
+    "reviewedBy": []
   }
 }

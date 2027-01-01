@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Armour for a boy",
+  "passageLabel": "The First Book of Samuel, the seventeenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 17,
+    "verses": "31-39"
+  },
+  "estMinutes": 4,
+  "summary": "Saul doubted that a youth could fight the Philistine, but David told how God had saved him from the lion and the bear. Saul put his own armour on David, who took it off.",
+  "exercises": [
+    {
+      "id": "pp-13-11-e1",
+      "type": "fill_gap",
+      "text": "The Lord that delivered me out of the paw of the lion, and out of the paw of the ___, he will deliver me.",
+      "options": [
+        "bear",
+        "wolf",
+        "eagle"
+      ],
+      "answer": 0,
+      "explain": "Past mercies strengthened present faith."
+    },
+    {
+      "id": "pp-13-11-e2",
+      "type": "true_false",
+      "statement": "David could not move well in Saul's armour and took it off.",
+      "answer": true,
+      "explain": "He would not fight with gear he had not proved."
+    },
+    {
+      "id": "pp-13-11-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Saul",
+          "right": "Said, thou art but a youth"
+        },
+        {
+          "left": "Helmet",
+          "right": "A brass one put on David"
+        },
+        {
+          "left": "Lion and bear",
+          "right": "David had slain them"
+        },
+        {
+          "left": "Go",
+          "right": "Saul's word, and the Lord be with thee"
+        }
+      ],
+      "explain": "Saul offered his equipment, but David relied on God."
+    },
+    {
+      "id": "pp-13-11-e4",
+      "type": "multiple_choice",
+      "prompt": "What did David say had delivered him from the lion and the bear?",
+      "options": [
+        "Good fortune",
+        "His father's sling",
+        "The Lord",
+        "Saul's soldiers"
+      ],
+      "answer": 2,
+      "explain": "His trust was built on God's past help."
+    },
+    {
+      "id": "pp-13-11-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David volunteers to fight",
+        "Saul doubts him because of his youth",
+        "David recounts God's help",
+        "Saul gives him armour that David removes"
+      ],
+      "explain": "Courage does not mean wearing another's armour."
+    }
+  ],
+  "reflection": "Which of God's past helps gives you courage today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

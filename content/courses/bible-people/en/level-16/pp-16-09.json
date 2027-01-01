@@ -6,59 +6,59 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "A divided heart",
-  "passageLabel": "Solomon turns away in the first book of Kings",
+  "title": "The cloud fills it",
+  "passageLabel": "The First Book of the Kings, the eighth chapter",
   "passageRef": {
     "book": "1KI",
-    "chapter": 11,
+    "chapter": 8,
     "verses": "1-13"
   },
   "estMinutes": 4,
-  "summary": "Solomon began with a listening heart, but over the years he marries many foreign women and builds places for their gods. In his old age his heart is no longer whole with the Lord. God is angry, and he tells him that the kingdom will be torn apart.",
+  "summary": "The priests brought the ark into the most holy place. A cloud filled the house so that they could not stand to minister, for the glory of the Lord had filled it.",
   "exercises": [
     {
       "id": "pp-16-09-e1",
       "type": "fill_gap",
-      "text": "His heart was not ___ with the Lord, as his father David's had been.",
+      "text": "The priests could not stand to minister because of the ___.",
       "options": [
-        "young",
-        "angry",
-        "whole"
+        "noise",
+        "crowd",
+        "cloud"
       ],
       "answer": 2,
-      "explain": "Wisdom in the head does not protect a heart that is not watched."
+      "explain": "God's glory was greater than their work."
     },
     {
       "id": "pp-16-09-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Solomon loves many foreign women",
-        "He builds places for idols",
-        "The Lord is angry with him",
-        "God announces the division"
+        "The elders assemble in Jerusalem",
+        "The priests carry the ark",
+        "They set it in the most holy place",
+        "The cloud fills the house"
       ],
-      "explain": "A good beginning needs to be protected every day."
+      "explain": "Worship ends in wonder at God."
     },
     {
       "id": "pp-16-09-e3",
       "type": "multiple_choice",
-      "prompt": "Why did God leave one tribe to Solomon's son?",
+      "prompt": "What was in the ark?",
       "options": [
-        "Because Solomon paid for it",
-        "Because the son was wise",
-        "Because the army was strong",
-        "For the sake of David and of Jerusalem"
+        "A sword",
+        "A golden crown",
+        "The rod of Saul",
+        "The two tables of stone"
       ],
       "answer": 3,
-      "explain": "Even in judgement God remembered his promise."
+      "explain": "The covenant stood at the centre."
     },
     {
       "id": "pp-16-09-e4",
       "type": "true_false",
-      "statement": "Solomon turned away suddenly, in the first year of his rule.",
+      "statement": "The house stayed empty and plain when the priests came out.",
       "answer": false,
-      "explain": "It happened slowly, and it became visible when he was old."
+      "explain": "A cloud filled the house of the Lord after the priests came out. God showed that he received the house."
     },
     {
       "id": "pp-16-09-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The many wives",
-          "right": "Lead his heart to other gods"
+          "left": "Elders",
+          "right": "Gathered to bring up the ark"
         },
         {
-          "left": "The high places",
-          "right": "Built for the idols"
+          "left": "Levites",
+          "right": "Carried the holy vessels"
         },
         {
-          "left": "The Lord",
-          "right": "Had appeared to him twice"
+          "left": "Wings of cherubim",
+          "right": "Covered the ark"
         },
         {
-          "left": "The kingdom",
-          "right": "Will be torn from his son"
+          "left": "Horeb",
+          "right": "Where Moses put the tables in"
         }
       ],
-      "explain": "The man who built the temple also built altars for idols."
+      "explain": "God's presence came near in worship."
     }
   ],
-  "reflection": "What small thing could slowly pull your heart away from God?",
+  "reflection": "When has God's presence made you stop and be still?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

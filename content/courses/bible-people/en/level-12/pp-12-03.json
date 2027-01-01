@@ -6,28 +6,28 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "A song that turns the world upside down",
-  "passageLabel": "Hannah's prayer of thanks in the first book of Samuel",
+  "title": "Given to the Lord",
+  "passageLabel": "The First Book of Samuel, the first chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 2,
-    "verses": "1-11"
+    "chapter": 1,
+    "verses": "19-28"
   },
   "estMinutes": 4,
-  "summary": "Hannah's heart is full of joy, and she sings. In her song God lifts the poor out of the dust, feeds the hungry and humbles the proud. What God has done for one sad woman shows how he looks at the whole world.",
+  "summary": "The Lord remembered Hannah, and she bore a son and named him Samuel. When he was weaned, she brought him to Shiloh and gave him to the Lord, as she had promised.",
   "exercises": [
     {
       "id": "pp-12-03-e1",
       "type": "multiple_choice",
-      "prompt": "To what does Hannah compare God?",
+      "prompt": "What name did Hannah give her son?",
       "options": [
-        "A lamp",
-        "A rock",
-        "A river",
-        "A bird"
+        "Jonathan",
+        "Samuel",
+        "Saul",
+        "David"
       ],
       "answer": 1,
-      "explain": "There is no one like him, she says."
+      "explain": "Because she had asked him of the Lord."
     },
     {
       "id": "pp-12-03-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The hungry",
-          "right": "Are satisfied"
+          "left": "The Lord",
+          "right": "Remembered Hannah"
         },
         {
-          "left": "The childless woman",
-          "right": "Has children"
+          "left": "Samuel",
+          "right": "Born to Hannah"
         },
         {
-          "left": "The bow of the strong",
-          "right": "Is broken"
+          "left": "Weaned",
+          "right": "Then she took him to Shiloh"
         },
         {
-          "left": "The feet of the faithful",
-          "right": "Are guarded"
+          "left": "Eli",
+          "right": "Received the boy from her"
         }
       ],
-      "explain": "Many years later Mary, the mother of Jesus, sang in a very similar way."
+      "explain": "What God gives can be given back to him."
     },
     {
       "id": "pp-12-03-e3",
       "type": "order_events",
-      "prompt": "Put the parts in order.",
+      "prompt": "Put these events in order.",
       "items": [
-        "Hannah's joy in the Lord",
-        "God humbles and lifts up",
-        "God will give strength to his king",
-        "Samuel stays to serve with Eli"
+        "Hannah bears a son",
+        "She keeps him until he is weaned",
+        "She brings him to Shiloh with offerings",
+        "She presents him to Eli"
       ],
-      "explain": "At the end of the song comes the hope of a king, before Israel has ever had one."
+      "explain": "Her gift to God was her greatest treasure."
     },
     {
       "id": "pp-12-03-e4",
       "type": "true_false",
-      "statement": "Hannah's song speaks only about her own child.",
+      "statement": "Hannah changed her mind and kept the child at home for good.",
       "answer": false,
-      "explain": "She sings about the poor, the hungry, the proud and even about a future king."
+      "explain": "Hannah kept her vow and brought the child to the house of the Lord. She did not forget God after receiving what she asked."
     },
     {
       "id": "pp-12-03-e5",
       "type": "fill_gap",
-      "text": "The Lord raises the poor from the ___ and seats them with princes.",
+      "text": "For this child I ___; and the Lord hath given me my petition.",
       "options": [
-        "bed",
-        "dust",
-        "sea"
+        "waited not",
+        "prayed",
+        "paid"
       ],
       "answer": 1,
-      "explain": "Hannah had felt like dust herself."
+      "explain": "She gave thanks for an answered prayer."
     }
   ],
-  "reflection": "If you wrote a song of thanks, what would its first line be?",
+  "reflection": "What has God given you that you could offer back to him?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

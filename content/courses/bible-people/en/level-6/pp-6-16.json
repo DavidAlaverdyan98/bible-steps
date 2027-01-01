@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "I am Joseph",
+  "passageLabel": "The Book of Genesis, the forty-fifth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 45,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph could not hold back any longer, and he wept aloud and told his brothers who he was. He told them not to be grieved, because God had sent him ahead to save life.",
+  "exercises": [
+    {
+      "id": "pp-6-16-e1",
+      "type": "true_false",
+      "statement": "Joseph told his brothers that God had sent him to Egypt to preserve life.",
+      "answer": true,
+      "explain": "He saw God's purpose even in what they had done to him."
+    },
+    {
+      "id": "pp-6-16-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "I am Joseph",
+          "right": "The words that revealed him"
+        },
+        {
+          "left": "Five years",
+          "right": "The famine still to come"
+        },
+        {
+          "left": "Goshen",
+          "right": "Where the family could live"
+        },
+        {
+          "left": "Benjamin",
+          "right": "Joseph wept on his neck"
+        }
+      ],
+      "explain": "Forgiveness opened the door to a new life together."
+    },
+    {
+      "id": "pp-6-16-e3",
+      "type": "multiple_choice",
+      "prompt": "How did the brothers react at first?",
+      "options": [
+        "They demanded proof in writing",
+        "They ran out of the room at once",
+        "They laughed and sang for joy",
+        "They could not answer him, being troubled"
+      ],
+      "answer": 3,
+      "explain": "Their fear was great before his kindness reached them."
+    },
+    {
+      "id": "pp-6-16-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph sends the others out",
+        "He weeps and says who he is",
+        "He explains that God sent him ahead",
+        "He kisses his brothers and they talk with him"
+      ],
+      "explain": "Truth, tears and forgiveness came in one scene."
+    },
+    {
+      "id": "pp-6-16-e5",
+      "type": "fill_gap",
+      "text": "So now it was not you that sent me hither, but ___.",
+      "options": [
+        "Pharaoh",
+        "God",
+        "chance"
+      ],
+      "answer": 1,
+      "explain": "This faith did not excuse the wrong, but it looked beyond it."
+    }
+  ],
+  "reflection": "Is there someone you need to forgive, as Joseph did?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

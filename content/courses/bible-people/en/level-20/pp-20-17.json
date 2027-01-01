@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-17",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 17,
+  "version": 1,
+  "status": "draft",
+  "title": "Tears and fifteen years",
+  "passageLabel": "The Book of Isaiah, the thirty-eighth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 38,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "Hezekiah was sick, and Isaiah said to set his house in order. The king wept and prayed, and God added fifteen years to his life and gave a sign with the sun's shadow.",
+  "exercises": [
+    {
+      "id": "pp-20-17-e1",
+      "type": "fill_gap",
+      "text": "I have heard thy prayer, I have seen thy ___.",
+      "options": [
+        "army",
+        "crown",
+        "tears"
+      ],
+      "answer": 2,
+      "explain": "God's answer was personal."
+    },
+    {
+      "id": "pp-20-17-e2",
+      "type": "multiple_choice",
+      "prompt": "How many years did God add to Hezekiah's life?",
+      "options": [
+        "Three",
+        "Fifteen",
+        "Seven",
+        "Forty"
+      ],
+      "answer": 1,
+      "explain": "The promise was exact."
+    },
+    {
+      "id": "pp-20-17-e3",
+      "type": "true_false",
+      "statement": "God said he had not heard Hezekiah's prayer.",
+      "answer": false,
+      "explain": "God said he had heard Hezekiah's prayer and seen his tears. He notices our sorrow."
+    },
+    {
+      "id": "pp-20-17-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Wall",
+          "right": "Hezekiah turned his face to it"
+        },
+        {
+          "left": "Isaiah",
+          "right": "Brought the message twice"
+        },
+        {
+          "left": "Sun dial of Ahaz",
+          "right": "Where the shadow went back"
+        },
+        {
+          "left": "Fifteen years",
+          "right": "Added to his days"
+        }
+      ],
+      "explain": "Prayer changed the course of the king's life."
+    },
+    {
+      "id": "pp-20-17-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hezekiah becomes sick",
+        "Isaiah says to set his house in order",
+        "Hezekiah prays and weeps",
+        "God adds fifteen years"
+      ],
+      "explain": "The king received mercy."
+    }
+  ],
+  "reflection": "When have you wept before God and found him near?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,52 +6,52 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "The gift Elisha refused",
-  "passageLabel": "Naaman's thanks and Gehazi's greed in the second book of Kings",
+  "title": "A room on the roof",
+  "passageLabel": "The Second Book of the Kings, the fourth chapter",
   "passageRef": {
     "book": "2KI",
-    "chapter": 5,
-    "verses": "15-27"
+    "chapter": 4,
+    "verses": "8-17"
   },
   "estMinutes": 4,
-  "summary": "Naaman comes back healed and wants to give Elisha rich presents, but the prophet accepts nothing. God's healing is not for sale. His servant Gehazi thinks that this is foolish, runs after the chariot and tells a lie to get silver and clothes.",
+  "summary": "A great woman of Shunem fed Elisha and made him a small room. Elisha wished to repay her kindness and told her she would embrace a son.",
   "exercises": [
     {
       "id": "pp-18-07-e1",
       "type": "multiple_choice",
-      "prompt": "What did Naaman ask to take home with him?",
+      "prompt": "What did Elisha promise the woman?",
       "options": [
-        "A copy of the law",
-        "One of the prophets",
-        "As much earth as two mules could carry",
-        "Water from the Jordan"
+        "A field",
+        "A ship",
+        "A son",
+        "A crown"
       ],
       "answer": 2,
-      "explain": "He wanted to worship the Lord even in his own country."
+      "explain": "She could hardly believe it."
     },
     {
       "id": "pp-18-07-e2",
       "type": "fill_gap",
-      "text": "As the Lord lives, I will accept ___, said Elisha.",
+      "text": "Let us make a little ___, I pray thee, on the wall.",
       "options": [
-        "everything",
-        "silver",
-        "nothing"
+        "altar",
+        "garden",
+        "chamber"
       ],
       "answer": 2,
-      "explain": "Naaman was to learn that God's grace is free."
+      "explain": "She made space for the man of God."
     },
     {
       "id": "pp-18-07-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Naaman offers a present",
-        "Elisha says no",
-        "Gehazi runs after the chariot",
-        "Gehazi stands before his master and lies"
+        "Elisha eats bread at her house",
+        "She and her husband make a room",
+        "Elisha asks what can be done for her",
+        "She bears a son"
       ],
-      "explain": "Gehazi got what he wanted and lost far more."
+      "explain": "God saw her kindness."
     },
     {
       "id": "pp-18-07-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Naaman",
-          "right": "Is thankful and generous"
-        },
-        {
-          "left": "Elisha",
-          "right": "Keeps the gift of God free"
+          "left": "Shunem",
+          "right": "Town of the great woman"
         },
         {
           "left": "Gehazi",
-          "right": "Wants to earn from it"
+          "right": "Servant of Elisha"
         },
         {
-          "left": "The two servants",
-          "right": "Carry the silver back"
+          "left": "Chamber",
+          "right": "Made for the man of God"
+        },
+        {
+          "left": "Son",
+          "right": "Born as Elisha had said"
         }
       ],
-      "explain": "A foreigner found God, while someone very near lost his way."
+      "explain": "Generosity opened a door for blessing."
     },
     {
       "id": "pp-18-07-e5",
       "type": "true_false",
-      "statement": "Elisha never found out what Gehazi had done.",
+      "statement": "The woman of Shunem told Elisha there was no room for him in her house.",
       "answer": false,
-      "explain": "He knew it at once and asked him where he had been."
+      "explain": "The woman of Shunem prepared a room with a bed, a table, a stool and a candlestick. Her hospitality was thoughtful."
     }
   ],
-  "reflection": "Do you sometimes expect something in return for the good you do?",
+  "reflection": "How can you make room for others who serve God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

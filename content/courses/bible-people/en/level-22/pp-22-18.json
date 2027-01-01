@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "The river of life",
+  "passageLabel": "The Book of Ezekiel, the forty-seventh chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 47,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Ezekiel saw water flow from under the threshold of the house and grow deeper until it was a river that could not be passed over. Wherever it went it brought life, with trees whose leaves were for healing.",
+  "exercises": [
+    {
+      "id": "pp-22-18-e1",
+      "type": "multiple_choice",
+      "prompt": "What were the leaves of the trees for?",
+      "options": [
+        "Firewood",
+        "Crowns",
+        "Shade for kings",
+        "Medicine"
+      ],
+      "answer": 3,
+      "explain": "The fruit was for food."
+    },
+    {
+      "id": "pp-22-18-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Water comes from under the threshold",
+        "It reaches the ankles",
+        "It reaches the knees",
+        "It becomes a deep river"
+      ],
+      "explain": "The river brings life wherever it goes."
+    },
+    {
+      "id": "pp-22-18-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ankles",
+          "right": "The first depth"
+        },
+        {
+          "left": "Knees",
+          "right": "The second depth"
+        },
+        {
+          "left": "Loins",
+          "right": "The third depth"
+        },
+        {
+          "left": "River",
+          "right": "Could not be passed over"
+        }
+      ],
+      "explain": "Grace is deeper than our first step into it."
+    },
+    {
+      "id": "pp-22-18-e4",
+      "type": "true_false",
+      "statement": "The water became shallower as it flowed.",
+      "answer": false,
+      "explain": "The water grew deeper as it flowed. God's gift became more and more."
+    },
+    {
+      "id": "pp-22-18-e5",
+      "type": "fill_gap",
+      "text": "And by the river upon the bank thereof, shall grow all trees for ___.",
+      "options": [
+        "shelter",
+        "meat",
+        "timber"
+      ],
+      "answer": 1,
+      "explain": "The fruit was new each month."
+    }
+  ],
+  "reflection": "Where do you need God's life to flow?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

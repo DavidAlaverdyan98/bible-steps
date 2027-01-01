@@ -6,52 +6,52 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "A sermon that almost cost his life",
-  "passageLabel": "Jeremiah in the temple court in the book of Jeremiah",
+  "title": "Broken cisterns",
+  "passageLabel": "The Book of Jeremiah, the second chapter",
   "passageRef": {
     "book": "JER",
-    "chapter": 26,
-    "verses": "1-16"
+    "chapter": 2,
+    "verses": "1-13"
   },
   "estMinutes": 4,
-  "summary": "Jeremiah stands in the court of the temple and tells the worshippers that even this holy house can be lost if they do not turn back. The priests and prophets seize him and shout that he must die. Calmly he answers that he is in their hands but that the Lord has really sent him.",
+  "summary": "God remembered Israel's love in the wilderness and asked what fault their fathers found in him. His people forsook the fountain of living waters and dug cisterns that hold no water.",
   "exercises": [
     {
       "id": "pp-21-03-e1",
       "type": "multiple_choice",
-      "prompt": "What did the officials and the people decide in the end?",
+      "prompt": "What did the people dig instead?",
       "options": [
-        "He must leave the country",
-        "He must pay a fine",
-        "This man does not deserve to die",
-        "He must become a priest"
+        "Deep wells of oil",
+        "Fine vineyards",
+        "Broken cisterns",
+        "Stone altars"
       ],
       "answer": 2,
-      "explain": "They recognised that he had spoken in the name of the Lord."
+      "explain": "These cisterns could hold no water."
     },
     {
       "id": "pp-21-03-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jeremiah speaks in the court",
-        "The crowd seizes him",
-        "The officials sit down at the gate",
-        "Jeremiah is set free"
+        "God remembers their first love",
+        "He asks what fault they found",
+        "The priests did not ask where is the Lord",
+        "They dug broken cisterns"
       ],
-      "explain": "A warning can be a form of love."
+      "explain": "The story moves from love to loss."
     },
     {
       "id": "pp-21-03-e3",
       "type": "fill_gap",
-      "text": "Do not hold back a single ___, God told Jeremiah.",
+      "text": "They have forsaken me the fountain of living waters, and hewed them out ___.",
       "options": [
-        "coin",
-        "tear",
-        "word"
+        "houses",
+        "idols only",
+        "cisterns"
       ],
       "answer": 2,
-      "explain": "Leaving out the hard part would not have helped anyone."
+      "explain": "The picture is of wasted effort."
     },
     {
       "id": "pp-21-03-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Shiloh",
-          "right": "A holy place that was destroyed"
+          "left": "Youth",
+          "right": "God remembered their love"
         },
         {
-          "left": "The priests",
-          "right": "Want him dead"
+          "left": "Wilderness",
+          "right": "Where they followed him"
         },
         {
-          "left": "The officials",
-          "right": "Listen to both sides"
+          "left": "Fountain",
+          "right": "The Lord"
         },
         {
-          "left": "Jeremiah",
-          "right": "Speaks without fear"
+          "left": "Broken cisterns",
+          "right": "Other things they trusted"
         }
       ],
-      "explain": "Jeremiah warned the people because God wanted to spare them."
+      "explain": "Turning from God leaves people thirsty."
     },
     {
       "id": "pp-21-03-e5",
       "type": "true_false",
-      "statement": "Jeremiah took his words back when he was threatened.",
-      "answer": false,
-      "explain": "He repeated the message and left his life in God's hands."
+      "statement": "God's people forsook the fountain of living waters.",
+      "answer": true,
+      "explain": "They looked elsewhere for life."
     }
   ],
-  "reflection": "When did somebody love you enough to warn you?",
+  "reflection": "What do you turn to that cannot really satisfy?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

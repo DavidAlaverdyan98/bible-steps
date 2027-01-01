@@ -6,46 +6,46 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "If I perish, I perish",
-  "passageLabel": "Esther and Mordecai exchange messages in the book of Esther",
+  "title": "A plot uncovered",
+  "passageLabel": "The Book of Esther, the second chapter",
   "passageRef": {
     "book": "EST",
-    "chapter": 4,
-    "verses": "1-17"
+    "chapter": 2,
+    "verses": "19-23"
   },
   "estMinutes": 4,
-  "summary": "Mordecai wears sackcloth and cries aloud in the streets, but Esther in her palace does not know why. Messages go back and forth until she learns of the danger. She is afraid, because she has not been called to the king for thirty days, but in the end she says: I will go.",
+  "summary": "Mordecai, sitting at the king's gate, learned of a plot against the king and told Esther, who told the king in Mordecai's name. The matter was proven and written in the royal records.",
   "exercises": [
     {
       "id": "pp-25-04-e1",
       "type": "fill_gap",
-      "text": "If you stay ___ now, help will come from another place, said Mordecai.",
+      "text": "And it was written in the book of the ___ before the king.",
       "options": [
-        "silent",
-        "awake",
-        "hungry"
+        "chronicles",
+        "psalms",
+        "prophets"
       ],
       "answer": 0,
-      "explain": "He was sure that God's people would not be forgotten."
+      "explain": "The record waited to be remembered."
     },
     {
       "id": "pp-25-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Mordecai cries in the city",
-        "Esther sends to ask what is wrong",
-        "Mordecai asks her to speak to the king",
-        "Esther decides to go"
+        "Mordecai sits at the gate",
+        "He learns of the plot",
+        "Esther tells the king",
+        "The matter is recorded"
       ],
-      "explain": "If I perish, I perish, said Esther, and she was no longer only a queen but a helper."
+      "explain": "Small acts of faithfulness may ripen later."
     },
     {
       "id": "pp-25-04-e3",
       "type": "true_false",
-      "statement": "Mordecai refused the clothes that Esther sent to him.",
-      "answer": true,
-      "explain": "He did not want new clothes but help for his people."
+      "statement": "Mordecai's loyalty was never written down anywhere.",
+      "answer": false,
+      "explain": "Mordecai's loyalty was written in the king's book. That record would matter later."
     },
     {
       "id": "pp-25-04-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The sackcloth",
-          "right": "Mordecai's sorrow"
+          "left": "Bigthan and Teresh",
+          "right": "Plotted against the king"
         },
         {
-          "left": "The copy of the order",
-          "right": "Shows Esther the danger"
+          "left": "Mordecai",
+          "right": "Sat in the king's gate"
         },
         {
-          "left": "The golden sceptre",
-          "right": "Means life for the one who comes"
+          "left": "Esther",
+          "right": "Told the king"
         },
         {
-          "left": "The three days",
-          "right": "Fasting before the great step"
+          "left": "Record",
+          "right": "Written in the chronicles"
         }
       ],
-      "explain": "Esther did not go alone, for all her people fasted with her."
+      "explain": "Faithful deeds are not forgotten."
     },
     {
       "id": "pp-25-04-e5",
       "type": "multiple_choice",
-      "prompt": "Who carried the messages between Esther and Mordecai?",
+      "prompt": "Who reported the plot to the king?",
       "options": [
         "Haman",
-        "The king himself",
-        "Hegai",
-        "Hathach"
+        "Zeresh",
+        "Vashti",
+        "Esther, in Mordecai's name"
       ],
       "answer": 3,
-      "explain": "Even a servant in the background was part of the rescue."
+      "explain": "She did not take the credit."
     }
   ],
-  "reflection": "Which place or gift has been given to you perhaps for such a time as this?",
+  "reflection": "What good have you done that no one has noticed yet?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

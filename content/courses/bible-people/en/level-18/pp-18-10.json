@@ -6,46 +6,46 @@
   "position": 10,
   "version": 1,
   "status": "draft",
-  "title": "The story that made them angry",
-  "passageLabel": "Jesus speaks about Elisha in the Gospel of Luke",
+  "title": "Bread for a hundred",
+  "passageLabel": "The Second Book of the Kings, the fourth chapter",
   "passageRef": {
-    "book": "LUK",
+    "book": "2KI",
     "chapter": 4,
-    "verses": "22-30"
+    "verses": "42-44"
   },
   "estMinutes": 4,
-  "summary": "In his home town of Nazareth, Jesus reminds the people of Elijah and Elisha. Both prophets helped foreigners: a widow from Sidon and the Syrian Naaman. The listeners understand what he means, and their admiration turns into rage.",
+  "summary": "A man brought Elisha twenty loaves of barley. His servant doubted they would feed a hundred men, but the people ate and had some left, as the Lord had said.",
   "exercises": [
     {
       "id": "pp-18-10-e1",
       "type": "fill_gap",
-      "text": "No prophet is accepted in his own ___.",
+      "text": "For thus saith the Lord, They shall eat, and shall leave ___.",
       "options": [
-        "book",
-        "time",
-        "home town"
+        "nothing",
+        "hunger",
+        "thereof"
       ],
       "answer": 2,
-      "explain": "People who think they know someone often stop listening."
+      "explain": "Leftovers showed God's abundance."
     },
     {
       "id": "pp-18-10-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The people admire Jesus",
-        "Jesus speaks about two prophets",
-        "They push him to the edge of the hill",
-        "He passes through them and leaves"
+        "A man brings loaves of barley",
+        "Elisha says to give them to the people",
+        "The servant doubts",
+        "The people eat and leave some"
       ],
-      "explain": "Elisha's old story showed what Jesus had come to do: to bring good news to everyone."
+      "explain": "The story points to later feedings."
     },
     {
       "id": "pp-18-10-e3",
       "type": "true_false",
-      "statement": "The people of Nazareth were angry from the first word.",
-      "answer": false,
-      "explain": "At first they spoke well of him and wondered at his gracious words."
+      "statement": "The servant wondered how twenty loaves could feed a hundred.",
+      "answer": true,
+      "explain": "He counted what he could see."
     },
     {
       "id": "pp-18-10-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Elijah",
-          "right": "Sent to a widow in Zarephath"
+          "left": "Baal-shalisha",
+          "right": "Where the man came from"
         },
         {
-          "left": "Elisha",
-          "right": "Sent word to a Syrian general"
+          "left": "Barley loaves",
+          "right": "The gift of firstfruits"
         },
         {
-          "left": "The people of Nazareth",
-          "right": "Want a miracle for themselves"
+          "left": "Servitor",
+          "right": "Doubted there was enough"
         },
         {
-          "left": "Jesus",
-          "right": "Walks away through the crowd"
+          "left": "Hundred men",
+          "right": "Ate and were satisfied"
         }
       ],
-      "explain": "God's kindness has never stopped at borders."
+      "explain": "God's provision often looks too small at first."
     },
     {
       "id": "pp-18-10-e5",
       "type": "multiple_choice",
-      "prompt": "Who alone was cleansed of leprosy in the days of Elisha, as Jesus says?",
+      "prompt": "What did the Lord say would happen to the bread?",
       "options": [
-        "A priest from Shiloh",
-        "Gehazi",
-        "The king of Israel",
-        "Naaman the Syrian"
+        "It must be sold",
+        "It will spoil",
+        "Only ten will eat",
+        "They shall eat, and leave some"
       ],
       "answer": 3,
-      "explain": "There were many sick people in Israel, but the healed man was a foreigner."
+      "explain": "God promised more than enough."
     }
   ],
-  "reflection": "Is there someone whose good fortune from God would make you angry?",
+  "reflection": "What little offering could God multiply through you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -6,59 +6,59 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "The general at the door",
-  "passageLabel": "Naaman comes to Elisha in the second book of Kings",
+  "title": "The widow's oil",
+  "passageLabel": "The Second Book of the Kings, the fourth chapter",
   "passageRef": {
     "book": "2KI",
-    "chapter": 5,
-    "verses": "1-14"
+    "chapter": 4,
+    "verses": "1-7"
   },
   "estMinutes": 4,
-  "summary": "Naaman is a mighty commander of Syria, but he has a skin disease that nobody can heal. With horses, silver and a royal letter he stops in front of Elisha's house. The prophet does not even come out but sends a messenger with one short instruction.",
+  "summary": "A widow of a prophet feared that a creditor would take her two sons as bondmen. Elisha told her to borrow empty vessels, and oil kept flowing until they were all full.",
   "exercises": [
     {
       "id": "pp-18-06-e1",
       "type": "multiple_choice",
-      "prompt": "How often was Naaman to wash himself in the Jordan?",
+      "prompt": "What did Elisha tell her to borrow from her neighbours?",
       "options": [
-        "Seven times",
-        "Three times",
-        "Forty times",
-        "Once"
+        "Empty vessels",
+        "Silver",
+        "Sheep",
+        "Wheat"
       ],
       "answer": 0,
-      "explain": "The number asked him to trust and not to give up halfway."
+      "explain": "The more vessels, the more oil."
     },
     {
       "id": "pp-18-06-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The girl speaks to her mistress",
-        "Naaman arrives with chariots",
-        "He turns away in anger",
-        "He goes down into the river"
+        "The widow cries to Elisha",
+        "She borrows empty vessels",
+        "She shuts the door and pours",
+        "The oil fills all the vessels"
       ],
-      "explain": "The great man was healed when he became small."
+      "explain": "God met the need of a family."
     },
     {
       "id": "pp-18-06-e3",
       "type": "true_false",
-      "statement": "The king of Israel thought that the letter was a trick to start a war.",
+      "statement": "The widow had only a pot of oil in her house.",
       "answer": true,
-      "explain": "He tore his clothes, because he could not heal anyone."
+      "explain": "God began with what she had."
     },
     {
       "id": "pp-18-06-e4",
       "type": "fill_gap",
-      "text": "Are not the ___ of Damascus better than all the waters of Israel? asked Naaman.",
+      "text": "Go, borrow thee vessels abroad of all thy neighbours; borrow not a ___.",
       "options": [
-        "gardens",
-        "rivers",
-        "walls"
+        "penny",
+        "few",
+        "loaf"
       ],
       "answer": 1,
-      "explain": "His pride nearly cost him his healing."
+      "explain": "Her faith showed in how many she gathered."
     },
     {
       "id": "pp-18-06-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Naaman's wife",
-          "right": "Hears the girl's idea"
+          "left": "Creditor",
+          "right": "Came to take the sons"
         },
         {
-          "left": "The king of Syria",
-          "right": "Writes a letter"
+          "left": "Pot of oil",
+          "right": "All the widow had"
         },
         {
-          "left": "Elisha",
-          "right": "Sends word from inside the house"
+          "left": "Empty vessels",
+          "right": "Borrowed from neighbours"
         },
         {
-          "left": "Naaman's skin",
-          "right": "Becomes like that of a child"
+          "left": "Shut door",
+          "right": "The miracle happened in private"
         }
       ],
-      "explain": "Elisha stayed inside, so that Naaman would look to God and not to him."
+      "explain": "The debt could be paid with what was left over."
     }
   ],
-  "reflection": "Is there something simple that you do not do because it seems too small?",
+  "reflection": "What little thing do you have that God might use?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

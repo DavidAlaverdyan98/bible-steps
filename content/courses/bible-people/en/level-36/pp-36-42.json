@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-42",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 42,
+  "version": 1,
+  "status": "draft",
+  "title": "Malta",
+  "passageLabel": "The Acts of the Apostles, the twenty-eighth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 28,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "The islanders of Melita showed kindness in the cold rain. A viper fastened on Paul's hand and he shook it off unharmed, and he prayed for Publius' father and healed him, and many others came.",
+  "exercises": [
+    {
+      "id": "pp-36-42-e1",
+      "type": "fill_gap",
+      "text": "Publius, the chief man of the island, ___ us three days courteously.",
+      "options": [
+        "lodged",
+        "warned",
+        "judged"
+      ],
+      "answer": 0,
+      "explain": "Hospitality opened a door for healing."
+    },
+    {
+      "id": "pp-36-42-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Melita",
+          "right": "The island where they landed"
+        },
+        {
+          "left": "Publius",
+          "right": "Chief man of the island"
+        },
+        {
+          "left": "Viper",
+          "right": "Came out of the heat"
+        },
+        {
+          "left": "Laid his hands",
+          "right": "How Paul healed the sick man"
+        }
+      ],
+      "explain": "God worked on an island no one planned to visit."
+    },
+    {
+      "id": "pp-36-42-e3",
+      "type": "multiple_choice",
+      "prompt": "What did the people first think when they saw the viper on Paul's hand?",
+      "options": [
+        "That he was sick",
+        "That he was a murderer",
+        "That he was a king",
+        "That he was asleep"
+      ],
+      "answer": 1,
+      "explain": "Later they changed their minds and said he was a god."
+    },
+    {
+      "id": "pp-36-42-e4",
+      "type": "true_false",
+      "statement": "The viper bit Paul and he fell down dead.",
+      "answer": false,
+      "explain": "He shook off the beast into the fire and felt no harm."
+    },
+    {
+      "id": "pp-36-42-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They reach Melita",
+        "Paul gathers sticks and a viper fastens on his hand",
+        "Publius lodges them",
+        "Paul heals the sick father"
+      ],
+      "explain": "Help was given and help was returned."
+    }
+  ],
+  "reflection": "How can you be a blessing where you did not plan to be?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

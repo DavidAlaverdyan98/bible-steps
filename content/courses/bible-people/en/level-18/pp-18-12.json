@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "Gehazi's greed",
+  "passageLabel": "The Second Book of the Kings, the fifth chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 5,
+    "verses": "15-27"
+  },
+  "estMinutes": 4,
+  "summary": "Elisha would take no gift from Naaman, but Gehazi ran after him with a false story to get silver. Elisha knew, and the leprosy of Naaman clung to Gehazi.",
+  "exercises": [
+    {
+      "id": "pp-18-12-e1",
+      "type": "fill_gap",
+      "text": "Is it a time to receive ___, and to receive garments?",
+      "options": [
+        "wisdom",
+        "rain",
+        "money"
+      ],
+      "answer": 2,
+      "explain": "Gehazi chose gain over truth."
+    },
+    {
+      "id": "pp-18-12-e2",
+      "type": "true_false",
+      "statement": "Elisha gladly accepted rich gifts from Naaman.",
+      "answer": false,
+      "explain": "Elisha refused to take anything from Naaman. God's gift was not for sale."
+    },
+    {
+      "id": "pp-18-12-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Naaman offers a gift",
+        "Elisha refuses it",
+        "Gehazi runs after Naaman",
+        "Elisha confronts Gehazi"
+      ],
+      "explain": "Hidden deeds are not hidden from God."
+    },
+    {
+      "id": "pp-18-12-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Gehazi do when Elisha asked where he had been?",
+      "options": [
+        "Confessed at once",
+        "Blamed Naaman",
+        "Gave the silver back",
+        "Said he had gone nowhere"
+      ],
+      "answer": 3,
+      "explain": "He added a lie to his greed."
+    },
+    {
+      "id": "pp-18-12-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Naaman",
+          "right": "Confessed there is no God but in Israel"
+        },
+        {
+          "left": "Gehazi",
+          "right": "Ran after the chariot"
+        },
+        {
+          "left": "Two talents",
+          "right": "Silver that Gehazi took"
+        },
+        {
+          "left": "Leprosy",
+          "right": "Came upon Gehazi"
+        }
+      ],
+      "explain": "Greed and deceit brought harm."
+    }
+  ],
+  "reflection": "Where might greed be leading you to hide the truth?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

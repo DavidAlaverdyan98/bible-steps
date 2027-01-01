@@ -6,46 +6,46 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "A family on the run",
-  "passageLabel": "Mary's family flees to Egypt in the Gospel of Matthew",
+  "title": "A sword through your soul",
+  "passageLabel": "The Gospel of Luke, the second chapter",
   "passageRef": {
-    "book": "MAT",
+    "book": "LUK",
     "chapter": 2,
-    "verses": "13-23"
+    "verses": "22-35"
   },
   "estMinutes": 4,
-  "summary": "In the middle of the night Mary has to get up, take her little child and leave everything behind. King Herod is looking for the child in order to kill him. They become refugees in Egypt until it is safe to return.",
+  "summary": "Mary and Joseph presented Jesus in the temple, where Simeon took him in his arms and blessed God. He told Mary that a sword would pierce through her own soul also.",
   "exercises": [
     {
       "id": "pp-29-06-e1",
       "type": "true_false",
-      "statement": "The family stayed in Egypt until Herod had died.",
+      "statement": "Simeon told Mary that sorrow would pierce her soul.",
       "answer": true,
-      "explain": "Mary lived for some time as a stranger in a foreign land."
+      "explain": "Being chosen did not spare her pain."
     },
     {
       "id": "pp-29-06-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The warning comes",
-        "The family leaves in the dark",
-        "They live in a foreign land",
-        "They settle in Galilee"
+        "They bring the child to Jerusalem",
+        "Simeon takes him in his arms",
+        "He blesses God",
+        "He warns Mary of sorrow"
       ],
-      "explain": "Jesus, whom Mary carried to safety, knows the life of refugees from his own childhood."
+      "explain": "Her faith would be tested in the years to come."
     },
     {
       "id": "pp-29-06-e3",
       "type": "fill_gap",
-      "text": "Out of ___ I called my son: Matthew remembers these old words.",
+      "text": "Yea, a ___ shall pierce through thy own soul also.",
       "options": [
-        "Galilee",
-        "Egypt",
-        "Rome"
+        "song",
+        "sword",
+        "light"
       ],
       "answer": 1,
-      "explain": "The way of Jesus follows the old way of his people."
+      "explain": "Joy and sorrow would go together."
     },
     {
       "id": "pp-29-06-e4",
@@ -53,42 +53,41 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The night",
-          "right": "The time of the flight"
+          "left": "Temple",
+          "right": "Where Jesus was presented"
         },
         {
-          "left": "Egypt",
-          "right": "The land of safety"
+          "left": "Turtledoves",
+          "right": "The offering"
         },
         {
-          "left": "Rachel weeping",
-          "right": "A picture of the mothers' sorrow"
+          "left": "Simeon",
+          "right": "Just and devout"
         },
         {
-          "left": "Nazareth",
-          "right": "The new home"
+          "left": "Light",
+          "right": "To lighten the Gentiles"
         }
       ],
-      "explain": "Mary knew what it is like to be afraid for a child."
+      "explain": "God's salvation comes with cost."
     },
     {
       "id": "pp-29-06-e5",
       "type": "multiple_choice",
-      "prompt": "When did they set out?",
+      "prompt": "Who took the child in his arms and blessed God?",
       "options": [
-        "On a market day",
-        "After a feast",
-        "At night",
-        "At noon"
+        "Zacharias",
+        "A shepherd",
+        "Simeon",
+        "Herod"
       ],
       "answer": 2,
-      "explain": "There was no time to wait for morning."
+      "explain": "He had been waiting for this day."
     }
   ],
-  "reflection": "Whom do you know who had to leave their home, and how could you support them?",
+  "reflection": "How do you carry hope and sorrow together?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: The passage also speaks of the killing of the children in Bethlehem. The lesson only hints at it through the picture of Rachel."
+    "reviewedBy": []
   }
 }

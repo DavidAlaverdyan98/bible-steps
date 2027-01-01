@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "God will provide",
+  "passageLabel": "The Book of Genesis, the twenty-second chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 22,
+    "verses": "1-19"
+  },
+  "estMinutes": 4,
+  "summary": "God tested Abraham by telling him to offer his son Isaac on a mountain in Moriah. As Abraham raised his hand, the angel stopped him, and a ram caught in a thicket was offered in place of the boy.",
+  "exercises": [
+    {
+      "id": "pp-3-19-e1",
+      "type": "fill_gap",
+      "text": "Abraham said, my son, God will ___ himself a lamb for a burnt offering.",
+      "options": [
+        "provide",
+        "refuse",
+        "forget"
+      ],
+      "answer": 0,
+      "explain": "Abraham called that place by a name that recalls this provision."
+    },
+    {
+      "id": "pp-3-19-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moriah",
+          "right": "The land of the mountain"
+        },
+        {
+          "left": "Isaac",
+          "right": "Carried the wood"
+        },
+        {
+          "left": "The angel of the Lord",
+          "right": "Called Abraham to stop"
+        },
+        {
+          "left": "The ram",
+          "right": "Offered instead of Isaac"
+        }
+      ],
+      "explain": "God never wanted the death of the child, and he gave a substitute."
+    },
+    {
+      "id": "pp-3-19-e3",
+      "type": "true_false",
+      "statement": "Abraham told Isaac that God would provide the lamb for the offering.",
+      "answer": true,
+      "explain": "His words expressed trust even when he could not see how it would end."
+    },
+    {
+      "id": "pp-3-19-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Abraham to offer Isaac",
+        "Abraham and Isaac go up with wood and fire",
+        "The angel calls to stop him",
+        "Abraham offers the ram"
+      ],
+      "explain": "The test revealed Abraham's faith and God's provision."
+    },
+    {
+      "id": "pp-3-19-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Abraham offer in place of his son?",
+      "options": [
+        "An ox from his servants",
+        "A ram caught in a thicket",
+        "A dove from a nearby tree",
+        "A lamb from his own flock"
+      ],
+      "answer": 1,
+      "explain": "God gave what was needed at the very moment."
+    }
+  ],
+  "reflection": "Where do you need to trust that God will provide?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "No crown, but a snare",
+  "passageLabel": "The Book of Judges, the eighth chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 8,
+    "verses": "22-27"
+  },
+  "estMinutes": 4,
+  "summary": "The people asked Gideon to rule them, and he said the Lord should rule over them. Yet he made an ephod from their golden earrings, and Israel turned to it and it became a snare.",
+  "exercises": [
+    {
+      "id": "pp-9-11-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Gideon make from the golden earrings?",
+      "options": [
+        "A golden calf",
+        "A new altar for Baal",
+        "An ephod",
+        "A crown for himself"
+      ],
+      "answer": 2,
+      "explain": "This object later led the people astray."
+    },
+    {
+      "id": "pp-9-11-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rule thou over us",
+          "right": "The people's request"
+        },
+        {
+          "left": "Golden earrings",
+          "right": "Given by the people from the spoil"
+        },
+        {
+          "left": "Ephod",
+          "right": "Made by Gideon and set in his city"
+        },
+        {
+          "left": "Snare",
+          "right": "What it became to Gideon and his house"
+        }
+      ],
+      "explain": "Even after victory a leader can stumble."
+    },
+    {
+      "id": "pp-9-11-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people offer Gideon rule",
+        "He refuses for himself and his son",
+        "He asks for golden earrings",
+        "The ephod becomes a snare"
+      ],
+      "explain": "The warning is to guard the heart after success."
+    },
+    {
+      "id": "pp-9-11-e4",
+      "type": "fill_gap",
+      "text": "I will not rule over you: the ___ shall rule over you.",
+      "options": [
+        "elders",
+        "army",
+        "Lord"
+      ],
+      "answer": 2,
+      "explain": "God was to be their true king."
+    },
+    {
+      "id": "pp-9-11-e5",
+      "type": "true_false",
+      "statement": "Gideon gladly agreed to rule as king over the people.",
+      "answer": false,
+      "explain": "Gideon refused to rule and said the Lord would rule over them. He gave a wise answer at a proud moment."
+    }
+  ],
+  "reflection": "What success of yours could become a snare?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

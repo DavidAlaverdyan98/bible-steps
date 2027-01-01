@@ -6,59 +6,59 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Fifteen more years",
-  "passageLabel": "Isaiah visits the sick king in the book of Isaiah",
+  "title": "Send me",
+  "passageLabel": "The Book of Isaiah, the sixth chapter",
   "passageRef": {
     "book": "ISA",
-    "chapter": 38,
-    "verses": "1-8"
+    "chapter": 6,
+    "verses": "8-13"
   },
   "estMinutes": 4,
-  "summary": "King Hezekiah is so ill that Isaiah tells him to put his house in order, because he will die. The king turns his face to the wall, weeps bitterly and prays. Before long Isaiah returns with a new message, for God has seen the tears.",
+  "summary": "The Lord asked who would go for him, and Isaiah answered that he was ready. He was told his message would meet deaf ears, yet a holy seed would remain.",
   "exercises": [
     {
       "id": "pp-20-05-e1",
       "type": "fill_gap",
-      "text": "I have heard your ___ and seen your tears.",
+      "text": "Also I heard the voice of the Lord, saying, Whom shall I ___, and who will go for us?",
       "options": [
-        "army",
-        "prayer",
-        "dream"
+        "save",
+        "send",
+        "judge"
       ],
       "answer": 1,
-      "explain": "God hears words, and he also understands weeping."
+      "explain": "God invites a willing messenger."
     },
     {
       "id": "pp-20-05-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Isaiah says that the king will die",
-        "The king weeps and prays",
-        "Isaiah brings good news",
-        "The sign of the shadow is given"
+        "The Lord asks whom to send",
+        "Isaiah volunteers",
+        "God explains the hard message",
+        "A holy seed remains"
       ],
-      "explain": "Not every sick person receives such an answer, but every tear is seen by God."
+      "explain": "Obedience continues even when results are slow."
     },
     {
       "id": "pp-20-05-e3",
       "type": "true_false",
-      "statement": "God scolded Hezekiah for weeping.",
-      "answer": false,
-      "explain": "He said: I have heard your prayer and seen your tears."
+      "statement": "Isaiah said, here am I, send me.",
+      "answer": true,
+      "explain": "He answered before knowing the whole task."
     },
     {
       "id": "pp-20-05-e4",
       "type": "multiple_choice",
-      "prompt": "What sign did God give the king?",
+      "prompt": "What did Isaiah ask about the hard message?",
       "options": [
-        "The shadow on the steps went back",
-        "The river stood still",
-        "A star fell from the sky",
-        "His bed began to shine"
+        "Lord, how long",
+        "Where shall I hide",
+        "Why me",
+        "What is my pay"
       ],
       "answer": 0,
-      "explain": "The shadow moved back ten steps."
+      "explain": "He wanted to know when hope would come."
     },
     {
       "id": "pp-20-05-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The wall",
-          "right": "Where Hezekiah turns his face"
+          "left": "Whom shall I send",
+          "right": "God's question"
         },
         {
-          "left": "The steps",
-          "right": "Where the shadow moves"
+          "left": "Here am I",
+          "right": "Isaiah's answer"
         },
         {
-          "left": "The fifteen years",
-          "right": "Added to his life"
+          "left": "Tenth",
+          "right": "A remnant that returns"
         },
         {
-          "left": "Isaiah",
-          "right": "Brings both messages"
+          "left": "Holy seed",
+          "right": "The substance of the land"
         }
       ],
-      "explain": "A prophet sometimes brings hard news and sometimes comfort."
+      "explain": "Judgment is not the last word."
     }
   ],
-  "reflection": "What tears would you like God to see?",
+  "reflection": "Where could you say here am I this week?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

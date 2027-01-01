@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-17",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 17,
+  "version": 1,
+  "status": "draft",
+  "title": "Children of the promise",
+  "passageLabel": "Paul's letter to the Romans, the ninth chapter",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 9,
+    "verses": "6-13"
+  },
+  "estMinutes": 4,
+  "summary": "Paul points to Isaac to show that God's true children are the children of the promise and not simply those born by natural descent. He also speaks of Rebekah, who was told that the elder would serve the younger.",
+  "exercises": [
+    {
+      "id": "pp-4-17-e1",
+      "type": "multiple_choice",
+      "prompt": "What word of promise about Sarah does Paul quote?",
+      "options": [
+        "At this time will I come, and Sarah shall have a son",
+        "In this land will I build, and Sarah shall reign",
+        "Through this river will I lead, and Sarah shall follow",
+        "On this mountain will I speak, and Sarah shall sing"
+      ],
+      "answer": 0,
+      "explain": "Isaac's birth came by a spoken promise."
+    },
+    {
+      "id": "pp-4-17-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God promises a son to Sarah",
+        "Isaac is born and the promise runs through him",
+        "Rebekah conceives twins",
+        "God speaks before the boys have done anything"
+      ],
+      "explain": "Paul shows that God's plan moves by his own call."
+    },
+    {
+      "id": "pp-4-17-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Isaac",
+          "right": "The child of the promise"
+        },
+        {
+          "left": "Rebekah",
+          "right": "Conceived twin sons"
+        },
+        {
+          "left": "The promise",
+          "right": "Rests on God who calls"
+        },
+        {
+          "left": "The elder",
+          "right": "Would serve the younger"
+        }
+      ],
+      "explain": "Paul's point is that grace comes from God's purpose, not from human works."
+    },
+    {
+      "id": "pp-4-17-e4",
+      "type": "true_false",
+      "statement": "Paul says that the children of the promise are counted as the true offspring.",
+      "answer": true,
+      "explain": "Belonging to God rests on his promise and call, not on birth alone."
+    },
+    {
+      "id": "pp-4-17-e5",
+      "type": "fill_gap",
+      "text": "In ___ shall thy seed be called.",
+      "options": [
+        "Lot",
+        "Ishmael",
+        "Isaac"
+      ],
+      "answer": 2,
+      "explain": "Paul uses this sentence to explain how God's promise runs."
+    }
+  ],
+  "reflection": "How does it comfort you that God's call does not begin with your achievements?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

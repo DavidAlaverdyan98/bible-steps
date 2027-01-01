@@ -6,22 +6,22 @@
   "position": 13,
   "version": 1,
   "status": "draft",
-  "title": "A golden god at the foot of the mountain",
-  "passageLabel": "The golden calf in Exodus",
+  "title": "Frogs everywhere",
+  "passageLabel": "The Book of Exodus, the eighth chapter",
   "passageRef": {
     "book": "EXO",
-    "chapter": 32,
-    "verses": "1-20"
+    "chapter": 8,
+    "verses": "1-15"
   },
   "estMinutes": 4,
-  "summary": "Moses stays long on the mountain, and the people lose patience and ask Aaron to make them a god they can see. While they dance around a golden calf, Moses is asking God to spare them. When he comes down and sees it, he breaks the tablets in anger.",
+  "summary": "Frogs filled the houses, beds and ovens of Egypt. Pharaoh asked Moses to pray and promised to let the people go, but when the trouble passed he hardened his heart again.",
   "exercises": [
     {
       "id": "pp-7-13-e1",
       "type": "true_false",
-      "statement": "God offered to make a new nation from Moses, but Moses prayed for the old one.",
-      "answer": true,
-      "explain": "He put the people before his own greatness."
+      "statement": "Pharaoh told Moses to leave the frogs in the land.",
+      "answer": false,
+      "explain": "Pharaoh asked Moses to pray that the frogs would be taken away. For a moment he admitted that only the Lord could help."
     },
     {
       "id": "pp-7-13-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Aaron",
-          "right": "Gives in to the crowd"
+          "left": "The frogs",
+          "right": "Came into houses and beds"
         },
         {
-          "left": "The people",
-          "right": "Want a god they can see"
+          "left": "The magicians",
+          "right": "Also brought up frogs"
         },
         {
-          "left": "Joshua",
-          "right": "Hears a noise in the camp"
+          "left": "Pharaoh",
+          "right": "Promised and then broke his word"
         },
         {
           "left": "Moses",
-          "right": "Stands up for the guilty"
+          "right": "Cried to the Lord about the frogs"
         }
       ],
-      "explain": "Moses loved the people enough to be angry and to pray for them."
+      "explain": "Relief can make a hard heart forget its promise."
     },
     {
       "id": "pp-7-13-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The people grow tired of waiting",
-        "Aaron makes the calf",
-        "Moses prays on the mountain",
-        "Moses comes down and sees the dancing"
+        "Aaron stretches out his rod over the waters",
+        "Frogs cover the land of Egypt",
+        "Pharaoh asks Moses to pray",
+        "Pharaoh hardens his heart when relief comes"
       ],
-      "explain": "When God seems slow, people are quick to make other gods."
+      "explain": "The frogs died, but the lesson was not learned."
     },
     {
       "id": "pp-7-13-e4",
       "type": "fill_gap",
-      "text": "They have quickly turned aside from the ___ I commanded them, said the Lord.",
+      "text": "There is none like unto the ___ our God.",
       "options": [
-        "feast",
-        "city",
-        "way"
+        "king",
+        "river",
+        "Lord"
       ],
       "answer": 2,
-      "explain": "Only weeks before, they had promised to obey."
+      "explain": "Moses wanted Pharaoh to learn who God is."
     },
     {
       "id": "pp-7-13-e5",
       "type": "multiple_choice",
-      "prompt": "What did Moses do with the golden calf?",
+      "prompt": "When did Pharaoh ask for the frogs to be removed?",
       "options": [
-        "He hid it in a cave",
-        "He gave it back to its owners",
-        "He sent it to Pharaoh",
-        "He burned it, ground it to powder and scattered it on water"
+        "Within the same hour",
+        "In a month",
+        "At the next harvest",
+        "To morrow"
       ],
       "answer": 3,
-      "explain": "Nothing was left of the god made by human hands."
+      "explain": "Moses agreed, so that Pharaoh would see the Lord's hand."
     }
   ],
-  "reflection": "What do you turn to when God seems to be silent?",
+  "reflection": "What promise did you make in trouble and need to keep in calm times?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

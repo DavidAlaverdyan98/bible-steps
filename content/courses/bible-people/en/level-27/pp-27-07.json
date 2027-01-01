@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Eliphaz explains",
+  "passageLabel": "The Book of Job, the fourth chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 4,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "Eliphaz spoke first, reminding Job how he once strengthened others. Then he suggested that the innocent do not perish and that those who sow wickedness reap it, as if Job must have done wrong.",
+  "exercises": [
+    {
+      "id": "pp-27-07-e1",
+      "type": "true_false",
+      "statement": "Eliphaz suggested that suffering follows wrongdoing.",
+      "answer": true,
+      "explain": "The book will question this idea."
+    },
+    {
+      "id": "pp-27-07-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Eliphaz",
+          "right": "The first to speak"
+        },
+        {
+          "left": "Weak hands",
+          "right": "Job had strengthened them"
+        },
+        {
+          "left": "Knees",
+          "right": "Job had strengthened the feeble"
+        },
+        {
+          "left": "Plow iniquity",
+          "right": "Reap the same"
+        }
+      ],
+      "explain": "A half truth can wound a suffering friend."
+    },
+    {
+      "id": "pp-27-07-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Eliphaz asks leave to speak",
+        "He praises Job's past help",
+        "He says trouble now troubles him",
+        "He links suffering to sin"
+      ],
+      "explain": "Easy answers are not always true."
+    },
+    {
+      "id": "pp-27-07-e4",
+      "type": "fill_gap",
+      "text": "Behold, thou hast instructed many, and thou hast strengthened the ___ hands.",
+      "options": [
+        "strong",
+        "weak",
+        "clean"
+      ],
+      "answer": 1,
+      "explain": "He praised Job before doubting him."
+    },
+    {
+      "id": "pp-27-07-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Eliphaz remind Job that he had done before?",
+      "options": [
+        "Written a psalm",
+        "Built a city",
+        "Strengthened the weak",
+        "Led an army"
+      ],
+      "answer": 2,
+      "explain": "He turned that back on Job."
+    }
+  ],
+  "reflection": "Have you offered an explanation when a friend needed compassion?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

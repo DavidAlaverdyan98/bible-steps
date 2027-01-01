@@ -23,6 +23,8 @@ import {
 } from './backend';
 import type { Database } from './database.types';
 import { challengesApiOver, type ChallengesApi } from './challengesApi';
+import { emailAuthOver, type EmailAuthApi } from './emailAuth';
+import { supportApiOver, type SupportApi } from './supportApi';
 import { friendsApiOver, type FriendsApi } from './friendsApi';
 import { readSessionError } from './sessionErrors';
 
@@ -34,6 +36,9 @@ function client(config: SupabaseEnv): SupabaseClient<Database> {
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: false,
+      // D105: PKCE, used by the email-code flows. Apple and Google ID tokens, refreshes and the
+      // saved session work the same with it, so nobody is signed out. Keep it.
+      flowType: 'pkce',
     },
   });
   // Supabase's advice for React Native: refresh the token only while the app is in front.
@@ -86,11 +91,17 @@ async function functionError(error: unknown): Promise<ApiError> {
 const REQUEST_TIMEOUT_MS = 30_000;
 
 /** The read-only lists the Friends screens use (D75, D77). */
-type FriendListFunction = 'get_friends' | 'get_friend_requests' | 'get_blocked_users';
+type FriendListFunction =
+  'get_friends' | 'get_friend_requests' | 'get_blocked_users' | 'get_support_status';
 
 export function supabaseBackend(
   config: SupabaseEnv,
-): Backend & { friends: FriendsApi; challenges: ChallengesApi } {
+): Backend & {
+  friends: FriendsApi;
+  challenges: ChallengesApi;
+  support: SupportApi;
+  emailAuth: EmailAuthApi;
+} {
   const supabase = client(config);
 
   async function call<T>(name: string, body: Record<string, unknown>, schema: z.ZodType<T>) {
@@ -142,6 +153,8 @@ export function supabaseBackend(
   return {
     friends: friendsApiOver(call, list),
     challenges: challengesApiOver(call),
+    support: supportApiOver(call, list),
+    emailAuth: emailAuthOver(supabase),
     currentUser,
     async signIn({ provider, token, nonce }) {
       try {
@@ -152,6 +165,8 @@ export function supabaseBackend(
         });
         if (error || !data.user)
           return err({ kind: 'server', ...(error?.status && { status: error.status }) });
+        // D105: a fresh token comes from the database, which keeps no name (R26).
+        await supabase.auth.refreshSession().catch(() => undefined);
         return ok(toUser(data.user));
       } catch {
         return err({ kind: 'offline' });
@@ -169,6 +184,12 @@ export function supabaseBackend(
             const created = await supabase.auth.signUp({ email, password });
             if (!created.error && created.data.user && created.data.session) {
               return ok(toUser(created.data.user));
+            }
+            // D105: the local stack confirms emails, and supabase/seed.sql confirms @local.test
+            // addresses at once, so the new account signs in with its password.
+            if (!created.error) {
+              const again = await supabase.auth.signInWithPassword({ email, password });
+              if (!again.error) return ok(toUser(again.data.user));
             }
             if (created.error && isAuthRetryableFetchError(created.error)) {
               return err({ kind: 'offline' });

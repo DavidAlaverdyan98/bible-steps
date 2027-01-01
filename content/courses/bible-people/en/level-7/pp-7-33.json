@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-33",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 33,
+  "version": 1,
+  "status": "draft",
+  "title": "Thunder on Sinai",
+  "passageLabel": "The Book of Exodus, the nineteenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 19,
+    "verses": "16-25"
+  },
+  "estMinutes": 4,
+  "summary": "On the third day there were thunders, lightnings, a thick cloud and a loud trumpet. The Lord came down on Sinai in fire, and Moses went up while the people stood at the foot and trembled.",
+  "exercises": [
+    {
+      "id": "pp-7-33-e1",
+      "type": "multiple_choice",
+      "prompt": "How did the Lord come down upon mount Sinai?",
+      "options": [
+        "In a gentle gust of rain",
+        "Upon a golden chariot",
+        "In fire, with smoke",
+        "In a dream to every family"
+      ],
+      "answer": 2,
+      "explain": "The whole mountain quaked greatly."
+    },
+    {
+      "id": "pp-7-33-e2",
+      "type": "true_false",
+      "statement": "The people in the camp were calm and heard no sound at all.",
+      "answer": false,
+      "explain": "All the people in the camp trembled at the sound of the trumpet. The sight showed how holy God is."
+    },
+    {
+      "id": "pp-7-33-e3",
+      "type": "fill_gap",
+      "text": "Mount Sinai was altogether on a smoke, because the Lord descended upon it in ___.",
+      "options": [
+        "snow",
+        "fire",
+        "gold"
+      ],
+      "answer": 1,
+      "explain": "Fire showed his glory and purity."
+    },
+    {
+      "id": "pp-7-33-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people prepare for the third day",
+        "Thunder and cloud cover the mountain",
+        "The Lord descends in fire",
+        "Moses goes up to him"
+      ],
+      "explain": "Later, Christ is called the one mediator."
+    },
+    {
+      "id": "pp-7-33-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Third day",
+          "right": "Thunders and lightnings appeared"
+        },
+        {
+          "left": "The trumpet",
+          "right": "Sounded louder and louder"
+        },
+        {
+          "left": "The people",
+          "right": "Stood at the lower part of the mountain"
+        },
+        {
+          "left": "Moses",
+          "right": "Called up to the top"
+        }
+      ],
+      "explain": "The people needed a mediator to come near God."
+    }
+  ],
+  "reflection": "How does remembering God's holiness change the way you pray?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

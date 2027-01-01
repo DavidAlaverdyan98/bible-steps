@@ -1,0 +1,93 @@
+{
+  "id": "pp-11-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 11,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "At the gate",
+  "passageLabel": "The Book of Ruth, the fourth chapter",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 4,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Boaz sat at the city gate with ten elders and spoke to the nearer kinsman. That man would not redeem, so Boaz took the duty, and the people blessed him and Ruth.",
+  "exercises": [
+    {
+      "id": "pp-11-09-e1",
+      "type": "true_false",
+      "statement": "The nearer kinsman insisted on redeeming everything himself.",
+      "answer": false,
+      "explain": "The nearer kinsman gave up his right to redeem. Boaz was then free to act."
+    },
+    {
+      "id": "pp-11-09-e2",
+      "type": "fill_gap",
+      "text": "Ye are witnesses this day, that I have bought all that was ___.",
+      "options": [
+        "Goliath's",
+        "Pharaoh's",
+        "Elimelech's"
+      ],
+      "answer": 2,
+      "explain": "Boaz acted openly and lawfully."
+    },
+    {
+      "id": "pp-11-09-e3",
+      "type": "multiple_choice",
+      "prompt": "Where did Boaz settle the matter?",
+      "options": [
+        "In the house of the king",
+        "In the temple at Shiloh",
+        "At the gate of the city",
+        "By the river of Jordan"
+      ],
+      "answer": 2,
+      "explain": "The gate was where public business was done."
+    },
+    {
+      "id": "pp-11-09-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ten elders",
+          "right": "Sat as witnesses"
+        },
+        {
+          "left": "Shoe",
+          "right": "Given to confirm the agreement"
+        },
+        {
+          "left": "Ruth",
+          "right": "Was taken to be Boaz's wife"
+        },
+        {
+          "left": "Rachel and Leah",
+          "right": "Named in the people's blessing"
+        }
+      ],
+      "explain": "Redemption was paid openly, with witnesses."
+    },
+    {
+      "id": "pp-11-09-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Boaz goes up to the gate",
+        "He calls the kinsman and the elders",
+        "The kinsman refuses",
+        "Boaz redeems the field and takes Ruth as wife"
+      ],
+      "explain": "Many see in Boaz a picture of Christ, our Redeemer."
+    }
+  ],
+  "reflection": "What does it mean to you that God can redeem a broken story?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

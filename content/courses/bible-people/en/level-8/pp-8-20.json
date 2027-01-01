@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "The sun stands still",
+  "passageLabel": "The Book of Joshua, the tenth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 10,
+    "verses": "6-14"
+  },
+  "estMinutes": 4,
+  "summary": "Gibeon was attacked and Joshua marched all night to help. God told him not to fear, sent great hailstones, and when Joshua prayed the sun stood still until the battle was won.",
+  "exercises": [
+    {
+      "id": "pp-8-20-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Joshua say before all Israel?",
+      "options": [
+        "Rain, fall upon the enemy camp",
+        "Walls, rise up around the city",
+        "River, turn back to its source",
+        "Sun, stand thou still upon Gibeon"
+      ],
+      "answer": 3,
+      "explain": "The Bible says no day like it came before or after."
+    },
+    {
+      "id": "pp-8-20-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gibeon sends for help",
+        "Joshua marches through the night",
+        "Great stones fall from heaven",
+        "The sun stands still until the victory"
+      ],
+      "explain": "Joshua had learned to pray with confidence."
+    },
+    {
+      "id": "pp-8-20-e3",
+      "type": "true_false",
+      "statement": "Joshua waited many weeks before he went to help Gibeon.",
+      "answer": false,
+      "explain": "Joshua marched from Gilgal all night to help Gibeon. He kept his word to those he had promised to protect."
+    },
+    {
+      "id": "pp-8-20-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gibeon",
+          "right": "The city that asked for help"
+        },
+        {
+          "left": "Five kings",
+          "right": "Gathered against Gibeon"
+        },
+        {
+          "left": "Hailstones",
+          "right": "Fell on the fleeing army"
+        },
+        {
+          "left": "Ajalon",
+          "right": "The valley where the moon stayed"
+        }
+      ],
+      "explain": "God heard Joshua's bold prayer."
+    },
+    {
+      "id": "pp-8-20-e5",
+      "type": "fill_gap",
+      "text": "The Lord hearkened unto the voice of a man: for the Lord ___ for Israel.",
+      "options": [
+        "fought",
+        "slept",
+        "sang"
+      ],
+      "answer": 0,
+      "explain": "The day showed that the battle was God's."
+    }
+  ],
+  "reflection": "What bold request could you bring to God in faith?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

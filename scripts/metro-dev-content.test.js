@@ -1,11 +1,19 @@
 const {
+  APP_BUNDLE,
+  APPROVED_BUNDLE,
+  bundlesDrafts,
   DEV_BUNDLE,
   DEV_BUNDLE_EMPTY,
   LOCAL_AUTH,
   LOCAL_AUTH_EMPTY,
   ALL_LEVELS,
   ALL_LEVELS_EMPTY,
+  DEV_SUPPORT,
+  DEV_SUPPORT_EMPTY,
+  SUPPORT_PANEL,
+  SUPPORT_PANEL_EMPTY,
   bundlesTestCourse,
+  bundlesTestPayments,
   guardTestCourse,
 } = require('./metro-dev-content');
 
@@ -67,6 +75,36 @@ describe('D69, D81: dev-only modules in Metro bundles', () => {
     }
   });
 
+  const resolveTo = (channel, filePath, buildProfile) =>
+    guardTestCourse(
+      () => channel,
+      () => buildProfile,
+    )({ resolveRequest: () => ({ type: 'sourceFile', filePath }) }, './x', 'ios');
+
+  it('D92: only the development channel bundles the dev gallery support panel', () => {
+    expect(resolveTo('development', SUPPORT_PANEL).filePath).toBe(SUPPORT_PANEL);
+    for (const channel of ['preview', 'production', undefined]) {
+      expect(resolveTo(channel, SUPPORT_PANEL).filePath).toBe(SUPPORT_PANEL_EMPTY);
+    }
+  });
+
+  it('D106: development and preview bundles have the test payment source', () => {
+    expect(bundlesTestPayments('development', undefined)).toBe(true);
+    expect(bundlesTestPayments('preview', undefined)).toBe(true);
+    expect(resolveTo('development', DEV_SUPPORT).filePath).toBe(DEV_SUPPORT);
+    expect(resolveTo('preview', DEV_SUPPORT).filePath).toBe(DEV_SUPPORT);
+  });
+
+  it('D106: production and store-test bundles never have the test payment source', () => {
+    for (const channel of ['production', undefined, '', 'Preview']) {
+      expect(bundlesTestPayments(channel, undefined)).toBe(false);
+      expect(resolveTo(channel, DEV_SUPPORT).filePath).toBe(DEV_SUPPORT_EMPTY);
+    }
+    expect(bundlesTestPayments('preview', 'store-test')).toBe(false);
+    expect(resolveTo('preview', DEV_SUPPORT, 'store-test').filePath).toBe(DEV_SUPPORT_EMPTY);
+    expect(resolveTo('production', DEV_SUPPORT, 'store-test').filePath).toBe(DEV_SUPPORT_EMPTY);
+  });
+
   it('D69: every other module resolves as usual', () => {
     const resolve = guardTestCourse(() => 'production');
     expect(resolve(context, './schema', 'ios')).toEqual({ type: 'sourceFile', filePath: OTHER });
@@ -80,12 +118,36 @@ describe('D69, D81: dev-only modules in Metro bundles', () => {
     const orig = Object.getOwnPropertyDescriptor(process, 'platform');
     Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
     try {
-      expect(guardTestCourse(() => 'production')(casedContext, './generated/devBundled', 'android')).toEqual({
+      expect(
+        guardTestCourse(() => 'production')(casedContext, './generated/devBundled', 'android'),
+      ).toEqual({
         type: 'sourceFile',
         filePath: DEV_BUNDLE_EMPTY,
       });
     } finally {
       if (orig) Object.defineProperty(process, 'platform', orig);
     }
+  });
+});
+
+describe('audit issue 12: no draft text in a store bundle', () => {
+  const resolveIndex = (channel) =>
+    guardTestCourse(() => channel)(
+      { resolveRequest: () => ({ type: 'sourceFile', filePath: APP_BUNDLE }) },
+      './generated/bundled',
+      'android',
+    );
+
+  it.each(['production', undefined, '', 'Preview'])(
+    'R23: channel %p bundles the approved-only lesson index',
+    (channel) => {
+      expect(bundlesDrafts(channel)).toBe(false);
+      expect(resolveIndex(channel)).toEqual({ type: 'sourceFile', filePath: APPROVED_BUNDLE });
+    },
+  );
+
+  it.each(['development', 'preview'])('D27: channel %p keeps every lesson', (channel) => {
+    expect(bundlesDrafts(channel)).toBe(true);
+    expect(resolveIndex(channel)).toEqual({ type: 'sourceFile', filePath: APP_BUNDLE });
   });
 });

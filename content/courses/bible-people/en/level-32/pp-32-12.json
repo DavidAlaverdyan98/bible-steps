@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "He saw and testifies",
+  "passageLabel": "The Gospel of John, the nineteenth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 19,
+    "verses": "31-37"
+  },
+  "estMinutes": 4,
+  "summary": "The soldiers did not break Jesus' legs, but one pierced his side, and out came blood and water. The one who saw it bore record so that his hearers might believe, and it fulfilled Scripture.",
+  "exercises": [
+    {
+      "id": "pp-32-12-e1",
+      "type": "multiple_choice",
+      "prompt": "What came out when a soldier pierced his side?",
+      "options": [
+        "Blood and water",
+        "Only air",
+        "Fire and smoke",
+        "Oil and wine"
+      ],
+      "answer": 0,
+      "explain": "The writer says he saw it."
+    },
+    {
+      "id": "pp-32-12-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Preparation",
+          "right": "The day before the sabbath"
+        },
+        {
+          "left": "Pilate",
+          "right": "Was asked to end it"
+        },
+        {
+          "left": "Spear",
+          "right": "Pierced his side"
+        },
+        {
+          "left": "Record",
+          "right": "He that saw bare witness"
+        }
+      ],
+      "explain": "Eyewitness matters to the gospel."
+    },
+    {
+      "id": "pp-32-12-e3",
+      "type": "fill_gap",
+      "text": "A bone of him shall not be ___.",
+      "options": [
+        "hidden",
+        "broken",
+        "counted"
+      ],
+      "answer": 1,
+      "explain": "Scripture was fulfilled."
+    },
+    {
+      "id": "pp-32-12-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Jews ask Pilate",
+        "The soldiers come",
+        "One pierces his side",
+        "The witness records it"
+      ],
+      "explain": "The aim was that others might believe."
+    },
+    {
+      "id": "pp-32-12-e5",
+      "type": "true_false",
+      "statement": "The writer stresses that he saw these things.",
+      "answer": true,
+      "explain": "His testimony is meant to lead to faith."
+    }
+  ],
+  "reflection": "Who told you about Jesus from what they had known?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

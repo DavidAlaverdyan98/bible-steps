@@ -6,47 +6,47 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "What do you have in the house?",
-  "passageLabel": "Elisha helps a widow in the second book of Kings",
+  "title": "Elijah's cloak",
+  "passageLabel": "The Second Book of the Kings, the second chapter",
   "passageRef": {
     "book": "2KI",
-    "chapter": 4,
-    "verses": "1-7"
+    "chapter": 2,
+    "verses": "9-18"
   },
   "estMinutes": 4,
-  "summary": "The husband of a poor woman has died, and a man to whom she owes money wants to take her two sons as slaves. Elisha asks her what she has at home, and she can name only one thing. Behind closed doors God makes much out of this little.",
+  "summary": "Elisha asked for a double portion of Elijah's spirit and took up the fallen cloak. He struck the Jordan and crossed, and the sons of the prophets saw that Elijah's spirit rested on him.",
   "exercises": [
     {
       "id": "pp-18-03-e1",
       "type": "fill_gap",
-      "text": "Your servant has nothing except a small jar of ___.",
+      "text": "The spirit of Elijah doth rest on ___.",
       "options": [
-        "oil",
-        "gold",
-        "water"
+        "Elisha",
+        "Gehazi",
+        "Ahab"
       ],
       "answer": 0,
-      "explain": "God began with the thing that was already there."
+      "explain": "The sons of the prophets recognised it."
     },
     {
       "id": "pp-18-03-e2",
       "type": "multiple_choice",
-      "prompt": "Why did the widow close the door?",
+      "prompt": "What did Elisha cry as Elijah was taken?",
       "options": [
-        "The wind was strong",
-        "She wanted to sleep",
-        "She was afraid of thieves",
-        "Elisha told her to do it"
+        "Come back now",
+        "Where is my king",
+        "Save me",
+        "My father, my father"
       ],
       "answer": 3,
-      "explain": "It was a quiet miracle for the family and not a show."
+      "explain": "He grieved his master."
     },
     {
       "id": "pp-18-03-e3",
       "type": "true_false",
-      "statement": "Elisha went into the house and poured the oil himself.",
-      "answer": false,
-      "explain": "The widow and her sons did it together, while Elisha was not there."
+      "statement": "Elisha picked up the mantle that fell from Elijah.",
+      "answer": true,
+      "explain": "The work passed on to a new servant."
     },
     {
       "id": "pp-18-03-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The dead husband",
-          "right": "Had honoured the Lord"
+          "left": "Chariot of fire",
+          "right": "Appeared as Elijah was taken"
         },
         {
-          "left": "The lender",
-          "right": "Wants to take the boys"
+          "left": "Mantle",
+          "right": "Fell from Elijah"
         },
         {
-          "left": "The sons",
-          "right": "Bring jar after jar"
+          "left": "Fifty strong men",
+          "right": "Searched three days"
         },
         {
-          "left": "The widow",
-          "right": "Pours without stopping"
+          "left": "Jericho",
+          "right": "Where Elisha waited"
         }
       ],
-      "explain": "Everyone in the family had a part in the miracle."
+      "explain": "The search did not find him, as Elisha had said."
     },
     {
       "id": "pp-18-03-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The widow cries to Elisha for help",
-        "The family collects empty jars",
-        "All the jars are filled",
-        "The family can live on the rest"
+        "Elisha asks for a double portion",
+        "Elijah is taken up",
+        "Elisha strikes the water",
+        "Fifty men search for three days"
       ],
-      "explain": "Elisha did not only pay a bill, he gave a family its future back."
+      "explain": "A new season of ministry began."
     }
   ],
-  "reflection": "What small thing in your house or hands could God use?",
+  "reflection": "What gift or task has been passed on to you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

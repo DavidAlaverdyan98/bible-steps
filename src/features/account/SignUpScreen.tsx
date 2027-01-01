@@ -3,23 +3,28 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { Provider } from '@/api/backend';
-import { MIN_ACCOUNT_AGE } from '@/domain/config.ts';
-import type { Result } from '@/lib/result';
-import { Hero } from '@/ui/hero/Hero';
+import { MIN_ACCOUNT_AGE, PASSWORD_MIN_CHARS } from '@/domain/config.ts';
+import { ok, type Result } from '@/lib/result';
 import { Button } from '@/ui/Button';
 import { Checkbox } from '@/ui/Checkbox';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
-import type { FlowError, SignInOutcome } from './accountFlow';
+import type { SignInOutcome } from './accountFlow';
+import type { EmailSignInError } from './emailFlow';
+import { EmailSignIn, type EmailActions } from './EmailSignIn';
 import type { LocalTestAccount, LocalTestAccountId } from './localTestAccounts';
+import { SignInButtons } from './SignInButtons';
+import { SignUpHeader } from './SignUpHeader';
+import { signInErrorKey } from './signInErrors';
 import { LocalSaveWarning } from '../lesson/LocalSaveWarning';
 import { LoseUnsavedSheet } from './LoseUnsavedSheet';
 import { OtherAccountsLessons } from './OtherAccountsLessons';
 
-/** sign_up: after the first lesson. sign_in: from S01. consent: signed in, boxes still needed. */
-export type SignUpMode = 'sign_up' | 'sign_in' | 'consent';
+/** start: the start page after the language (D106). sign_up: from Friends, invites, Support and
+    "Save your progress". sign_in: an account made before. consent: signed in, boxes still needed. */
+export type SignUpMode = 'start' | 'sign_up' | 'sign_in' | 'consent';
 
 export type SignUpScreenProps = {
   mode: SignUpMode;
@@ -29,9 +34,13 @@ export type SignUpScreenProps = {
   googleShown: boolean;
   privacyUrl: string | undefined;
   termsUrl: string | undefined;
-  onProvider: (provider: Provider) => Promise<Result<SignInOutcome, FlowError>>;
-  onAccept: () => Promise<Result<SignInOutcome, FlowError>>;
-  onCancel: () => Promise<Result<true, FlowError>>;
+  onProvider: (provider: Provider) => Promise<Result<SignInOutcome, EmailSignInError>>;
+  /** D105: email sign-in; absent when accounts are off. */
+  email?: EmailActions | undefined;
+  /** The clock for the 60-second resend wait. */
+  now?: () => number;
+  onAccept: () => Promise<Result<SignInOutcome, EmailSignInError>>;
+  onCancel: () => Promise<Result<true, EmailSignInError>>;
   onOpenLink: (url: string) => void;
   onDone: () => void;
   /** D63: unsaved lessons from other accounts on this phone, read once signed in. */
@@ -42,12 +51,23 @@ export type SignUpScreenProps = {
   /** D81: dev-only local test accounts (empty/omitted outside local development builds). */
   localAccounts?: readonly LocalTestAccount[] | undefined;
   onLocalAccount?:
-    ((id: LocalTestAccountId) => Promise<Result<SignInOutcome, FlowError>>) | undefined;
+    ((id: LocalTestAccountId) => Promise<Result<SignInOutcome, EmailSignInError>>) | undefined;
+  /**
+   * D104: signed out, sign-up mode: "Not now" goes back without an account, and the screen says
+   * that progress without an account is only on this phone. D106, start mode: "Continue as a
+   * guest".
+   */
+  onNotNow?: (() => void) | undefined;
 };
 
 type Checks = { data: boolean; terms: boolean; age: boolean };
 
-/** S11: why sign up, the three required boxes (R27, D22), then Apple or Google (R25). */
+/**
+ * S11: why sign up, the three required boxes (R27, D22), then Apple, Google or email (R25, D105).
+ * Start mode (D106) is the start page: the lamp, a welcome, the same ways in and "Continue as a
+ * guest". It asks for no boxes first: a new account gets them right after signing in (D58), so
+ * consent and the age check still come before the account is used.
+ */
 export function SignUpScreen(props: SignUpScreenProps) {
   const { t } = useTranslation();
   const [mode, setMode] = useState(props.mode);
@@ -57,14 +77,19 @@ export function SignUpScreen(props: SignUpScreenProps) {
   const [others, setOthers] = useState(0);
   const [retryCancel, setRetryCancel] = useState(false);
   const [losing, setLosing] = useState(0);
+  const [emailOpen, setEmailOpen] = useState(false);
   const allChecked = checks.data && checks.terms && checks.age;
-  const needsChecks = mode !== 'sign_in';
+  const start = mode === 'start';
+  const needsChecks = mode !== 'sign_in' && !start;
+  // D104: only before any account is signed in here (never on the consent step).
+  const notNow = mode === 'sign_up' || start ? props.onNotNow : undefined;
 
   const finish = (
-    result: Result<SignInOutcome, FlowError>,
+    result: Result<SignInOutcome, EmailSignInError>,
     failed: 'account.failed' | 'account.consentFailed',
   ) => {
     if (result.ok) {
+      setEmailOpen(false);
       if (result.value === 'consent') {
         setMode('consent');
         return;
@@ -75,20 +100,11 @@ export function SignUpScreen(props: SignUpScreenProps) {
       else props.onDone();
       return;
     }
-    const kind = result.error.kind;
-    if (kind === 'cancelled') return;
-    setError(
-      t(
-        kind === 'offline'
-          ? 'account.offline'
-          : kind === 'unavailable'
-            ? 'account.unavailable'
-            : failed,
-      ),
-    );
+    const key = signInErrorKey(result.error, failed);
+    if (key) setError(t(key, { min: PASSWORD_MIN_CHARS }));
   };
   const run = async (
-    action: () => Promise<Result<SignInOutcome, FlowError>>,
+    action: () => Promise<Result<SignInOutcome, EmailSignInError>>,
     failed: 'account.failed' | 'account.consentFailed' = 'account.failed',
   ) => {
     setBusy(true);
@@ -119,21 +135,40 @@ export function SignUpScreen(props: SignUpScreenProps) {
     else await cancelNow();
   };
 
-  const title = {
-    sign_up: 'account.title',
-    sign_in: 'account.signInTitle',
-    consent: 'account.consentTitle',
-  } as const;
-  const body = {
-    sign_up: 'account.body',
-    sign_in: 'account.signInBody',
-    consent: 'account.consentBody',
-  } as const;
   const providerDisabled = busy || (needsChecks && !allChecked);
   const set = (key: keyof Checks) => (value: boolean) => setChecks((c) => ({ ...c, [key]: value }));
   const link = (label: string, url: string | undefined) =>
     url ? { label, onPress: () => props.onOpenLink(url) } : undefined;
 
+  const buttons = (
+    <SignInButtons
+      signUp={props.mode === 'sign_up'}
+      appleShown={props.appleShown}
+      googleShown={props.googleShown}
+      emailShown={props.email !== undefined}
+      disabled={providerDisabled}
+      busy={busy}
+      onApple={() => void run(() => props.onProvider('apple'))}
+      onGoogle={() => void run(() => props.onProvider('google'))}
+      onEmail={() => {
+        setError(null);
+        setEmailOpen(true);
+      }}
+      localAccounts={props.localAccounts}
+      onLocalAccount={
+        props.onLocalAccount
+          ? (id) => {
+              const onLocal = props.onLocalAccount;
+              if (onLocal) void run(() => onLocal(id));
+            }
+          : undefined
+      }
+      onNotNow={notNow}
+      guest={start}
+    />
+  );
+
+  // D106: on the start page everything scrolls (at 200% text the buttons don't fit a footer).
   const footer =
     mode === 'consent' ? (
       <View style={styles.buttons}>
@@ -152,67 +187,16 @@ export function SignUpScreen(props: SignUpScreenProps) {
           fullWidth
         />
       </View>
-    ) : (
-      <View style={styles.buttons}>
-        {props.appleShown ? (
-          <Button
-            label={t('account.apple')}
-            icon="logo-apple"
-            onPress={() => void run(() => props.onProvider('apple'))}
-            disabled={providerDisabled}
-            fullWidth
-          />
-        ) : null}
-        {props.googleShown ? (
-          <Button
-            label={t('account.google')}
-            icon="logo-google"
-            variant={props.appleShown ? 'secondary' : 'primary'}
-            onPress={() => void run(() => props.onProvider('google'))}
-            disabled={providerDisabled}
-            loading={busy}
-            fullWidth
-          />
-        ) : null}
-        {props.localAccounts && props.localAccounts.length > 0 && props.onLocalAccount ? (
-          <View style={styles.localSection}>
-            <Text variant="caption" color="textMuted">
-              {t('dev.localAccountsTitle')}
-            </Text>
-            <View style={styles.localRow}>
-              {props.localAccounts.map((acc) => {
-                const onLocal = props.onLocalAccount;
-                return (
-                  <View key={acc.id} style={styles.localButton}>
-                    <Button
-                      label={t('dev.localAccountButton', { label: acc.label })}
-                      variant="secondary"
-                      onPress={() => {
-                        if (onLocal) void run(() => onLocal(acc.id));
-                      }}
-                      disabled={providerDisabled}
-                      fullWidth
-                    />
-                  </View>
-                );
-              })}
-            </View>
-          </View>
-        ) : null}
-      </View>
+    ) : emailOpen || start ? null : (
+      buttons
     );
 
   return (
     <Screen scroll footer={footer}>
       <LocalSaveWarning />
-      <View style={styles.header}>
-        <Hero mood="wave" size="s" />
-        <View style={styles.headerText}>
-          <Text variant="title">{t(title[mode])}</Text>
-        </View>
-      </View>
-      <Text color="textMuted">{t(body[mode])}</Text>
-      {needsChecks ? (
+      <SignUpHeader mode={mode} />
+      {notNow && !start ? <Text color="textMuted">{t('account.localOnly')}</Text> : null}
+      {needsChecks && !emailOpen ? (
         <View style={styles.checks}>
           <Checkbox
             label={t('account.agreeData')}
@@ -246,6 +230,23 @@ export function SignUpScreen(props: SignUpScreenProps) {
           {error}
         </Text>
       ) : null}
+      {start && !emailOpen ? (
+        <>
+          {buttons}
+          <Text variant="caption" color="textMuted" align="center">
+            {t('start.guestLine')}
+          </Text>
+        </>
+      ) : null}
+      {emailOpen && props.email && mode !== 'consent' ? (
+        <EmailSignIn
+          start={props.mode === 'sign_in' ? 'sign_in' : 'sign_up'}
+          actions={props.email}
+          now={props.now ?? Date.now}
+          onSignedIn={(outcome) => finish(ok(outcome), 'account.failed')}
+          onBack={() => setEmailOpen(false)}
+        />
+      ) : null}
       <LoseUnsavedSheet
         count={losing}
         onLose={() => void cancelNow()}
@@ -268,11 +269,6 @@ export function SignUpScreen(props: SignUpScreenProps) {
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.l },
-  headerText: { flex: 1 },
   checks: { gap: spacing.s },
   buttons: { gap: spacing.m },
-  localSection: { gap: spacing.xs, paddingTop: spacing.xs },
-  localRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.s },
-  localButton: { flexGrow: 1, minWidth: 96 },
 });

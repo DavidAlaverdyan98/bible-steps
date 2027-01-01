@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "You follow me",
+  "passageLabel": "The Gospel of John, the twenty-first chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 21,
+    "verses": "20-23"
+  },
+  "estMinutes": 4,
+  "summary": "Peter turned and asked what the beloved disciple should do. Jesus answered that if he willed him to remain, what was that to Peter, and told him, follow thou me.",
+  "exercises": [
+    {
+      "id": "pp-31-22-e1",
+      "type": "fill_gap",
+      "text": "If I will that he tarry till I come, what is that to thee? ___ thou me.",
+      "options": [
+        "follow",
+        "love",
+        "feed"
+      ],
+      "answer": 0,
+      "explain": "Comparison was set aside."
+    },
+    {
+      "id": "pp-31-22-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter turns about",
+        "He asks about the other",
+        "Jesus answers him",
+        "A saying spreads among the brethren"
+      ],
+      "explain": "Our task is to follow, not to compare."
+    },
+    {
+      "id": "pp-31-22-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter",
+          "right": "Asked about the other"
+        },
+        {
+          "left": "Beloved disciple",
+          "right": "Was following"
+        },
+        {
+          "left": "Saying",
+          "right": "Spread among the brethren"
+        },
+        {
+          "left": "Rumour",
+          "right": "That he should not die"
+        }
+      ],
+      "explain": "John corrected the rumour."
+    },
+    {
+      "id": "pp-31-22-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say to Peter?",
+      "options": [
+        "Follow thou me",
+        "Wait in Jerusalem always",
+        "Do as he does",
+        "Go and ask John"
+      ],
+      "answer": 0,
+      "explain": "Each disciple has a path."
+    },
+    {
+      "id": "pp-31-22-e5",
+      "type": "true_false",
+      "statement": "Jesus told Peter not to compare himself with another.",
+      "answer": true,
+      "explain": "His call was his own."
+    }
+  ],
+  "reflection": "With whom are you tempted to compare yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

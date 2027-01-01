@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-69",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 69,
+  "version": 1,
+  "status": "draft",
+  "title": "Moses on the mountain with Jesus",
+  "passageLabel": "The Gospel of Luke, the ninth chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 9,
+    "verses": "28-36"
+  },
+  "estMinutes": 4,
+  "summary": "On a mountain the face of Jesus changed, and Moses and Elijah appeared in glory, speaking of his coming death at Jerusalem. A voice from the cloud said, This is my beloved Son: hear him.",
+  "exercises": [
+    {
+      "id": "pp-7-69-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the voice from the cloud say?",
+      "options": [
+        "Moses is greater than all",
+        "This is my beloved Son: hear him",
+        "Build three houses on this hill",
+        "Go back down at once"
+      ],
+      "answer": 1,
+      "explain": "The disciples were to listen to Jesus above all."
+    },
+    {
+      "id": "pp-7-69-e2",
+      "type": "fill_gap",
+      "text": "Peter said, let us make three ___.",
+      "options": [
+        "thrones",
+        "altars",
+        "tabernacles"
+      ],
+      "answer": 2,
+      "explain": "He did not yet understand what he saw."
+    },
+    {
+      "id": "pp-7-69-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus goes up to pray",
+        "His face and clothing are changed",
+        "Moses and Elijah appear with him",
+        "The voice from the cloud speaks"
+      ],
+      "explain": "Moses at last stood in the land and saw God's Son."
+    },
+    {
+      "id": "pp-7-69-e4",
+      "type": "true_false",
+      "statement": "Moses and Elijah talked with Jesus about what he would do at Jerusalem.",
+      "answer": true,
+      "explain": "They spoke of his decease, his departure."
+    },
+    {
+      "id": "pp-7-69-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Appeared in glory"
+        },
+        {
+          "left": "Elijah",
+          "right": "Appeared with Moses"
+        },
+        {
+          "left": "Peter, John and James",
+          "right": "Went up to pray"
+        },
+        {
+          "left": "The voice",
+          "right": "Came out of the cloud"
+        }
+      ],
+      "explain": "The law and the prophets point to the Son."
+    }
+  ],
+  "reflection": "How will you hear Jesus in the week ahead?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

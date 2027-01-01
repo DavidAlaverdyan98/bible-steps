@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "A king who listened",
+  "passageLabel": "The Gospel of Mark, the sixth chapter",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 6,
+    "verses": "14-20"
+  },
+  "estMinutes": 4,
+  "summary": "Herod feared John, knowing he was a just and holy man, and heard him gladly even while holding him in prison. John had said it was not lawful for Herod to have his brother's wife.",
+  "exercises": [
+    {
+      "id": "pp-28-18-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did Herod fear John?",
+      "options": [
+        "John had money",
+        "John was his brother",
+        "He knew John was a just man and holy",
+        "John had an army"
+      ],
+      "answer": 2,
+      "explain": "He watched over him."
+    },
+    {
+      "id": "pp-28-18-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Herod arrests John",
+        "Herodias wants him killed",
+        "Herod protects him for fear",
+        "He hears him gladly"
+      ],
+      "explain": "Conviction without change is not safe."
+    },
+    {
+      "id": "pp-28-18-e3",
+      "type": "true_false",
+      "statement": "Herod heard John gladly but kept him in prison.",
+      "answer": true,
+      "explain": "Interest is not the same as repentance."
+    },
+    {
+      "id": "pp-28-18-e4",
+      "type": "fill_gap",
+      "text": "For Herod feared John, knowing that he was a just man and an holy, and ___ him.",
+      "options": [
+        "observed",
+        "forgot",
+        "mocked"
+      ],
+      "answer": 0,
+      "explain": "He was torn in two directions."
+    },
+    {
+      "id": "pp-28-18-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Herodias",
+          "right": "Had a quarrel against John"
+        },
+        {
+          "left": "Herod",
+          "right": "Heard him gladly"
+        },
+        {
+          "left": "John",
+          "right": "Said it was not lawful"
+        },
+        {
+          "left": "Prison",
+          "right": "Where he was bound"
+        }
+      ],
+      "explain": "Listening without obeying leaves the heart divided."
+    }
+  ],
+  "reflection": "Do you listen gladly but delay to act?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

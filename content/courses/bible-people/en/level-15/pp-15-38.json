@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-38",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 38,
+  "version": 1,
+  "status": "draft",
+  "title": "Who am I",
+  "passageLabel": "The Second Book of Samuel, the seventh chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 7,
+    "verses": "18-29"
+  },
+  "estMinutes": 4,
+  "summary": "David sat before the Lord and asked, Who am I? He marvelled at God's goodness, praised him for redeeming Israel and asked him to do as he had said.",
+  "exercises": [
+    {
+      "id": "pp-15-38-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did David sit when he prayed?",
+      "options": [
+        "Before the Lord",
+        "In his own hall",
+        "Among the army",
+        "At the city gate"
+      ],
+      "answer": 0,
+      "explain": "Humility brought him into God's presence."
+    },
+    {
+      "id": "pp-15-38-e2",
+      "type": "true_false",
+      "statement": "David asked God to fulfil the word he had spoken.",
+      "answer": true,
+      "explain": "He prayed according to God's own promise."
+    },
+    {
+      "id": "pp-15-38-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Before the Lord",
+          "right": "Where David sat"
+        },
+        {
+          "left": "Redeemed people",
+          "right": "Praised as one of a kind"
+        },
+        {
+          "left": "Servant",
+          "right": "How David calls himself"
+        },
+        {
+          "left": "Blessing",
+          "right": "Asked for his house for ever"
+        }
+      ],
+      "explain": "Great promises call for humble prayer."
+    },
+    {
+      "id": "pp-15-38-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David sits before the Lord",
+        "He asks who he is",
+        "He praises God's greatness",
+        "He asks God to bless his house"
+      ],
+      "explain": "Wonder turned into worship."
+    },
+    {
+      "id": "pp-15-38-e5",
+      "type": "fill_gap",
+      "text": "Who am I, O Lord God? and what is my ___, that thou hast brought me hitherto?",
+      "options": [
+        "house",
+        "army",
+        "song"
+      ],
+      "answer": 0,
+      "explain": "He remembered how small he had been."
+    }
+  ],
+  "reflection": "When did God's kindness leave you asking, who am I?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

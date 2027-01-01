@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "As in the days of Noah",
+  "passageLabel": "The Gospel of Matthew, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 24,
+    "verses": "36-44"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus compares his coming to the days of Noah, when people ate, drank and married until the flood surprised them. He tells his followers to stay watchful, because no one knows the day.",
+  "exercises": [
+    {
+      "id": "pp-2-11-e1",
+      "type": "true_false",
+      "statement": "Jesus said that no one knows the day or the hour, not even the angels.",
+      "answer": true,
+      "explain": "For that reason he urged his listeners to be ready at all times."
+    },
+    {
+      "id": "pp-2-11-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "People live as usual in Noah's day",
+        "Noah enters the ark",
+        "The flood comes and takes them away",
+        "Jesus tells his followers to watch"
+      ],
+      "explain": "He moves from an old story to a present call."
+    },
+    {
+      "id": "pp-2-11-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The days of Noah",
+          "right": "A picture of the Lord's coming"
+        },
+        {
+          "left": "The flood",
+          "right": "Took them all away"
+        },
+        {
+          "left": "Two in the field",
+          "right": "One taken and one left"
+        },
+        {
+          "left": "The householder",
+          "right": "Would have watched if he had known the hour"
+        }
+      ],
+      "explain": "Jesus uses familiar scenes to wake his hearers."
+    },
+    {
+      "id": "pp-2-11-e4",
+      "type": "fill_gap",
+      "text": "Watch therefore, for ye know not what hour your Lord doth ___.",
+      "options": [
+        "sleep",
+        "come",
+        "speak"
+      ],
+      "answer": 1,
+      "explain": "The call is to live each day in readiness and faith."
+    },
+    {
+      "id": "pp-2-11-e5",
+      "type": "multiple_choice",
+      "prompt": "What were people doing before the flood, as Jesus describes it?",
+      "options": [
+        "Hiding in caves on the hills",
+        "Praying and fasting together",
+        "Building many strong ships",
+        "Eating, drinking and marrying"
+      ],
+      "answer": 3,
+      "explain": "Ordinary life went on, and they paid no attention to the warning."
+    }
+  ],
+  "reflection": "What would it look like for you to live watchfully this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

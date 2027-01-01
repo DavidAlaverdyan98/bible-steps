@@ -6,22 +6,22 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Music for a troubled king",
-  "passageLabel": "David plays for Saul in the first book of Samuel",
+  "title": "The harp",
+  "passageLabel": "The First Book of Samuel, the sixteenth chapter",
   "passageRef": {
     "book": "1SA",
     "chapter": 16,
     "verses": "14-23"
   },
   "estMinutes": 4,
-  "summary": "King Saul has no peace, and his servants look for someone who plays the harp well. One of them knows a son of Jesse who can play, is brave and has the Lord with him. So the shepherd boy enters the palace, and when he plays, Saul feels better.",
+  "summary": "Saul was troubled, and a servant praised David as a skilful player, brave and with the Lord. David was sent with gifts, served the king and refreshed him with his harp.",
   "exercises": [
     {
       "id": "pp-15-02-e1",
       "type": "true_false",
-      "statement": "A servant told Saul about David before Saul knew him.",
-      "answer": true,
-      "explain": "The servant praised his music, his courage and his wise words, and said that the Lord was with him."
+      "statement": "A servant described David as one whom the Lord had left.",
+      "answer": false,
+      "explain": "A servant described David as one whom the Lord was with. His reputation had grown while he kept sheep."
     },
     {
       "id": "pp-15-02-e2",
@@ -29,23 +29,23 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Saul",
-          "right": "Has no peace"
-        },
-        {
-          "left": "The servant",
-          "right": "Knows a good player"
+          "left": "Servant",
+          "right": "Knew of Jesse's son"
         },
         {
           "left": "Jesse",
-          "right": "Sends his son with gifts"
+          "right": "Sent bread, wine and a kid"
         },
         {
-          "left": "David",
-          "right": "Plays the harp"
+          "left": "Armour bearer",
+          "right": "The office Saul gave David"
+        },
+        {
+          "left": "Harp",
+          "right": "David played it with his hand"
         }
       ],
-      "explain": "God opens a door to the palace through one servant's word."
+      "explain": "Skill learned in lonely hours served others."
     },
     {
       "id": "pp-15-02-e3",
@@ -53,39 +53,39 @@
       "prompt": "Put these events in order.",
       "items": [
         "Saul is troubled",
-        "A servant speaks about David",
-        "Messengers come to Jesse",
-        "David plays and Saul feels better"
+        "A servant mentions David",
+        "Jesse sends David with gifts",
+        "David plays and Saul is refreshed"
       ],
-      "explain": "The next king first enters the palace as someone who serves."
+      "explain": "God opened a door into the palace."
     },
     {
       "id": "pp-15-02-e4",
       "type": "multiple_choice",
-      "prompt": "What happened when David played for Saul?",
+      "prompt": "What did David do when the evil spirit troubled Saul?",
       "options": [
-        "The guards left the palace",
-        "Saul fell asleep for a week",
-        "The servants began to laugh",
-        "Saul was refreshed and felt better"
+        "He called the army",
+        "He shouted at the spirit",
+        "He ran away home",
+        "He took a harp and played"
       ],
       "answer": 3,
-      "explain": "A gift learned quietly in the fields became help for another person."
+      "explain": "His music brought the king relief."
     },
     {
       "id": "pp-15-02-e5",
       "type": "fill_gap",
-      "text": "Jesse sent bread, ___ and a young goat with David.",
+      "text": "The Lord is ___ him.",
       "options": [
-        "wine",
-        "gold",
-        "honey"
+        "with",
+        "far from",
+        "against"
       ],
       "answer": 0,
-      "explain": "A father from Bethlehem sends what his home can give."
+      "explain": "This was the servant's finest word about David."
     }
   ],
-  "reflection": "What gift of yours could bring peace to someone this week?",
+  "reflection": "Which skill of yours could bring comfort to someone?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

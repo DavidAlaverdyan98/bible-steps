@@ -1,8 +1,10 @@
+import type { ContentLanguage } from '../schema';
 import type { Person } from '../people';
 import { bundledCourses, bundledLessons } from '../generated/bundled';
 import course from '../../../content/courses/simple-bible/course.json';
 import en from '../../../content/courses/simple-bible/en/level-1/sb-1-01.json';
 import hy from '../../../content/courses/simple-bible/hy/level-1/sb-1-01.json';
+import ru from '../../../content/courses/simple-bible/ru/level-1/sb-1-01.json';
 
 /* Tests only (D98): a small People of the Bible for screen tests. Four people:
    Adam and Eve (level 1) and Noah (level 2) are on the phone with two lessons each; Abraham
@@ -13,8 +15,8 @@ export const SAMPLE_PEOPLE: Person[] = [
   {
     id: 'adam-and-eve',
     order: 1,
-    name: { en: 'Adam and Eve', hy: 'Ադամ և Եվա' },
-    subtitle: { en: 'The first people', hy: 'Առաջին մարդիկ' },
+    name: { en: 'Adam and Eve', hy: 'Ադամ և Եվա', ru: 'Адам и Ева' },
+    subtitle: { en: 'The first people', hy: 'Առաջին մարդիկ', ru: 'Первые люди' },
     icon: 'leaf',
     lessons: ['pp-1-01', 'pp-1-02'],
     related: ['moses', 'noah'],
@@ -22,8 +24,8 @@ export const SAMPLE_PEOPLE: Person[] = [
   {
     id: 'noah',
     order: 2,
-    name: { en: 'Noah', hy: 'Նոյ' },
-    subtitle: { en: 'He built the ark', hy: 'Նա կառուցեց տապանը' },
+    name: { en: 'Noah', hy: 'Նոյ', ru: 'Ной' },
+    subtitle: { en: 'He built the ark', hy: 'Նա կառուցեց տապանը', ru: 'Он построил ковчег' },
     icon: 'ark',
     lessons: ['pp-2-01', 'pp-2-02'],
     related: ['adam-and-eve', 'abraham'],
@@ -31,8 +33,12 @@ export const SAMPLE_PEOPLE: Person[] = [
   {
     id: 'abraham',
     order: 3,
-    name: { en: 'Abraham and Sarah', hy: 'Աբրահամ և Սառա' },
-    subtitle: { en: "They trusted God's promise", hy: 'Նրանք վստահեցին Աստծո խոստմանը' },
+    name: { en: 'Abraham and Sarah', hy: 'Աբրահամ և Սառա', ru: 'Авраам и Сарра' },
+    subtitle: {
+      en: "They trusted God's promise",
+      hy: 'Նրանք վստահեցին Աստծո խոստմանը',
+      ru: 'Они доверились обещанию Бога',
+    },
     icon: 'stars',
     lessons: ['pp-3-01'],
     related: [],
@@ -41,8 +47,12 @@ export const SAMPLE_PEOPLE: Person[] = [
     // No lessons yet: hidden everywhere (D98).
     id: 'moses',
     order: 4,
-    name: { en: 'Moses', hy: 'Մովսես' },
-    subtitle: { en: 'He led his people out', hy: 'Նա դուրս բերեց իր ժողովրդին' },
+    name: { en: 'Moses', hy: 'Մովսես', ru: 'Моисей' },
+    subtitle: {
+      en: 'He led his people out',
+      hy: 'Նա դուրս բերեց իր ժողովրդին',
+      ru: 'Он вывел свой народ',
+    },
     icon: 'tablets',
     lessons: [],
     related: ['noah'],
@@ -53,28 +63,28 @@ const sampleCourse = {
   ...course,
   id: 'bible-people',
   code: 'pp',
-  title: { en: 'People of the Bible', hy: 'Աստվածաշնչի մարդիկ' },
+  title: { en: 'People of the Bible', hy: 'Աստվածաշնչի մարդիկ', ru: 'Люди Библии' },
   order: 9,
   levels: SAMPLE_PEOPLE.map((p) => ({ level: p.order, title: p.name })),
 };
 
-/** Sample lesson `pp-<level>-0<position>` in both languages, titled "Noah, second lesson". */
 /** A sample lesson's title in words (no numbers on screen, R14). */
-export function sampleTitle(level: number, position: number, lang: 'en' | 'hy'): string {
+export function sampleTitle(level: number, position: number, lang: ContentLanguage): string {
   const name = SAMPLE_PEOPLE.find((p) => p.order === level)?.name[lang] ?? '';
-  const nth = lang === 'hy' ? ['առաջին', 'երկրորդ'] : ['first', 'second'];
-  return lang === 'hy' ? `${name}, ${nth[position - 1]} դաս` : `${name}, ${nth[position - 1]} lesson`;
+  if (lang === 'hy') return `${name}, ${['առաջին', 'երկրորդ'][position - 1]} դաս`;
+  if (lang === 'ru') return `${name}, ${['первый', 'второй'][position - 1]} урок`;
+  return `${name}, ${['first', 'second'][position - 1]} lesson`;
 }
 
 function sampleLessons(level: number, position: number): unknown[] {
   const id = `pp-${level}-0${position}`;
-  return [en, hy].map((l) => ({
+  return [en, hy, ru].map((l) => ({
     ...l,
     id,
     course: 'bible-people',
     level,
     position,
-    title: sampleTitle(level, position, l.lang === 'hy' ? 'hy' : 'en'),
+    title: sampleTitle(level, position, l.lang as ContentLanguage),
     exercises: l.exercises.map((e, i) => ({ ...e, id: `${id}-e${i + 1}` })),
   }));
 }

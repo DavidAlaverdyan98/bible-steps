@@ -6,39 +6,39 @@
   "position": 11,
   "version": 1,
   "status": "draft",
-  "title": "Goodbye on the beach",
-  "passageLabel": "Paul's farewell at Miletus in the Acts of the Apostles",
+  "title": "To the Gentiles",
+  "passageLabel": "The Acts of the Apostles, the thirteenth chapter",
   "passageRef": {
     "book": "ACT",
-    "chapter": 20,
-    "verses": "17-38"
+    "chapter": 13,
+    "verses": "42-52"
   },
   "estMinutes": 4,
-  "summary": "Paul is on his way to Jerusalem and knows that chains are waiting for him there. In Miletus he calls together the leaders of the church in Ephesus. He looks back on three years with them, and in the end they all kneel down on the shore and weep.",
+  "summary": "Almost the whole city gathered to hear the word, and some were filled with envy. Paul and Barnabas said, lo, we turn to the Gentiles, and the disciples were filled with joy and the Holy Ghost.",
   "exercises": [
     {
       "id": "pp-36-11-e1",
       "type": "fill_gap",
-      "text": "I have not desired anyone's silver or gold or ___.",
+      "text": "Lo, we turn to the ___.",
       "options": [
-        "house",
-        "ship",
-        "clothing"
+        "temple",
+        "soldiers",
+        "Gentiles"
       ],
       "answer": 2,
-      "explain": "Paul had worked with his own hands and helped the weak."
+      "explain": "The gospel reached further."
     },
     {
       "id": "pp-36-11-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Paul sends for the elders",
-        "He looks back on his work",
-        "He kneels down and prays with them",
-        "They bring him to the ship"
+        "The whole city gathers",
+        "Some speak against Paul",
+        "He turns to the Gentiles",
+        "The disciples are filled with joy"
       ],
-      "explain": "Love makes goodbyes hard, and prayer makes them bearable."
+      "explain": "Rejection did not steal their gladness."
     },
     {
       "id": "pp-36-11-e3",
@@ -46,46 +46,46 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Miletus",
-          "right": "Where they say goodbye"
+          "left": "Whole city",
+          "right": "Came together to hear"
         },
         {
-          "left": "The elders of Ephesus",
-          "right": "Are to be shepherds"
+          "left": "Envy",
+          "right": "Filled some of the Jews"
         },
         {
-          "left": "The wolves",
-          "right": "A picture of false teachers"
+          "left": "Dust",
+          "right": "Shaken off their feet"
         },
         {
-          "left": "The ship",
-          "right": "Takes Paul away"
+          "left": "Joy",
+          "right": "The disciples' fruit"
         }
       ],
-      "explain": "Paul handed his friends over to God and to the word of his grace."
+      "explain": "Joy can live beside persecution."
     },
     {
       "id": "pp-36-11-e4",
       "type": "true_false",
-      "statement": "Paul told them that they would not see his face again.",
+      "statement": "Opposition led Paul to turn to the Gentiles.",
       "answer": true,
-      "explain": "That grieved them more than anything else he said."
+      "explain": "The Gentiles were glad."
     },
     {
       "id": "pp-36-11-e5",
       "type": "multiple_choice",
-      "prompt": "Which words of Jesus did Paul remind them of?",
+      "prompt": "How did the Gentiles react when they heard?",
       "options": [
-        "Blessed are the peacemakers",
-        "Do not judge",
-        "It is more blessed to give than to receive",
-        "Come to me, all who are weary"
+        "They went to sleep",
+        "They were angry",
+        "They were glad and glorified the word",
+        "They left the city"
       ],
       "answer": 2,
-      "explain": "These words are found only here in the Bible."
+      "explain": "Many believed."
     }
   ],
-  "reflection": "To whom would you like to say something important before you part?",
+  "reflection": "Where has a closed door opened another for you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

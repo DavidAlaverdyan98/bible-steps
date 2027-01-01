@@ -6,59 +6,59 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "A new beginning for Job",
-  "passageLabel": "The end of Job's story in the book of Job",
+  "title": "Friends in silence",
+  "passageLabel": "The Book of Job, the second chapter",
   "passageRef": {
     "book": "JOB",
-    "chapter": 42,
-    "verses": "1-17"
+    "chapter": 2,
+    "verses": "11-13"
   },
   "estMinutes": 4,
-  "summary": "Job admits that he has spoken about things that he did not understand. God defends him before his friends, for they did not speak rightly about God as Job did. Then Job's life is restored, and his brothers and sisters come to eat with him again.",
+  "summary": "Three friends came to comfort Job, and when they saw him they wept. They sat with him on the ground for seven days and seven nights without speaking, for his grief was very great.",
   "exercises": [
     {
       "id": "pp-27-05-e1",
       "type": "multiple_choice",
-      "prompt": "What was unusual about Job's three daughters?",
+      "prompt": "How many friends came to mourn with Job?",
       "options": [
-        "They became queens",
-        "They never left the house",
-        "They received an inheritance like their brothers",
-        "They lived in the temple"
+        "One",
+        "Seven",
+        "Three",
+        "Twelve"
       ],
       "answer": 2,
-      "explain": "Job gave them what was rare in those days."
+      "explain": "They were Eliphaz, Bildad and Zophar."
     },
     {
       "id": "pp-27-05-e2",
       "type": "fill_gap",
-      "text": "The Lord blessed the end of Job's life more than its ___.",
+      "text": "They sat down with him upon the ___ seven days and seven nights.",
       "options": [
-        "winter",
-        "middle",
-        "beginning"
+        "bed",
+        "wall",
+        "ground"
       ],
       "answer": 2,
-      "explain": "Suffering was not the last chapter."
+      "explain": "They shared his low place."
     },
     {
       "id": "pp-27-05-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Job answers the Lord",
-        "God speaks to Eliphaz",
-        "Job prays for his friends",
-        "Job lives to see his great-grandchildren"
+        "The friends hear of the trouble",
+        "They come to comfort him",
+        "They weep and tear their robes",
+        "They sit with him in silence"
       ],
-      "explain": "Job died old and full of days, at peace with God and with people."
+      "explain": "Their first response was the best one."
     },
     {
       "id": "pp-27-05-e4",
       "type": "true_false",
-      "statement": "Job's family comforted him when they came to his house.",
-      "answer": true,
-      "explain": "Each of them also brought a piece of silver and a ring of gold."
+      "statement": "The friends talked at Job from the first moment they arrived.",
+      "answer": false,
+      "explain": "The friends sat silently with Job for seven days. Being there can be comfort."
     },
     {
       "id": "pp-27-05-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Eliphaz and his friends",
-          "right": "Must ask Job to pray for them"
+          "left": "Eliphaz",
+          "right": "The Temanite"
         },
         {
-          "left": "Job's relatives",
-          "right": "Eat bread with him again"
+          "left": "Bildad",
+          "right": "The Shuhite"
         },
         {
-          "left": "The daughters",
-          "right": "Are praised for their beauty"
+          "left": "Zophar",
+          "right": "The Naamathite"
         },
         {
-          "left": "The double herds",
-          "right": "Show God's generous gift"
+          "left": "Silence",
+          "right": "For seven days"
         }
       ],
-      "explain": "Job never learned the reason, and still he found peace with God."
+      "explain": "Sometimes presence says more than words."
     }
   ],
-  "reflection": "Which hard chapter of your life would you like to place in God's hands?",
+  "reflection": "Whom could you sit with without needing to explain?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "Among the lions",
+  "passageLabel": "The Book of Daniel, the sixth chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 6,
+    "verses": "16-28"
+  },
+  "estMinutes": 4,
+  "summary": "Daniel was thrown into the den of lions while the king passed a sleepless night. In the morning Daniel answered that God had sent his angel to shut the lions' mouths, and no hurt was found on him.",
+  "exercises": [
+    {
+      "id": "pp-23-12-e1",
+      "type": "true_false",
+      "statement": "Daniel said he had tamed the lions with his own hands.",
+      "answer": false,
+      "explain": "Daniel said God's angel shut the lions' mouths. God was with him in the den."
+    },
+    {
+      "id": "pp-23-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel is thrown to the lions",
+        "A stone seals the den",
+        "The king comes early in the morning",
+        "Daniel answers alive"
+      ],
+      "explain": "God keeps those who keep faith with him."
+    },
+    {
+      "id": "pp-23-12-e3",
+      "type": "multiple_choice",
+      "prompt": "What did the king do during the night?",
+      "options": [
+        "Fasted and could not sleep",
+        "Held a feast",
+        "Led an army",
+        "Slept soundly"
+      ],
+      "answer": 0,
+      "explain": "He cared about Daniel."
+    },
+    {
+      "id": "pp-23-12-e4",
+      "type": "fill_gap",
+      "text": "My God hath sent his angel, and hath shut the lions' ___.",
+      "options": [
+        "eyes",
+        "mouths",
+        "doors"
+      ],
+      "answer": 1,
+      "explain": "This is Daniel's testimony."
+    },
+    {
+      "id": "pp-23-12-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Stone",
+          "right": "Laid on the den"
+        },
+        {
+          "left": "Fasting",
+          "right": "The king's night"
+        },
+        {
+          "left": "Morning",
+          "right": "The king went in haste"
+        },
+        {
+          "left": "Faith",
+          "right": "Daniel believed in his God"
+        }
+      ],
+      "explain": "Trust is tested in the dark."
+    }
+  ],
+  "reflection": "Where do you need courage to trust God in the dark?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

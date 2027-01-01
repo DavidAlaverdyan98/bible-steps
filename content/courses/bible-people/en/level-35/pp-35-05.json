@@ -6,34 +6,34 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "He called her by name",
-  "passageLabel": "Mary Magdalene meets the risen Jesus in the Gospel of John",
+  "title": "Why seek the living",
+  "passageLabel": "The Gospel of Luke, the twenty-fourth chapter",
   "passageRef": {
-    "book": "JHN",
-    "chapter": 20,
-    "verses": "11-18"
+    "book": "LUK",
+    "chapter": 24,
+    "verses": "1-12"
   },
   "estMinutes": 4,
-  "summary": "Peter and the other disciple have gone home, but Mary stays by the tomb and weeps. She speaks with angels and then with a man whom she does not recognise. One single word from him changes her whole world.",
+  "summary": "The women came with spices and found the stone rolled away. Two men in shining garments asked why they sought the living among the dead. They remembered his words and told the apostles.",
   "exercises": [
     {
       "id": "pp-35-05-e1",
       "type": "fill_gap",
-      "text": "I am ascending to my Father and your ___.",
+      "text": "He is not here, but is risen: remember how he ___ unto you when he was yet in Galilee.",
       "options": [
-        "village",
-        "Father",
-        "teacher"
+        "wrote",
+        "spake",
+        "sang"
       ],
       "answer": 1,
-      "explain": "The friends of Jesus now belong to the same family."
+      "explain": "His promise had been kept."
     },
     {
       "id": "pp-35-05-e2",
       "type": "true_false",
-      "statement": "Mary offered to go and take the body away herself.",
+      "statement": "The angels reminded the women of Jesus' own words.",
       "answer": true,
-      "explain": "In her love she did not ask whether she was strong enough."
+      "explain": "They then remembered."
     },
     {
       "id": "pp-35-05-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The two angels",
-          "right": "Sit where the body had been"
+          "left": "Shining garments",
+          "right": "Two men at the tomb"
         },
         {
-          "left": "The tears",
-          "right": "Keep her from seeing clearly"
+          "left": "Galilee",
+          "right": "Where he had foretold it"
         },
         {
-          "left": "Her name",
-          "right": "Opens her eyes"
+          "left": "Eleven",
+          "right": "Who heard the report"
         },
         {
-          "left": "The task",
-          "right": "Go to my brothers and tell them"
+          "left": "Idle tales",
+          "right": "How it seemed to them"
         }
       ],
-      "explain": "The first person to see the risen Jesus was a woman who would not go away."
+      "explain": "They were first to carry the news."
     },
     {
       "id": "pp-35-05-e4",
       "type": "multiple_choice",
-      "prompt": "What did the angels and Jesus both ask Mary?",
+      "prompt": "What did the two men ask?",
       "options": [
-        "What time is it",
-        "Why are you weeping",
-        "Who are you",
-        "Where is Peter"
+        "Who sent you here",
+        "Why seek ye the living among the dead",
+        "Why do you weep so early",
+        "Where is the stone now"
       ],
       "answer": 1,
-      "explain": "Jesus takes our tears seriously before he wipes them away."
+      "explain": "The question turned grief to hope."
     },
     {
       "id": "pp-35-05-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Mary stays and weeps",
-        "She sees two angels",
-        "She turns around at the sound of her name",
-        "She says: I have seen the Lord"
+        "The women find the stone rolled",
+        "Two men appear",
+        "They remember his words",
+        "They tell the apostles"
       ],
-      "explain": "Because of this, old tradition calls her the apostle to the apostles."
+      "explain": "Memory of his word gave them courage."
     }
   ],
-  "reflection": "What would it mean to you to hear Jesus say your name?",
+  "reflection": "Which words of Jesus do you need to remember?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-11-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 11,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Waiting at home",
+  "passageLabel": "The Book of Ruth, the third chapter",
+  "passageRef": {
+    "book": "RUT",
+    "chapter": 3,
+    "verses": "14-18"
+  },
+  "estMinutes": 4,
+  "summary": "Boaz sent Ruth home with six measures of barley. Naomi told her to sit still until she knew how the matter would fall, for Boaz would not rest until it was finished.",
+  "exercises": [
+    {
+      "id": "pp-11-08-e1",
+      "type": "true_false",
+      "statement": "Naomi told Ruth to sit still and wait.",
+      "answer": true,
+      "explain": "Waiting can be part of trust."
+    },
+    {
+      "id": "pp-11-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Boaz measures barley for Ruth",
+        "She returns to Naomi",
+        "She tells all that happened",
+        "Naomi tells her to wait"
+      ],
+      "explain": "The story slows down before the answer."
+    },
+    {
+      "id": "pp-11-08-e3",
+      "type": "fill_gap",
+      "text": "Sit ___, my daughter, until thou know how the matter will fall.",
+      "options": [
+        "up",
+        "down alone",
+        "still"
+      ],
+      "answer": 2,
+      "explain": "Naomi knew Boaz was a man of his word."
+    },
+    {
+      "id": "pp-11-08-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Boaz give Ruth to take home?",
+      "options": [
+        "Six measures of barley",
+        "A bag of silver",
+        "A young goat",
+        "A new robe of linen"
+      ],
+      "answer": 0,
+      "explain": "He did not let her return empty to Naomi."
+    },
+    {
+      "id": "pp-11-08-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Morning",
+          "right": "Ruth left before one could know another"
+        },
+        {
+          "left": "Barley",
+          "right": "Measured into her veil"
+        },
+        {
+          "left": "Naomi",
+          "right": "Counselled patience"
+        },
+        {
+          "left": "Boaz",
+          "right": "Would not rest until the matter was done"
+        }
+      ],
+      "explain": "Patience and action each had their place."
+    }
+  ],
+  "reflection": "What are you waiting for, and can you sit still and trust?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

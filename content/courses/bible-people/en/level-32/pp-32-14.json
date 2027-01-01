@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "It is the Lord",
+  "passageLabel": "The Gospel of John, the twenty-first chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 21,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "After a night without fish, Jesus told them from the shore to cast on the right side, and the net was full. The disciple whom Jesus loved said to Peter, it is the Lord.",
+  "exercises": [
+    {
+      "id": "pp-32-14-e1",
+      "type": "multiple_choice",
+      "prompt": "Who recognised Jesus on the shore?",
+      "options": [
+        "Thomas",
+        "The disciple whom Jesus loved",
+        "Nathanael",
+        "Peter"
+      ],
+      "answer": 1,
+      "explain": "He told Peter it was the Lord."
+    },
+    {
+      "id": "pp-32-14-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sea of Tiberias",
+          "right": "Where Jesus showed himself"
+        },
+        {
+          "left": "Sons of Zebedee",
+          "right": "Were in the boat"
+        },
+        {
+          "left": "Right side",
+          "right": "Where to cast"
+        },
+        {
+          "left": "Fisher's coat",
+          "right": "Peter girded it"
+        }
+      ],
+      "explain": "John saw, Peter acted."
+    },
+    {
+      "id": "pp-32-14-e3",
+      "type": "true_false",
+      "statement": "The beloved disciple was the last to recognise Jesus.",
+      "answer": false,
+      "explain": "The beloved disciple recognised Jesus first. Love was quick to see him."
+    },
+    {
+      "id": "pp-32-14-e4",
+      "type": "fill_gap",
+      "text": "Therefore that disciple whom Jesus loved saith unto Peter, It is the ___.",
+      "options": [
+        "Lord",
+        "shore",
+        "fisherman"
+      ],
+      "answer": 0,
+      "explain": "He saw what the others had not."
+    },
+    {
+      "id": "pp-32-14-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They go fishing",
+        "They catch nothing",
+        "They cast at Jesus' word",
+        "The beloved disciple knows him"
+      ],
+      "explain": "Obedience opened their eyes."
+    }
+  ],
+  "reflection": "What helps you recognise Jesus in daily life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,28 +6,28 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "Oil and three signs",
-  "passageLabel": "Samuel anoints Saul in the first book of Samuel",
+  "title": "A hard message",
+  "passageLabel": "The First Book of Samuel, the third chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 10,
-    "verses": "1-9"
+    "chapter": 3,
+    "verses": "11-21"
   },
   "estMinutes": 4,
-  "summary": "Samuel pours a small jar of oil on the head of a young man from Benjamin and kisses him. Then he tells Saul what he will meet on the way home: two men with good news, three men with bread, and a group of prophets with music. All of it happens that same day.",
+  "summary": "God told Samuel of the judgment on Eli's house, and Samuel was afraid to tell it. He told Eli everything, and the Lord was with him as he grew, so that all Israel knew he was a prophet.",
   "exercises": [
     {
       "id": "pp-12-08-e1",
       "type": "multiple_choice",
-      "prompt": "What would the two men tell Saul?",
+      "prompt": "What did Eli say when he heard the message?",
       "options": [
-        "The feast was ready",
-        "His father had died",
-        "A war had begun",
-        "The lost donkeys had been found"
+        "Call the army to the temple",
+        "I do not believe a word of it",
+        "Send the boy away at once",
+        "It is the Lord: let him do what seemeth him good"
       ],
       "answer": 3,
-      "explain": "Now his father was worried about him and not about the animals."
+      "explain": "Eli submitted to God's word."
     },
     {
       "id": "pp-12-08-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The jar of oil",
-          "right": "Marks the chosen king"
+          "left": "Vision",
+          "right": "Samuel feared to tell it"
         },
         {
-          "left": "The two men",
-          "right": "Bring news of the donkeys"
+          "left": "Eli",
+          "right": "Asked him to hide nothing"
         },
         {
-          "left": "The three men",
-          "right": "Share their bread"
+          "left": "Dan to Beer-sheba",
+          "right": "All Israel knew he was a prophet"
         },
         {
-          "left": "The prophets",
-          "right": "Come down with music"
+          "left": "Shiloh",
+          "right": "Where the Lord revealed himself"
         }
       ],
-      "explain": "Samuel gave Saul small signs, so that he could trust the great call."
+      "explain": "Samuel's faithfulness grew into a recognised ministry."
     },
     {
       "id": "pp-12-08-e3",
       "type": "true_false",
-      "statement": "Samuel told Saul to wait for him seven days at Gilgal.",
+      "statement": "Samuel told Eli every word and hid nothing from him.",
       "answer": true,
-      "explain": "The new king was to learn to wait for God's word."
+      "explain": "Faithfulness sometimes means speaking hard truth."
     },
     {
       "id": "pp-12-08-e4",
       "type": "fill_gap",
-      "text": "As Saul turned to leave Samuel, God gave him another ___.",
+      "text": "The Lord was with him, and did let none of his words fall to the ___.",
       "options": [
-        "name",
-        "heart",
-        "road"
+        "river",
+        "ground",
+        "fire"
       ],
       "answer": 1,
-      "explain": "God gives strength for the task he entrusts."
+      "explain": "What he spoke from God came to pass."
     },
     {
       "id": "pp-12-08-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Samuel pours the oil",
-        "He describes the signs",
-        "Saul leaves him",
-        "The signs come true"
+        "God gives Samuel a message",
+        "Samuel fears to show it to Eli",
+        "He tells every word",
+        "Samuel grows and is known as a prophet"
       ],
-      "explain": "Samuel had not wanted a king, and still he helped the king to begin well."
+      "explain": "Courage in a small room prepared him for a large one."
     }
   ],
-  "reflection": "Whom could you help to begin well, even if it was not your own idea?",
+  "reflection": "What truth do you need to speak with love and courage?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

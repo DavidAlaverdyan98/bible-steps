@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-56",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 56,
+  "version": 1,
+  "status": "draft",
+  "title": "Aaron's death on mount Hor",
+  "passageLabel": "The Book of Numbers, the twentieth chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 20,
+    "verses": "22-29"
+  },
+  "estMinutes": 4,
+  "summary": "God told Moses to bring Aaron and his son Eleazar up mount Hor. There Aaron's garments were placed on Eleazar, Aaron died, and all Israel mourned him for thirty days.",
+  "exercises": [
+    {
+      "id": "pp-7-56-e1",
+      "type": "multiple_choice",
+      "prompt": "Who went up mount Hor with Aaron?",
+      "options": [
+        "Joshua and Caleb",
+        "Miriam and Hur",
+        "Moses and Eleazar",
+        "Korah and Dathan"
+      ],
+      "answer": 2,
+      "explain": "Moses shared the last hours of his brother."
+    },
+    {
+      "id": "pp-7-56-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks to Moses and Aaron",
+        "Moses brings Aaron and Eleazar up the mountain",
+        "The garments are put on Eleazar",
+        "Aaron dies and the people mourn"
+      ],
+      "explain": "Moses lost the brother who had walked with him."
+    },
+    {
+      "id": "pp-7-56-e3",
+      "type": "true_false",
+      "statement": "Aaron's priestly garments were buried with him on the mountain.",
+      "answer": false,
+      "explain": "Aaron's priestly garments were put on his son Eleazar. The service of the priesthood passed to the next generation."
+    },
+    {
+      "id": "pp-7-56-e4",
+      "type": "fill_gap",
+      "text": "All the house of Israel mourned for Aaron ___ days.",
+      "options": [
+        "thirty",
+        "three",
+        "seven"
+      ],
+      "answer": 0,
+      "explain": "Their grief showed that they had valued him."
+    },
+    {
+      "id": "pp-7-56-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mount Hor",
+          "right": "Where Aaron died"
+        },
+        {
+          "left": "Eleazar",
+          "right": "Received the garments"
+        },
+        {
+          "left": "Meribah",
+          "right": "The place of the earlier disobedience"
+        },
+        {
+          "left": "Mourning",
+          "right": "Lasted thirty days"
+        }
+      ],
+      "explain": "The story is quiet, sad and dignified."
+    }
+  ],
+  "reflection": "Whom are you preparing to carry on the work after you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

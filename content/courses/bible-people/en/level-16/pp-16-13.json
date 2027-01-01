@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "God answers",
+  "passageLabel": "The First Book of the Kings, the ninth chapter",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 9,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "God appeared to Solomon a second time and said he had heard his prayer. He promised to set his name there, and warned that if Israel turned away, the house would become a heap.",
+  "exercises": [
+    {
+      "id": "pp-16-13-e1",
+      "type": "true_false",
+      "statement": "God told Solomon that he had not heard his prayer at all.",
+      "answer": false,
+      "explain": "God told Solomon that he had heard his prayer and hallowed the house. The answer confirmed the prayer."
+    },
+    {
+      "id": "pp-16-13-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Solomon finishes the house",
+        "God appears a second time",
+        "God promises to establish the throne",
+        "God warns about turning away"
+      ],
+      "explain": "The Lord cares about what happens after the dedication."
+    },
+    {
+      "id": "pp-16-13-e3",
+      "type": "fill_gap",
+      "text": "If thou wilt walk before me, as David thy father walked, in integrity of ___, then I will establish the throne.",
+      "options": [
+        "name",
+        "gold",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "God weighs the heart of a king."
+    },
+    {
+      "id": "pp-16-13-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Second time",
+          "right": "God appeared as he did at Gibeon"
+        },
+        {
+          "left": "Integrity",
+          "right": "Of heart as David walked"
+        },
+        {
+          "left": "Throne",
+          "right": "Established upon Israel for ever"
+        },
+        {
+          "left": "Other gods",
+          "right": "Israel must not go and serve them"
+        }
+      ],
+      "explain": "Blessing and warning came in one message."
+    },
+    {
+      "id": "pp-16-13-e5",
+      "type": "multiple_choice",
+      "prompt": "What did God warn would happen if Israel forsook him?",
+      "options": [
+        "The kings would live for ever",
+        "The house would be cast out of his sight",
+        "The city would grow larger",
+        "The Philistines would leave"
+      ],
+      "answer": 1,
+      "explain": "The promise came with a warning."
+    }
+  ],
+  "reflection": "How do you keep following God after a great moment?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

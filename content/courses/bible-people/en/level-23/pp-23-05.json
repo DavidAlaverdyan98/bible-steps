@@ -6,46 +6,46 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "The night of the pale king",
-  "passageLabel": "Daniel at Belshazzar's feast in the book of Daniel",
+  "title": "The statue and the stone",
+  "passageLabel": "The Book of Daniel, the second chapter",
   "passageRef": {
     "book": "DAN",
-    "chapter": 5,
-    "verses": "1-30"
+    "chapter": 2,
+    "verses": "24-45"
   },
   "estMinutes": 4,
-  "summary": "King Belshazzar drinks wine from the holy cups of the temple and praises gods of gold and stone. Suddenly his face turns pale, and his knees knock together. The queen remembers Daniel, who is old by now, and he is called to read what nobody can read.",
+  "summary": "Daniel said there is a God in heaven who reveals secrets. He told of a great image made of gold, silver, brass, iron and clay, struck by a stone cut without hands, which became a great mountain.",
   "exercises": [
     {
       "id": "pp-23-05-e1",
       "type": "fill_gap",
-      "text": "You did not honour the God who holds your ___ in his hand.",
+      "text": "There is a God in ___ that revealeth secrets.",
       "options": [
-        "breath",
-        "cup",
-        "crown"
+        "heaven",
+        "Babylon",
+        "the palace"
       ],
       "answer": 0,
-      "explain": "Daniel spoke honestly to a powerful man."
+      "explain": "He gave the honour to God."
     },
     {
       "id": "pp-23-05-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The king orders the holy cups",
-        "He is terrified at the sight",
-        "Daniel reads and explains",
-        "Belshazzar is killed in the night"
+        "Daniel gives glory to God",
+        "He tells the king his dream",
+        "He explains the kingdoms",
+        "A stone becomes a great mountain"
       ],
-      "explain": "Another kingdom began that night, as Daniel had said."
+      "explain": "God's kingdom outlasts them all."
     },
     {
       "id": "pp-23-05-e3",
       "type": "true_false",
-      "statement": "Belshazzar had never heard what happened to Nebuchadnezzar.",
+      "statement": "Daniel said that he found the answer by his own wisdom.",
       "answer": false,
-      "explain": "Daniel told him: you knew all this and still did not humble your heart."
+      "explain": "Daniel gave God the credit for the answer. He did not claim it as his own wisdom."
     },
     {
       "id": "pp-23-05-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The holy cups",
-          "right": "Used for a drinking party"
+          "left": "Head",
+          "right": "Fine gold"
         },
         {
-          "left": "The queen",
-          "right": "Remembers Daniel"
+          "left": "Breast and arms",
+          "right": "Silver"
         },
         {
-          "left": "The lampstand",
-          "right": "Lights up the writing"
+          "left": "Belly and thighs",
+          "right": "Brass"
         },
         {
-          "left": "That same night",
-          "right": "The king loses his life"
+          "left": "Legs",
+          "right": "Iron"
         }
       ],
-      "explain": "God takes seriously what is holy."
+      "explain": "Each part stood for a kingdom."
     },
     {
       "id": "pp-23-05-e5",
       "type": "multiple_choice",
-      "prompt": "What did the king promise to the one who could read the words?",
+      "prompt": "What was the head of the image made of?",
       "options": [
-        "Half of his kingdom",
-        "Purple clothes, a gold chain and the third place in the kingdom",
-        "A ship full of spices",
-        "A new temple"
+        "Silver",
+        "Fine gold",
+        "Iron",
+        "Clay"
       ],
       "answer": 1,
-      "explain": "Daniel told him to keep his gifts."
+      "explain": "The king was the head of gold."
     }
   ],
-  "reflection": "What would you not like to be weighed on God's scales, and what would you change today?",
+  "reflection": "What do you trust that will not last, and what will?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

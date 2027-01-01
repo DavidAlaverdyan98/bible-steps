@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "The arrows",
+  "passageLabel": "The First Book of Samuel, the twentieth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 20,
+    "verses": "35-42"
+  },
+  "estMinutes": 4,
+  "summary": "Jonathan shot arrows and called to the boy so that David would know he must flee. Then the friends kissed and wept, and parted with a promise before the Lord.",
+  "exercises": [
+    {
+      "id": "pp-14-08-e1",
+      "type": "fill_gap",
+      "text": "Go in peace, forasmuch as we have sworn both of us in the name of the ___.",
+      "options": [
+        "people",
+        "Lord",
+        "king"
+      ],
+      "answer": 1,
+      "explain": "Their friendship was bound before God."
+    },
+    {
+      "id": "pp-14-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jonathan goes to the field with a boy",
+        "He shoots the arrows beyond him",
+        "He sends the boy back with the weapons",
+        "He and David weep and part"
+      ],
+      "explain": "Love sometimes has to say goodbye."
+    },
+    {
+      "id": "pp-14-08-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Arrows",
+          "right": "Signal shot beyond the boy"
+        },
+        {
+          "left": "Lad",
+          "right": "Gathered arrows and knew nothing"
+        },
+        {
+          "left": "David",
+          "right": "Bowed three times to the ground"
+        },
+        {
+          "left": "City",
+          "right": "Where Jonathan returned"
+        }
+      ],
+      "explain": "They parted, still bound by an oath."
+    },
+    {
+      "id": "pp-14-08-e4",
+      "type": "true_false",
+      "statement": "Everyone at Saul's court understood the meaning of the signal.",
+      "answer": false,
+      "explain": "Only Jonathan and David knew the meaning of the signal. The boy who gathered the arrows suspected nothing."
+    },
+    {
+      "id": "pp-14-08-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the two friends do when the boy had gone?",
+      "options": [
+        "Marched into battle",
+        "Kissed one another and wept",
+        "Feasted until morning",
+        "Fought one another"
+      ],
+      "answer": 1,
+      "explain": "It was a sorrowful parting."
+    }
+  ],
+  "reflection": "Which parting has cost you most, and how did faith help?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

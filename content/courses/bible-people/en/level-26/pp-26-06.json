@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Sword and trowel",
+  "passageLabel": "The Book of Nehemiah, the fourth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 4,
+    "verses": "10-23"
+  },
+  "estMinutes": 4,
+  "summary": "Enemies planned to attack and the people grew weary. Nehemiah set guards, told them to remember the great Lord, and the builders worked with one hand while holding a weapon in the other.",
+  "exercises": [
+    {
+      "id": "pp-26-06-e1",
+      "type": "true_false",
+      "statement": "The builders held a weapon while they worked.",
+      "answer": true,
+      "explain": "They built and watched at once."
+    },
+    {
+      "id": "pp-26-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Trumpet",
+          "right": "To gather the workers"
+        },
+        {
+          "left": "Sword",
+          "right": "Girded by the side"
+        },
+        {
+          "left": "Hands",
+          "right": "One for work, one for weapon"
+        },
+        {
+          "left": "Night",
+          "right": "They kept guard"
+        }
+      ],
+      "explain": "Wisdom prepares and faith relies on God."
+    },
+    {
+      "id": "pp-26-06-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people grow weary",
+        "Nehemiah hears of the plot",
+        "He arms the families",
+        "The work continues with watchfulness"
+      ],
+      "explain": "Courage was practical as well as spiritual."
+    },
+    {
+      "id": "pp-26-06-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Nehemiah tell the people to remember?",
+      "options": [
+        "The king's gold",
+        "The Lord, great and terrible",
+        "Their enemies' names",
+        "The old city"
+      ],
+      "answer": 1,
+      "explain": "Fear of enemies gave way to trust."
+    },
+    {
+      "id": "pp-26-06-e5",
+      "type": "fill_gap",
+      "text": "Our God shall ___ for us.",
+      "options": [
+        "fight",
+        "weigh",
+        "sleep"
+      ],
+      "answer": 0,
+      "explain": "This was their confidence."
+    }
+  ],
+  "reflection": "What must you guard while you keep building?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

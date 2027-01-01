@@ -6,86 +6,86 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "Read aloud in Nazareth",
-  "passageLabel": "Jesus opens the scroll of Isaiah in the Gospel of Luke",
+  "title": "A song of trust",
+  "passageLabel": "The Book of Isaiah, the twelfth chapter",
   "passageRef": {
-    "book": "LUK",
-    "chapter": 4,
-    "verses": "14-21"
+    "book": "ISA",
+    "chapter": 12,
+    "verses": "1-6"
   },
   "estMinutes": 4,
-  "summary": "On the Sabbath Jesus goes to the synagogue in Nazareth, as he always does. Someone hands him the scroll of Isaiah, and he finds the place about good news for the poor. He reads, sits down and says only one sentence about it.",
+  "summary": "Isaiah taught a song for a day when God's anger has turned away. The singer says God is my salvation, I will trust and not be afraid, and calls others to praise him.",
   "exercises": [
     {
       "id": "pp-20-09-e1",
       "type": "multiple_choice",
-      "prompt": "What did Jesus say after he had read?",
+      "prompt": "What will people draw with joy from the wells of salvation?",
       "options": [
-        "Today this Scripture is fulfilled in your hearing",
-        "This was written only for the past",
-        "Come back tomorrow",
-        "I cannot explain it"
+        "Water",
+        "Wine",
+        "Oil",
+        "Silver"
       ],
       "answer": 0,
-      "explain": "Centuries of waiting met in the little word today."
+      "explain": "The image shows refreshment from God."
     },
     {
       "id": "pp-20-09-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jesus stands up to read",
-        "He finds the place in Isaiah",
-        "He gives the scroll back and sits down",
-        "All eyes are fixed on him"
+        "Thank the Lord for his comfort",
+        "Trust and do not be afraid",
+        "Draw water with joy",
+        "Make his name known among the people"
       ],
-      "explain": "Isaiah's words had been waiting for this reader."
+      "explain": "Personal thanks becomes public praise."
     },
     {
       "id": "pp-20-09-e3",
       "type": "match_pairs",
-      "prompt": "Match the person with the good news.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The poor",
-          "right": "Good news"
+          "left": "Comfort",
+          "right": "What God gave after anger"
         },
         {
-          "left": "The captives",
-          "right": "Freedom"
+          "left": "Strength and song",
+          "right": "The Lord Jehovah"
         },
         {
-          "left": "The blind",
-          "right": "Sight"
+          "left": "Wells",
+          "right": "Source of the water"
         },
         {
-          "left": "The oppressed",
-          "right": "Release"
+          "left": "Holy One",
+          "right": "Great in the midst of Zion"
         }
       ],
-      "explain": "Jesus soon began to do exactly these things."
+      "explain": "Praise spreads from one person to all the earth."
     },
     {
       "id": "pp-20-09-e4",
       "type": "true_false",
-      "statement": "Going to the synagogue on the Sabbath was a custom of Jesus.",
+      "statement": "The song says God is my salvation.",
       "answer": true,
-      "explain": "He knew the old prophets and read them with his people."
+      "explain": "Trust grows when we remember who saves."
     },
     {
       "id": "pp-20-09-e5",
       "type": "fill_gap",
-      "text": "The Spirit of the Lord is ___ me.",
+      "text": "Behold, God is my salvation; I will trust, and not be ___.",
       "options": [
-        "upon",
-        "against",
-        "behind"
+        "afraid",
+        "silent",
+        "alone"
       ],
       "answer": 0,
-      "explain": "Jesus read Isaiah's words as words about himself."
+      "explain": "Fear gives way to trust."
     }
   ],
-  "reflection": "Which part of this good news do you need most today?",
+  "reflection": "What reason for joy can you tell someone today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

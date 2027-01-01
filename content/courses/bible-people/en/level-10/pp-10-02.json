@@ -6,34 +6,34 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Honey from a lion",
-  "passageLabel": "Samson's wedding in the book of Judges",
+  "title": "The flame and the birth",
+  "passageLabel": "The Book of Judges, the thirteenth chapter",
   "passageRef": {
     "book": "JDG",
-    "chapter": 14,
-    "verses": "1-20"
+    "chapter": 13,
+    "verses": "15-25"
   },
   "estMinutes": 4,
-  "summary": "Samson sees a Philistine woman and wants to marry her at once, although his parents have doubts. On the way he kills a lion with his bare hands, and later he finds honey in its body. At the wedding feast he makes a riddle of it, and it ends in tears, betrayal and anger.",
+  "summary": "Manoah brought an offering, and the angel went up in the flame of the altar. The wife saw that God had not come to kill them, and she gave birth to Samson, whom the Lord blessed.",
   "exercises": [
     {
       "id": "pp-10-02-e1",
       "type": "true_false",
-      "statement": "Samson did not tell his parents where the honey came from.",
+      "statement": "The angel went up in the flame of the altar.",
       "answer": true,
-      "explain": "He had his secrets, even from those who loved him."
+      "explain": "Then Manoah knew it was the angel of the Lord."
     },
     {
       "id": "pp-10-02-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Samson sees the woman in Timnah",
-        "He fights the lion",
-        "He tells the riddle",
-        "He goes home in anger"
+        "Manoah asks the angel's name",
+        "He offers a sacrifice",
+        "The angel ascends in the flame",
+        "The boy is born and named Samson"
       ],
-      "explain": "Samson could defeat a lion, but not his own temper."
+      "explain": "Promise became birth, and the Spirit began to stir."
     },
     {
       "id": "pp-10-02-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The lion",
-          "right": "Killed on the road"
+          "left": "The offering",
+          "right": "A kid placed on the rock"
         },
         {
-          "left": "The bees",
-          "right": "Made honey in its body"
+          "left": "The flame",
+          "right": "Took the angel up"
         },
         {
-          "left": "The thirty garments",
-          "right": "The prize for the riddle"
+          "left": "Samson",
+          "right": "Born to Manoah's wife"
         },
         {
-          "left": "The wife",
-          "right": "Caught between two sides"
+          "left": "Spirit of the Lord",
+          "right": "Began to move him"
         }
       ],
-      "explain": "A feast that began with a joke ended in blood."
+      "explain": "God kept his promise to the family."
     },
     {
       "id": "pp-10-02-e4",
       "type": "multiple_choice",
-      "prompt": "How did the guests find the answer to the riddle?",
+      "prompt": "What did Manoah's wife say to calm his fear?",
       "options": [
-        "They guessed at once",
-        "They asked his father",
-        "They found the lion",
-        "They threatened his wife, and she got it from him"
+        "We should tell no one about it",
+        "The offering was not large enough",
+        "We should run from this place at once",
+        "If God wished to kill us he would not accept our offering"
       ],
       "answer": 3,
-      "explain": "She wept for days until he told her."
+      "explain": "Her calm faith reasoned well."
     },
     {
       "id": "pp-10-02-e5",
       "type": "fill_gap",
-      "text": "Out of the ___ came something sweet.",
+      "text": "And the child grew, and the Lord ___ him.",
       "options": [
-        "strong",
-        "river",
-        "desert"
+        "blessed",
+        "forgot",
+        "scolded"
       ],
       "answer": 0,
-      "explain": "Samson turned his secret into a game with a high price."
+      "explain": "God's favour rested on the boy."
     }
   ],
-  "reflection": "Which strong feeling most often decides in your place?",
+  "reflection": "Where has God kept a promise in your family?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

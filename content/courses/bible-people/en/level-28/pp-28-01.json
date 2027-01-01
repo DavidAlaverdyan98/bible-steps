@@ -6,59 +6,59 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "An answer after many years",
-  "passageLabel": "The angel visits Zechariah in the Gospel of Luke",
+  "title": "A son promised",
+  "passageLabel": "The Gospel of Luke, the first chapter",
   "passageRef": {
     "book": "LUK",
     "chapter": 1,
-    "verses": "5-25"
+    "verses": "5-17"
   },
   "estMinutes": 4,
-  "summary": "Zechariah and Elizabeth are old and have no children, although they have prayed for a child for years. While Zechariah serves in the temple, the angel Gabriel tells him that they will have a son. This boy will prepare the people for the Lord.",
+  "summary": "Zacharias and Elisabeth were righteous but had no child and were old. While Zacharias burned incense, an angel told him that his wife would bear a son named John, who would turn many to the Lord.",
   "exercises": [
     {
       "id": "pp-28-01-e1",
       "type": "true_false",
-      "statement": "Zechariah was the only priest who ever served in the temple.",
+      "statement": "Zacharias and Elisabeth cared nothing for God's commandments.",
       "answer": false,
-      "explain": "His group had its turn, and he was chosen by lot."
+      "explain": "Zacharias and Elisabeth were righteous before God. Yet they had waited long for a child."
     },
     {
       "id": "pp-28-01-e2",
       "type": "fill_gap",
-      "text": "Your ___ has been heard, said the angel.",
+      "text": "Fear not, Zacharias: for thy ___ is heard.",
       "options": [
         "song",
-        "footstep",
+        "voice",
         "prayer"
       ],
       "answer": 2,
-      "explain": "Years of silence did not mean that God had not listened."
+      "explain": "God had not forgotten them."
     },
     {
       "id": "pp-28-01-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The lot falls on Zechariah",
-        "The angel brings the promise",
-        "He comes out and makes signs",
-        "Elizabeth expects a child"
+        "Zacharias and Elisabeth have no child",
+        "He burns incense in the temple",
+        "An angel appears",
+        "A son is promised"
       ],
-      "explain": "Before anyone knew John, God already had a plan for him."
+      "explain": "The story of John begins with a long-awaited gift."
     },
     {
       "id": "pp-28-01-e4",
       "type": "multiple_choice",
-      "prompt": "On which side of the altar did the angel stand?",
+      "prompt": "What name was the son to be given?",
       "options": [
-        "On the left side",
-        "On the right side",
-        "On the roof above it",
-        "Behind it"
+        "Zacharias",
+        "John",
+        "Joseph",
+        "Elias"
       ],
       "answer": 1,
-      "explain": "Luke tells the story like someone who has asked witnesses."
+      "explain": "The angel named him before birth."
     },
     {
       "id": "pp-28-01-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Zechariah",
-          "right": "Cannot speak for a time"
+          "left": "Zacharias",
+          "right": "A priest"
         },
         {
-          "left": "Elizabeth",
-          "right": "Is happy that her shame is gone"
+          "left": "Elisabeth",
+          "right": "His wife"
         },
         {
-          "left": "Gabriel",
-          "right": "Stands in the presence of God"
+          "left": "Gladness",
+          "right": "Many would rejoice"
         },
         {
-          "left": "The waiting people",
-          "right": "Wonder why he stays so long"
+          "left": "Turn",
+          "right": "Hearts of fathers to children"
         }
       ],
-      "explain": "God began the new story with an old couple."
+      "explain": "John's work was to prepare a people."
     }
   ],
-  "reflection": "For what have you prayed for so long that you have almost stopped expecting an answer?",
+  "reflection": "Which long-held prayer can you still bring to God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

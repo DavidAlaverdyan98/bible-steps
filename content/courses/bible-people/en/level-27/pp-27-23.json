@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Restored",
+  "passageLabel": "The Book of Job, the forty-second chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 42,
+    "verses": "10-17"
+  },
+  "estMinutes": 4,
+  "summary": "When Job prayed for his friends, the Lord turned his fortunes and gave him twice as much as before. His family came to comfort him, and he had sons and daughters again.",
+  "exercises": [
+    {
+      "id": "pp-27-23-e1",
+      "type": "multiple_choice",
+      "prompt": "When did the Lord turn Job's captivity?",
+      "options": [
+        "When he prayed for his friends",
+        "When he argued",
+        "Before his illness",
+        "When he moved away"
+      ],
+      "answer": 0,
+      "explain": "Grace came after intercession."
+    },
+    {
+      "id": "pp-27-23-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Brethren",
+          "right": "Ate bread with him"
+        },
+        {
+          "left": "Sheep",
+          "right": "Fourteen thousand"
+        },
+        {
+          "left": "Camels",
+          "right": "Six thousand"
+        },
+        {
+          "left": "Daughters",
+          "right": "Three, including Jemima"
+        }
+      ],
+      "explain": "God's restoration is generous."
+    },
+    {
+      "id": "pp-27-23-e3",
+      "type": "true_false",
+      "statement": "The Lord left Job poorer than he had been before.",
+      "answer": false,
+      "explain": "The Lord gave Job twice as much as he had before. The turning point was his prayer for friends."
+    },
+    {
+      "id": "pp-27-23-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job prays for his friends",
+        "The Lord turns his captivity",
+        "His relatives comfort him",
+        "Job is blessed with a new family"
+      ],
+      "explain": "Suffering was not the last chapter."
+    },
+    {
+      "id": "pp-27-23-e5",
+      "type": "fill_gap",
+      "text": "So the Lord blessed the latter end of Job more than his ___.",
+      "options": [
+        "beginning",
+        "gold",
+        "friends"
+      ],
+      "answer": 0,
+      "explain": "The ending is full of mercy."
+    }
+  ],
+  "reflection": "Where have you seen God restore what was lost?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

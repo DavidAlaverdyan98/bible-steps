@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-57",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 57,
+  "version": 1,
+  "status": "draft",
+  "title": "The Lord is my rock",
+  "passageLabel": "The Second Book of Samuel, the twenty-second chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 22,
+    "verses": "1-20"
+  },
+  "estMinutes": 4,
+  "summary": "David sang to the Lord after he was delivered from his enemies. He called God his rock, fortress and deliverer, who heard his cry and drew him out of many waters.",
+  "exercises": [
+    {
+      "id": "pp-15-57-e1",
+      "type": "true_false",
+      "statement": "David spoke this song when the Lord had delivered him from Saul.",
+      "answer": true,
+      "explain": "Gratitude turned rescue into song."
+    },
+    {
+      "id": "pp-15-57-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rock",
+          "right": "Where David trusts God"
+        },
+        {
+          "left": "Temple",
+          "right": "From which God heard his voice"
+        },
+        {
+          "left": "Waters",
+          "right": "Out of which God drew him"
+        },
+        {
+          "left": "Enemies",
+          "right": "Stronger than he was"
+        }
+      ],
+      "explain": "Delivering help came from above."
+    },
+    {
+      "id": "pp-15-57-e3",
+      "type": "multiple_choice",
+      "prompt": "What does David call the Lord?",
+      "options": [
+        "His rock and fortress",
+        "His distant judge",
+        "His silent witness",
+        "His servant"
+      ],
+      "answer": 0,
+      "explain": "Pictures of strength show God's care."
+    },
+    {
+      "id": "pp-15-57-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Lord is my rock",
+        "In my distress I called upon him",
+        "He sent from above and took me",
+        "He brought me into a large place"
+      ],
+      "explain": "The song moves from danger to freedom."
+    },
+    {
+      "id": "pp-15-57-e5",
+      "type": "fill_gap",
+      "text": "In my distress I called upon the Lord, and cried to my ___: and he did hear my voice.",
+      "options": [
+        "king",
+        "God",
+        "army"
+      ],
+      "answer": 1,
+      "explain": "Prayer was his response to trouble."
+    }
+  ],
+  "reflection": "What rescue in your life deserves a song?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

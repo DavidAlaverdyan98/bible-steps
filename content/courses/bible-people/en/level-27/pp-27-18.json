@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "Out of the whirlwind",
+  "passageLabel": "The Book of Job, the thirty-eighth chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 38,
+    "verses": "1-18"
+  },
+  "estMinutes": 4,
+  "summary": "The Lord answered Job out of the whirlwind with questions about creation: where was Job when the earth was founded and the morning stars sang? Job's view of things was very small.",
+  "exercises": [
+    {
+      "id": "pp-27-18-e1",
+      "type": "multiple_choice",
+      "prompt": "What did God ask about the beginning?",
+      "options": [
+        "Who built your house",
+        "Where wast thou when I laid the foundations of the earth",
+        "When will you rest",
+        "Where are your friends"
+      ],
+      "answer": 1,
+      "explain": "The question humbles Job."
+    },
+    {
+      "id": "pp-27-18-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Whirlwind",
+          "right": "God answered from it"
+        },
+        {
+          "left": "Foundations",
+          "right": "Laid by God"
+        },
+        {
+          "left": "Sea",
+          "right": "Shut up with doors"
+        },
+        {
+          "left": "Cloud",
+          "right": "Its garment"
+        }
+      ],
+      "explain": "God's wisdom is beyond our counting."
+    },
+    {
+      "id": "pp-27-18-e3",
+      "type": "fill_gap",
+      "text": "When the morning stars sang together, and all the sons of God ___ for joy.",
+      "options": [
+        "shouted",
+        "slept",
+        "wept"
+      ],
+      "answer": 0,
+      "explain": "Creation rejoiced at God's work."
+    },
+    {
+      "id": "pp-27-18-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Lord speaks from the storm",
+        "He asks about the earth's foundation",
+        "He speaks of the stars",
+        "He speaks of the sea"
+      ],
+      "explain": "The questions turn Job's eyes to God."
+    },
+    {
+      "id": "pp-27-18-e5",
+      "type": "true_false",
+      "statement": "God stayed silent and never answered Job.",
+      "answer": false,
+      "explain": "God spoke to Job out of the whirlwind. God did not stay silent."
+    }
+  ],
+  "reflection": "What part of creation reminds you that God is greater than your questions?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,34 +6,34 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "I will go",
-  "passageLabel": "Rebekah leaves home to marry Isaac in Genesis",
+  "title": "A prayer beside the well",
+  "passageLabel": "The Book of Genesis, the twenty-fourth chapter",
   "passageRef": {
     "book": "GEN",
     "chapter": 24,
-    "verses": "29-67"
+    "verses": "10-27"
   },
   "estMinutes": 4,
-  "summary": "The servant tells Rebekah's family the whole story and will not eat before he has spoken. Her family asks Rebekah herself whether she will go with this man, and she says yes. At evening Isaac is out in the field when he lifts his eyes and sees the camels coming.",
+  "summary": "Abraham's servant stopped at a well in the city of Nahor and asked God for a clear sign. Before he had finished praying, Rebekah came with her pitcher, gave him a drink and offered to water his camels too.",
   "exercises": [
     {
       "id": "pp-4-03-e1",
       "type": "true_false",
-      "statement": "Isaac was comforted by Rebekah after the death of his mother.",
-      "answer": true,
-      "explain": "He brought her into Sarah's tent, and he loved her."
+      "statement": "Rebekah came only many days after the servant had prayed.",
+      "answer": false,
+      "explain": "Rebekah arrived before the servant had finished speaking. The answer came even while the prayer was still in his heart."
     },
     {
       "id": "pp-4-03-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The servant tells his story",
-        "Rebekah agrees to go",
-        "Isaac sees the camels",
-        "He brings her into the tent"
+        "The servant prays by the well",
+        "Rebekah comes out with her pitcher",
+        "She gives water to him and the camels",
+        "He bows and thanks the Lord"
       ],
-      "explain": "The promise went on through a young woman's brave yes."
+      "explain": "An ordinary evening task became the answer to prayer."
     },
     {
       "id": "pp-4-03-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Laban",
-          "right": "Rebekah's brother"
-        },
-        {
           "left": "The servant",
-          "right": "Will not delay"
+          "right": "Prayed at the evening hour"
         },
         {
           "left": "Rebekah",
-          "right": "Decides to go"
+          "right": "Came with a pitcher on her shoulder"
         },
         {
-          "left": "Isaac",
-          "right": "Walks in the field at evening"
+          "left": "Ten camels",
+          "right": "Came with the servant"
+        },
+        {
+          "left": "The servant's thanks",
+          "right": "He bowed his head and worshipped"
         }
       ],
-      "explain": "Like Abraham long before, Rebekah left her home for a land she had not seen."
+      "explain": "Prayer, kindness and gratitude fill this scene."
     },
     {
       "id": "pp-4-03-e4",
       "type": "fill_gap",
-      "text": "Her family asked: will you go with this ___?",
+      "text": "Rebekah said, drink, my lord, and I will draw water for thy ___ also.",
       "options": [
-        "king",
-        "man",
-        "shepherd"
+        "sheep",
+        "camels",
+        "sons"
       ],
       "answer": 1,
-      "explain": "Nobody could take this step in her place."
+      "explain": "Watering ten camels was long and heavy work that she chose freely."
     },
     {
       "id": "pp-4-03-e5",
       "type": "multiple_choice",
-      "prompt": "What did Rebekah do when she saw Isaac?",
+      "prompt": "What sign had the servant asked God for?",
       "options": [
-        "She got down from the camel and covered herself with a veil",
-        "She sang a song",
-        "She turned the camels back",
-        "She called her brother"
+        "That she would offer water to him and his camels",
+        "That she would carry a newborn lamb",
+        "That she would wear a blue garment",
+        "That she would be singing a psalm"
       ],
       "answer": 0,
-      "explain": "She met her future husband with modesty and respect."
+      "explain": "The sign showed a generous and willing heart."
     }
   ],
-  "reflection": "Which brave yes has shaped your life, or is still waiting for you?",
+  "reflection": "What small act of extra kindness could you offer someone?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

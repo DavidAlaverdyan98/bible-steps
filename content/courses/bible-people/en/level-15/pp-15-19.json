@@ -6,34 +6,34 @@
   "position": 19,
   "version": 1,
   "status": "draft",
-  "title": "Barefoot up the hill",
-  "passageLabel": "David flees from Absalom in the second book of Samuel",
+  "title": "Thirst in the desert",
+  "passageLabel": "Psalms, the sixty-third psalm",
   "passageRef": {
-    "book": "2SA",
-    "chapter": 15,
-    "verses": "13-31"
+    "book": "PSA",
+    "chapter": 63,
+    "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "David's own son Absalom has won the hearts of the people, and the king must leave his city. He climbs the Mount of Olives barefoot and weeping, with his head covered. Friends go with him, and he puts his future into God's hands.",
+  "summary": "In the wilderness of Judah David longed for God as a thirsty man longs for water. He remembered God on his bed and rejoiced in the shadow of his wings.",
   "exercises": [
     {
       "id": "pp-15-19-e1",
       "type": "true_false",
-      "statement": "David took the ark of God with him as protection.",
-      "answer": false,
-      "explain": "He sent it back to the city and trusted that God could bring him back too."
+      "statement": "David says that God's lovingkindness is better than life.",
+      "answer": true,
+      "explain": "He valued God's favour above safety."
     },
     {
       "id": "pp-15-19-e2",
       "type": "fill_gap",
-      "text": "David prayed that God would turn the ___ of Ahithophel into foolishness.",
+      "text": "My soul thirsteth for thee, my flesh longeth for thee in a ___ and thirsty land.",
       "options": [
-        "sword",
-        "advice",
-        "song"
+        "rich",
+        "dry",
+        "crowded"
       ],
       "answer": 1,
-      "explain": "His wise counsellor had joined the enemy, and David answered with a prayer."
+      "explain": "David prayed from where he was."
     },
     {
       "id": "pp-15-19-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Absalom",
-          "right": "Wins the people's hearts"
+          "left": "Bed",
+          "right": "Where David remembered God"
         },
         {
-          "left": "Ittai",
-          "right": "Stays faithful"
+          "left": "Night watches",
+          "right": "When he meditated"
         },
         {
-          "left": "Zadok",
-          "right": "Takes the ark back"
+          "left": "Wings",
+          "right": "In their shadow he rejoiced"
         },
         {
-          "left": "Ahithophel",
-          "right": "Joins the enemy"
+          "left": "Right hand",
+          "right": "God's hand upheld him"
         }
       ],
-      "explain": "Trouble shows who stands with us."
+      "explain": "Worship can fill a lonely night."
     },
     {
       "id": "pp-15-19-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "A messenger brings the bad news",
-        "Ittai refuses to leave the king",
-        "The ark goes back to Jerusalem",
-        "David climbs the hill in tears"
+        "O God, thou art my God",
+        "My soul thirsteth for thee",
+        "I remember thee upon my bed",
+        "My soul followeth hard after thee"
       ],
-      "explain": "David did not claim the throne as his right, but left it to God to decide."
+      "explain": "Longing turned into praise."
     },
     {
       "id": "pp-15-19-e5",
       "type": "multiple_choice",
-      "prompt": "What did Ittai, the foreigner, answer when David told him to go home?",
+      "prompt": "What does David compare his longing for God to?",
       "options": [
-        "That he was afraid of the road",
-        "That he would join Absalom",
-        "That he wanted more silver",
-        "That he would stay with the king in life and death"
+        "A wish for sleep",
+        "A desire for honour",
+        "A hunger for gold",
+        "Thirst in a dry land"
       ],
       "answer": 3,
-      "explain": "A stranger was more loyal than David's own son."
+      "explain": "The desert gave him a picture for his prayer."
     }
   ],
-  "reflection": "What would it mean for you to say to God: do what seems good to you?",
+  "reflection": "When in a dry season did you long for God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

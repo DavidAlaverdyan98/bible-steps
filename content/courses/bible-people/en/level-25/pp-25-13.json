@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "The day turned round",
+  "passageLabel": "The Book of Esther, the ninth chapter",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 9,
+    "verses": "1-19"
+  },
+  "estMinutes": 4,
+  "summary": "On the day when their enemies hoped to overpower them, the Jews gathered to defend themselves. The matter was turned to the contrary, and they had rest from those who hated them.",
+  "exercises": [
+    {
+      "id": "pp-25-13-e1",
+      "type": "true_false",
+      "statement": "What was planned for harm was turned around.",
+      "answer": true,
+      "explain": "The day of danger became a day of rest."
+    },
+    {
+      "id": "pp-25-13-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Month Adar",
+          "right": "The appointed time"
+        },
+        {
+          "left": "Rulers",
+          "right": "Helped the Jews"
+        },
+        {
+          "left": "Mordecai",
+          "right": "Grew greater and greater"
+        },
+        {
+          "left": "Rest",
+          "right": "After the danger had passed"
+        }
+      ],
+      "explain": "Deliverance was given to those who stood together."
+    },
+    {
+      "id": "pp-25-13-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The day of the decree comes",
+        "The Jews gather in their cities",
+        "Officials help them",
+        "They find rest from their enemies"
+      ],
+      "explain": "The plan to destroy failed."
+    },
+    {
+      "id": "pp-25-13-e4",
+      "type": "fill_gap",
+      "text": "Though it was turned to the ___, that the Jews had rule over them that hated them.",
+      "options": [
+        "contrary",
+        "end",
+        "temple"
+      ],
+      "answer": 0,
+      "explain": "God turned the danger around."
+    },
+    {
+      "id": "pp-25-13-e5",
+      "type": "multiple_choice",
+      "prompt": "Who helped the Jews that day?",
+      "options": [
+        "The enemies of the king",
+        "The people of Nineveh",
+        "No one at all",
+        "The rulers of the provinces"
+      ],
+      "answer": 3,
+      "explain": "Mordecai's standing moved them."
+    }
+  ],
+  "reflection": "Where have you seen a bad situation turned around?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

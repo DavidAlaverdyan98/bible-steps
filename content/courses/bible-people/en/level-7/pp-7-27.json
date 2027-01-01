@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-27",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 27,
+  "version": 1,
+  "status": "draft",
+  "title": "Bread from heaven",
+  "passageLabel": "The Book of Exodus, the sixteenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 16,
+    "verses": "1-21"
+  },
+  "estMinutes": 4,
+  "summary": "The hungry people complained about the pots of meat they had left in Egypt. God sent quails in the evening and manna in the morning, and each was to gather only what was needed for the day.",
+  "exercises": [
+    {
+      "id": "pp-7-27-e1",
+      "type": "true_false",
+      "statement": "Manna kept until the next morning stayed fresh and good.",
+      "answer": false,
+      "explain": "Manna left over until morning bred worms and stank. God was teaching them to trust him day by day."
+    },
+    {
+      "id": "pp-7-27-e2",
+      "type": "fill_gap",
+      "text": "Behold, I will rain ___ from heaven for you.",
+      "options": [
+        "bread",
+        "gold",
+        "fire"
+      ],
+      "answer": 0,
+      "explain": "God answered their hunger with a daily gift."
+    },
+    {
+      "id": "pp-7-27-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people murmur about food",
+        "God promises bread from heaven",
+        "Quails come in the evening",
+        "Manna appears when the dew goes up"
+      ],
+      "explain": "For their whole journey God fed them this way."
+    },
+    {
+      "id": "pp-7-27-e4",
+      "type": "multiple_choice",
+      "prompt": "What did the people say when they first saw the manna?",
+      "options": [
+        "It is chaff from the field",
+        "It is snow from Egypt",
+        "It is manna",
+        "It is salt from the sea"
+      ],
+      "answer": 2,
+      "explain": "They did not know what it was."
+    },
+    {
+      "id": "pp-7-27-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Evening",
+          "right": "Quails covered the camp"
+        },
+        {
+          "left": "Morning",
+          "right": "Dew lay around the camp"
+        },
+        {
+          "left": "Omer",
+          "right": "The measure for each person"
+        },
+        {
+          "left": "Hot sun",
+          "right": "The manna melted"
+        }
+      ],
+      "explain": "The gift came fresh and had to be received each day."
+    }
+  ],
+  "reflection": "What daily provision of God do you often take for granted?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

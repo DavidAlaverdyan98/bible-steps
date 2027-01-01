@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Do not be afraid of words",
+  "passageLabel": "The Book of Isaiah, the thirty-seventh chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 37,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "King Hezekiah tore his clothes and sent messengers to Isaiah after hearing the Assyrian threats. Isaiah told him not to be afraid of the words, for the enemy would return to his own land.",
+  "exercises": [
+    {
+      "id": "pp-20-15-e1",
+      "type": "true_false",
+      "statement": "Hezekiah put on his finest robes and stayed away from the house of the Lord.",
+      "answer": false,
+      "explain": "Hezekiah went into the house of the Lord in sackcloth. He brought the crisis to God."
+    },
+    {
+      "id": "pp-20-15-e2",
+      "type": "fill_gap",
+      "text": "Be not afraid of the ___ that thou hast heard.",
+      "options": [
+        "walls",
+        "horses",
+        "words"
+      ],
+      "answer": 2,
+      "explain": "Threats do not have the last word."
+    },
+    {
+      "id": "pp-20-15-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hezekiah",
+          "right": "King who tore his clothes"
+        },
+        {
+          "left": "Isaiah",
+          "right": "Son of Amoz"
+        },
+        {
+          "left": "Rabshakeh",
+          "right": "Messenger of the king of Assyria"
+        },
+        {
+          "left": "Rumour",
+          "right": "What would send the enemy home"
+        }
+      ],
+      "explain": "Prayer and a prophet's word met the threat."
+    },
+    {
+      "id": "pp-20-15-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Hezekiah hears the threats",
+        "He tears his clothes and goes to God's house",
+        "He sends to Isaiah",
+        "Isaiah says be not afraid"
+      ],
+      "explain": "The king sought God before acting."
+    },
+    {
+      "id": "pp-20-15-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Isaiah say about the enemy's words?",
+      "options": [
+        "Hide from them",
+        "Obey them",
+        "Answer them in anger",
+        "Be not afraid of them"
+      ],
+      "answer": 3,
+      "explain": "God heard the insult."
+    }
+  ],
+  "reflection": "Which frightening words do you need to bring to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

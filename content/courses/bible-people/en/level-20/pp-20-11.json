@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Perfect peace",
+  "passageLabel": "The Book of Isaiah, the twenty-sixth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 26,
+    "verses": "1-4,7-9"
+  },
+  "estMinutes": 4,
+  "summary": "Isaiah taught a song about a strong city whose walls are God's salvation. God keeps in perfect peace those whose minds are stayed on him, and the faithful long for him in the night.",
+  "exercises": [
+    {
+      "id": "pp-20-11-e1",
+      "type": "multiple_choice",
+      "prompt": "What serves as walls and bulwarks in the song?",
+      "options": [
+        "Stones",
+        "Treasure",
+        "Soldiers",
+        "Salvation"
+      ],
+      "answer": 3,
+      "explain": "God himself protects the city."
+    },
+    {
+      "id": "pp-20-11-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Strong city",
+          "right": "Sung of in Judah"
+        },
+        {
+          "left": "Gates",
+          "right": "Opened for the righteous nation"
+        },
+        {
+          "left": "Path of the just",
+          "right": "Uprightness"
+        },
+        {
+          "left": "Night",
+          "right": "The soul desires God"
+        }
+      ],
+      "explain": "Longing for God is part of faith."
+    },
+    {
+      "id": "pp-20-11-e3",
+      "type": "true_false",
+      "statement": "God keeps in perfect peace the one whose mind is stayed on him.",
+      "answer": true,
+      "explain": "Peace follows trust."
+    },
+    {
+      "id": "pp-20-11-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A song is sung in Judah",
+        "The gates are opened",
+        "God keeps the trusting in peace",
+        "The soul seeks God early"
+      ],
+      "explain": "Waiting on God shapes the heart."
+    },
+    {
+      "id": "pp-20-11-e5",
+      "type": "fill_gap",
+      "text": "Trust ye in the Lord for ever: for in the Lord Jehovah is everlasting ___.",
+      "options": [
+        "silence",
+        "gold",
+        "strength"
+      ],
+      "answer": 2,
+      "explain": "His strength does not run out."
+    }
+  ],
+  "reflection": "What thought could you stay your mind on today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,22 +6,22 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "The faster runner",
-  "passageLabel": "The beloved disciple at the tomb in the Gospel of John",
+  "title": "Only believe",
+  "passageLabel": "The Gospel of Mark, the fifth chapter",
   "passageRef": {
-    "book": "JHN",
-    "chapter": 20,
-    "verses": "1-10"
+    "book": "MRK",
+    "chapter": 5,
+    "verses": "35-43"
   },
   "estMinutes": 4,
-  "summary": "Two men run through the morning, and one of them is faster. He is called the disciple whom Jesus loved, and old tradition says that he was John. He reaches the tomb first, bends down and looks in, but he lets Peter go in before him.",
+  "summary": "When news came that the ruler's daughter was dead, Jesus said, only believe. He took Peter, James and John, took her by the hand and said, Talitha cumi, and she arose.",
   "exercises": [
     {
       "id": "pp-32-03-e1",
       "type": "true_false",
-      "statement": "The disciple who arrived first did not go in at once.",
-      "answer": true,
-      "explain": "He waited for Peter, perhaps out of respect or awe."
+      "statement": "John was sent away before Jesus raised the ruler's daughter.",
+      "answer": false,
+      "explain": "John saw Jesus raise the ruler's daughter. He was one of three who went in."
     },
     {
       "id": "pp-32-03-e2",
@@ -29,66 +29,65 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Running",
-          "right": "Shows his love"
+          "left": "Twelve",
+          "right": "The girl's age"
         },
         {
-          "left": "Waiting",
-          "right": "Shows his respect"
+          "left": "Talitha cumi",
+          "right": "Damsel, arise"
         },
         {
-          "left": "Seeing",
-          "right": "Leads him to faith"
+          "left": "Weeping",
+          "right": "The tumult at the house"
         },
         {
-          "left": "Writing",
-          "right": "Hands the story on to us"
+          "left": "Astonished",
+          "right": "The witnesses"
         }
       ],
-      "explain": "Faith can begin with a look into an empty place."
+      "explain": "John saw death answered by Christ's word."
     },
     {
       "id": "pp-32-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "They run together",
-        "One runs ahead",
-        "Peter goes in",
-        "The other disciple goes in and believes"
+        "News comes that she is dead",
+        "Jesus says only believe",
+        "He enters with three disciples",
+        "The girl arises and walks"
       ],
-      "explain": "He was the first of whom the Gospel says that he believed at the empty tomb."
+      "explain": "Trust was asked when hope seemed gone."
     },
     {
       "id": "pp-32-03-e4",
       "type": "fill_gap",
-      "text": "The other disciple stooped down and saw the ___ cloths lying there.",
+      "text": "Be not afraid, only ___.",
       "options": [
-        "linen",
-        "woollen",
-        "golden"
+        "believe",
+        "wait",
+        "mourn"
       ],
       "answer": 0,
-      "explain": "He looked carefully and remembered every detail."
+      "explain": "Jesus met despair with a short word."
     },
     {
       "id": "pp-32-03-e5",
       "type": "multiple_choice",
-      "prompt": "Who had told the two men that the stone was moved?",
+      "prompt": "What did Jesus say to the ruler of the synagogue?",
       "options": [
-        "Pilate",
-        "Mary Magdalene",
-        "An angel in a dream",
-        "Thomas"
+        "Pay the physicians",
+        "Be not afraid, only believe",
+        "Go home and weep",
+        "Wait until the sabbath"
       ],
       "answer": 1,
-      "explain": "Her words sent them running."
+      "explain": "Faith was asked before the miracle."
     }
   ],
-  "reflection": "What has helped you to believe, although you did not see Jesus?",
+  "reflection": "Where do you need to hear only believe?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: The Gospel does not name the disciple. The lesson says that tradition sees John in him."
+    "reviewedBy": []
   }
 }

@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-29",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 29,
+  "version": 1,
+  "status": "draft",
+  "title": "Greater than Solomon",
+  "passageLabel": "The Gospel of Matthew, the twelfth chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 12,
+    "verses": "38-42"
+  },
+  "estMinutes": 4,
+  "summary": "Scribes and Pharisees asked for a sign, and Jesus spoke of Jonah. He said that the queen of the south came far to hear Solomon, and behold, a greater than Solomon is here.",
+  "exercises": [
+    {
+      "id": "pp-16-29-e1",
+      "type": "fill_gap",
+      "text": "She came from the uttermost parts of the earth to hear the wisdom of ___.",
+      "options": [
+        "Solomon",
+        "Jonah",
+        "Moses"
+      ],
+      "answer": 0,
+      "explain": "Her effort shamed those who would not listen."
+    },
+    {
+      "id": "pp-16-29-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The scribes ask for a sign",
+        "Jesus speaks of Jonah",
+        "He speaks of the men of Nineveh",
+        "He says a greater than Solomon is here"
+      ],
+      "explain": "The greater king calls for a greater response."
+    },
+    {
+      "id": "pp-16-29-e3",
+      "type": "true_false",
+      "statement": "Jesus said that no one greater than Solomon would ever come.",
+      "answer": false,
+      "explain": "Jesus said a greater than Solomon is here. He claimed to surpass even the wisest king."
+    },
+    {
+      "id": "pp-16-29-e4",
+      "type": "multiple_choice",
+      "prompt": "Who came from the uttermost parts to hear Solomon?",
+      "options": [
+        "The king of Tyre",
+        "The queen of the south",
+        "The priests of Nob",
+        "The men of Nineveh"
+      ],
+      "answer": 1,
+      "explain": "Jesus used her as a witness."
+    },
+    {
+      "id": "pp-16-29-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jonah",
+          "right": "The only sign given to them"
+        },
+        {
+          "left": "Nineveh",
+          "right": "Repented at Jonah's preaching"
+        },
+        {
+          "left": "Queen of the south",
+          "right": "Came to hear Solomon"
+        },
+        {
+          "left": "Here",
+          "right": "One greater than Jonah and Solomon"
+        }
+      ],
+      "explain": "Jesus asks for a response, not more signs."
+    }
+  ],
+  "reflection": "How eagerly do you listen to the one greater than Solomon?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

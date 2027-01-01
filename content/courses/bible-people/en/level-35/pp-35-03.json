@@ -6,28 +6,28 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Spices nobody needed",
-  "passageLabel": "The women on Easter morning in the Gospel of Luke",
+  "title": "She saw where he lay",
+  "passageLabel": "The Gospel of Mark, the fifteenth chapter",
   "passageRef": {
-    "book": "LUK",
-    "chapter": 24,
-    "verses": "1-12"
+    "book": "MRK",
+    "chapter": 15,
+    "verses": "42-47"
   },
   "estMinutes": 4,
-  "summary": "Very early in the morning the women come to the tomb with the spices they have prepared. The stone is rolled away, and two men in shining clothes stand before them. They remind the women of what Jesus himself had said in Galilee.",
+  "summary": "Joseph of Arimathaea boldly asked Pilate for the body of Jesus and laid him in a tomb hewn out of rock. Mary Magdalene and Mary the mother of Joses beheld where he was laid.",
   "exercises": [
     {
       "id": "pp-35-03-e1",
       "type": "multiple_choice",
-      "prompt": "What question did the shining men ask?",
+      "prompt": "Who asked Pilate for the body of Jesus?",
       "options": [
-        "Why do you look for the living among the dead",
-        "Where are your friends",
-        "Who rolled away the stone",
-        "Why did you come so early"
+        "Joseph of Arimathaea",
+        "Peter",
+        "Mary Magdalene",
+        "The centurion"
       ],
       "answer": 0,
-      "explain": "The question turned their sorrow around."
+      "explain": "He acted with courage."
     },
     {
       "id": "pp-35-03-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The spices",
-          "right": "Were meant for a dead body"
+          "left": "Preparation",
+          "right": "The day before the sabbath"
         },
         {
-          "left": "The shining clothes",
-          "right": "Frighten the women"
+          "left": "Pilate",
+          "right": "Marvelled he was dead"
         },
         {
-          "left": "The words of Jesus",
-          "right": "Come back to mind"
+          "left": "Linen",
+          "right": "Used to wrap him"
         },
         {
-          "left": "Peter",
-          "right": "Runs to the tomb and wonders"
+          "left": "Stone",
+          "right": "Rolled to the door"
         }
       ],
-      "explain": "Mary Magdalene came to say goodbye and became a messenger of life."
+      "explain": "Facts noted in love became testimony."
     },
     {
       "id": "pp-35-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The women bring spices",
-        "They find the stone rolled away",
-        "They hear the message",
-        "They tell the apostles"
+        "Evening comes",
+        "Joseph goes to Pilate",
+        "He lays Jesus in the tomb",
+        "The women behold the place"
       ],
-      "explain": "The first Easter message was carried by women whom hardly anyone believed."
+      "explain": "They noted the spot to return to it."
     },
     {
       "id": "pp-35-03-e4",
       "type": "true_false",
-      "statement": "The apostles believed the women immediately.",
-      "answer": false,
-      "explain": "Their words seemed to them like idle talk."
+      "statement": "Mary Magdalene saw where Jesus was laid.",
+      "answer": true,
+      "explain": "Her witness mattered later."
     },
     {
       "id": "pp-35-03-e5",
       "type": "fill_gap",
-      "text": "Then they ___ his words and went back from the tomb.",
+      "text": "And Mary Magdalene and Mary the mother of Joses ___ where he was laid.",
       "options": [
-        "feared",
-        "erased",
-        "remembered"
+        "asked",
+        "forgot",
+        "beheld"
       ],
       "answer": 2,
-      "explain": "A word of Jesus from earlier days suddenly became bright."
+      "explain": "They watched carefully."
     }
   ],
-  "reflection": "Which word of Jesus would you like to remember in a dark hour?",
+  "reflection": "What quiet details of faithfulness do you keep?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

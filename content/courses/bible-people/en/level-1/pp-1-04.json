@@ -6,59 +6,59 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Two sons and an empty place",
-  "passageLabel": "The family of Adam and Eve in Genesis",
+  "title": "The serpent and the fruit",
+  "passageLabel": "The Book of Genesis, the third chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 4,
-    "verses": "1-16"
+    "chapter": 3,
+    "verses": "1-7"
   },
   "estMinutes": 4,
-  "summary": "Eve holds her first son and says that the Lord has helped her. Cain works the ground, and Abel looks after sheep. When God looks with favour on Abel's gift and not on Cain's, anger grows in Cain until he kills his brother in the field.",
+  "summary": "The serpent led the woman to doubt what God had said and to suspect that he was holding something good back. She took the fruit and ate, gave it to her husband, and they suddenly knew that they were naked.",
   "exercises": [
     {
       "id": "pp-1-04-e1",
       "type": "multiple_choice",
-      "prompt": "What did God say was waiting at Cain's door?",
+      "prompt": "What did the serpent promise would happen if they ate?",
       "options": [
-        "Sin",
-        "A stranger",
-        "A wild lion",
-        "Good news"
+        "They would be like God, knowing good and evil",
+        "They would rule the sea and all its fish",
+        "They would find gold in every river",
+        "They would never need to sleep again"
       ],
       "answer": 0,
-      "explain": "God told him that he could still rule over it."
+      "explain": "The serpent denied that they would die and offered them wisdom apart from God."
     },
     {
       "id": "pp-1-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Two sons grow up",
-        "They bring their gifts",
-        "Cain attacks his brother",
-        "Cain goes away to the land of Nod"
+        "The serpent asks what God has said",
+        "The woman looks at the fruit and desires it",
+        "She eats and gives some to her husband",
+        "They see that they are naked"
       ],
-      "explain": "Adam and Eve lost two sons in one day: one died, and one went away."
+      "explain": "A doubtful thought grew into a desire and then into an act."
     },
     {
       "id": "pp-1-04-e3",
       "type": "true_false",
-      "statement": "Eve thanked the Lord when Cain was born.",
+      "statement": "The serpent first raised a question about what God had really said.",
       "answer": true,
-      "explain": "After losing the garden she still saw God's hand in her life."
+      "explain": "The temptation began with doubt about God's word, before anyone touched the fruit."
     },
     {
       "id": "pp-1-04-e4",
       "type": "fill_gap",
-      "text": "The voice of your brother's ___ cries to me from the ground.",
+      "text": "They sewed ___ leaves together and made themselves coverings.",
       "options": [
-        "flock",
-        "song",
-        "blood"
+        "palm",
+        "vine",
+        "fig"
       ],
       "answer": 2,
-      "explain": "No wrong done in secret is hidden from God."
+      "explain": "Their first act after eating was to try to hide their shame by their own effort."
     },
     {
       "id": "pp-1-04-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Eve",
-          "right": "Rejoices over her child"
+          "left": "The serpent",
+          "right": "Questioned God's word"
         },
         {
-          "left": "Abel",
-          "right": "Brings the best of his sheep"
+          "left": "The woman",
+          "right": "Saw that the fruit looked good"
         },
         {
-          "left": "Cain",
-          "right": "Lets anger rule him"
+          "left": "The man",
+          "right": "Took what she gave him"
         },
         {
-          "left": "God",
-          "right": "Warns before the crime"
+          "left": "Their eyes",
+          "right": "Were opened"
         }
       ],
-      "explain": "One family now carries a pain that Eden never knew."
+      "explain": "Each one had a part, and the choice brought consequences to them both."
     }
   ],
-  "reflection": "What do you do when you feel anger beginning to rule you?",
+  "reflection": "Where are you tempted to think that God is holding something good back from you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -9,11 +9,37 @@ import _bible_people_en_level_1_pp_1_02 from '../../../content/courses/bible-peo
 import _bible_people_en_level_1_pp_1_03 from '../../../content/courses/bible-people/en/level-1/pp-1-03.json';
 import _bible_people_en_level_1_pp_1_04 from '../../../content/courses/bible-people/en/level-1/pp-1-04.json';
 import _bible_people_en_level_1_pp_1_05 from '../../../content/courses/bible-people/en/level-1/pp-1-05.json';
+import _bible_people_en_level_1_pp_1_06 from '../../../content/courses/bible-people/en/level-1/pp-1-06.json';
+import _bible_people_en_level_1_pp_1_07 from '../../../content/courses/bible-people/en/level-1/pp-1-07.json';
+import _bible_people_en_level_1_pp_1_08 from '../../../content/courses/bible-people/en/level-1/pp-1-08.json';
+import _bible_people_en_level_1_pp_1_09 from '../../../content/courses/bible-people/en/level-1/pp-1-09.json';
+import _bible_people_en_level_1_pp_1_10 from '../../../content/courses/bible-people/en/level-1/pp-1-10.json';
+import _bible_people_en_level_1_pp_1_11 from '../../../content/courses/bible-people/en/level-1/pp-1-11.json';
+import _bible_people_en_level_1_pp_1_12 from '../../../content/courses/bible-people/en/level-1/pp-1-12.json';
 import _bible_people_hy_level_1_pp_1_01 from '../../../content/courses/bible-people/hy/level-1/pp-1-01.json';
 import _bible_people_hy_level_1_pp_1_02 from '../../../content/courses/bible-people/hy/level-1/pp-1-02.json';
 import _bible_people_hy_level_1_pp_1_03 from '../../../content/courses/bible-people/hy/level-1/pp-1-03.json';
 import _bible_people_hy_level_1_pp_1_04 from '../../../content/courses/bible-people/hy/level-1/pp-1-04.json';
 import _bible_people_hy_level_1_pp_1_05 from '../../../content/courses/bible-people/hy/level-1/pp-1-05.json';
+import _bible_people_hy_level_1_pp_1_06 from '../../../content/courses/bible-people/hy/level-1/pp-1-06.json';
+import _bible_people_hy_level_1_pp_1_07 from '../../../content/courses/bible-people/hy/level-1/pp-1-07.json';
+import _bible_people_hy_level_1_pp_1_08 from '../../../content/courses/bible-people/hy/level-1/pp-1-08.json';
+import _bible_people_hy_level_1_pp_1_09 from '../../../content/courses/bible-people/hy/level-1/pp-1-09.json';
+import _bible_people_hy_level_1_pp_1_10 from '../../../content/courses/bible-people/hy/level-1/pp-1-10.json';
+import _bible_people_hy_level_1_pp_1_11 from '../../../content/courses/bible-people/hy/level-1/pp-1-11.json';
+import _bible_people_hy_level_1_pp_1_12 from '../../../content/courses/bible-people/hy/level-1/pp-1-12.json';
+import _bible_people_ru_level_1_pp_1_01 from '../../../content/courses/bible-people/ru/level-1/pp-1-01.json';
+import _bible_people_ru_level_1_pp_1_02 from '../../../content/courses/bible-people/ru/level-1/pp-1-02.json';
+import _bible_people_ru_level_1_pp_1_03 from '../../../content/courses/bible-people/ru/level-1/pp-1-03.json';
+import _bible_people_ru_level_1_pp_1_04 from '../../../content/courses/bible-people/ru/level-1/pp-1-04.json';
+import _bible_people_ru_level_1_pp_1_05 from '../../../content/courses/bible-people/ru/level-1/pp-1-05.json';
+import _bible_people_ru_level_1_pp_1_06 from '../../../content/courses/bible-people/ru/level-1/pp-1-06.json';
+import _bible_people_ru_level_1_pp_1_07 from '../../../content/courses/bible-people/ru/level-1/pp-1-07.json';
+import _bible_people_ru_level_1_pp_1_08 from '../../../content/courses/bible-people/ru/level-1/pp-1-08.json';
+import _bible_people_ru_level_1_pp_1_09 from '../../../content/courses/bible-people/ru/level-1/pp-1-09.json';
+import _bible_people_ru_level_1_pp_1_10 from '../../../content/courses/bible-people/ru/level-1/pp-1-10.json';
+import _bible_people_ru_level_1_pp_1_11 from '../../../content/courses/bible-people/ru/level-1/pp-1-11.json';
+import _bible_people_ru_level_1_pp_1_12 from '../../../content/courses/bible-people/ru/level-1/pp-1-12.json';
 import _deeper_bible_en_level_1_db_1_01 from '../../../content/courses/deeper-bible/en/level-1/db-1-01.json';
 import _deeper_bible_en_level_1_db_1_02 from '../../../content/courses/deeper-bible/en/level-1/db-1-02.json';
 import _deeper_bible_en_level_1_db_1_03 from '../../../content/courses/deeper-bible/en/level-1/db-1-03.json';
@@ -24,6 +50,11 @@ import _deeper_bible_hy_level_1_db_1_02 from '../../../content/courses/deeper-bi
 import _deeper_bible_hy_level_1_db_1_03 from '../../../content/courses/deeper-bible/hy/level-1/db-1-03.json';
 import _deeper_bible_hy_level_1_db_1_04 from '../../../content/courses/deeper-bible/hy/level-1/db-1-04.json';
 import _deeper_bible_hy_level_1_db_1_05 from '../../../content/courses/deeper-bible/hy/level-1/db-1-05.json';
+import _deeper_bible_ru_level_1_db_1_01 from '../../../content/courses/deeper-bible/ru/level-1/db-1-01.json';
+import _deeper_bible_ru_level_1_db_1_02 from '../../../content/courses/deeper-bible/ru/level-1/db-1-02.json';
+import _deeper_bible_ru_level_1_db_1_03 from '../../../content/courses/deeper-bible/ru/level-1/db-1-03.json';
+import _deeper_bible_ru_level_1_db_1_04 from '../../../content/courses/deeper-bible/ru/level-1/db-1-04.json';
+import _deeper_bible_ru_level_1_db_1_05 from '../../../content/courses/deeper-bible/ru/level-1/db-1-05.json';
 import _simple_bible_en_level_1_sb_1_01 from '../../../content/courses/simple-bible/en/level-1/sb-1-01.json';
 import _simple_bible_en_level_1_sb_1_02 from '../../../content/courses/simple-bible/en/level-1/sb-1-02.json';
 import _simple_bible_en_level_1_sb_1_03 from '../../../content/courses/simple-bible/en/level-1/sb-1-03.json';
@@ -34,6 +65,11 @@ import _simple_bible_hy_level_1_sb_1_02 from '../../../content/courses/simple-bi
 import _simple_bible_hy_level_1_sb_1_03 from '../../../content/courses/simple-bible/hy/level-1/sb-1-03.json';
 import _simple_bible_hy_level_1_sb_1_04 from '../../../content/courses/simple-bible/hy/level-1/sb-1-04.json';
 import _simple_bible_hy_level_1_sb_1_05 from '../../../content/courses/simple-bible/hy/level-1/sb-1-05.json';
+import _simple_bible_ru_level_1_sb_1_01 from '../../../content/courses/simple-bible/ru/level-1/sb-1-01.json';
+import _simple_bible_ru_level_1_sb_1_02 from '../../../content/courses/simple-bible/ru/level-1/sb-1-02.json';
+import _simple_bible_ru_level_1_sb_1_03 from '../../../content/courses/simple-bible/ru/level-1/sb-1-03.json';
+import _simple_bible_ru_level_1_sb_1_04 from '../../../content/courses/simple-bible/ru/level-1/sb-1-04.json';
+import _simple_bible_ru_level_1_sb_1_05 from '../../../content/courses/simple-bible/ru/level-1/sb-1-05.json';
 
 /** Checked with Zod by the loader before use. */
 export const bundledCourses: readonly unknown[] = [
@@ -48,11 +84,37 @@ export const bundledLessons: readonly unknown[] = [
   _bible_people_en_level_1_pp_1_03,
   _bible_people_en_level_1_pp_1_04,
   _bible_people_en_level_1_pp_1_05,
+  _bible_people_en_level_1_pp_1_06,
+  _bible_people_en_level_1_pp_1_07,
+  _bible_people_en_level_1_pp_1_08,
+  _bible_people_en_level_1_pp_1_09,
+  _bible_people_en_level_1_pp_1_10,
+  _bible_people_en_level_1_pp_1_11,
+  _bible_people_en_level_1_pp_1_12,
   _bible_people_hy_level_1_pp_1_01,
   _bible_people_hy_level_1_pp_1_02,
   _bible_people_hy_level_1_pp_1_03,
   _bible_people_hy_level_1_pp_1_04,
   _bible_people_hy_level_1_pp_1_05,
+  _bible_people_hy_level_1_pp_1_06,
+  _bible_people_hy_level_1_pp_1_07,
+  _bible_people_hy_level_1_pp_1_08,
+  _bible_people_hy_level_1_pp_1_09,
+  _bible_people_hy_level_1_pp_1_10,
+  _bible_people_hy_level_1_pp_1_11,
+  _bible_people_hy_level_1_pp_1_12,
+  _bible_people_ru_level_1_pp_1_01,
+  _bible_people_ru_level_1_pp_1_02,
+  _bible_people_ru_level_1_pp_1_03,
+  _bible_people_ru_level_1_pp_1_04,
+  _bible_people_ru_level_1_pp_1_05,
+  _bible_people_ru_level_1_pp_1_06,
+  _bible_people_ru_level_1_pp_1_07,
+  _bible_people_ru_level_1_pp_1_08,
+  _bible_people_ru_level_1_pp_1_09,
+  _bible_people_ru_level_1_pp_1_10,
+  _bible_people_ru_level_1_pp_1_11,
+  _bible_people_ru_level_1_pp_1_12,
   _deeper_bible_en_level_1_db_1_01,
   _deeper_bible_en_level_1_db_1_02,
   _deeper_bible_en_level_1_db_1_03,
@@ -63,6 +125,11 @@ export const bundledLessons: readonly unknown[] = [
   _deeper_bible_hy_level_1_db_1_03,
   _deeper_bible_hy_level_1_db_1_04,
   _deeper_bible_hy_level_1_db_1_05,
+  _deeper_bible_ru_level_1_db_1_01,
+  _deeper_bible_ru_level_1_db_1_02,
+  _deeper_bible_ru_level_1_db_1_03,
+  _deeper_bible_ru_level_1_db_1_04,
+  _deeper_bible_ru_level_1_db_1_05,
   _simple_bible_en_level_1_sb_1_01,
   _simple_bible_en_level_1_sb_1_02,
   _simple_bible_en_level_1_sb_1_03,
@@ -73,4 +140,9 @@ export const bundledLessons: readonly unknown[] = [
   _simple_bible_hy_level_1_sb_1_03,
   _simple_bible_hy_level_1_sb_1_04,
   _simple_bible_hy_level_1_sb_1_05,
+  _simple_bible_ru_level_1_sb_1_01,
+  _simple_bible_ru_level_1_sb_1_02,
+  _simple_bible_ru_level_1_sb_1_03,
+  _simple_bible_ru_level_1_sb_1_04,
+  _simple_bible_ru_level_1_sb_1_05,
 ];

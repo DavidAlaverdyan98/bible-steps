@@ -6,34 +6,34 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Hidden for three months",
-  "passageLabel": "The birth of Moses in Exodus",
+  "title": "Born in a cruel time",
+  "passageLabel": "The Book of Exodus, the first chapter",
   "passageRef": {
     "book": "EXO",
-    "chapter": 2,
-    "verses": "1-10"
+    "chapter": 1,
+    "verses": "8-22"
   },
   "estMinutes": 4,
-  "summary": "Pharaoh has ordered that every newborn Hebrew boy be thrown into the river. One mother hides her son for three months and then lays him in a small basket on the water. The king's own daughter finds him, feels pity for him and brings him up as her son.",
+  "summary": "A new king who did not know Joseph made Israel slaves and ordered their baby boys to be killed. The midwives feared God and let the children live, and the people kept growing.",
   "exercises": [
     {
       "id": "pp-7-01-e1",
       "type": "true_false",
-      "statement": "The princess did not know that the child was a Hebrew.",
-      "answer": false,
-      "explain": "She said at once that he was one of the Hebrew children."
+      "statement": "The midwives feared God and did not do as the king commanded.",
+      "answer": true,
+      "explain": "They chose to obey God rather than a cruel order."
     },
     {
       "id": "pp-7-01-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The mother hides her son",
-        "She puts him in the basket",
-        "The princess hears him cry",
-        "She gives him a name"
+        "A new king rises in Egypt",
+        "Israel is put to hard labour",
+        "The midwives save the children",
+        "The king orders the boys thrown into the river"
       ],
-      "explain": "The one who would free the people was saved in the house of their enemy."
+      "explain": "The danger grew greater, and then God raised a deliverer."
     },
     {
       "id": "pp-7-01-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The mother",
-          "right": "Hides her baby"
+          "left": "The new king",
+          "right": "Knew not Joseph"
         },
         {
-          "left": "The sister",
-          "right": "Offers to find a nurse"
+          "left": "Taskmasters",
+          "right": "Set over the people with burdens"
         },
         {
-          "left": "The princess",
-          "right": "Feels pity"
+          "left": "Midwives",
+          "right": "Saved the boys alive"
         },
         {
-          "left": "Pharaoh",
-          "right": "Has given a cruel order"
+          "left": "The river",
+          "right": "Where sons were to be cast"
         }
       ],
-      "explain": "Women who dared to be kind stood against a king's cruelty."
+      "explain": "Moses was born into the darkest of these days."
     },
     {
       "id": "pp-7-01-e4",
       "type": "multiple_choice",
-      "prompt": "How did the mother make the basket safe?",
+      "prompt": "What did the new king of Egypt fear about the Israelites?",
       "options": [
-        "She wrapped it in gold",
-        "She covered it with tar and pitch",
-        "She tied it to a boat",
-        "She filled it with stones"
+        "That they were building altars to other gods",
+        "That they were becoming too many and mighty",
+        "That they would eat up all the grain",
+        "That they would leave no room for his cattle"
       ],
       "answer": 1,
-      "explain": "Love did everything it could, and the rest was in God's hands."
+      "explain": "Fear of their number led him to oppress them."
     },
     {
       "id": "pp-7-01-e5",
       "type": "fill_gap",
-      "text": "The princess named him Moses, because she had ___ him out of the water.",
+      "text": "The more they afflicted them, the more they ___ and grew.",
       "options": [
-        "sold",
-        "sent",
-        "drawn"
+        "complained",
+        "slept",
+        "multiplied"
       ],
       "answer": 2,
-      "explain": "The name tells how his life was saved."
+      "explain": "Cruelty could not undo God's promise to increase his people."
     }
   ],
-  "reflection": "Whose quiet courage has protected you?",
+  "reflection": "Where might God be calling you to do right when it is costly?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -107,4 +107,13 @@ describe('AccountScreen (S13)', () => {
     );
     expect(props.onDeleted).not.toHaveBeenCalled();
   });
+
+  it('D105: Change password shows only for accounts made with email', async () => {
+    const { rerender } = await render(<AccountScreen {...setup(0)} />);
+    expect(screen.queryByRole('button', { name: 'Change password' })).toBeNull();
+    const onChangePassword = jest.fn();
+    await rerender(<AccountScreen {...setup(0)} onChangePassword={onChangePassword} />);
+    await userEvent.press(screen.getByRole('button', { name: 'Change password' }));
+    expect(onChangePassword).toHaveBeenCalled();
+  });
 });

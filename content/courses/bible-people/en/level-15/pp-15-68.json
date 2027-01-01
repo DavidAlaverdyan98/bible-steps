@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-68",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 68,
+  "version": 1,
+  "status": "draft",
+  "title": "Sky and law",
+  "passageLabel": "Psalms, the nineteenth psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 19,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "David sang that the heavens declare the glory of God, and that the law of the Lord is perfect, reviving the soul. He asked that his words and thoughts would be pleasing.",
+  "exercises": [
+    {
+      "id": "pp-15-68-e1",
+      "type": "multiple_choice",
+      "prompt": "What does David say the law of the Lord does?",
+      "options": [
+        "Converts the soul",
+        "Builds the walls",
+        "Feeds the sheep",
+        "Wins the battles"
+      ],
+      "answer": 0,
+      "explain": "God's word brings inner change."
+    },
+    {
+      "id": "pp-15-68-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The heavens declare God's glory",
+        "The law of the Lord is perfect",
+        "Who can understand his errors",
+        "Let the words of my mouth be acceptable"
+      ],
+      "explain": "The psalm ends in a humble prayer."
+    },
+    {
+      "id": "pp-15-68-e3",
+      "type": "fill_gap",
+      "text": "The statutes of the Lord are right, rejoicing the ___.",
+      "options": [
+        "heart",
+        "eye",
+        "hand"
+      ],
+      "answer": 0,
+      "explain": "Obedience brings joy."
+    },
+    {
+      "id": "pp-15-68-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Heavens",
+          "right": "Declare the glory of God"
+        },
+        {
+          "left": "Sun",
+          "right": "Comes out like a bridegroom"
+        },
+        {
+          "left": "Honey",
+          "right": "God's judgments are sweeter than it"
+        },
+        {
+          "left": "Redeemer",
+          "right": "David's final title for God"
+        }
+      ],
+      "explain": "The psalm joins wonder and obedience."
+    },
+    {
+      "id": "pp-15-68-e5",
+      "type": "true_false",
+      "statement": "David says that the heavens tell us nothing about God.",
+      "answer": false,
+      "explain": "David says that the heavens declare the glory of God. Creation and God's word both speak."
+    }
+  ],
+  "reflection": "Which words in your mouth today do you want God to accept?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

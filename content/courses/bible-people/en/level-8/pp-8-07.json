@@ -6,22 +6,22 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "The city that was not taken by force",
-  "passageLabel": "Jericho in the book of Joshua",
+  "title": "The people promise to follow",
+  "passageLabel": "The Book of Joshua, the first chapter",
   "passageRef": {
     "book": "JOS",
-    "chapter": 6,
-    "verses": "1-27"
+    "chapter": 1,
+    "verses": "10-18"
   },
   "estMinutes": 4,
-  "summary": "God gives Joshua a battle plan that sounds very strange: walk around the city in silence, day after day. Joshua passes it on without changing it. On the seventh day the people shout, the wall falls, and Joshua keeps the promise made to Rahab.",
+  "summary": "Joshua told the officers that in three days they would cross the Jordan. The eastern tribes promised to obey him and to help their brothers, asking that the Lord be with him as with Moses.",
   "exercises": [
     {
       "id": "pp-8-07-e1",
       "type": "true_false",
-      "statement": "Joshua changed God's plan because it seemed foolish to him.",
-      "answer": false,
-      "explain": "He gave the priests and the people the same instructions he had received."
+      "statement": "The eastern tribes promised to do all that Joshua commanded.",
+      "answer": true,
+      "explain": "They kept their word given to Moses."
     },
     {
       "id": "pp-8-07-e2",
@@ -29,66 +29,65 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The closed gates",
-          "right": "Nobody goes in or out"
+          "left": "Officers",
+          "right": "Told to prepare the people"
         },
         {
-          "left": "The ark",
-          "right": "Is carried around the city"
+          "left": "Reubenites and Gadites",
+          "right": "Reminded of their promise"
         },
         {
-          "left": "The long blast of the horn",
-          "right": "The sign to shout"
+          "left": "Provisions",
+          "right": "Food to take for the journey"
         },
         {
-          "left": "The two spies",
-          "right": "Bring Rahab's family out"
+          "left": "Lord be with thee",
+          "right": "The wish the people spoke"
         }
       ],
-      "explain": "The victory was a gift, and so nobody could boast."
+      "explain": "A leader needs willing hearts beside him."
     },
     {
       "id": "pp-8-07-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God gives Joshua the plan",
-        "They walk round once each day",
-        "The wall falls down",
-        "Rahab and her family are brought to safety"
+        "Joshua commands the officers",
+        "He reminds the eastern tribes",
+        "They promise to obey",
+        "They wish that God may be with him"
       ],
-      "explain": "Joshua's part was to listen, to be patient and to keep his word."
+      "explain": "The nation moved forward together."
     },
     {
       "id": "pp-8-07-e4",
       "type": "fill_gap",
-      "text": "Joshua told the people: you shall not ___ until the day I tell you.",
+      "text": "All that thou ___ us we will do.",
       "options": [
-        "walk",
-        "eat",
-        "shout"
+        "askest nothing of",
+        "payest",
+        "commandest"
       ],
       "answer": 2,
-      "explain": "Keeping silent for six days was part of trusting God."
+      "explain": "They accepted him as their leader."
     },
     {
       "id": "pp-8-07-e5",
       "type": "multiple_choice",
-      "prompt": "Who was brought out safely with Rahab?",
+      "prompt": "Within how many days were the people to cross the Jordan?",
       "options": [
-        "Her parents, her brothers and all who belonged to her",
-        "Only her youngest child",
-        "The king of Jericho",
-        "Nobody else"
+        "Three days",
+        "Forty days",
+        "Seven weeks",
+        "One year"
       ],
       "answer": 0,
-      "explain": "The promise covered her whole family."
+      "explain": "Joshua asked them to prepare their food."
     }
   ],
-  "reflection": "Where do you need patience to go one more round?",
+  "reflection": "How can you support someone who has just taken on a new task?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: The story speaks of the destruction of the whole city, which troubles many readers. The lesson keeps to Joshua's trust and to the rescue of Rahab."
+    "reviewedBy": []
   }
 }

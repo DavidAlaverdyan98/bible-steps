@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-29",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 29,
+  "version": 1,
+  "status": "draft",
+  "title": "Water from the rock",
+  "passageLabel": "The Book of Exodus, the seventeenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 17,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "At Rephidim there was no water, and the people were ready to stone Moses. God told him to strike the rock in Horeb with his rod, and water came out for the people to drink.",
+  "exercises": [
+    {
+      "id": "pp-7-29-e1",
+      "type": "fill_gap",
+      "text": "Is the Lord ___ us, or not?",
+      "options": [
+        "among",
+        "above",
+        "against"
+      ],
+      "answer": 0,
+      "explain": "This question showed how easily they doubted."
+    },
+    {
+      "id": "pp-7-29-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people quarrel because of thirst",
+        "Moses cries to the Lord",
+        "Moses takes the elders and the rod",
+        "Water comes out of the rock"
+      ],
+      "explain": "Paul later says that the rock points to Christ."
+    },
+    {
+      "id": "pp-7-29-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rephidim",
+          "right": "Where there was no water"
+        },
+        {
+          "left": "The rod",
+          "right": "The same that struck the river"
+        },
+        {
+          "left": "The elders",
+          "right": "Went with Moses as witnesses"
+        },
+        {
+          "left": "Massah and Meribah",
+          "right": "Names that recall testing and strife"
+        }
+      ],
+      "explain": "God provided water even for a quarrelling people."
+    },
+    {
+      "id": "pp-7-29-e4",
+      "type": "multiple_choice",
+      "prompt": "What did God tell Moses to strike?",
+      "options": [
+        "The bank of the river",
+        "The rock in Horeb",
+        "The trunk of a tree",
+        "The gate of the camp"
+      ],
+      "answer": 1,
+      "explain": "Water flowed from the place where no one expected it."
+    },
+    {
+      "id": "pp-7-29-e5",
+      "type": "true_false",
+      "statement": "Moses said that the people were almost ready to stone him.",
+      "answer": true,
+      "explain": "He brought their anger straight to God."
+    }
+  ],
+  "reflection": "When have you asked whether God was with you, and later saw that he was?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,52 +6,52 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "The empty well",
-  "passageLabel": "Joseph is sold by his brothers in Genesis",
+  "title": "The dreamer",
+  "passageLabel": "The Book of Genesis, the thirty-seventh chapter",
   "passageRef": {
     "book": "GEN",
     "chapter": 37,
-    "verses": "12-36"
+    "verses": "5-11"
   },
   "estMinutes": 4,
-  "summary": "Jacob sends Joseph to see how his brothers are, and they see him coming from far away. They throw him into a dry well and sit down to eat. Then they sell him to traders on the way to Egypt and let their father believe that a wild animal killed him.",
+  "summary": "Joseph dreamed that his brothers' sheaves bowed to his sheaf, and then that the sun, moon and eleven stars bowed to him. His brothers hated him more, but his father kept the matter in mind.",
   "exercises": [
     {
       "id": "pp-6-02-e1",
       "type": "fill_gap",
-      "text": "Jacob refused to be ___ and mourned for his son.",
+      "text": "Behold, the sun and the moon and the eleven ___ made obeisance to me.",
       "options": [
-        "comforted",
-        "visited",
-        "fed"
+        "stars",
+        "sheep",
+        "sheaves"
       ],
       "answer": 0,
-      "explain": "The brothers saw his grief and still kept silent."
+      "explain": "The second dream widened the picture to include the whole family."
     },
     {
       "id": "pp-6-02-e2",
       "type": "multiple_choice",
-      "prompt": "What did Judah say about killing Joseph?",
+      "prompt": "In the first dream, what bowed to Joseph's sheaf?",
       "options": [
-        "It is the will of our father",
-        "It must be done at once",
-        "It will make us famous",
-        "It brings us no gain, so let us sell him"
+        "The trees of the field",
+        "The stones of the well",
+        "The tents of the camp",
+        "The sheaves of his brothers"
       ],
       "answer": 3,
-      "explain": "Even in his plan Judah remembered that Joseph was their brother."
+      "explain": "The brothers understood the meaning at once."
     },
     {
       "id": "pp-6-02-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Joseph looks for his brothers",
-        "They take off his coat",
-        "They sell him to traders",
-        "They show the coat to Jacob"
+        "Joseph tells his first dream",
+        "His brothers hate him more",
+        "He tells a second dream",
+        "His father rebukes him but keeps it in mind"
       ],
-      "explain": "Joseph's dreams seemed to end in a dry well."
+      "explain": "The dreams would take many years to come true."
     },
     {
       "id": "pp-6-02-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Reuben",
-          "right": "Finds the well empty"
+          "left": "The sheaves",
+          "right": "The first dream"
         },
         {
-          "left": "Judah",
-          "right": "Suggests selling Joseph"
+          "left": "The stars",
+          "right": "The second dream"
         },
         {
-          "left": "The traders",
-          "right": "Carry spices to Egypt"
+          "left": "The brothers",
+          "right": "Hated him yet more"
         },
         {
-          "left": "Potiphar",
-          "right": "Buys Joseph"
+          "left": "Jacob",
+          "right": "Rebuked him but remembered"
         }
       ],
-      "explain": "Each person decides something, and Joseph loses home, father and freedom."
+      "explain": "God spoke of a future that would come in an unexpected way."
     },
     {
       "id": "pp-6-02-e5",
       "type": "true_false",
-      "statement": "A man in the fields told Joseph where his brothers had gone.",
-      "answer": true,
-      "explain": "Joseph could have turned back, but he went on looking for them."
+      "statement": "Joseph's father praised him at once and never thought about the dream again.",
+      "answer": false,
+      "explain": "Joseph's father rebuked him, yet he also observed the saying. Jacob did not dismiss the dream entirely."
     }
   ],
-  "reflection": "What do you do with a wrong that you have kept secret?",
+  "reflection": "What hope from God have you had to wait a long time for?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

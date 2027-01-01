@@ -8,6 +8,7 @@ import { Text } from '@/ui/Text';
 import { Tile } from '@/ui/Tile';
 import { spacing } from '@/ui/tokens';
 
+import type { MarkAnswer } from './markAnswer';
 import { orderResponse, place, placedState, takeBack } from './orderEvents';
 
 export type OrderEventsExerciseProps = {
@@ -18,6 +19,8 @@ export type OrderEventsExerciseProps = {
   /** The answer once every item is placed, otherwise null. */
   onAnswer: (response: Response | null) => void;
   onSelect: (cue?: 'place') => void;
+  /** S08: the order built stays in view after Check. */
+  markAnswer?: MarkAnswer;
 };
 
 /** Put events in order (S07): tap items to build the sequence; tap a placed one to take it back. */
@@ -27,6 +30,7 @@ export function OrderEventsExercise({
   checked,
   onAnswer,
   onSelect,
+  markAnswer,
 }: OrderEventsExerciseProps) {
   const { t } = useTranslation();
   const [placed, setPlaced] = useState<readonly number[]>([]);
@@ -40,7 +44,12 @@ export function OrderEventsExercise({
 
   return (
     <View style={styles.body}>
-      <View accessibilityLabel={t('lesson.yourOrder')} style={styles.list}>
+      <View
+        accessibilityLabel={t('lesson.yourOrder')}
+        style={styles.list}
+        collapsable={false}
+        ref={markAnswer?.('order')}
+      >
         <Text variant="label" color="textMuted" accessibilityRole="header">
           {t('lesson.yourOrder')}
         </Text>

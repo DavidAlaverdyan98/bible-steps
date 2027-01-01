@@ -6,34 +6,34 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "Guests in the heat of the day",
-  "passageLabel": "Three visitors come to Abraham's tent in Genesis",
+  "title": "Bread, wine and a blessing",
+  "passageLabel": "The Book of Genesis, the fourteenth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 18,
-    "verses": "1-15"
+    "chapter": 14,
+    "verses": "17-24"
   },
   "estMinutes": 4,
-  "summary": "On a hot day Abraham sees three travellers by the oaks of Mamre and hurries to serve them. Over the meal comes the news that Sarah will have a son within a year. Sarah laughs to herself, and the Lord asks whether anything is too hard for him.",
+  "summary": "Melchizedek, king of Salem and priest of the most high God, met Abram with bread and wine and blessed him. Abram gave him a tenth of all, but refused to take any reward from the king of Sodom.",
   "exercises": [
     {
       "id": "pp-3-06-e1",
       "type": "true_false",
-      "statement": "Sarah later denied that she had laughed.",
+      "statement": "Abram gave Melchizedek a tenth of everything.",
       "answer": true,
-      "explain": "She was afraid, but the Lord gently said that she had laughed."
+      "explain": "In this way he acknowledged that the victory came from God."
     },
     {
       "id": "pp-3-06-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Abraham sees the travellers",
-        "Food is prepared quickly",
-        "The visitor speaks of a son",
-        "Sarah laughs inside the tent"
+        "Abram returns from the battle",
+        "Melchizedek brings bread and wine",
+        "Abram gives him a tenth",
+        "Abram refuses the goods of Sodom's king"
       ],
-      "explain": "The promise came to them in the middle of ordinary kindness."
+      "explain": "Worship came before any talk of reward."
     },
     {
       "id": "pp-3-06-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Abraham",
-          "right": "Runs to serve"
+          "left": "Melchizedek",
+          "right": "Brought bread and wine"
         },
         {
-          "left": "Sarah",
-          "right": "Listens and laughs"
+          "left": "Abram",
+          "right": "Gave a tenth of all"
         },
         {
-          "left": "The visitors",
-          "right": "Bring a promise"
+          "left": "The king of Sodom",
+          "right": "Offered Abram the goods"
         },
         {
-          "left": "The tree",
-          "right": "Gives shade during the meal"
+          "left": "Aner, Eshcol and Mamre",
+          "right": "Allies who could take their share"
         }
       ],
-      "explain": "Without knowing it, Abraham was serving messengers of God."
+      "explain": "Abram received the blessing but refused a reward that could cloud God's glory."
     },
     {
       "id": "pp-3-06-e4",
       "type": "fill_gap",
-      "text": "Is anything too ___ for the Lord?",
+      "text": "Blessed be Abram of the most high God, possessor of heaven and ___.",
       "options": [
-        "old",
-        "hard",
-        "small"
+        "Salem",
+        "earth",
+        "sea"
       ],
       "answer": 1,
-      "explain": "The question is asked of Sarah, and of everyone who has stopped hoping."
+      "explain": "The blessing gives God the glory as the owner of all things."
     },
     {
       "id": "pp-3-06-e5",
       "type": "multiple_choice",
-      "prompt": "What did Abraham promise the guests in his modest words?",
+      "prompt": "Who was Melchizedek?",
       "options": [
-        "A little water and a bit of bread",
-        "A great feast with music",
-        "Gifts of silver",
-        "A place in his army"
+        "King of Salem and priest of the most high God",
+        "A servant who guarded Abram's tents",
+        "A shepherd who looked after Lot's flocks",
+        "A prince of Egypt who fled from famine"
       ],
       "answer": 0,
-      "explain": "Then he brought fresh bread, milk and a tender calf."
+      "explain": "He appears suddenly, blesses Abram and points beyond himself to God."
     }
   ],
-  "reflection": "What have you stopped hoping for because it seems too late?",
+  "reflection": "What would help you give God the credit after a success?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

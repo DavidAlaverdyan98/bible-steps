@@ -6,22 +6,22 @@
   "position": 10,
   "version": 1,
   "status": "draft",
-  "title": "Mary among the praying friends",
-  "passageLabel": "Waiting in the upper room in the Acts of the Apostles",
+  "title": "Home to Nazareth",
+  "passageLabel": "The Gospel of Matthew, the second chapter",
   "passageRef": {
-    "book": "ACT",
-    "chapter": 1,
-    "verses": "12-14"
+    "book": "MAT",
+    "chapter": 2,
+    "verses": "19-23"
   },
   "estMinutes": 4,
-  "summary": "Jesus has gone up to heaven, and his friends return to Jerusalem. They climb up to an upper room and pray together day after day. Among them, named by name, is Mary, the mother of Jesus.",
+  "summary": "When Herod was dead, an angel told Joseph to return. Because Archelaus ruled in Judaea, the family went to Galilee and lived in Nazareth, as the prophets had said.",
   "exercises": [
     {
       "id": "pp-29-10-e1",
       "type": "true_false",
-      "statement": "The brothers of Jesus were also in the room.",
-      "answer": true,
-      "explain": "Earlier they had not believed in him, and now they prayed with the others."
+      "statement": "The family settled for good in Jerusalem.",
+      "answer": false,
+      "explain": "The family settled in Nazareth. This became Jesus' home."
     },
     {
       "id": "pp-29-10-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The Mount of Olives",
-          "right": "Where they came from"
+          "left": "Herod",
+          "right": "Died"
         },
         {
-          "left": "The upper room",
-          "right": "Where they gathered"
+          "left": "Archelaus",
+          "right": "Reigned in Judaea"
         },
         {
-          "left": "The eleven",
-          "right": "The apostles without Judas"
+          "left": "Galilee",
+          "right": "Where they turned aside"
         },
         {
-          "left": "The women",
-          "right": "Prayed together with the men"
+          "left": "Nazarene",
+          "right": "What he would be called"
         }
       ],
-      "explain": "Here the Bible mentions Mary for the last time by name in its story."
+      "explain": "Mary raised her son in a small town."
     },
     {
       "id": "pp-29-10-e3",
       "type": "fill_gap",
-      "text": "They all continued together in ___.",
+      "text": "And he came and dwelt in a city called ___.",
       "options": [
-        "silence",
-        "prayer",
-        "trade"
+        "Bethlehem",
+        "Nazareth",
+        "Capernaum"
       ],
       "answer": 1,
-      "explain": "Mary, who had said yes at the beginning, was still there."
+      "explain": "The prophets had spoken of this."
     },
     {
       "id": "pp-29-10-e4",
       "type": "multiple_choice",
-      "prompt": "For what were they waiting?",
+      "prompt": "Why did they not stay in Judaea?",
       "options": [
-        "The gift that the Father had promised",
-        "The next harvest",
-        "A letter from Rome",
-        "A new king from Greece"
+        "Archelaus ruled there",
+        "There was no water",
+        "The temple was destroyed",
+        "Mary was ill"
       ],
       "answer": 0,
-      "explain": "Soon afterwards the Holy Spirit came at Pentecost."
+      "explain": "God warned Joseph in a dream."
     },
     {
       "id": "pp-29-10-e5",
       "type": "order_events",
-      "prompt": "Put moments from Mary's life in order.",
+      "prompt": "Put these events in order.",
       "items": [
-        "She hears the message of the angel",
-        "She lays her child in a manger",
-        "She stands beside the cross",
-        "She prays with the believers"
+        "Herod dies",
+        "An angel calls them back",
+        "Joseph fears to go to Judaea",
+        "They live in Nazareth"
       ],
-      "explain": "From the first page to the last we see her listening, trusting and praying."
+      "explain": "The long journey ended in an ordinary home."
     }
   ],
-  "reflection": "With whom could you pray regularly?",
+  "reflection": "Where has God led you to an ordinary place for a purpose?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

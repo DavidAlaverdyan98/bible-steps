@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Prison",
+  "passageLabel": "The Gospel of Luke, the third chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 3,
+    "verses": "19-20"
+  },
+  "estMinutes": 4,
+  "summary": "Herod was reproved by John for taking his brother's wife and for other evils. Adding to these, he shut John up in prison.",
+  "exercises": [
+    {
+      "id": "pp-28-15-e1",
+      "type": "true_false",
+      "statement": "John spoke the truth even to a ruler.",
+      "answer": true,
+      "explain": "It cost him his freedom."
+    },
+    {
+      "id": "pp-28-15-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John preaches to the people",
+        "He reproves Herod",
+        "Herod is angered",
+        "John is shut in prison"
+      ],
+      "explain": "Faithfulness was not rewarded at once."
+    },
+    {
+      "id": "pp-28-15-e3",
+      "type": "multiple_choice",
+      "prompt": "Why did Herod imprison John?",
+      "options": [
+        "John led a revolt",
+        "John reproved him for his wrongs",
+        "John stole from him",
+        "John refused to pay tax"
+      ],
+      "answer": 1,
+      "explain": "The rebuke angered him."
+    },
+    {
+      "id": "pp-28-15-e4",
+      "type": "fill_gap",
+      "text": "Herod added yet this above all, that he shut up John in ___.",
+      "options": [
+        "prison",
+        "exile",
+        "silence"
+      ],
+      "answer": 0,
+      "explain": "The story moves toward suffering."
+    },
+    {
+      "id": "pp-28-15-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Herod",
+          "right": "The tetrarch"
+        },
+        {
+          "left": "Herodias",
+          "right": "His brother Philip's wife"
+        },
+        {
+          "left": "John",
+          "right": "Reproved him"
+        },
+        {
+          "left": "Prison",
+          "right": "Where John was held"
+        }
+      ],
+      "explain": "Truth may be costly."
+    }
+  ],
+  "reflection": "When is it hard to speak the truth to someone with power?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

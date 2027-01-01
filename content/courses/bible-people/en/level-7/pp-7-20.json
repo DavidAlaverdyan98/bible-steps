@@ -6,22 +6,22 @@
   "position": 20,
   "version": 1,
   "status": "draft",
-  "title": "He chose the harder road",
-  "passageLabel": "Moses among the people of faith in Hebrews",
+  "title": "The Passover lamb",
+  "passageLabel": "The Book of Exodus, the twelfth chapter",
   "passageRef": {
-    "book": "HEB",
-    "chapter": 11,
-    "verses": "23-29"
+    "book": "EXO",
+    "chapter": 12,
+    "verses": "1-14"
   },
   "estMinutes": 4,
-  "summary": "The letter to the Hebrews looks back and asks why Moses did what he did. He could have been called the son of Pharaoh's daughter, but he chose to suffer with God's people. He kept going, because he lived as if he could see the God who is invisible.",
+  "summary": "God told Israel to choose a lamb without blemish and to put its blood on the door posts. When he saw the blood he would pass over them, and the day was to be remembered forever.",
   "exercises": [
     {
       "id": "pp-7-20-e1",
       "type": "true_false",
-      "statement": "Hebrews also praises the faith of Moses' parents.",
+      "statement": "The lamb chosen for the Passover had to be without blemish.",
       "answer": true,
-      "explain": "They hid him and were not afraid of the king's order."
+      "explain": "Only a sound and perfect animal was to be used."
     },
     {
       "id": "pp-7-20-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "His parents",
-          "right": "Hid him for three months"
+          "left": "The lamb",
+          "right": "A male of the first year without blemish"
         },
         {
-          "left": "The palace",
-          "right": "Pleasure for a short time"
+          "left": "Unleavened bread",
+          "right": "Eaten with bitter herbs"
         },
         {
-          "left": "The people of God",
-          "right": "Shared suffering"
+          "left": "The staff",
+          "right": "Held in the hand while eating in haste"
         },
         {
-          "left": "The invisible God",
-          "right": "The source of his strength"
+          "left": "The month",
+          "right": "Made the beginning of months"
         }
       ],
-      "explain": "Each choice in his life said whom he trusted."
+      "explain": "The meal was to be eaten ready for a journey."
     },
     {
       "id": "pp-7-20-e3",
       "type": "multiple_choice",
-      "prompt": "What did Moses refuse?",
+      "prompt": "Where was the blood of the lamb to be put?",
       "options": [
-        "To leave the river",
-        "To be called the son of Pharaoh's daughter",
-        "To speak with God",
-        "To help his brother"
+        "On the roof of the stable",
+        "On the side posts and the upper door post",
+        "On the floor of the house",
+        "Upon the walls of the city"
       ],
       "answer": 1,
-      "explain": "A comfortable name was not worth as much to him as his people."
+      "explain": "The mark showed which homes belonged to God."
     },
     {
       "id": "pp-7-20-e4",
       "type": "order_events",
-      "prompt": "Put the events in the order of the passage.",
+      "prompt": "Put these events in order.",
       "items": [
-        "His parents hide him",
-        "He refuses the royal name",
-        "He leaves Egypt",
-        "The people cross the sea"
+        "Each family chooses a lamb",
+        "The lamb is kept until the appointed evening",
+        "Its blood is put on the door posts",
+        "The people eat the meal ready to leave"
       ],
-      "explain": "Faith was not a feeling for Moses, but a road he walked."
+      "explain": "Christians see in this lamb a picture of Christ."
     },
     {
       "id": "pp-7-20-e5",
       "type": "fill_gap",
-      "text": "He counted disgrace for Christ greater riches than the ___ of Egypt.",
+      "text": "When I see the blood, I will ___ over you.",
       "options": [
-        "treasures",
-        "rivers",
-        "armies"
+        "pass",
+        "stand",
+        "weep"
       ],
       "answer": 0,
-      "explain": "The letter measures wealth in a new way."
+      "explain": "From this word came the name Passover."
     }
   ],
-  "reflection": "Between which two roads do you have to choose, and which one leads closer to God?",
+  "reflection": "How do you remember the times God has delivered you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

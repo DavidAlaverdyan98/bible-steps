@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "Passover at Gilgal",
+  "passageLabel": "The Book of Joshua, the fifth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 5,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "At Gilgal the covenant sign was renewed and the people kept the Passover. The next day they ate food from the land, and the manna stopped.",
+  "exercises": [
+    {
+      "id": "pp-8-12-e1",
+      "type": "true_false",
+      "statement": "The manna ceased after the people had eaten of the food of the land.",
+      "answer": true,
+      "explain": "God's provision changed as their situation changed."
+    },
+    {
+      "id": "pp-8-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The kings hear of the crossing and lose heart",
+        "The covenant sign is renewed",
+        "The people keep the Passover",
+        "They eat of the land and manna stops"
+      ],
+      "explain": "A new chapter began under Joshua."
+    },
+    {
+      "id": "pp-8-12-e3",
+      "type": "fill_gap",
+      "text": "And the manna ___ on the morrow after they had eaten of the old corn of the land.",
+      "options": [
+        "ceased",
+        "burned",
+        "grew"
+      ],
+      "answer": 0,
+      "explain": "God had fed them until they no longer needed it."
+    },
+    {
+      "id": "pp-8-12-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gilgal",
+          "right": "Where the camp was"
+        },
+        {
+          "left": "Passover",
+          "right": "Kept on the fourteenth day"
+        },
+        {
+          "left": "Old corn",
+          "right": "Food of the land they ate"
+        },
+        {
+          "left": "Manna",
+          "right": "Stopped the next day"
+        }
+      ],
+      "explain": "The wilderness season was over."
+    },
+    {
+      "id": "pp-8-12-e5",
+      "type": "multiple_choice",
+      "prompt": "Where did Israel keep the Passover after crossing?",
+      "options": [
+        "At Gilgal, in the plains of Jericho",
+        "On the top of mount Sinai",
+        "Beside the sea of Galilee",
+        "In the city of Egypt"
+      ],
+      "answer": 0,
+      "explain": "It was the first Passover in the promised land."
+    }
+  ],
+  "reflection": "What gift of God in your life has changed its form in a new season?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

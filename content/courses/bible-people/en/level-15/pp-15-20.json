@@ -6,27 +6,27 @@
   "position": 20,
   "version": 1,
   "status": "draft",
-  "title": "Everything comes from you",
-  "passageLabel": "David's last great prayer in the first book of Chronicles",
+  "title": "Sparing Saul in the cave",
+  "passageLabel": "The First Book of Samuel, the twenty-fourth chapter",
   "passageRef": {
-    "book": "1CH",
-    "chapter": 29,
-    "verses": "10-20"
+    "book": "1SA",
+    "chapter": 24,
+    "verses": "1-22"
   },
   "estMinutes": 4,
-  "summary": "David is old, and he has gathered much for the temple that his son Solomon will build. Before all the people he thanks God and says that every gift they give first came from God's own hand. He knows that life is like a passing shadow, but his joy is great.",
+  "summary": "Saul went into a cave where David and his men were hiding. David cut off the edge of his robe but would not kill the Lord's anointed, and Saul wept.",
   "exercises": [
     {
       "id": "pp-15-20-e1",
       "type": "fill_gap",
-      "text": "Everything comes from you, and we have given you only what is from your ___.",
+      "text": "The Lord forbid that I should do this thing unto my master, the Lord's ___.",
       "options": [
-        "house",
-        "hand",
-        "book"
+        "enemy",
+        "anointed",
+        "servant"
       ],
       "answer": 1,
-      "explain": "When we give to God, we return what is already his."
+      "explain": "Respect for God's choice held him back."
     },
     {
       "id": "pp-15-20-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Riches and honour",
-          "right": "Come from God"
+          "left": "Men of David",
+          "right": "Urged him to act"
         },
         {
-          "left": "The gathered treasure",
-          "right": "For the temple"
+          "left": "Skirt",
+          "right": "Proof that he had been near"
         },
         {
-          "left": "Solomon",
-          "right": "Will build it"
+          "left": "Saul",
+          "right": "Said David was more righteous"
         },
         {
-          "left": "The people",
-          "right": "Give with joy"
+          "left": "Oath",
+          "right": "David sware to Saul about his seed"
         }
       ],
-      "explain": "David did not build the temple, but he was glad to prepare it for another."
+      "explain": "Mercy answered the chance for revenge."
     },
     {
       "id": "pp-15-20-e3",
       "type": "order_events",
-      "prompt": "Put the thoughts in the order of the prayer.",
+      "prompt": "Put these events in order.",
       "items": [
-        "The greatness and power are yours",
-        "Who am I, that we can give",
-        "You look at the heart",
-        "Give my son a whole heart"
+        "Saul enters the cave",
+        "David cuts off the skirt",
+        "He calls after Saul and bows",
+        "Saul weeps and asks David to spare his family"
       ],
-      "explain": "David's life began among sheep and ends with thanks."
+      "explain": "David would not seize the kingdom by violence."
     },
     {
       "id": "pp-15-20-e4",
       "type": "true_false",
-      "statement": "David asked God to give Solomon a whole heart.",
-      "answer": true,
-      "explain": "More than wealth, he wanted his son to have a heart that keeps God's ways."
+      "statement": "David felt proud and pleased that he had cut off Saul's skirt.",
+      "answer": false,
+      "explain": "David's heart smote him because he had cut off Saul's skirt. Even a small act troubled his conscience."
     },
     {
       "id": "pp-15-20-e5",
       "type": "multiple_choice",
-      "prompt": "How does David describe human life in this prayer?",
+      "prompt": "Why would David not kill Saul?",
       "options": [
-        "Our days are like a mountain",
-        "Our days never end",
-        "Our days on earth are like a shadow",
-        "Our days are like a strong wall"
+        "David was afraid of the Philistines",
+        "Abner stood beside him",
+        "Saul was the Lord's anointed",
+        "Saul was too strong"
       ],
       "answer": 2,
-      "explain": "Even a famous king knew that he was only a guest here."
+      "explain": "He left the matter to God's judgment."
     }
   ],
-  "reflection": "What do you own that you could see as a gift passed through your hands?",
+  "reflection": "What chance for revenge have you let pass, or should you let pass?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

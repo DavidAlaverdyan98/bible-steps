@@ -16,6 +16,8 @@ export type AccountScreenProps = {
   unsavedCount: () => Promise<number>;
   signOut: () => Promise<void>;
   onSignedOut: () => void;
+  /** D105: only for accounts made with email and password. */
+  onChangePassword?: (() => void) | undefined;
 } & DeleteAccountProps;
 
 type Open = { kind: 'confirm' } | { kind: 'unsaved'; count: number } | null;
@@ -26,8 +28,10 @@ export function AccountScreen({
   unsavedCount,
   signOut,
   onSignedOut,
+  onChangePassword,
   deleteAccount,
   onDeleted,
+  renewingSupport = null,
 }: AccountScreenProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState<Open>(null);
@@ -53,6 +57,15 @@ export function AccountScreen({
       <Screen scroll>
         <Text variant="title">{t('account.accountTitle')}</Text>
         <ListItem title={email ? t('account.signedInAs', { email }) : t('account.signedIn')} />
+        {onChangePassword ? (
+          <Button
+            label={t('account.email.changeTitle')}
+            variant="secondary"
+            onPress={onChangePassword}
+            disabled={busy}
+            fullWidth
+          />
+        ) : null}
         <Button
           label={t('account.signOut')}
           variant="secondary"
@@ -60,7 +73,12 @@ export function AccountScreen({
           loading={busy && open === null}
           fullWidth
         />
-        <DeleteAccount deleteAccount={deleteAccount} onDeleted={onDeleted} disabled={busy} />
+        <DeleteAccount
+          deleteAccount={deleteAccount}
+          onDeleted={onDeleted}
+          disabled={busy}
+          renewingSupport={renewingSupport}
+        />
       </Screen>
       <HeroSheet
         visible={open?.kind === 'confirm'}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-28",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 28,
+  "version": 1,
+  "status": "draft",
+  "title": "The great stone",
+  "passageLabel": "The Book of Joshua, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 24,
+    "verses": "16-28"
+  },
+  "estMinutes": 4,
+  "summary": "The people promised to serve the Lord, and Joshua warned them that God is holy. He made a covenant with them and set up a great stone under an oak as a witness.",
+  "exercises": [
+    {
+      "id": "pp-8-28-e1",
+      "type": "fill_gap",
+      "text": "Put away the ___ gods which are among you, and incline your heart unto the Lord.",
+      "options": [
+        "silver",
+        "old",
+        "strange"
+      ],
+      "answer": 2,
+      "explain": "A true choice includes letting go of rivals."
+    },
+    {
+      "id": "pp-8-28-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Joshua set up as a witness?",
+      "options": [
+        "A golden statue by the gate",
+        "A banner on the mountain",
+        "A great stone under an oak",
+        "A tall tower of bricks"
+      ],
+      "answer": 2,
+      "explain": "The stone would remember their promise."
+    },
+    {
+      "id": "pp-8-28-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people say they will serve the Lord",
+        "Joshua reminds them that God is holy",
+        "They put away strange gods",
+        "Joshua sets up the stone"
+      ],
+      "explain": "Each one went home to his inheritance."
+    },
+    {
+      "id": "pp-8-28-e4",
+      "type": "true_false",
+      "statement": "Joshua told the people that the Lord does not care whom they serve.",
+      "answer": false,
+      "explain": "Joshua told the people that the Lord is a holy God. Serving him is not a light or careless matter."
+    },
+    {
+      "id": "pp-8-28-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Witness",
+          "right": "The people against themselves and the stone"
+        },
+        {
+          "left": "Covenant",
+          "right": "Made with the people at Shechem"
+        },
+        {
+          "left": "Holy God",
+          "right": "Warning given by Joshua"
+        },
+        {
+          "left": "Oak",
+          "right": "Beside the sanctuary of the Lord"
+        }
+      ],
+      "explain": "Words spoken before God are not forgotten."
+    }
+  ],
+  "reflection": "What do you need to put away to serve God with an undivided heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

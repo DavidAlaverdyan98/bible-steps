@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "A new heart",
+  "passageLabel": "The Book of Ezekiel, the thirty-sixth chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 36,
+    "verses": "22-32"
+  },
+  "estMinutes": 4,
+  "summary": "God promised to gather his people and cleanse them with clean water. He would give them a new heart and a new spirit, and put his own spirit within them, for the sake of his holy name.",
+  "exercises": [
+    {
+      "id": "pp-22-14-e1",
+      "type": "fill_gap",
+      "text": "A new ___ also will I give you, and a new spirit will I put within you.",
+      "options": [
+        "garment",
+        "name",
+        "heart"
+      ],
+      "answer": 2,
+      "explain": "God changes what is inside."
+    },
+    {
+      "id": "pp-22-14-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Clean water",
+          "right": "Cleansing from filthiness"
+        },
+        {
+          "left": "New heart",
+          "right": "Heart of flesh"
+        },
+        {
+          "left": "Spirit",
+          "right": "Cause you to walk in his statutes"
+        },
+        {
+          "left": "Holy name",
+          "right": "The reason God acts"
+        }
+      ],
+      "explain": "Salvation starts with God's own name and mercy."
+    },
+    {
+      "id": "pp-22-14-e3",
+      "type": "true_false",
+      "statement": "God promised to put his spirit within his people.",
+      "answer": true,
+      "explain": "Obedience would grow from a changed heart."
+    },
+    {
+      "id": "pp-22-14-e4",
+      "type": "multiple_choice",
+      "prompt": "What will God sprinkle on his people?",
+      "options": [
+        "Ashes",
+        "Salt",
+        "Oil",
+        "Clean water"
+      ],
+      "answer": 3,
+      "explain": "The water speaks of cleansing."
+    },
+    {
+      "id": "pp-22-14-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God gathers them",
+        "He sprinkles clean water",
+        "He gives a new heart",
+        "He puts his spirit within them"
+      ],
+      "explain": "Cleansing, renewal and obedience all come from God."
+    }
+  ],
+  "reflection": "Where do you need a clean start?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

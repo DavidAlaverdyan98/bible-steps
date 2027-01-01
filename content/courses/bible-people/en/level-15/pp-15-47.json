@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-47",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 47,
+  "version": 1,
+  "status": "draft",
+  "title": "Stolen hearts",
+  "passageLabel": "The Second Book of Samuel, the fifteenth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 15,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Absalom stood at the gate and told people that if he were judge they would get justice. He stole the hearts of Israel and began a conspiracy at Hebron.",
+  "exercises": [
+    {
+      "id": "pp-15-47-e1",
+      "type": "true_false",
+      "statement": "Absalom stole the hearts of the men of Israel.",
+      "answer": true,
+      "explain": "He flattered them and undermined his father."
+    },
+    {
+      "id": "pp-15-47-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gate",
+          "right": "Where Absalom stood early"
+        },
+        {
+          "left": "Chariot and horses",
+          "right": "Absalom prepared for himself"
+        },
+        {
+          "left": "Hebron",
+          "right": "Where he went to pretend to pay a vow"
+        },
+        {
+          "left": "Ahithophel",
+          "right": "David's counsellor who joined him"
+        }
+      ],
+      "explain": "Disloyalty grows in secret."
+    },
+    {
+      "id": "pp-15-47-e3",
+      "type": "fill_gap",
+      "text": "So Absalom stole the ___ of the men of Israel.",
+      "options": [
+        "cattle",
+        "swords",
+        "hearts"
+      ],
+      "answer": 2,
+      "explain": "Flattery is a quiet kind of theft."
+    },
+    {
+      "id": "pp-15-47-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Absalom prepares chariots and runners",
+        "He flatters people at the gate",
+        "He goes to Hebron with a false vow",
+        "The conspiracy grows strong"
+      ],
+      "explain": "David did not see it coming."
+    },
+    {
+      "id": "pp-15-47-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Absalom say he wished he were made?",
+      "options": [
+        "Captain of the Philistines",
+        "Keeper of the sheep",
+        "High priest",
+        "Judge in the land"
+      ],
+      "answer": 3,
+      "explain": "His ambition was dressed as concern for others."
+    }
+  ],
+  "reflection": "Are you tempted to win people by running others down?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

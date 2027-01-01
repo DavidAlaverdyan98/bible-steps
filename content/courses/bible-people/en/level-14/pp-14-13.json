@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Brought home",
+  "passageLabel": "The Second Book of Samuel, the twenty-first chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 21,
+    "verses": "12-14"
+  },
+  "estMinutes": 4,
+  "summary": "David took the bones of Saul and Jonathan from Jabesh-gilead and buried them in the tomb of Kish in the land of Benjamin. After that God was entreated for the land.",
+  "exercises": [
+    {
+      "id": "pp-14-13-e1",
+      "type": "multiple_choice",
+      "prompt": "From whom did David take the bones?",
+      "options": [
+        "The Philistine lords",
+        "The men of Jabesh-gilead",
+        "The people of Egypt",
+        "The priests of Shiloh"
+      ],
+      "answer": 1,
+      "explain": "Jabesh had kept them safe since the battle."
+    },
+    {
+      "id": "pp-14-13-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Beth-shan",
+          "right": "Where the Philistines had hanged them"
+        },
+        {
+          "left": "Jabesh",
+          "right": "Where the bones had been kept"
+        },
+        {
+          "left": "Zelah",
+          "right": "The place in Benjamin of the tomb"
+        },
+        {
+          "left": "God",
+          "right": "Was entreated for the land afterwards"
+        }
+      ],
+      "explain": "The story ends with honour and with prayer heard."
+    },
+    {
+      "id": "pp-14-13-e3",
+      "type": "true_false",
+      "statement": "David buried Saul and Jonathan in the family tomb in Benjamin.",
+      "answer": true,
+      "explain": "He gave them an honoured resting place."
+    },
+    {
+      "id": "pp-14-13-e4",
+      "type": "fill_gap",
+      "text": "They buried the bones of Saul and Jonathan his son in the sepulchre of ___ his father.",
+      "options": [
+        "Jesse",
+        "Eli",
+        "Kish"
+      ],
+      "answer": 2,
+      "explain": "Kish was Saul's father."
+    },
+    {
+      "id": "pp-14-13-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul and Jonathan die in battle",
+        "Men of Jabesh bury the bones",
+        "David brings the bones from there",
+        "He buries them in the family tomb"
+      ],
+      "explain": "Honour for the dead is a kind act."
+    }
+  ],
+  "reflection": "How do you honour those who have gone before you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

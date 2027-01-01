@@ -6,52 +6,52 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "A cloud as small as a hand",
-  "passageLabel": "Elijah prays for rain in the first book of Kings",
+  "title": "Choose your God",
+  "passageLabel": "The First Book of the Kings, the eighteenth chapter",
   "passageRef": {
     "book": "1KI",
     "chapter": 18,
-    "verses": "41-46"
+    "verses": "17-29"
   },
   "estMinutes": 4,
-  "summary": "There has been no rain for years, but Elijah already hears the sound of it. He bows down on the top of Carmel and prays while his servant looks out to sea. Again and again the answer is: there is nothing.",
+  "summary": "Ahab called Elijah the troubler of Israel, but Elijah answered that the king's own house had forsaken the Lord. On Mount Carmel he asked the people how long they would waver, and the prophets of Baal called in vain.",
   "exercises": [
     {
       "id": "pp-17-05-e1",
       "type": "multiple_choice",
-      "prompt": "How many times did the servant have to go and look?",
+      "prompt": "What did Elijah ask the people on Mount Carmel?",
       "options": [
-        "Ten times",
-        "Once",
-        "Seven times",
-        "Twice"
+        "Who will bring water",
+        "Why do you sleep",
+        "How long halt ye between two opinions",
+        "Where is your king"
       ],
       "answer": 2,
-      "explain": "Elijah did not stop praying when he saw nothing."
+      "explain": "He asked them to decide."
     },
     {
       "id": "pp-17-05-e2",
       "type": "fill_gap",
-      "text": "Elijah put his face between his ___.",
+      "text": "How long halt ye between two opinions? if the Lord be ___, follow him.",
       "options": [
-        "hands",
-        "knees",
-        "books"
+        "king",
+        "God",
+        "silent"
       ],
       "answer": 1,
-      "explain": "His whole body showed how deeply he prayed."
+      "explain": "Elijah would not let them stay undecided."
     },
     {
       "id": "pp-17-05-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Elijah says that rain is coming",
-        "He bows down on the mountain",
-        "A little cloud rises from the sea",
-        "The sky grows black, and heavy rain falls"
+        "Ahab accuses Elijah",
+        "Elijah gathers the people on Carmel",
+        "The prophets of Baal call all day",
+        "No one answers them"
       ],
-      "explain": "Faith can see a great rain in a very small cloud."
+      "explain": "The silence prepared the way for the answer."
     },
     {
       "id": "pp-17-05-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The servant",
-          "right": "Looks towards the sea"
+          "left": "Carmel",
+          "right": "Mountain where the people gathered"
         },
         {
-          "left": "Ahab",
-          "right": "Goes to eat and drink"
+          "left": "Baal",
+          "right": "The god whose prophets found no answer"
         },
         {
-          "left": "The small cloud",
-          "right": "The first sign"
+          "left": "Bullock",
+          "right": "Given to each side as a sacrifice"
         },
         {
-          "left": "Jezreel",
-          "right": "Where the king drives in the rain"
+          "left": "Fire",
+          "right": "The sign that would show who is God"
         }
       ],
-      "explain": "One man eats, one man prays, and God sends rain for all."
+      "explain": "The test was fair and open."
     },
     {
       "id": "pp-17-05-e5",
       "type": "true_false",
-      "statement": "The hand of the Lord was on Elijah, and he ran ahead of the king's chariot.",
+      "statement": "The prophets of Baal called from morning until noon and heard no voice.",
       "answer": true,
-      "explain": "The man who had knelt so long now had new strength to run."
+      "explain": "Their gods could not answer."
     }
   ],
-  "reflection": "For what have you prayed again and again without seeing anything yet?",
+  "reflection": "Where are you still hesitating between two paths?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

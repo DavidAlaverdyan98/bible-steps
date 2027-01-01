@@ -6,47 +6,47 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Two against a crowd",
-  "passageLabel": "Joshua and Caleb speak up in Numbers",
+  "title": "Staying in the tent",
+  "passageLabel": "The Book of Exodus, the thirty-third chapter",
   "passageRef": {
-    "book": "NUM",
-    "chapter": 14,
-    "verses": "1-10"
+    "book": "EXO",
+    "chapter": 33,
+    "verses": "7-11"
   },
   "estMinutes": 4,
-  "summary": "The people are crying, because ten of the men who explored the land have frightened them. They want a new leader and a way back to slavery. Joshua and Caleb tear their clothes in grief and beg them not to be afraid, because the Lord is with them.",
+  "summary": "Moses met with the Lord in the tent pitched outside the camp. His young servant Joshua did not depart from the tent, and so learned to love God's presence.",
   "exercises": [
     {
       "id": "pp-8-02-e1",
       "type": "true_false",
-      "statement": "The crowd thanked Joshua and Caleb for their brave words.",
+      "statement": "Joshua left the tabernacle as soon as Moses went out.",
       "answer": false,
-      "explain": "The whole assembly talked of stoning them."
+      "explain": "Joshua did not depart out of the tabernacle. The young man stayed near the place of meeting."
     },
     {
       "id": "pp-8-02-e2",
       "type": "multiple_choice",
-      "prompt": "How did Joshua and Caleb describe the land?",
+      "prompt": "What was Joshua's place beside Moses?",
       "options": [
-        "Exceedingly good",
-        "Too small for everyone",
-        "Impossible to live in",
-        "Dry and empty"
+        "His young servant",
+        "The chief of the army of Egypt",
+        "The keeper of the herds",
+        "The high priest"
       ],
       "answer": 0,
-      "explain": "They had seen the same land as the others but with trust."
+      "explain": "He learned leadership by serving."
     },
     {
       "id": "pp-8-02-e3",
       "type": "fill_gap",
-      "text": "Do not be afraid of them, for the ___ is with us.",
+      "text": "But his servant Joshua, the son of Nun, a young man, ___ not out of the tabernacle.",
       "options": [
-        "army",
-        "Lord",
-        "night"
+        "shouted",
+        "departed",
+        "ate"
       ],
       "answer": 1,
-      "explain": "Their courage did not rest on their own strength."
+      "explain": "He was faithful in a quiet place."
     },
     {
       "id": "pp-8-02-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The crying people",
-          "right": "Wish they had died in Egypt"
+          "left": "Tent",
+          "right": "Where people sought the Lord"
         },
         {
-          "left": "Moses and Aaron",
-          "right": "Fall on their faces"
+          "left": "Cloudy pillar",
+          "right": "Stood at the door"
         },
         {
-          "left": "Joshua and Caleb",
-          "right": "Encourage everyone"
+          "left": "Moses",
+          "right": "Spoke with the Lord as with a friend"
         },
         {
-          "left": "The glory of the Lord",
-          "right": "Appears at the tent"
+          "left": "Joshua",
+          "right": "Stayed in the tent when Moses returned"
         }
       ],
-      "explain": "The majority was loud, but it was not right."
+      "explain": "Great servants are shaped in unnoticed hours."
     },
     {
       "id": "pp-8-02-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The people weep all night",
-        "They want to choose a new leader",
-        "Joshua and Caleb speak",
-        "The glory of the Lord appears"
+        "Moses pitches the tent outside the camp",
+        "The cloud comes down at the door",
+        "The Lord speaks with Moses",
+        "Joshua remains in the tent"
       ],
-      "explain": "Forty years later only these two of that generation entered the land."
+      "explain": "Moses went back to the camp, but Joshua stayed."
     }
   ],
-  "reflection": "When was it hard for you to say the truth because everyone thought otherwise?",
+  "reflection": "Where could you spend unhurried time with God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

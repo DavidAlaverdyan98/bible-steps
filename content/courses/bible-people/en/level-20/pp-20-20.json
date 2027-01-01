@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "Wings like eagles",
+  "passageLabel": "The Book of Isaiah, the fortieth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 40,
+    "verses": "25-31"
+  },
+  "estMinutes": 4,
+  "summary": "God asks to whom he can be compared, for he made the stars and calls them all by name. Those who wait on the Lord renew their strength and mount up with wings as eagles.",
+  "exercises": [
+    {
+      "id": "pp-20-20-e1",
+      "type": "fill_gap",
+      "text": "They shall run, and not be weary; and they shall walk, and not ___.",
+      "options": [
+        "eat",
+        "faint",
+        "sleep"
+      ],
+      "answer": 1,
+      "explain": "God gives strength for daily walking too."
+    },
+    {
+      "id": "pp-20-20-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God asks who is like him",
+        "He names the stars",
+        "The weary receive power",
+        "They mount up like eagles"
+      ],
+      "explain": "Waiting on God is not wasted time."
+    },
+    {
+      "id": "pp-20-20-e3",
+      "type": "true_false",
+      "statement": "Those who wait upon the Lord grow weaker and faint.",
+      "answer": false,
+      "explain": "Those who wait upon the Lord renew their strength. Hope in God gives new power."
+    },
+    {
+      "id": "pp-20-20-e4",
+      "type": "multiple_choice",
+      "prompt": "What will those who wait on the Lord do?",
+      "options": [
+        "Rule over Babylon",
+        "Mount up with wings as eagles",
+        "Gather gold",
+        "Rest without end"
+      ],
+      "answer": 1,
+      "explain": "Their strength is renewed."
+    },
+    {
+      "id": "pp-20-20-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Stars",
+          "right": "God calls them by name"
+        },
+        {
+          "left": "Youths",
+          "right": "Even they grow faint"
+        },
+        {
+          "left": "Weary",
+          "right": "God gives power to them"
+        },
+        {
+          "left": "Eagles",
+          "right": "A picture of renewed strength"
+        }
+      ],
+      "explain": "The everlasting God never tires."
+    }
+  ],
+  "reflection": "Where do you need renewed strength today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

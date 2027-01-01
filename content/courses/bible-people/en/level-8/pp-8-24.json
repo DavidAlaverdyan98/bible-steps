@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Not one promise failed",
+  "passageLabel": "The Book of Joshua, the twenty-first chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 21,
+    "verses": "43-45"
+  },
+  "estMinutes": 4,
+  "summary": "The Lord gave Israel all the land that he had sworn to their fathers, and gave them rest on every side. Not one of the good things he had spoken failed; all came to pass.",
+  "exercises": [
+    {
+      "id": "pp-8-24-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the Lord give Israel round about?",
+      "options": [
+        "Rest",
+        "Gold",
+        "Trials",
+        "Thunder"
+      ],
+      "answer": 0,
+      "explain": "They could live in safety in the land."
+    },
+    {
+      "id": "pp-8-24-e2",
+      "type": "fill_gap",
+      "text": "There failed not ought of any good thing which the Lord had spoken; all came to ___.",
+      "options": [
+        "pass",
+        "silence",
+        "nothing"
+      ],
+      "answer": 0,
+      "explain": "God's word proved wholly reliable."
+    },
+    {
+      "id": "pp-8-24-e3",
+      "type": "true_false",
+      "statement": "Some of the good things the Lord had spoken to Israel failed to happen.",
+      "answer": false,
+      "explain": "There failed not any good thing which the Lord had spoken to Israel. Every promise came true."
+    },
+    {
+      "id": "pp-8-24-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Land",
+          "right": "Given as God had sworn"
+        },
+        {
+          "left": "Rest",
+          "right": "On every side"
+        },
+        {
+          "left": "Enemies",
+          "right": "Did not stand before them"
+        },
+        {
+          "left": "Promise",
+          "right": "Fully kept by the Lord"
+        }
+      ],
+      "explain": "The sentence looks back over the whole story from Abraham."
+    },
+    {
+      "id": "pp-8-24-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God swears to the fathers",
+        "Israel waits through many years",
+        "God gives them the land and rest",
+        "Every good word is fulfilled"
+      ],
+      "explain": "God's faithfulness is longer than one lifetime."
+    }
+  ],
+  "reflection": "Which promises of God have already come true in your own life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

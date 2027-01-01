@@ -6,34 +6,34 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Treasured in her heart",
-  "passageLabel": "Mary on the night of the birth in the Gospel of Luke",
+  "title": "Mary's song",
+  "passageLabel": "The Gospel of Luke, the first chapter",
   "passageRef": {
     "book": "LUK",
-    "chapter": 2,
-    "verses": "1-20"
+    "chapter": 1,
+    "verses": "46-56"
   },
   "estMinutes": 4,
-  "summary": "Mary has made the long journey to Bethlehem, and there her time comes. She wraps her first child in cloths and lays him down where animals eat, because there is no room for them. That same night shepherds arrive and tell an amazing story.",
+  "summary": "Mary praised the Lord who had regarded her low estate. She sang that he scatters the proud, exalts the lowly, fills the hungry and remembers his mercy to Abraham and his seed.",
   "exercises": [
     {
       "id": "pp-29-03-e1",
       "type": "fill_gap",
-      "text": "Mary treasured all these things in her ___.",
+      "text": "He hath put down the mighty from their seats, and exalted them of low ___.",
       "options": [
-        "heart",
-        "hand",
-        "house"
+        "degree",
+        "voice",
+        "height"
       ],
       "answer": 0,
-      "explain": "Perhaps Luke could write this story because she had remembered it."
+      "explain": "God turns things upside down."
     },
     {
       "id": "pp-29-03-e2",
       "type": "true_false",
-      "statement": "The shepherds told others what they had been told about the child.",
+      "statement": "Mary's song praises God for lifting the lowly.",
       "answer": true,
-      "explain": "All who heard it were amazed."
+      "explain": "Her praise is about God's character."
     },
     {
       "id": "pp-29-03-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The emperor's order",
-          "right": "Brings the family to Bethlehem"
+          "left": "Proud",
+          "right": "Scattered"
         },
         {
-          "left": "The cloths",
-          "right": "Keep the baby warm"
+          "left": "Mighty",
+          "right": "Put down"
         },
         {
-          "left": "The shepherds",
-          "right": "Come in a hurry"
+          "left": "Hungry",
+          "right": "Filled with good things"
         },
         {
-          "left": "The host of angels",
-          "right": "Praises God in the fields"
+          "left": "Rich",
+          "right": "Sent empty away"
         }
       ],
-      "explain": "Around Mary there was much noise, but in her there was quiet wonder."
+      "explain": "God's mercy reaches those who fear him."
     },
     {
       "id": "pp-29-03-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Mary travels with Joseph",
-        "Her son is born",
-        "The shepherds find the family",
-        "The shepherds go home praising God"
+        "Mary magnifies the Lord",
+        "She thanks God for regarding her",
+        "She speaks of the proud and lowly",
+        "She remembers the promise to Abraham"
       ],
-      "explain": "The greatest gift came in the simplest surroundings."
+      "explain": "Her song links her story to God's whole story."
     },
     {
       "id": "pp-29-03-e5",
       "type": "multiple_choice",
-      "prompt": "What did Mary do with the words of the shepherds?",
+      "prompt": "Whom did Mary rejoice in?",
       "options": [
-        "She asked them to be silent",
-        "She kept them and thought about them",
-        "She wrote them to the emperor",
-        "She did not believe them"
+        "Her family name",
+        "God her Saviour",
+        "The king of Judah",
+        "Her own strength"
       ],
       "answer": 1,
-      "explain": "Mary was a woman who thought deeply."
+      "explain": "My soul doth magnify the Lord."
     }
   ],
-  "reflection": "Which experience with God do you keep in your heart?",
+  "reflection": "What has God done for you that you could put into praise?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

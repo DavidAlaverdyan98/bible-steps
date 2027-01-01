@@ -6,39 +6,39 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Time to go home",
-  "passageLabel": "Jacob leaves Laban in Genesis",
+  "title": "Rachel at the well",
+  "passageLabel": "The Book of Genesis, the twenty-ninth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 31,
-    "verses": "1-21"
+    "chapter": 29,
+    "verses": "1-14"
   },
   "estMinutes": 4,
-  "summary": "Laban's sons complain, and Laban no longer looks at Jacob in a friendly way. The Lord tells Jacob to return to the land of his fathers. Jacob talks with Rachel and Leah in the field, and then the whole family leaves secretly.",
+  "summary": "Jacob reached a well where shepherds waited with their flocks, and he saw Rachel coming with her father's sheep. He rolled the stone from the well, watered her flock and told her that he was her relative.",
   "exercises": [
     {
       "id": "pp-5-05-e1",
       "type": "fill_gap",
-      "text": "I am the God of ___, where you poured oil on the stone.",
+      "text": "Laban said to Jacob, surely thou art my bone and my ___.",
       "options": [
-        "Egypt",
-        "Bethel",
-        "Babel"
+        "son",
+        "flesh",
+        "friend"
       ],
       "answer": 1,
-      "explain": "God reminded Jacob of the night with the stairway."
+      "explain": "He welcomed his sister's son as one of his own."
     },
     {
       "id": "pp-5-05-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Laban's face changes toward Jacob",
-        "God tells Jacob to return",
-        "Jacob speaks with his wives",
-        "They cross the river"
+        "Jacob asks the shepherds about Laban",
+        "Rachel arrives with the sheep",
+        "Jacob waters the flock",
+        "Laban welcomes him to his house"
       ],
-      "explain": "Going home also meant going to meet Esau."
+      "explain": "The long lonely road ended in a home."
     },
     {
       "id": "pp-5-05-e3",
@@ -46,46 +46,46 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Laban's sons",
-          "right": "Are full of envy"
-        },
-        {
-          "left": "Jacob",
-          "right": "Remembers God's care"
+          "left": "The well",
+          "right": "Where the flocks gathered"
         },
         {
           "left": "Rachel",
-          "right": "Takes her father's idols"
+          "right": "Came with her father's sheep"
         },
         {
           "left": "Laban",
-          "right": "Is away shearing his sheep"
+          "right": "Ran to meet Jacob"
+        },
+        {
+          "left": "One month",
+          "right": "How long Jacob stayed before wages were discussed"
         }
       ],
-      "explain": "Not everything in this family was clean, and yet God led them on."
+      "explain": "God's guidance led a tired traveller to family."
     },
     {
       "id": "pp-5-05-e4",
       "type": "multiple_choice",
-      "prompt": "What had Laban changed again and again?",
+      "prompt": "What did Jacob do when he saw Rachel and the sheep?",
       "options": [
-        "The water of the well",
-        "The day of rest",
-        "The name of the town",
-        "Jacob's wages"
+        "He asked her for bread and wine",
+        "He ran back toward Canaan",
+        "He hid behind the other shepherds",
+        "He rolled the stone from the well"
       ],
       "answer": 3,
-      "explain": "In spite of this, God had not allowed him to harm Jacob."
+      "explain": "His strength and eagerness were shown in this act."
     },
     {
       "id": "pp-5-05-e5",
       "type": "true_false",
-      "statement": "Jacob asked his wives and listened to their answer before leaving.",
+      "statement": "Rachel came to the well because she kept her father's sheep.",
       "answer": true,
-      "explain": "They told him to do whatever God had said."
+      "explain": "She was a shepherdess, and their meeting came in the middle of her daily work."
     }
   ],
-  "reflection": "What unfinished matter waits for you on the way home?",
+  "reflection": "Who has welcomed you when you were far from home?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

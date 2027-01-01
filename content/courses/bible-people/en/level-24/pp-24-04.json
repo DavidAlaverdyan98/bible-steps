@@ -6,28 +6,28 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "We need not answer you",
-  "passageLabel": "The three friends before the king in the book of Daniel",
+  "title": "The golden image",
+  "passageLabel": "The Book of Daniel, the third chapter",
   "passageRef": {
     "book": "DAN",
     "chapter": 3,
-    "verses": "13-23"
+    "verses": "1-7"
   },
   "estMinutes": 4,
-  "summary": "The angry king gives them one more chance and asks which god could save them from his hand. The three answer calmly that their God is able to do it. They also say that they will stay faithful whatever happens, and the king's face is twisted with rage.",
+  "summary": "The king set up a golden image in the plain of Dura and commanded everyone to fall down and worship it at the sound of music. Whoever refused would be cast into a burning fiery furnace.",
   "exercises": [
     {
       "id": "pp-24-04-e1",
       "type": "multiple_choice",
-      "prompt": "What did the king offer the three men?",
+      "prompt": "Where did the king set up the image?",
       "options": [
-        "A seat beside him",
-        "Money and land",
-        "A journey home",
-        "A second chance to bow down"
+        "In Jerusalem",
+        "On a mountain",
+        "By the river Chebar",
+        "In the plain of Dura"
       ],
       "answer": 3,
-      "explain": "He could not imagine that someone would say no twice."
+      "explain": "It was in the province of Babylon."
     },
     {
       "id": "pp-24-04-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The king",
-          "right": "Thinks he has the last word"
+          "left": "Image",
+          "right": "Made of gold"
         },
         {
-          "left": "The three",
-          "right": "Speak with one voice"
+          "left": "Music",
+          "right": "Signal to fall down"
         },
         {
-          "left": "The strongest soldiers",
-          "right": "Tie them up"
+          "left": "Rulers",
+          "right": "Gathered to the dedication"
         },
         {
-          "left": "Their cloaks and hats",
-          "right": "Stay on when they are thrown in"
+          "left": "Furnace",
+          "right": "For those who refused"
         }
       ],
-      "explain": "Faith is not a guarantee that nothing will happen, but trust in the one who is greater."
+      "explain": "Pressure to conform can be very loud."
     },
     {
       "id": "pp-24-04-e3",
       "type": "true_false",
-      "statement": "The soldiers who threw them in were killed by the heat.",
-      "answer": true,
-      "explain": "The fire was so strong that nobody could come near it."
+      "statement": "The king ordered that no one should ever bow to the image.",
+      "answer": false,
+      "explain": "The king ordered all to worship the image when the music played. Refusing carried a terrible penalty."
     },
     {
       "id": "pp-24-04-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The king questions them",
-        "They give their answer",
-        "They are tied up",
-        "They fall into the fire"
+        "The image of gold is set up",
+        "Rulers gather for the dedication",
+        "A herald gives the command",
+        "The people fall down at the music"
       ],
-      "explain": "They entered the fire without knowing how it would end."
+      "explain": "The crowd gave way, but not everyone did."
     },
     {
       "id": "pp-24-04-e5",
       "type": "fill_gap",
-      "text": "What ___ will be able to save you from my hand? asked the king.",
+      "text": "An herald cried aloud, To you it is commanded, O people, ___, and languages.",
       "options": [
-        "army",
-        "god",
-        "friend"
+        "kings",
+        "nations",
+        "priests"
       ],
       "answer": 1,
-      "explain": "The answer to his question came out of the fire."
+      "explain": "The command reached everyone."
     }
   ],
-  "reflection": "What would you still believe, even if God did not do what you ask?",
+  "reflection": "Where does the crowd's pressure push you to bow?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

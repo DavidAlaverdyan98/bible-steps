@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-51",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 51,
+  "version": 1,
+  "status": "draft",
+  "title": "The report of the spies",
+  "passageLabel": "The Book of Numbers, the thirteenth chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 13,
+    "verses": "25-33"
+  },
+  "estMinutes": 4,
+  "summary": "The spies came back after forty days with fruit from a land flowing with milk and honey. Most feared the strong people and walled cities, but Caleb said they could overcome.",
+  "exercises": [
+    {
+      "id": "pp-7-51-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Caleb say to the people?",
+      "options": [
+        "Let us return to Egypt by night",
+        "Let us hide until winter",
+        "Let us go up at once and possess it",
+        "Let us send gifts to the giants"
+      ],
+      "answer": 2,
+      "explain": "He trusted that God was able."
+    },
+    {
+      "id": "pp-7-51-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The spies return with fruit",
+        "They praise the land",
+        "They speak of strong people and walled cities",
+        "Caleb urges the people to go up"
+      ],
+      "explain": "The majority spread fear through the camp."
+    },
+    {
+      "id": "pp-7-51-e3",
+      "type": "fill_gap",
+      "text": "We were in our own sight as ___.",
+      "options": [
+        "grasshoppers",
+        "lions",
+        "eagles"
+      ],
+      "answer": 0,
+      "explain": "Fear made them small in their own eyes."
+    },
+    {
+      "id": "pp-7-51-e4",
+      "type": "true_false",
+      "statement": "The land was a dry waste with no fruit in it.",
+      "answer": false,
+      "explain": "The land flowed with milk and honey, as God had said. Even the fearful spies admitted that it was good."
+    },
+    {
+      "id": "pp-7-51-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Forty days",
+          "right": "The time spent searching the land"
+        },
+        {
+          "left": "Milk and honey",
+          "right": "How the land was described"
+        },
+        {
+          "left": "Caleb",
+          "right": "Stilled the people"
+        },
+        {
+          "left": "Walled cities",
+          "right": "One reason for the fear"
+        }
+      ],
+      "explain": "The same facts led to two very different conclusions."
+    }
+  ],
+  "reflection": "When you face a challenge, do you see the giants or the God who is with you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "The book is read",
+  "passageLabel": "The Book of Nehemiah, the eighth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 8,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "All the people gathered as one man and asked Ezra to bring the book of the law. He read from morning until midday, and the Levites gave the sense so that the people understood.",
+  "exercises": [
+    {
+      "id": "pp-26-12-e1",
+      "type": "multiple_choice",
+      "prompt": "Who read the book of the law?",
+      "options": [
+        "The king",
+        "Ezra",
+        "Tobiah",
+        "Sanballat"
+      ],
+      "answer": 1,
+      "explain": "The people had asked him to."
+    },
+    {
+      "id": "pp-26-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people gather as one",
+        "Ezra opens the book",
+        "The Levites explain it",
+        "The people understand"
+      ],
+      "explain": "Hearing with understanding changed them."
+    },
+    {
+      "id": "pp-26-12-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Water gate",
+          "right": "Where they gathered"
+        },
+        {
+          "left": "Pulpit",
+          "right": "Made of wood"
+        },
+        {
+          "left": "Levites",
+          "right": "Gave the sense"
+        },
+        {
+          "left": "People",
+          "right": "Were attentive"
+        }
+      ],
+      "explain": "God's word is for men and women together."
+    },
+    {
+      "id": "pp-26-12-e4",
+      "type": "true_false",
+      "statement": "The reading was explained so that people understood.",
+      "answer": true,
+      "explain": "Reading was joined with understanding."
+    },
+    {
+      "id": "pp-26-12-e5",
+      "type": "fill_gap",
+      "text": "And all the people answered, ___, Amen, with lifting up their hands.",
+      "options": [
+        "Amen",
+        "Woe",
+        "Alas"
+      ],
+      "answer": 0,
+      "explain": "They agreed and worshipped."
+    }
+  ],
+  "reflection": "What helps you understand Scripture, not only hear it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

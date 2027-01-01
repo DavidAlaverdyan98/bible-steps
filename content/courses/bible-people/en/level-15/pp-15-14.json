@@ -6,28 +6,28 @@
   "position": 14,
   "version": 1,
   "status": "draft",
-  "title": "Looking for someone to be kind to",
-  "passageLabel": "David and the grandson of Saul in the second book of Samuel",
+  "title": "Taste and see",
+  "passageLabel": "Psalms, the thirty-fourth psalm",
   "passageRef": {
-    "book": "2SA",
-    "chapter": 9,
-    "verses": "1-13"
+    "book": "PSA",
+    "chapter": 34,
+    "verses": "1-10"
   },
   "estMinutes": 4,
-  "summary": "New kings often removed the family of the old king, but David asks whether anyone of Saul's house is left so that he can be kind to him. He finds Mephibosheth, the son of Jonathan, who comes in fear and bows to the ground. David tells him not to be afraid and gives him a place in his own home.",
+  "summary": "David sang that he would bless the Lord at all times. He sought the Lord and was delivered from all his fears, and he invited others to taste and see that the Lord is good.",
   "exercises": [
     {
       "id": "pp-15-14-e1",
       "type": "multiple_choice",
-      "prompt": "How did Mephibosheth speak about himself before David?",
+      "prompt": "What does the psalm say the angel of the Lord does?",
       "options": [
-        "As a prince",
-        "As a judge",
-        "As a soldier",
-        "As a dead dog"
+        "Brings gold to the proud",
+        "Writes songs",
+        "Flies away at night",
+        "Encamps round about those who fear him"
       ],
       "answer": 3,
-      "explain": "David had once used the same words about himself before Saul."
+      "explain": "God guards those who revere him."
     },
     {
       "id": "pp-15-14-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "David",
-          "right": "Looks for someone to help"
+          "left": "Poor man",
+          "right": "Cried and the Lord heard him"
         },
         {
-          "left": "Ziba",
-          "right": "Knows where he lives"
+          "left": "Angel",
+          "right": "Encamps around those who fear God"
         },
         {
-          "left": "Mephibosheth",
-          "right": "Comes in fear"
+          "left": "Young lions",
+          "right": "May lack, but seekers do not"
         },
         {
-          "left": "Jonathan",
-          "right": "The friend remembered"
+          "left": "Praise",
+          "right": "Continually in his mouth"
         }
       ],
-      "explain": "A promise to a friend was kept long after his death."
+      "explain": "Praise grows out of answered prayer."
     },
     {
       "id": "pp-15-14-e3",
       "type": "fill_gap",
-      "text": "David told Ziba and his sons to ___ the land for Mephibosheth.",
+      "text": "O taste and see that the Lord is ___.",
       "options": [
-        "guard",
-        "sell",
-        "farm"
+        "silent",
+        "far",
+        "good"
       ],
       "answer": 2,
-      "explain": "A man who could not walk well would now always have bread."
+      "explain": "The psalm calls for a personal trial."
     },
     {
       "id": "pp-15-14-e4",
       "type": "true_false",
-      "statement": "David called his kindness the kindness of God.",
+      "statement": "David says the Lord delivered him from all his fears.",
       "answer": true,
-      "explain": "He wanted to pass on to another what he himself had received."
+      "explain": "He turned the memory into praise for others."
     },
     {
       "id": "pp-15-14-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "David asks about Saul's family",
-        "Ziba tells about Jonathan's son",
-        "David says: do not be afraid",
-        "Mephibosheth lives in Jerusalem"
+        "I will bless the Lord at all times",
+        "I sought the Lord and he heard me",
+        "Taste and see that the Lord is good",
+        "They that seek him shall not want any good thing"
       ],
-      "explain": "Kindness here does not wait to be asked, but goes and looks."
+      "explain": "David calls others to join him."
     }
   ],
-  "reflection": "Whom could you look for and help, although nobody expects it of you?",
+  "reflection": "What answered prayer could you share with someone?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

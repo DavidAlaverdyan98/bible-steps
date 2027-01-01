@@ -6,46 +6,46 @@
   "position": 15,
   "version": 1,
   "status": "draft",
-  "title": "A face full of light",
-  "passageLabel": "Moses comes down from Mount Sinai in Exodus",
+  "title": "Cattle and boils",
+  "passageLabel": "The Book of Exodus, the ninth chapter",
   "passageRef": {
     "book": "EXO",
-    "chapter": 34,
-    "verses": "29-35"
+    "chapter": 9,
+    "verses": "1-12"
   },
   "estMinutes": 4,
-  "summary": "Moses comes down with the new tablets, and his face is shining, because he has spoken with God. He does not notice it himself, but the others are afraid to come near. He calls them to him, tells them everything and then covers his face with a veil.",
+  "summary": "A grievous sickness killed the cattle of Egypt, but not one animal of Israel died. Then ashes thrown toward heaven became boils, and even the magicians could not stand before Moses.",
   "exercises": [
     {
       "id": "pp-7-15-e1",
       "type": "fill_gap",
-      "text": "Moses did not ___ that his face was shining.",
+      "text": "Of the cattle of the children of Israel died not ___.",
       "options": [
-        "hope",
-        "know",
-        "say"
+        "ten",
+        "one",
+        "all"
       ],
       "answer": 1,
-      "explain": "Those who live close to God are often the last to notice it."
+      "explain": "God made a clear difference between the two peoples."
     },
     {
       "id": "pp-7-15-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Moses comes down the mountain",
-        "The people see his face and are afraid",
-        "Moses calls them near",
-        "He puts on a veil"
+        "God warns that the livestock will suffer",
+        "The cattle of Egypt die",
+        "Moses throws ashes toward heaven",
+        "The magicians cannot stand because of boils"
       ],
-      "explain": "Time spent with God leaves a trace that others can see."
+      "explain": "God kept speaking, and Pharaoh kept refusing."
     },
     {
       "id": "pp-7-15-e3",
       "type": "true_false",
-      "statement": "Moses took off the veil when he went in to speak with the Lord.",
-      "answer": true,
-      "explain": "Before God nothing had to be hidden."
+      "statement": "Many animals of the Israelites died together with those of Egypt.",
+      "answer": false,
+      "explain": "Of the cattle of Israel not one died."
     },
     {
       "id": "pp-7-15-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The two tablets",
-          "right": "Are in his hands"
+          "left": "The cattle",
+          "right": "Struck by a grievous sickness"
         },
         {
-          "left": "The shining face",
-          "right": "Comes from being with God"
+          "left": "The ashes",
+          "right": "Became boils"
         },
         {
-          "left": "The veil",
-          "right": "Covers the light"
+          "left": "The magicians",
+          "right": "Could not stand before Moses"
         },
         {
-          "left": "The people",
-          "right": "First step back, then come near"
+          "left": "Pharaoh",
+          "right": "Still did not let the people go"
         }
       ],
-      "explain": "Paul later writes that all who look to the Lord are changed."
+      "explain": "Every sign showed the weakness of Egypt's gods."
     },
     {
       "id": "pp-7-15-e5",
       "type": "multiple_choice",
-      "prompt": "What did Aaron and the people feel when they saw Moses?",
+      "prompt": "What did Moses throw toward heaven?",
       "options": [
-        "Boredom",
-        "Anger",
-        "Envy",
-        "Fear"
+        "Sand from the seashore",
+        "Seeds from the field",
+        "Water from the river",
+        "Ashes from the furnace"
       ],
       "answer": 3,
-      "explain": "The light reminded them how near God had been."
+      "explain": "The dust of the ashes became boils on people and animals."
     }
   ],
-  "reflection": "In whose face or life have you seen something of God's light?",
+  "reflection": "How do you respond when a warning comes more than once?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

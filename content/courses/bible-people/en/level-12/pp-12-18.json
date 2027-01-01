@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "To obey is better",
+  "passageLabel": "The First Book of Samuel, the fifteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 15,
+    "verses": "10-23"
+  },
+  "estMinutes": 4,
+  "summary": "Saul spared King Agag and the best of the animals, though God had commanded otherwise. Samuel told him that to obey is better than sacrifice, and that God had rejected him as king.",
+  "exercises": [
+    {
+      "id": "pp-12-18-e1",
+      "type": "true_false",
+      "statement": "Samuel said that to obey is better than sacrifice.",
+      "answer": true,
+      "explain": "Religious acts cannot replace a willing heart."
+    },
+    {
+      "id": "pp-12-18-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God gives Saul a command",
+        "Saul keeps the best and spares the king",
+        "Samuel hears the sheep and asks why",
+        "God rejects Saul from being king"
+      ],
+      "explain": "Excuses did not hide the truth."
+    },
+    {
+      "id": "pp-12-18-e3",
+      "type": "multiple_choice",
+      "prompt": "What excuse did Saul give for keeping the animals?",
+      "options": [
+        "The animals ran home by themselves",
+        "A prophet told him to keep them",
+        "He had lost count of them",
+        "The people spared them to sacrifice to the Lord"
+      ],
+      "answer": 3,
+      "explain": "He shifted the blame and dressed it in religion."
+    },
+    {
+      "id": "pp-12-18-e4",
+      "type": "fill_gap",
+      "text": "Behold, to obey is better than sacrifice, and to hearken than the fat of ___.",
+      "options": [
+        "birds",
+        "rams",
+        "oxen"
+      ],
+      "answer": 1,
+      "explain": "The prophet puts obedience first."
+    },
+    {
+      "id": "pp-12-18-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Agag",
+          "right": "King whom Saul spared"
+        },
+        {
+          "left": "Bleating",
+          "right": "Samuel heard the sheep"
+        },
+        {
+          "left": "Rebellion",
+          "right": "Compared to the sin of witchcraft"
+        },
+        {
+          "left": "The Lord",
+          "right": "Does not lie or change his mind like a man"
+        }
+      ],
+      "explain": "Partial obedience was still disobedience."
+    }
+  ],
+  "reflection": "Where do you offer something to God in place of obeying him?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "A vision hard to bear",
+  "passageLabel": "The Book of Daniel, the eighth chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 8,
+    "verses": "15-27"
+  },
+  "estMinutes": 4,
+  "summary": "Gabriel explained to Daniel the vision of a ram and a goat, which stood for the kings of Media, Persia and Greece. Daniel was astonished and fell sick, yet afterwards he rose and did the king's business.",
+  "exercises": [
+    {
+      "id": "pp-23-15-e1",
+      "type": "true_false",
+      "statement": "After his sickness Daniel never again did the king's work.",
+      "answer": false,
+      "explain": "After his sickness Daniel went back to the king's work. He carried the weight and still did his duty."
+    },
+    {
+      "id": "pp-23-15-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ram",
+          "right": "Kings of Media and Persia"
+        },
+        {
+          "left": "Goat",
+          "right": "King of Greece"
+        },
+        {
+          "left": "Great horn",
+          "right": "The first king"
+        },
+        {
+          "left": "Ulai",
+          "right": "Where a voice called"
+        }
+      ],
+      "explain": "The visions spoke of kingdoms to come."
+    },
+    {
+      "id": "pp-23-15-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel seeks the meaning",
+        "Gabriel is told to explain it",
+        "Daniel faints and is sick",
+        "He rises and does the king's work"
+      ],
+      "explain": "Hard knowledge did not stop daily faithfulness."
+    },
+    {
+      "id": "pp-23-15-e4",
+      "type": "fill_gap",
+      "text": "The rough goat is the king of ___.",
+      "options": [
+        "Assyria",
+        "Egypt",
+        "Grecia"
+      ],
+      "answer": 2,
+      "explain": "The ram stood for Media and Persia."
+    },
+    {
+      "id": "pp-23-15-e5",
+      "type": "multiple_choice",
+      "prompt": "Who was sent to help Daniel understand?",
+      "options": [
+        "Elijah",
+        "Michael",
+        "Gabriel",
+        "Moses"
+      ],
+      "answer": 2,
+      "explain": "A voice told him to make Daniel understand."
+    }
+  ],
+  "reflection": "What heavy thing are you carrying while still doing your daily work?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

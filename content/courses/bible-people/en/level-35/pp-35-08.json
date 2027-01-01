@@ -1,0 +1,93 @@
+{
+  "id": "pp-35-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 35,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Mary",
+  "passageLabel": "The Gospel of John, the twentieth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "16-18"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus said to her, Mary, and she turned and said, Rabboni. He told her to go to his brethren and tell them he was ascending to his Father and theirs, and she told them she had seen the Lord.",
+  "exercises": [
+    {
+      "id": "pp-35-08-e1",
+      "type": "true_false",
+      "statement": "Mary knew Jesus only when he showed her a letter.",
+      "answer": false,
+      "explain": "Mary knew Jesus when he spoke her name. He called her personally."
+    },
+    {
+      "id": "pp-35-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus speaks her name",
+        "She recognises him",
+        "He sends her to the brethren",
+        "She tells them she has seen him"
+      ],
+      "explain": "Her sorrow turned into a mission."
+    },
+    {
+      "id": "pp-35-08-e3",
+      "type": "fill_gap",
+      "text": "Jesus saith unto her, ___.",
+      "options": [
+        "Maiden",
+        "Martha",
+        "Mary"
+      ],
+      "answer": 2,
+      "explain": "One word opened her eyes."
+    },
+    {
+      "id": "pp-35-08-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rabboni",
+          "right": "Master"
+        },
+        {
+          "left": "Touch me not",
+          "right": "Do not hold on to me"
+        },
+        {
+          "left": "Brethren",
+          "right": "Those she was sent to"
+        },
+        {
+          "left": "Seen the Lord",
+          "right": "Her report"
+        }
+      ],
+      "explain": "She became the first messenger."
+    },
+    {
+      "id": "pp-35-08-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Mary say when she recognised him?",
+      "options": [
+        "Hosanna",
+        "Rabboni",
+        "Amen",
+        "Shalom"
+      ],
+      "answer": 1,
+      "explain": "The word means Master."
+    }
+  ],
+  "reflection": "What would it mean to hear Jesus call your name?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

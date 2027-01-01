@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-61",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 61,
+  "version": 1,
+  "status": "draft",
+  "title": "Not a spirit of fear",
+  "passageLabel": "Paul's second letter to Timothy, the first chapter",
+  "passageRef": {
+    "book": "2TI",
+    "chapter": 1,
+    "verses": "3-12"
+  },
+  "estMinutes": 4,
+  "summary": "Paul remembered Timothy's sincere faith, which first lived in Lois and Eunice. God had given a spirit not of fear but of power, love and a sound mind, and Paul urged Timothy not to be ashamed.",
+  "exercises": [
+    {
+      "id": "pp-36-61-e1",
+      "type": "true_false",
+      "statement": "Timothy's faith had lived first in his grandmother and mother.",
+      "answer": true,
+      "explain": "Paul named Lois and Eunice."
+    },
+    {
+      "id": "pp-36-61-e2",
+      "type": "fill_gap",
+      "text": "For I know whom I have ___, and am persuaded that he is able to keep that which I have committed unto him.",
+      "options": [
+        "believed",
+        "seen",
+        "taught"
+      ],
+      "answer": 0,
+      "explain": "His trust was in a person."
+    },
+    {
+      "id": "pp-36-61-e3",
+      "type": "multiple_choice",
+      "prompt": "What spirit has God not given, according to Paul?",
+      "options": [
+        "The spirit of power",
+        "The spirit of fear",
+        "The spirit of a sound mind",
+        "The spirit of love"
+      ],
+      "answer": 1,
+      "explain": "Fear is not from God."
+    },
+    {
+      "id": "pp-36-61-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul remembers Timothy's faith",
+        "He tells him to stir up God's gift",
+        "He says God gave no spirit of fear",
+        "He urges him not to be ashamed"
+      ],
+      "explain": "Courage came from what God had given."
+    },
+    {
+      "id": "pp-36-61-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Lois",
+          "right": "Timothy's grandmother"
+        },
+        {
+          "left": "Eunice",
+          "right": "Timothy's mother"
+        },
+        {
+          "left": "Gift of God",
+          "right": "To be stirred up"
+        },
+        {
+          "left": "Prisoner",
+          "right": "How Paul spoke of himself"
+        }
+      ],
+      "explain": "Faith is handed down and stirred up again."
+    }
+  ],
+  "reflection": "Who passed faith to you, and how can you pass it on?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

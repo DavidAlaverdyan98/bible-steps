@@ -7,6 +7,7 @@ import type { Friend } from '@/api/friendsApi';
 import { challengeProgress, timeLeft } from '@/domain/challenge.ts';
 import { CHALLENGE_MAX_MEMBERS } from '@/domain/config.ts';
 import type { Lang } from '@/domain/types.ts';
+import { toLang } from '@/domain/languages.ts';
 import type { FriendsDeps } from '@/features/friends/friendsFlow';
 import { PersonRow } from '@/features/friends/PersonRow';
 import { formatTime } from '@/i18n/format';
@@ -43,6 +44,12 @@ export type ChallengeScreenProps = {
   onGone: () => void;
   /** After a block: reload the challenges. */
   onReload: () => void;
+  /** No challenge yet: its list is loading (opened from a notification, audit issue 15). */
+  loading?: boolean | undefined;
+  /** No challenge: the list couldn't be loaded. */
+  loadError?: ChallengesError | null | undefined;
+  /** Loads the list again after loadError. */
+  onRetry?: (() => void) | undefined;
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -50,7 +57,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 /** "3 days left", "Ends today at 18:40" (in this phone's time), or "The week is over" (D78). */
 export function useTimeLeftText(): (c: ChallengeSummary, now: string) => string {
   const { t, i18n } = useTranslation();
-  const lang: Lang = i18n.language === 'hy' ? 'hy' : 'en';
+  const lang: Lang = toLang(i18n.language);
   return (c, now) => {
     const left = timeLeft(c, now);
     if (left.kind === 'ended') return t('challenges.ended');
@@ -65,6 +72,7 @@ export function useTimeLeftText(): (c: ChallengeSummary, now: string) => string 
 /** S23 Challenge (R38–R40, D21, D78): the shared bar, each person's number, no ranking. */
 export function ChallengeScreen(props: ChallengeScreenProps) {
   const { challenge, now, deps, friendsDeps, friends, onBack, onGone, onReload } = props;
+  const { loading = false, loadError = null, onRetry } = props;
   const { t } = useTranslation();
   const timeLeftText = useTimeLeftText();
   const [open, setOpen] = useState<'leave' | 'decline' | 'invite' | null>(null);
@@ -75,7 +83,17 @@ export function ChallengeScreen(props: ChallengeScreenProps) {
     return (
       <Screen scroll>
         <IconButton icon="arrow-back" label={t('challenges.back')} onPress={onBack} />
-        <EmptyState line={t('challenges.notFound')} />
+        {loading ? (
+          <EmptyState line={t('common.loading')} />
+        ) : loadError ? (
+          <EmptyState
+            line={`${t('challenges.loadFailed')} ${t(`challenges.errors.${loadError}`)}`}
+            mood="oops"
+            {...(onRetry && { action: { label: t('challenges.retry'), onPress: onRetry } })}
+          />
+        ) : (
+          <EmptyState line={t('challenges.notFound')} />
+        )}
       </Screen>
     );
   }

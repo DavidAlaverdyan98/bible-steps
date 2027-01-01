@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Close to Jesus",
+  "passageLabel": "The Gospel of John, the thirteenth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 13,
+    "verses": "21-26"
+  },
+  "estMinutes": 4,
+  "summary": "At the last supper Jesus said one of them would betray him. The disciple whom he loved was leaning on his bosom, and Peter beckoned him to ask who it was.",
+  "exercises": [
+    {
+      "id": "pp-32-09-e1",
+      "type": "fill_gap",
+      "text": "He then lying on Jesus' breast saith unto him, Lord, who is ___?",
+      "options": [
+        "that",
+        "it",
+        "he only"
+      ],
+      "answer": 1,
+      "explain": "He asked gently from close by."
+    },
+    {
+      "id": "pp-32-09-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus testify at supper?",
+      "options": [
+        "One of you shall betray me",
+        "Tonight we leave Jerusalem",
+        "One of you shall be king",
+        "You will all be silent"
+      ],
+      "answer": 0,
+      "explain": "The disciples did not know whom he meant."
+    },
+    {
+      "id": "pp-32-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Troubled",
+          "right": "Jesus' spirit"
+        },
+        {
+          "left": "Beckoned",
+          "right": "Peter's sign to the disciple"
+        },
+        {
+          "left": "Sop",
+          "right": "Given to Judas"
+        },
+        {
+          "left": "Bosom",
+          "right": "Where the disciple leaned"
+        }
+      ],
+      "explain": "Closeness let him ask hard questions."
+    },
+    {
+      "id": "pp-32-09-e4",
+      "type": "true_false",
+      "statement": "A disciple whom Jesus loved leaned close to him.",
+      "answer": true,
+      "explain": "This disciple is traditionally taken to be John."
+    },
+    {
+      "id": "pp-32-09-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus is troubled",
+        "The disciples look at one another",
+        "Peter beckons",
+        "The disciple asks Jesus"
+      ],
+      "explain": "Nearness to Jesus can carry honest questions."
+    }
+  ],
+  "reflection": "What hard question would you bring close to Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

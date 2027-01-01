@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-62",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 62,
+  "version": 1,
+  "status": "draft",
+  "title": "Choose life",
+  "passageLabel": "The Book of Deuteronomy, the thirtieth chapter",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 30,
+    "verses": "11-20"
+  },
+  "estMinutes": 4,
+  "summary": "Moses said that God's word was not too hard or far away but near, in the mouth and heart. He set before the people life and death and urged them to choose life by loving the Lord.",
+  "exercises": [
+    {
+      "id": "pp-7-62-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Moses urge the people to choose?",
+      "options": [
+        "Riches",
+        "A strong army",
+        "A new land",
+        "Life"
+      ],
+      "answer": 3,
+      "explain": "Love and obedience were the way of life."
+    },
+    {
+      "id": "pp-7-62-e2",
+      "type": "fill_gap",
+      "text": "I have set before you life and death, blessing and cursing: therefore choose ___.",
+      "options": [
+        "gold",
+        "life",
+        "power"
+      ],
+      "answer": 1,
+      "explain": "The choice was real and it was theirs."
+    },
+    {
+      "id": "pp-7-62-e3",
+      "type": "true_false",
+      "statement": "Moses said that the word was very near, in their mouth and heart.",
+      "answer": true,
+      "explain": "No one needed to cross the sea to find it."
+    },
+    {
+      "id": "pp-7-62-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses says the command is not too far",
+        "He sets life and death before them",
+        "He calls heaven and earth to witness",
+        "He urges them to choose life"
+      ],
+      "explain": "Love, obey and cling to the Lord, said Moses."
+    },
+    {
+      "id": "pp-7-62-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Near",
+          "right": "The word in mouth and heart"
+        },
+        {
+          "left": "Heaven and earth",
+          "right": "Called as witnesses"
+        },
+        {
+          "left": "Love the Lord",
+          "right": "The way to choose life"
+        },
+        {
+          "left": "Thy seed",
+          "right": "Would also live"
+        }
+      ],
+      "explain": "The choices of one generation touch the next."
+    }
+  ],
+  "reflection": "What choice for life and faithfulness is before you now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

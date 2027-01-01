@@ -6,46 +6,46 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "The night they left",
-  "passageLabel": "The last night in Egypt in Exodus",
+  "title": "Signs and excuses",
+  "passageLabel": "The Book of Exodus, the fourth chapter",
   "passageRef": {
     "book": "EXO",
-    "chapter": 12,
-    "verses": "21-42"
+    "chapter": 4,
+    "verses": "1-17"
   },
   "estMinutes": 4,
-  "summary": "Moses tells the elders how each family should prepare for the night. The Lord passes through Egypt, and at midnight a great cry goes up in the land. Pharaoh calls Moses in the dark and tells him to take the people and go.",
+  "summary": "Moses said the people would not believe him, and God gave him signs with his rod and his hand. Moses then pleaded that he was slow of speech, and God appointed Aaron to speak for him.",
   "exercises": [
     {
       "id": "pp-7-07-e1",
       "type": "true_false",
-      "statement": "People of other nations also left Egypt with the Israelites.",
+      "statement": "Moses said that he was not eloquent and was slow of speech.",
       "answer": true,
-      "explain": "A mixed crowd went with them, together with many animals."
+      "explain": "He felt unfit for the task God had given him."
     },
     {
       "id": "pp-7-07-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Moses calls the elders",
-        "The families stay indoors",
-        "Pharaoh calls for Moses at night",
-        "The people set out on foot"
+        "Moses fears the people will not believe",
+        "God gives him signs",
+        "Moses says he is slow of speech",
+        "God sends Aaron to help him"
       ],
-      "explain": "After hundreds of years a nation of slaves became free in one night."
+      "explain": "God's patience had a limit, yet he still provided help."
     },
     {
       "id": "pp-7-07-e3",
       "type": "fill_gap",
-      "text": "It was a night when the Lord kept ___ to bring them out.",
+      "text": "The Lord said, who hath made man's ___?",
       "options": [
-        "silence",
-        "count",
-        "watch"
+        "house",
+        "cart",
+        "mouth"
       ],
       "answer": 2,
-      "explain": "God himself stayed awake for his people."
+      "explain": "The Maker of speech could surely help Moses to speak."
     },
     {
       "id": "pp-7-07-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The elders",
-          "right": "Pass on Moses' words"
+          "left": "The rod",
+          "right": "Turned into a serpent"
         },
         {
-          "left": "Midnight",
-          "right": "The hour of the great cry"
+          "left": "The hand",
+          "right": "Became leprous and then whole"
         },
         {
-          "left": "The Egyptians",
-          "right": "Hurry the people out"
+          "left": "Water of the river",
+          "right": "Would turn to blood"
         },
         {
-          "left": "The children",
-          "right": "Will ask what this night means"
+          "left": "Aaron",
+          "right": "Would be his spokesman"
         }
       ],
-      "explain": "The people were to tell this story to every generation."
+      "explain": "God answered each worry, and still Moses hesitated."
     },
     {
       "id": "pp-7-07-e5",
       "type": "multiple_choice",
-      "prompt": "What did Pharaoh ask Moses to do for him at the end?",
+      "prompt": "What did Moses' rod become when he threw it on the ground?",
       "options": [
-        "To give back the gold",
-        "To bless him",
-        "To stay one more year",
-        "To teach his sons"
+        "A stream",
+        "A serpent",
+        "A flame",
+        "A tree"
       ],
       "answer": 1,
-      "explain": "The proud king finally asked for a blessing."
+      "explain": "It became a rod again when he took it by the tail."
     }
   ],
-  "reflection": "Which story of God's help should your children or friends hear from you?",
+  "reflection": "What excuse do you often give when God asks something of you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-39",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 39,
+  "version": 1,
+  "status": "draft",
+  "title": "A just rule",
+  "passageLabel": "The Second Book of Samuel, the eighth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 8,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "David won many victories, and the Lord preserved him wherever he went. He reigned over all Israel and executed judgment and justice for all his people.",
+  "exercises": [
+    {
+      "id": "pp-15-39-e1",
+      "type": "fill_gap",
+      "text": "And the Lord preserved David ___ he went.",
+      "options": [
+        "unless",
+        "whithersoever",
+        "although"
+      ],
+      "answer": 1,
+      "explain": "His safety was God's work."
+    },
+    {
+      "id": "pp-15-39-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David subdues his enemies",
+        "He dedicates the spoils to the Lord",
+        "He rules with justice",
+        "He appoints officers to serve"
+      ],
+      "explain": "Strength was joined with righteousness."
+    },
+    {
+      "id": "pp-15-39-e3",
+      "type": "multiple_choice",
+      "prompt": "What did David dedicate to the Lord?",
+      "options": [
+        "The silver and gold from the nations",
+        "His father's sheep",
+        "The horses of Saul",
+        "His own shield"
+      ],
+      "answer": 0,
+      "explain": "He did not keep the treasures for himself."
+    },
+    {
+      "id": "pp-15-39-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joab",
+          "right": "Was over the army"
+        },
+        {
+          "left": "Jehoshaphat",
+          "right": "Was the recorder"
+        },
+        {
+          "left": "Zadok",
+          "right": "Was a priest"
+        },
+        {
+          "left": "Benaiah",
+          "right": "Was over the Cherethites"
+        }
+      ],
+      "explain": "A good rule needs faithful helpers."
+    },
+    {
+      "id": "pp-15-39-e5",
+      "type": "true_false",
+      "statement": "David gave justice only to his own family and friends.",
+      "answer": false,
+      "explain": "David executed judgment and justice unto all his people. He ruled for their good, not only for his own."
+    }
+  ],
+  "reflection": "Where can you use your influence for fairness?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-63",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 63,
+  "version": 1,
+  "status": "draft",
+  "title": "Not you but your son",
+  "passageLabel": "The First Book of the Chronicles, the twenty-eighth chapter",
+  "passageRef": {
+    "book": "1CH",
+    "chapter": 28,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Before all the leaders David said that God chose Solomon to build the house. He told his son to serve God with a perfect heart and a willing mind.",
+  "exercises": [
+    {
+      "id": "pp-15-63-e1",
+      "type": "multiple_choice",
+      "prompt": "Whom did God choose to sit on the throne after David?",
+      "options": [
+        "Absalom",
+        "Adonijah",
+        "Amnon",
+        "Solomon"
+      ],
+      "answer": 3,
+      "explain": "God's choice was clear among many sons."
+    },
+    {
+      "id": "pp-15-63-e2",
+      "type": "true_false",
+      "statement": "David told Solomon to serve God with a perfect heart and a willing mind.",
+      "answer": true,
+      "explain": "He passed on what mattered most."
+    },
+    {
+      "id": "pp-15-63-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David",
+          "right": "Wished to build a house of rest"
+        },
+        {
+          "left": "Judah",
+          "right": "Tribe God chose to be the ruler"
+        },
+        {
+          "left": "Solomon",
+          "right": "Chosen to build the house"
+        },
+        {
+          "left": "Heart",
+          "right": "God searches all of them"
+        }
+      ],
+      "explain": "He named God's plan before the whole nation."
+    },
+    {
+      "id": "pp-15-63-e4",
+      "type": "fill_gap",
+      "text": "For the Lord searcheth all hearts, and understandeth all the imaginations of the ___.",
+      "options": [
+        "hands",
+        "feet",
+        "thoughts"
+      ],
+      "answer": 2,
+      "explain": "God looks inside, not only at deeds."
+    },
+    {
+      "id": "pp-15-63-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David gathers the leaders",
+        "He tells of his wish to build",
+        "God's choice of Solomon is declared",
+        "He charges Solomon to serve God"
+      ],
+      "explain": "He entrusted the work openly."
+    }
+  ],
+  "reflection": "What one thing would you most want to hand on to the next generation?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

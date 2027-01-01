@@ -145,9 +145,12 @@ track: Play Console lets you create products only after a build that uses Play B
 
 ### 3.2 Upload a build that contains billing
 
-After expo-iap is installed (section 1), build and upload to **Internal testing**
-(`npx eas-cli@latest build -p android --profile preview`, then upload the `.aab` in Play Console).
-Products can be created only after this.
+After expo-iap is installed (section 1), build the store-test profile and upload it to **Internal
+testing** (D102):
+`npx eas-cli@latest build -p android --profile store-test`, then
+`npx eas-cli@latest submit -p android --profile store-test --latest`. The preview profile makes an
+`.apk`, which Play doesn't accept. Products can be created only after this. Never promote a
+store-test release to another track: only `production` builds go to everyone.
 
 ### 3.3 The subscription "supporter" with 8 base plans
 
@@ -332,19 +335,42 @@ Apple's root certificates are public and ship in the server code
 ([Apple PKI](https://www.apple.com/certificateauthority/)). If a store's variables are missing,
 that store answers "not available" and the other keeps working.
 
-The app has a switch per store (`SUPPORT_GOOGLE_ENABLED`, `SUPPORT_APPLE_ENABLED`, both off), added
-with the support screen, next to `SUPPORT_ENABLED` in `src/config/supportFlag.ts`.
+The app has one setting per store in `src/config/supportFlag.ts`: `SUPPORT_GOOGLE_ENABLED`
+(Android) and `SUPPORT_APPLE_ENABLED` (iPhone), both on (D92, "First release"). Set one to `false`
+to start with the other store; it reaches phones with the next build or `eas update`. Since D106
+the Support card shows even when the store returns no prices (no products yet, or a build not
+installed from the store); the support screen then says so with "Try again". Preview builds
+don't use the store at all: they pay with the test payment source ("Test payment, no money is
+taken"), so real purchases are tested only in store-test and production builds (D102).
+
+### Database migrations (David runs these, before the functions)
+
+Always both lines, in this order, with `--remote` (with the Supabase CLI 3.x, `db push` without
+it goes to the local Docker database). Link the right project first
+(`npx supabase link --project-ref <ref>`), read the dry run's list, and only then push:
+
+```
+npx supabase db push --remote --dry-run
+npx supabase db push --remote
+```
+
+The dry run lists the migrations it would apply and changes nothing. Do the dev project first,
+then production.
 
 ### Deploying the support functions (David runs these)
 
 ```
-npx supabase functions deploy verify-support
+npx supabase functions deploy verify-support --no-verify-jwt
 npx supabase functions deploy support-google-notify --no-verify-jwt
 npx supabase functions deploy support-apple-notify --no-verify-jwt
 ```
 
-The two notify functions take no Supabase sign-in (`verify_jwt: false` in `supabase/config.jsonc`):
-they check Google's or Apple's own signature instead.
+All three have `verify_jwt: false` in `supabase/config.jsonc`; the flag makes sure. verify-support
+still requires sign-in: it checks the user's Supabase token itself (`getClaims` in
+`supabase/functions/_shared/auth.ts`, as sync and the other functions do), which also works with
+the new signing keys, and answers 401 without a valid signed-in user. The two notify functions get
+no Supabase token at all: Google sends its own OIDC token, Apple a signed body, and each checks that
+signature instead, so the gateway's check would refuse every notice.
 
 ### Database settings (SQL Editor)
 
@@ -352,8 +378,21 @@ they check Google's or Apple's own signature instead.
   always off on the production project:
   `update admin.support_settings set count_test_purchases = true;`
   (local Supabase: the same line in `http://127.0.0.1:54323`; a `db reset` turns it off again).
-- **Paid months that found no lamp left** (time to draw a new lamp style):
-  `select user_id, period_start, period_end from public.support_lamps where lamp_id is null order by period_start;`
+- **Review accounts** (D92): the test account you give Apple's or Google's reviewers. Its test
+  purchases count like real ones, also on production, until the end date (at most a year). The
+  label is a name for the entry, never an email. On the production project:
+  ```sql
+  insert into admin.support_review_accounts (user_id, label, active_until)
+  select id, 'apple-review', now() + interval '60 days' from auth.users
+   where email = '<the review account''s email>';
+  ```
+  See the list: `select label, added_at, active_until from admin.support_review_accounts;`
+  Remove one: `delete from admin.support_review_accounts where label = 'apple-review';`
+  Deleting the account also removes it.
+- **Paid months that found no lamp left** (time to draw a new lamp style; real purchases only):
+  `select l.user_id, l.period_start, l.period_end from public.support_lamps l join public.support_purchases p on p.id = l.purchase_id where l.lamp_id is null and not p.is_test order by l.period_start;`
+- **Anything that counts supporters or money** must keep `not is_test` in its query: review
+  accounts' and testers' purchases are always marked as tests.
 
 ---
 
@@ -392,6 +431,13 @@ they check Google's or Apple's own signature instead.
 ---
 
 ## 7. How the server confirms purchases
+
+The app's side (`src/features/support/payments.ts`, D92 "Real payments"): it asks the store for
+prices, opens the payment sheet with the user's UUID, sends the proof to `verify-support`, and only
+when the server saved a paid purchase does it show the thank-you and finish the purchase in the
+store. Anything else leaves the purchase open; the app checks open purchases at every start and
+after signing in. Google acknowledges or consumes on the server, so the app's own finish there may
+find it already done; that is expected and harmless.
 
 1. **Purchase:** the app sends the store and its proof (Google `purchaseToken`, Apple `transactionId`) to `verify-support`; the user's UUID is already inside it (`obfuscatedAccountId` / `appAccountToken`).
 2. The server asks the store itself (Google `subscriptionsv2` / `productsv2`; Apple Get Transaction Info / Get All Subscription Statuses, signature checked); it never trusts the phone's price, plan or dates.

@@ -6,35 +6,35 @@
   "position": 16,
   "version": 1,
   "status": "draft",
-  "title": "The king who stayed at home",
-  "passageLabel": "David, Bathsheba and Uriah in the second book of Samuel",
+  "title": "Stay with me",
+  "passageLabel": "The First Book of Samuel, the twenty-second chapter",
   "passageRef": {
-    "book": "2SA",
-    "chapter": 11,
-    "verses": "1-27"
+    "book": "1SA",
+    "chapter": 22,
+    "verses": "20-23"
   },
   "estMinutes": 4,
-  "summary": "While his army is at war, David stays in Jerusalem, sees Bathsheba and takes her, although she is the wife of his soldier Uriah. When she expects a child, he tries to cover it up, and in the end he has Uriah killed. The chapter ends with a short sentence: what David had done displeased the Lord.",
+  "summary": "Abiathar escaped the slaughter at Nob and fled to David. David said he had caused the deaths of his family, and told him to stay with him without fear.",
   "exercises": [
     {
       "id": "pp-15-16-e1",
       "type": "true_false",
-      "statement": "Uriah would not go home to rest while his comrades slept in tents.",
-      "answer": true,
-      "explain": "His loyalty made the king's plan fail and showed the king's guilt more clearly."
+      "statement": "David said that the death of Abiathar's family had nothing to do with him.",
+      "answer": false,
+      "explain": "David admitted that he had occasioned the death of Abiathar's family. He did not hide his share in the tragedy."
     },
     {
       "id": "pp-15-16-e2",
       "type": "multiple_choice",
-      "prompt": "What did David order Joab to do with Uriah?",
+      "prompt": "What did David promise Abiathar?",
       "options": [
-        "To let him rest",
-        "To place him where the fighting was hardest",
-        "To send him to another country",
-        "To give him a higher rank"
+        "Revenge within a day",
+        "Safety with him",
+        "A high post at Saul's court",
+        "Gold and land"
       ],
       "answer": 1,
-      "explain": "David did not lift the sword himself, but the death was his doing."
+      "explain": "The man Saul sought was also seeking him."
     },
     {
       "id": "pp-15-16-e3",
@@ -42,53 +42,52 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
+          "left": "Abiathar",
+          "right": "Escaped from Nob"
+        },
+        {
+          "left": "Doeg",
+          "right": "David had seen him there"
+        },
+        {
           "left": "David",
-          "right": "Uses his power for evil"
+          "right": "Took the blame upon himself"
         },
         {
-          "left": "Bathsheba",
-          "right": "Is taken from her home"
-        },
-        {
-          "left": "Uriah",
-          "right": "Stays faithful to his comrades"
-        },
-        {
-          "left": "Joab",
-          "right": "Carries out the cruel order"
+          "left": "Safeguard",
+          "right": "What Abiathar would have with David"
         }
       ],
-      "explain": "The Bible does not hide the sins of its heroes."
+      "explain": "A leader takes responsibility."
     },
     {
       "id": "pp-15-16-e4",
       "type": "fill_gap",
-      "text": "What David had done ___ the Lord.",
+      "text": "Abide thou with me, fear not: for he that seeketh my life seeketh thy ___.",
       "options": [
-        "displeased",
-        "surprised",
-        "pleased"
+        "life",
+        "house",
+        "money"
       ],
       "answer": 0,
-      "explain": "Nobody accused the king, but God had seen everything."
+      "explain": "David bound himself to protect the young priest."
     },
     {
       "id": "pp-15-16-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "David sees Bathsheba from the roof",
-        "He calls Uriah back from the war",
-        "He writes a letter to Joab",
-        "Uriah dies in the battle"
+        "Abiathar escapes",
+        "He flees to David",
+        "He tells what Saul did",
+        "David offers him safety"
       ],
-      "explain": "One wrong step was covered by a second and a third."
+      "explain": "David's honesty brought comfort to the grieving."
     }
   ],
-  "reflection": "Where might you be hiding a wrong thing instead of bringing it into the light?",
+  "reflection": "Is there something you need to own honestly to help someone heal?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: This lesson tells about adultery and murder in careful words. Please check that it suits your readers, and that nothing puts the blame on Bathsheba."
+    "reviewedBy": []
   }
 }

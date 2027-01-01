@@ -6,86 +6,86 @@
   "position": 19,
   "version": 1,
   "status": "draft",
-  "title": "Without love, only noise",
-  "passageLabel": "Paul's song of love in the First Letter to the Corinthians",
+  "title": "Into prison",
+  "passageLabel": "The Acts of the Apostles, the sixteenth chapter",
   "passageRef": {
-    "book": "1CO",
-    "chapter": 13,
-    "verses": "1-13"
+    "book": "ACT",
+    "chapter": 16,
+    "verses": "16-24"
   },
   "estMinutes": 4,
-  "summary": "The Christians in Corinth argue about who has the most impressive gifts. Paul interrupts the argument and shows them a better way. He describes love so simply and so deeply that people still read his words at weddings.",
+  "summary": "Paul cast a spirit out of a girl who earned money for her masters. Seeing their gain gone, they dragged Paul and Silas to the rulers, who had them beaten and imprisoned.",
   "exercises": [
     {
       "id": "pp-36-19-e1",
       "type": "multiple_choice",
-      "prompt": "Which of the three that remain is the greatest?",
+      "prompt": "Why did the masters seize Paul and Silas?",
       "options": [
-        "Faith",
-        "None of them",
-        "Hope",
-        "Love"
+        "They broke the city gate",
+        "They refused to pay tax",
+        "They stole a ship",
+        "The hope of their gains was gone"
       ],
       "answer": 3,
-      "explain": "Faith and hope lead us to the goal, and love is the goal itself."
+      "explain": "Money lay behind the charge."
     },
     {
       "id": "pp-36-19-e2",
       "type": "match_pairs",
-      "prompt": "Match what Paul says about love.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Love is",
-          "right": "Patient and kind"
+          "left": "Damsel",
+          "right": "Had a spirit of divination"
         },
         {
-          "left": "Love does not",
-          "right": "Boast or insist on its own way"
+          "left": "Marketplace",
+          "right": "Where they were drawn"
         },
         {
-          "left": "Love rejoices",
-          "right": "In the truth"
+          "left": "Magistrates",
+          "right": "Had them beaten"
         },
         {
-          "left": "Love never",
-          "right": "Ends"
+          "left": "Prison",
+          "right": "With feet in the stocks"
         }
       ],
-      "explain": "We can put our own name in place of the word love and see where we still have to grow."
+      "explain": "Doing good can provoke opposition."
     },
     {
       "id": "pp-36-19-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Gifts without love are nothing",
-        "Love is described",
-        "Love never ends",
-        "Faith, hope and love remain"
+        "A girl follows them",
+        "Paul commands the spirit to leave",
+        "Her masters seize them",
+        "They are beaten and jailed"
       ],
-      "explain": "Paul the persecutor had himself been changed by love."
+      "explain": "Trouble came after an act of mercy."
     },
     {
       "id": "pp-36-19-e4",
       "type": "true_false",
-      "statement": "Paul says that knowledge is greater than love.",
+      "statement": "Her masters thanked Paul and Silas for freeing the girl.",
       "answer": false,
-      "explain": "Without love, he says, all knowledge is worth nothing."
+      "explain": "Freeing the girl cost Paul and Silas dearly. Her masters were angry over their money."
     },
     {
       "id": "pp-36-19-e5",
       "type": "fill_gap",
-      "text": "Now we see only a dim image, as in a ___.",
+      "text": "And when her masters saw that the hope of their ___ was gone, they caught Paul and Silas.",
       "options": [
-        "mirror",
-        "river",
-        "window"
+        "gains",
+        "family",
+        "sleep"
       ],
       "answer": 0,
-      "explain": "One day we shall see face to face and understand fully."
+      "explain": "Greed drove the accusation."
     }
   ],
-  "reflection": "Which of Paul's sentences about love would you like to practise this week?",
+  "reflection": "How do you respond when doing right brings trouble?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

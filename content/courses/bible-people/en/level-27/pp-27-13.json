@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Tried like gold",
+  "passageLabel": "The Book of Job, the twenty-third chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 23,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Job longed to find God and lay his case before him, though he could not see him anywhere. Yet he was sure God knew the way he took and that, when tried, he would come forth as gold.",
+  "exercises": [
+    {
+      "id": "pp-27-13-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Job say he would come forth as, after being tried?",
+      "options": [
+        "Iron",
+        "Silver",
+        "Clay",
+        "Gold"
+      ],
+      "answer": 3,
+      "explain": "Testing can refine."
+    },
+    {
+      "id": "pp-27-13-e2",
+      "type": "true_false",
+      "statement": "Job believed that God had no idea of the way he took.",
+      "answer": false,
+      "explain": "Job believed God knew the way he took. He could not see God but was seen by him."
+    },
+    {
+      "id": "pp-27-13-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job longs to find God",
+        "He cannot see him on any side",
+        "He says God knows his way",
+        "He trusts he will come out refined"
+      ],
+      "explain": "Faith holds when God seems hidden."
+    },
+    {
+      "id": "pp-27-13-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Forward",
+          "right": "God is not there"
+        },
+        {
+          "left": "Backward",
+          "right": "Job cannot perceive him"
+        },
+        {
+          "left": "Way",
+          "right": "God knows it"
+        },
+        {
+          "left": "Tried",
+          "right": "Then he comes forth as gold"
+        }
+      ],
+      "explain": "Not seeing God does not mean he is absent."
+    },
+    {
+      "id": "pp-27-13-e5",
+      "type": "fill_gap",
+      "text": "But he knoweth the way that I take: when he hath tried me, I shall come forth as ___.",
+      "options": [
+        "dust",
+        "wood",
+        "gold"
+      ],
+      "answer": 2,
+      "explain": "This is confidence under pressure."
+    }
+  ],
+  "reflection": "When God seemed silent, what helped you keep going?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

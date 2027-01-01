@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "I have sinned",
+  "passageLabel": "The First Book of Samuel, the twenty-sixth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 26,
+    "verses": "1-25"
+  },
+  "estMinutes": 4,
+  "summary": "David entered Saul's camp at night and took his spear and water jar but spared him. Saul confessed, I have sinned, and blessed David, and they parted ways.",
+  "exercises": [
+    {
+      "id": "pp-13-19-e1",
+      "type": "true_false",
+      "statement": "David took Saul's spear and cruse of water while he slept.",
+      "answer": true,
+      "explain": "The items proved that he could have harmed him."
+    },
+    {
+      "id": "pp-13-19-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hachilah",
+          "right": "The hill where Saul encamped"
+        },
+        {
+          "left": "Abner",
+          "right": "Rebuked for not guarding the king"
+        },
+        {
+          "left": "Deep sleep",
+          "right": "From the Lord upon the camp"
+        },
+        {
+          "left": "Blessed",
+          "right": "Saul's last word to David"
+        }
+      ],
+      "explain": "They never met again after this."
+    },
+    {
+      "id": "pp-13-19-e3",
+      "type": "fill_gap",
+      "text": "Behold, I have played the ___, and have erred exceedingly.",
+      "options": [
+        "shepherd",
+        "hero",
+        "fool"
+      ],
+      "answer": 2,
+      "explain": "Saul saw his own folly clearly."
+    },
+    {
+      "id": "pp-13-19-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David goes down to the camp",
+        "He takes the spear and water",
+        "He calls to Abner from a distance",
+        "Saul confesses and blesses him"
+      ],
+      "explain": "Saul's words were sincere, but his habits were deep."
+    },
+    {
+      "id": "pp-13-19-e5",
+      "type": "multiple_choice",
+      "prompt": "Who wanted to strike Saul in the night?",
+      "options": [
+        "Ahimelech",
+        "Abishai",
+        "Samuel",
+        "Jonathan"
+      ],
+      "answer": 1,
+      "explain": "David refused and left the judgment to God."
+    }
+  ],
+  "reflection": "How can you move from saying sorry to really changing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -52,7 +52,7 @@ const syncWith = async (deliver: Deliver, u: User, n: number, minutesAgo: number
   );
 
 let tokenCount = 0;
-async function withToken(u: User, language: 'hy' | 'en' = 'en'): Promise<string> {
+async function withToken(u: User, language: 'hy' | 'en' | 'ru' = 'en'): Promise<string> {
   const token = `ExponentPushToken[test${++tokenCount}${u.id.slice(0, 8)}]`;
   await sql`insert into public.push_tokens (user_id, token, platform) values (${u.id}, ${token}, 'android')`;
   await sql`update public.profiles set ui_language = ${language} where user_id = ${u.id}`;
@@ -96,6 +96,17 @@ Deno.test({ name: 'challenge push notifications', ...opts }, async (t) => {
         rec.sent.map((p) => p.userId),
         [a.id, a.id],
       );
+    });
+
+    await t.step('R40, D99: a creator using the app in Russian gets the notice in Russian', async () => {
+      const a = await person('a');
+      const b = await person('b');
+      await befriend(a, b);
+      await withToken(a, 'ru');
+      const made = await create(a, [b], plusHours(NOW, -1));
+      const rec = recorder();
+      await okBody(await callWith(rec.deliver, b, { action: 'join', challengeId: made.id }));
+      assertEquals(rec.sent.map((p) => p.title), ['Ваш челлендж растёт']);
     });
 
     await t.step('R40: nothing for a muted creator, a refused join, or other actions', async () => {

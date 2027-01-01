@@ -6,27 +6,27 @@
   "position": 10,
   "version": 1,
   "status": "draft",
-  "title": "Someone greater than Solomon",
-  "passageLabel": "Jesus speaks about Solomon in the Gospel of Matthew",
+  "title": "Heaven cannot hold you",
+  "passageLabel": "The First Book of the Kings, the eighth chapter",
   "passageRef": {
-    "book": "MAT",
-    "chapter": 12,
-    "verses": "38-42"
+    "book": "1KI",
+    "chapter": 8,
+    "verses": "22-40"
   },
   "estMinutes": 4,
-  "summary": "Some teachers of the law ask Jesus for a sign. Jesus answers with two old stories: Jonah, whom Nineveh heard, and the queen who came from the ends of the earth to hear Solomon. Now someone greater is standing before them, and they do not listen.",
+  "summary": "Solomon stood before the altar and spread his hands toward heaven. He said that the heavens cannot contain God, how much less the house, and asked God to hear and forgive.",
   "exercises": [
     {
       "id": "pp-16-10-e1",
       "type": "fill_gap",
-      "text": "The queen came from the ends of the earth to hear Solomon's ___.",
+      "text": "Behold, the heaven and heaven of heavens cannot ___ thee; how much less this house that I have builded?",
       "options": [
-        "wisdom",
-        "secrets",
-        "songs"
+        "contain",
+        "praise",
+        "see"
       ],
       "answer": 0,
-      "explain": "She had to travel far, but wisdom was standing right in front of them."
+      "explain": "God is greater than any building."
     },
     {
       "id": "pp-16-10-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Solomon",
-          "right": "A wise king who failed at the end"
+          "left": "Altar",
+          "right": "Before it Solomon stood"
         },
         {
-          "left": "The queen",
-          "right": "Came far to listen"
+          "left": "Hands",
+          "right": "Spread toward heaven"
         },
         {
-          "left": "The teachers of the law",
-          "right": "Ask for a sign"
+          "left": "David",
+          "right": "God kept with him what he promised"
         },
         {
-          "left": "Jesus",
-          "right": "Greater than Solomon"
+          "left": "Heaven",
+          "right": "Where God hears and forgives"
         }
       ],
-      "explain": "In Jesus God's wisdom has come with a heart that never turned away."
+      "explain": "Great prayer begins with who God is."
     },
     {
       "id": "pp-16-10-e3",
       "type": "multiple_choice",
-      "prompt": "What sign did Jesus promise them?",
+      "prompt": "What did Solomon ask God to do when he heard?",
       "options": [
-        "A golden throne",
-        "A new star",
-        "The sign of the prophet Jonah",
-        "Fire from heaven"
+        "Take the temple",
+        "Punish quickly",
+        "Forgive",
+        "Stay silent"
       ],
       "answer": 2,
-      "explain": "He was speaking about his death and resurrection."
+      "explain": "The prayer rested on mercy."
     },
     {
       "id": "pp-16-10-e4",
       "type": "true_false",
-      "statement": "Jesus said that the queen of the South would rise at the judgement with this generation.",
+      "statement": "Solomon said that the heaven of heavens cannot contain God.",
       "answer": true,
-      "explain": "A foreign queen was more eager for truth than those who knew the Scriptures."
+      "explain": "He knew the temple could not hold the Lord."
     },
     {
       "id": "pp-16-10-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The teachers ask for a sign",
-        "Jesus speaks about Jonah",
-        "Jesus speaks about Nineveh",
-        "Jesus speaks about the queen"
+        "Solomon stands before the altar",
+        "He praises God who keeps covenant",
+        "He says no house can contain God",
+        "He asks God to hear and forgive"
       ],
-      "explain": "Solomon's life makes us long for a better king, and Jesus says that he is here."
+      "explain": "He asked for eyes and ears open toward the house."
     }
   ],
-  "reflection": "What would change if you listened to Jesus as eagerly as the queen listened to Solomon?",
+  "reflection": "What do you need God to hear and forgive?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-1-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 1,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Where is your brother?",
+  "passageLabel": "The Book of Genesis, the fourth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 4,
+    "verses": "9-16"
+  },
+  "estMinutes": 4,
+  "summary": "The Lord asked Cain where his brother was, and Cain answered that he was not his brother's keeper. God told him he would be a wanderer on the earth, yet he placed a mark on him to protect his life.",
+  "exercises": [
+    {
+      "id": "pp-1-09-e1",
+      "type": "multiple_choice",
+      "prompt": "What did God say was crying to him from the ground?",
+      "options": [
+        "The voice of his brother's blood",
+        "The voice of the broken altar",
+        "The voice of the scattered sheep",
+        "The voice of his weeping mother"
+      ],
+      "answer": 0,
+      "explain": "Nothing was hidden from God, and the wrong done to Abel had not been forgotten."
+    },
+    {
+      "id": "pp-1-09-e2",
+      "type": "fill_gap",
+      "text": "Cain asked, Am I my brother's ___?",
+      "options": [
+        "keeper",
+        "master",
+        "servant"
+      ],
+      "answer": 0,
+      "explain": "The rest of the Bible answers that we are indeed to care for one another."
+    },
+    {
+      "id": "pp-1-09-e3",
+      "type": "true_false",
+      "statement": "Cain told the truth at once when God asked him where Abel was.",
+      "answer": false,
+      "explain": "He said that he did not know, and asked if he was his brother's keeper."
+    },
+    {
+      "id": "pp-1-09-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God asks Cain where Abel is",
+        "Cain denies knowing",
+        "God tells him what will follow",
+        "God places a mark on Cain"
+      ],
+      "explain": "The question gave Cain a chance to speak the truth before the sentence was given."
+    },
+    {
+      "id": "pp-1-09-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abel's blood",
+          "right": "Cried out from the ground"
+        },
+        {
+          "left": "Cain",
+          "right": "Became a wanderer"
+        },
+        {
+          "left": "The mark",
+          "right": "Kept others from killing him"
+        },
+        {
+          "left": "The land of Nod",
+          "right": "Where Cain went to live"
+        }
+      ],
+      "explain": "God judged the murder and still showed mercy to the guilty one."
+    }
+  ],
+  "reflection": "Who is the brother or sister that God may be asking you about today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

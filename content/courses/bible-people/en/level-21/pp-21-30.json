@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-30",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 30,
+  "version": 1,
+  "status": "draft",
+  "title": "Out of the cistern",
+  "passageLabel": "The Book of Jeremiah, the thirty-eighth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 38,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "The princes lowered Jeremiah into a muddy cistern, and he sank in the mire. Ebedmelech, an Ethiopian servant, pleaded with the king and drew him out with cords and old cloths.",
+  "exercises": [
+    {
+      "id": "pp-21-30-e1",
+      "type": "multiple_choice",
+      "prompt": "Who rescued Jeremiah?",
+      "options": [
+        "Hananiah",
+        "Pashur",
+        "Johanan",
+        "Ebedmelech the Ethiopian"
+      ],
+      "answer": 3,
+      "explain": "He spoke up when others did not."
+    },
+    {
+      "id": "pp-21-30-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The princes accuse Jeremiah",
+        "They cast him into the cistern",
+        "Ebedmelech speaks to the king",
+        "They draw him up with cords"
+      ],
+      "explain": "Courage brought him out."
+    },
+    {
+      "id": "pp-21-30-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Princes",
+          "right": "Wanted him put to death"
+        },
+        {
+          "left": "Cords",
+          "right": "Used to let him down and pull him up"
+        },
+        {
+          "left": "Old rags",
+          "right": "Put under his arms"
+        },
+        {
+          "left": "Ebedmelech",
+          "right": "Pleaded with the king"
+        }
+      ],
+      "explain": "One brave person can make a difference."
+    },
+    {
+      "id": "pp-21-30-e4",
+      "type": "true_false",
+      "statement": "Jeremiah sank in the mud of the cistern.",
+      "answer": true,
+      "explain": "His life was in real danger."
+    },
+    {
+      "id": "pp-21-30-e5",
+      "type": "fill_gap",
+      "text": "And in the dungeon there was no water, but ___.",
+      "options": [
+        "fire",
+        "snow",
+        "mire"
+      ],
+      "answer": 2,
+      "explain": "The place was a pit of mud."
+    }
+  ],
+  "reflection": "Whom might you need to speak up for today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

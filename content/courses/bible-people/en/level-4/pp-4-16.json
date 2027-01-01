@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "Isaac's last days",
+  "passageLabel": "The Book of Genesis, the thirty-fifth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 35,
+    "verses": "27-29"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob came home to his father Isaac at Hebron, where Abraham had also lived. Isaac died old and full of days, and his two sons, Esau and Jacob, buried him together.",
+  "exercises": [
+    {
+      "id": "pp-4-16-e1",
+      "type": "fill_gap",
+      "text": "Isaac gave up the ghost, and was gathered unto his people, being old and full of ___.",
+      "options": [
+        "sorrow",
+        "sheep",
+        "days"
+      ],
+      "answer": 2,
+      "explain": "His long life ended in peace."
+    },
+    {
+      "id": "pp-4-16-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mamre",
+          "right": "Near Hebron, where Isaac lived"
+        },
+        {
+          "left": "Old and full of days",
+          "right": "How Isaac died"
+        },
+        {
+          "left": "Esau and Jacob",
+          "right": "Buried him"
+        },
+        {
+          "left": "Abraham",
+          "right": "Had sojourned there before"
+        }
+      ],
+      "explain": "The story closes with a family gathered in one place."
+    },
+    {
+      "id": "pp-4-16-e3",
+      "type": "true_false",
+      "statement": "Jacob buried his father alone, because Esau refused to come.",
+      "answer": false,
+      "explain": "Esau and Jacob buried their father together. The brothers who had once been enemies stood side by side."
+    },
+    {
+      "id": "pp-4-16-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did Jacob come to see his father?",
+      "options": [
+        "At Gerar among the Philistines",
+        "At Bethel beside the altar",
+        "At Haran with Laban's family",
+        "At Mamre, which is Hebron"
+      ],
+      "answer": 3,
+      "explain": "He returned to the place of his fathers."
+    },
+    {
+      "id": "pp-4-16-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob returns to his father",
+        "Isaac grows very old",
+        "Isaac dies",
+        "His two sons bury him"
+      ],
+      "explain": "Reconciliation came before the farewell."
+    }
+  ],
+  "reflection": "Is there someone you should visit while there is still time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

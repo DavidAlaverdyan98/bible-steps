@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "A dinner with Benjamin",
+  "passageLabel": "The Book of Genesis, the forty-third chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 43,
+    "verses": "15-34"
+  },
+  "estMinutes": 4,
+  "summary": "When the brothers returned with Benjamin, Joseph had them brought to his house for a meal. He was so moved at the sight of Benjamin that he had to go away and weep in private.",
+  "exercises": [
+    {
+      "id": "pp-6-13-e1",
+      "type": "fill_gap",
+      "text": "Joseph said to Benjamin, God be gracious unto thee, my ___.",
+      "options": [
+        "lord",
+        "son",
+        "guest"
+      ],
+      "answer": 1,
+      "explain": "The words were warm and fatherly, though he hid who he was."
+    },
+    {
+      "id": "pp-6-13-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The brothers are brought to the house",
+        "Joseph asks about their father",
+        "He sees Benjamin and goes aside to weep",
+        "Food is set before them and they drink together"
+      ],
+      "explain": "Love was breaking through before Joseph spoke openly."
+    },
+    {
+      "id": "pp-6-13-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Simeon",
+          "right": "Brought out to them"
+        },
+        {
+          "left": "The steward",
+          "right": "Said, peace be to you"
+        },
+        {
+          "left": "Benjamin",
+          "right": "His mother's son"
+        },
+        {
+          "left": "The Egyptians",
+          "right": "Ate apart from the Hebrews"
+        }
+      ],
+      "explain": "The meal prepared the way for the truth to be told."
+    },
+    {
+      "id": "pp-6-13-e4",
+      "type": "true_false",
+      "statement": "The brothers were full of joy when they were taken to Joseph's house.",
+      "answer": false,
+      "explain": "The brothers were afraid when they were taken to Joseph's house. They thought that the returned money would be used against them."
+    },
+    {
+      "id": "pp-6-13-e5",
+      "type": "multiple_choice",
+      "prompt": "How much larger was Benjamin's portion than the others'?",
+      "options": [
+        "Five times",
+        "Two times",
+        "Three times",
+        "Ten times"
+      ],
+      "answer": 0,
+      "explain": "Joseph watched whether the others would envy the favoured brother."
+    }
+  ],
+  "reflection": "What makes your heart tender toward people who have hurt you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

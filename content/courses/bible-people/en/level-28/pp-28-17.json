@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-17",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 17,
+  "version": 1,
+  "status": "draft",
+  "title": "What did you go out to see",
+  "passageLabel": "The Gospel of Matthew, the eleventh chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 11,
+    "verses": "7-15"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus asked the crowd what they went out to see in the wilderness. He said John was more than a prophet, the messenger who prepared the way, and that none greater had been born of women.",
+  "exercises": [
+    {
+      "id": "pp-28-17-e1",
+      "type": "fill_gap",
+      "text": "Behold, I send my ___ before thy face, which shall prepare thy way before thee.",
+      "options": [
+        "messenger",
+        "army",
+        "king"
+      ],
+      "answer": 0,
+      "explain": "Jesus applied the prophecy to John."
+    },
+    {
+      "id": "pp-28-17-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus say John was not?",
+      "options": [
+        "A prophet",
+        "A messenger",
+        "A preacher",
+        "A reed shaken with the wind"
+      ],
+      "answer": 3,
+      "explain": "He was steady, not swaying."
+    },
+    {
+      "id": "pp-28-17-e3",
+      "type": "true_false",
+      "statement": "Jesus said John was like a reed shaken with the wind.",
+      "answer": false,
+      "explain": "Jesus praised John as more than a prophet. He honoured him even while John was in prison."
+    },
+    {
+      "id": "pp-28-17-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John's disciples leave",
+        "Jesus asks the crowd about John",
+        "He says John is more than a prophet",
+        "He speaks of the kingdom"
+      ],
+      "explain": "Jesus defended the one in prison."
+    },
+    {
+      "id": "pp-28-17-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Reed",
+          "right": "Shaken with the wind"
+        },
+        {
+          "left": "Soft raiment",
+          "right": "Found in kings' houses"
+        },
+        {
+          "left": "Greater",
+          "right": "None born of women"
+        },
+        {
+          "left": "Least",
+          "right": "In the kingdom is greater"
+        }
+      ],
+      "explain": "Great faith and humility belong together."
+    }
+  ],
+  "reflection": "Whom could you honour who is going through a hard time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

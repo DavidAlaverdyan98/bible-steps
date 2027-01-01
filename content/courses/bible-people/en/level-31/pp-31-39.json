@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-39",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 39,
+  "version": 1,
+  "status": "draft",
+  "title": "Saved by grace",
+  "passageLabel": "The Acts of the Apostles, the fifteenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 15,
+    "verses": "6-11"
+  },
+  "estMinutes": 4,
+  "summary": "At the council about the Gentiles Peter reminded them that God gave the Gentiles the Holy Ghost. He said that through the grace of the Lord Jesus Christ we shall be saved, even as they.",
+  "exercises": [
+    {
+      "id": "pp-31-39-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Peter say God did to their hearts?",
+      "options": [
+        "Tested them with fire",
+        "Hardened them with law",
+        "Purified them by faith",
+        "Shut them to truth"
+      ],
+      "answer": 2,
+      "explain": "God put no difference between them."
+    },
+    {
+      "id": "pp-31-39-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Council",
+          "right": "Apostles and elders"
+        },
+        {
+          "left": "Yoke",
+          "right": "What he would not lay on them"
+        },
+        {
+          "left": "Faith",
+          "right": "Purified their hearts"
+        },
+        {
+          "left": "No difference",
+          "right": "Between us and them"
+        }
+      ],
+      "explain": "The church chose grace."
+    },
+    {
+      "id": "pp-31-39-e3",
+      "type": "true_false",
+      "statement": "Peter said that Gentiles must first keep the whole law to be saved.",
+      "answer": false,
+      "explain": "Peter said Gentiles are saved through grace as Jews are. He would not put a yoke on them."
+    },
+    {
+      "id": "pp-31-39-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "There is much disputing",
+        "Peter rises up",
+        "He speaks of the Gentiles",
+        "He affirms salvation by grace"
+      ],
+      "explain": "Experience and grace guided the decision."
+    },
+    {
+      "id": "pp-31-39-e5",
+      "type": "fill_gap",
+      "text": "We believe that through the ___ of the Lord Jesus Christ we shall be saved, even as they.",
+      "options": [
+        "law",
+        "grace",
+        "power"
+      ],
+      "answer": 1,
+      "explain": "Grace was the ground of unity."
+    }
+  ],
+  "reflection": "What yoke might you be placing on others that God has not?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Out of the ark",
+  "passageLabel": "The Book of Genesis, the eighth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 8,
+    "verses": "13-22"
+  },
+  "estMinutes": 4,
+  "summary": "When God told him to go out, Noah left the ark with his family and all the creatures. He built an altar to the Lord, and God promised that seedtime and harvest would not cease while the earth remains.",
+  "exercises": [
+    {
+      "id": "pp-2-07-e1",
+      "type": "multiple_choice",
+      "prompt": "What did God promise would not cease while the earth remains?",
+      "options": [
+        "Kings and armies",
+        "Ships and sailors",
+        "Songs and dancing",
+        "Seedtime and harvest"
+      ],
+      "answer": 3,
+      "explain": "The steady seasons are a sign of God's patience with the world."
+    },
+    {
+      "id": "pp-2-07-e2",
+      "type": "fill_gap",
+      "text": "Noah built an ___ to the Lord and offered burnt offerings on it.",
+      "options": [
+        "altar",
+        "ark",
+        "oven"
+      ],
+      "answer": 0,
+      "explain": "He took these offerings from the clean animals and birds."
+    },
+    {
+      "id": "pp-2-07-e3",
+      "type": "true_false",
+      "statement": "The first thing described after leaving the ark is that Noah built an altar.",
+      "answer": true,
+      "explain": "He worshipped before he planted or built a house of his own."
+    },
+    {
+      "id": "pp-2-07-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Noah",
+          "right": "Built an altar"
+        },
+        {
+          "left": "Burnt offerings",
+          "right": "Taken from clean animals"
+        },
+        {
+          "left": "Cold and heat",
+          "right": "Would not cease"
+        },
+        {
+          "left": "Summer and winter",
+          "right": "Would go on as long as the earth remains"
+        }
+      ],
+      "explain": "God answered Noah's worship with a promise for all the living."
+    },
+    {
+      "id": "pp-2-07-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Noah to go out of the ark",
+        "The family and animals come out",
+        "Noah builds an altar",
+        "The Lord promises that the seasons will continue"
+      ],
+      "explain": "Noah waited for God's word even to leave the ark."
+    }
+  ],
+  "reflection": "What is the first thing you do when God brings you through a hard time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Wash and be clean",
+  "passageLabel": "The Second Book of the Kings, the fifth chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 5,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "Naaman, a Syrian captain with leprosy, came to Elisha after a little maid told of him. He was angry to be told to wash in the Jordan, but he obeyed and was made clean.",
+  "exercises": [
+    {
+      "id": "pp-18-11-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Elisha tell Naaman to do?",
+      "options": [
+        "Climb Mount Carmel",
+        "Wash in Jordan seven times",
+        "Offer a sacrifice",
+        "Give a large gift"
+      ],
+      "answer": 1,
+      "explain": "The instruction seemed too simple to him."
+    },
+    {
+      "id": "pp-18-11-e2",
+      "type": "true_false",
+      "statement": "It was a Syrian priest who first told of the prophet in Samaria.",
+      "answer": false,
+      "explain": "A captive girl from Israel told of the prophet in Samaria. A small voice changed a great man's life."
+    },
+    {
+      "id": "pp-18-11-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Naaman",
+          "right": "Captain of the Syrian host"
+        },
+        {
+          "left": "Little maid",
+          "right": "Served Naaman's wife"
+        },
+        {
+          "left": "Abana and Pharpar",
+          "right": "Rivers of Damascus"
+        },
+        {
+          "left": "Servants",
+          "right": "Urged him to obey"
+        }
+      ],
+      "explain": "God's way is often humble."
+    },
+    {
+      "id": "pp-18-11-e4",
+      "type": "fill_gap",
+      "text": "Wash in Jordan seven times, and thy flesh shall come again to thee, and thou shalt be ___.",
+      "options": [
+        "young",
+        "clean",
+        "rich"
+      ],
+      "answer": 1,
+      "explain": "Humility was part of the healing."
+    },
+    {
+      "id": "pp-18-11-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The girl speaks of the prophet",
+        "Naaman comes to Elisha's house",
+        "Naaman goes away angry",
+        "He dips seven times and is clean"
+      ],
+      "explain": "Obedience overcame pride."
+    }
+  ],
+  "reflection": "What simple obedience have you been resisting?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

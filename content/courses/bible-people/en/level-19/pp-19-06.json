@@ -1,0 +1,93 @@
+{
+  "id": "pp-19-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 19,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "The city turns",
+  "passageLabel": "The Book of Jonah, the third chapter",
+  "passageRef": {
+    "book": "JON",
+    "chapter": 3,
+    "verses": "6-10"
+  },
+  "estMinutes": 4,
+  "summary": "The king of Nineveh left his throne, put on sackcloth and called the whole city to turn from evil and violence. God saw their works and did not bring the disaster he had spoken of.",
+  "exercises": [
+    {
+      "id": "pp-19-06-e1",
+      "type": "multiple_choice",
+      "prompt": "What did God see that made him turn from judgment?",
+      "options": [
+        "They left the city",
+        "They built altars",
+        "They paid tribute",
+        "They turned from their evil way"
+      ],
+      "answer": 3,
+      "explain": "Real change showed in deeds."
+    },
+    {
+      "id": "pp-19-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Throne",
+          "right": "The king arose from it"
+        },
+        {
+          "left": "Ashes",
+          "right": "He sat in them"
+        },
+        {
+          "left": "Violence",
+          "right": "What was to be turned from"
+        },
+        {
+          "left": "Fierce anger",
+          "right": "What God turned away"
+        }
+      ],
+      "explain": "Mercy answers repentance."
+    },
+    {
+      "id": "pp-19-06-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Word reaches the king",
+        "He puts on sackcloth",
+        "He proclaims a decree to the city",
+        "God does not destroy Nineveh"
+      ],
+      "explain": "The warning led to life."
+    },
+    {
+      "id": "pp-19-06-e4",
+      "type": "fill_gap",
+      "text": "God saw their works, that they turned from their evil ___.",
+      "options": [
+        "season",
+        "way",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "Repentance is a turning."
+    },
+    {
+      "id": "pp-19-06-e5",
+      "type": "true_false",
+      "statement": "The king ordered the people to feast and left God out of it.",
+      "answer": false,
+      "explain": "The king ordered even the animals to be covered with sackcloth. The whole city sought mercy."
+    }
+  ],
+  "reflection": "What change of heart do you need to show in deeds?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

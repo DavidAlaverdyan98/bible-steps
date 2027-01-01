@@ -43,12 +43,13 @@ describe('the hero wears the signed-in user’s lamp (D92)', () => {
     useFakeSupport.setState({ state: 'none', badgeVisible: false });
   });
 
-  it('D92: with the flag off, every hero is the original lamp', async () => {
+  it('D92: with support turned off (development switch), every hero is the original lamp', async () => {
     expect(useLampChoice.getState().byUser).toEqual({ 'user-1': 'apricot' });
-    expect(await lampWith('active', null)).toBe('original');
+    expect(await lampWith('active', false)).toBe('original');
   });
 
-  it('D92: flag on, a supporter’s chosen lamp is worn everywhere', async () => {
+  it('D92: support on, a supporter’s chosen lamp is worn everywhere', async () => {
+    expect(await lampWith('active', null)).toBe('apricot');
     expect(await lampWith('active', true)).toBe('apricot');
   });
 

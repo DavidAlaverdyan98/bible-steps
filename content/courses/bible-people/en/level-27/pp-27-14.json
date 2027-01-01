@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Where is wisdom",
+  "passageLabel": "The Book of Job, the twenty-eighth chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 28,
+    "verses": "12-28"
+  },
+  "estMinutes": 4,
+  "summary": "Job asked where wisdom can be found, for it cannot be bought with gold or precious stones. God understands its way, and to fear the Lord is wisdom, and to depart from evil is understanding.",
+  "exercises": [
+    {
+      "id": "pp-27-14-e1",
+      "type": "fill_gap",
+      "text": "Behold, the fear of the Lord, that is wisdom; and to depart from evil is ___.",
+      "options": [
+        "silence",
+        "courage",
+        "understanding"
+      ],
+      "answer": 2,
+      "explain": "Wisdom is how you live."
+    },
+    {
+      "id": "pp-27-14-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job asks where wisdom is",
+        "He says no price can buy it",
+        "He says God knows the way",
+        "He says the fear of the Lord is wisdom"
+      ],
+      "explain": "The search ends in reverence."
+    },
+    {
+      "id": "pp-27-14-e3",
+      "type": "true_false",
+      "statement": "Job said wisdom cannot be bought with gold.",
+      "answer": true,
+      "explain": "Its price is above rubies."
+    },
+    {
+      "id": "pp-27-14-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Depth",
+          "right": "It is not in me"
+        },
+        {
+          "left": "Sea",
+          "right": "It is not with me"
+        },
+        {
+          "left": "Gold",
+          "right": "Cannot get it"
+        },
+        {
+          "left": "God",
+          "right": "Understands its way"
+        }
+      ],
+      "explain": "Real wisdom comes from God."
+    },
+    {
+      "id": "pp-27-14-e5",
+      "type": "multiple_choice",
+      "prompt": "According to the chapter, what is wisdom?",
+      "options": [
+        "Great riches",
+        "Many years",
+        "Long speeches",
+        "The fear of the Lord"
+      ],
+      "answer": 3,
+      "explain": "This closes the search."
+    }
+  ],
+  "reflection": "Where are you looking for wisdom these days?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

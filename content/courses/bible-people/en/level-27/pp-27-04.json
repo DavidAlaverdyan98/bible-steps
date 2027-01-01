@@ -6,86 +6,86 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "God speaks from the storm",
-  "passageLabel": "God answers Job in the book of Job",
+  "title": "Sickness",
+  "passageLabel": "The Book of Job, the second chapter",
   "passageRef": {
     "book": "JOB",
-    "chapter": 38,
-    "verses": "1-18"
+    "chapter": 2,
+    "verses": "1-10"
   },
   "estMinutes": 4,
-  "summary": "For a long time Job has asked why, and now God speaks to him out of a storm. He does not explain Job's suffering but asks him questions about the sea, the dawn and the gates of death. Job begins to see that he stands before someone infinitely greater.",
+  "summary": "Satan said a man would give all he has for his life, and Job was struck with painful boils. His wife urged him to give up, but Job said we receive good from God and should we not receive trouble too.",
   "exercises": [
     {
       "id": "pp-27-04-e1",
       "type": "multiple_choice",
-      "prompt": "What did God say to the proud waves of the sea?",
+      "prompt": "What did Job answer his wife?",
       "options": [
-        "Be silent for ever",
-        "Cover the whole land",
-        "Rise to the clouds",
-        "Up to here and no further"
+        "I will ask the king",
+        "Let us leave this place",
+        "There is no God at all",
+        "Shall we receive good and not evil"
       ],
       "answer": 3,
-      "explain": "He set doors and bars for the sea."
+      "explain": "He would not give up on God."
     },
     {
       "id": "pp-27-04-e2",
       "type": "match_pairs",
-      "prompt": "Match God's picture with what it describes.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The clouds",
-          "right": "The clothing of the sea"
+          "left": "Boils",
+          "right": "Covered him from head to foot"
         },
         {
-          "left": "The doors and bars",
-          "right": "The limits of the sea"
+          "left": "Potsherd",
+          "right": "Scraped himself with it"
         },
         {
-          "left": "The dawn",
-          "right": "Takes hold of the edges of the earth"
+          "left": "Ashes",
+          "right": "He sat among them"
         },
         {
-          "left": "The measuring line",
-          "right": "The plan of the earth"
+          "left": "Wife",
+          "right": "Urged him to curse God"
         }
       ],
-      "explain": "God speaks like a builder who knows and loves his work."
+      "explain": "Pain did not end his trust."
     },
     {
       "id": "pp-27-04-e3",
       "type": "true_false",
-      "statement": "God's first words to Job came from a burning bush.",
-      "answer": false,
-      "explain": "They came out of the storm."
+      "statement": "Job did not sin with his lips when he was sick.",
+      "answer": true,
+      "explain": "He held to his integrity."
     },
     {
       "id": "pp-27-04-e4",
       "type": "fill_gap",
-      "text": "Have you ever in your life given orders to the ___? asked the Lord.",
+      "text": "What? shall we receive ___ at the hand of God, and shall we not receive evil?",
       "options": [
-        "lions",
-        "morning",
-        "king"
+        "gold",
+        "good",
+        "silence"
       ],
       "answer": 1,
-      "explain": "Each new day begins without our help."
+      "explain": "Job accepted both from God."
     },
     {
       "id": "pp-27-04-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God speaks out of the storm",
-        "He asks about the beginning of the earth",
-        "He asks about the sea",
-        "He asks about the light of morning"
+        "Satan asks for another test",
+        "Job is struck with boils",
+        "His wife speaks in despair",
+        "Job keeps his integrity"
       ],
-      "explain": "Job received no explanation, but he received God himself as his answer."
+      "explain": "Faithfulness held under heavy pain."
     }
   ],
-  "reflection": "How does it help you to look at the stars, the sea or a sunrise when you have questions?",
+  "reflection": "What helps you hold on to God in physical suffering?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

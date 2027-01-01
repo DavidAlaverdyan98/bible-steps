@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "A clean record",
+  "passageLabel": "The Book of Job, the thirty-first chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 31,
+    "verses": "16-23"
+  },
+  "estMinutes": 4,
+  "summary": "Job swore that he had not held back help from the poor or eaten his food alone without sharing it with the fatherless. He had clothed the needy, and he said the terror of God would keep him from harming them.",
+  "exercises": [
+    {
+      "id": "pp-27-16-e1",
+      "type": "fill_gap",
+      "text": "If I have seen any perish for want of ___, or any poor without covering.",
+      "options": [
+        "music",
+        "water",
+        "clothing"
+      ],
+      "answer": 2,
+      "explain": "He noticed people's needs."
+    },
+    {
+      "id": "pp-27-16-e2",
+      "type": "true_false",
+      "statement": "Job had shared his food and clothing with those in need.",
+      "answer": true,
+      "explain": "He was generous by conviction."
+    },
+    {
+      "id": "pp-27-16-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job speaks of the poor",
+        "He speaks of the widow",
+        "He speaks of the fatherless",
+        "He says he feared God's destruction"
+      ],
+      "explain": "Integrity includes generosity."
+    },
+    {
+      "id": "pp-27-16-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Poor",
+          "right": "Not held back from desire"
+        },
+        {
+          "left": "Widow",
+          "right": "Eyes not made to fail"
+        },
+        {
+          "left": "Morsel",
+          "right": "Shared with the fatherless"
+        },
+        {
+          "left": "Fleece",
+          "right": "Warmed the needy"
+        }
+      ],
+      "explain": "Compassion must be practical."
+    },
+    {
+      "id": "pp-27-16-e5",
+      "type": "multiple_choice",
+      "prompt": "What does Job say about eating alone?",
+      "options": [
+        "He had not done so while the fatherless went hungry",
+        "He had no food",
+        "He always ate alone",
+        "He ate only at night"
+      ],
+      "answer": 0,
+      "explain": "The orphan ate with him."
+    }
+  ],
+  "reflection": "What do you have that you could share?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

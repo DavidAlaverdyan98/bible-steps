@@ -1,13 +1,13 @@
 import type { LocalDate } from '@/domain/time.ts';
-import type { Lang } from '@/domain/types.ts';
+import { LANGUAGE_INFO, type Lang } from '@/domain/languages.ts';
 
-/** D68: the Intl locale for each app language. */
+/** D68, D99: the Intl locale for each app language. */
 export function localeFor(lang: Lang): string {
-  return lang === 'hy' ? 'hy-AM' : 'en';
+  return LANGUAGE_INFO[lang].locale;
 }
 
-/** D68: 12-hour clock in English, 24-hour in Armenian. */
-const HOUR12: Record<Lang, boolean> = { en: true, hy: false };
+/** D68: 12-hour clock in English, 24-hour in Armenian and Russian. */
+const hour12 = (lang: Lang) => LANGUAGE_INFO[lang].hour12;
 
 /** A calendar date written out for people, e.g. "January 11, 2027" (S16). */
 export function formatLongDate(date: LocalDate, lang: Lang): string {
@@ -54,11 +54,11 @@ export function formatTime(time: string, lang: Lang): string {
   return new Intl.DateTimeFormat(localeFor(lang), {
     hour: 'numeric',
     minute: '2-digit',
-    hour12: HOUR12[lang],
+    hour12: hour12(lang),
     timeZone: 'UTC',
   })
     .format(at)
-    .replace(/^(\d):/, lang === 'hy' ? '0$1:' : '$1:');
+    .replace(/^(\d):/, hour12(lang) ? '$1:' : '0$1:');
 }
 
 /** A moment (ISO string) with its date and time, in the phone's time zone unless one is given. */
@@ -66,7 +66,7 @@ export function formatDateTime(iso: string, lang: Lang, timeZone?: string): stri
   return new Intl.DateTimeFormat(localeFor(lang), {
     dateStyle: 'medium',
     timeStyle: 'short',
-    hour12: HOUR12[lang],
+    hour12: hour12(lang),
     ...(timeZone ? { timeZone } : {}),
   }).format(new Date(iso));
 }

@@ -5,6 +5,7 @@ import { persist } from 'zustand/middleware';
 import { AVATAR_IDS, type AvatarId } from '@/domain/avatars.ts';
 import { GOAL_OPTIONS, TERMS_VERSION, type GoalMinutes } from '@/domain/config.ts';
 import type { ConsentNeed } from '@/domain/consent.ts';
+import { LANGUAGES } from '@/domain/languages.ts';
 import type { Lang } from '@/domain/types.ts';
 import type { KeyValue } from '@/data/keyValue';
 import { deviceKeyValue, jsonStorage } from '@/data/storage';
@@ -49,6 +50,8 @@ export type AccountData = {
   pushTokenSavedAt: string | null;
   /** D79: a token a sign-out couldn't forget (offline); the next account on this phone forgets it. */
   pushToForget: string | null;
+  /** D104: an existing account: Home explains about old saved lessons before they are sent. */
+  savedLessonsNote: boolean;
 };
 
 export type Account = AccountData & {
@@ -67,6 +70,8 @@ export type Account = AccountData & {
   pushTokenSaved: (token: string | null, at?: string) => void;
   /** Kept through sign-out: set after `resetAll`, cleared once forgotten. */
   rememberPushToForget: (token: string | null) => void;
+  /** D104: the note before saved lessons go to an existing account (on), or its OK (off). */
+  setSavedLessonsNote: (on: boolean) => void;
   /** Signed out: forgets the account (D59). */
   resetAll: () => void;
 };
@@ -87,6 +92,7 @@ export const SIGNED_OUT: AccountData = {
   pushToken: null,
   pushTokenSavedAt: null,
   pushToForget: null,
+  savedLessonsNote: false,
 };
 
 const AccountDataSchema = z.object({
@@ -105,7 +111,7 @@ const AccountDataSchema = z.object({
         .number()
         .refine((n): n is GoalMinutes => (GOAL_OPTIONS as readonly number[]).includes(n))
         .optional(),
-      uiLanguage: z.enum(['hy', 'en']).optional(),
+      uiLanguage: z.enum(LANGUAGES).optional(),
     })
     .nullable(),
   // Missing in accounts saved before Step 3.
@@ -117,6 +123,8 @@ const AccountDataSchema = z.object({
   pushToken: z.string().nullable().default(null),
   pushTokenSavedAt: z.string().nullable().default(null),
   pushToForget: z.string().nullable().default(null),
+  // Missing in accounts saved before D104.
+  savedLessonsNote: z.boolean().default(false),
 });
 
 /** D31: upgrades a v1 account snapshot (before Step 4 usernames/avatars) without losing data. */
@@ -218,6 +226,7 @@ export function createAccountStore(kv: KeyValue) {
               : { pushToken: token, pushTokenSavedAt: token ? (at ?? null) : null },
           ),
         rememberPushToForget: (token) => set({ pushToForget: token }),
+        setSavedLessonsNote: (savedLessonsNote) => set({ savedLessonsNote }),
         resetAll: () => set({ ...SIGNED_OUT, checked: false, acceptedVersion: null }),
       }),
       {
@@ -241,6 +250,7 @@ export function createAccountStore(kv: KeyValue) {
           pushToken,
           pushTokenSavedAt,
           pushToForget,
+          savedLessonsNote,
         }) => ({
           acceptedVersion: acceptedVersion ?? null,
           userId,
@@ -256,6 +266,7 @@ export function createAccountStore(kv: KeyValue) {
           pushToken,
           pushTokenSavedAt,
           pushToForget,
+          savedLessonsNote,
         }),
         merge: mergeAccount,
       },

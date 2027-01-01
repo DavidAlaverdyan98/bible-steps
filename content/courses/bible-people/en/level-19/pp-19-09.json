@@ -1,0 +1,93 @@
+{
+  "id": "pp-19-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 19,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "The sign of Jonah",
+  "passageLabel": "The Gospel of Matthew, the twelfth chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 12,
+    "verses": "38-41"
+  },
+  "estMinutes": 4,
+  "summary": "When some asked Jesus for a sign, he pointed to Jonah, who was three days in the great fish. He said the Son of man would be three days in the heart of the earth.",
+  "exercises": [
+    {
+      "id": "pp-19-09-e1",
+      "type": "multiple_choice",
+      "prompt": "Who will rise in judgment with this generation?",
+      "options": [
+        "The men of Nineveh",
+        "The sailors",
+        "The priests",
+        "The kings of Tarshish"
+      ],
+      "answer": 0,
+      "explain": "They repented at Jonah's preaching."
+    },
+    {
+      "id": "pp-19-09-e2",
+      "type": "true_false",
+      "statement": "Jesus compared his time in the earth to Jonah's three days.",
+      "answer": true,
+      "explain": "The sign pointed to his death and rising."
+    },
+    {
+      "id": "pp-19-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Scribes and Pharisees",
+          "right": "Asked for a sign"
+        },
+        {
+          "left": "Jonas",
+          "right": "The Greek form of Jonah"
+        },
+        {
+          "left": "Three days and nights",
+          "right": "Time of the sign"
+        },
+        {
+          "left": "Greater than Jonas",
+          "right": "Jesus is here"
+        }
+      ],
+      "explain": "Nineveh's repentance shames unbelief."
+    },
+    {
+      "id": "pp-19-09-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Some ask for a sign",
+        "Jesus speaks of Jonas in the fish",
+        "He speaks of the Son of man",
+        "He says a greater than Jonas is here"
+      ],
+      "explain": "The response matters more than the marvel."
+    },
+    {
+      "id": "pp-19-09-e5",
+      "type": "fill_gap",
+      "text": "As Jonas was three days and three nights in the whale's belly, so shall the Son of ___ be.",
+      "options": [
+        "David",
+        "king",
+        "man"
+      ],
+      "answer": 2,
+      "explain": "The great sign is Jesus himself."
+    }
+  ],
+  "reflection": "What has Jesus already shown you that calls for a response?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

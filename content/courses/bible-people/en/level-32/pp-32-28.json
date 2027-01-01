@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-28",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 28,
+  "version": 1,
+  "status": "draft",
+  "title": "A throne in heaven",
+  "passageLabel": "The Book of Revelation, the fourth chapter",
+  "passageRef": {
+    "book": "REV",
+    "chapter": 4,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "John saw a door opened in heaven and a throne set there with a rainbow around it. Elders and living creatures cried holy, holy, holy, and cast their crowns before the throne.",
+  "exercises": [
+    {
+      "id": "pp-32-28-e1",
+      "type": "true_false",
+      "statement": "John saw the worship around God's throne.",
+      "answer": true,
+      "explain": "The vision lifts eyes beyond troubles."
+    },
+    {
+      "id": "pp-32-28-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A door opens in heaven",
+        "John sees the throne",
+        "The living creatures cry holy",
+        "The elders cast their crowns"
+      ],
+      "explain": "Heaven's worship centres on God."
+    },
+    {
+      "id": "pp-32-28-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Door",
+          "right": "Opened in heaven"
+        },
+        {
+          "left": "Rainbow",
+          "right": "Round about the throne"
+        },
+        {
+          "left": "Elders",
+          "right": "Twenty four on seats"
+        },
+        {
+          "left": "Created",
+          "right": "God made all things for his pleasure"
+        }
+      ],
+      "explain": "Worship answers who God is."
+    },
+    {
+      "id": "pp-32-28-e4",
+      "type": "multiple_choice",
+      "prompt": "What did the four and twenty elders do before the throne?",
+      "options": [
+        "Sold their robes",
+        "Sat in silence only",
+        "Cast their crowns and worshipped",
+        "Built an altar of stone"
+      ],
+      "answer": 2,
+      "explain": "They gave all glory back to God."
+    },
+    {
+      "id": "pp-32-28-e5",
+      "type": "fill_gap",
+      "text": "Holy, holy, holy, Lord God Almighty, which was, and is, and is to ___.",
+      "options": [
+        "come",
+        "leave",
+        "end"
+      ],
+      "answer": 0,
+      "explain": "God is eternal."
+    }
+  ],
+  "reflection": "What would it mean to lay your crown before God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

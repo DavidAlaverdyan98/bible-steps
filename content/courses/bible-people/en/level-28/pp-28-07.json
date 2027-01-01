@@ -6,86 +6,86 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "A doubt sent from prison",
-  "passageLabel": "John's question to Jesus in the Gospel of Matthew",
+  "title": "Camel hair and honey",
+  "passageLabel": "The Gospel of Matthew, the third chapter",
   "passageRef": {
     "book": "MAT",
-    "chapter": 11,
-    "verses": "2-6"
+    "chapter": 3,
+    "verses": "1-6"
   },
   "estMinutes": 4,
-  "summary": "John is in prison and hears what Jesus is doing. It is not what he expected, and he sends his disciples with a question: are you the one, or should we wait for another? Jesus does not scold him but sends him an answer that John will understand.",
+  "summary": "John came preaching in the wilderness of Judaea, saying repent, for the kingdom of heaven is at hand. He wore camel's hair and a leather girdle, ate locusts and wild honey, and many came to be baptised.",
   "exercises": [
     {
       "id": "pp-28-07-e1",
       "type": "multiple_choice",
-      "prompt": "What were John's disciples to report to him?",
+      "prompt": "What did John eat?",
       "options": [
-        "The number of soldiers",
-        "The names of the twelve",
-        "What they had heard and seen",
-        "The way out of prison"
+        "Bread and meat",
+        "Fish and cheese",
+        "Locusts and wild honey",
+        "Figs and olives"
       ],
       "answer": 2,
-      "explain": "Jesus answered with deeds that Isaiah had promised."
+      "explain": "He lived simply."
     },
     {
       "id": "pp-28-07-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "John hears about the works of Jesus",
-        "He sends his disciples",
-        "Jesus lists what is happening",
-        "The disciples bring the answer back"
+        "John comes preaching in the wilderness",
+        "He calls for repentance",
+        "People go out to him",
+        "They are baptised, confessing sins"
       ],
-      "explain": "Even the greatest witness had a dark hour, and he took his question to Jesus."
+      "explain": "The message drew the crowds."
     },
     {
       "id": "pp-28-07-e3",
       "type": "match_pairs",
-      "prompt": "Match those who were helped with what happened.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The blind",
-          "right": "See again"
+          "left": "Raiment",
+          "right": "Camel's hair"
         },
         {
-          "left": "The lame",
-          "right": "Walk"
+          "left": "Girdle",
+          "right": "Leathern"
         },
         {
-          "left": "The deaf",
-          "right": "Hear"
+          "left": "Jordan",
+          "right": "Where people were baptised"
         },
         {
-          "left": "The poor",
-          "right": "Receive good news"
+          "left": "Sins",
+          "right": "Confessed by those who came"
         }
       ],
-      "explain": "John's prison door did not open, but he received an answer."
+      "explain": "His life matched his message."
     },
     {
       "id": "pp-28-07-e4",
       "type": "fill_gap",
-      "text": "Blessed is anyone who does not ___ because of me.",
+      "text": "Repent ye: for the kingdom of ___ is at hand.",
       "options": [
-        "travel",
-        "stumble",
-        "laugh"
+        "Judaea",
+        "heaven",
+        "Herod"
       ],
       "answer": 1,
-      "explain": "Jesus knew how hard it is to wait in the dark."
+      "explain": "This was his central message."
     },
     {
       "id": "pp-28-07-e5",
       "type": "true_false",
-      "statement": "Jesus was angry that John could doubt.",
-      "answer": false,
-      "explain": "He answered with kindness and spoke highly of John afterwards."
+      "statement": "John preached repentance in the wilderness.",
+      "answer": true,
+      "explain": "He was plain in dress and food."
     }
   ],
-  "reflection": "What doubt or question could you bring honestly to Jesus?",
+  "reflection": "What do you need to turn away from to be ready for God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

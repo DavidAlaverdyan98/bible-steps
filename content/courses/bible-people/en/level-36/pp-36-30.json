@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-30",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 30,
+  "version": 1,
+  "status": "draft",
+  "title": "Eutychus",
+  "passageLabel": "The Acts of the Apostles, the twentieth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 20,
+    "verses": "7-12"
+  },
+  "estMinutes": 4,
+  "summary": "At Troas Paul preached until midnight, and a young man named Eutychus fell asleep in a window and fell from the third loft. Paul embraced him, said his life was in him, and comforted them.",
+  "exercises": [
+    {
+      "id": "pp-36-30-e1",
+      "type": "multiple_choice",
+      "prompt": "Where was the young man sitting?",
+      "options": [
+        "In a window",
+        "On the roof",
+        "Near the altar",
+        "By the door"
+      ],
+      "answer": 0,
+      "explain": "He sank down with sleep."
+    },
+    {
+      "id": "pp-36-30-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Disciples gather to break bread",
+        "Paul preaches long",
+        "Eutychus falls",
+        "Paul restores him and they eat"
+      ],
+      "explain": "The gathering ended in comfort."
+    },
+    {
+      "id": "pp-36-30-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "First day of the week",
+          "right": "They met to break bread"
+        },
+        {
+          "left": "Midnight",
+          "right": "Paul still spoke"
+        },
+        {
+          "left": "Third loft",
+          "right": "Where he fell from"
+        },
+        {
+          "left": "Break of day",
+          "right": "Paul departed"
+        }
+      ],
+      "explain": "God was kind in a frightening moment."
+    },
+    {
+      "id": "pp-36-30-e4",
+      "type": "fill_gap",
+      "text": "Trouble not yourselves; for his ___ is in him.",
+      "options": [
+        "sleep",
+        "fear",
+        "life"
+      ],
+      "answer": 2,
+      "explain": "Paul's calm brought comfort."
+    },
+    {
+      "id": "pp-36-30-e5",
+      "type": "true_false",
+      "statement": "Eutychus fell because he fell asleep.",
+      "answer": true,
+      "explain": "Paul had preached a long time."
+    }
+  ],
+  "reflection": "How can you comfort someone after a sudden shock?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

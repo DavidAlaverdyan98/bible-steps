@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-59",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 59,
+  "version": 1,
+  "status": "draft",
+  "title": "Rejoice, pray, give thanks",
+  "passageLabel": "Paul's first letter to the Thessalonians, the fifth chapter",
+  "passageRef": {
+    "book": "1TH",
+    "chapter": 5,
+    "verses": "12-24"
+  },
+  "estMinutes": 4,
+  "summary": "Paul asked believers to honour those who labour among them, to live at peace and to help the weak. They should rejoice evermore, pray without ceasing and give thanks in everything.",
+  "exercises": [
+    {
+      "id": "pp-36-59-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Paul ask believers to do with all things?",
+      "options": [
+        "Prove them and hold fast the good",
+        "Accept them without question",
+        "Keep them secret",
+        "Reject them all"
+      ],
+      "answer": 0,
+      "explain": "Testing protects what is good."
+    },
+    {
+      "id": "pp-36-59-e2",
+      "type": "true_false",
+      "statement": "Paul told the believers to pray without ceasing.",
+      "answer": true,
+      "explain": "Prayer was to be part of the whole of life."
+    },
+    {
+      "id": "pp-36-59-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Unruly",
+          "right": "Warn them"
+        },
+        {
+          "left": "Feebleminded",
+          "right": "Comfort them"
+        },
+        {
+          "left": "Weak",
+          "right": "Support them"
+        },
+        {
+          "left": "All men",
+          "right": "Be patient toward them"
+        }
+      ],
+      "explain": "Different people need different care."
+    },
+    {
+      "id": "pp-36-59-e4",
+      "type": "fill_gap",
+      "text": "Rejoice evermore. Pray without ___.",
+      "options": [
+        "ceasing",
+        "singing",
+        "fasting"
+      ],
+      "answer": 0,
+      "explain": "Prayer can continue through the day."
+    },
+    {
+      "id": "pp-36-59-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Be at peace among yourselves",
+        "Warn, comfort and support",
+        "Rejoice and pray without ceasing",
+        "May God sanctify you wholly"
+      ],
+      "explain": "The letter ends in a blessing."
+    }
+  ],
+  "reflection": "Which of the short commands here will you practise this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

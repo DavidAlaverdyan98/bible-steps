@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-64",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 64,
+  "version": 1,
+  "status": "draft",
+  "title": "The song of Moses",
+  "passageLabel": "The Book of Deuteronomy, the thirty-second chapter",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 32,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Moses gave Israel a song that calls heaven and earth to listen. God is the Rock whose work is perfect, though his people often forgot him, and he guarded them as the apple of his eye.",
+  "exercises": [
+    {
+      "id": "pp-7-64-e1",
+      "type": "multiple_choice",
+      "prompt": "To what does Moses compare his teaching?",
+      "options": [
+        "Gold and silver",
+        "Rain and dew",
+        "Fire and smoke",
+        "Sword and shield"
+      ],
+      "answer": 1,
+      "explain": "Gentle water helps plants to grow."
+    },
+    {
+      "id": "pp-7-64-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses calls heaven to hear",
+        "He praises the Rock",
+        "He tells how God found his people in the desert",
+        "He compares God to an eagle"
+      ],
+      "explain": "A song stays in the heart longer than a speech."
+    },
+    {
+      "id": "pp-7-64-e3",
+      "type": "fill_gap",
+      "text": "He kept him as the ___ of his eye.",
+      "options": [
+        "shadow",
+        "colour",
+        "apple"
+      ],
+      "answer": 2,
+      "explain": "This picture speaks of close and careful protection."
+    },
+    {
+      "id": "pp-7-64-e4",
+      "type": "true_false",
+      "statement": "The song compares God to sand that shifts with the wind.",
+      "answer": false,
+      "explain": "The song calls God the Rock whose work is perfect. Moses wanted the people to sing the truth about God."
+    },
+    {
+      "id": "pp-7-64-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Rock",
+          "right": "God, whose ways are just"
+        },
+        {
+          "left": "Rain",
+          "right": "What the teaching is like"
+        },
+        {
+          "left": "Eagle",
+          "right": "Stirs up her nest and bears her young"
+        },
+        {
+          "left": "Jacob",
+          "right": "The lot of the Lord's inheritance"
+        }
+      ],
+      "explain": "The song teaches memory through poetry."
+    }
+  ],
+  "reflection": "Which picture of God's care speaks most to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

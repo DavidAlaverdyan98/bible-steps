@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-30",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 30,
+  "version": 1,
+  "status": "draft",
+  "title": "New heavens",
+  "passageLabel": "The Book of Isaiah, the sixty-fifth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 65,
+    "verses": "17-25"
+  },
+  "estMinutes": 4,
+  "summary": "God promises to create new heavens and a new earth where weeping is heard no more. People will build houses and enjoy them, and the wolf and the lamb will feed together.",
+  "exercises": [
+    {
+      "id": "pp-20-30-e1",
+      "type": "multiple_choice",
+      "prompt": "What will God's people do with the houses they build?",
+      "options": [
+        "Live in them",
+        "Leave them empty",
+        "Give them to strangers",
+        "Burn them"
+      ],
+      "answer": 0,
+      "explain": "Their labour will not be wasted."
+    },
+    {
+      "id": "pp-20-30-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Weeping",
+          "right": "No more heard"
+        },
+        {
+          "left": "Vineyards",
+          "right": "They shall eat the fruit"
+        },
+        {
+          "left": "Before they call",
+          "right": "God will answer"
+        },
+        {
+          "left": "Wolf and lamb",
+          "right": "Feed together"
+        }
+      ],
+      "explain": "God's final peace is complete."
+    },
+    {
+      "id": "pp-20-30-e3",
+      "type": "fill_gap",
+      "text": "For, behold, I create new heavens and a new ___.",
+      "options": [
+        "temple",
+        "city",
+        "earth"
+      ],
+      "answer": 2,
+      "explain": "The old troubles will not be remembered."
+    },
+    {
+      "id": "pp-20-30-e4",
+      "type": "true_false",
+      "statement": "God says weeping will be heard more than ever in the new Jerusalem.",
+      "answer": false,
+      "explain": "God says there will be no more voice of weeping in the new Jerusalem. Sorrow will end."
+    },
+    {
+      "id": "pp-20-30-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God creates new heavens and earth",
+        "Weeping is no more heard",
+        "People build and plant",
+        "The wolf and lamb feed together"
+      ],
+      "explain": "The vision ends in harmony."
+    }
+  ],
+  "reflection": "How does hope for a new earth affect your life now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

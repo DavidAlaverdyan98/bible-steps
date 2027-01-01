@@ -144,6 +144,47 @@ describe('support screen (D92)', () => {
     expect(props.onReload).toHaveBeenCalled();
   });
 
+  it('D92, D106: the store can’t load the prices: a friendly message with Try again, no amounts', async () => {
+    const props = await open({ offers: { state: 'unavailable' } });
+    expect(
+      screen.getByText('The store couldn’t load the support options right now. Please try again.'),
+    ).toBeTruthy();
+    expect(screen.queryByRole('radio', { name: '$3' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Support with/ })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(props.onReload).toHaveBeenCalled();
+  });
+
+  it('D106: an answer with no amounts at all is a store problem too: Try again', async () => {
+    const props = await open({ offers: { state: 'ready', monthly: [], once: [] } });
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(props.onReload).toHaveBeenCalled();
+  });
+
+  it('D106: with the test payment source, the screen says no money is taken', async () => {
+    await open({ testPayments: true });
+    expect(screen.getByLabelText('Test payment, no money is taken')).toBeOnTheScreen();
+  });
+
+  it('D92: a store that sells only gifts says monthly isn’t available, never an empty price', async () => {
+    const { once } = fakeOffers('usd');
+    await open({ offers: { state: 'ready', monthly: [], once } });
+    expect(screen.getByText('Support isn’t available on this phone right now.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Support with/ })).toBeNull();
+    // What this store sells here: trying again wouldn't change it.
+    expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+    await fireEvent.press(radio('Once'));
+    expect(screen.getByRole('button', { name: 'Give $30 once' })).toBeTruthy();
+  });
+
+  it('D92: when the usual amount isn’t sold, the first one the store sells is chosen', async () => {
+    const monthly = fakeOffers('usd').monthly.filter((o) => o.amount !== 3);
+    const props = await open({ offers: { state: 'ready', monthly, once: [] } });
+    expect(checked('$1')).toBe(true);
+    await fireEvent.press(screen.getByRole('button', { name: 'Support with $1 a month' }));
+    expect(props.onBuy).toHaveBeenCalledWith(expect.objectContaining({ amount: 1 }));
+  });
+
   it('D92: terms, privacy policy and Restore purchases are there', async () => {
     const props = await open();
     await fireEvent.press(screen.getByRole('link', { name: 'Terms of use' }));

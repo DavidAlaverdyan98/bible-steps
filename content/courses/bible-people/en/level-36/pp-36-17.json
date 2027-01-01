@@ -6,40 +6,40 @@
   "position": 17,
   "version": 1,
   "status": "draft",
-  "title": "The thorn that stayed",
-  "passageLabel": "Paul's weakness in the Second Letter to the Corinthians",
+  "title": "Come over and help",
+  "passageLabel": "The Acts of the Apostles, the sixteenth chapter",
   "passageRef": {
-    "book": "2CO",
-    "chapter": 12,
-    "verses": "7-10"
+    "book": "ACT",
+    "chapter": 16,
+    "verses": "6-10"
   },
   "estMinutes": 4,
-  "summary": "Paul lives with something painful that he calls a thorn in the flesh. He has begged the Lord to take it away, but it stays. Instead he receives a sentence that carries him through his whole life.",
+  "summary": "The Spirit did not let Paul preach in Asia or go into Bithynia. In Troas a man of Macedonia appeared in a vision, saying, come over and help us, and they gathered that the Lord had called them.",
   "exercises": [
     {
       "id": "pp-36-17-e1",
       "type": "multiple_choice",
-      "prompt": "How often did Paul ask the Lord to remove the thorn?",
+      "prompt": "What did the man in the vision say?",
       "options": [
-        "Every hour",
-        "Never",
-        "Once",
-        "Three times"
+        "Wait in Asia",
+        "Sail to Rome at once",
+        "Return to Jerusalem",
+        "Come over into Macedonia, and help us"
       ],
       "answer": 3,
-      "explain": "He did not pray only once, and he was heard in a different way."
+      "explain": "Paul went immediately."
     },
     {
       "id": "pp-36-17-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Paul suffers under the thorn",
-        "He asks the Lord to take it away",
-        "He receives an answer",
-        "He learns to accept his weakness"
+        "The Spirit forbids Asia",
+        "They come to Troas",
+        "Paul sees a vision",
+        "They set out for Macedonia"
       ],
-      "explain": "Not every prayer is answered as we wish, but none is unheard."
+      "explain": "Obedience followed quickly."
     },
     {
       "id": "pp-36-17-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The thorn",
-          "right": "Keeps Paul from becoming proud"
+          "left": "Asia",
+          "right": "Forbidden to preach there then"
         },
         {
-          "left": "The prayer",
-          "right": "Asks for it to be taken away"
+          "left": "Troas",
+          "right": "Where the vision came"
         },
         {
-          "left": "The answer",
-          "right": "Promises strength in weakness"
+          "left": "Macedonia",
+          "right": "Where the man was from"
         },
         {
-          "left": "Paul's joy",
-          "right": "Christ's power rests on him"
+          "left": "Immediately",
+          "right": "How they set out"
         }
       ],
-      "explain": "When I am weak, then I am strong, says Paul."
+      "explain": "Guidance may come through a no before a yes."
     },
     {
       "id": "pp-36-17-e4",
       "type": "true_false",
-      "statement": "Paul tells us exactly what illness the thorn was.",
-      "answer": false,
-      "explain": "He leaves it open, and so many people can find themselves in his words."
+      "statement": "Closed doors led Paul toward Macedonia.",
+      "answer": true,
+      "explain": "God guided him by a vision."
     },
     {
       "id": "pp-36-17-e5",
       "type": "fill_gap",
-      "text": "My ___ is enough for you, said the Lord.",
+      "text": "Come over into Macedonia, and ___ us.",
       "options": [
-        "grace",
-        "patience",
-        "sword"
+        "help",
+        "judge",
+        "teach only"
       ],
       "answer": 0,
-      "explain": "The Lord did not take the burden, but he gave strength to carry it."
+      "explain": "The call was a plea for help."
     }
   ],
-  "reflection": "Which weakness of yours might become a place for God's strength?",
+  "reflection": "How have you learned God's direction through a closed door?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

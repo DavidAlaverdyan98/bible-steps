@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-34",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 34,
+  "version": 1,
+  "status": "draft",
+  "title": "Waiting for the sound",
+  "passageLabel": "The Second Book of Samuel, the fifth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 5,
+    "verses": "17-25"
+  },
+  "estMinutes": 4,
+  "summary": "The Philistines came to seek David, and he asked the Lord before each battle. The second time God told him to wait for the sound of going in the tops of the mulberry trees.",
+  "exercises": [
+    {
+      "id": "pp-15-34-e1",
+      "type": "true_false",
+      "statement": "David inquired of the Lord again before the second battle.",
+      "answer": true,
+      "explain": "He did not assume yesterday's answer was enough."
+    },
+    {
+      "id": "pp-15-34-e2",
+      "type": "multiple_choice",
+      "prompt": "What sign was David to wait for?",
+      "options": [
+        "A trumpet from Jerusalem",
+        "A messenger from Saul",
+        "A star at night",
+        "The sound of a going in the mulberry trees"
+      ],
+      "answer": 3,
+      "explain": "God told him when to move."
+    },
+    {
+      "id": "pp-15-34-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rephaim",
+          "right": "Valley where the Philistines spread"
+        },
+        {
+          "left": "Baal-perazim",
+          "right": "Name of the first victory place"
+        },
+        {
+          "left": "Mulberry trees",
+          "right": "Where God's sound was heard"
+        },
+        {
+          "left": "Images",
+          "right": "The Philistines left them behind"
+        }
+      ],
+      "explain": "God's guidance is fresh for each day."
+    },
+    {
+      "id": "pp-15-34-e4",
+      "type": "fill_gap",
+      "text": "The Lord hath broken forth upon mine enemies before me, as the breach of ___.",
+      "options": [
+        "waters",
+        "rocks",
+        "walls"
+      ],
+      "answer": 0,
+      "explain": "So the place was named Baal-perazim."
+    },
+    {
+      "id": "pp-15-34-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Philistines come up to seek David",
+        "He asks and God promises victory",
+        "They come again and David asks again",
+        "He waits for the sound and strikes"
+      ],
+      "explain": "Listening matters as much as fighting."
+    }
+  ],
+  "reflection": "Where are you relying on an old answer instead of asking again?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

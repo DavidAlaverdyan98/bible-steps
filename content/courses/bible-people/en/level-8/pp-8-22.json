@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "Caleb's mountain",
+  "passageLabel": "The Book of Joshua, the fourteenth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 14,
+    "verses": "6-15"
+  },
+  "estMinutes": 4,
+  "summary": "Caleb came to Joshua and recalled how they had spied out the land long ago. At a great age he was still strong and asked for the mountain, and Joshua blessed him and gave him Hebron.",
+  "exercises": [
+    {
+      "id": "pp-8-22-e1",
+      "type": "true_false",
+      "statement": "Caleb turned away from the Lord in his old age.",
+      "answer": false,
+      "explain": "Caleb had wholly followed the Lord his God. God kept him alive to see the promise."
+    },
+    {
+      "id": "pp-8-22-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Caleb is sent to spy out the land",
+        "He brings back a truthful word",
+        "He waits through the wilderness years",
+        "Joshua gives him Hebron"
+      ],
+      "explain": "Patient faith was rewarded."
+    },
+    {
+      "id": "pp-8-22-e3",
+      "type": "fill_gap",
+      "text": "Now therefore give me this ___, whereof the Lord spake in that day.",
+      "options": [
+        "mountain",
+        "garden",
+        "crown"
+      ],
+      "answer": 0,
+      "explain": "He claimed what God had promised."
+    },
+    {
+      "id": "pp-8-22-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Caleb ask Joshua for?",
+      "options": [
+        "A quiet house by the river",
+        "A palace in Jericho",
+        "A place of honour among the judges",
+        "This mountain"
+      ],
+      "answer": 3,
+      "explain": "He was ready to take on a hard task in old age."
+    },
+    {
+      "id": "pp-8-22-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Caleb",
+          "right": "Was forty years old when he was sent to spy"
+        },
+        {
+          "left": "Joshua",
+          "right": "Blessed him and gave him Hebron"
+        },
+        {
+          "left": "Kadesh-barnea",
+          "right": "Where they had been sent from"
+        },
+        {
+          "left": "Hebron",
+          "right": "The inheritance of Caleb"
+        }
+      ],
+      "explain": "Two faithful friends met again after many years."
+    }
+  ],
+  "reflection": "What are you still waiting for that God has promised?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "Samuel in a psalm",
+  "passageLabel": "Psalms, the ninety-ninth psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 99,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "The psalm praises the Lord who reigns and is holy. Moses and Aaron among his priests, and Samuel among those who called on his name, prayed and he answered them.",
+  "exercises": [
+    {
+      "id": "pp-12-22-e1",
+      "type": "multiple_choice",
+      "prompt": "What does the psalm say God did when they called upon him?",
+      "options": [
+        "He answered them",
+        "He did not hear them",
+        "He asked for silver first",
+        "He sent them away"
+      ],
+      "answer": 0,
+      "explain": "God is holy and he also listens."
+    },
+    {
+      "id": "pp-12-22-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses and Aaron",
+          "right": "Among his priests"
+        },
+        {
+          "left": "Samuel",
+          "right": "Among those who call on his name"
+        },
+        {
+          "left": "Cloudy pillar",
+          "right": "God spoke to them in it"
+        },
+        {
+          "left": "Footstool",
+          "right": "Where the people are called to worship"
+        }
+      ],
+      "explain": "The psalm joins worship with answered prayer."
+    },
+    {
+      "id": "pp-12-22-e3",
+      "type": "true_false",
+      "statement": "The psalm says that Samuel never called upon the Lord.",
+      "answer": false,
+      "explain": "The psalm names Samuel among those who called on the Lord. Samuel is remembered as a man of prayer."
+    },
+    {
+      "id": "pp-12-22-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The psalm says the Lord reigns",
+        "It calls the people to praise his name",
+        "It names Moses, Aaron and Samuel",
+        "It ends by saying the Lord our God is holy"
+      ],
+      "explain": "Samuel's life of prayer was remembered long after."
+    },
+    {
+      "id": "pp-12-22-e5",
+      "type": "fill_gap",
+      "text": "Exalt ye the Lord our God, and worship at his footstool; for he is ___.",
+      "options": [
+        "silent",
+        "holy",
+        "distant"
+      ],
+      "answer": 1,
+      "explain": "Worship answers to who God is."
+    }
+  ],
+  "reflection": "What would you like people to remember about your prayer life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

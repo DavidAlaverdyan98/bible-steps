@@ -6,22 +6,22 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "When the priests could not stand",
-  "passageLabel": "The temple is opened in the first book of Kings",
+  "title": "A listening heart",
+  "passageLabel": "The First Book of the Kings, the third chapter",
   "passageRef": {
     "book": "1KI",
-    "chapter": 8,
-    "verses": "1-21"
+    "chapter": 3,
+    "verses": "4-15"
   },
   "estMinutes": 4,
-  "summary": "After seven years of building, the temple is ready. Solomon gathers all Israel, and the priests carry the ark to its place in the innermost room. Then the glory of the Lord fills the house so strongly that the priests cannot go on with their work.",
+  "summary": "God appeared to Solomon at Gibeon and offered him anything. He asked for an understanding heart to judge the people, and God gave him wisdom, and riches and honour too.",
   "exercises": [
     {
       "id": "pp-16-04-e1",
       "type": "true_false",
-      "statement": "Solomon said that God had forgotten the promise made to David.",
-      "answer": false,
-      "explain": "He praised God, who had done with his hand what he had said with his mouth."
+      "statement": "Solomon asked God for an understanding heart.",
+      "answer": true,
+      "explain": "He wanted wisdom to serve the people."
     },
     {
       "id": "pp-16-04-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The priests",
-          "right": "Carry the ark"
+          "left": "Gibeon",
+          "right": "Where God appeared in a dream"
         },
         {
-          "left": "The people",
-          "right": "Stand before the king"
+          "left": "Little child",
+          "right": "How Solomon described himself"
         },
         {
-          "left": "The innermost room",
-          "right": "The most holy place"
+          "left": "Riches and honour",
+          "right": "Given although not asked"
         },
         {
-          "left": "Solomon",
-          "right": "Turns and blesses the people"
+          "left": "Jerusalem",
+          "right": "Where Solomon stood before the ark afterwards"
         }
       ],
-      "explain": "The whole nation shared the great day."
+      "explain": "God delights to give to the humble."
     },
     {
       "id": "pp-16-04-e3",
       "type": "fill_gap",
-      "text": "The Lord said that he would live in a thick ___.",
+      "text": "Give therefore thy servant an understanding heart to judge thy people, that I may discern between good and ___.",
       "options": [
-        "cloud",
-        "forest",
-        "wall"
+        "bad",
+        "gold",
+        "night"
       ],
       "answer": 0,
-      "explain": "God came very near and still stayed greater than people can see."
+      "explain": "Wisdom is knowing the difference."
     },
     {
       "id": "pp-16-04-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The elders come to Jerusalem",
-        "The ark is carried in",
-        "The glory of the Lord fills the house",
-        "Solomon blesses the people"
+        "Solomon goes to Gibeon",
+        "God says, ask what I shall give thee",
+        "He asks for an understanding heart",
+        "God gives wisdom and more"
       ],
-      "explain": "The best thing in the temple was not the gold but the presence of God."
+      "explain": "A right request pleased the Lord."
     },
     {
       "id": "pp-16-04-e5",
       "type": "multiple_choice",
-      "prompt": "What had God said about David's wish to build a temple?",
+      "prompt": "What did Solomon not ask for?",
       "options": [
-        "It was a foolish idea",
-        "It was good that this was in his heart",
-        "It belonged to Saul",
-        "It came too early in the day"
+        "Wisdom to judge",
+        "Long life or riches or the life of his enemies",
+        "To discern good and bad",
+        "A heart that understands"
       ],
       "answer": 1,
-      "explain": "Even a good wish that another person fulfils matters to God."
+      "explain": "God praised that he did not seek these."
     }
   ],
-  "reflection": "What makes a place holy for you?",
+  "reflection": "If God asked you what you want, what would you say?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

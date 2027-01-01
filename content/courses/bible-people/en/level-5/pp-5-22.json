@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "Do not fear to go down",
+  "passageLabel": "The Book of Genesis, the forty-sixth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 46,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "On his way to Egypt Israel stopped at Beersheba and offered sacrifices to the God of his father. God spoke to him by night, told him not to fear, and promised to go down with him and bring him up again.",
+  "exercises": [
+    {
+      "id": "pp-5-22-e1",
+      "type": "fill_gap",
+      "text": "God said, fear not to go down into ___.",
+      "options": [
+        "Moab",
+        "Haran",
+        "Egypt"
+      ],
+      "answer": 2,
+      "explain": "Jacob needed this word before leaving the land of promise."
+    },
+    {
+      "id": "pp-5-22-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Israel sets out with all that he has",
+        "He offers sacrifices at Beersheba",
+        "God calls him by name in the night",
+        "The family carries him down into Egypt"
+      ],
+      "explain": "Worship and listening came before the crossing."
+    },
+    {
+      "id": "pp-5-22-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Beersheba",
+          "right": "Where Jacob offered sacrifices"
+        },
+        {
+          "left": "Visions of the night",
+          "right": "How God spoke"
+        },
+        {
+          "left": "Joseph",
+          "right": "Would put his hand on Jacob's eyes"
+        },
+        {
+          "left": "Jacob's sons",
+          "right": "Carried him in the wagons"
+        }
+      ],
+      "explain": "God's word gave courage for a great change."
+    },
+    {
+      "id": "pp-5-22-e4",
+      "type": "true_false",
+      "statement": "God promised to go down into Egypt with Jacob.",
+      "answer": true,
+      "explain": "The presence of God was not tied to one land."
+    },
+    {
+      "id": "pp-5-22-e5",
+      "type": "multiple_choice",
+      "prompt": "What did God promise to make of Jacob in Egypt?",
+      "options": [
+        "A famous builder",
+        "A rich merchant",
+        "A great nation",
+        "A royal servant"
+      ],
+      "answer": 2,
+      "explain": "The move that looked like leaving the promise would serve it."
+    }
+  ],
+  "reflection": "Before a big change, how do you seek God's guidance?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

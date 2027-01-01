@@ -6,27 +6,27 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "A song that hurt the king",
-  "passageLabel": "Saul's jealousy in the first book of Samuel",
+  "title": "Saving Jabesh",
+  "passageLabel": "The First Book of Samuel, the eleventh chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 18,
-    "verses": "5-16"
+    "chapter": 11,
+    "verses": "1-15"
   },
   "estMinutes": 4,
-  "summary": "The women sing that Saul has struck down thousands and David tens of thousands. The king hears only that someone is greater than he is. From that day he keeps an eye on David, and fear grows where joy could have been.",
+  "summary": "Nahash the Ammonite besieged Jabesh and demanded a cruel price. The Spirit of God came on Saul, he rescued the city, and he refused to punish those who had despised him.",
   "exercises": [
     {
       "id": "pp-13-05-e1",
       "type": "fill_gap",
-      "text": "What more can he get but the ___? thought Saul.",
+      "text": "To day the Lord hath wrought ___ in Israel.",
       "options": [
-        "sword",
-        "kingdom",
-        "song"
+        "silence",
+        "salvation",
+        "sorrow"
       ],
       "answer": 1,
-      "explain": "One line of a song filled all his thoughts."
+      "explain": "Saul saw the victory as God's doing."
     },
     {
       "id": "pp-13-05-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The singing women",
-          "right": "Mean to honour both men"
+          "left": "Nahash",
+          "right": "The Ammonite who besieged Jabesh"
         },
         {
-          "left": "Saul",
-          "right": "Compares and grows bitter"
+          "left": "Oxen",
+          "right": "Cut in pieces and sent through Israel"
         },
         {
-          "left": "David",
-          "right": "Acts wisely"
+          "left": "Bezek",
+          "right": "Where the army was numbered"
         },
         {
-          "left": "Israel and Judah",
-          "right": "Love David"
+          "left": "Gilgal",
+          "right": "Where the kingdom was renewed"
         }
       ],
-      "explain": "Comparison turned a victory into a wound."
+      "explain": "This was one of Saul's finest days."
     },
     {
       "id": "pp-13-05-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The women sing in the streets",
-        "Saul becomes angry",
-        "Saul attacks David in the house",
-        "Saul sends David away"
+        "Jabesh is threatened",
+        "Saul hears the news and is stirred",
+        "He rescues the city",
+        "He forbids revenge on his critics"
       ],
-      "explain": "Jealousy hurt David for a time, but it destroyed Saul from within."
+      "explain": "Mercy after victory shows strength."
     },
     {
       "id": "pp-13-05-e4",
       "type": "true_false",
-      "statement": "Saul was afraid of David because the Lord was with him.",
-      "answer": true,
-      "explain": "Saul saw God's blessing on another and could not be glad about it."
+      "statement": "After the victory Saul ordered that all his critics be put to death.",
+      "answer": false,
+      "explain": "Saul refused to put his critics to death after the victory. He gave the credit to the Lord's salvation."
     },
     {
       "id": "pp-13-05-e5",
       "type": "multiple_choice",
-      "prompt": "What did Saul do to keep David far from him?",
+      "prompt": "What was Saul doing when he heard the news from Jabesh?",
       "options": [
-        "He sent him back to the sheep",
-        "He sent him to Egypt",
-        "He put him in prison",
-        "He made him commander over a thousand men"
+        "Sleeping in the palace",
+        "Fighting the Philistines",
+        "Feasting with Samuel",
+        "Coming after the herd from the field"
       ],
       "answer": 3,
-      "explain": "But there too David was successful and loved."
+      "explain": "The king was still working the fields."
     }
   ],
-  "reflection": "With whom do you compare yourself, and what does it do to your heart?",
+  "reflection": "When could you show mercy after being proved right?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-37",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 37,
+  "version": 1,
+  "status": "draft",
+  "title": "Who was I to stand in God's way",
+  "passageLabel": "The Acts of the Apostles, the eleventh chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 11,
+    "verses": "1-18"
+  },
+  "estMinutes": 4,
+  "summary": "Believers in Jerusalem contended with Peter for eating with uncircumcised men. He told them the whole story in order, and asked who he was to withstand God.",
+  "exercises": [
+    {
+      "id": "pp-31-37-e1",
+      "type": "fill_gap",
+      "text": "Forasmuch then as God gave them the like gift as he did unto us, what was I, that I could ___ God?",
+      "options": [
+        "praise",
+        "follow",
+        "withstand"
+      ],
+      "answer": 2,
+      "explain": "The same gift showed God's acceptance."
+    },
+    {
+      "id": "pp-31-37-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Critics contend with Peter",
+        "He tells the vision in order",
+        "He speaks of the gift of the Spirit",
+        "They glorify God"
+      ],
+      "explain": "Listening and explaining brought agreement."
+    },
+    {
+      "id": "pp-31-37-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jerusalem",
+          "right": "Where they disputed"
+        },
+        {
+          "left": "Order",
+          "right": "How he rehearsed it"
+        },
+        {
+          "left": "Gift",
+          "right": "The same as to us"
+        },
+        {
+          "left": "Life",
+          "right": "Granted to the Gentiles"
+        }
+      ],
+      "explain": "Honest telling can calm conflict."
+    },
+    {
+      "id": "pp-31-37-e4",
+      "type": "true_false",
+      "statement": "Peter refused to explain to anyone what had happened.",
+      "answer": false,
+      "explain": "Peter explained patiently what had happened. He did not simply demand to be believed."
+    },
+    {
+      "id": "pp-31-37-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Peter ask at the end of his account?",
+      "options": [
+        "Who will punish me?",
+        "Shall I leave the church?",
+        "What was I, that I could withstand God?",
+        "Must I stop preaching?"
+      ],
+      "answer": 2,
+      "explain": "Then they held their peace and glorified God."
+    }
+  ],
+  "reflection": "How do you explain your choices when others question them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

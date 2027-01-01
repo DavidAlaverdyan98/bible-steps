@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "Thessalonica",
+  "passageLabel": "The Acts of the Apostles, the seventeenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 17,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "Paul reasoned from the Scriptures for three sabbaths that Christ must suffer and rise. Some believed, but others stirred up an uproar and said these had turned the world upside down.",
+  "exercises": [
+    {
+      "id": "pp-36-22-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the opponents accuse Paul's group of?",
+      "options": [
+        "Starting a fire",
+        "Selling false coins",
+        "Stealing from the temple",
+        "Turning the world upside down"
+      ],
+      "answer": 3,
+      "explain": "They dragged Jason before the rulers."
+    },
+    {
+      "id": "pp-36-22-e2",
+      "type": "fill_gap",
+      "text": "These that have turned the world upside ___ are come hither also.",
+      "options": [
+        "back",
+        "over",
+        "down"
+      ],
+      "answer": 2,
+      "explain": "Even opponents saw the change."
+    },
+    {
+      "id": "pp-36-22-e3",
+      "type": "true_false",
+      "statement": "Paul refused to use the Scriptures with the people of Thessalonica.",
+      "answer": false,
+      "explain": "Paul argued from the Scriptures. This was his manner."
+    },
+    {
+      "id": "pp-36-22-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul goes to the synagogue",
+        "He reasons about the Christ",
+        "Some believe",
+        "Enemies cause an uproar"
+      ],
+      "explain": "Faith grew even amid hostility."
+    },
+    {
+      "id": "pp-36-22-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Three sabbaths",
+          "right": "Time of reasoning"
+        },
+        {
+          "left": "Jason",
+          "right": "Whose house was assaulted"
+        },
+        {
+          "left": "Greeks",
+          "right": "Many devout believed"
+        },
+        {
+          "left": "Envy",
+          "right": "Moved the unbelieving Jews"
+        }
+      ],
+      "explain": "The message moved cities."
+    }
+  ],
+  "reflection": "How does your faith change the world around you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

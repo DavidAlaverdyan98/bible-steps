@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "A new covenant",
+  "passageLabel": "The Book of Jeremiah, the thirty-first chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 31,
+    "verses": "31-34"
+  },
+  "estMinutes": 4,
+  "summary": "God promised a new covenant unlike the one broken in the wilderness. He would write his law in hearts, forgive iniquity and remember sin no more, and all would know him.",
+  "exercises": [
+    {
+      "id": "pp-21-23-e1",
+      "type": "fill_gap",
+      "text": "After those days, I will put my law in their inward parts, and write it in their ___.",
+      "options": [
+        "hearts",
+        "walls",
+        "scrolls"
+      ],
+      "answer": 0,
+      "explain": "The new covenant goes deep."
+    },
+    {
+      "id": "pp-21-23-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God announces a new covenant",
+        "He writes the law on hearts",
+        "All will know him",
+        "He forgives their iniquity"
+      ],
+      "explain": "A relationship replaces mere rule keeping."
+    },
+    {
+      "id": "pp-21-23-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Fathers' covenant",
+          "right": "Which they brake"
+        },
+        {
+          "left": "Inward parts",
+          "right": "Where the law is put"
+        },
+        {
+          "left": "From least to greatest",
+          "right": "All shall know me"
+        },
+        {
+          "left": "Forgive",
+          "right": "God's promise about iniquity"
+        }
+      ],
+      "explain": "Christians see it fulfilled in Jesus."
+    },
+    {
+      "id": "pp-21-23-e4",
+      "type": "multiple_choice",
+      "prompt": "What does God say he will do with their sin?",
+      "options": [
+        "Keep it in a book",
+        "Punish it forever",
+        "Count it again",
+        "Remember it no more"
+      ],
+      "answer": 3,
+      "explain": "Forgiveness is complete."
+    },
+    {
+      "id": "pp-21-23-e5",
+      "type": "true_false",
+      "statement": "God promised to write his law only on new stone tables.",
+      "answer": false,
+      "explain": "God promised to write his law in their hearts. Change would come from within."
+    }
+  ],
+  "reflection": "What does a law written on the heart look like in your life?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

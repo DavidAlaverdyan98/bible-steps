@@ -6,22 +6,22 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "Laughter and tears in one house",
-  "passageLabel": "Isaac is born and Hagar leaves in Genesis",
+  "title": "A covenant in the night",
+  "passageLabel": "The Book of Genesis, the fifteenth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 21,
-    "verses": "1-21"
+    "chapter": 15,
+    "verses": "7-21"
   },
   "estMinutes": 4,
-  "summary": "Sarah holds her own son at last and says that God has given her laughter. But the joy of one mother becomes the sorrow of another, and Hagar and her boy must leave the house. In the desert, when the water is gone, God hears the boy's voice and opens Hagar's eyes to a well.",
+  "summary": "Abram asked how he could know that he would inherit the land, and God told him to prepare animals for a covenant. In the dark God foretold long years of slavery and a return, and a flame passed between the pieces.",
   "exercises": [
     {
       "id": "pp-3-08-e1",
       "type": "true_false",
-      "statement": "God forgot Ishmael after Isaac was born.",
-      "answer": false,
-      "explain": "God promised that he too would become a great nation, and God was with the boy."
+      "statement": "God told Abram that his descendants would one day be strangers in a land not theirs.",
+      "answer": true,
+      "explain": "He spoke of four hundred years of affliction, followed by deliverance with great substance."
     },
     {
       "id": "pp-3-08-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Sarah",
-          "right": "Nurses a child in old age"
+          "left": "Birds of prey",
+          "right": "Abram drove them away"
         },
         {
-          "left": "Abraham",
-          "right": "Gives a feast for Isaac"
+          "left": "Deep sleep",
+          "right": "Fell upon Abram"
         },
         {
-          "left": "Hagar",
-          "right": "Weeps in the desert"
+          "left": "Four hundred years",
+          "right": "The time of affliction foretold"
         },
         {
-          "left": "Ishmael",
-          "right": "Becomes an archer"
+          "left": "The Euphrates",
+          "right": "One border of the promised land"
         }
       ],
-      "explain": "God kept his word to Sarah and did not overlook Hagar."
+      "explain": "The night holds both warning and assurance."
     },
     {
       "id": "pp-3-08-e3",
       "type": "fill_gap",
-      "text": "Everyone who hears this will ___ with me, said Sarah.",
+      "text": "In the same day the Lord made a ___ with Abram.",
       "options": [
-        "travel",
-        "laugh",
-        "argue"
+        "wall",
+        "covenant",
+        "journey"
       ],
       "answer": 1,
-      "explain": "Earlier she had laughed because she could not believe it."
+      "explain": "The promise was sealed in a solemn form that Abram would understand."
     },
     {
       "id": "pp-3-08-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Isaac is born",
-        "Abraham gives a great feast",
-        "Hagar and her son are sent away",
-        "Hagar sees a well of water"
+        "Abram prepares the animals",
+        "He drives away the birds of prey",
+        "A deep sleep and great darkness fall on him",
+        "A flaming lamp passes between the pieces"
       ],
-      "explain": "God's promise ran through one family line, but his care was wider than that."
+      "explain": "Waiting came first, and then God acted."
     },
     {
       "id": "pp-3-08-e5",
       "type": "multiple_choice",
-      "prompt": "How did Abraham feel about sending the boy away?",
+      "prompt": "What passed between the pieces after the sun went down?",
       "options": [
-        "He was proud",
-        "He was deeply troubled",
-        "He was glad",
-        "He did not notice"
+        "A shepherd and his small flock",
+        "A smoking furnace and a burning lamp",
+        "A white dove and a black raven",
+        "A strong wind and a heavy rain"
       ],
       "answer": 1,
-      "explain": "Ishmael was his son as well."
+      "explain": "The fire showed that God himself bound himself to the promise."
     }
   ],
-  "reflection": "Where do you see someone who is left outside while others are celebrating?",
+  "reflection": "How can you keep trusting when the fulfilment seems far away?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

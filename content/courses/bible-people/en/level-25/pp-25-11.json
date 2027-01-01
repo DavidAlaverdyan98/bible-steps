@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "The banquet of truth",
+  "passageLabel": "The Book of Esther, the seventh chapter",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 7,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "At the second banquet Esther asked for her own life and for her people. She named Haman as the enemy, and Haman was punished on the very gallows he had made.",
+  "exercises": [
+    {
+      "id": "pp-25-11-e1",
+      "type": "true_false",
+      "statement": "Esther asked for the life of her people as well as her own.",
+      "answer": true,
+      "explain": "She stood with them openly."
+    },
+    {
+      "id": "pp-25-11-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Petition",
+          "right": "Her own life"
+        },
+        {
+          "left": "Request",
+          "right": "Her people"
+        },
+        {
+          "left": "Enemy",
+          "right": "This wicked Haman"
+        },
+        {
+          "left": "Gallows",
+          "right": "Built for Mordecai"
+        }
+      ],
+      "explain": "The evil planned turned back upon him."
+    },
+    {
+      "id": "pp-25-11-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king asks her request",
+        "Esther pleads for her people",
+        "She names Haman",
+        "Haman is punished"
+      ],
+      "explain": "Courage to speak brought justice."
+    },
+    {
+      "id": "pp-25-11-e4",
+      "type": "fill_gap",
+      "text": "Let my life be given me at my petition, and my ___ at my request.",
+      "options": [
+        "gold",
+        "people",
+        "crown"
+      ],
+      "answer": 1,
+      "explain": "She joined her life to theirs."
+    },
+    {
+      "id": "pp-25-11-e5",
+      "type": "multiple_choice",
+      "prompt": "Whom did Esther name as the enemy?",
+      "options": [
+        "Mordecai",
+        "Haman",
+        "Vashti",
+        "The king"
+      ],
+      "answer": 1,
+      "explain": "The truth came out at last."
+    }
+  ],
+  "reflection": "Where do you need to speak truth for others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

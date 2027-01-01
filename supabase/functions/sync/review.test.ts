@@ -24,6 +24,11 @@ import {
 const opts = { sanitizeOps: false, sanitizeResources: false };
 const sync = (token: string, payload: unknown, now: string = NOW) =>
   handleSync(request(token, payload), deps(now));
+/** D101: a result the server can't read is refused on its own: not judged, not stored. */
+async function refusedAlone(res: Response, id: string) {
+  const reply = await ok(res);
+  assertEquals([reply.verdicts, reply.unreadable], [[], [id]]);
+}
 const daysAfter = (iso: string, d: number) =>
   new Date(Date.parse(iso) + d * 86_400_000).toISOString();
 const item = (n: number, e: number, level: number, dueDate: string) => ({
@@ -202,9 +207,8 @@ Deno.test({ name: 'sync: review queue', ...opts }, async (t) => {
     await t.step('D64: a Practice result answers each item once', async () => {
       const u = await newUser();
       const twice = { exerciseId: exerciseId(1, 1), correct: true };
-      const res = await sync(u.token, body([practice([twice, twice])]));
-      assertEquals(res.status, 400);
-      await res.body?.cancel();
+      const bad = practice([twice, twice]);
+      await refusedAlone(await sync(u.token, body([bad])), bad.clientResultId);
     });
 
     await t.step('R19: a Practice answer about an item not due yet changes nothing', async () => {
@@ -225,16 +229,13 @@ Deno.test({ name: 'sync: review queue', ...opts }, async (t) => {
         ...practice([{ exerciseId: exerciseId(1, 1), correct: true }]),
         exerciseCount: 3,
       };
-      const res = await sync(u.token, body([bad]));
-      assertEquals(res.status, 400);
-      await res.body?.cancel();
+      await refusedAlone(await sync(u.token, body([bad])), bad.clientResultId);
     });
 
     await t.step('D10, D71: an empty Practice result is refused', async () => {
       const u = await newUser();
-      const res = await sync(u.token, body([practice([])]));
-      assertEquals(res.status, 400);
-      await res.body?.cancel();
+      const empty = practice([]);
+      await refusedAlone(await sync(u.token, body([empty])), empty.clientResultId);
     });
   } finally {
     await cleanUp();

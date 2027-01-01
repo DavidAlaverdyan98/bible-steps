@@ -6,59 +6,59 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "The one who was forgotten",
-  "passageLabel": "Joseph helps two prisoners in Genesis",
+  "title": "The Lord was with Joseph",
+  "passageLabel": "The Book of Genesis, the thirty-ninth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 40,
-    "verses": "1-23"
+    "chapter": 39,
+    "verses": "1-6"
   },
   "estMinutes": 4,
-  "summary": "Two servants of Pharaoh are in prison with Joseph, and each has had a dream that troubles him. Joseph says that the meaning of dreams belongs to God, and he explains them truthfully: one man will be free, and the other will die. The cupbearer goes back to the palace and forgets all about Joseph.",
+  "summary": "In Egypt Potiphar bought Joseph, and the Lord was with him so that all he did prospered. His master put him over the whole house, and God blessed the Egyptian's house for Joseph's sake.",
   "exercises": [
     {
       "id": "pp-6-04-e1",
       "type": "multiple_choice",
-      "prompt": "What did the baker carry on his head in his dream?",
+      "prompt": "What office did Joseph receive in Potiphar's house?",
       "options": [
-        "A bundle of wood",
-        "Three baskets of baked food",
-        "A crown",
-        "A jar of wine"
+        "Chief of the army",
+        "Overseer of the whole house",
+        "Keeper of the city gates",
+        "Teacher of the children"
       ],
       "answer": 1,
-      "explain": "Birds were eating from the top basket."
+      "explain": "He was trusted with everything that his master had."
     },
     {
       "id": "pp-6-04-e2",
       "type": "fill_gap",
-      "text": "Do not interpretations belong to ___? asked Joseph.",
+      "text": "And the Lord was with Joseph, and he was a ___ man.",
       "options": [
-        "God",
-        "Pharaoh",
-        "wise men"
+        "prosperous",
+        "lonely",
+        "silent"
       ],
       "answer": 0,
-      "explain": "Joseph did not take the honour for himself."
+      "explain": "Even as a slave he was not abandoned."
     },
     {
       "id": "pp-6-04-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The two men dream",
-        "Joseph asks why they look sad",
-        "He explains the dreams",
-        "The cupbearer forgets him"
+        "Joseph is brought down to Egypt",
+        "Potiphar buys him",
+        "His master sees that the Lord is with him",
+        "Joseph is put in charge of everything"
       ],
-      "explain": "Being forgotten by people did not mean being forgotten by God."
+      "explain": "Trust grew step by step from faithful service."
     },
     {
       "id": "pp-6-04-e4",
       "type": "true_false",
-      "statement": "Everything happened to the two men just as Joseph had said.",
-      "answer": true,
-      "explain": "It took place on the third day, at Pharaoh's birthday feast."
+      "statement": "Potiphar never noticed that the Lord was with Joseph.",
+      "answer": false,
+      "explain": "Potiphar could see that the Lord was with Joseph. Faithful work in a strange house did not go unnoticed."
     },
     {
       "id": "pp-6-04-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The cupbearer",
-          "right": "Returns to his work"
+          "left": "Potiphar",
+          "right": "Captain of the guard who bought him"
         },
         {
-          "left": "The baker",
-          "right": "Loses his life"
+          "left": "The Lord",
+          "right": "Was with Joseph"
+        },
+        {
+          "left": "The house",
+          "right": "Blessed for Joseph's sake"
         },
         {
           "left": "Joseph",
-          "right": "Asks for one favour"
-        },
-        {
-          "left": "The feast",
-          "right": "The day everything comes true"
+          "right": "Became overseer"
         }
       ],
-      "explain": "Joseph cared for others although no one cared for him."
+      "explain": "God's presence did not depend on Joseph's freedom."
     }
   ],
-  "reflection": "Whom could you comfort, even while you are waiting for help yourself?",
+  "reflection": "How can you serve well in a place you did not choose?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

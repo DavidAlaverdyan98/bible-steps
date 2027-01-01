@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "A day of good news",
+  "passageLabel": "The Second Book of the Kings, the seventh chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 7,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "Elisha said that by the next day flour and barley would be cheap in Samaria. Four lepers found the Syrian camp empty, and the famine ended as the Lord had said.",
+  "exercises": [
+    {
+      "id": "pp-18-16-e1",
+      "type": "true_false",
+      "statement": "A captain doubted that such a thing could happen.",
+      "answer": true,
+      "explain": "Unbelief spoke against the promise."
+    },
+    {
+      "id": "pp-18-16-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elisha announces cheap food",
+        "Four lepers go to the camp",
+        "They find it empty",
+        "They tell the king's house"
+      ],
+      "explain": "The word came true in detail."
+    },
+    {
+      "id": "pp-18-16-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Four lepers",
+          "right": "Found the empty camp"
+        },
+        {
+          "left": "Syrians",
+          "right": "Fled in the twilight"
+        },
+        {
+          "left": "Gate of Samaria",
+          "right": "Where food would be sold"
+        },
+        {
+          "left": "Captain",
+          "right": "Saw it but did not eat of it"
+        }
+      ],
+      "explain": "Good news is meant to be shared."
+    },
+    {
+      "id": "pp-18-16-e4",
+      "type": "multiple_choice",
+      "prompt": "What did the Syrians hear that made them flee?",
+      "options": [
+        "A noise of chariots and horses",
+        "The sound of trumpets from the city",
+        "Singing",
+        "Thunder only"
+      ],
+      "answer": 0,
+      "explain": "The Lord made them hear a great host."
+    },
+    {
+      "id": "pp-18-16-e5",
+      "type": "fill_gap",
+      "text": "Then they said one to another, This day is a day of good ___, and we hold our peace.",
+      "options": [
+        "fasting",
+        "tidings",
+        "rest"
+      ],
+      "answer": 1,
+      "explain": "The lepers decided to share the news."
+    }
+  ],
+  "reflection": "What good news are you keeping to yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

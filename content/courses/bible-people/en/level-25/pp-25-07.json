@@ -6,47 +6,47 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "Now Esther speaks",
-  "passageLabel": "The second banquet in the book of Esther",
+  "title": "For such a time as this",
+  "passageLabel": "The Book of Esther, the fourth chapter",
   "passageRef": {
     "book": "EST",
-    "chapter": 7,
-    "verses": "1-10"
+    "chapter": 4,
+    "verses": "10-17"
   },
   "estMinutes": 4,
-  "summary": "At the second meal the king asks once more what Esther wants. Now she speaks: she and her people have been sold to be destroyed. The king wants to know who dares to do such a thing, and Esther points to the man at her own table.",
+  "summary": "Mordecai warned Esther that silence would not save her, and asked whether she had come to the kingdom for such a time. Esther asked for a fast and resolved to go to the king, saying, if I perish, I perish.",
   "exercises": [
     {
       "id": "pp-25-07-e1",
       "type": "fill_gap",
-      "text": "The enemy is this wicked ___! said Esther.",
+      "text": "Who knoweth whether thou art come to the kingdom for such a ___ as this?",
       "options": [
-        "Haman",
-        "Mordecai",
-        "Hegai"
+        "time",
+        "crown",
+        "prize"
       ],
       "answer": 0,
-      "explain": "It takes courage to call evil by its name."
+      "explain": "Her position had a purpose."
     },
     {
       "id": "pp-25-07-e2",
       "type": "multiple_choice",
-      "prompt": "What did Esther say about being sold as slaves?",
+      "prompt": "What did Esther ask the Jews to do before she went?",
       "options": [
-        "She would have kept silent about it",
-        "She had asked for it",
-        "She had paid for it",
-        "She would have agreed gladly"
+        "Fast for three days",
+        "Leave the city",
+        "Fight the king",
+        "Hold a feast"
       ],
       "answer": 0,
-      "explain": "She spoke only because lives were at stake."
+      "explain": "She would fast with her maidens too."
     },
     {
       "id": "pp-25-07-e3",
       "type": "true_false",
-      "statement": "Haman stayed calm and defended himself with good reasons.",
-      "answer": false,
-      "explain": "He was terrified before the king and the queen."
+      "statement": "Esther risked her life to go to the king uncalled.",
+      "answer": true,
+      "explain": "No one could enter uncalled without danger."
     },
     {
       "id": "pp-25-07-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The queen",
-          "right": "Risks her life for others"
+          "left": "Law",
+          "right": "Death for the uncalled"
         },
         {
-          "left": "The king",
-          "right": "Leaves the room full of rage"
+          "left": "Sceptre",
+          "right": "Sign of the king's mercy"
         },
         {
-          "left": "Haman",
-          "right": "Begs for his life"
+          "left": "Fast",
+          "right": "Three days, night and day"
         },
         {
-          "left": "The gallows",
-          "right": "Meant for Mordecai, used for Haman"
+          "left": "Perish",
+          "right": "If I perish, I perish"
         }
       ],
-      "explain": "The trap that Haman had set caught him himself."
+      "explain": "Courage and prayerful preparation go together."
     },
     {
       "id": "pp-25-07-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The king asks for Esther's wish",
-        "Esther pleads for her people",
-        "She names the enemy",
-        "Haman loses his power and his life"
+        "Esther explains the danger",
+        "Mordecai urges her to act",
+        "She asks for a fast",
+        "She resolves to go to the king"
       ],
-      "explain": "Esther could have saved only herself, but she spoke for everyone."
+      "explain": "She chose her people over her safety."
     }
   ],
-  "reflection": "For whom should you no longer keep silent?",
+  "reflection": "Why might God have placed you where you are today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -206,7 +206,7 @@ export const courseColors: Record<ColorScheme, Record<CourseColorId, CourseColor
   },
 };
 
-/** Noto Sans Armenian, one family name per weight (Android ignores fontWeight on custom fonts). */
+/** Noto Sans Armenian (D28), one family name per weight (Android ignores fontWeight on custom fonts). */
 export const fontFamily = {
   400: 'NotoSansArmenian_400Regular',
   600: 'NotoSansArmenian_600SemiBold',
@@ -215,6 +215,23 @@ export const fontFamily = {
   900: 'NotoSansArmenian_900Black',
 } as const;
 export type FontWeight = keyof typeof fontFamily;
+
+/**
+ * D99: Noto Sans for Cyrillic letters, cut to Latin and Cyrillic (assets/fonts/noto-sans, OFL), one
+ * family per weight. src/ui/Text picks it by the letters in the text (src/ui/scriptRuns.ts).
+ */
+export const cyrillicFontFamily: Record<FontWeight, string> = {
+  400: 'NotoSansCyr_400Regular',
+  600: 'NotoSansCyr_600SemiBold',
+  700: 'NotoSansCyr_700Bold',
+  800: 'NotoSansCyr_800ExtraBold',
+  900: 'NotoSansCyr_900Black',
+};
+
+/** The font family for a text: Noto Sans when it has Cyrillic letters, else Noto Sans Armenian. */
+export function fontFamilyFor(text: string, weight: FontWeight): string {
+  return /[\u0400-\u04FF]/.test(text) ? cyrillicFontFamily[weight] : fontFamily[weight];
+}
 
 export type TextVariant =
   'display' | 'title' | 'heading' | 'prompt' | 'button' | 'body' | 'label' | 'caption';
@@ -243,6 +260,8 @@ export const radius = { s: 8, m: 16, sheet: 24, round: 999 } as const;
 
 /** The 3D bottom edge of buttons, cards and options. */
 export const edgeDepth = 4;
+/** A control that can't be used yet, drawn by the system (Apple's sign-in button). */
+export const disabledOpacity = 0.4;
 export const borderWidth = { thin: 2, ring: 4 } as const;
 
 export const sizes = {

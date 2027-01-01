@@ -6,40 +6,40 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Too many soldiers",
-  "passageLabel": "God makes Gideon's army smaller in the book of Judges",
+  "title": "Pulling down Baal's altar",
+  "passageLabel": "The Book of Judges, the sixth chapter",
   "passageRef": {
     "book": "JDG",
-    "chapter": 7,
-    "verses": "1-8"
+    "chapter": 6,
+    "verses": "25-32"
   },
   "estMinutes": 4,
-  "summary": "Gideon already has fewer men than the enemy, but God says that they are too many. If they win with such an army, they will think that they did it alone. First the fearful go home, and then most of the others, until only three hundred are left.",
+  "summary": "God told Gideon to throw down his father's altar to Baal and build one to the Lord. He did it by night out of fear, and his father defended him when the men of the city were angry.",
   "exercises": [
     {
       "id": "pp-9-04-e1",
       "type": "multiple_choice",
-      "prompt": "How did the chosen men drink?",
+      "prompt": "What did Joash say when the men wanted Gideon put to death?",
       "options": [
-        "From golden cups",
-        "From a deep well",
-        "They did not drink at all",
-        "From their hands, lapping the water"
+        "Take my son and do as you wish",
+        "I did not know my son did this",
+        "Build the altar again in silver",
+        "Let Baal plead for himself if he is a god"
       ],
       "answer": 3,
-      "explain": "The others knelt down to drink."
+      "explain": "A god who cannot defend himself is no god."
     },
     {
       "id": "pp-9-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The army camps by the spring",
-        "The fearful go home",
-        "The rest drink at the water",
-        "Three hundred are chosen"
+        "God tells Gideon to pull down the altar",
+        "Gideon takes servants and does it by night",
+        "The men of the city demand his death",
+        "Joash answers them for his son"
       ],
-      "explain": "God does not need many people, but he does want trust."
+      "explain": "The first victory was over an idol in his own house."
     },
     {
       "id": "pp-9-04-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Twenty-two thousand",
-          "right": "Go home because of fear"
+          "left": "Altar of Baal",
+          "right": "Belonged to Gideon's father"
         },
         {
-          "left": "Ten thousand",
-          "right": "Are brought to the water"
+          "left": "New altar",
+          "right": "Built to the Lord"
         },
         {
-          "left": "Three hundred",
-          "right": "Stay with Gideon"
+          "left": "By night",
+          "right": "When Gideon did the work"
         },
         {
-          "left": "The enemy camp",
-          "right": "Lies below in the valley"
+          "left": "Joash",
+          "right": "Stood up for his son"
         }
       ],
-      "explain": "Each time the number became smaller, trust had to grow."
+      "explain": "Courage often begins at home."
     },
     {
       "id": "pp-9-04-e4",
       "type": "true_false",
-      "statement": "Gideon himself decided how to choose the men at the water.",
+      "statement": "Gideon pulled down the altar of Baal at noon before the whole town.",
       "answer": false,
-      "explain": "God told him to watch how they drank."
+      "explain": "Gideon pulled down the altar of Baal by night. He obeyed even though he was afraid."
     },
     {
       "id": "pp-9-04-e5",
       "type": "fill_gap",
-      "text": "Israel might boast and say: my own ___ has saved me.",
+      "text": "If he be a god, let him ___ for himself.",
       "options": [
-        "gold",
-        "king",
-        "hand"
+        "sing",
+        "pray",
+        "plead"
       ],
       "answer": 2,
-      "explain": "God wanted the people to know whom to thank."
+      "explain": "Gideon was then called Jerubbaal."
     }
   ],
-  "reflection": "Where do you feel too few or too weak, and what might God want to show there?",
+  "reflection": "What idol in your own life needs to come down first?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

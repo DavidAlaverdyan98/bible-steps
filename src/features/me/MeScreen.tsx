@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { LANGUAGE_INFO } from '@/domain/languages.ts';
 import type { AvatarId } from '@/domain/avatars.ts';
 import { isActiveSupporter, showsSupportRow } from '@/domain/support.ts';
 import { formatTime } from '@/i18n/format';
@@ -18,13 +19,20 @@ import { useRoadColors } from '@/ui/theme';
 import { spacing } from '@/ui/tokens';
 
 import { useNotificationPermission } from '../reminders/useNotificationPermission';
-import { useHeroLamp, useSupportEnabled, useSupportInfo } from '../support/useSupport';
+import {
+  useFakeStore,
+  useHeroLamp,
+  useSupportEnabled,
+  useSupportInfo,
+} from '../support/useSupport';
 import { MyCoursesCard } from './MyCoursesCard';
 import { ProfileRow } from './ProfileRow';
 import { GoalSheet, LanguageSheet, ReminderSheet } from './SettingSheets';
 import { StatTiles } from './StatTiles';
 import { StreakWeekCard } from './StreakWeekCard';
+import { SaveProgressCard } from '../account/SaveProgressCards';
 import { SupportCard } from './SupportCard';
+import { TestBuildNote } from './TestBuildNote';
 
 type Open = 'goal' | 'reminders' | 'language' | null;
 
@@ -40,9 +48,11 @@ export type MeScreenProps = {
   onOpenLamps?: (() => void) | undefined;
   /**
    * D92: the Support card, for someone who isn't (or no longer is) a supporter. Undefined (support
-   * off, this store off, or signed out) hides it.
+   * off, or this store off) hides it. Signed out it opens S11 first (D104).
    */
   onOpenSupport?: (() => void) | undefined;
+  /** D104: no account on a build with accounts: the "Save your progress" card opens S11. */
+  onSaveProgress?: (() => void) | undefined;
 };
 
 /**
@@ -56,6 +66,7 @@ export function MeScreen({
   onOpenSettings,
   onOpenLamps,
   onOpenSupport,
+  onSaveProgress,
 }: MeScreenProps) {
   const { t } = useTranslation();
   const lang = useContentLanguage();
@@ -71,6 +82,7 @@ export function MeScreen({
   // D92: with the support flag off (or signed out) the info is "not a supporter": nothing shows.
   const supportOn = useSupportEnabled();
   const support = useSupportInfo();
+  const testPayment = useFakeStore();
   const lamp = useHeroLamp();
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
@@ -84,6 +96,7 @@ export function MeScreen({
           </Text>
           <IconButton icon="settings-outline" label={t('me.settings')} onPress={onOpenSettings} />
         </View>
+        <TestBuildNote />
         <ProfileRow
           username={username}
           avatarId={avatarId ?? null}
@@ -92,8 +105,9 @@ export function MeScreen({
           onEdit={onOpenProfile}
         />
         <StreakWeekCard streak={streak.current} week={week} />
+        {onSaveProgress ? <SaveProgressCard onSignUp={onSaveProgress} /> : null}
         {supportOn && onOpenSupport && showsSupportRow(support.status) ? (
-          <SupportCard onPress={onOpenSupport} />
+          <SupportCard onPress={onOpenSupport} testPayment={testPayment} />
         ) : null}
         <StatTiles totals={totals} />
         <MyCoursesCard courses={courses} />
@@ -117,7 +131,7 @@ export function MeScreen({
           />
           <ListItem
             title={t('me.language')}
-            value={t(`common.languageName.${lang}`)}
+            value={LANGUAGE_INFO[lang].nativeName}
             onPress={() => setOpen('language')}
           />
           <ListItem title={t('me.allSettings')} onPress={onOpenSettings} />

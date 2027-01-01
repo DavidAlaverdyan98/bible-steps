@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "Where wisdom begins",
+  "passageLabel": "The Book of Proverbs, the first chapter",
+  "passageRef": {
+    "book": "PRO",
+    "chapter": 1,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "The proverbs of Solomon son of David aim to teach wisdom, discretion and justice. The fear of the Lord is the beginning of knowledge, but fools despise instruction.",
+  "exercises": [
+    {
+      "id": "pp-16-18-e1",
+      "type": "fill_gap",
+      "text": "The ___ of the Lord is the beginning of knowledge.",
+      "options": [
+        "house",
+        "fear",
+        "name"
+      ],
+      "answer": 1,
+      "explain": "This line is the key to the whole book."
+    },
+    {
+      "id": "pp-16-18-e2",
+      "type": "multiple_choice",
+      "prompt": "Who despises wisdom and instruction?",
+      "options": [
+        "Fools",
+        "Travellers",
+        "The young",
+        "The poor"
+      ],
+      "answer": 0,
+      "explain": "The book sets two paths side by side."
+    },
+    {
+      "id": "pp-16-18-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The proverbs of Solomon are introduced",
+        "Their aim is to teach wisdom",
+        "Wise people will grow",
+        "The fear of the Lord begins knowledge"
+      ],
+      "explain": "The opening sets the theme."
+    },
+    {
+      "id": "pp-16-18-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Simple",
+          "right": "Given subtilty"
+        },
+        {
+          "left": "Young man",
+          "right": "Given knowledge and discretion"
+        },
+        {
+          "left": "Wise man",
+          "right": "Will hear and increase learning"
+        },
+        {
+          "left": "Fools",
+          "right": "Despise instruction"
+        }
+      ],
+      "explain": "Wisdom is for every age."
+    },
+    {
+      "id": "pp-16-18-e5",
+      "type": "true_false",
+      "statement": "Proverbs says the fear of the Lord is the beginning of knowledge.",
+      "answer": true,
+      "explain": "Wisdom starts with reverence."
+    }
+  ],
+  "reflection": "What would it mean to start your learning with reverence?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

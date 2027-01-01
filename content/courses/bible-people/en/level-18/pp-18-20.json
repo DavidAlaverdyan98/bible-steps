@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "The arrows",
+  "passageLabel": "The Second Book of the Kings, the thirteenth chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 13,
+    "verses": "14-19"
+  },
+  "estMinutes": 4,
+  "summary": "As Elisha lay sick, King Joash wept over him. Elisha had him shoot an arrow of deliverance and strike the ground, and was angry when he struck only three times.",
+  "exercises": [
+    {
+      "id": "pp-18-20-e1",
+      "type": "true_false",
+      "statement": "Joash called Elisha my father, and wept.",
+      "answer": true,
+      "explain": "The king knew Israel was losing its defender."
+    },
+    {
+      "id": "pp-18-20-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Window eastward",
+          "right": "Where the king shot"
+        },
+        {
+          "left": "Bow and arrows",
+          "right": "Taken by the king"
+        },
+        {
+          "left": "Aphek",
+          "right": "Place where Syria would be struck"
+        },
+        {
+          "left": "Thrice",
+          "right": "Only three victories"
+        }
+      ],
+      "explain": "Half-hearted obedience limits what follows."
+    },
+    {
+      "id": "pp-18-20-e3",
+      "type": "fill_gap",
+      "text": "The arrow of the Lord's ___, and the arrow of deliverance from Syria.",
+      "options": [
+        "silence",
+        "deliverance",
+        "anger"
+      ],
+      "answer": 1,
+      "explain": "Elisha promised victory."
+    },
+    {
+      "id": "pp-18-20-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elisha is sick",
+        "The king weeps over him",
+        "The king shoots the arrow",
+        "The king strikes the ground three times"
+      ],
+      "explain": "Elisha cared for Israel to the end."
+    },
+    {
+      "id": "pp-18-20-e5",
+      "type": "multiple_choice",
+      "prompt": "How many times did Joash strike the ground?",
+      "options": [
+        "Five",
+        "Seven",
+        "Three",
+        "Six"
+      ],
+      "answer": 2,
+      "explain": "Elisha wanted more faithfulness."
+    }
+  ],
+  "reflection": "Where are you stopping short of a wholehearted yes?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

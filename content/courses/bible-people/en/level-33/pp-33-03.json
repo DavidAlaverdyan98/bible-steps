@@ -6,34 +6,34 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "If you had been here",
-  "passageLabel": "Jesus meets the grieving sisters in the Gospel of John",
+  "title": "Walking in the day",
+  "passageLabel": "The Gospel of John, the eleventh chapter",
   "passageRef": {
     "book": "JHN",
     "chapter": 11,
-    "verses": "17-37"
+    "verses": "7-16"
   },
   "estMinutes": 4,
-  "summary": "When Jesus reaches the village, Lazarus is already buried and the house is full of mourners. Martha runs to meet him, and later Mary comes too. Both say the same sentence, and Jesus answers each of them in her own way.",
+  "summary": "The disciples warned that the Jews had tried to stone Jesus, but he said whoever walks in the day does not stumble. He said Lazarus slept, and Thomas said, let us also go, that we may die with him.",
   "exercises": [
     {
       "id": "pp-33-03-e1",
       "type": "fill_gap",
-      "text": "Your brother will ___ again, said Jesus to Martha.",
+      "text": "Our friend Lazarus ___; but I go, that I may awake him out of sleep.",
       "options": [
-        "speak",
-        "travel",
-        "rise"
+        "weeps",
+        "travels",
+        "sleepeth"
       ],
       "answer": 2,
-      "explain": "She thought of the last day, but Jesus thought of today."
+      "explain": "Jesus spoke of death as sleep."
     },
     {
       "id": "pp-33-03-e2",
       "type": "true_false",
-      "statement": "Mary and Martha both told Jesus that their brother would not have died if he had been there.",
+      "statement": "Jesus went back to Judaea though it was dangerous.",
       "answer": true,
-      "explain": "They were hurt, but they brought their hurt to him."
+      "explain": "Love for Lazarus led him."
     },
     {
       "id": "pp-33-03-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Martha",
-          "right": "Goes out to meet Jesus"
+          "left": "Twelve hours",
+          "right": "The hours of the day"
         },
         {
-          "left": "Mary",
-          "right": "Falls at his feet"
+          "left": "Light",
+          "right": "Keeps the walker from stumbling"
         },
         {
-          "left": "The neighbours",
-          "right": "Weep with the sisters"
+          "left": "Sleep",
+          "right": "The disciples misunderstood"
         },
         {
-          "left": "Jesus",
-          "right": "Is deeply moved"
+          "left": "Thomas",
+          "right": "Also called Didymus"
         }
       ],
-      "explain": "With Martha Jesus spoke, and with Mary he wept."
+      "explain": "Jesus spoke plainly when they did not understand."
     },
     {
       "id": "pp-33-03-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Martha meets Jesus on the road",
-        "She calls her sister",
-        "Mary comes quickly",
-        "Jesus asks where he has been laid"
+        "Jesus says let us go to Judaea",
+        "The disciples warn him",
+        "He says Lazarus is dead",
+        "Thomas urges them to go"
       ],
-      "explain": "God does not mind our honest: if only you had been here."
+      "explain": "Faith may walk toward danger for love's sake."
     },
     {
       "id": "pp-33-03-e5",
       "type": "multiple_choice",
-      "prompt": "What did some of the mourners ask when Jesus wept?",
+      "prompt": "Which disciple said, Let us also go?",
       "options": [
-        "Could he not have kept this man from dying",
-        "Who is this man",
-        "Where is his mother",
-        "Why is he late for dinner"
+        "Thomas",
+        "Judas",
+        "Philip",
+        "Matthew"
       ],
       "answer": 0,
-      "explain": "Even in the presence of Jesus the question why was heard."
+      "explain": "He spoke with loyal courage."
     }
   ],
-  "reflection": "What honest sentence would you like to say to Jesus?",
+  "reflection": "What step of love feels risky to you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

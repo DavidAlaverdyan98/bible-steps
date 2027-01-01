@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "A prayer and twin sons",
+  "passageLabel": "The Book of Genesis, the twenty-fifth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 25,
+    "verses": "19-26"
+  },
+  "estMinutes": 4,
+  "summary": "Rebekah had no children, and Isaac prayed to the Lord for her. When the twins struggled within her, she asked God why, and he told her that two nations were in her womb and the elder would serve the younger.",
+  "exercises": [
+    {
+      "id": "pp-4-06-e1",
+      "type": "fill_gap",
+      "text": "The Lord said, the elder shall serve the ___.",
+      "options": [
+        "king",
+        "younger",
+        "father"
+      ],
+      "answer": 1,
+      "explain": "God's choice overturned the usual order of the family."
+    },
+    {
+      "id": "pp-4-06-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Isaac",
+          "right": "Prayed for his barren wife"
+        },
+        {
+          "left": "Rebekah",
+          "right": "Asked God about the struggle"
+        },
+        {
+          "left": "Esau",
+          "right": "Born first, red and hairy"
+        },
+        {
+          "left": "Jacob",
+          "right": "Born holding his brother's heel"
+        }
+      ],
+      "explain": "Even before birth God knew the two boys."
+    },
+    {
+      "id": "pp-4-06-e3",
+      "type": "true_false",
+      "statement": "Isaac prayed for his wife, and the Lord heard him.",
+      "answer": true,
+      "explain": "The long wait ended after he brought the need to God."
+    },
+    {
+      "id": "pp-4-06-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Rebekah do when the children struggled within her?",
+      "options": [
+        "She called for a physician from Egypt",
+        "She returned to her brother's house",
+        "She hid the news from her husband",
+        "She went to ask the Lord"
+      ],
+      "answer": 3,
+      "explain": "She took her worry straight to God."
+    },
+    {
+      "id": "pp-4-06-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaac entreats the Lord for his wife",
+        "Rebekah conceives",
+        "She asks the Lord about the struggle",
+        "Esau is born, and then Jacob"
+      ],
+      "explain": "Prayer stands at the beginning of both lives."
+    }
+  ],
+  "reflection": "What need in your home could you bring to God in prayer together?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

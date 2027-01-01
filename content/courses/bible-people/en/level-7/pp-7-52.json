@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-52",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 52,
+  "version": 1,
+  "status": "draft",
+  "title": "Moses prays for a rebellious people",
+  "passageLabel": "The Book of Numbers, the fourteenth chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 14,
+    "verses": "1-25"
+  },
+  "estMinutes": 4,
+  "summary": "The people wept, wanted to return to Egypt and spoke of stoning those who trusted God. Moses pleaded for them, and the Lord pardoned them, though that generation would not see the land.",
+  "exercises": [
+    {
+      "id": "pp-7-52-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Moses appeal to when he prayed?",
+      "options": [
+        "The gold of the people",
+        "The Lord's patience and great mercy",
+        "The strength of the army",
+        "His own long service"
+      ],
+      "answer": 1,
+      "explain": "He asked according to God's own character."
+    },
+    {
+      "id": "pp-7-52-e2",
+      "type": "fill_gap",
+      "text": "The Lord is ___, and of great mercy, forgiving iniquity.",
+      "options": [
+        "weary",
+        "longsuffering",
+        "forgetful"
+      ],
+      "answer": 1,
+      "explain": "Moses used God's own words in prayer."
+    },
+    {
+      "id": "pp-7-52-e3",
+      "type": "true_false",
+      "statement": "Joshua and Caleb urged the people not to rebel against the Lord.",
+      "answer": true,
+      "explain": "They tore their clothes and spoke of the good land."
+    },
+    {
+      "id": "pp-7-52-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people weep and murmur",
+        "Joshua and Caleb encourage them",
+        "Moses prays for the people",
+        "The Lord pardons but the generation waits"
+      ],
+      "explain": "Caleb had another spirit and followed fully."
+    },
+    {
+      "id": "pp-7-52-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joshua and Caleb",
+          "right": "Did not fear the people of the land"
+        },
+        {
+          "left": "The people",
+          "right": "Spoke of choosing a new captain"
+        },
+        {
+          "left": "Moses",
+          "right": "Prayed for pardon"
+        },
+        {
+          "left": "The Lord",
+          "right": "Pardoned according to the word of Moses"
+        }
+      ],
+      "explain": "Forgiveness did not remove every consequence."
+    }
+  ],
+  "reflection": "What does it mean to pray according to who God is?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

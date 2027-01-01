@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-60",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 60,
+  "version": 1,
+  "status": "draft",
+  "title": "Remember the wilderness",
+  "passageLabel": "The Book of Deuteronomy, the eighth chapter",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 8,
+    "verses": "1-18"
+  },
+  "estMinutes": 4,
+  "summary": "Moses reminded Israel that God led them forty years to humble them and to show that man lives not by bread alone. In the good land they must not forget him or think their own power brought them wealth.",
+  "exercises": [
+    {
+      "id": "pp-7-60-e1",
+      "type": "multiple_choice",
+      "prompt": "What lesson did the manna teach?",
+      "options": [
+        "Food comes from hard bargaining",
+        "Everyone must grow his own grain",
+        "Man doth not live by bread only",
+        "Bread is the only thing that matters"
+      ],
+      "answer": 2,
+      "explain": "Jesus quoted these words when he was tempted."
+    },
+    {
+      "id": "pp-7-60-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God leads Israel through the wilderness",
+        "He feeds them with manna",
+        "He brings them toward a good land",
+        "They are warned not to forget him"
+      ],
+      "explain": "Gratitude is the guard against pride."
+    },
+    {
+      "id": "pp-7-60-e3",
+      "type": "true_false",
+      "statement": "The people needed new clothes every year in the wilderness.",
+      "answer": false,
+      "explain": "Their clothes did not wear out during the forty years. God cared for them in small things as well as great."
+    },
+    {
+      "id": "pp-7-60-e4",
+      "type": "fill_gap",
+      "text": "Thou shalt remember the Lord thy God: for it is he that giveth thee ___ to get wealth.",
+      "options": [
+        "power",
+        "permission",
+        "coins"
+      ],
+      "answer": 0,
+      "explain": "Success is also a gift from God."
+    },
+    {
+      "id": "pp-7-60-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Forty years",
+          "right": "The time in the wilderness"
+        },
+        {
+          "left": "Manna",
+          "right": "Taught dependence on God's word"
+        },
+        {
+          "left": "The good land",
+          "right": "A place of brooks, wheat and vines"
+        },
+        {
+          "left": "Pride",
+          "right": "The danger of forgetting the Lord"
+        }
+      ],
+      "explain": "Plenty can be a harder test than hunger."
+    }
+  ],
+  "reflection": "How can you remember God in times of plenty?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,22 +6,22 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "My brother's face",
-  "passageLabel": "Jacob and Esau make peace in Genesis",
+  "title": "God remembered Rachel",
+  "passageLabel": "The Book of Genesis, the thirtieth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 33,
-    "verses": "1-17"
+    "chapter": 30,
+    "verses": "1-8,22-24"
   },
   "estMinutes": 4,
-  "summary": "Jacob walks ahead of his family toward the brother he once deceived. Esau runs to him, throws his arms around him, and both of them weep. Jacob says that seeing Esau's friendly face is like seeing the face of God.",
+  "summary": "Rachel envied her sister and cried to Jacob for children, and Jacob answered that only God could give them. At last God remembered her and listened to her, and she bore Joseph.",
   "exercises": [
     {
       "id": "pp-5-08-e1",
       "type": "true_false",
-      "statement": "At first Esau did not want to accept Jacob's gifts.",
+      "statement": "Jacob told Rachel that he was not in the place of God.",
       "answer": true,
-      "explain": "He said that he had enough, but Jacob urged him, and he took them."
+      "explain": "He knew that new life was not in any person's power."
     },
     {
       "id": "pp-5-08-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Jacob",
-          "right": "Comes with bowed head"
+          "left": "Rachel",
+          "right": "Envied her sister"
         },
         {
-          "left": "Esau",
-          "right": "Runs with open arms"
+          "left": "Bilhah",
+          "right": "Her maid who bore sons for her"
         },
         {
-          "left": "The children",
-          "right": "Are God's gift, says Jacob"
+          "left": "Dan",
+          "right": "God has judged me"
         },
         {
-          "left": "The herds",
-          "right": "Offered as a present"
+          "left": "Joseph",
+          "right": "The Lord shall add to me another son"
         }
       ],
-      "explain": "Twenty years of fear ended in a few moments."
+      "explain": "Rivalry in the home was real, yet God still heard."
     },
     {
       "id": "pp-5-08-e3",
       "type": "fill_gap",
-      "text": "To see your face is like seeing the face of ___.",
+      "text": "And God remembered Rachel, and God ___ to her.",
       "options": [
-        "a king",
-        "an angel",
-        "God"
+        "shouted",
+        "returned",
+        "hearkened"
       ],
       "answer": 2,
-      "explain": "Forgiveness showed Jacob something of God himself."
+      "explain": "Her long sorrow was not forgotten by him."
     },
     {
       "id": "pp-5-08-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jacob sees Esau coming",
-        "The brothers embrace and weep",
-        "The family comes near and bows",
-        "Esau accepts the gift"
+        "Rachel envies her sister",
+        "She asks Jacob for children",
+        "Her maid bears sons in her name",
+        "God remembers Rachel and Joseph is born"
       ],
-      "explain": "What Jacob had feared most became one of his best days."
+      "explain": "Human plans gave way at last to God's gift."
     },
     {
       "id": "pp-5-08-e5",
       "type": "multiple_choice",
-      "prompt": "What did Esau do first when he saw his brother?",
+      "prompt": "What did Rachel call the son born to her at last?",
       "options": [
-        "He counted the animals",
-        "He ran to meet him and embraced him",
-        "He asked for his birthright",
-        "He turned away"
+        "Judah",
+        "Joseph",
+        "Naphtali",
+        "Reuben"
       ],
       "answer": 1,
-      "explain": "The anger of many years was gone."
+      "explain": "The name expresses her hope that the Lord would add another son."
     }
   ],
-  "reflection": "Is there someone whose face you have avoided for a long time?",
+  "reflection": "When waiting has made you bitter, what helps you turn back to God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

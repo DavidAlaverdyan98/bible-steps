@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "The siege of Samaria",
+  "passageLabel": "The Second Book of the Kings, the sixth chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 6,
+    "verses": "24-33"
+  },
+  "estMinutes": 4,
+  "summary": "Syria besieged Samaria, and the famine was terrible. The king tore his clothes in grief, wore sackcloth and in his anger blamed Elisha, asking why he should wait for the Lord any longer.",
+  "exercises": [
+    {
+      "id": "pp-18-15-e1",
+      "type": "true_false",
+      "statement": "There was plenty of food in Samaria during the siege.",
+      "answer": false,
+      "explain": "The famine in Samaria was great during the siege. The people suffered deeply."
+    },
+    {
+      "id": "pp-18-15-e2",
+      "type": "fill_gap",
+      "text": "And it came to pass after this, that Ben-hadad king of Syria gathered all his host, and ___ Samaria.",
+      "options": [
+        "built",
+        "besieged",
+        "rescued"
+      ],
+      "answer": 1,
+      "explain": "The city was cut off."
+    },
+    {
+      "id": "pp-18-15-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ben-hadad lays siege",
+        "Famine grows severe",
+        "The king tears his clothes",
+        "He sends to Elisha in anger"
+      ],
+      "explain": "The darkest hour came before a promise of relief."
+    },
+    {
+      "id": "pp-18-15-e4",
+      "type": "multiple_choice",
+      "prompt": "Whom did the king blame for the trouble?",
+      "options": [
+        "The priests",
+        "Elisha",
+        "His own servants",
+        "The Syrians only"
+      ],
+      "answer": 1,
+      "explain": "Desperation led him to turn on the prophet."
+    },
+    {
+      "id": "pp-18-15-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ben-hadad",
+          "right": "King of Syria"
+        },
+        {
+          "left": "Samaria",
+          "right": "City under siege"
+        },
+        {
+          "left": "Sackcloth",
+          "right": "Worn beneath the king's clothes"
+        },
+        {
+          "left": "Elders",
+          "right": "Sat with Elisha in his house"
+        }
+      ],
+      "explain": "Suffering tests whether people will wait for God."
+    }
+  ],
+  "reflection": "What do you do when waiting for God feels too hard?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

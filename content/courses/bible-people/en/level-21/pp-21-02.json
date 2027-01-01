@@ -6,46 +6,46 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "A lesson at the wheel",
-  "passageLabel": "Jeremiah watches the potter in the book of Jeremiah",
+  "title": "An almond branch and a pot",
+  "passageLabel": "The Book of Jeremiah, the first chapter",
   "passageRef": {
     "book": "JER",
-    "chapter": 18,
-    "verses": "1-12"
+    "chapter": 1,
+    "verses": "11-19"
   },
   "estMinutes": 4,
-  "summary": "God does not explain his message in words but sends Jeremiah to a workshop. There a man is shaping a pot on the wheel, and it goes wrong under his hands. He begins again with the same clay, and Jeremiah understands that God is free to begin again with his people.",
+  "summary": "Jeremiah saw an almond rod, and God said he watches over his word to perform it. He also saw a boiling pot facing north, a sign of trouble coming, and God made him like a fortified city.",
   "exercises": [
     {
       "id": "pp-21-02-e1",
       "type": "fill_gap",
-      "text": "The potter formed it into another ___, as seemed good to him.",
+      "text": "Thou hast well seen: for I will hasten my ___ to perform it.",
       "options": [
-        "vessel",
-        "coin",
-        "brick"
+        "word",
+        "cloud",
+        "horse"
       ],
       "answer": 0,
-      "explain": "A failed pot was not the end of the clay."
+      "explain": "God keeps watch over what he has said."
     },
     {
       "id": "pp-21-02-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God sends Jeremiah to the workshop",
-        "The clay goes wrong on the wheel",
-        "God speaks about the nations",
-        "The people refuse to change"
+        "God asks what Jeremiah sees",
+        "He sees an almond rod",
+        "Then he sees a boiling pot",
+        "God makes him a fortified city"
       ],
-      "explain": "Everyday work became a sermon."
+      "explain": "The prophet was warned and equipped."
     },
     {
       "id": "pp-21-02-e3",
       "type": "true_false",
-      "statement": "The message says that nothing can change God's plan for a nation.",
+      "statement": "God showed Jeremiah a golden lamp and a silver trumpet.",
       "answer": false,
-      "explain": "If a nation turns from evil, God is ready to turn away the disaster."
+      "explain": "God showed Jeremiah an almond rod and a seething pot. Both were signs with a meaning."
     },
     {
       "id": "pp-21-02-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The potter",
-          "right": "Works patiently"
+          "left": "Almond rod",
+          "right": "God will hasten his word"
         },
         {
-          "left": "The clay",
-          "right": "Can be shaped again"
+          "left": "Seething pot",
+          "right": "Trouble from the north"
         },
         {
-          "left": "The wheel",
-          "right": "Keeps turning"
+          "left": "Iron pillar",
+          "right": "What God made Jeremiah"
         },
         {
-          "left": "The stubborn heart",
-          "right": "Goes its own way"
+          "left": "Dismayed",
+          "right": "What Jeremiah must not be"
         }
       ],
-      "explain": "Clay that stays soft can still become something beautiful."
+      "explain": "God strengthens those he sends."
     },
     {
       "id": "pp-21-02-e5",
       "type": "multiple_choice",
-      "prompt": "How did the people answer God's call to turn back?",
+      "prompt": "From which direction would the evil come?",
       "options": [
-        "Send us a king",
-        "Teach us more",
-        "We will follow our own plans",
-        "We are sorry"
+        "The west",
+        "The east",
+        "The north",
+        "The south"
       ],
       "answer": 2,
-      "explain": "They did not want the potter to touch them."
+      "explain": "Kingdoms of the north would come."
     }
   ],
-  "reflection": "Where do you feel God's hands shaping you, even if it is not comfortable?",
+  "reflection": "What gives you strength when a hard task is near?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

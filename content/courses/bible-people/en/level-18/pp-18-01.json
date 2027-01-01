@@ -6,28 +6,28 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Twelve pairs of oxen",
-  "passageLabel": "Elisha is called in the first book of Kings",
+  "title": "Leaving the plough",
+  "passageLabel": "The First Book of the Kings, the nineteenth chapter",
   "passageRef": {
     "book": "1KI",
     "chapter": 19,
     "verses": "19-21"
   },
   "estMinutes": 4,
-  "summary": "Elisha is ploughing a field with twelve pairs of oxen when the prophet Elijah passes by and throws a cloak over him. He understands at once what it means. He says goodbye to his parents, gives a feast and follows Elijah as his helper.",
+  "summary": "Elijah cast his cloak on Elisha while Elisha was plowing with oxen. Elisha slaughtered a yoke of oxen, gave a farewell meal to the people and followed Elijah to minister to him.",
   "exercises": [
     {
       "id": "pp-18-01-e1",
       "type": "multiple_choice",
-      "prompt": "What did Elisha use as firewood for the farewell meal?",
+      "prompt": "What did Elisha do with the meat of the oxen?",
       "options": [
-        "The door of his house",
-        "His old bed",
-        "The wooden gear of his oxen",
-        "Branches from the forest"
+        "He sold it in the market",
+        "He gave it to the king",
+        "He gave it to the people",
+        "He kept it for himself"
       ],
       "answer": 2,
-      "explain": "After that there was no plough to come back to."
+      "explain": "It became a farewell meal."
     },
     {
       "id": "pp-18-01-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The thrown cloak",
-          "right": "A call without words"
+          "left": "Shaphat",
+          "right": "Father of Elisha"
         },
         {
-          "left": "The oxen",
-          "right": "Become a meal"
+          "left": "Twelve yoke",
+          "right": "Oxen before Elisha"
         },
         {
-          "left": "The neighbours",
-          "right": "Eat with him"
+          "left": "Cast his mantle",
+          "right": "Elijah's sign of calling"
         },
         {
-          "left": "Elijah",
-          "right": "His new master"
+          "left": "Ministered",
+          "right": "What Elisha did for Elijah"
         }
       ],
-      "explain": "Elisha turned what he had into a gift for others."
+      "explain": "A calling often begins with serving."
     },
     {
       "id": "pp-18-01-e3",
       "type": "true_false",
-      "statement": "Elisha was working with the twelfth pair of oxen himself.",
-      "answer": true,
-      "explain": "God called him in the middle of his everyday work."
+      "statement": "Elisha was mending nets when Elijah found him.",
+      "answer": false,
+      "explain": "Elisha was plowing when Elijah found him. God can call people from ordinary work."
     },
     {
       "id": "pp-18-01-e4",
       "type": "fill_gap",
-      "text": "Let me kiss my father and my ___ goodbye, and then I will follow you.",
+      "text": "He boiled their flesh with the instruments of the ___, and gave unto the people.",
       "options": [
-        "teacher",
-        "mother",
-        "king"
+        "tents",
+        "oxen",
+        "ships"
       ],
       "answer": 1,
-      "explain": "Elisha left with love and not in anger."
+      "explain": "Nothing was left to go back to."
     },
     {
       "id": "pp-18-01-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Elisha works in the field",
-        "Elijah throws his cloak on him",
-        "Elisha runs after him",
-        "He becomes Elijah's servant"
+        "Elisha plows with the oxen",
+        "Elijah casts his mantle on him",
+        "Elisha prepares a meal for the people",
+        "Elisha follows Elijah"
       ],
-      "explain": "The future prophet began by serving."
+      "explain": "He made a clean break and began."
     }
   ],
-  "reflection": "What would you have to let go of if God called you to something new?",
+  "reflection": "Is there something you need to let go of to answer a call?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-42",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 42,
+  "version": 1,
+  "status": "draft",
+  "title": "You are the man",
+  "passageLabel": "The Second Book of Samuel, the twelfth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 12,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Nathan told David of a rich man who took a poor man's only lamb. David was angry, and Nathan said, Thou art the man, and David confessed, I have sinned against the Lord.",
+  "exercises": [
+    {
+      "id": "pp-15-42-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the rich man in Nathan's story take?",
+      "options": [
+        "The poor man's money",
+        "The poor man's one little ewe lamb",
+        "The poor man's field",
+        "The poor man's house"
+      ],
+      "answer": 1,
+      "explain": "The story made David judge himself."
+    },
+    {
+      "id": "pp-15-42-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nathan tells of a rich and a poor man",
+        "David is angry",
+        "Nathan says, thou art the man",
+        "David confesses and is forgiven"
+      ],
+      "explain": "Honest repentance is the way back."
+    },
+    {
+      "id": "pp-15-42-e3",
+      "type": "fill_gap",
+      "text": "And Nathan said to David, Thou art the ___.",
+      "options": [
+        "king",
+        "man",
+        "shepherd"
+      ],
+      "answer": 1,
+      "explain": "The parable turned into a mirror."
+    },
+    {
+      "id": "pp-15-42-e4",
+      "type": "true_false",
+      "statement": "David confessed that he had sinned against the Lord.",
+      "answer": true,
+      "explain": "He did not deny it or shift the blame."
+    },
+    {
+      "id": "pp-15-42-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nathan",
+          "right": "Sent by the Lord to David"
+        },
+        {
+          "left": "Poor man",
+          "right": "Nourished one little lamb"
+        },
+        {
+          "left": "David",
+          "right": "Said the man should surely die"
+        },
+        {
+          "left": "Forgiveness",
+          "right": "The Lord hath put away thy sin"
+        }
+      ],
+      "explain": "God's mercy did not erase every consequence."
+    }
+  ],
+  "reflection": "Who has the courage to tell you the truth, and do you listen?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

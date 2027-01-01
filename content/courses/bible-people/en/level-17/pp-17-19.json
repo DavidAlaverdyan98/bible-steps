@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Not alone",
+  "passageLabel": "The Letter to the Romans, the eleventh chapter",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 11,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "Paul says God has not cast away his people. He recalls Elijah, who thought he alone was left, and God's answer that seven thousand had not bowed to Baal.",
+  "exercises": [
+    {
+      "id": "pp-17-19-e1",
+      "type": "true_false",
+      "statement": "Elijah thought that thousands stood faithfully beside him.",
+      "answer": false,
+      "explain": "Elijah thought that he alone was left. God knew of others he did not see."
+    },
+    {
+      "id": "pp-17-19-e2",
+      "type": "multiple_choice",
+      "prompt": "What answer did God give to Elijah?",
+      "options": [
+        "Stop praying",
+        "I have reserved seven thousand men",
+        "You are the only one left",
+        "Go back to Jezebel"
+      ],
+      "answer": 1,
+      "explain": "God keeps a faithful remnant."
+    },
+    {
+      "id": "pp-17-19-e3",
+      "type": "fill_gap",
+      "text": "At this present time also there is a ___ according to the election of grace.",
+      "options": [
+        "crowd",
+        "remnant",
+        "kingdom"
+      ],
+      "answer": 1,
+      "explain": "Grace preserves God's people."
+    },
+    {
+      "id": "pp-17-19-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God has not cast away his people",
+        "Elijah said he was left alone",
+        "God reserved seven thousand",
+        "There is a remnant by grace"
+      ],
+      "explain": "Hope grows when we see God's view."
+    },
+    {
+      "id": "pp-17-19-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Paul",
+          "right": "An Israelite of the tribe of Benjamin"
+        },
+        {
+          "left": "Seven thousand",
+          "right": "Had not bowed to Baal"
+        },
+        {
+          "left": "Remnant",
+          "right": "Kept by grace"
+        },
+        {
+          "left": "Works",
+          "right": "Not the ground of grace"
+        }
+      ],
+      "explain": "Election of grace leaves no room for boasting."
+    }
+  ],
+  "reflection": "Where do you feel alone, and who might be standing with you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

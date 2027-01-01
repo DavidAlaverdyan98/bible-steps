@@ -6,34 +6,34 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "A speech among the philosophers",
-  "passageLabel": "Paul in Athens in the Acts of the Apostles",
+  "title": "Cyprus",
+  "passageLabel": "The Acts of the Apostles, the thirteenth chapter",
   "passageRef": {
     "book": "ACT",
-    "chapter": 17,
-    "verses": "16-34"
+    "chapter": 13,
+    "verses": "4-12"
   },
   "estMinutes": 4,
-  "summary": "Athens is full of temples and statues, and Paul's heart is heavy when he sees them. He talks with people in the market every day, until some philosophers want to hear more. He begins his speech with an altar that he has discovered in their own city.",
+  "summary": "Barnabas and Saul sailed to Cyprus and preached in the synagogues. A sorcerer tried to turn the deputy from the faith, but Saul, also called Paul, rebuked him, and the deputy believed.",
   "exercises": [
     {
       "id": "pp-36-09-e1",
       "type": "fill_gap",
-      "text": "In him we live and ___ and have our being.",
+      "text": "Then Saul, who also is called Paul, filled with the Holy ___, set his eyes on him.",
       "options": [
-        "sleep",
-        "trade",
-        "move"
+        "oil",
+        "wine",
+        "Ghost"
       ],
       "answer": 2,
-      "explain": "Paul showed them that God is nearer than they think."
+      "explain": "The Spirit gave him courage."
     },
     {
       "id": "pp-36-09-e2",
       "type": "true_false",
-      "statement": "Paul began by insulting the religion of the people of Athens.",
-      "answer": false,
-      "explain": "He started with something that they knew and said that they were very religious."
+      "statement": "Saul is also called Paul from this point in Acts.",
+      "answer": true,
+      "explain": "The new name appears here."
     },
     {
       "id": "pp-36-09-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The altar",
-          "right": "To an unknown god"
+          "left": "Cyprus",
+          "right": "The island"
         },
         {
-          "left": "The philosophers",
-          "right": "Love to hear something new"
+          "left": "Salamis",
+          "right": "Where they preached first"
         },
         {
-          "left": "The resurrection",
-          "right": "Makes some of them laugh"
+          "left": "Sergius Paulus",
+          "right": "A prudent deputy"
         },
         {
-          "left": "Dionysius and Damaris",
-          "right": "Come to believe"
+          "left": "Elymas",
+          "right": "The sorcerer"
         }
       ],
-      "explain": "Some mocked, some wanted to hear more, and a few believed."
+      "explain": "The deputy was astonished at the teaching."
     },
     {
       "id": "pp-36-09-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Paul walks through the city",
-        "He talks with people in the market",
-        "He speaks before the council",
-        "A few join him"
+        "They sail to Cyprus",
+        "They preach in Salamis",
+        "They come to Paphos",
+        "The deputy believes"
       ],
-      "explain": "Paul looked for a bridge before he spoke of what was new."
+      "explain": "The first mission bore fruit."
     },
     {
       "id": "pp-36-09-e5",
       "type": "multiple_choice",
-      "prompt": "Whose words did Paul quote to the people of Athens?",
+      "prompt": "What did the sorcerer try to do?",
       "options": [
-        "The emperor",
-        "The apostle Peter",
-        "Their own poets",
-        "King David"
+        "Heal the sick",
+        "Sell idols to Paul",
+        "Turn the deputy from the faith",
+        "Steal the ship"
       ],
       "answer": 2,
-      "explain": "We are God's children, one of their poets had written."
+      "explain": "He opposed the message."
     }
   ],
-  "reflection": "What bridge could you find in order to speak about God with someone who thinks differently?",
+  "reflection": "Where have you seen truth answer deception?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

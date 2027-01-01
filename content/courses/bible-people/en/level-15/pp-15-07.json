@@ -6,52 +6,52 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "Goodbye in the field",
-  "passageLabel": "David must leave Jonathan in the first book of Samuel",
+  "title": "The Lord my shepherd",
+  "passageLabel": "Psalms, the twenty-third psalm",
   "passageRef": {
-    "book": "1SA",
-    "chapter": 20,
-    "verses": "24-42"
+    "book": "PSA",
+    "chapter": 23,
+    "verses": "1-6"
   },
   "estMinutes": 4,
-  "summary": "David hides in the field while his friend Jonathan finds out what King Saul has decided. The answer is terrible: Saul wants David to die. An arrow tells David to flee, and the two friends weep as they say goodbye.",
+  "summary": "David sang that the Lord is his shepherd and he shall not want. God leads him beside still waters and stays with him even in the valley of the shadow of death.",
   "exercises": [
     {
       "id": "pp-15-07-e1",
       "type": "multiple_choice",
-      "prompt": "What did Saul notice at the feast of the new moon?",
+      "prompt": "What does the psalm say God prepares before David?",
       "options": [
-        "A broken harp",
-        "David's empty place",
-        "A missing crown",
-        "A letter from Samuel"
+        "A fortress",
+        "A table",
+        "A crown of gold",
+        "A ship"
       ],
       "answer": 1,
-      "explain": "On the second day he asked where the son of Jesse was."
+      "explain": "Care is shown even in front of enemies."
     },
     {
       "id": "pp-15-07-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "David hides in the field",
-        "Saul asks about him at the table",
-        "Jonathan shoots the arrows",
-        "The friends say goodbye"
+        "The Lord is my shepherd",
+        "He leads me beside still waters",
+        "I walk through the valley of the shadow",
+        "I will dwell in the house of the Lord"
       ],
-      "explain": "From this day David is a man without a home."
+      "explain": "The psalm moves from pasture to home."
     },
     {
       "id": "pp-15-07-e3",
       "type": "fill_gap",
-      "text": "When they parted, David wept ___ of all.",
+      "text": "He maketh me to lie down in green ___.",
       "options": [
-        "most",
-        "least",
-        "first"
+        "pastures",
+        "mountains",
+        "houses"
       ],
       "answer": 0,
-      "explain": "A brave warrior was not ashamed of his tears."
+      "explain": "The shepherd knows the sheep's need for rest."
     },
     {
       "id": "pp-15-07-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The empty seat",
-          "right": "Shows that David is gone"
+          "left": "Still waters",
+          "right": "Where God leads him"
         },
         {
-          "left": "The far arrow",
-          "right": "Means that he must flee"
+          "left": "Rod and staff",
+          "right": "Comfort in the dark valley"
         },
         {
-          "left": "The three bows",
-          "right": "Show David's respect"
+          "left": "Oil",
+          "right": "Poured on the head"
         },
         {
-          "left": "The oath",
-          "right": "Binds their children too"
+          "left": "Cup",
+          "right": "Runs over"
         }
       ],
-      "explain": "Their friendship was stronger than the king's anger."
+      "explain": "A shepherd king knew what sheep need."
     },
     {
       "id": "pp-15-07-e5",
       "type": "true_false",
-      "statement": "The boy who picked up the arrows knew their secret meaning.",
-      "answer": false,
-      "explain": "Only Jonathan and David knew what the arrows meant."
+      "statement": "David says that he will fear no evil, for God is with him.",
+      "answer": true,
+      "explain": "God's presence is the reason for courage."
     }
   ],
-  "reflection": "Which friend stood by you when it cost them something?",
+  "reflection": "Where do you most need God as your shepherd now?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

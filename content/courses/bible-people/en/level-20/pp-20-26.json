@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-26",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 26,
+  "version": 1,
+  "status": "draft",
+  "title": "Come and drink",
+  "passageLabel": "The Book of Isaiah, the fifty-fifth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 55,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "God invites the thirsty to come and buy without money. He asks the wicked to return to him, for his thoughts are higher than ours, and his word does not come back empty.",
+  "exercises": [
+    {
+      "id": "pp-20-26-e1",
+      "type": "true_false",
+      "statement": "God's invitation is without money and without price.",
+      "answer": true,
+      "explain": "Grace cannot be bought."
+    },
+    {
+      "id": "pp-20-26-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Thirsty",
+          "right": "Come to the waters"
+        },
+        {
+          "left": "Wicked",
+          "right": "Let him forsake his way"
+        },
+        {
+          "left": "Mercy",
+          "right": "God will abundantly pardon"
+        },
+        {
+          "left": "Rain",
+          "right": "His word will accomplish what he pleases"
+        }
+      ],
+      "explain": "God's word does its work."
+    },
+    {
+      "id": "pp-20-26-e3",
+      "type": "multiple_choice",
+      "prompt": "What does God say about his thoughts and our thoughts?",
+      "options": [
+        "They are not the same",
+        "He has none",
+        "They are identical",
+        "Ours are higher"
+      ],
+      "answer": 0,
+      "explain": "His ways are far above ours."
+    },
+    {
+      "id": "pp-20-26-e4",
+      "type": "fill_gap",
+      "text": "Seek ye the Lord while he may be ___, call ye upon him while he is near.",
+      "options": [
+        "found",
+        "named",
+        "heard"
+      ],
+      "answer": 0,
+      "explain": "The invitation is for now."
+    },
+    {
+      "id": "pp-20-26-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Come to the waters",
+        "Incline your ear",
+        "Seek the Lord while he may be found",
+        "His word shall not return void"
+      ],
+      "explain": "The call ends in assurance."
+    }
+  ],
+  "reflection": "What do you spend yourself on that does not satisfy?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

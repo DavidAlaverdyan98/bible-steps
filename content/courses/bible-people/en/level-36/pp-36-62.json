@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-62",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 62,
+  "version": 1,
+  "status": "draft",
+  "title": "I have finished the race",
+  "passageLabel": "Paul's second letter to Timothy, the fourth chapter",
+  "passageRef": {
+    "book": "2TI",
+    "chapter": 4,
+    "verses": "6-18"
+  },
+  "estMinutes": 4,
+  "summary": "Near the end Paul wrote that he had fought a good fight, finished his course and kept the faith. He asked for his cloke and books, said that only Luke was with him, and trusted the Lord to bring him safely home.",
+  "exercises": [
+    {
+      "id": "pp-36-62-e1",
+      "type": "true_false",
+      "statement": "At the end of his life Paul said that he had lost the faith.",
+      "answer": false,
+      "explain": "He said that he had kept the faith."
+    },
+    {
+      "id": "pp-36-62-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Crown of righteousness",
+          "right": "Laid up for him"
+        },
+        {
+          "left": "Demas",
+          "right": "Loved this present world"
+        },
+        {
+          "left": "Troas",
+          "right": "Where he left the cloke"
+        },
+        {
+          "left": "Mark",
+          "right": "Profitable for the ministry"
+        }
+      ],
+      "explain": "Even at the end Paul thought of others and of the work."
+    },
+    {
+      "id": "pp-36-62-e3",
+      "type": "multiple_choice",
+      "prompt": "Who alone was with Paul when he wrote?",
+      "options": [
+        "Demas",
+        "Mark",
+        "Titus",
+        "Luke"
+      ],
+      "answer": 3,
+      "explain": "Others had gone to different places."
+    },
+    {
+      "id": "pp-36-62-e4",
+      "type": "fill_gap",
+      "text": "I have fought a good fight, I have finished my course, I have kept the ___.",
+      "options": [
+        "silence",
+        "faith",
+        "house"
+      ],
+      "answer": 1,
+      "explain": "He looked back without regret."
+    },
+    {
+      "id": "pp-36-62-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul says the time of departure is near",
+        "He speaks of the crown that awaits",
+        "He asks Timothy to come soon",
+        "He says the Lord stood with him"
+      ],
+      "explain": "The life ends in hope, not in fear."
+    }
+  ],
+  "reflection": "What would you like to be able to say at the end of your own race?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

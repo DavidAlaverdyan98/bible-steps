@@ -6,59 +6,59 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Follow him, not me",
-  "passageLabel": "John points to Jesus in the Gospel of John",
+  "title": "Zechariah's song",
+  "passageLabel": "The Gospel of Luke, the first chapter",
   "passageRef": {
-    "book": "JHN",
+    "book": "LUK",
     "chapter": 1,
-    "verses": "29-42"
+    "verses": "67-80"
   },
   "estMinutes": 4,
-  "summary": "John stands with two of his own disciples when Jesus walks by. He could keep them for himself, but he points to Jesus with one short sentence. The two leave their teacher and follow Jesus, and they spend the rest of the day with him.",
+  "summary": "Filled with the Holy Ghost, Zacharias praised God for visiting and redeeming his people. He said the child would go before the Lord to prepare his ways and give light to those in darkness.",
   "exercises": [
     {
       "id": "pp-28-05-e1",
       "type": "true_false",
-      "statement": "John's words led his own disciples away from him.",
+      "statement": "Zacharias said his son would prepare the way of the Lord.",
       "answer": true,
-      "explain": "That was exactly what he wanted."
+      "explain": "John's task was named at birth."
     },
     {
       "id": "pp-28-05-e2",
       "type": "multiple_choice",
-      "prompt": "Which question did Jesus ask the two who followed him?",
+      "prompt": "What did Zacharias say God had done?",
       "options": [
-        "What are you looking for",
-        "Who sent you",
-        "Can you fish",
-        "How old are you"
+        "Visited and redeemed his people",
+        "Forgotten his covenant",
+        "Destroyed the temple",
+        "Built a new city"
       ],
       "answer": 0,
-      "explain": "With these words Jesus still opens many conversations."
+      "explain": "He blessed the God of Israel."
     },
     {
       "id": "pp-28-05-e3",
       "type": "fill_gap",
-      "text": "Come and ___, said Jesus, when they asked where he was staying.",
+      "text": "To give light to them that sit in ___ and in the shadow of death.",
       "options": [
-        "pay",
-        "see",
-        "wait"
+        "gold",
+        "darkness",
+        "silence"
       ],
       "answer": 1,
-      "explain": "He offered not a lecture but his company."
+      "explain": "The hope was for people in need."
     },
     {
       "id": "pp-28-05-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "John sees Jesus walking by",
-        "Two disciples follow Jesus",
-        "They stay with him that day",
-        "Andrew fetches Simon"
+        "Zacharias is filled with the Spirit",
+        "He blesses God",
+        "He speaks of the covenant",
+        "He speaks of his child's mission"
       ],
-      "explain": "One sentence from John set a whole chain in motion."
+      "explain": "Praise was full of hope."
     },
     {
       "id": "pp-28-05-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "John",
-          "right": "Points away from himself"
+          "left": "Covenant",
+          "right": "God remembered it"
         },
         {
-          "left": "Andrew",
-          "right": "Brings his brother"
+          "left": "Abraham",
+          "right": "The oath sworn to him"
         },
         {
-          "left": "Simon",
-          "right": "Receives the name Cephas"
+          "left": "Child",
+          "right": "Called the prophet of the Highest"
         },
         {
-          "left": "The other disciple",
-          "right": "Is not named"
+          "left": "Dayspring",
+          "right": "Has visited us"
         }
       ],
-      "explain": "A good guide steps aside when the goal is reached."
+      "explain": "The song links old promises to a new child."
     }
   ],
-  "reflection": "Who first pointed you to Jesus?",
+  "reflection": "What would you praise God for if you wrote your own song?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

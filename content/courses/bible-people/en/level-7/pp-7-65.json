@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-65",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 65,
+  "version": 1,
+  "status": "draft",
+  "title": "Moses sees the land and dies",
+  "passageLabel": "The Book of Deuteronomy, the thirty-fourth chapter",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 34,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Moses climbed mount Nebo, and the Lord showed him all the land. There he died in Moab, and no one knows his grave. Israel mourned him, and no prophet like him rose again.",
+  "exercises": [
+    {
+      "id": "pp-7-65-e1",
+      "type": "fill_gap",
+      "text": "His eye was not ___, nor his natural force abated.",
+      "options": [
+        "dim",
+        "open",
+        "large"
+      ],
+      "answer": 0,
+      "explain": "He remained vigorous until the end."
+    },
+    {
+      "id": "pp-7-65-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nebo",
+          "right": "The mountain where he looked at the land"
+        },
+        {
+          "left": "Moab",
+          "right": "Where he died"
+        },
+        {
+          "left": "Thirty days",
+          "right": "Israel wept for him"
+        },
+        {
+          "left": "Joshua",
+          "right": "Was full of the spirit of wisdom"
+        }
+      ],
+      "explain": "The story ends with honour and hope."
+    },
+    {
+      "id": "pp-7-65-e3",
+      "type": "true_false",
+      "statement": "The Lord showed Moses the land from mount Nebo before he died.",
+      "answer": true,
+      "explain": "He saw it, though he did not cross into it."
+    },
+    {
+      "id": "pp-7-65-e4",
+      "type": "multiple_choice",
+      "prompt": "What does the chapter say about the burial of Moses?",
+      "options": [
+        "He was carried back to Egypt",
+        "No man knows his sepulchre",
+        "His tomb is beside the Red sea",
+        "He lies in the city of Jerusalem"
+      ],
+      "answer": 1,
+      "explain": "God cared for his servant even in death."
+    },
+    {
+      "id": "pp-7-65-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses goes up from the plains of Moab",
+        "God shows him the whole land",
+        "Moses dies there",
+        "Joshua takes up the work"
+      ],
+      "explain": "The Bible says the Lord knew him face to face."
+    }
+  ],
+  "reflection": "What would you like to be remembered for as a servant of God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,59 +6,59 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "The young man with the cloaks",
-  "passageLabel": "Saul at the death of Stephen in the Acts of the Apostles",
+  "title": "Saul watches",
+  "passageLabel": "The Acts of the Apostles, the seventh chapter",
   "passageRef": {
     "book": "ACT",
     "chapter": 7,
     "verses": "54-60"
   },
   "estMinutes": 4,
-  "summary": "We meet Paul for the first time under his Hebrew name Saul, and it is a dark scene. Stephen is being stoned because of his faith, and Saul looks after the cloaks of the killers. He thinks that he is doing God a service.",
+  "summary": "The council stoned Stephen, and the witnesses laid their clothes at the feet of a young man named Saul. Stephen prayed for his killers, saying, lay not this sin to their charge.",
   "exercises": [
     {
       "id": "pp-36-01-e1",
       "type": "true_false",
-      "statement": "Saul was shocked and tried to stop the crowd.",
-      "answer": false,
-      "explain": "He agreed with the killing of Stephen."
+      "statement": "Saul was present when Stephen died.",
+      "answer": true,
+      "explain": "This is the first time we meet him."
     },
     {
       "id": "pp-36-01-e2",
       "type": "fill_gap",
-      "text": "Lord, do not hold this ___ against them! cried Stephen.",
+      "text": "And the witnesses laid down their clothes at a young man's feet, whose name was ___.",
       "options": [
-        "sin",
-        "stone",
-        "coat"
+        "Saul",
+        "Silas",
+        "Stephen"
       ],
       "answer": 0,
-      "explain": "Saul heard this prayer, and one day it was fulfilled in him."
+      "explain": "The persecutor was there as a young man."
     },
     {
       "id": "pp-36-01-e3",
       "type": "multiple_choice",
-      "prompt": "What did Stephen see before he died?",
+      "prompt": "What did Stephen pray for those who stoned him?",
       "options": [
-        "His family",
-        "A chariot of fire",
-        "Jesus standing at the right hand of God",
-        "The new temple"
+        "Take their children",
+        "Send fire upon them",
+        "Lay not this sin to their charge",
+        "Let them go hungry"
       ],
       "answer": 2,
-      "explain": "Stephen looked up while the stones were flying."
+      "explain": "His prayer echoed his Lord."
     },
     {
       "id": "pp-36-01-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The crowd becomes furious",
-        "Stephen sees heaven open",
-        "He is driven out of the city",
-        "He kneels down and prays"
+        "Stephen looks into heaven",
+        "The crowd drags him out",
+        "He prays for them",
+        "He falls asleep"
       ],
-      "explain": "Paul never forgot that he had once stood on the wrong side."
+      "explain": "Grace would later reach the man at their feet."
     },
     {
       "id": "pp-36-01-e5",
@@ -67,25 +67,25 @@
       "pairs": [
         {
           "left": "Stephen",
-          "right": "Dies with a prayer for others"
+          "right": "Full of the Holy Ghost"
         },
         {
-          "left": "The witnesses",
-          "right": "Take off their cloaks"
+          "left": "Heaven",
+          "right": "Opened in his sight"
         },
         {
-          "left": "The crowd",
-          "right": "Covers its ears"
+          "left": "Jesus",
+          "right": "Standing on God's right hand"
         },
         {
           "left": "Saul",
-          "right": "Stands by and agrees"
+          "right": "Kept the clothes"
         }
       ],
-      "explain": "Nobody there would have guessed what God would make of Saul."
+      "explain": "The one who watched would one day preach."
     }
   ],
-  "reflection": "Have you ever been sure that you were right and later seen that you were wrong?",
+  "reflection": "Is there a past moment you wish you had acted differently?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

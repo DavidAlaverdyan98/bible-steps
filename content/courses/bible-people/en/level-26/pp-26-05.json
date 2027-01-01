@@ -6,40 +6,40 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Standing for the book",
-  "passageLabel": "The people hear God's law in the book of Nehemiah",
+  "title": "Mockery and prayer",
+  "passageLabel": "The Book of Nehemiah, the fourth chapter",
   "passageRef": {
     "book": "NEH",
-    "chapter": 8,
-    "verses": "1-12"
+    "chapter": 4,
+    "verses": "1-9"
   },
   "estMinutes": 4,
-  "summary": "The wall is finished, and all the people come together in the open square by the Water Gate. From early morning until midday they listen to Ezra reading from the law. Teachers walk among them and explain, so that everyone can follow.",
+  "summary": "Sanballat and Tobiah mocked the builders and said even a fox would break the wall. The people prayed to God and kept on building, for they had a mind to work.",
   "exercises": [
     {
       "id": "pp-26-05-e1",
       "type": "fill_gap",
-      "text": "Ezra stood on a ___ platform that had been made for the occasion.",
+      "text": "So built we the wall; and all the wall was joined together unto the half thereof: for the people had a mind to ___.",
       "options": [
-        "stone",
-        "golden",
-        "wooden"
+        "run",
+        "rest",
+        "work"
       ],
       "answer": 2,
-      "explain": "Everybody was to see him and hear him well."
+      "explain": "Effort kept the work going."
     },
     {
       "id": "pp-26-05-e2",
       "type": "multiple_choice",
-      "prompt": "What did the people do when Ezra opened the book?",
+      "prompt": "What did Tobiah say would break their wall?",
       "options": [
-        "They stood up",
-        "They went home",
-        "They began to eat",
-        "They sat down"
+        "A fox",
+        "An army",
+        "A flood",
+        "A storm"
       ],
       "answer": 0,
-      "explain": "They showed how much God's word meant to them."
+      "explain": "His words were meant to discourage."
     },
     {
       "id": "pp-26-05-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Ezra",
-          "right": "Reads from the law"
+          "left": "Sanballat",
+          "right": "Mocked the Jews"
         },
         {
-          "left": "The Levites",
-          "right": "Explain the words"
+          "left": "Tobiah",
+          "right": "Said a fox would break it"
         },
         {
-          "left": "Nehemiah",
-          "right": "Tells the people not to mourn"
+          "left": "Prayer",
+          "right": "Hear, O our God"
         },
         {
-          "left": "The people",
-          "right": "Lift their hands and say amen"
+          "left": "Watch",
+          "right": "Set day and night"
         }
       ],
-      "explain": "After the wall was built, the hearts were built up too."
+      "explain": "Prayer and watchfulness go hand in hand."
     },
     {
       "id": "pp-26-05-e4",
       "type": "true_false",
-      "statement": "Only the men were allowed to listen to the reading.",
-      "answer": false,
-      "explain": "Men, women and all who could understand were there."
+      "statement": "The people had a mind to work despite mockery.",
+      "answer": true,
+      "explain": "They did not stop."
     },
     {
       "id": "pp-26-05-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The people gather in the square",
-        "Ezra opens the book",
-        "The Levites explain it",
-        "The people go to eat and to share"
+        "The enemies hear of the building",
+        "They mock the workers",
+        "Nehemiah prays",
+        "The wall reaches half its height"
       ],
-      "explain": "Nehemiah knew that a city needs more than walls: it needs God's word and shared joy."
+      "explain": "Ridicule could not stop faithful work."
     }
   ],
-  "reflection": "When did a passage from the Bible last become really clear to you?",
+  "reflection": "How do you respond when people laugh at what you are doing for good?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

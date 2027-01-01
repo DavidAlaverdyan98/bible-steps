@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-39",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 39,
+  "version": 1,
+  "status": "draft",
+  "title": "The word comes true",
+  "passageLabel": "The Second Book of the Chronicles, the thirty-sixth chapter",
+  "passageRef": {
+    "book": "2CH",
+    "chapter": 36,
+    "verses": "15-23"
+  },
+  "estMinutes": 4,
+  "summary": "Because the people mocked God's messengers, Jerusalem fell and its people served in Babylon. Seventy years passed as Jeremiah had said, and King Cyrus let them return to build God's house.",
+  "exercises": [
+    {
+      "id": "pp-21-39-e1",
+      "type": "fill_gap",
+      "text": "To fulfil the word of the Lord by the mouth of ___, until the land had enjoyed her sabbaths.",
+      "options": [
+        "Jeremiah",
+        "Baruch",
+        "Hananiah"
+      ],
+      "answer": 0,
+      "explain": "The seventy years were fulfilled."
+    },
+    {
+      "id": "pp-21-39-e2",
+      "type": "multiple_choice",
+      "prompt": "Which king made a proclamation to build the house of God again?",
+      "options": [
+        "Zedekiah",
+        "Nebuchadnezzar",
+        "Cyrus",
+        "Pharaoh"
+      ],
+      "answer": 2,
+      "explain": "God stirred his spirit."
+    },
+    {
+      "id": "pp-21-39-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Messengers",
+          "right": "Mocked by the people"
+        },
+        {
+          "left": "Vessels",
+          "right": "Carried to Babylon"
+        },
+        {
+          "left": "Cyrus",
+          "right": "King of Persia"
+        },
+        {
+          "left": "Threescore and ten",
+          "right": "Years of desolation"
+        }
+      ],
+      "explain": "God keeps every word, both warning and promise."
+    },
+    {
+      "id": "pp-21-39-e4",
+      "type": "true_false",
+      "statement": "The Lord sent messengers because he had compassion on his people.",
+      "answer": true,
+      "explain": "He warned them in love."
+    },
+    {
+      "id": "pp-21-39-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God sends messengers",
+        "The people mock them",
+        "The city is destroyed and captives taken",
+        "Cyrus proclaims the return"
+      ],
+      "explain": "The word of the Lord was fulfilled."
+    }
+  ],
+  "reflection": "What hope does a kept promise give you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

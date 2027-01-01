@@ -1,0 +1,93 @@
+{
+  "id": "pp-10-10",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 10,
+  "position": 10,
+  "version": 1,
+  "status": "draft",
+  "title": "The last prayer",
+  "passageLabel": "The Book of Judges, the sixteenth chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 16,
+    "verses": "22-31"
+  },
+  "estMinutes": 4,
+  "summary": "Samson's hair began to grow again, and the Philistines brought him to their feast to mock him. He prayed to be remembered and strengthened once more, pulled down the pillars and died with his enemies.",
+  "exercises": [
+    {
+      "id": "pp-10-10-e1",
+      "type": "fill_gap",
+      "text": "O Lord God, ___ me, I pray thee, and strengthen me.",
+      "options": [
+        "hide",
+        "remember",
+        "leave"
+      ],
+      "answer": 1,
+      "explain": "The strong man now asked for God's help."
+    },
+    {
+      "id": "pp-10-10-e2",
+      "type": "multiple_choice",
+      "prompt": "Whom did the Philistines praise at their feast?",
+      "options": [
+        "The Lord of Israel",
+        "Dagon their god",
+        "The god of the river",
+        "Their own king alone"
+      ],
+      "answer": 1,
+      "explain": "Samson's prayer was answered in that place."
+    },
+    {
+      "id": "pp-10-10-e3",
+      "type": "true_false",
+      "statement": "Samson asked God to forget him for ever.",
+      "answer": false,
+      "explain": "Samson prayed that God would remember him and strengthen him once more. His last prayer was humble."
+    },
+    {
+      "id": "pp-10-10-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hair",
+          "right": "Began to grow again"
+        },
+        {
+          "left": "Boy",
+          "right": "Led him to the pillars"
+        },
+        {
+          "left": "Dagon",
+          "right": "The god the Philistines honoured"
+        },
+        {
+          "left": "Brethren",
+          "right": "Buried him between Zorah and Eshtaol"
+        }
+      ],
+      "explain": "Even after failure God heard him."
+    },
+    {
+      "id": "pp-10-10-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samson is a prisoner grinding at the mill",
+        "The lords gather to praise Dagon",
+        "They make sport of him at the feast",
+        "He prays and the house falls"
+      ],
+      "explain": "His story ends in sorrow and in mercy."
+    }
+  ],
+  "reflection": "What prayer would you pray after you have failed?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

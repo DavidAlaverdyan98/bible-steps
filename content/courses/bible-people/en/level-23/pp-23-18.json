@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "Greatly loved",
+  "passageLabel": "The Book of Daniel, the tenth chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 10,
+    "verses": "7-19"
+  },
+  "estMinutes": 4,
+  "summary": "Daniel saw a vision that took away his strength, and a hand touched him. The messenger called him greatly beloved, told him not to fear, and said his words were heard from the first day.",
+  "exercises": [
+    {
+      "id": "pp-23-18-e1",
+      "type": "fill_gap",
+      "text": "O man greatly beloved, fear not: peace be unto thee, be ___, yea, be strong.",
+      "options": [
+        "strong",
+        "silent",
+        "gone"
+      ],
+      "answer": 0,
+      "explain": "Daniel was strengthened by the words."
+    },
+    {
+      "id": "pp-23-18-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel fasts for understanding",
+        "He sees the vision and is weak",
+        "A hand touches him",
+        "The messenger strengthens him"
+      ],
+      "explain": "Weakness met gentle help."
+    },
+    {
+      "id": "pp-23-18-e3",
+      "type": "true_false",
+      "statement": "Daniel's words were not heard until many years later.",
+      "answer": false,
+      "explain": "Daniel's words were heard from the first day. God was not silent, even when the answer took time."
+    },
+    {
+      "id": "pp-23-18-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Vision",
+          "right": "Strength left him"
+        },
+        {
+          "left": "Touch",
+          "right": "Set him on his knees and hands"
+        },
+        {
+          "left": "Heart",
+          "right": "Set to understand"
+        },
+        {
+          "left": "Delay",
+          "right": "The prince of Persia withstood"
+        }
+      ],
+      "explain": "Heaven's answer may be delayed but not lost."
+    },
+    {
+      "id": "pp-23-18-e5",
+      "type": "multiple_choice",
+      "prompt": "How did the messenger greet Daniel?",
+      "options": [
+        "A man greatly beloved",
+        "A stranger",
+        "A king of kings",
+        "A foolish man"
+      ],
+      "answer": 0,
+      "explain": "The greeting gave him strength."
+    }
+  ],
+  "reflection": "Where are you weary and need to hear that you are loved?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

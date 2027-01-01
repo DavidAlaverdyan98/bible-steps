@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Gold and horses",
+  "passageLabel": "The First Book of the Kings, the tenth chapter",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 10,
+    "verses": "14-29"
+  },
+  "estMinutes": 4,
+  "summary": "Solomon became exceedingly rich, with gold, an ivory throne and many horses from Egypt. The law had warned kings not to multiply such things for themselves.",
+  "exercises": [
+    {
+      "id": "pp-16-15-e1",
+      "type": "true_false",
+      "statement": "Silver was very rare and precious in Solomon's days.",
+      "answer": false,
+      "explain": "Silver was counted as nothing of much worth in Solomon's days. Wealth had become very common."
+    },
+    {
+      "id": "pp-16-15-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Lions",
+          "right": "Twelve stood on the steps of the throne"
+        },
+        {
+          "left": "Horses",
+          "right": "Brought out of Egypt"
+        },
+        {
+          "left": "Shields",
+          "right": "Made of beaten gold"
+        },
+        {
+          "left": "Earth",
+          "right": "Sought to hear Solomon's wisdom"
+        }
+      ],
+      "explain": "Great riches bring great tests."
+    },
+    {
+      "id": "pp-16-15-e3",
+      "type": "fill_gap",
+      "text": "So king Solomon exceeded all the kings of the earth for riches and for ___.",
+      "options": [
+        "wisdom",
+        "age",
+        "height"
+      ],
+      "answer": 0,
+      "explain": "He was famous for both."
+    },
+    {
+      "id": "pp-16-15-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gold comes to Solomon each year",
+        "He makes shields and an ivory throne",
+        "Ships bring treasures and animals",
+        "He gathers chariots and horses"
+      ],
+      "explain": "Abundance can slowly draw a heart away."
+    },
+    {
+      "id": "pp-16-15-e5",
+      "type": "multiple_choice",
+      "prompt": "What was Solomon's throne made of?",
+      "options": [
+        "Plain wood",
+        "Ivory overlaid with gold",
+        "Iron",
+        "Marble only"
+      ],
+      "answer": 1,
+      "explain": "Great splendour surrounded the king."
+    }
+  ],
+  "reflection": "How can comfort slowly draw the heart away from God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

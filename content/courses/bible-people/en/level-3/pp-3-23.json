@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Counted as righteousness",
+  "passageLabel": "Paul's letter to the Romans, the fourth chapter",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 4,
+    "verses": "1-5,18-25"
+  },
+  "estMinutes": 4,
+  "summary": "Paul shows from Abraham that a person is counted righteous through faith and not as wages for works. Abraham hoped against hope and was fully persuaded that God could do what he had promised.",
+  "exercises": [
+    {
+      "id": "pp-3-23-e1",
+      "type": "multiple_choice",
+      "prompt": "What was Abraham fully persuaded about, according to Paul?",
+      "options": [
+        "That he was stronger than other men",
+        "That the land was already his own",
+        "That he needed no help from anyone",
+        "That God could do what he had promised"
+      ],
+      "answer": 3,
+      "explain": "His faith looked at God's power more than at his own weakness."
+    },
+    {
+      "id": "pp-3-23-e2",
+      "type": "fill_gap",
+      "text": "Abraham ___ God, and it was counted unto him for righteousness.",
+      "options": [
+        "believed",
+        "tested",
+        "forgot"
+      ],
+      "answer": 0,
+      "explain": "Paul makes this sentence the centre of his argument."
+    },
+    {
+      "id": "pp-3-23-e3",
+      "type": "true_false",
+      "statement": "Paul says that Abraham's story was written for our sake as well.",
+      "answer": true,
+      "explain": "Righteousness is also counted to those who believe in God who raised Jesus from the dead."
+    },
+    {
+      "id": "pp-3-23-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Works",
+          "right": "Earn wages as a debt"
+        },
+        {
+          "left": "Faith",
+          "right": "Counted as righteousness"
+        },
+        {
+          "left": "Against hope",
+          "right": "Abraham believed in hope"
+        },
+        {
+          "left": "Jesus",
+          "right": "Delivered for our offences and raised again"
+        }
+      ],
+      "explain": "The same faith that Abraham had now rests on the risen Lord."
+    },
+    {
+      "id": "pp-3-23-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Abraham receives God's promise",
+        "He does not waver through unbelief",
+        "His faith is counted as righteousness",
+        "The same is promised to those who believe in the risen Jesus"
+      ],
+      "explain": "Paul moves from Abraham to all who trust God today."
+    }
+  ],
+  "reflection": "What helps you to rest on God's promise and not on your own record?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

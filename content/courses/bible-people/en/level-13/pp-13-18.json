@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "Saul weeps",
+  "passageLabel": "The First Book of Samuel, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 24,
+    "verses": "8-22"
+  },
+  "estMinutes": 4,
+  "summary": "David cut off the edge of Saul's robe in a cave but would not harm the Lord's anointed. Saul wept and said that David was more righteous than he.",
+  "exercises": [
+    {
+      "id": "pp-13-18-e1",
+      "type": "true_false",
+      "statement": "Saul admitted that David was more righteous than he was.",
+      "answer": true,
+      "explain": "For a moment kindness softened the hunter."
+    },
+    {
+      "id": "pp-13-18-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David spares Saul in the cave",
+        "He calls to him afterwards",
+        "Saul weeps and admits he was wrong",
+        "He asks David to swear not to cut off his seed"
+      ],
+      "explain": "Saul knew David would be king."
+    },
+    {
+      "id": "pp-13-18-e3",
+      "type": "fill_gap",
+      "text": "Thou art more righteous than I: for thou hast rewarded me ___, whereas I have rewarded thee evil.",
+      "options": [
+        "silver",
+        "nothing",
+        "good"
+      ],
+      "answer": 2,
+      "explain": "Saul saw the difference between them."
+    },
+    {
+      "id": "pp-13-18-e4",
+      "type": "multiple_choice",
+      "prompt": "What did David show Saul to prove he meant no harm?",
+      "options": [
+        "His royal crown",
+        "The sword of Goliath",
+        "The skirt of his robe",
+        "Saul's spear and water jar"
+      ],
+      "answer": 2,
+      "explain": "He could have killed him but chose not to."
+    },
+    {
+      "id": "pp-13-18-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cave",
+          "right": "Where David had Saul in his power"
+        },
+        {
+          "left": "Skirt",
+          "right": "Cut off quietly"
+        },
+        {
+          "left": "Lord's anointed",
+          "right": "Why David would not strike"
+        },
+        {
+          "left": "Oath",
+          "right": "Saul asked David to spare his family"
+        }
+      ],
+      "explain": "Mercy can awaken a conscience."
+    }
+  ],
+  "reflection": "Where could you answer harm with good?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { getCourses } from '@/content/loader';
+import { env } from '@/config/env';
+import { emptyCourseMessage, getCourses } from '@/content/loader';
 import { now } from '@/lib/clock';
 import { afterPaint, speed } from '@/lib/speed';
 import {
+  chooseHomeCourse,
   useActiveCourseIds,
-  useCourseChoice,
   useCurrentCourseId,
   useGoalSplit,
 } from '@/state/course';
@@ -41,6 +42,7 @@ export function HomeScreen({
   onOpenCourses,
   onOpenPractice,
   onRefresh,
+  notices,
 }: {
   onOpenLesson: (lessonId: string) => void;
   /** S15, shown only when items are due today (R20). */
@@ -49,6 +51,8 @@ export function HomeScreen({
   onOpenCourses: () => void;
   /** Signed in: pull down to sync now (docs/architecture.md, "The phone's sync engine"). */
   onRefresh?: (() => Promise<unknown>) | undefined;
+  /** D104: account cards above today's ring (the weekly reminder, the welcome-back note). */
+  notices?: ReactNode;
 }) {
   const { t } = useTranslation();
   const { course: colorsOf, road } = useTheme();
@@ -80,7 +84,6 @@ export function HomeScreen({
   // R7, D14: with several courses, this course's share of the goal, as a hint only.
   const split = useGoalSplit();
   const share = courseId === null || split.size < 2 ? undefined : split.get(courseId);
-  const choose = useCourseChoice((s) => s.choose);
   const next = lessons.find((l) => l.state === 'current')?.entry.lesson;
   const color = colorsOf(courseColorId(courseId ?? ''));
   const title = course?.title[lang] ?? '';
@@ -112,6 +115,7 @@ export function HomeScreen({
           header={
             <>
               <LocalSaveWarning />
+              {notices}
               <TodayCard minutes={minutes} goal={goal} firstDay={firstDay} />
               {share !== undefined ? (
                 <Text color="textMuted" align="center">
@@ -133,7 +137,11 @@ export function HomeScreen({
                 <Card>
                   {/* No lessons at all (production before any is approved) is not "all done". */}
                   <Text align="center">
-                    {t(lessons.length === 0 ? 'home.noLessons' : 'home.allDone')}
+                    {t(
+                      lessons.length === 0
+                        ? emptyCourseMessage(courseId, lang, env.contentChannel)
+                        : 'home.allDone',
+                    )}
                   </Text>
                 </Card>
               )}
@@ -156,7 +164,7 @@ export function HomeScreen({
         courseIds={activeIds}
         currentId={courseId}
         onChoose={(id) => {
-          choose(id);
+          chooseHomeCourse(id);
           setSwitching(false);
         }}
         onAllCourses={() => {

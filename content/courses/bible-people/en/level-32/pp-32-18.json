@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "A pillar",
+  "passageLabel": "The Letter to the Galatians, the second chapter",
+  "passageRef": {
+    "book": "GAL",
+    "chapter": 2,
+    "verses": "7-10"
+  },
+  "estMinutes": 4,
+  "summary": "James, Cephas and John, who seemed to be pillars, saw the grace given to Paul. They gave him and Barnabas the right hand of fellowship and asked them to remember the poor.",
+  "exercises": [
+    {
+      "id": "pp-32-18-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the pillars ask Paul to remember?",
+      "options": [
+        "The temple",
+        "The Roman tax",
+        "The law of Moses",
+        "The poor"
+      ],
+      "answer": 3,
+      "explain": "Paul was eager to do this."
+    },
+    {
+      "id": "pp-32-18-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pillars",
+          "right": "James, Cephas and John"
+        },
+        {
+          "left": "Gentiles",
+          "right": "Paul's mission field"
+        },
+        {
+          "left": "Circumcision",
+          "right": "Where the others went"
+        },
+        {
+          "left": "Poor",
+          "right": "To be remembered"
+        }
+      ],
+      "explain": "Different callings, one gospel."
+    },
+    {
+      "id": "pp-32-18-e3",
+      "type": "true_false",
+      "statement": "John was counted as a pillar of the church.",
+      "answer": true,
+      "explain": "Others leaned on his faithfulness."
+    },
+    {
+      "id": "pp-32-18-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The pillars perceive the grace",
+        "They give the right hand",
+        "They agree on fields of work",
+        "They ask to remember the poor"
+      ],
+      "explain": "John welcomed a work unlike his own."
+    },
+    {
+      "id": "pp-32-18-e5",
+      "type": "fill_gap",
+      "text": "They gave to me and Barnabas the right hands of ___.",
+      "options": [
+        "fellowship",
+        "power",
+        "silence"
+      ],
+      "answer": 0,
+      "explain": "This was a sign of partnership."
+    }
+  ],
+  "reflection": "Whose work for God can you welcome even if it differs from yours?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

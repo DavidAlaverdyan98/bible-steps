@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-41",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 41,
+  "version": 1,
+  "status": "draft",
+  "title": "Shipwreck",
+  "passageLabel": "The Acts of the Apostles, the twenty-seventh chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 27,
+    "verses": "13-44"
+  },
+  "estMinutes": 4,
+  "summary": "A violent wind drove the ship for many days until all hope was lost. Paul encouraged everyone, saying that an angel of God had promised their lives, and they all reached land safely, though the ship broke up.",
+  "exercises": [
+    {
+      "id": "pp-36-41-e1",
+      "type": "true_false",
+      "statement": "Paul's companions and the crew were lost in the sea.",
+      "answer": false,
+      "explain": "They escaped all safe to land, as God had promised."
+    },
+    {
+      "id": "pp-36-41-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A storm drives the ship",
+        "Paul tells of the angel's promise",
+        "They take food and give thanks",
+        "All escape safely to land"
+      ],
+      "explain": "The ship was lost, but not one life."
+    },
+    {
+      "id": "pp-36-41-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Paul do in front of everyone before they ate?",
+      "options": [
+        "Sang a song of sorrow",
+        "Took bread and gave thanks to God",
+        "Threw the bread overboard",
+        "Poured out the wine"
+      ],
+      "answer": 1,
+      "explain": "Then they were all of good cheer."
+    },
+    {
+      "id": "pp-36-41-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Euroclydon",
+          "right": "The tempestuous wind"
+        },
+        {
+          "left": "Fourteenth night",
+          "right": "When they drew near land"
+        },
+        {
+          "left": "Two hundred and seventy six",
+          "right": "Souls in the ship"
+        },
+        {
+          "left": "Centurion",
+          "right": "Kept the soldiers from killing prisoners"
+        }
+      ],
+      "explain": "Faith gave courage to a frightened ship."
+    },
+    {
+      "id": "pp-36-41-e5",
+      "type": "fill_gap",
+      "text": "Fear not, Paul; thou must be brought before ___.",
+      "options": [
+        "Herod",
+        "Caesar",
+        "Pilate"
+      ],
+      "answer": 1,
+      "explain": "God's purpose for him still stood."
+    }
+  ],
+  "reflection": "How can your faith steady others in a crisis?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,40 +6,40 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Two days too late?",
-  "passageLabel": "The message about Lazarus in the Gospel of John",
+  "title": "The one you love is sick",
+  "passageLabel": "The Gospel of John, the eleventh chapter",
   "passageRef": {
     "book": "JHN",
     "chapter": 11,
-    "verses": "1-16"
+    "verses": "1-6"
   },
   "estMinutes": 4,
-  "summary": "Lazarus of Bethany is ill, and his sisters send word to Jesus: the one you love is sick. Jesus loves all three of them, but he stays two more days where he is. When he finally sets out, he says that he is going to wake Lazarus up.",
+  "summary": "The sisters sent to Jesus saying that the one he loved was sick. Jesus said the sickness was for the glory of God, and though he loved them, he stayed two days where he was.",
   "exercises": [
     {
       "id": "pp-33-02-e1",
       "type": "multiple_choice",
-      "prompt": "Why were the disciples afraid to go to Judea?",
+      "prompt": "Who was sick in Bethany?",
       "options": [
-        "They had no food",
-        "People there had tried to stone Jesus",
-        "It was winter",
-        "The road was flooded"
+        "Bartimaeus",
+        "Lazarus",
+        "Zaccheus",
+        "Simeon"
       ],
       "answer": 1,
-      "explain": "They knew that the journey was dangerous."
+      "explain": "He was the brother of Mary and Martha."
     },
     {
       "id": "pp-33-02-e2",
       "type": "fill_gap",
-      "text": "Let us also go, that we may die with him, said ___.",
+      "text": "Lord, behold, he whom thou lovest is ___.",
       "options": [
-        "Judas",
-        "Peter",
-        "Thomas"
+        "asleep at home",
+        "lost",
+        "sick"
       ],
       "answer": 2,
-      "explain": "The one we call the doubter was ready to go along."
+      "explain": "The sisters simply told him."
     },
     {
       "id": "pp-33-02-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The sisters",
-          "right": "Send a short message"
-        },
-        {
-          "left": "Jesus",
-          "right": "Speaks of sleep"
-        },
-        {
-          "left": "The disciples",
-          "right": "Think of ordinary sleep"
-        },
-        {
           "left": "Bethany",
-          "right": "The village of the three friends"
+          "right": "The town of the sisters"
+        },
+        {
+          "left": "Message",
+          "right": "Sent by the sisters"
+        },
+        {
+          "left": "Glory",
+          "right": "What the sickness would serve"
+        },
+        {
+          "left": "Two days",
+          "right": "Jesus stayed where he was"
         }
       ],
-      "explain": "God's delay does not mean that his love is missing."
+      "explain": "God's timing may differ from ours."
     },
     {
       "id": "pp-33-02-e4",
       "type": "true_false",
-      "statement": "Jesus waited because he did not care about the family.",
-      "answer": false,
-      "explain": "The Bible says clearly that he loved Martha, her sister and Lazarus."
+      "statement": "Jesus delayed though he loved the family.",
+      "answer": true,
+      "explain": "His delay was not a lack of love."
     },
     {
       "id": "pp-33-02-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Lazarus falls ill",
-        "The message reaches Jesus",
-        "Jesus waits two days",
-        "He sets out for Judea"
+        "Lazarus falls sick",
+        "The sisters send word",
+        "Jesus hears it",
+        "He waits two days"
       ],
-      "explain": "For the sisters it was the longest wait of their lives."
+      "explain": "Love and waiting can go together."
     }
   ],
-  "reflection": "Where does it seem to you that Jesus is coming too late?",
+  "reflection": "Have you waited on God and wondered why?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

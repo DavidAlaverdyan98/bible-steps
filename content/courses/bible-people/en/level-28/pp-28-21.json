@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "Still remembered",
+  "passageLabel": "The Acts of the Apostles, the nineteenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 19,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "At Ephesus Paul found disciples who knew only John's baptism. Paul explained that John had told people to believe on Jesus who was coming, and they were baptised in the name of the Lord Jesus.",
+  "exercises": [
+    {
+      "id": "pp-28-21-e1",
+      "type": "fill_gap",
+      "text": "John verily baptized with the baptism of ___, saying that they should believe on him which should come after him.",
+      "options": [
+        "victory",
+        "water only",
+        "repentance"
+      ],
+      "answer": 2,
+      "explain": "Paul explained its meaning."
+    },
+    {
+      "id": "pp-28-21-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Paul",
+          "right": "Came to Ephesus"
+        },
+        {
+          "left": "Disciples",
+          "right": "Knew John's baptism"
+        },
+        {
+          "left": "Apollos",
+          "right": "Was at Corinth"
+        },
+        {
+          "left": "Holy Ghost",
+          "right": "Came on them"
+        }
+      ],
+      "explain": "Old witnesses lead to new faith."
+    },
+    {
+      "id": "pp-28-21-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul finds some disciples",
+        "They say they know John's baptism",
+        "Paul explains that John pointed to Jesus",
+        "They are baptised and receive the Spirit"
+      ],
+      "explain": "John's message still bore fruit."
+    },
+    {
+      "id": "pp-28-21-e4",
+      "type": "true_false",
+      "statement": "John's baptism told people to follow no one after him.",
+      "answer": false,
+      "explain": "John's baptism pointed people to believe on Jesus. His witness reached beyond his life."
+    },
+    {
+      "id": "pp-28-21-e5",
+      "type": "multiple_choice",
+      "prompt": "Where did Paul find these disciples?",
+      "options": [
+        "At Corinth",
+        "At Rome",
+        "At Antioch",
+        "At Ephesus"
+      ],
+      "answer": 3,
+      "explain": "Apollos was then at Corinth."
+    }
+  ],
+  "reflection": "Whose early teaching pointed you toward Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

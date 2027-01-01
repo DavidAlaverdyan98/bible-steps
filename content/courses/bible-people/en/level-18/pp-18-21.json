@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "Even his bones",
+  "passageLabel": "The Second Book of the Kings, the thirteenth chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 13,
+    "verses": "20-21"
+  },
+  "estMinutes": 4,
+  "summary": "Elisha died and was buried. Later, men burying someone saw raiders and cast the body into Elisha's tomb, and when it touched his bones the man revived and stood up.",
+  "exercises": [
+    {
+      "id": "pp-18-21-e1",
+      "type": "fill_gap",
+      "text": "He revived, and stood up on his ___.",
+      "options": [
+        "bed",
+        "feet",
+        "head"
+      ],
+      "answer": 1,
+      "explain": "The sign was clear and sudden."
+    },
+    {
+      "id": "pp-18-21-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sepulchre",
+          "right": "Place of Elisha's burial"
+        },
+        {
+          "left": "Moabites",
+          "right": "Invaded at the start of the year"
+        },
+        {
+          "left": "Bones",
+          "right": "Touched by the dead man"
+        },
+        {
+          "left": "God",
+          "right": "Gave the life"
+        }
+      ],
+      "explain": "The Lord, not the prophet, gives life."
+    },
+    {
+      "id": "pp-18-21-e3",
+      "type": "multiple_choice",
+      "prompt": "Who invaded the land at that time?",
+      "options": [
+        "The Philistines",
+        "The army of Egypt",
+        "Bands of the Moabites",
+        "The Assyrians"
+      ],
+      "answer": 2,
+      "explain": "The burial was hurried because of them."
+    },
+    {
+      "id": "pp-18-21-e4",
+      "type": "true_false",
+      "statement": "The man stayed dead after he touched Elisha's bones.",
+      "answer": false,
+      "explain": "The man lived again when he touched Elisha's bones. God's power was shown even after Elisha's death."
+    },
+    {
+      "id": "pp-18-21-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Elisha dies and is buried",
+        "Moabite bands invade",
+        "A man is cast into the tomb",
+        "He revives and stands"
+      ],
+      "explain": "Even in death the sign pointed to God."
+    }
+  ],
+  "reflection": "What hope do you take from God's power over death?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

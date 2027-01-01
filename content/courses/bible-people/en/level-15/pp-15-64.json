@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-64",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 64,
+  "version": 1,
+  "status": "draft",
+  "title": "Giving gladly",
+  "passageLabel": "The First Book of the Chronicles, the twenty-ninth chapter",
+  "passageRef": {
+    "book": "1CH",
+    "chapter": 29,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "David gave of his own treasure for the house of God and asked who was willing to offer. The leaders gave willingly, and the people rejoiced.",
+  "exercises": [
+    {
+      "id": "pp-15-64-e1",
+      "type": "true_false",
+      "statement": "David gave gold and silver of his own for the house of God.",
+      "answer": true,
+      "explain": "He led by giving first."
+    },
+    {
+      "id": "pp-15-64-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Own proper good",
+          "right": "David gave from it"
+        },
+        {
+          "left": "Leaders",
+          "right": "Gave willingly"
+        },
+        {
+          "left": "Onyx stones",
+          "right": "Among the gifts prepared"
+        },
+        {
+          "left": "Rejoicing",
+          "right": "The people's response"
+        }
+      ],
+      "explain": "Generosity spreads from the top."
+    },
+    {
+      "id": "pp-15-64-e3",
+      "type": "fill_gap",
+      "text": "Then the chief of the fathers and princes of the tribes of Israel offered ___.",
+      "options": [
+        "secretly",
+        "loudly",
+        "willingly"
+      ],
+      "answer": 2,
+      "explain": "Giving was a joy, not a burden."
+    },
+    {
+      "id": "pp-15-64-e4",
+      "type": "multiple_choice",
+      "prompt": "What question did David ask the assembly?",
+      "options": [
+        "Who owes the king money",
+        "Who will fight the Philistines",
+        "Who then is willing to consecrate his service this day unto the Lord",
+        "Who will build a palace"
+      ],
+      "answer": 2,
+      "explain": "He invited rather than forced."
+    },
+    {
+      "id": "pp-15-64-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David speaks of the great work",
+        "He gives of his own goods",
+        "He asks who will offer willingly",
+        "The leaders give and the people rejoice"
+      ],
+      "explain": "Joy flows from giving freely."
+    }
+  ],
+  "reflection": "What can you give willingly and with a glad heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

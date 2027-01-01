@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-17",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 17,
+  "version": 1,
+  "status": "draft",
+  "title": "The chase",
+  "passageLabel": "The First Book of Samuel, the twenty-third chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 23,
+    "verses": "19-29"
+  },
+  "estMinutes": 4,
+  "summary": "The Ziphites told Saul where David was hiding, and Saul pursued him around a mountain. A messenger announced that the Philistines had invaded, and Saul had to turn back.",
+  "exercises": [
+    {
+      "id": "pp-13-17-e1",
+      "type": "fill_gap",
+      "text": "Therefore they called that place ___, the rock of divisions.",
+      "options": [
+        "Sela-hammahlekoth",
+        "Bethel",
+        "Ebenezer"
+      ],
+      "answer": 0,
+      "explain": "The name remembered a narrow escape."
+    },
+    {
+      "id": "pp-13-17-e2",
+      "type": "multiple_choice",
+      "prompt": "Who told Saul where David was hiding?",
+      "options": [
+        "The king of Gath",
+        "The Ziphites",
+        "The people of Jabesh",
+        "The Levites of Nob"
+      ],
+      "answer": 1,
+      "explain": "They offered to deliver him into the king's hand."
+    },
+    {
+      "id": "pp-13-17-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Ziphites report David",
+        "Saul follows him into the wilderness",
+        "He closes in around the mountain",
+        "A messenger calls him away"
+      ],
+      "explain": "Saul was stopped not by pity but by duty."
+    },
+    {
+      "id": "pp-13-17-e4",
+      "type": "true_false",
+      "statement": "Saul had to leave off pursuing David because the Philistines invaded.",
+      "answer": true,
+      "explain": "God used an unexpected message to save David."
+    },
+    {
+      "id": "pp-13-17-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ziphites",
+          "right": "Came to Saul at Gibeah"
+        },
+        {
+          "left": "David",
+          "right": "Was on one side of the mountain"
+        },
+        {
+          "left": "Saul",
+          "right": "Went on the other side"
+        },
+        {
+          "left": "Messenger",
+          "right": "Brought news of invasion"
+        }
+      ],
+      "explain": "Help often arrives at the last moment."
+    }
+  ],
+  "reflection": "When has God delayed a threat just in time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

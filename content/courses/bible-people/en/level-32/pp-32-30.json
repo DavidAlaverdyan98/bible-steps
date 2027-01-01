@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-30",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 30,
+  "version": 1,
+  "status": "draft",
+  "title": "Every nation",
+  "passageLabel": "The Book of Revelation, the seventh chapter",
+  "passageRef": {
+    "book": "REV",
+    "chapter": 7,
+    "verses": "9-17"
+  },
+  "estMinutes": 4,
+  "summary": "John saw a great multitude no man could number, of all nations and tongues, in white robes with palms, crying salvation to God and the Lamb. God shall wipe away all tears.",
+  "exercises": [
+    {
+      "id": "pp-32-30-e1",
+      "type": "true_false",
+      "statement": "John saw only people of one nation before the throne.",
+      "answer": false,
+      "explain": "John saw people from all nations before the throne. No one could number them."
+    },
+    {
+      "id": "pp-32-30-e2",
+      "type": "fill_gap",
+      "text": "After this I beheld, and, lo, a great multitude, which no man could ___.",
+      "options": [
+        "feed",
+        "number",
+        "see"
+      ],
+      "answer": 1,
+      "explain": "The gathering is beyond counting."
+    },
+    {
+      "id": "pp-32-30-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "White robes",
+          "right": "What they wore"
+        },
+        {
+          "left": "Palms",
+          "right": "In their hands"
+        },
+        {
+          "left": "Great tribulation",
+          "right": "What they came out of"
+        },
+        {
+          "left": "Shepherd",
+          "right": "The Lamb shall feed them"
+        }
+      ],
+      "explain": "Suffering ends in comfort."
+    },
+    {
+      "id": "pp-32-30-e4",
+      "type": "multiple_choice",
+      "prompt": "What were they holding?",
+      "options": [
+        "Swords",
+        "Lamps of oil",
+        "Scales",
+        "Palms"
+      ],
+      "answer": 3,
+      "explain": "They cried with a loud voice."
+    },
+    {
+      "id": "pp-32-30-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John sees the great multitude",
+        "They praise God and the Lamb",
+        "An elder asks who they are",
+        "The Lamb leads them to living waters"
+      ],
+      "explain": "Tears are wiped away at last."
+    }
+  ],
+  "reflection": "How can you show love now across differences of nation and language?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

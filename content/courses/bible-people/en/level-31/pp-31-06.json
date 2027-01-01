@@ -6,34 +6,34 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "Not my feet!",
-  "passageLabel": "Jesus washes Peter's feet in the Gospel of John",
+  "title": "To whom shall we go",
+  "passageLabel": "The Gospel of John, the sixth chapter",
   "passageRef": {
     "book": "JHN",
-    "chapter": 13,
-    "verses": "1-17"
+    "chapter": 6,
+    "verses": "66-69"
   },
   "estMinutes": 4,
-  "summary": "At the last meal Jesus gets up, pours water into a basin and does the work of a servant. When he comes to Peter, Peter pulls back, because he finds it wrong. Then he hears that he must let Jesus serve him, and suddenly he wants much more than clean feet.",
+  "summary": "Many disciples turned back, and Jesus asked the twelve whether they would also go away. Peter answered that he had the words of eternal life, and that they believed he was the Christ.",
   "exercises": [
     {
       "id": "pp-31-06-e1",
       "type": "true_false",
-      "statement": "After his first refusal Peter asked for his hands and head to be washed too.",
-      "answer": true,
-      "explain": "Peter seldom did anything by halves."
+      "statement": "Peter was the first to leave when others turned away.",
+      "answer": false,
+      "explain": "Peter stayed when others left. He saw nowhere better to go."
     },
     {
       "id": "pp-31-06-e2",
       "type": "fill_gap",
-      "text": "If I do not wash you, you have no ___ with me, said Jesus.",
+      "text": "Lord, to whom shall we go? thou hast the words of eternal ___.",
       "options": [
-        "time",
-        "supper",
-        "part"
+        "rest only",
+        "law",
+        "life"
       ],
       "answer": 2,
-      "explain": "Those who belong to Jesus let him serve them first."
+      "explain": "This is Peter's confession of faith."
     },
     {
       "id": "pp-31-06-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The basin and towel",
-          "right": "The tools of a servant"
+          "left": "Many",
+          "right": "Walked no more with him"
         },
         {
-          "left": "Peter's no",
-          "right": "Comes from respect"
+          "left": "Twelve",
+          "right": "Asked by Jesus"
         },
         {
-          "left": "Peter's yes",
-          "right": "Comes from love"
+          "left": "Peter",
+          "right": "Answered for them"
         },
         {
-          "left": "The example",
-          "right": "Do the same for each other"
+          "left": "Christ",
+          "right": "Son of the living God"
         }
       ],
-      "explain": "Sometimes it is harder to receive help than to give it."
+      "explain": "Loyalty rests on who Jesus is."
     },
     {
       "id": "pp-31-06-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jesus gets up from the table",
-        "He comes to Simon Peter",
-        "He puts on his robe and sits down",
-        "He asks if they have understood"
+        "Disciples turn back",
+        "Jesus asks the twelve",
+        "Peter answers",
+        "He confesses Jesus as the Christ"
       ],
-      "explain": "The Lord knelt down, and so no service is too low for his friends."
+      "explain": "Hard words did not drive him away."
     },
     {
       "id": "pp-31-06-e5",
       "type": "multiple_choice",
-      "prompt": "What did Jesus say about understanding his action?",
+      "prompt": "What did Jesus ask the twelve?",
       "options": [
-        "It has no meaning",
-        "You must explain it to me",
-        "You will understand it later",
-        "Only teachers understand it"
+        "Who will carry the bag?",
+        "Who will sit at my right hand?",
+        "Will ye also go away?",
+        "Who will build the temple?"
       ],
       "answer": 2,
-      "explain": "After the cross and the resurrection it became clear."
+      "explain": "Many had just turned back."
     }
   ],
-  "reflection": "Is it hard for you to let others help you?",
+  "reflection": "When is faith hardest for you to keep?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

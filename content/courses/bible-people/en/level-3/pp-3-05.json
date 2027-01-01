@@ -6,34 +6,34 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "The God who sees me",
-  "passageLabel": "Sarai, Hagar and Abram in Genesis",
+  "title": "Rescuing Lot",
+  "passageLabel": "The Book of Genesis, the fourteenth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 16,
+    "chapter": 14,
     "verses": "1-16"
   },
   "estMinutes": 4,
-  "summary": "Years pass without a child, and Sarai decides to help the promise along by giving her servant Hagar to Abram. When Hagar expects a child, jealousy and harsh treatment follow, and she runs away into the desert. There the angel of the Lord finds her by a spring, and she learns that God sees her too.",
+  "summary": "War came to the cities of the plain, and Lot was carried off with all his goods. Abram armed his trained servants, pursued the kings by night and brought back his relative and the other captives.",
   "exercises": [
     {
       "id": "pp-3-05-e1",
       "type": "true_false",
-      "statement": "The plan to have a child through Hagar was God's idea.",
+      "statement": "Abram refused to help Lot because Lot had chosen the better land.",
       "answer": false,
-      "explain": "It was Sarai's own idea, and Abram agreed."
+      "explain": "Abram went to rescue Lot even though Lot had chosen the better land for himself. He did not hold the choice against him when trouble came."
     },
     {
       "id": "pp-3-05-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Sarai gives Hagar to Abram",
-        "Hagar runs away",
-        "The angel speaks to her",
-        "Ishmael is born"
+        "The kings defeat the cities of the plain",
+        "Lot is taken with his goods",
+        "Abram hears the news and pursues",
+        "He brings back Lot and the people"
       ],
-      "explain": "The Bible tells openly about the weak hour of Abram and Sarai."
+      "explain": "He moved from hearing of the trouble to doing something about it."
     },
     {
       "id": "pp-3-05-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Sarai",
-          "right": "Grows tired of waiting"
+          "left": "Lot",
+          "right": "Was taken captive"
         },
         {
-          "left": "Abram",
-          "right": "Goes along with the plan"
+          "left": "One who escaped",
+          "right": "Brought the news"
         },
         {
-          "left": "Hagar",
-          "right": "Flees from harsh treatment"
+          "left": "Night",
+          "right": "When Abram divided his men and struck"
         },
         {
-          "left": "The spring",
-          "right": "Where the angel finds her"
+          "left": "Dan",
+          "right": "How far Abram pursued"
         }
       ],
-      "explain": "When we hurry God's promise, other people often pay the price."
+      "explain": "Abram acted quickly, wisely and with courage."
     },
     {
       "id": "pp-3-05-e4",
       "type": "fill_gap",
-      "text": "Hagar called the Lord: the God who ___ me.",
+      "text": "Abram armed his trained ___, born in his own house, and pursued them.",
       "options": [
-        "leaves",
-        "tests",
-        "sees"
+        "horses",
+        "priests",
+        "servants"
       ],
       "answer": 2,
-      "explain": "A foreign servant gave God a name that people still love."
+      "explain": "His household was large enough to send out more than three hundred men."
     },
     {
       "id": "pp-3-05-e5",
       "type": "multiple_choice",
-      "prompt": "What does the name Ishmael remind people of?",
+      "prompt": "Who brought Abram the news that Lot had been taken?",
       "options": [
-        "That God was silent",
-        "That the desert is wide",
-        "That God has heard",
-        "That Abram was rich"
+        "An angel from heaven",
+        "A trader from the sea",
+        "A man who had escaped",
+        "The king of Egypt"
       ],
       "answer": 2,
-      "explain": "The Lord had listened to Hagar's misery."
+      "explain": "One who got away told Abram the Hebrew what had happened."
     }
   ],
-  "reflection": "When have you become tired of waiting, and whom did it affect?",
+  "reflection": "Whom could you help even though they once chose their own advantage?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

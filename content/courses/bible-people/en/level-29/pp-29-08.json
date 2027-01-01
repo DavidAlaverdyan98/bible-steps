@@ -6,59 +6,59 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "They have no wine",
-  "passageLabel": "Mary at the wedding in Cana in the Gospel of John",
+  "title": "Visitors from the east",
+  "passageLabel": "The Gospel of Matthew, the second chapter",
   "passageRef": {
-    "book": "JHN",
+    "book": "MAT",
     "chapter": 2,
-    "verses": "1-11"
+    "verses": "1-12"
   },
   "estMinutes": 4,
-  "summary": "Mary is a guest at a wedding in Cana, and she notices a problem before the others do. She simply tells Jesus about it and leaves the rest to him. His answer sounds distant at first, but Mary goes on trusting.",
+  "summary": "Wise men followed a star to find the one born King of the Jews. They found the child with Mary, bowed down and worshipped him, and gave him gold, frankincense and myrrh.",
   "exercises": [
     {
       "id": "pp-29-08-e1",
       "type": "fill_gap",
-      "text": "My ___ has not yet come, said Jesus.",
+      "text": "And when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and ___.",
       "options": [
-        "hour",
-        "friend",
-        "letter"
+        "myrrh",
+        "silver",
+        "honey"
       ],
       "answer": 0,
-      "explain": "In the Gospel of John this word points ahead to the cross."
+      "explain": "These are costly gifts."
     },
     {
       "id": "pp-29-08-e2",
       "type": "true_false",
-      "statement": "Mary told Jesus exactly how he should solve the problem.",
-      "answer": false,
-      "explain": "She only told him what was missing."
+      "statement": "The wise men worshipped the child with Mary.",
+      "answer": true,
+      "explain": "People from far away came to him."
     },
     {
       "id": "pp-29-08-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The wine runs out",
-        "Mary speaks to Jesus",
-        "The servants work",
-        "The guests drink the best wine"
+        "A star appears in the east",
+        "The wise men ask in Jerusalem",
+        "They find the child",
+        "They give their gifts"
       ],
-      "explain": "The last words of Mary in this Gospel are an invitation to listen to her son."
+      "explain": "Worship came from unexpected people."
     },
     {
       "id": "pp-29-08-e4",
       "type": "multiple_choice",
-      "prompt": "What were the six stone jars normally used for?",
+      "prompt": "What did the wise men offer the child?",
       "options": [
-        "Storing grain",
-        "Washing, according to custom",
-        "Growing flowers",
-        "Keeping money"
+        "Bread and wine",
+        "Gold, frankincense and myrrh",
+        "A sword and a shield",
+        "Sheep and oxen"
       ],
       "answer": 1,
-      "explain": "Something ordinary became the vessel of a miracle."
+      "explain": "They opened their treasures."
     },
     {
       "id": "pp-29-08-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Mary",
-          "right": "Sees the need"
+          "left": "Star",
+          "right": "Led the wise men"
         },
         {
-          "left": "The servants",
-          "right": "Obey without asking why"
+          "left": "Herod",
+          "right": "Was troubled"
         },
         {
-          "left": "The bridegroom",
-          "right": "Does not know where the wine came from"
+          "left": "Bethlehem",
+          "right": "Where Christ should be born"
         },
         {
-          "left": "The disciples",
-          "right": "Believe in Jesus"
+          "left": "House",
+          "right": "Where they found mother and child"
         }
       ],
-      "explain": "Mary's care for a wedding stood at the beginning of the signs of Jesus."
+      "explain": "Mary saw strangers worship her son."
     }
   ],
-  "reflection": "What need do you see around you that you could simply tell Jesus?",
+  "reflection": "What would you offer to Jesus today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

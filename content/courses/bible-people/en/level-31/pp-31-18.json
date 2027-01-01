@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "Tell Peter",
+  "passageLabel": "The Gospel of Mark, the sixteenth chapter",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 16,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "Women came early to the tomb and found the stone rolled away. A young man told them that Jesus was risen, and to tell his disciples and Peter that he went before them into Galilee.",
+  "exercises": [
+    {
+      "id": "pp-31-18-e1",
+      "type": "fill_gap",
+      "text": "But go your way, tell his disciples and ___ that he goeth before you into Galilee.",
+      "options": [
+        "Peter",
+        "Pilate",
+        "Herod"
+      ],
+      "answer": 0,
+      "explain": "Grace went looking for the fallen."
+    },
+    {
+      "id": "pp-31-18-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Spices",
+          "right": "What the women brought"
+        },
+        {
+          "left": "Stone",
+          "right": "Was rolled away"
+        },
+        {
+          "left": "Young man",
+          "right": "Sat on the right side"
+        },
+        {
+          "left": "Galilee",
+          "right": "Where they would see him"
+        }
+      ],
+      "explain": "The risen Jesus remembered his friend."
+    },
+    {
+      "id": "pp-31-18-e3",
+      "type": "multiple_choice",
+      "prompt": "Who was specially named in the message to the disciples?",
+      "options": [
+        "John",
+        "Peter",
+        "Thomas",
+        "Matthew"
+      ],
+      "answer": 1,
+      "explain": "The words show Jesus had not given up on him."
+    },
+    {
+      "id": "pp-31-18-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The sabbath passes",
+        "Women come to the tomb",
+        "The stone is rolled away",
+        "They are told to tell Peter"
+      ],
+      "explain": "The news was good for one who had fallen."
+    },
+    {
+      "id": "pp-31-18-e5",
+      "type": "true_false",
+      "statement": "The message at the tomb named Peter.",
+      "answer": true,
+      "explain": "Even after his failure he was not left out."
+    }
+  ],
+  "reflection": "Who needs to hear that they are still included?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

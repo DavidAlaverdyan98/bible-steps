@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
 import { GOAL_OPTIONS } from '@/domain/config.ts';
+import { LANGUAGES } from '@/domain/languages.ts';
 import { parseLocalDate, type LocalDate } from '@/domain/time.ts';
 import type { ReviewDelta, ReviewItem, ReviewQueue } from '@/domain/review.ts';
 import type { SessionResult } from '@/domain/types.ts';
 
 /* What a saved store may contain. Saved data is checked with these when the app starts (D43). */
 
-const LANGS = ['hy', 'en'] as const;
 
 export const LocalDateSchema = z.custom<LocalDate>(
   (v) => typeof v === 'string' && parseLocalDate(v) !== null,
@@ -19,7 +19,7 @@ export const SessionResultSchema: z.ZodType<SessionResult> = z.object({
   kind: z.enum(['lesson', 'practice']),
   courseId: z.string().min(1),
   lessonId: z.string().min(1).nullable(),
-  lang: z.enum(LANGS),
+  lang: z.enum(LANGUAGES),
   startedAt: z.iso.datetime(),
   finishedAt: z.iso.datetime(),
   timeZone: z.string().min(1),
@@ -33,10 +33,13 @@ export const SessionResultSchema: z.ZodType<SessionResult> = z.object({
   sync: z.enum(['local', 'pending', 'accepted', 'progress_only', 'rejected']),
   flags: z.array(z.string()).optional(),
   owner: z.string().min(1).optional(),
+  held: z
+    .object({ appVersion: z.string(), lastTry: z.iso.datetime(), tries: z.int().positive() })
+    .optional(),
 });
 
 export const SettingsDataSchema = z.object({
-  uiLanguage: z.enum(LANGS).nullable(),
+  uiLanguage: z.enum(LANGUAGES).nullable(),
   dailyGoal: z.literal(GOAL_OPTIONS),
   goalHistory: z.array(z.object({ from: LocalDateSchema, minutes: z.literal(GOAL_OPTIONS) })),
   onboardingDone: z.boolean(),
@@ -52,6 +55,16 @@ export const SettingsDataSchema = z.object({
   }),
   /** D37, D73: short sound effects, on by default; kept on this phone only (R26). */
   soundEffects: z.boolean(),
+  /**
+   * D104: when S11 was last offered without an account, or its Home reminder closed ("Not now").
+   * Missing in settings saved before D104.
+   */
+  signUpAskedAt: z.iso.datetime().nullable().default(null),
+  /**
+   * D106: the course Home shows, as last chosen (Courses, the switcher, a finished level). Kept on
+   * this phone only. Missing in settings saved before D106: Home suggests one (R9).
+   */
+  homeCourseId: z.string().min(1).nullable().default(null),
 });
 
 export type SettingsData = z.infer<typeof SettingsDataSchema>;

@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Hand over mouth",
+  "passageLabel": "The Book of Job, the fortieth chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 40,
+    "verses": "1-5"
+  },
+  "estMinutes": 4,
+  "summary": "God asked whether the one who argued with the Almighty would instruct him. Job answered that he was vile and would lay his hand upon his mouth and speak no further.",
+  "exercises": [
+    {
+      "id": "pp-27-19-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Job say he would lay on his mouth?",
+      "options": [
+        "A stone",
+        "A cloth",
+        "His hand",
+        "A seal"
+      ],
+      "answer": 2,
+      "explain": "It was a sign of silence."
+    },
+    {
+      "id": "pp-27-19-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Almighty",
+          "right": "Job had contended with him"
+        },
+        {
+          "left": "Vile",
+          "right": "How Job saw himself"
+        },
+        {
+          "left": "Once",
+          "right": "He had spoken"
+        },
+        {
+          "left": "Twice",
+          "right": "Yea, but no further"
+        }
+      ],
+      "explain": "Humility begins with quietness."
+    },
+    {
+      "id": "pp-27-19-e3",
+      "type": "fill_gap",
+      "text": "Behold, I am vile; what shall I answer thee? I will lay mine hand upon my ___.",
+      "options": [
+        "mouth",
+        "head",
+        "heart"
+      ],
+      "answer": 0,
+      "explain": "He stopped arguing."
+    },
+    {
+      "id": "pp-27-19-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God asks Job to answer",
+        "Job says he is vile",
+        "He lays his hand on his mouth",
+        "He will speak no more"
+      ],
+      "explain": "Silence was Job's first response."
+    },
+    {
+      "id": "pp-27-19-e5",
+      "type": "true_false",
+      "statement": "Job chose silence after God spoke.",
+      "answer": true,
+      "explain": "He learned to listen."
+    }
+  ],
+  "reflection": "When do you need to stop speaking and simply listen to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

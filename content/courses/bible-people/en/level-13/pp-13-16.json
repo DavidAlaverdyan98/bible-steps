@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "The priests of Nob",
+  "passageLabel": "The First Book of Samuel, the twenty-second chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 22,
+    "verses": "6-20"
+  },
+  "estMinutes": 4,
+  "summary": "Saul accused his men of conspiring against him. Because Ahimelech the priest had helped David, Saul ordered the priests killed, and only Abiathar escaped to David.",
+  "exercises": [
+    {
+      "id": "pp-13-16-e1",
+      "type": "fill_gap",
+      "text": "Ahimelech said, And who is so faithful among all thy servants as ___?",
+      "options": [
+        "David",
+        "Doeg",
+        "Abner"
+      ],
+      "answer": 0,
+      "explain": "He spoke up honestly for the man Saul hated."
+    },
+    {
+      "id": "pp-13-16-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul charges his servants with conspiracy",
+        "Doeg reports the help given to David",
+        "Ahimelech defends himself",
+        "Only Abiathar escapes to David"
+      ],
+      "explain": "Unchecked jealousy harms the innocent."
+    },
+    {
+      "id": "pp-13-16-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Doeg",
+          "right": "Told what he saw at Nob"
+        },
+        {
+          "left": "Ahimelech",
+          "right": "Answered that he had known nothing"
+        },
+        {
+          "left": "Abiathar",
+          "right": "The son who escaped"
+        },
+        {
+          "left": "Nob",
+          "right": "The city of the priests"
+        }
+      ],
+      "explain": "Fear and jealousy led Saul into terrible cruelty."
+    },
+    {
+      "id": "pp-13-16-e4",
+      "type": "true_false",
+      "statement": "Saul's own guard gladly obeyed and struck down the priests of the Lord.",
+      "answer": false,
+      "explain": "Saul's own guard would not lay hands on the priests of the Lord. Even his servants saw how wrong the order was."
+    },
+    {
+      "id": "pp-13-16-e5",
+      "type": "multiple_choice",
+      "prompt": "Who carried out the order against the priests?",
+      "options": [
+        "Jonathan the prince",
+        "Doeg the Edomite",
+        "Samuel the prophet",
+        "Abner the captain"
+      ],
+      "answer": 1,
+      "explain": "Another man did what the guard refused to do."
+    }
+  ],
+  "reflection": "What happens when anger is not brought to God early?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

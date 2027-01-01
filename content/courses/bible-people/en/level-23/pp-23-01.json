@@ -6,40 +6,40 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A new name in a strange land",
-  "passageLabel": "Young Daniel in Babylon in the book of Daniel",
+  "title": "Taken to Babylon",
+  "passageLabel": "The Book of Daniel, the first chapter",
   "passageRef": {
     "book": "DAN",
     "chapter": 1,
-    "verses": "1-21"
+    "verses": "1-7"
   },
   "estMinutes": 4,
-  "summary": "Daniel is taken from Jerusalem to Babylon as a young man, together with others from good families. He receives a new language, new books and even a new name. But in his heart he decides that he will stay faithful to God, and he begins with something as small as food.",
+  "summary": "When Nebuchadnezzar besieged Jerusalem, he carried some of the young nobles to Babylon. Among them were Daniel, Hananiah, Mishael and Azariah, to be trained for the king's service.",
   "exercises": [
     {
       "id": "pp-23-01-e1",
       "type": "multiple_choice",
-      "prompt": "How long was the test that Daniel suggested?",
+      "prompt": "What did the king want these young men to learn?",
       "options": [
-        "Ten days",
-        "Forty days",
-        "Three years",
-        "One day"
+        "The learning and tongue of the Chaldeans",
+        "Building walls",
+        "The law of Moses",
+        "Farming and fishing"
       ],
       "answer": 0,
-      "explain": "It was long enough to show that God was with them."
+      "explain": "They were to serve in the palace."
     },
     {
       "id": "pp-23-01-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Daniel is brought to Babylon",
-        "He receives a new name",
-        "He asks for a test",
-        "The king finds him wiser than all others"
+        "Jerusalem is besieged",
+        "Vessels are carried away",
+        "Young men are chosen",
+        "They are given new names"
       ],
-      "explain": "Great faithfulness often begins with small decisions."
+      "explain": "A new world tried to reshape them."
     },
     {
       "id": "pp-23-01-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Nebuchadnezzar",
-          "right": "Brings the young men to Babylon"
+          "left": "Daniel",
+          "right": "Called Belteshazzar"
         },
         {
-          "left": "Belteshazzar",
-          "right": "Daniel's new name"
+          "left": "Hananiah",
+          "right": "Called Shadrach"
         },
         {
-          "left": "The chief official",
-          "right": "Is kind to Daniel"
+          "left": "Mishael",
+          "right": "Called Meshach"
         },
         {
-          "left": "The three years",
-          "right": "Time of training"
+          "left": "Azariah",
+          "right": "Called Abed-nego"
         }
       ],
-      "explain": "They could change his name, but not his God."
+      "explain": "Babylon gave them new names."
     },
     {
       "id": "pp-23-01-e4",
       "type": "true_false",
-      "statement": "The palace official was ready to help Daniel without any fear.",
-      "answer": false,
-      "explain": "He liked Daniel, but he feared for his own head."
+      "statement": "Daniel was among the young men taken to Babylon.",
+      "answer": true,
+      "explain": "He began his life far from home."
     },
     {
       "id": "pp-23-01-e5",
       "type": "fill_gap",
-      "text": "Daniel resolved in his ___ that he would not defile himself.",
+      "text": "The young men were to have no blemish, but well favoured and skilful in all ___.",
       "options": [
-        "letter",
-        "sleep",
-        "heart"
+        "weapons",
+        "songs",
+        "wisdom"
       ],
       "answer": 2,
-      "explain": "The decision was made inside, before anyone could see it."
+      "explain": "They were chosen for their promise."
     }
   ],
-  "reflection": "Which small decision could protect your heart?",
+  "reflection": "What pressures try to change who you are?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,6 +1,6 @@
 import type { ContentChannel } from '@/config/parseEnv';
 
-import { approvedMeta, coursePath, fakeCourse, fakeLesson, lessonPath } from './fixtures';
+import { approvedMeta, coursePath, fakeCourse, fakeLesson, fakeRussianLessons, lessonPath } from './fixtures';
 import { countSentences, formatIssue, validateContent, type ContentFile } from './rules';
 
 type Json = Record<string, unknown>;
@@ -54,7 +54,7 @@ describe('validateContent', () => {
       const about = (en: string) =>
         fakeCourse({
           levels: [
-            { level: 1, title: { hy: 'Առաջին', en: 'First' }, about: { hy: 'Մի նախադասություն։', en } },
+            { level: 1, title: { hy: 'Առաջին', en: 'First', ru: 'Первый' }, about: { hy: 'Մի նախադասություն։', en, ru: 'Одно предложение.' } },
           ],
         });
       expect(check([fakeLesson()], { courses: [about('Stories of the early church.')] }).errors).toEqual([]);
@@ -215,28 +215,51 @@ describe('validateContent', () => {
   });
 
   describe('D17: languages match', () => {
-    it('hy and en have the same exercise ids and types in the same order', () => {
+    it('D17, D99: every language has the English exercise ids and types in the same order', () => {
       const en = fakeLesson();
       const exercises = en.exercises as Json[];
-      const hy = fakeLesson({ lang: 'hy', exercises: [exercises[1], exercises[0], ...exercises.slice(2)] });
+      const swapped = [exercises[1], exercises[0], ...exercises.slice(2)];
+      const hy = fakeLesson({ lang: 'hy', exercises: swapped });
       expect(check([en, hy]).errors).toEqual([
-        expect.stringContaining('must have the same exercise ids and types, in the same order, as the hy version'),
+        expect.stringContaining('hy/level-1/fc-1-01.json › exercises: must have the same exercise ids and types, in the same order, as the en version'),
       ]);
-      expect(check([en, fakeLesson({ lang: 'hy' })]).errors).toEqual([]);
+      const [ru] = fakeRussianLessons({ exercises: swapped });
+      expect(check([en, ru ?? {}]).errors).toEqual([
+        expect.stringContaining('ru/level-1/fc-1-01.json › exercises: must have the same exercise ids and types'),
+      ]);
+      expect(check([en, fakeLesson({ lang: 'hy' }), ...fakeRussianLessons().slice(0, 1)]).errors).toEqual([]);
+    });
+
+    it('D99: Russian lesson files with the same ids as hy and en are valid', () => {
+      const ids = ['fc-1-01', 'fc-1-02'];
+      const en = ids.map((id, i) => fakeLesson({ id, position: i + 1 }));
+      const hy = ids.map((id, i) => fakeLesson({ id, position: i + 1, lang: 'hy' }));
+      expect(check([...en, ...hy, ...fakeRussianLessons()])).toEqual({ errors: [], warnings: [] });
     });
   });
 
   describe('R23, D32, D39: production', () => {
     const approved = (lang: string) => fakeLesson({ lang, status: 'approved', meta: approvedMeta });
 
-    it('D39: an approved lesson needs an approved version in the other language', () => {
+    it('D39, D99: an approved lesson needs an approved version in every other language', () => {
       expect(check([approved('en')], { channel: 'production' }).errors).toEqual([
         expect.stringContaining('status: approved here but missing in hy'),
+        expect.stringContaining('status: approved here but missing in ru'),
       ]);
-      expect(check([approved('en'), fakeLesson({ lang: 'hy' })], { channel: 'production' }).errors).toEqual([
-        expect.stringContaining('status: approved here but "draft" in hy'),
+      expect(check([approved('en'), fakeLesson({ lang: 'hy' }), approved('ru')], { channel: 'production' }).errors).toEqual([
+        expect.stringContaining('en/level-1/fc-1-01.json › status: approved here but "draft" in hy'),
+        expect.stringContaining('ru/level-1/fc-1-01.json › status: approved here but "draft" in hy'),
       ]);
-      expect(check([approved('en'), approved('hy')], { channel: 'production' }).errors).toEqual([]);
+      expect(check([approved('en'), approved('hy'), approved('ru')], { channel: 'production' }).errors).toEqual([]);
+    });
+
+    it('D99: production fails while a lesson approved in hy and en has no Russian version', () => {
+      const { errors } = check([approved('en'), approved('hy')], { channel: 'production' });
+      expect(errors).toEqual([
+        expect.stringContaining('en/level-1/fc-1-01.json › status: approved here but missing in ru'),
+        expect.stringContaining('hy/level-1/fc-1-01.json › status: approved here but missing in ru'),
+      ]);
+      expect(check([approved('en'), approved('hy')], { channel: 'development' }).errors).toEqual([]);
     });
 
     it('D32: development allows a lesson in one language only', () => {
@@ -253,6 +276,15 @@ describe('validateContent', () => {
       expect(check([lesson], { channel: 'production', locales }).errors).toEqual([
         expect.stringContaining('fc-1-01.json › title: TODO-HY placeholder is not allowed in production (D30)'),
         'src/i18n/locales/hy.json › home.title: TODO-HY placeholder is not allowed in production (D30)',
+      ]);
+    });
+
+    it('D30, D99: TODO-RU fails production too', () => {
+      const locales = [{ path: 'src/i18n/locales/ru.json', data: { home: { title: 'TODO-RU' } } }];
+      const [lesson] = fakeRussianLessons({ title: 'TODO-RU название' });
+      expect(check([lesson ?? {}], { channel: 'production', locales }).errors).toEqual([
+        expect.stringContaining('fc-1-01.json › title: TODO-RU placeholder is not allowed in production (D30)'),
+        'src/i18n/locales/ru.json › home.title: TODO-RU placeholder is not allowed in production (D30)',
       ]);
     });
 

@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-36",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 36,
+  "version": 1,
+  "status": "draft",
+  "title": "A nephew's warning",
+  "passageLabel": "The Acts of the Apostles, the twenty-third chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 23,
+    "verses": "12-24"
+  },
+  "estMinutes": 4,
+  "summary": "More than forty men swore not to eat until they had killed Paul. His sister's son heard of the plot and told the chief captain, who sent Paul by night to Caesarea with a strong guard.",
+  "exercises": [
+    {
+      "id": "pp-36-36-e1",
+      "type": "true_false",
+      "statement": "A young relative helped save Paul's life.",
+      "answer": true,
+      "explain": "God used an ordinary person at the right moment."
+    },
+    {
+      "id": "pp-36-36-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Men bind themselves by a curse",
+        "The nephew hears of the plot",
+        "The chief captain is told",
+        "Soldiers take Paul toward Caesarea"
+      ],
+      "explain": "The plot failed and Paul went on."
+    },
+    {
+      "id": "pp-36-36-e3",
+      "type": "multiple_choice",
+      "prompt": "Who heard of the plot and told Paul?",
+      "options": [
+        "A centurion",
+        "Barnabas",
+        "Timothy",
+        "Paul's sister's son"
+      ],
+      "answer": 3,
+      "explain": "He went into the castle."
+    },
+    {
+      "id": "pp-36-36-e4",
+      "type": "fill_gap",
+      "text": "So the chief captain let the young man depart, and charged him, See thou tell no ___.",
+      "options": [
+        "king",
+        "man",
+        "priest"
+      ],
+      "answer": 1,
+      "explain": "The secret kept Paul safe."
+    },
+    {
+      "id": "pp-36-36-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "More than forty",
+          "right": "Men who swore the oath"
+        },
+        {
+          "left": "Castle",
+          "right": "Where the young man went"
+        },
+        {
+          "left": "Felix",
+          "right": "The governor"
+        },
+        {
+          "left": "Caesarea",
+          "right": "Where Paul was sent by night"
+        }
+      ],
+      "explain": "Protection came through a careful officer."
+    }
+  ],
+  "reflection": "Who has warned or protected you at a dangerous moment?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

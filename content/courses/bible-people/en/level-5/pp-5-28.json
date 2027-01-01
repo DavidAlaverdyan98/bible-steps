@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-28",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 28,
+  "version": 1,
+  "status": "draft",
+  "title": "Hosea remembers Jacob",
+  "passageLabel": "The Book of Hosea, the twelfth chapter",
+  "passageRef": {
+    "book": "HOS",
+    "chapter": 12,
+    "verses": "2-6"
+  },
+  "estMinutes": 4,
+  "summary": "Long afterwards the prophet Hosea reminded Israel how Jacob grasped his brother's heel, struggled with the angel and sought God with weeping. He urged the people to turn back and wait on their God.",
+  "exercises": [
+    {
+      "id": "pp-5-28-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Hosea say Jacob did after he prevailed?",
+      "options": [
+        "He laughed and held a feast",
+        "He built a great city",
+        "He wept and made supplication",
+        "He ran away to Egypt"
+      ],
+      "answer": 2,
+      "explain": "His victory came with tears and pleading, not with pride."
+    },
+    {
+      "id": "pp-5-28-e2",
+      "type": "fill_gap",
+      "text": "Turn thou to thy God: keep mercy and judgment, and ___ on thy God continually.",
+      "options": [
+        "wait",
+        "shout",
+        "look"
+      ],
+      "answer": 0,
+      "explain": "True return shows itself in mercy, justice and patient hope."
+    },
+    {
+      "id": "pp-5-28-e3",
+      "type": "true_false",
+      "statement": "Hosea used Jacob's life to call the people of his day to return to God.",
+      "answer": true,
+      "explain": "The story of one man became a lesson for a whole nation."
+    },
+    {
+      "id": "pp-5-28-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob takes his brother by the heel",
+        "He strives with God as a grown man",
+        "He weeps and asks for favour",
+        "Hosea calls the people to turn back"
+      ],
+      "explain": "The same God who met Jacob was calling his descendants."
+    },
+    {
+      "id": "pp-5-28-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The womb",
+          "right": "Jacob took his brother by the heel"
+        },
+        {
+          "left": "The angel",
+          "right": "Jacob had power over him"
+        },
+        {
+          "left": "Bethel",
+          "right": "Where God found him"
+        },
+        {
+          "left": "Mercy and judgment",
+          "right": "What the people were to keep"
+        }
+      ],
+      "explain": "The prophet turned history into a call."
+    }
+  ],
+  "reflection": "What in Jacob's story speaks to you as a call to return?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

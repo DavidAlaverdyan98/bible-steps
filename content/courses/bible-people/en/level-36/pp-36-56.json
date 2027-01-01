@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-56",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 56,
+  "version": 1,
+  "status": "draft",
+  "title": "The mind of Christ",
+  "passageLabel": "Paul's letter to the Philippians, the second chapter",
+  "passageRef": {
+    "book": "PHP",
+    "chapter": 2,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Paul asked the believers to be of one mind and to think of others. Christ humbled himself and became obedient unto death on the cross, and God highly exalted him, so that every knee should bow to him.",
+  "exercises": [
+    {
+      "id": "pp-36-56-e1",
+      "type": "multiple_choice",
+      "prompt": "What form did Christ take upon himself?",
+      "options": [
+        "The form of a servant",
+        "The form of an angel",
+        "The form of a soldier",
+        "The form of a king"
+      ],
+      "answer": 0,
+      "explain": "He was made in the likeness of men."
+    },
+    {
+      "id": "pp-36-56-e2",
+      "type": "fill_gap",
+      "text": "He humbled himself, and became obedient unto death, even the death of the ___.",
+      "options": [
+        "battle",
+        "sea",
+        "cross"
+      ],
+      "answer": 2,
+      "explain": "His lowliness went to the deepest point."
+    },
+    {
+      "id": "pp-36-56-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Be likeminded in love",
+        "Christ takes the form of a servant",
+        "He obeys unto death on the cross",
+        "God exalts him above every name"
+      ],
+      "explain": "The way down led to the way up."
+    },
+    {
+      "id": "pp-36-56-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Lowliness of mind",
+          "right": "Esteem others better"
+        },
+        {
+          "left": "Servant",
+          "right": "Form Christ took"
+        },
+        {
+          "left": "Cross",
+          "right": "Death he accepted"
+        },
+        {
+          "left": "Name",
+          "right": "Above every name"
+        }
+      ],
+      "explain": "Exaltation followed humble obedience."
+    },
+    {
+      "id": "pp-36-56-e5",
+      "type": "true_false",
+      "statement": "Paul asked believers to think of others and not only of themselves.",
+      "answer": true,
+      "explain": "He pointed them to the humility of Christ."
+    }
+  ],
+  "reflection": "Whose needs could you put before your own today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

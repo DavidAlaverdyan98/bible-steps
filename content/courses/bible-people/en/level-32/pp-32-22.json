@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "God is love",
+  "passageLabel": "The First Letter of John, the fourth chapter",
+  "passageRef": {
+    "book": "1JN",
+    "chapter": 4,
+    "verses": "7-21"
+  },
+  "estMinutes": 4,
+  "summary": "John says love is of God, and God is love. God sent his only begotten Son that we might live through him. We love because he first loved us, and perfect love casts out fear.",
+  "exercises": [
+    {
+      "id": "pp-32-22-e1",
+      "type": "fill_gap",
+      "text": "Beloved, if God so loved us, we ought also to ___ one another.",
+      "options": [
+        "avoid",
+        "judge",
+        "love"
+      ],
+      "answer": 2,
+      "explain": "Receiving love calls us to give it."
+    },
+    {
+      "id": "pp-32-22-e2",
+      "type": "true_false",
+      "statement": "John said God loved us before we loved him.",
+      "answer": true,
+      "explain": "Our love answers his."
+    },
+    {
+      "id": "pp-32-22-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God sends his Son",
+        "We know and believe his love",
+        "We dwell in love",
+        "We love our brother also"
+      ],
+      "explain": "Love for God includes love for people."
+    },
+    {
+      "id": "pp-32-22-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Propitiation",
+          "right": "The Son sent for our sins"
+        },
+        {
+          "left": "Spirit",
+          "right": "Given to us"
+        },
+        {
+          "left": "Saviour",
+          "right": "The Son of the world"
+        },
+        {
+          "left": "Boldness",
+          "right": "In the day of judgment"
+        }
+      ],
+      "explain": "Love is the mark of those born of God."
+    },
+    {
+      "id": "pp-32-22-e5",
+      "type": "multiple_choice",
+      "prompt": "What does perfect love cast out?",
+      "options": [
+        "Work",
+        "Faith",
+        "Fear",
+        "Joy"
+      ],
+      "answer": 2,
+      "explain": "Fear gives way to love."
+    }
+  ],
+  "reflection": "Who is hardest for you to love, and how can you begin?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

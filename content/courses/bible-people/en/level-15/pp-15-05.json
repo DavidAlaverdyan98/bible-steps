@@ -6,47 +6,47 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "The shepherd who had a Shepherd",
-  "passageLabel": "The psalm of David about the Lord as shepherd",
+  "title": "Five stones",
+  "passageLabel": "The First Book of Samuel, the seventeenth chapter",
   "passageRef": {
-    "book": "PSA",
-    "chapter": 23,
-    "verses": "1-6"
+    "book": "1SA",
+    "chapter": 17,
+    "verses": "31-40"
   },
   "estMinutes": 4,
-  "summary": "David knew what a sheep needs: grass, water, a safe path and someone near in the dark. In this psalm he looks at himself as one of the sheep and calls the Lord his shepherd. In the end the sheep becomes a guest at a table, and the house of the Lord becomes home.",
+  "summary": "David told Saul that he had killed a lion and a bear while keeping sheep. He refused the king's armour and took his staff, sling and five smooth stones from the brook.",
   "exercises": [
     {
       "id": "pp-15-05-e1",
       "type": "fill_gap",
-      "text": "The psalm says: my ___ overflows.",
+      "text": "Thy servant slew both the ___ and the bear.",
       "options": [
-        "field",
-        "river",
-        "cup"
+        "snake",
+        "wolf",
+        "lion"
       ],
       "answer": 2,
-      "explain": "God gives more than what is barely enough."
+      "explain": "He remembered God's past deliverances."
     },
     {
       "id": "pp-15-05-e2",
       "type": "multiple_choice",
-      "prompt": "What follows the singer all the days of his life?",
+      "prompt": "What did David carry the stones in?",
       "options": [
-        "Dreams and songs",
-        "Fear and hunger",
-        "Enemies and debts",
-        "Goodness and mercy"
+        "The king's pocket",
+        "A golden box",
+        "A soldier's helmet",
+        "A shepherd's bag"
       ],
       "answer": 3,
-      "explain": "He does not need to run after God's goodness, because it comes after him."
+      "explain": "He remained a shepherd even before the giant."
     },
     {
       "id": "pp-15-05-e3",
       "type": "true_false",
-      "statement": "The psalm speaks of a table that is prepared while enemies are near.",
-      "answer": true,
-      "explain": "God's care does not wait until every danger is gone."
+      "statement": "David took a single large rock from the top of a hill.",
+      "answer": false,
+      "explain": "David chose five smooth stones from the brook. He came with the tools he knew."
     },
     {
       "id": "pp-15-05-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Green pastures",
-          "right": "Rest and food"
+          "left": "Lion and bear",
+          "right": "Took a lamb from the flock"
         },
         {
-          "left": "The right paths",
-          "right": "Guidance"
+          "left": "Armour",
+          "right": "David had not proved it"
         },
         {
-          "left": "The dark valley",
-          "right": "God's presence"
+          "left": "Brook",
+          "right": "Where the stones were found"
         },
         {
-          "left": "The overflowing cup",
-          "right": "Great generosity"
+          "left": "Sling",
+          "right": "In David's hand as he approached"
         }
       ],
-      "explain": "Each picture answers a different need of the heart."
+      "explain": "He faced a warrior with a shepherd's gear."
     },
     {
       "id": "pp-15-05-e5",
       "type": "order_events",
-      "prompt": "Put the pictures in the order of the psalm.",
+      "prompt": "Put these events in order.",
       "items": [
-        "Rest in the green grass",
-        "Walking on the right path",
-        "Walking through darkness",
-        "Sitting as a guest at the table"
+        "David offers to fight",
+        "Saul doubts him",
+        "David tells of the lion and the bear",
+        "He takes five stones and goes"
       ],
-      "explain": "The road goes through the valley but does not end there."
+      "explain": "Experience with God in private gave boldness in public."
     }
   ],
-  "reflection": "Which picture from this psalm do you need most today?",
+  "reflection": "What has God already taught you that you can use today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

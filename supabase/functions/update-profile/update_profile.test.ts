@@ -84,6 +84,13 @@ Deno.test({ name: 'update-profile', ...opts }, async (t) => {
       assertEquals([p.dailyGoal, p.uiLanguage, p.termsVersion], [20, 'hy', TERMS_VERSION]);
     });
 
+    await t.step('D99: Russian is saved as the app language; other languages are refused', async () => {
+      const u = await newUser();
+      assertEquals((await profileOf(await update(u.token, { uiLanguage: 'ru' }))).uiLanguage, 'ru');
+      const res = await update(u.token, { uiLanguage: 'fr' });
+      assertEquals(res.status, 400);
+    });
+
     await t.step('D1: a goal set before the first sync changes the profile only', async () => {
       const u = await newUser();
       const p = await profileOf(await update(u.token, { dailyGoal: 15 }));

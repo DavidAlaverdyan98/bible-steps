@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "Do you love me",
+  "passageLabel": "The Gospel of John, the twenty-first chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 21,
+    "verses": "15-19"
+  },
+  "estMinutes": 4,
+  "summary": "After breakfast Jesus asked Simon three times whether he loved him. Each time Peter answered that he did, and Jesus told him to feed his lambs and his sheep.",
+  "exercises": [
+    {
+      "id": "pp-31-21-e1",
+      "type": "true_false",
+      "statement": "Jesus never asked Peter about his love.",
+      "answer": false,
+      "explain": "Jesus asked Peter three times if he loved him. The three questions answered the three denials."
+    },
+    {
+      "id": "pp-31-21-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Lambs",
+          "right": "Feed them"
+        },
+        {
+          "left": "Sheep",
+          "right": "Feed them too"
+        },
+        {
+          "left": "Third time",
+          "right": "Peter was grieved"
+        },
+        {
+          "left": "Follow me",
+          "right": "Jesus' closing call"
+        }
+      ],
+      "explain": "Failure was turned into a task."
+    },
+    {
+      "id": "pp-31-21-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They dine",
+        "Jesus asks if Peter loves him",
+        "Peter answers",
+        "Jesus charges him to feed his sheep"
+      ],
+      "explain": "Restoration gave him work, not only pardon."
+    },
+    {
+      "id": "pp-31-21-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus ask Peter to do?",
+      "options": [
+        "Build a temple",
+        "Return to fishing",
+        "Feed his lambs and sheep",
+        "Rule as a king"
+      ],
+      "answer": 2,
+      "explain": "Love was shown in care for others."
+    },
+    {
+      "id": "pp-31-21-e5",
+      "type": "fill_gap",
+      "text": "Lord, thou knowest all things; thou knowest that I ___ thee.",
+      "options": [
+        "follow only",
+        "fear",
+        "love"
+      ],
+      "answer": 2,
+      "explain": "Peter was grieved yet honest."
+    }
+  ],
+  "reflection": "Whom has Jesus asked you to care for?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

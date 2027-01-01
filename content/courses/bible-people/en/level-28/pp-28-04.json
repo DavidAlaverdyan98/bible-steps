@@ -6,40 +6,40 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "You come to me?",
-  "passageLabel": "John baptises Jesus in the Gospel of Matthew",
+  "title": "His name is John",
+  "passageLabel": "The Gospel of Luke, the first chapter",
   "passageRef": {
-    "book": "MAT",
-    "chapter": 3,
-    "verses": "13-17"
+    "book": "LUK",
+    "chapter": 1,
+    "verses": "57-66"
   },
   "estMinutes": 4,
-  "summary": "Jesus walks from Galilee to the Jordan to be baptised by John. John tries to stop him, because he feels that it should be the other way round. But Jesus asks him to let it happen, and John obeys.",
+  "summary": "The neighbours rejoiced at the birth and wanted to call the child after his father. Elisabeth said he shall be called John, Zacharias wrote it, and at once he could speak and praised God.",
   "exercises": [
     {
       "id": "pp-28-04-e1",
       "type": "multiple_choice",
-      "prompt": "How did Jesus explain his wish to John?",
+      "prompt": "What did the neighbours want to call the baby?",
       "options": [
-        "Everyone else does it",
-        "I am tired from the journey",
-        "It is right to fulfil all righteousness",
-        "My mother told me to"
+        "Elias",
+        "John",
+        "Zacharias, after his father",
+        "David"
       ],
       "answer": 2,
-      "explain": "Jesus wanted to do everything that God asks of people."
+      "explain": "Elisabeth said no."
     },
     {
       "id": "pp-28-04-e2",
       "type": "fill_gap",
-      "text": "I need to be baptised by you, and do you come to ___? said John.",
+      "text": "And he asked for a writing table, and wrote, saying, His name is ___.",
       "options": [
-        "me",
-        "Rome",
-        "Moses"
+        "John",
+        "Joseph",
+        "Simon"
       ],
       "answer": 0,
-      "explain": "The greatest preacher of his time knew his place."
+      "explain": "He obeyed the angel's word."
     },
     {
       "id": "pp-28-04-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "John",
-          "right": "Feels too small for this"
+          "left": "Neighbours",
+          "right": "Rejoiced with her"
         },
         {
-          "left": "Jesus",
-          "right": "Stands beside sinners"
+          "left": "Eighth day",
+          "right": "Came to circumcise"
         },
         {
-          "left": "The open heaven",
-          "right": "Shows God's nearness"
+          "left": "Mouth",
+          "right": "Was opened"
         },
         {
-          "left": "The beloved Son",
-          "right": "The name given by the voice"
+          "left": "Fear",
+          "right": "Came on all around"
         }
       ],
-      "explain": "Father, Son and Spirit meet in this one scene."
+      "explain": "Obedience brought back his voice."
     },
     {
       "id": "pp-28-04-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jesus comes to the river",
-        "John hesitates",
-        "John lets it happen",
-        "The heavens open"
+        "Elisabeth gives birth",
+        "Friends want a family name",
+        "Zacharias writes John",
+        "His tongue is loosed and he praises God"
       ],
-      "explain": "Sometimes serving God means doing something that you do not fully understand."
+      "explain": "Faithful obedience was rewarded with speech."
     },
     {
       "id": "pp-28-04-e5",
       "type": "true_false",
-      "statement": "Jesus came from Galilee to the river especially to see John.",
-      "answer": true,
-      "explain": "He stood in line with those who confessed their sins."
+      "statement": "Zacharias stayed unable to speak for the rest of his life.",
+      "answer": false,
+      "explain": "Zacharias could speak again after he wrote the name. He praised God at once."
     }
   ],
-  "reflection": "When have you felt too small for a task and still said yes?",
+  "reflection": "When has obeying God cost you the approval of others?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

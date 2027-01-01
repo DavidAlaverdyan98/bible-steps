@@ -6,86 +6,86 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Two mothers and a song",
-  "passageLabel": "Mary visits Elizabeth in the Gospel of Luke",
+  "title": "Blessed for believing",
+  "passageLabel": "The Gospel of Luke, the first chapter",
   "passageRef": {
     "book": "LUK",
     "chapter": 1,
-    "verses": "39-56"
+    "verses": "39-45"
   },
   "estMinutes": 4,
-  "summary": "Mary hurries to the hill country to visit Elizabeth, who is also expecting a child. When Elizabeth hears the greeting, her baby leaps for joy inside her. Mary answers with a song about God, who sees the small and turns the world around.",
+  "summary": "Mary went to Elisabeth, who was filled with the Holy Ghost and called her blessed among women. Elisabeth praised her for believing that what the Lord had told her would be performed.",
   "exercises": [
     {
       "id": "pp-29-02-e1",
       "type": "true_false",
-      "statement": "Elizabeth called Mary blessed because she had believed.",
+      "statement": "Elisabeth praised Mary for believing.",
       "answer": true,
-      "explain": "The older woman honoured the faith of the younger one."
+      "explain": "Faith is blessed."
     },
     {
       "id": "pp-29-02-e2",
       "type": "multiple_choice",
-      "prompt": "How long did Mary stay with Elizabeth?",
+      "prompt": "What did Elisabeth call Mary?",
       "options": [
-        "About three months",
-        "One night",
-        "A whole year",
-        "Two days"
+        "The mother of my Lord",
+        "The queen of Israel",
+        "A prophetess of the temple",
+        "A wise teacher"
       ],
       "answer": 0,
-      "explain": "They had time to share their joy and their questions."
+      "explain": "Elisabeth saw who the child was."
     },
     {
       "id": "pp-29-02-e3",
       "type": "match_pairs",
-      "prompt": "Match the people in Mary's song with what God does.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The proud",
-          "right": "He scatters them"
+          "left": "Haste",
+          "right": "Mary went quickly"
         },
         {
-          "left": "The rulers",
-          "right": "He brings them down from their thrones"
+          "left": "Hill country",
+          "right": "Where Elisabeth lived"
         },
         {
-          "left": "The lowly",
-          "right": "He lifts them up"
+          "left": "Womb",
+          "right": "The babe leaped"
         },
         {
-          "left": "The hungry",
-          "right": "He fills them with good things"
+          "left": "Joy",
+          "right": "Elisabeth cried out"
         }
       ],
-      "explain": "The song sounds very much like the song of Hannah."
+      "explain": "Faith shared makes joy greater."
     },
     {
       "id": "pp-29-02-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Mary sets out for the hills",
-        "She greets Elizabeth",
-        "She sings to the Lord",
-        "She returns to her home"
+        "Mary hurries to Elisabeth",
+        "She greets her",
+        "Elisabeth is filled with the Spirit",
+        "She blesses Mary"
       ],
-      "explain": "Joy grew when two believers met."
+      "explain": "Mary did not keep the news alone."
     },
     {
       "id": "pp-29-02-e5",
       "type": "fill_gap",
-      "text": "My soul ___ the Lord, sang Mary.",
+      "text": "And blessed is she that believed: for there shall be a ___ of those things.",
       "options": [
-        "magnifies",
-        "questions",
-        "forgets"
+        "performance",
+        "question",
+        "delay"
       ],
       "answer": 0,
-      "explain": "Mary's song begins not with herself but with God."
+      "explain": "God keeps his word."
     }
   ],
-  "reflection": "With whom could you share what God is doing in your life?",
+  "reflection": "With whom can you share what God is doing?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

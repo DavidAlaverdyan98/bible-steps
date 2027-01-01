@@ -6,28 +6,28 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "First, clean your own yard",
-  "passageLabel": "Gideon breaks the altar of Baal in the book of Judges",
+  "title": "Mighty man of valour",
+  "passageLabel": "The Book of Judges, the sixth chapter",
   "passageRef": {
     "book": "JDG",
     "chapter": 6,
-    "verses": "25-32"
+    "verses": "11-16"
   },
   "estMinutes": 4,
-  "summary": "Before Gideon can fight the enemy outside, he must deal with the idol in his own family. God tells him to tear down his father's altar to Baal and build a proper altar to the Lord. Gideon does it with ten servants, but at night, because he is afraid.",
+  "summary": "Gideon was threshing wheat in secret when the angel of the Lord greeted him as a mighty man. Gideon doubted and said he was the least, but God promised, Surely I will be with thee.",
   "exercises": [
     {
       "id": "pp-9-02-e1",
       "type": "multiple_choice",
-      "prompt": "Why did Gideon do this work at night?",
+      "prompt": "How did the angel greet Gideon?",
       "options": [
-        "He could not find the altar by day",
-        "It was cooler then",
-        "God had told him to wait",
-        "He was afraid of his family and the townspeople"
+        "Thou wise man of the east",
+        "Thou poor man of the fields",
+        "Thou king of Midian",
+        "Thou mighty man of valour"
       ],
       "answer": 3,
-      "explain": "He was afraid, and still he obeyed."
+      "explain": "God saw what Gideon would become."
     },
     {
       "id": "pp-9-02-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The altar of Baal",
-          "right": "Is pulled down"
+          "left": "Winepress",
+          "right": "Where Gideon hid the wheat"
         },
         {
-          "left": "The wooden pole",
-          "right": "Is cut up for the fire"
+          "left": "Manasseh",
+          "right": "Gideon's tribe"
         },
         {
-          "left": "The ten servants",
-          "right": "Help in the dark"
+          "left": "Poor family",
+          "right": "Gideon's excuse"
         },
         {
-          "left": "Joash",
-          "right": "Protects his son"
+          "left": "Surely I will be with thee",
+          "right": "God's answer"
         }
       ],
-      "explain": "Courage can grow in a person who still trembles."
+      "explain": "God does not choose by our own estimate of ourselves."
     },
     {
       "id": "pp-9-02-e3",
       "type": "fill_gap",
-      "text": "If Baal is a god, let him ___ himself.",
+      "text": "Go in this thy ___, and thou shalt save Israel.",
       "options": [
-        "hide",
-        "feed",
-        "defend"
+        "house",
+        "wealth",
+        "might"
       ],
       "answer": 2,
-      "explain": "One question from a father ended the whole quarrel."
+      "explain": "His strength would come from being sent by God."
     },
     {
       "id": "pp-9-02-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God speaks to Gideon at night",
-        "Gideon tears down the altar",
-        "The townspeople discover it",
-        "Joash answers them"
+        "Gideon threshes wheat in hiding",
+        "The angel greets him as mighty",
+        "Gideon asks why trouble has come",
+        "God promises to be with him"
       ],
-      "explain": "The first battle was fought at home."
+      "explain": "Doubt met with a promise."
     },
     {
       "id": "pp-9-02-e5",
       "type": "true_false",
-      "statement": "Gideon's father handed him over to the angry men of the town.",
-      "answer": false,
-      "explain": "Joash defended him and said that Baal could speak for himself if he was a god."
+      "statement": "Gideon was threshing wheat by the winepress to hide it from the Midianites.",
+      "answer": true,
+      "explain": "He was acting out of fear when God came."
     }
   ],
-  "reflection": "What needs to be put away in your own home or heart first?",
+  "reflection": "What does God see in you that you cannot see yet?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

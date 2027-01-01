@@ -29,6 +29,9 @@ Documentation 1.0 (Dec 8, 2026) described the plan; since then Steps 1–4 were 
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| Jan 1 | Facebook sign-in removed (David's decision; it may come back): email, Google and Apple (iPhone) remain | D105 |
+| Jan 1 | Start page after the language (Apple, Google, email, "Continue as a guest"); no course, goal or lesson in onboarding and no sign-up screen after lesson 1; Courses open on Home, which remembers the course; preview builds pay with the test source | D106 |
+| Dec 31 | Email with password (6-digit codes, no links) next to Apple and Google; no names kept | D105 |
 | Dec 20 | Every pop-up uses one shared “hero sheet”: rounded panel, hero on its top edge, fast slide with no bounce | D88 |
 | Dec 19 | Me page redesigned (streak week as lamps, all-time totals from the server) and a separate Settings screen | D86, D87 |
 | Dec 19 | Course path is now the lamp-lit road; it follows the phone’s light or dark mode (day scene / night scene) | D85 |
@@ -88,7 +91,7 @@ The app is one Expo (React Native) codebase for Android and iPhone; Supabase is 
 | --- | --- | --- |
 | App | Expo SDK 58, React Native 0.88, React 19, TypeScript (strict), Expo Router | Screens in `src/app`, business rules in `src/domain` (copied to the server, D23) |
 | State on the phone | Zustand, expo-sqlite key-value store, Zod | Progress is saved on the phone first, then synced |
-| Look and feel | react-native-svg, Reanimated 4, expo-haptics, expo-audio, Noto Sans Armenian | Hero and road drawn in code |
+| Look and feel | react-native-svg, Reanimated 4, expo-haptics, expo-audio, Noto Sans Armenian (+ Noto Sans for Cyrillic, D99) | Hero and road drawn in code |
 | Phone features | expo-notifications, expo-sharing + react-native-view-shot, expo-network, Google Sign-In | Apple sign-in prepared |
 | Server | Supabase: Postgres with Row Level Security, Auth, Storage, Edge Functions in Deno | Functions: sync, enrollment, update-profile, delete-account, friends, challenges |
 | Push | Expo Push Service + Firebase Cloud Messaging (FCM V1) | Android only until the Apple account (APNs) |
@@ -133,7 +136,7 @@ Agents write the code, David decides and runs everything that touches the cloud,
 
 **Cloud commands (dev server).**
 
-- Database changes: `npx supabase db push --remote` (always with `--remote`; without it the command goes to the local Docker database).
+- Database changes: `npx supabase db push --remote --dry-run`, read the list, then `npx supabase db push --remote` (always with `--remote`; without it the command goes to the local Docker database).
 - Server functions: `npx supabase functions deploy`.
 - Lessons: `npm run catalog:publish -- --target dev` and `npm run packs:upload -- --target dev` (targets are local, dev, prod).
 

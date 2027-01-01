@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "Weeping for Joseph",
+  "passageLabel": "The Book of Genesis, the thirty-seventh chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 37,
+    "verses": "31-36"
+  },
+  "estMinutes": 4,
+  "summary": "His sons dipped Joseph's coat in the blood of a goat and brought it to their father. Jacob believed that a wild beast had devoured him, tore his clothes and refused to be comforted.",
+  "exercises": [
+    {
+      "id": "pp-5-18-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Jacob think had happened to Joseph?",
+      "options": [
+        "He had gone to live in Egypt",
+        "He had joined a band of traders",
+        "An evil beast had devoured him",
+        "He had fallen into the river"
+      ],
+      "answer": 2,
+      "explain": "The coat led him to the worst conclusion."
+    },
+    {
+      "id": "pp-5-18-e2",
+      "type": "fill_gap",
+      "text": "And all his sons and all his daughters rose up to comfort him; but he ___ to be comforted.",
+      "options": [
+        "refused",
+        "hoped",
+        "asked"
+      ],
+      "answer": 0,
+      "explain": "His grief was as great as his love."
+    },
+    {
+      "id": "pp-5-18-e3",
+      "type": "true_false",
+      "statement": "Jacob's sons told him plainly that they had sold their brother.",
+      "answer": false,
+      "explain": "They showed him the bloodied coat and let him draw his own conclusion."
+    },
+    {
+      "id": "pp-5-18-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The coat",
+          "right": "Dipped in the blood of a goat"
+        },
+        {
+          "left": "Jacob",
+          "right": "Rent his clothes and put on sackcloth"
+        },
+        {
+          "left": "The brothers",
+          "right": "Carried the coat to their father"
+        },
+        {
+          "left": "Potiphar",
+          "right": "Bought Joseph in Egypt"
+        }
+      ],
+      "explain": "The deceiver was once again deceived by a garment and a goat."
+    },
+    {
+      "id": "pp-5-18-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The brothers dip the coat in blood",
+        "They bring it to their father",
+        "Jacob believes that Joseph is dead",
+        "He mourns and will not be comforted"
+      ],
+      "explain": "While he wept, his son was still alive and in God's care."
+    }
+  ],
+  "reflection": "When you cannot see what God is doing, what can you still hold on to?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

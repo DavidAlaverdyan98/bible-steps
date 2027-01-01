@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-17",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 17,
+  "version": 1,
+  "status": "draft",
+  "title": "Wagons for Jacob",
+  "passageLabel": "The Book of Genesis, the forty-fifth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 45,
+    "verses": "16-24"
+  },
+  "estMinutes": 4,
+  "summary": "Pharaoh was pleased when he heard that Joseph's brothers had come, and he sent wagons to bring the whole family. Joseph gave them clothing and food and told them not to quarrel on the way.",
+  "exercises": [
+    {
+      "id": "pp-6-17-e1",
+      "type": "fill_gap",
+      "text": "Joseph gave them ___, according to the commandment of Pharaoh.",
+      "options": [
+        "wagons",
+        "ships",
+        "horses"
+      ],
+      "answer": 0,
+      "explain": "These would carry Jacob, the women and the little ones."
+    },
+    {
+      "id": "pp-6-17-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Pharaoh hears that the brothers have come",
+        "He tells Joseph to send for the family",
+        "Joseph gives them wagons and provision",
+        "The brothers set out to fetch their father"
+      ],
+      "explain": "A welcome was prepared before the family arrived."
+    },
+    {
+      "id": "pp-6-17-e3",
+      "type": "true_false",
+      "statement": "Pharaoh was angry that Joseph's family might come to Egypt.",
+      "answer": false,
+      "explain": "Pharaoh himself invited Joseph's family to come to Egypt. He offered them the good of the land."
+    },
+    {
+      "id": "pp-6-17-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pharaoh",
+          "right": "Promised the good of the land"
+        },
+        {
+          "left": "Benjamin",
+          "right": "Received five changes of clothing"
+        },
+        {
+          "left": "Ten asses",
+          "right": "Loaded with the good things of Egypt"
+        },
+        {
+          "left": "Wagons",
+          "right": "To bring the father and families"
+        }
+      ],
+      "explain": "Generosity replaced the famine's fear."
+    },
+    {
+      "id": "pp-6-17-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Joseph tell his brothers as they left?",
+      "options": [
+        "Bring your flocks by another road",
+        "See that ye fall not out by the way",
+        "Do not speak of me to your father",
+        "Return before the next new moon"
+      ],
+      "answer": 1,
+      "explain": "He knew that old blame could easily start new quarrels."
+    }
+  ],
+  "reflection": "How can you help others not to quarrel on the road ahead?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

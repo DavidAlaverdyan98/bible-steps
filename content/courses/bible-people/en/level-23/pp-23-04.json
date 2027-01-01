@@ -6,47 +6,47 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "The king who ate grass",
-  "passageLabel": "Nebuchadnezzar is humbled in the book of Daniel",
+  "title": "Praying at night",
+  "passageLabel": "The Book of Daniel, the second chapter",
   "passageRef": {
     "book": "DAN",
-    "chapter": 4,
-    "verses": "28-37"
+    "chapter": 2,
+    "verses": "17-23"
   },
   "estMinutes": 4,
-  "summary": "Daniel had warned King Nebuchadnezzar and asked him to do what is right and to be kind to the poor. A year later the king walks on his palace roof and admires his own greatness. While he is still speaking, he loses his mind and has to live like an animal in the fields.",
+  "summary": "Daniel asked his friends to pray for mercy concerning the secret. It was revealed to him in a night vision, and he blessed God, who changes times and seasons and gives wisdom.",
   "exercises": [
     {
       "id": "pp-23-04-e1",
       "type": "multiple_choice",
-      "prompt": "What did the king do when the time was over?",
+      "prompt": "Who joined Daniel in seeking God?",
       "options": [
-        "He hunted for treasure",
-        "He called his army",
-        "He built a new palace",
-        "He lifted his eyes to heaven"
+        "All Babylon",
+        "The magicians",
+        "The king's guard",
+        "His three companions"
       ],
       "answer": 3,
-      "explain": "His mind came back when he looked up."
+      "explain": "He did not pray alone."
     },
     {
       "id": "pp-23-04-e2",
       "type": "fill_gap",
-      "text": "Is this not great ___, which I have built? said the king.",
+      "text": "He revealeth the deep and secret things: he knoweth what is in the ___.",
       "options": [
-        "Babylon",
-        "Nineveh",
-        "Jerusalem"
+        "darkness",
+        "garden",
+        "palace"
       ],
       "answer": 0,
-      "explain": "He forgot that everything he had was given to him."
+      "explain": "Nothing is hidden from God."
     },
     {
       "id": "pp-23-04-e3",
       "type": "true_false",
-      "statement": "The king himself tells this story and praises God in it.",
+      "statement": "The secret was revealed to Daniel in a night vision.",
       "answer": true,
-      "explain": "The proud man became a witness of God's greatness."
+      "explain": "God answered the friends' prayer."
     },
     {
       "id": "pp-23-04-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The palace roof",
-          "right": "The place of proud words"
+          "left": "Mercy",
+          "right": "What they asked of God"
         },
         {
-          "left": "The grass",
-          "right": "What the king ate"
+          "left": "Night vision",
+          "right": "How the secret came"
         },
         {
-          "left": "The dew",
-          "right": "Fell on him at night"
+          "left": "Kings",
+          "right": "God removes and sets them up"
         },
         {
-          "left": "The return of reason",
-          "right": "God's mercy"
+          "left": "Wisdom",
+          "right": "He gives it to the wise"
         }
       ],
-      "explain": "God humbled him in order to heal him."
+      "explain": "Prayer turns into praise when God answers."
     },
     {
       "id": "pp-23-04-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The king boasts",
-        "A voice comes from heaven",
-        "He lives with the animals",
-        "He is given back his kingdom"
+        "Daniel tells his friends",
+        "They seek mercy together",
+        "God reveals the secret",
+        "Daniel blesses God"
       ],
-      "explain": "God is able to humble those who walk in pride, says the king at the end."
+      "explain": "Before going to the king, he thanked God."
     }
   ],
-  "reflection": "For what do you praise yourself, although it was given to you?",
+  "reflection": "Who would pray with you when you face something too big?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

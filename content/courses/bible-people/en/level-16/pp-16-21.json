@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "A prayer for the king",
+  "passageLabel": "Psalms, the seventy-second psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 72,
+    "verses": "1-19"
+  },
+  "estMinutes": 4,
+  "summary": "This psalm of Solomon asks that the king judge the people with righteousness, care for the poor and reign with peace. It ends by blessing God, whose glory fills the earth.",
+  "exercises": [
+    {
+      "id": "pp-16-21-e1",
+      "type": "fill_gap",
+      "text": "He shall judge the poor of the people, he shall save the children of the ___.",
+      "options": [
+        "needy",
+        "rich",
+        "proud"
+      ],
+      "answer": 0,
+      "explain": "Care for the poor marks a good king."
+    },
+    {
+      "id": "pp-16-21-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Give the king thy judgments",
+        "He shall judge the poor",
+        "All kings shall fall down before him",
+        "Blessed be his glorious name for ever"
+      ],
+      "explain": "The prayer widens to the whole world."
+    },
+    {
+      "id": "pp-16-21-e3",
+      "type": "multiple_choice",
+      "prompt": "What does the psalm ask to flourish in the king's days?",
+      "options": [
+        "His enemies",
+        "Only his treasure",
+        "The weeds",
+        "The righteous and abundance of peace"
+      ],
+      "answer": 3,
+      "explain": "Justice brings peace."
+    },
+    {
+      "id": "pp-16-21-e4",
+      "type": "true_false",
+      "statement": "The psalm asks that the king save the children of the needy.",
+      "answer": true,
+      "explain": "True rule protects the weak."
+    },
+    {
+      "id": "pp-16-21-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rain",
+          "right": "The king is like rain upon the mown grass"
+        },
+        {
+          "left": "Sheba and Seba",
+          "right": "Kings offer gifts"
+        },
+        {
+          "left": "Needy",
+          "right": "He shall deliver him when he crieth"
+        },
+        {
+          "left": "Glory",
+          "right": "Let the whole earth be filled with it"
+        }
+      ],
+      "explain": "The king's rule points to the Messiah's rule."
+    }
+  ],
+  "reflection": "What would you pray for leaders today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

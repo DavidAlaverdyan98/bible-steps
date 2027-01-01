@@ -6,59 +6,59 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "A gentle whisper on the mountain",
-  "passageLabel": "Elijah at Horeb in the first book of Kings",
+  "title": "A small cloud",
+  "passageLabel": "The First Book of the Kings, the eighteenth chapter",
   "passageRef": {
     "book": "1KI",
-    "chapter": 19,
-    "verses": "9-18"
+    "chapter": 18,
+    "verses": "41-46"
   },
   "estMinutes": 4,
-  "summary": "Elijah spends the night in a cave on God's mountain. A storm, an earthquake and a fire pass by, and then comes a very quiet sound. Elijah covers his face with his cloak and steps out, and God gives him new work to do.",
+  "summary": "Elijah bowed on the top of Carmel and sent his servant to look toward the sea seven times. A little cloud like a man's hand appeared, and soon a great rain came.",
   "exercises": [
     {
       "id": "pp-17-07-e1",
       "type": "true_false",
-      "statement": "Elijah gave God the same answer before and after the storm.",
-      "answer": true,
-      "explain": "God listened patiently both times."
+      "statement": "The servant saw a great storm the very first time he looked.",
+      "answer": false,
+      "explain": "The servant saw nothing at first. Elijah kept praying and sent him again."
     },
     {
       "id": "pp-17-07-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Elijah comes to the cave",
-        "A strong wind breaks the rocks",
-        "He hears a gentle whisper",
-        "God sends him back"
+        "Elijah tells Ahab to eat and drink",
+        "Elijah bows on Carmel",
+        "The servant looks seven times",
+        "A great rain falls"
       ],
-      "explain": "We may have to become quiet to hear God."
+      "explain": "Persistence was answered."
     },
     {
       "id": "pp-17-07-e3",
       "type": "multiple_choice",
-      "prompt": "Whom was Elijah to call as the prophet after him?",
+      "prompt": "What did the servant see at the seventh time?",
       "options": [
-        "Samuel",
-        "Ahab",
-        "Elisha",
-        "Obadiah"
+        "A rainbow",
+        "A river",
+        "A little cloud like a man's hand",
+        "A great army"
       ],
       "answer": 2,
-      "explain": "Elijah would no longer have to carry everything alone."
+      "explain": "Small signs can come before great answers."
     },
     {
       "id": "pp-17-07-e4",
       "type": "fill_gap",
-      "text": "I alone am ___, said Elijah.",
+      "text": "Behold, there ariseth a little cloud out of the sea, like a man's ___.",
       "options": [
-        "right",
-        "left",
-        "king"
+        "head",
+        "hand",
+        "house"
       ],
       "answer": 1,
-      "explain": "In his tiredness he could not see the others who were faithful."
+      "explain": "From that small cloud came the rain."
     },
     {
       "id": "pp-17-07-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The cave",
-          "right": "Elijah's shelter for the night"
+          "left": "Carmel",
+          "right": "Where Elijah knelt"
         },
         {
-          "left": "The earthquake and fire",
-          "right": "Pass by first"
+          "left": "Sea",
+          "right": "Direction the servant looked"
         },
         {
-          "left": "The cloak",
-          "right": "Covers his face"
+          "left": "Ahab",
+          "right": "Rode to Jezreel"
         },
         {
-          "left": "The road to Damascus",
-          "right": "The way back to work"
+          "left": "Elijah",
+          "right": "Ran before Ahab"
         }
       ],
-      "explain": "God healed his servant with rest, with a quiet voice and with a task."
+      "explain": "The long drought ended."
     }
   ],
-  "reflection": "Where in your day could you find a few minutes of silence?",
+  "reflection": "What prayer do you need to keep praying?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-17",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 17,
+  "version": 1,
+  "status": "draft",
+  "title": "The answer comes",
+  "passageLabel": "The Book of Daniel, the ninth chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 9,
+    "verses": "20-27"
+  },
+  "estMinutes": 4,
+  "summary": "While Daniel was still praying, Gabriel flew swiftly to him and said he was greatly beloved. He told of seventy weeks, and of Messiah the Prince.",
+  "exercises": [
+    {
+      "id": "pp-23-17-e1",
+      "type": "fill_gap",
+      "text": "At the beginning of thy supplications the ___ came forth, and I am come to shew thee.",
+      "options": [
+        "army",
+        "darkness",
+        "commandment"
+      ],
+      "answer": 2,
+      "explain": "God heard at once."
+    },
+    {
+      "id": "pp-23-17-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gabriel",
+          "right": "Flew swiftly"
+        },
+        {
+          "left": "Evening",
+          "right": "Time of the oblation"
+        },
+        {
+          "left": "Seventy weeks",
+          "right": "Determined upon the people"
+        },
+        {
+          "left": "Messiah",
+          "right": "The Prince"
+        }
+      ],
+      "explain": "The answer looked far ahead."
+    },
+    {
+      "id": "pp-23-17-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel confesses and prays",
+        "Gabriel comes swiftly",
+        "He gives understanding",
+        "He speaks of Messiah the Prince"
+      ],
+      "explain": "Prayer was answered with a hope beyond the exile."
+    },
+    {
+      "id": "pp-23-17-e4",
+      "type": "true_false",
+      "statement": "God's answer began while Daniel was still praying.",
+      "answer": true,
+      "explain": "The command went out at the beginning of his prayer."
+    },
+    {
+      "id": "pp-23-17-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Gabriel say about Daniel?",
+      "options": [
+        "He had prayed too long",
+        "He was greatly beloved",
+        "He would become king",
+        "He was too proud"
+      ],
+      "answer": 1,
+      "explain": "God's love met his humility."
+    }
+  ],
+  "reflection": "When has God's answer come sooner or differently than you expected?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

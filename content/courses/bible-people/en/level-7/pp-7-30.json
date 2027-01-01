@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-30",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 30,
+  "version": 1,
+  "status": "draft",
+  "title": "Hands held up",
+  "passageLabel": "The Book of Exodus, the seventeenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 17,
+    "verses": "8-16"
+  },
+  "estMinutes": 4,
+  "summary": "Amalek attacked Israel, and Joshua led the fight while Moses stood on a hill with the rod of God. When Moses grew tired, Aaron and Hur held up his hands until Israel won.",
+  "exercises": [
+    {
+      "id": "pp-7-30-e1",
+      "type": "fill_gap",
+      "text": "And Moses built an altar, and called the name of it Jehovah-___.",
+      "options": [
+        "shalom",
+        "nissi",
+        "jireh"
+      ],
+      "answer": 1,
+      "explain": "The name means that the Lord is my banner."
+    },
+    {
+      "id": "pp-7-30-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Amalek",
+          "right": "Came and fought with Israel"
+        },
+        {
+          "left": "Joshua",
+          "right": "Chose men and led the battle"
+        },
+        {
+          "left": "The hill",
+          "right": "Where Moses stood"
+        },
+        {
+          "left": "The book",
+          "right": "Where the memorial was written"
+        }
+      ],
+      "explain": "Prayer on the hill and courage in the valley worked together."
+    },
+    {
+      "id": "pp-7-30-e3",
+      "type": "multiple_choice",
+      "prompt": "Who held up the hands of Moses?",
+      "options": [
+        "Nadab and Abihu",
+        "Joshua and Caleb",
+        "Jethro and Gershom",
+        "Aaron and Hur"
+      ],
+      "answer": 3,
+      "explain": "Moses could not do the work alone."
+    },
+    {
+      "id": "pp-7-30-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Amalek attacks Israel",
+        "Joshua goes out to fight",
+        "Aaron and Hur support Moses' hands",
+        "Moses builds an altar to the Lord"
+      ],
+      "explain": "Israel learned that victory came from God."
+    },
+    {
+      "id": "pp-7-30-e5",
+      "type": "true_false",
+      "statement": "When Moses held up his hand, Israel prevailed.",
+      "answer": true,
+      "explain": "When he let it down, the enemy gained the upper hand."
+    }
+  ],
+  "reflection": "Whose hands could you help to hold up this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-53",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 53,
+  "version": 1,
+  "status": "draft",
+  "title": "Fruit of the Spirit",
+  "passageLabel": "Paul's letter to the Galatians, the fifth chapter",
+  "passageRef": {
+    "book": "GAL",
+    "chapter": 5,
+    "verses": "16-25"
+  },
+  "estMinutes": 4,
+  "summary": "Paul told believers to walk in the Spirit instead of following the desires of the flesh. The fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness and temperance.",
+  "exercises": [
+    {
+      "id": "pp-36-53-e1",
+      "type": "true_false",
+      "statement": "Paul wrote that there is a law against the fruit of the Spirit.",
+      "answer": false,
+      "explain": "He said that against such there is no law."
+    },
+    {
+      "id": "pp-36-53-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Flesh",
+          "right": "Lusts against the Spirit"
+        },
+        {
+          "left": "Spirit",
+          "right": "Lusts against the flesh"
+        },
+        {
+          "left": "Love",
+          "right": "First of the fruit"
+        },
+        {
+          "left": "Temperance",
+          "right": "Self control"
+        }
+      ],
+      "explain": "Fruit grows, it is not forced."
+    },
+    {
+      "id": "pp-36-53-e3",
+      "type": "multiple_choice",
+      "prompt": "Which is named first in the fruit of the Spirit?",
+      "options": [
+        "Love",
+        "Meekness",
+        "Temperance",
+        "Faith"
+      ],
+      "answer": 0,
+      "explain": "Joy and peace follow it."
+    },
+    {
+      "id": "pp-36-53-e4",
+      "type": "fill_gap",
+      "text": "If we live in the Spirit, let us also ___ in the Spirit.",
+      "options": [
+        "boast",
+        "walk",
+        "sleep"
+      ],
+      "answer": 1,
+      "explain": "Life in the Spirit shows in daily steps."
+    },
+    {
+      "id": "pp-36-53-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Walk in the Spirit",
+        "The flesh and the Spirit are contrary",
+        "Paul names the works of the flesh",
+        "He names the fruit of the Spirit"
+      ],
+      "explain": "The two ways stand side by side."
+    }
+  ],
+  "reflection": "Which fruit do you want the Spirit to grow in you now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

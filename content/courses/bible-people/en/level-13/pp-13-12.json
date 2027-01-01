@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "Jealousy",
+  "passageLabel": "The First Book of Samuel, the eighteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 18,
+    "verses": "6-16"
+  },
+  "estMinutes": 4,
+  "summary": "Women sang that Saul had slain his thousands and David his ten thousands. Saul grew angry, watched David with suspicion and threw a javelin at him.",
+  "exercises": [
+    {
+      "id": "pp-13-12-e1",
+      "type": "multiple_choice",
+      "prompt": "What made Saul angry?",
+      "options": [
+        "A failed harvest",
+        "The song that praised David more",
+        "A broken crown",
+        "A loss of money"
+      ],
+      "answer": 1,
+      "explain": "Hearing others praised can stir envy."
+    },
+    {
+      "id": "pp-13-12-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Women",
+          "right": "Came singing and dancing"
+        },
+        {
+          "left": "Javelin",
+          "right": "Thrown at David twice avoided"
+        },
+        {
+          "left": "Captain",
+          "right": "David was given command of a thousand"
+        },
+        {
+          "left": "Saul",
+          "right": "Was afraid because the Lord was with David"
+        }
+      ],
+      "explain": "The king feared the man he had once loved."
+    },
+    {
+      "id": "pp-13-12-e3",
+      "type": "fill_gap",
+      "text": "Saul hath slain his thousands, and David his ___ thousands.",
+      "options": [
+        "seven",
+        "ten",
+        "two"
+      ],
+      "answer": 1,
+      "explain": "The song compared the two men."
+    },
+    {
+      "id": "pp-13-12-e4",
+      "type": "true_false",
+      "statement": "Saul eyed David with suspicion from that day.",
+      "answer": true,
+      "explain": "Comparison turned gratitude into jealousy."
+    },
+    {
+      "id": "pp-13-12-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The women sing of David",
+        "Saul becomes angry",
+        "He throws a javelin at David",
+        "He sets David over a thousand men"
+      ],
+      "explain": "Envy grows when it is fed."
+    }
+  ],
+  "reflection": "What helps you rejoice when someone else is praised?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

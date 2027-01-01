@@ -6,27 +6,27 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "A stone called Help",
-  "passageLabel": "Samuel leads the people back to God in the first book of Samuel",
+  "title": "A warning to Eli",
+  "passageLabel": "The First Book of Samuel, the second chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 7,
-    "verses": "3-17"
+    "chapter": 2,
+    "verses": "27-36"
   },
   "estMinutes": 4,
-  "summary": "Samuel is now a grown man and tells Israel to put away its idols and return to God with a whole heart. The people gather at Mizpah, fast and admit their sin. When enemies attack, Samuel prays, God thunders from heaven, and Samuel sets up a stone of thanks.",
+  "summary": "A man of God told Eli that he had honoured his sons above God. Those who honour the Lord would be honoured, and God would raise up a faithful priest.",
   "exercises": [
     {
       "id": "pp-12-06-e1",
       "type": "fill_gap",
-      "text": "Samuel travelled in a circle from town to town to ___ Israel.",
+      "text": "Them that ___ me I will honour.",
       "options": [
-        "judge",
-        "count",
-        "tax"
+        "honour",
+        "forget",
+        "question"
       ],
       "answer": 0,
-      "explain": "Then he always came home to Ramah."
+      "explain": "The same rule is true for every generation."
     },
     {
       "id": "pp-12-06-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Mizpah",
-          "right": "Where the people gather"
+          "left": "Man of God",
+          "right": "Brought the warning"
         },
         {
-          "left": "The water poured out",
-          "right": "A sign of their sorrow"
+          "left": "Eli",
+          "right": "Was warned about his house"
         },
         {
-          "left": "The thunder",
-          "right": "Confuses the enemy"
+          "left": "Faithful priest",
+          "right": "God promised to raise him up"
         },
         {
-          "left": "Ramah",
-          "right": "Samuel's home"
+          "left": "Two sons",
+          "right": "Would die on the same day"
         }
       ],
-      "explain": "Turning back to God came first, and help came afterwards."
+      "explain": "God's judgment is serious, yet he provides faithfully."
     },
     {
       "id": "pp-12-06-e3",
       "type": "multiple_choice",
-      "prompt": "What does the name of the stone, Ebenezer, tell?",
+      "prompt": "What was Eli's fault in this message?",
       "options": [
-        "The Lord has helped us so far",
-        "Do not pass this place",
-        "Here we lost",
-        "Samuel was here"
+        "He honoured his sons above God",
+        "He had fought against Israel",
+        "He had left the ark at home",
+        "He refused to pray at all"
       ],
       "answer": 0,
-      "explain": "The stone looks back and gives courage for the road ahead."
+      "explain": "Love for family must not push God aside."
     },
     {
       "id": "pp-12-06-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Samuel calls the people to return",
-        "They fast and confess",
-        "God thunders against the enemy",
-        "Samuel sets up the stone"
+        "A man of God comes to Eli",
+        "He recalls God's kindness to his family",
+        "He warns of judgment",
+        "He promises a faithful priest"
       ],
-      "explain": "The boy who learned to listen now taught a whole nation to pray."
+      "explain": "God's work would continue even if people failed."
     },
     {
       "id": "pp-12-06-e5",
       "type": "true_false",
-      "statement": "The people asked Samuel not to stop praying for them.",
-      "answer": true,
-      "explain": "They trusted his prayer more than their weapons."
+      "statement": "God said that he honours those who despise him.",
+      "answer": false,
+      "explain": "God said that he honours those who honour him. Serving God calls for putting him first."
     }
   ],
-  "reflection": "Where could you set up a stone and say: the Lord has helped me so far?",
+  "reflection": "What do you honour above God without noticing?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

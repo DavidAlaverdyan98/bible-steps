@@ -35,6 +35,10 @@ export type SettingsActions = {
   markRemindersAsked: () => void;
   /** D37, D73: turns sound effects on or off (stays on this phone, R26). */
   setSoundEffects: (enabled: boolean) => void;
+  /** D104: S11 was offered, or its reminder closed, at `at` (ISO): asked again 7 days later. */
+  markSignUpAsked: (at: string) => void;
+  /** D106: the course Home shows, kept after a restart (null: Home suggests one, R9). */
+  setHomeCourse: (courseId: string | null) => void;
   /** D59: back to a new install (sign-out). */
   resetAll: () => void;
 };
@@ -49,6 +53,8 @@ export const DEFAULT_SETTINGS: SettingsData = {
   activeCourses: [],
   reminders: { enabled: false, time: DEFAULT_REMINDER_TIME, asked: false },
   soundEffects: true,
+  signUpAskedAt: null,
+  homeCourseId: null,
 };
 
 export const SETTINGS_VERSION = 3;
@@ -105,6 +111,8 @@ export function mergeSettings(saved: unknown, current: Settings): Settings {
     activeCourses: field('activeCourses'),
     reminders: field('reminders'),
     soundEffects: field('soundEffects'),
+    signUpAskedAt: field('signUpAskedAt'),
+    homeCourseId: field('homeCourseId'),
   };
   // Field names only, never their values.
   if (damaged.length > 0) log.warn(`Saved settings: reset ${damaged.join(', ')} (D43)`);
@@ -120,6 +128,8 @@ function dataOf(s: Settings): SettingsData {
     activeCourses,
     reminders,
     soundEffects,
+    signUpAskedAt,
+    homeCourseId,
   } = s;
   return {
     uiLanguage,
@@ -129,6 +139,8 @@ function dataOf(s: Settings): SettingsData {
     activeCourses,
     reminders,
     soundEffects,
+    signUpAskedAt,
+    homeCourseId,
   };
 }
 
@@ -163,6 +175,8 @@ export function createSettingsStore(kv: KeyValue) {
         setReminderTime: (time) => set((s) => ({ reminders: { ...s.reminders, time } })),
         markRemindersAsked: () => set((s) => ({ reminders: { ...s.reminders, asked: true } })),
         setSoundEffects: (soundEffects) => set({ soundEffects }),
+        markSignUpAsked: (signUpAskedAt) => set({ signUpAskedAt }),
+        setHomeCourse: (homeCourseId) => set({ homeCourseId }),
         resetAll: () => set({ ...DEFAULT_SETTINGS }),
       }),
       {

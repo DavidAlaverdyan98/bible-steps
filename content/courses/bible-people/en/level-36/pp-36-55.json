@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-55",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 55,
+  "version": 1,
+  "status": "draft",
+  "title": "To live is Christ",
+  "passageLabel": "Paul's letter to the Philippians, the first chapter",
+  "passageRef": {
+    "book": "PHP",
+    "chapter": 1,
+    "verses": "12-26"
+  },
+  "estMinutes": 4,
+  "summary": "Paul wrote that his bonds had furthered the gospel, for many grew bolder to speak. For him to live was Christ and to die was gain, yet he expected to remain for the sake of his friends.",
+  "exercises": [
+    {
+      "id": "pp-36-55-e1",
+      "type": "true_false",
+      "statement": "Paul said that his bonds had stopped the spread of the gospel.",
+      "answer": false,
+      "explain": "He said they had fallen out rather unto the furtherance of the gospel."
+    },
+    {
+      "id": "pp-36-55-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Paul say it means for him to live?",
+      "options": [
+        "Honour",
+        "Travel",
+        "Study",
+        "Christ"
+      ],
+      "answer": 3,
+      "explain": "To die would be gain."
+    },
+    {
+      "id": "pp-36-55-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Palace",
+          "right": "Where his bonds were known"
+        },
+        {
+          "left": "Envy",
+          "right": "Why some preached"
+        },
+        {
+          "left": "Love",
+          "right": "Why others preached"
+        },
+        {
+          "left": "Strait betwixt two",
+          "right": "Depart or stay"
+        }
+      ],
+      "explain": "Paul rejoiced that Christ was preached."
+    },
+    {
+      "id": "pp-36-55-e4",
+      "type": "fill_gap",
+      "text": "For to me to live is Christ, and to die is ___.",
+      "options": [
+        "gain",
+        "shame",
+        "loss"
+      ],
+      "answer": 0,
+      "explain": "His hope reached beyond death."
+    },
+    {
+      "id": "pp-36-55-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul says his bonds help the gospel",
+        "Some preach from envy and some from love",
+        "He rejoices that Christ is preached",
+        "He weighs life and death and expects to remain"
+      ],
+      "explain": "Joy ran through his imprisonment."
+    }
+  ],
+  "reflection": "What would it look like for you to live for Christ this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

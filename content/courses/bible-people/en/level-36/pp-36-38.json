@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-38",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 38,
+  "version": 1,
+  "status": "draft",
+  "title": "I appeal to Caesar",
+  "passageLabel": "The Acts of the Apostles, the twenty-fifth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 25,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "The new governor Festus wished to please the Jews and asked Paul to be judged in Jerusalem. Paul answered that he had done them no wrong and appealed to Caesar, and Festus agreed.",
+  "exercises": [
+    {
+      "id": "pp-36-38-e1",
+      "type": "fill_gap",
+      "text": "Hast thou appealed unto Caesar? unto Caesar shalt thou ___.",
+      "options": [
+        "write",
+        "go",
+        "pay"
+      ],
+      "answer": 1,
+      "explain": "The road to Rome now opened."
+    },
+    {
+      "id": "pp-36-38-e2",
+      "type": "true_false",
+      "statement": "Paul used his right to appeal to Caesar.",
+      "answer": true,
+      "explain": "It kept him from an unsafe trial in Jerusalem."
+    },
+    {
+      "id": "pp-36-38-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Festus goes up to Jerusalem",
+        "The leaders ask for Paul",
+        "Paul is brought before the judgment seat",
+        "Paul appeals to Caesar"
+      ],
+      "explain": "The promise of Rome moved closer."
+    },
+    {
+      "id": "pp-36-38-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Festus",
+          "right": "The new governor"
+        },
+        {
+          "left": "Jerusalem",
+          "right": "Where an ambush was planned"
+        },
+        {
+          "left": "Caesarea",
+          "right": "Where Paul was kept"
+        },
+        {
+          "left": "Caesar",
+          "right": "To whom Paul appealed"
+        }
+      ],
+      "explain": "God used law to bring Paul to Rome."
+    },
+    {
+      "id": "pp-36-38-e5",
+      "type": "multiple_choice",
+      "prompt": "Where did Paul say he ought to be judged?",
+      "options": [
+        "By the high priest",
+        "At Caesar's judgment seat",
+        "At the temple gate",
+        "In the synagogue"
+      ],
+      "answer": 1,
+      "explain": "He stood on Roman law."
+    }
+  ],
+  "reflection": "How can wise use of rights and rules serve what is good?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

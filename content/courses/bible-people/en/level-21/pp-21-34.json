@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-34",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 34,
+  "version": 1,
+  "status": "draft",
+  "title": "Staying with the poor",
+  "passageLabel": "The Book of Jeremiah, the fortieth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 40,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "The captain of the guard freed Jeremiah from his chains and offered him care in Babylon. Jeremiah chose to stay with Gedaliah and the people left in the land.",
+  "exercises": [
+    {
+      "id": "pp-21-34-e1",
+      "type": "fill_gap",
+      "text": "So the captain of the guard gave him victuals and a ___, and let him go.",
+      "options": [
+        "sword",
+        "reward",
+        "rope"
+      ],
+      "answer": 1,
+      "explain": "Even a foreign officer helped him."
+    },
+    {
+      "id": "pp-21-34-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nebuzaradan",
+          "right": "Loosed his chains"
+        },
+        {
+          "left": "Ramah",
+          "right": "Where he had been bound"
+        },
+        {
+          "left": "Gedaliah",
+          "right": "Governor over Judah"
+        },
+        {
+          "left": "Land",
+          "right": "All before thee"
+        }
+      ],
+      "explain": "Jeremiah stayed with his broken people."
+    },
+    {
+      "id": "pp-21-34-e3",
+      "type": "true_false",
+      "statement": "Jeremiah was given a choice of where to go.",
+      "answer": true,
+      "explain": "He was treated as a free man."
+    },
+    {
+      "id": "pp-21-34-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did Jeremiah go to live with Gedaliah?",
+      "options": [
+        "Mizpah",
+        "Damascus",
+        "Nineveh",
+        "Bethel"
+      ],
+      "answer": 0,
+      "explain": "Gedaliah was governor over the cities of Judah."
+    },
+    {
+      "id": "pp-21-34-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "He is bound among the captives",
+        "He is released from chains",
+        "He is offered a place in Babylon",
+        "He goes to Gedaliah in Mizpah"
+      ],
+      "explain": "He chose the people over comfort."
+    }
+  ],
+  "reflection": "Who needs you to stay with them in a hard season?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

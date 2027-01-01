@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "A home in Goshen",
+  "passageLabel": "The Book of Genesis, the forty-seventh chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 47,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph told Pharaoh that his family had come, and five of his brothers said that they were shepherds. Pharaoh gave them the land of Goshen and asked that able men among them care for his cattle.",
+  "exercises": [
+    {
+      "id": "pp-6-18-e1",
+      "type": "true_false",
+      "statement": "The brothers told Pharaoh honestly that they were shepherds.",
+      "answer": true,
+      "explain": "They did not hide their trade to seem more important."
+    },
+    {
+      "id": "pp-6-18-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Five brothers",
+          "right": "Presented to Pharaoh"
+        },
+        {
+          "left": "Shepherds",
+          "right": "Their occupation"
+        },
+        {
+          "left": "Goshen",
+          "right": "The best of the land for them"
+        },
+        {
+          "left": "The king's cattle",
+          "right": "Offered to the able men"
+        }
+      ],
+      "explain": "Joseph planned carefully for his family to be safe and distinct."
+    },
+    {
+      "id": "pp-6-18-e3",
+      "type": "fill_gap",
+      "text": "In the best of the land make thy father and brethren to ___.",
+      "options": [
+        "fight",
+        "mourn",
+        "dwell"
+      ],
+      "answer": 2,
+      "explain": "The strangers were given a secure place in a time of famine."
+    },
+    {
+      "id": "pp-6-18-e4",
+      "type": "multiple_choice",
+      "prompt": "In which land did Pharaoh let them live?",
+      "options": [
+        "Midian",
+        "Gilead",
+        "Moab",
+        "Goshen"
+      ],
+      "answer": 3,
+      "explain": "It was good land for their flocks."
+    },
+    {
+      "id": "pp-6-18-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph announces that his family has arrived",
+        "He presents five brothers",
+        "Pharaoh asks about their work",
+        "The family is settled in Goshen"
+      ],
+      "explain": "God provided a place where the family could grow into a people."
+    }
+  ],
+  "reflection": "Where has God provided a place for you in a difficult time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

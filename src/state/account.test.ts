@@ -25,6 +25,7 @@ const data = (s: Awaited<ReturnType<typeof open>>) => {
     pushToken,
     pushTokenSavedAt,
     pushToForget,
+    savedLessonsNote,
   } = s.getState();
   return {
     userId,
@@ -40,6 +41,7 @@ const data = (s: Awaited<ReturnType<typeof open>>) => {
     pushToken,
     pushTokenSavedAt,
     pushToForget,
+    savedLessonsNote,
   };
 };
 

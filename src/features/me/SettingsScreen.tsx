@@ -5,14 +5,20 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet, View } from 'react-native';
 
-import { env } from '@/config/env';
+import { LANGUAGE_INFO } from '@/domain/languages.ts';
+import { env, previewToolsShown } from '@/config/env';
 import { SUPPORT_EMAIL, supportMailto } from '@/config/support';
 import type { Lang } from '@/domain/types.ts';
 import { formatDateTime } from '@/i18n/format';
 import { log } from '@/lib/log';
 import { moments } from '@/lib/moments';
 import { useProgress } from '@/state/progress';
-import { useContentLanguage, useSyncSummary, type SyncSummary } from '@/state/selectors';
+import {
+  useContentLanguage,
+  useLessonToRedo,
+  useSyncSummary,
+  type SyncSummary,
+} from '@/state/selectors';
 import { useSettings } from '@/state/settings';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
@@ -24,6 +30,7 @@ import { spacing } from '@/ui/tokens';
 
 import { ChallengePushSetting, type ChallengePushSettingProps } from '../push/ChallengePushSetting';
 import { ReminderSettings } from '../reminders/ReminderSettings';
+import { TestBuildNote } from './TestBuildNote';
 import { GoalSheet, LanguageSheet } from './SettingSheets';
 
 /**
@@ -56,6 +63,8 @@ export type SettingsScreenProps = {
   onOpenAccount?: (() => void) | undefined;
   /** Signed in: Blocked users (R36). */
   onOpenBlocked?: (() => void) | undefined;
+  /** D101: opens a lesson to do again. */
+  onOpenLesson?: ((lessonId: string) => void) | undefined;
   /** Signed in: sync at once (the same as pulling down on Home, for screen-reader users too). */
   onSyncNow?: (() => Promise<unknown>) | undefined;
   /** Signed in: Challenge notifications (R40). */
@@ -70,6 +79,7 @@ export function SettingsScreen({
   onOpenProfile,
   onOpenAccount,
   onOpenBlocked,
+  onOpenLesson,
   onSyncNow,
   challengePush,
 }: SettingsScreenProps) {
@@ -78,14 +88,15 @@ export function SettingsScreen({
   const goal = useSettings((s) => s.dailyGoal);
   const soundEffects = useSettings((s) => s.soundEffects);
   const sync = useSyncSummary();
+  const redo = useLessonToRedo();
   const [syncing, setSyncing] = useState(false);
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
-  const canReset = env.contentChannel !== 'production';
+  const canReset = previewToolsShown(env);
   const version = Constants.expoConfig?.version ?? '?';
 
-  const sendFeedback = (url: string) => {
-    WebBrowser.openBrowserAsync(url).catch(() => log.warn('The feedback form could not be opened'));
+  const openPage = (url: string) => {
+    WebBrowser.openBrowserAsync(url).catch(() => log.warn('A web page could not be opened'));
   };
   // D80: no mail app → the address stays on screen to copy by hand.
   const contactUs = () => {
@@ -107,6 +118,7 @@ export function SettingsScreen({
             {t('me.settings')}
           </Text>
         </View>
+        <TestBuildNote />
         <View>
           {onOpenProfile ? (
             <ListItem
@@ -124,6 +136,13 @@ export function SettingsScreen({
           ) : null}
           {onOpenBlocked ? <ListItem title={t('me.blocked')} onPress={onOpenBlocked} /> : null}
           {sync ? <ListItem title={t('me.sync')} subtitle={syncLines(sync, t, lang)} /> : null}
+          {redo && onOpenLesson ? (
+            // D101: refused even after its retry; done again, the lessons behind it follow.
+            <ListItem
+              title={t('me.redoLesson', { lesson: redo.title })}
+              onPress={() => onOpenLesson(redo.lessonId)}
+            />
+          ) : null}
           {sync && onSyncNow ? (
             <Button
               label={t('me.syncNow')}
@@ -137,7 +156,7 @@ export function SettingsScreen({
           ) : null}
           <ListItem
             title={t('me.language')}
-            subtitle={t(`common.languageName.${lang}`)}
+            subtitle={LANGUAGE_INFO[lang].nativeName}
             onPress={() => setOpen('language')}
           />
           <ListItem
@@ -152,12 +171,16 @@ export function SettingsScreen({
             toggle={{ value: soundEffects, onChange: toggleSounds }}
           />
           {env.feedbackUrl ? (
-            <ListItem
-              title={t('me.feedback')}
-              onPress={() => sendFeedback(env.feedbackUrl ?? '')}
-            />
+            <ListItem title={t('me.feedback')} onPress={() => openPage(env.feedbackUrl ?? '')} />
           ) : null}
           <ListItem title={t('me.contact')} subtitle={SUPPORT_EMAIL} onPress={contactUs} />
+          {/* R27, privacy.md: the documents the user agreed to, from the build's settings. */}
+          {env.privacyUrl ? (
+            <ListItem title={t('me.privacy')} onPress={() => openPage(env.privacyUrl ?? '')} />
+          ) : null}
+          {env.termsUrl ? (
+            <ListItem title={t('me.terms')} onPress={() => openPage(env.termsUrl ?? '')} />
+          ) : null}
           <ListItem
             title={t('me.about')}
             subtitle={t('me.aboutValue', { version, channel: env.contentChannel })}

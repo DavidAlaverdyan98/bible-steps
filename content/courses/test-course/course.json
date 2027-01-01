@@ -3,11 +3,13 @@
   "code": "tst",
   "title": {
     "hy": "TEST – do not ship",
-    "en": "TEST – do not ship"
+    "en": "TEST – do not ship",
+    "ru": "TEST – do not ship"
   },
   "description": {
     "hy": "Փորձնական դասընթաց՝ միայն մշակման համար։ Իրական բովանդակություն չունի։",
-    "en": "A made-up course for testing on the development channel only. It has no real content."
+    "en": "A made-up course for testing on the development channel only. It has no real content.",
+    "ru": "Учебный курс только для проверки в разработке. Настоящих уроков в нём нет."
   },
   "order": 99,
   "levels": [
@@ -15,7 +17,8 @@
       "level": 1,
       "title": {
         "hy": "Փորձնական մակարդակ",
-        "en": "Test level"
+        "en": "Test level",
+        "ru": "Тестовый уровень"
       }
     }
   ]

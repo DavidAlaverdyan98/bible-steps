@@ -6,52 +6,52 @@
   "position": 18,
   "version": 1,
   "status": "draft",
-  "title": "One angry moment",
-  "passageLabel": "Moses strikes the rock in Numbers",
+  "title": "Darkness over Egypt",
+  "passageLabel": "The Book of Exodus, the tenth chapter",
   "passageRef": {
-    "book": "NUM",
-    "chapter": 20,
-    "verses": "1-13"
+    "book": "EXO",
+    "chapter": 10,
+    "verses": "21-29"
   },
   "estMinutes": 4,
-  "summary": "The people quarrel with Moses again, because there is no water. God tells him to speak to the rock, but Moses calls the people rebels and strikes the rock twice in anger. The water flows, yet God says that Moses will not lead the people into the land.",
+  "summary": "Thick darkness covered Egypt for three days, but Israel had light in their dwellings. Pharaoh would let the people go only without their flocks, and Moses refused.",
   "exercises": [
     {
       "id": "pp-7-18-e1",
       "type": "multiple_choice",
-      "prompt": "What had just happened to Moses' family before this day?",
+      "prompt": "How long did the darkness last?",
       "options": [
-        "Aaron had left the camp",
-        "His house had burned down",
-        "His son had been married",
-        "His sister Miriam had died"
+        "Seven weeks",
+        "A whole year",
+        "One night",
+        "Three days"
       ],
       "answer": 3,
-      "explain": "Moses was angry, but he was also grieving."
+      "explain": "No one could see another or rise from his place."
     },
     {
       "id": "pp-7-18-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Miriam is buried",
-        "The people complain about water",
-        "Moses strikes the rock",
-        "God tells him the consequence"
+        "Moses stretches out his hand",
+        "Darkness covers the land",
+        "Pharaoh offers to keep the flocks",
+        "Moses refuses the bargain"
       ],
-      "explain": "Even the greatest leaders of the Bible were people who made mistakes."
+      "explain": "The quarrel between the king and the prophet came to its end."
     },
     {
       "id": "pp-7-18-e3",
       "type": "fill_gap",
-      "text": "God told Moses to ___ to the rock.",
+      "text": "There was darkness which may be ___.",
       "options": [
-        "climb",
-        "speak",
-        "sing"
+        "heard",
+        "felt",
+        "sold"
       ],
       "answer": 1,
-      "explain": "The task was gentle, but Moses' heart was full of bitterness."
+      "explain": "It was no ordinary night."
     },
     {
       "id": "pp-7-18-e4",
@@ -59,36 +59,35 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The thirsty people",
-          "right": "Quarrel once more"
+          "left": "Three days",
+          "right": "No one rose from his place"
+        },
+        {
+          "left": "Israel",
+          "right": "Had light in their homes"
+        },
+        {
+          "left": "Flocks",
+          "right": "Pharaoh wanted them left behind"
         },
         {
           "left": "Moses",
-          "right": "Loses his patience"
-        },
-        {
-          "left": "The rock",
-          "right": "Still gives water"
-        },
-        {
-          "left": "Meribah",
-          "right": "Reminds of the quarrel"
+          "right": "Said that not a hoof would be left"
         }
       ],
-      "explain": "God cared for the people even when their leader failed."
+      "explain": "The Lord's people would serve him with everything."
     },
     {
       "id": "pp-7-18-e5",
       "type": "true_false",
-      "statement": "The rock gave no water, because Moses had done wrong.",
-      "answer": false,
-      "explain": "Water came out richly, and both people and animals drank."
+      "statement": "All the children of Israel had light in their homes.",
+      "answer": true,
+      "explain": "God kept his people in light while Egypt was in darkness."
     }
   ],
-  "reflection": "What happens to your words when you are tired and sad?",
+  "reflection": "What are you tempted to leave behind when you follow God?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: The Bible does not explain in detail what Moses' sin was. The lesson follows the text: he did not trust God and did not show his holiness."
+    "reviewedBy": []
   }
 }

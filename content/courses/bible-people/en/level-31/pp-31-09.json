@@ -6,59 +6,59 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "A stranger on the shore",
-  "passageLabel": "Peter goes fishing again in the Gospel of John",
+  "title": "On the mountain",
+  "passageLabel": "The Gospel of Matthew, the seventeenth chapter",
   "passageRef": {
-    "book": "JHN",
-    "chapter": 21,
-    "verses": "1-14"
+    "book": "MAT",
+    "chapter": 17,
+    "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "After the resurrection Peter says: I am going fishing, and six others go with him. They catch nothing all night long. At daybreak a man on the shore tells them to throw the net on the other side.",
+  "summary": "Jesus took Peter, James and John into a high mountain and was transfigured before them. A voice from the cloud said, this is my beloved Son; hear ye him.",
   "exercises": [
     {
       "id": "pp-31-09-e1",
       "type": "fill_gap",
-      "text": "It is the ___! said the beloved disciple to Peter.",
+      "text": "This is my beloved Son, in whom I am well pleased; ___ ye him.",
       "options": [
-        "king",
-        "tax collector",
-        "Lord"
+        "see",
+        "fear",
+        "hear"
       ],
       "answer": 2,
-      "explain": "A full net opened their eyes."
+      "explain": "The Father directs us to listen."
     },
     {
       "id": "pp-31-09-e2",
       "type": "multiple_choice",
-      "prompt": "On which side did Jesus tell them to throw the net?",
+      "prompt": "What did Peter offer to build?",
       "options": [
-        "On the left side",
-        "Behind the boat",
-        "On the shore",
-        "On the right side"
+        "A stone altar",
+        "A great house",
+        "A temple of cedar",
+        "Three tabernacles"
       ],
       "answer": 3,
-      "explain": "It must have reminded Peter of the day when Jesus called him."
+      "explain": "He spoke before the voice came."
     },
     {
       "id": "pp-31-09-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Peter says that he will go fishing",
-        "A man calls from the shore",
-        "Peter swims to land",
-        "They eat by the fire"
+        "Jesus takes three disciples",
+        "His face shines as the sun",
+        "A voice speaks from the cloud",
+        "They see Jesus only"
       ],
-      "explain": "Peter had said no beside a fire, and now Jesus was waiting for him beside a fire."
+      "explain": "After the glory, Jesus alone remained."
     },
     {
       "id": "pp-31-09-e4",
       "type": "true_false",
-      "statement": "The disciples recognised Jesus at once on the shore.",
-      "answer": false,
-      "explain": "At first they did not know that it was he."
+      "statement": "Peter saw Jesus' glory on the mountain.",
+      "answer": true,
+      "explain": "He was one of three who saw it."
     },
     {
       "id": "pp-31-09-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The night",
-          "right": "Work without a catch"
+          "left": "Moses",
+          "right": "The lawgiver who appeared"
         },
         {
-          "left": "The dawn",
-          "right": "Jesus stands on the shore"
+          "left": "Elias",
+          "right": "The prophet who appeared"
         },
         {
-          "left": "The coal fire",
-          "right": "Fish and bread are ready"
+          "left": "Cloud",
+          "right": "A voice spoke from it"
         },
         {
-          "left": "The net",
-          "right": "Is full and does not tear"
+          "left": "Touched",
+          "right": "Jesus calmed the disciples"
         }
       ],
-      "explain": "Jesus did not begin with reproaches but with breakfast."
+      "explain": "The old and new meet in Jesus."
     }
   ],
-  "reflection": "Where in your everyday work might Jesus be standing without being recognised?",
+  "reflection": "How can you listen to Jesus more carefully?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

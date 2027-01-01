@@ -1,0 +1,93 @@
+{
+  "id": "pp-1-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 1,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Two sons, two offerings",
+  "passageLabel": "The Book of Genesis, the fourth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 4,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "Cain worked the ground and Abel kept sheep, and each brought an offering to the Lord. God looked with favour on Abel's gift but not on Cain's, and Cain's anger led him to kill his brother.",
+  "exercises": [
+    {
+      "id": "pp-1-08-e1",
+      "type": "fill_gap",
+      "text": "Abel kept sheep, but Cain was a tiller of the ___.",
+      "options": [
+        "sea",
+        "forest",
+        "ground"
+      ],
+      "answer": 2,
+      "explain": "Both brothers had honest work, and the difference was not in their trade."
+    },
+    {
+      "id": "pp-1-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Both brothers bring their offerings",
+        "Cain becomes very angry",
+        "The Lord warns Cain about sin",
+        "Cain attacks Abel in the field"
+      ],
+      "explain": "God's warning came between the anger and the violence."
+    },
+    {
+      "id": "pp-1-08-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cain",
+          "right": "Brought fruit of the ground"
+        },
+        {
+          "left": "Abel",
+          "right": "Brought from his flock"
+        },
+        {
+          "left": "The Lord",
+          "right": "Asked Cain why he was angry"
+        },
+        {
+          "left": "The field",
+          "right": "Where Cain rose up against his brother"
+        }
+      ],
+      "explain": "The story shows how jealousy grows when it is not mastered."
+    },
+    {
+      "id": "pp-1-08-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Abel bring as his offering?",
+      "options": [
+        "A jar of fresh spring water",
+        "The firstborn of his flock",
+        "The first sheaf of his field",
+        "A basket of ripe figs"
+      ],
+      "answer": 1,
+      "explain": "Abel gave from the first and the best of what he had."
+    },
+    {
+      "id": "pp-1-08-e5",
+      "type": "true_false",
+      "statement": "God warned Cain that sin was waiting at the door and that he must rule over it.",
+      "answer": true,
+      "explain": "The Lord spoke to Cain before the deed and showed him that another way was open."
+    }
+  ],
+  "reflection": "What do you do with jealousy before it grows into something worse?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

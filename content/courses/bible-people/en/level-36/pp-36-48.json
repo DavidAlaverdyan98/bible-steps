@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-48",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 48,
+  "version": 1,
+  "status": "draft",
+  "title": "What I received",
+  "passageLabel": "Paul's first letter to the Corinthians, the fifteenth chapter",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 15,
+    "verses": "3-11"
+  },
+  "estMinutes": 4,
+  "summary": "Paul passed on what he had received: Christ died for our sins, was buried and rose the third day according to the scriptures. He appeared to many, and last to Paul, who was what he was by the grace of God.",
+  "exercises": [
+    {
+      "id": "pp-36-48-e1",
+      "type": "fill_gap",
+      "text": "By the ___ of God I am what I am.",
+      "options": [
+        "law",
+        "fear",
+        "grace"
+      ],
+      "answer": 2,
+      "explain": "His worth came from God's gift."
+    },
+    {
+      "id": "pp-36-48-e2",
+      "type": "true_false",
+      "statement": "Paul passed on what he himself had also received.",
+      "answer": true,
+      "explain": "The message did not begin with him."
+    },
+    {
+      "id": "pp-36-48-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Christ died for our sins",
+        "He was buried",
+        "He rose the third day",
+        "He was seen by many witnesses"
+      ],
+      "explain": "This order is the heart of the message."
+    },
+    {
+      "id": "pp-36-48-e4",
+      "type": "multiple_choice",
+      "prompt": "To whom did Paul say Christ appeared last of all?",
+      "options": [
+        "To Paul himself",
+        "To James",
+        "To Peter",
+        "To the five hundred"
+      ],
+      "answer": 0,
+      "explain": "He counted himself the least of the apostles."
+    },
+    {
+      "id": "pp-36-48-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cephas",
+          "right": "Saw him first in this list"
+        },
+        {
+          "left": "Five hundred",
+          "right": "Brethren who saw him at once"
+        },
+        {
+          "left": "Third day",
+          "right": "When he rose"
+        },
+        {
+          "left": "Persecuted",
+          "right": "Why Paul felt least"
+        }
+      ],
+      "explain": "The gospel rests on real events."
+    }
+  ],
+  "reflection": "How does God's grace explain who you are today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,27 +6,27 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "The man who kept digging wells",
-  "passageLabel": "Isaac and the wells in Genesis",
+  "title": "I will go",
+  "passageLabel": "The Book of Genesis, the twenty-fourth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 26,
-    "verses": "12-33"
+    "chapter": 24,
+    "verses": "28-61"
   },
   "estMinutes": 4,
-  "summary": "Isaac becomes rich, and his neighbours envy him and send him away. He digs one well after another, and twice others claim the water as theirs. Isaac does not fight, but moves on and digs again, until there is room for everyone.",
+  "summary": "Laban welcomed the servant, who told how the Lord had led him before he would eat. Rebekah's family saw that this came from the Lord, and when they asked her, she agreed to go at once.",
   "exercises": [
     {
       "id": "pp-4-04-e1",
       "type": "fill_gap",
-      "text": "Isaac named the third well Rehoboth, which speaks of ___.",
+      "text": "Laban and Bethuel said, the thing proceedeth from the ___.",
       "options": [
-        "anger",
-        "gold",
-        "room"
+        "king",
+        "camels",
+        "Lord"
       ],
       "answer": 2,
-      "explain": "Now the Lord has made space for us, he said."
+      "explain": "They recognised God's hand in the story they had heard."
     },
     {
       "id": "pp-4-04-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The envious neighbours",
-          "right": "Stop up the wells"
+          "left": "Laban",
+          "right": "Rebekah's brother who welcomed the guest"
         },
         {
-          "left": "The first two wells",
-          "right": "Bring quarrels"
+          "left": "Bethuel",
+          "right": "Rebekah's father"
         },
         {
-          "left": "The third well",
-          "right": "Brings peace"
+          "left": "Precious gifts",
+          "right": "Given to Rebekah and her family"
         },
         {
-          "left": "The feast",
-          "right": "Seals the agreement"
+          "left": "The family's blessing",
+          "right": "Be thou the mother of many thousands"
         }
       ],
-      "explain": "Isaac's strength was patience."
+      "explain": "Rebekah left home with the blessing of those who loved her."
     },
     {
       "id": "pp-4-04-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Isaac is told to leave",
-        "He digs again after each quarrel",
-        "God tells him not to fear",
-        "He eats with those who once hated him"
+        "The servant is welcomed into the house",
+        "He tells how God led him",
+        "The family agrees that it is from the Lord",
+        "Rebekah says that she will go"
       ],
-      "explain": "Isaac made peace without taking revenge."
+      "explain": "The matter was weighed openly and then left to Rebekah's own answer."
     },
     {
       "id": "pp-4-04-e4",
       "type": "multiple_choice",
-      "prompt": "What had been done to Abraham's old wells?",
+      "prompt": "What did Rebekah answer when asked if she would go with the man?",
       "options": [
-        "They had been painted",
-        "They had been blessed",
-        "They had been sold",
-        "They had been filled with earth"
+        "Ask me tomorrow",
+        "Send my sister",
+        "Let me stay a year",
+        "I will go"
       ],
       "answer": 3,
-      "explain": "Isaac opened them again and gave them the names his father had used."
+      "explain": "Her ready answer showed courage and willingness."
     },
     {
       "id": "pp-4-04-e5",
       "type": "true_false",
-      "statement": "The neighbours who had driven Isaac away later came to make peace with him.",
-      "answer": true,
-      "explain": "They had seen clearly that the Lord was with him."
+      "statement": "The servant ate first and only much later said why he had come.",
+      "answer": false,
+      "explain": "The servant would not eat until he had told why he had come. His errand mattered to him more than his own comfort."
     }
   ],
-  "reflection": "Where could you dig another well instead of fighting over the old one?",
+  "reflection": "When has God invited you to say, I will go?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

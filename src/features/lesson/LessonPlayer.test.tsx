@@ -193,7 +193,7 @@ describe('LessonPlayer', () => {
     expect(
       played.filter((s) => s === 'streak' || s === 'goalMet' || s === 'lessonComplete'),
     ).toEqual(['lessonComplete']);
-    expect(screen.getByText('Great work. 4 minutes well spent.')).toBeOnTheScreen();
+    expect(screen.getByText('Great work. Time well spent.')).toBeOnTheScreen();
     await screen.unmount();
 
     // 3rd lesson today (8 -> 12 min >= 10): goalMet cheers + plays its own cue once (D91).

@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "A divided heart",
+  "passageLabel": "The First Book of the Kings, the eleventh chapter",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 11,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "Solomon loved many foreign women, and in old age they turned his heart to other gods. The Lord was angry and said the kingdom would be torn from his son, except one tribe for David's sake.",
+  "exercises": [
+    {
+      "id": "pp-16-16-e1",
+      "type": "true_false",
+      "statement": "In his old age Solomon's heart was more faithful to the Lord than David's.",
+      "answer": false,
+      "explain": "Solomon's heart was not perfect with the Lord, as David's was. His loyalty became divided."
+    },
+    {
+      "id": "pp-16-16-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Solomon takes many foreign wives",
+        "His heart is turned in old age",
+        "He builds high places",
+        "The Lord says the kingdom will be torn"
+      ],
+      "explain": "Even the wise must guard the heart."
+    },
+    {
+      "id": "pp-16-16-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moab",
+          "right": "Solomon built a high place for its god"
+        },
+        {
+          "left": "Twice",
+          "right": "God had appeared to him"
+        },
+        {
+          "left": "One tribe",
+          "right": "Left to his son for David's sake"
+        },
+        {
+          "left": "Days",
+          "right": "God would not rend it in Solomon's own"
+        }
+      ],
+      "explain": "A good start does not guarantee a good finish."
+    },
+    {
+      "id": "pp-16-16-e4",
+      "type": "fill_gap",
+      "text": "It came to pass, when Solomon was old, that his wives turned away his heart after other ___.",
+      "options": [
+        "kings",
+        "lands",
+        "gods"
+      ],
+      "answer": 2,
+      "explain": "The danger was gradual and late."
+    },
+    {
+      "id": "pp-16-16-e5",
+      "type": "multiple_choice",
+      "prompt": "What turned Solomon's heart away?",
+      "options": [
+        "The words of a prophet",
+        "A famine",
+        "His wives led him after other gods",
+        "A lost war"
+      ],
+      "answer": 2,
+      "explain": "Small compromises grew over many years."
+    }
+  ],
+  "reflection": "What could slowly turn your heart from God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

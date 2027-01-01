@@ -6,35 +6,35 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "A defeat that asked a question",
-  "passageLabel": "Joshua after the battle of Ai",
+  "title": "Rahab hides the spies",
+  "passageLabel": "The Book of Joshua, the second chapter",
   "passageRef": {
     "book": "JOS",
-    "chapter": 7,
-    "verses": "1-13"
+    "chapter": 2,
+    "verses": "1-14"
   },
   "estMinutes": 4,
-  "summary": "After the great victory Israel loses against the small town of Ai. Joshua falls on his face before the ark and lies there until evening, asking God why. God tells him to stand up, because someone has secretly taken what was not his, and the wrong must be put right.",
+  "summary": "Joshua sent two men to view Jericho, and Rahab hid them on her roof. She confessed that the Lord is God in heaven above and on earth beneath, and asked for her family to be spared.",
   "exercises": [
     {
       "id": "pp-8-08-e1",
       "type": "true_false",
-      "statement": "The spies thought that a few thousand men would be enough for Ai.",
-      "answer": true,
-      "explain": "Success had made them too sure of themselves."
+      "statement": "Rahab handed the two men over to the king's messengers.",
+      "answer": false,
+      "explain": "Rahab hid the two men under stalks of flax on her roof. Her courage protected them from the king's men."
     },
     {
       "id": "pp-8-08-e2",
       "type": "multiple_choice",
-      "prompt": "About what was Joshua worried in his prayer?",
+      "prompt": "What did Rahab confess about the Lord?",
       "options": [
-        "What would become of God's great name",
-        "Who would take his place",
-        "Whether he would be paid",
-        "Whether the river would rise"
+        "He is God in heaven above and earth beneath",
+        "He is weaker than the gods of Jericho",
+        "He is only the god of Israel's hills",
+        "He does not care for other people"
       ],
       "answer": 0,
-      "explain": "He thought of God's honour and not only of the defeat."
+      "explain": "Her faith reached beyond her own people."
     },
     {
       "id": "pp-8-08-e3",
@@ -42,50 +42,50 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Achan",
-          "right": "Secretly takes what is forbidden"
+          "left": "Rahab",
+          "right": "Hid the spies"
         },
         {
-          "left": "Ai",
-          "right": "Defeats Israel"
+          "left": "Flax",
+          "right": "Laid out on the roof"
         },
         {
-          "left": "Joshua",
-          "right": "Prays until evening"
+          "left": "Kindness",
+          "right": "What she asked for her family"
         },
         {
-          "left": "God",
-          "right": "Names the hidden problem"
+          "left": "Our life for yours",
+          "right": "The promise of the men"
         }
       ],
-      "explain": "One man's secret had hurt the whole people."
+      "explain": "Faith showed itself in action."
     },
     {
       "id": "pp-8-08-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Achan takes something in secret",
-        "The army is beaten",
-        "Joshua lies before the ark",
-        "God shows him the cause"
+        "Joshua sends two men",
+        "Rahab hides them from the king",
+        "She speaks of what the Lord has done",
+        "The men promise to spare her family"
       ],
-      "explain": "Joshua learned that he could never lead without asking God."
+      "explain": "Hebrews praises her faith."
     },
     {
       "id": "pp-8-08-e5",
       "type": "fill_gap",
-      "text": "God said to Joshua: ___ up! Why are you lying on your face?",
+      "text": "The Lord your God, he is God in heaven above, and in earth ___.",
       "options": [
-        "wake",
-        "give",
-        "stand"
+        "beyond",
+        "away",
+        "beneath"
       ],
       "answer": 2,
-      "explain": "There is a time to weep and a time to put things right."
+      "explain": "She believed what she had heard of his deeds."
     }
   ],
-  "reflection": "After which failure do you need to stand up and put something right?",
+  "reflection": "How do your actions show what you believe about God?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

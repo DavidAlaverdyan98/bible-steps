@@ -6,59 +6,59 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "One careful question",
-  "passageLabel": "Nicodemus in the council in the Gospel of John",
+  "title": "God so loved",
+  "passageLabel": "The Gospel of John, the third chapter",
   "passageRef": {
     "book": "JHN",
-    "chapter": 7,
-    "verses": "45-52"
+    "chapter": 3,
+    "verses": "16-21"
   },
   "estMinutes": 4,
-  "summary": "The temple guards were sent to arrest Jesus, but they come back with empty hands. The leaders are angry and mock everyone who listens to him. Then Nicodemus, one of them, raises his voice with a single question about fairness.",
+  "summary": "God so loved the world that he gave his only begotten Son, that whoever believes in him should not perish. God sent him not to condemn but to save, and light came, though some loved darkness.",
   "exercises": [
     {
       "id": "pp-34-04-e1",
       "type": "multiple_choice",
-      "prompt": "Why had the guards not arrested Jesus?",
+      "prompt": "Why did God give his only Son?",
       "options": [
-        "It was raining",
-        "Nobody ever spoke like this man",
-        "They were paid by Nicodemus",
-        "They could not find him"
+        "To build a new city",
+        "Because he loved the world",
+        "To punish all people",
+        "Because the world was perfect"
       ],
       "answer": 1,
-      "explain": "Listening to Jesus had disarmed them."
+      "explain": "Love is the starting point."
     },
     {
       "id": "pp-34-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The guards return without Jesus",
-        "The leaders scold them",
-        "Nicodemus speaks",
-        "He is mocked"
+        "God loves the world",
+        "He gives his Son",
+        "The light comes",
+        "He that doeth truth comes to it"
       ],
-      "explain": "The man who came at night took a small step into the daylight."
+      "explain": "Love offers rescue to all who believe."
     },
     {
       "id": "pp-34-04-e3",
       "type": "true_false",
-      "statement": "Nicodemus asked whether the law judges a person without hearing him first.",
-      "answer": true,
-      "explain": "He did not say everything he thought, but he did not stay silent."
+      "statement": "God sent his Son to condemn the world.",
+      "answer": false,
+      "explain": "God sent his Son to save the world. His purpose was not to condemn."
     },
     {
       "id": "pp-34-04-e4",
       "type": "fill_gap",
-      "text": "Are you also from ___? the others asked Nicodemus with scorn.",
+      "text": "For God so loved the world, that he gave his only begotten ___.",
       "options": [
-        "Galilee",
-        "Egypt",
-        "Rome"
+        "Son",
+        "law",
+        "angel"
       ],
       "answer": 0,
-      "explain": "Instead of answering they made fun of him."
+      "explain": "This sentence sums up the gospel."
     },
     {
       "id": "pp-34-04-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The guards",
-          "right": "Are impressed by the words of Jesus"
+          "left": "Believeth",
+          "right": "Not perish"
         },
         {
-          "left": "The Pharisees",
-          "right": "Look down on the crowd"
+          "left": "Everlasting life",
+          "right": "God's gift"
         },
         {
-          "left": "Nicodemus",
-          "right": "Asks for a fair hearing"
+          "left": "Light",
+          "right": "Come into the world"
         },
         {
-          "left": "The law",
-          "right": "Demands that a person be heard"
+          "left": "Darkness",
+          "right": "Loved by evil doers"
         }
       ],
-      "explain": "Speaking up for fairness among one's own colleagues takes courage."
+      "explain": "Choosing light means coming to God."
     }
   ],
-  "reflection": "When could you ask one fair question instead of staying silent?",
+  "reflection": "What does God's love for the world mean for you today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "The Lamb of God",
+  "passageLabel": "The Gospel of John, the first chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 1,
+    "verses": "29-34"
+  },
+  "estMinutes": 4,
+  "summary": "John saw Jesus coming and said, behold the Lamb of God, which taketh away the sin of the world. He had seen the Spirit descend on him and testified that this is the Son of God.",
+  "exercises": [
+    {
+      "id": "pp-28-12-e1",
+      "type": "fill_gap",
+      "text": "Behold the Lamb of God, which taketh away the ___ of the world.",
+      "options": [
+        "sin",
+        "light",
+        "war"
+      ],
+      "answer": 0,
+      "explain": "The witness pointed to salvation."
+    },
+    {
+      "id": "pp-28-12-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Dove",
+          "right": "The Spirit descending"
+        },
+        {
+          "left": "Remain",
+          "right": "It abode upon him"
+        },
+        {
+          "left": "Before me",
+          "right": "He was before John"
+        },
+        {
+          "left": "Record",
+          "right": "This is the Son of God"
+        }
+      ],
+      "explain": "John's testimony is clear and personal."
+    },
+    {
+      "id": "pp-28-12-e3",
+      "type": "multiple_choice",
+      "prompt": "What did John say the Lamb of God takes away?",
+      "options": [
+        "The Roman rule",
+        "The fear of storms",
+        "The temple taxes",
+        "The sin of the world"
+      ],
+      "answer": 3,
+      "explain": "This is the heart of his witness."
+    },
+    {
+      "id": "pp-28-12-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "John sees Jesus coming",
+        "He calls him the Lamb of God",
+        "He tells of the Spirit like a dove",
+        "He testifies that Jesus is the Son of God"
+      ],
+      "explain": "His witness was based on what he saw."
+    },
+    {
+      "id": "pp-28-12-e5",
+      "type": "true_false",
+      "statement": "John called Jesus the Lamb of God.",
+      "answer": true,
+      "explain": "The name speaks of taking away sin."
+    }
+  ],
+  "reflection": "What have you seen of Jesus that you could tell others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Someone between us",
+  "passageLabel": "The Book of Job, the ninth chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 9,
+    "verses": "32-35"
+  },
+  "estMinutes": 4,
+  "summary": "Job felt that God was not a man like him and there was no one to stand between them. He wished for a mediator who could lay his hand on both.",
+  "exercises": [
+    {
+      "id": "pp-27-09-e1",
+      "type": "fill_gap",
+      "text": "Neither is there any daysman betwixt us, that might lay his ___ upon us both.",
+      "options": [
+        "sword",
+        "crown",
+        "hand"
+      ],
+      "answer": 2,
+      "explain": "He wanted someone to join them."
+    },
+    {
+      "id": "pp-27-09-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job says God is not a man",
+        "He says there is no mediator",
+        "He asks for the rod to be removed",
+        "He says then he would speak without fear"
+      ],
+      "explain": "Honest faith can ask for what is missing."
+    },
+    {
+      "id": "pp-27-09-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Daysman",
+          "right": "A mediator"
+        },
+        {
+          "left": "Rod",
+          "right": "Let him take it away"
+        },
+        {
+          "left": "Fear",
+          "right": "Let it not terrify me"
+        },
+        {
+          "left": "Speak",
+          "right": "Then without fear"
+        }
+      ],
+      "explain": "The longing points to Jesus, the mediator."
+    },
+    {
+      "id": "pp-27-09-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Job say was missing?",
+      "options": [
+        "A strong army",
+        "A new altar",
+        "A wise king",
+        "A daysman between them"
+      ],
+      "answer": 3,
+      "explain": "A daysman is a go-between."
+    },
+    {
+      "id": "pp-27-09-e5",
+      "type": "true_false",
+      "statement": "Job said that he wanted no one to stand between him and God.",
+      "answer": false,
+      "explain": "Job longed for someone to stand between him and God. This cry finds an answer later."
+    }
+  ],
+  "reflection": "Where do you feel distant from God, and what would help you draw near?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

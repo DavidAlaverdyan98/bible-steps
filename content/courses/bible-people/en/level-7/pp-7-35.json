@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-35",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 35,
+  "version": 1,
+  "status": "draft",
+  "title": "Commandments about people",
+  "passageLabel": "The Book of Exodus, the twentieth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 20,
+    "verses": "12-21"
+  },
+  "estMinutes": 4,
+  "summary": "The other commandments teach how to treat people: honour your parents and do not kill, commit adultery, steal, lie or covet. The people were afraid and asked Moses to speak to them instead of God.",
+  "exercises": [
+    {
+      "id": "pp-7-35-e1",
+      "type": "true_false",
+      "statement": "The command to honour father and mother is given without any promise.",
+      "answer": false,
+      "explain": "The command to honour father and mother comes with a promise of long days. Family honour was linked to life in the land."
+    },
+    {
+      "id": "pp-7-35-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God commands the honouring of parents",
+        "He forbids killing and adultery",
+        "He forbids stealing, lying and coveting",
+        "The people ask Moses to speak with them"
+      ],
+      "explain": "Jesus later sums up the law as love for God and neighbour."
+    },
+    {
+      "id": "pp-7-35-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Honour",
+          "right": "Thy father and thy mother"
+        },
+        {
+          "left": "Steal",
+          "right": "Do not take what belongs to others"
+        },
+        {
+          "left": "Covet",
+          "right": "Do not desire your neighbour's house"
+        },
+        {
+          "left": "Moses",
+          "right": "Drew near to the thick darkness"
+        }
+      ],
+      "explain": "These commands protect family, life, property and truth."
+    },
+    {
+      "id": "pp-7-35-e4",
+      "type": "fill_gap",
+      "text": "Thou shalt not bear false ___ against thy neighbour.",
+      "options": [
+        "witness",
+        "weapons",
+        "burdens"
+      ],
+      "answer": 0,
+      "explain": "Truth protects the lives of others."
+    },
+    {
+      "id": "pp-7-35-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the people ask when they saw the thunder and smoke?",
+      "options": [
+        "That Moses speak to them instead of God",
+        "That they go back to Egypt",
+        "That a king be chosen at once",
+        "That the mountain be moved"
+      ],
+      "answer": 0,
+      "explain": "Moses said that God had come to test them, not to destroy."
+    }
+  ],
+  "reflection": "Which relationship in your life needs more honour or truth?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "The death of a witness",
+  "passageLabel": "The Gospel of Mark, the sixth chapter",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 6,
+    "verses": "21-29"
+  },
+  "estMinutes": 4,
+  "summary": "At Herod's birthday a rash promise was given and Herodias asked for John's life. The king was very sorry, yet for his oath's sake he did not refuse, and John's disciples buried him.",
+  "exercises": [
+    {
+      "id": "pp-28-19-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did Herod not refuse the request?",
+      "options": [
+        "Because he hated John",
+        "Because Rome ordered it",
+        "Because of his oath and his guests",
+        "Because John asked him to"
+      ],
+      "answer": 2,
+      "explain": "He put his reputation first."
+    },
+    {
+      "id": "pp-28-19-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Herod makes a supper",
+        "He swears a rash oath",
+        "Herodias sends her request",
+        "John's disciples bury him"
+      ],
+      "explain": "A witness may suffer, yet his witness remains."
+    },
+    {
+      "id": "pp-28-19-e3",
+      "type": "true_false",
+      "statement": "Herod was sorry, but kept his rash oath.",
+      "answer": true,
+      "explain": "Fear of others overcame his conscience."
+    },
+    {
+      "id": "pp-28-19-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Birthday",
+          "right": "A supper for lords"
+        },
+        {
+          "left": "Oath",
+          "right": "Given rashly"
+        },
+        {
+          "left": "Herodias",
+          "right": "Wanted John dead"
+        },
+        {
+          "left": "Disciples",
+          "right": "Came and took up his body"
+        }
+      ],
+      "explain": "John was faithful to the end."
+    },
+    {
+      "id": "pp-28-19-e5",
+      "type": "fill_gap",
+      "text": "And the king was exceeding ___; yet for his oath's sake he would not reject her.",
+      "options": [
+        "angry",
+        "sorry",
+        "happy"
+      ],
+      "answer": 1,
+      "explain": "Regret without courage changed nothing."
+    }
+  ],
+  "reflection": "What promise or pressure might push you to do wrong?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

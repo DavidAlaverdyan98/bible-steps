@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "Breakfast on the shore",
+  "passageLabel": "The Gospel of John, the twenty-first chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 21,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "After a night of no fish, a figure on the shore told them to cast on the right side, and the net filled. The disciple Jesus loved said, it is the Lord, and Peter swam to him.",
+  "exercises": [
+    {
+      "id": "pp-31-20-e1",
+      "type": "true_false",
+      "statement": "Peter hid himself when he heard it was the risen Jesus.",
+      "answer": false,
+      "explain": "Peter went eagerly to the risen Jesus. He did not wait for the boat."
+    },
+    {
+      "id": "pp-31-20-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Tiberias",
+          "right": "The sea where they met"
+        },
+        {
+          "left": "Right side",
+          "right": "Where to cast"
+        },
+        {
+          "left": "Fishes",
+          "right": "Too many to draw"
+        },
+        {
+          "left": "Fire of coals",
+          "right": "Where bread and fish waited"
+        }
+      ],
+      "explain": "Jesus fed his tired friends."
+    },
+    {
+      "id": "pp-31-20-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter goes fishing",
+        "They catch nothing",
+        "They cast on the right side",
+        "Peter swims to the Lord"
+      ],
+      "explain": "The risen Lord cared for their ordinary hunger."
+    },
+    {
+      "id": "pp-31-20-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Peter say before they went out?",
+      "options": [
+        "I go a fishing",
+        "Let us go to Jerusalem",
+        "We should rest",
+        "I will preach today"
+      ],
+      "answer": 0,
+      "explain": "The others went with him."
+    },
+    {
+      "id": "pp-31-20-e5",
+      "type": "fill_gap",
+      "text": "Therefore that disciple whom Jesus loved saith unto Peter, It is the ___.",
+      "options": [
+        "Lord",
+        "gardener",
+        "angel"
+      ],
+      "answer": 0,
+      "explain": "The catch made him recognise Jesus."
+    }
+  ],
+  "reflection": "Where have you seen Jesus meet you in daily work?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

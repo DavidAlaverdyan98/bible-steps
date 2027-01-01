@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "The brothers bow down",
+  "passageLabel": "The Book of Genesis, the forty-second chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 42,
+    "verses": "1-24"
+  },
+  "estMinutes": 4,
+  "summary": "Ten of Joseph's brothers came to buy grain and bowed down before him without knowing who he was. He spoke roughly to test them, and they admitted to one another their guilt about their brother.",
+  "exercises": [
+    {
+      "id": "pp-6-11-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Joseph accuse his brothers of being?",
+      "options": [
+        "Spies",
+        "Soldiers",
+        "Thieves",
+        "Traders of slaves"
+      ],
+      "answer": 0,
+      "explain": "By testing them he could learn whether their hearts had changed."
+    },
+    {
+      "id": "pp-6-11-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The brothers bow before Joseph",
+        "He calls them spies",
+        "They confess their guilt to one another",
+        "Joseph turns away and weeps"
+      ],
+      "explain": "Behind his hard words was a tender heart."
+    },
+    {
+      "id": "pp-6-11-e3",
+      "type": "true_false",
+      "statement": "Joseph recognised his brothers, but they did not recognise him.",
+      "answer": true,
+      "explain": "He was now grown and dressed as an Egyptian ruler."
+    },
+    {
+      "id": "pp-6-11-e4",
+      "type": "fill_gap",
+      "text": "They said, we are verily ___ concerning our brother.",
+      "options": [
+        "certain",
+        "happy",
+        "guilty"
+      ],
+      "answer": 2,
+      "explain": "Their conscience spoke after many years of silence."
+    },
+    {
+      "id": "pp-6-11-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ten brothers",
+          "right": "Came down to buy corn"
+        },
+        {
+          "left": "Three days",
+          "right": "They were kept in custody"
+        },
+        {
+          "left": "Simeon",
+          "right": "Was bound before their eyes"
+        },
+        {
+          "left": "Joseph",
+          "right": "Turned away and wept"
+        }
+      ],
+      "explain": "The old dream of bowing sheaves had come true."
+    }
+  ],
+  "reflection": "What old wrong still troubles your conscience, and how could you make it right?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

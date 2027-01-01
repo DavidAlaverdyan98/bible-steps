@@ -6,28 +6,28 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A word to the king, then a hidden place",
-  "passageLabel": "Elijah and the brook in the first book of Kings",
+  "title": "Fed by ravens",
+  "passageLabel": "The First Book of the Kings, the seventeenth chapter",
   "passageRef": {
     "book": "1KI",
     "chapter": 17,
     "verses": "1-7"
   },
   "estMinutes": 4,
-  "summary": "Out of nowhere Elijah stands before King Ahab and announces a drought. Then God sends him away to a lonely brook east of the Jordan. The great prophet must hide, wait and receive his food each day from God's hand.",
+  "summary": "Elijah the Tishbite told King Ahab that there would be no dew or rain except at his word. God sent him to hide by the brook Cherith, where ravens brought him food until the brook dried up.",
   "exercises": [
     {
       "id": "pp-17-01-e1",
       "type": "multiple_choice",
-      "prompt": "How often did food come to Elijah?",
+      "prompt": "Who brought Elijah bread and meat?",
       "options": [
-        "Every morning and every evening",
-        "Once a week",
-        "Only on feast days",
-        "Whenever he called for it"
+        "Ravens",
+        "Angels",
+        "Shepherds",
+        "The king's servants"
       ],
       "answer": 0,
-      "explain": "God cared for him day by day."
+      "explain": "God used unlikely helpers."
     },
     {
       "id": "pp-17-01-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
+          "left": "Tishbite",
+          "right": "Elijah"
+        },
+        {
           "left": "Ahab",
-          "right": "Hears an unwelcome message"
+          "right": "King who heard the warning"
         },
         {
-          "left": "Gilead",
-          "right": "Elijah's home region"
+          "left": "Cherith",
+          "right": "Brook where Elijah hid"
         },
         {
-          "left": "The brook",
-          "right": "Gives him water for a while"
-        },
-        {
-          "left": "The Jordan",
-          "right": "Lies near the hiding place"
+          "left": "Morning and evening",
+          "right": "When food arrived"
         }
       ],
-      "explain": "Before Elijah's great day came a long and quiet time."
+      "explain": "God provided day by day."
     },
     {
       "id": "pp-17-01-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Elijah speaks to the king",
-        "God sends him to the east",
-        "He lives by the brook",
+        "Elijah speaks to Ahab",
+        "The word of the Lord sends him east",
+        "Ravens bring him food",
         "The brook dries up"
       ],
-      "explain": "Even when the brook dried up, God already had the next step ready."
+      "explain": "Obedience led him into a hidden place."
     },
     {
       "id": "pp-17-01-e4",
       "type": "true_false",
-      "statement": "Elijah chose his hiding place himself.",
+      "statement": "Elijah told Ahab that rain would fall every week that year.",
       "answer": false,
-      "explain": "God told him exactly where to go, and he obeyed."
+      "explain": "Elijah told Ahab there would be no rain except by his word. The drought showed that the Lord rules the sky."
     },
     {
       "id": "pp-17-01-e5",
       "type": "fill_gap",
-      "text": "I stand before the Lord, the God of ___, said Elijah.",
+      "text": "Elijah drank of the brook and the ___ brought him bread and flesh.",
       "options": [
-        "rain",
-        "Ahab",
-        "Israel"
+        "doves",
+        "sparrows",
+        "ravens"
       ],
       "answer": 2,
-      "explain": "He was not afraid of a king, because he served a greater one."
+      "explain": "Morning and evening the food came."
     }
   ],
-  "reflection": "Could your quiet time of waiting be a place where God is caring for you?",
+  "reflection": "Where have you seen God provide in a quiet, unexpected way?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "Money in the sacks",
+  "passageLabel": "The Book of Genesis, the forty-second chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 42,
+    "verses": "25-28"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph gave orders to fill his brothers' sacks with grain and to put each man's money back. When one of them opened his sack at a lodging place, they trembled and asked what God had done to them.",
+  "exercises": [
+    {
+      "id": "pp-6-12-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the brothers ask when they found the money?",
+      "options": [
+        "Who has come to rob us in the night",
+        "Where shall we sell this silver",
+        "Why is the grain of Egypt so sweet",
+        "What is this that God hath done unto us"
+      ],
+      "answer": 3,
+      "explain": "Their guilty hearts saw the hand of God in it."
+    },
+    {
+      "id": "pp-6-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph commands that the sacks be filled",
+        "The money is put back secretly",
+        "The brothers set out with their grain",
+        "One finds his silver and they are afraid"
+      ],
+      "explain": "Grace can be unsettling to a troubled conscience."
+    },
+    {
+      "id": "pp-6-12-e3",
+      "type": "true_false",
+      "statement": "Joseph openly told his brothers that he was giving their money back.",
+      "answer": false,
+      "explain": "Joseph had the money returned without his brothers knowing it. He also gave them food for the journey."
+    },
+    {
+      "id": "pp-6-12-e4",
+      "type": "fill_gap",
+      "text": "Their heart failed them, and they were ___.",
+      "options": [
+        "glad",
+        "afraid",
+        "asleep"
+      ],
+      "answer": 1,
+      "explain": "An unexpected kindness filled them with dread."
+    },
+    {
+      "id": "pp-6-12-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sacks",
+          "right": "Filled with corn"
+        },
+        {
+          "left": "Money",
+          "right": "Restored to every man"
+        },
+        {
+          "left": "Provision",
+          "right": "Given for the way"
+        },
+        {
+          "left": "The inn",
+          "right": "Where one opened his sack"
+        }
+      ],
+      "explain": "Joseph returned good, and it stirred their consciences."
+    }
+  ],
+  "reflection": "Have you ever felt uneasy when someone was kind to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

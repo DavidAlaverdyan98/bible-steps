@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-40",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 40,
+  "version": 1,
+  "status": "draft",
+  "title": "The broken tablets",
+  "passageLabel": "The Book of Exodus, the thirty-second chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 32,
+    "verses": "15-35"
+  },
+  "estMinutes": 4,
+  "summary": "Moses came down, saw the calf and the dancing, and broke the tablets. He destroyed the calf, judgment followed, and then he asked God to forgive the people, even offering to be blotted out for them.",
+  "exercises": [
+    {
+      "id": "pp-7-40-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Moses offer for the sake of the people?",
+      "options": [
+        "To return alone to Egypt",
+        "To give them all his gold",
+        "To make them a new calf",
+        "To be blotted out of God's book"
+      ],
+      "answer": 3,
+      "explain": "He was willing to give himself for them."
+    },
+    {
+      "id": "pp-7-40-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses carries the tablets down",
+        "He sees the calf and the dancing",
+        "He breaks the tablets and destroys the idol",
+        "He goes back to the Lord to plead"
+      ],
+      "explain": "Moses points forward to one who gave himself for others."
+    },
+    {
+      "id": "pp-7-40-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joshua",
+          "right": "Thought he heard the noise of war"
+        },
+        {
+          "left": "Aaron",
+          "right": "Made an excuse about the calf"
+        },
+        {
+          "left": "The calf",
+          "right": "Burnt, ground to powder and strewn on the water"
+        },
+        {
+          "left": "Moses",
+          "right": "Returned to the Lord to pray for forgiveness"
+        }
+      ],
+      "explain": "The leader both confronted the sin and prayed for the sinners."
+    },
+    {
+      "id": "pp-7-40-e4",
+      "type": "fill_gap",
+      "text": "Blot me, I pray thee, out of thy ___ which thou hast written.",
+      "options": [
+        "house",
+        "garden",
+        "book"
+      ],
+      "answer": 2,
+      "explain": "Moses loved his people deeply."
+    },
+    {
+      "id": "pp-7-40-e5",
+      "type": "true_false",
+      "statement": "Moses threw down the tablets and broke them when he saw the calf.",
+      "answer": true,
+      "explain": "His anger showed how serious the sin was."
+    }
+  ],
+  "reflection": "How can you be honest about sin and still love the sinner?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

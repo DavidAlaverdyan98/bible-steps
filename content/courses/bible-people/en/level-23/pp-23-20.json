@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "Go your way",
+  "passageLabel": "The Book of Daniel, the twelfth chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 12,
+    "verses": "5-13"
+  },
+  "estMinutes": 4,
+  "summary": "Daniel heard but did not understand how the end would come, and he was told to go his way. The words were sealed until the time of the end, and he would rest and stand in his lot at the end of the days.",
+  "exercises": [
+    {
+      "id": "pp-23-20-e1",
+      "type": "fill_gap",
+      "text": "But go thou thy way till the end be: for thou shalt ___, and stand in thy lot.",
+      "options": [
+        "rule",
+        "rest",
+        "run"
+      ],
+      "answer": 1,
+      "explain": "The promise was for him too."
+    },
+    {
+      "id": "pp-23-20-e2",
+      "type": "true_false",
+      "statement": "Daniel did not understand everything he heard.",
+      "answer": true,
+      "explain": "He was told to go on in trust."
+    },
+    {
+      "id": "pp-23-20-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sealed",
+          "right": "Till the time of the end"
+        },
+        {
+          "left": "Purified",
+          "right": "Many made white and tried"
+        },
+        {
+          "left": "Wise",
+          "right": "Shall understand"
+        },
+        {
+          "left": "Rest",
+          "right": "Then stand in thy lot"
+        }
+      ],
+      "explain": "Trust goes on even when not all is clear."
+    },
+    {
+      "id": "pp-23-20-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel hears the answer",
+        "He does not understand",
+        "He is told to go his way",
+        "He is promised rest and a place"
+      ],
+      "explain": "A faithful life ends in God's keeping."
+    },
+    {
+      "id": "pp-23-20-e5",
+      "type": "multiple_choice",
+      "prompt": "What was Daniel told to do?",
+      "options": [
+        "Return to the throne",
+        "Write a new law",
+        "Build a city",
+        "Go thy way"
+      ],
+      "answer": 3,
+      "explain": "He could leave the rest with God."
+    }
+  ],
+  "reflection": "What question can you leave with God while you walk on?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Seeking good for his people",
+  "passageLabel": "The Book of Esther, the tenth chapter",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 10,
+    "verses": "1-3"
+  },
+  "estMinutes": 4,
+  "summary": "The book ends by telling of Mordecai's greatness. He was next to the king, loved by his brethren, seeking the welfare of his people and speaking peace to all his descendants.",
+  "exercises": [
+    {
+      "id": "pp-25-15-e1",
+      "type": "multiple_choice",
+      "prompt": "What place did Mordecai have?",
+      "options": [
+        "Chief baker",
+        "Next to the king",
+        "A judge in Judah",
+        "A captive in prison"
+      ],
+      "answer": 1,
+      "explain": "He had come a long way."
+    },
+    {
+      "id": "pp-25-15-e2",
+      "type": "fill_gap",
+      "text": "Seeking the wealth of his people, and speaking ___ to all his seed.",
+      "options": [
+        "war",
+        "peace",
+        "silence"
+      ],
+      "answer": 1,
+      "explain": "His words brought calm and hope."
+    },
+    {
+      "id": "pp-25-15-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Mordecai refuses to bow",
+        "He is honoured by the king",
+        "He is raised to greatness",
+        "He seeks the good of his people"
+      ],
+      "explain": "The story ends in service and peace."
+    },
+    {
+      "id": "pp-25-15-e4",
+      "type": "true_false",
+      "statement": "Mordecai used his position to seek the good of his people.",
+      "answer": true,
+      "explain": "Greatness was for others."
+    },
+    {
+      "id": "pp-25-15-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ahasuerus",
+          "right": "Laid a tribute on the land"
+        },
+        {
+          "left": "Mordecai",
+          "right": "Next to the king"
+        },
+        {
+          "left": "Brethren",
+          "right": "Accepted him"
+        },
+        {
+          "left": "Chronicles",
+          "right": "Record his greatness"
+        }
+      ],
+      "explain": "Influence is best used in service."
+    }
+  ],
+  "reflection": "How could you use your influence for the good of others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

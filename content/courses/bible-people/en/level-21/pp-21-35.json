@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-35",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 35,
+  "version": 1,
+  "status": "draft",
+  "title": "Asking for guidance",
+  "passageLabel": "The Book of Jeremiah, the forty-second chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 42,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "The remnant asked Jeremiah to pray and show them the way, promising to obey whether good or bad. After ten days God told them to stay in the land and not to fear Babylon.",
+  "exercises": [
+    {
+      "id": "pp-21-35-e1",
+      "type": "multiple_choice",
+      "prompt": "How long did it take for the word of the Lord to come?",
+      "options": [
+        "A year",
+        "Forty days",
+        "One day",
+        "Ten days"
+      ],
+      "answer": 3,
+      "explain": "Jeremiah waited for God's answer."
+    },
+    {
+      "id": "pp-21-35-e2",
+      "type": "true_false",
+      "statement": "The people promised to obey whether the answer was good or evil.",
+      "answer": true,
+      "explain": "Their words sounded sincere."
+    },
+    {
+      "id": "pp-21-35-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Johanan",
+          "right": "Captain of the forces"
+        },
+        {
+          "left": "Remnant",
+          "right": "Few left of many"
+        },
+        {
+          "left": "Abide in this land",
+          "right": "God would build and not pull down"
+        },
+        {
+          "left": "Fear",
+          "right": "Be not afraid of the king of Babylon"
+        }
+      ],
+      "explain": "Real guidance may ask us to stay and trust."
+    },
+    {
+      "id": "pp-21-35-e4",
+      "type": "fill_gap",
+      "text": "Let, we beseech thee, our ___ be accepted before thee, and pray for us.",
+      "options": [
+        "anger",
+        "treasure",
+        "supplication"
+      ],
+      "answer": 2,
+      "explain": "They asked for prayer."
+    },
+    {
+      "id": "pp-21-35-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people ask Jeremiah to pray",
+        "They promise to obey",
+        "After ten days the word comes",
+        "God tells them to stay"
+      ],
+      "explain": "The test was whether they would obey."
+    }
+  ],
+  "reflection": "Do you ask God for guidance while already deciding what you want?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

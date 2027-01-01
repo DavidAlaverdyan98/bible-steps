@@ -6,59 +6,59 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "A bow without an arrow",
-  "passageLabel": "God's covenant with Noah in Genesis",
+  "title": "Into the ark",
+  "passageLabel": "The Book of Genesis, the seventh chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 9,
-    "verses": "1-17"
+    "chapter": 7,
+    "verses": "1-10"
   },
   "estMinutes": 4,
-  "summary": "God blesses Noah and his sons and tells them to fill the earth again. He says that every human life is precious, because people are made in God's image. Then he makes a promise that does not depend on people at all, and he gives it a sign in the sky.",
+  "summary": "God told Noah to come into the ark with all his household, taking clean animals by sevens and the others in pairs. Noah obeyed, and after seven days the waters of the flood came.",
   "exercises": [
     {
       "id": "pp-2-04-e1",
       "type": "fill_gap",
-      "text": "When the bow is in the clouds, I will see it and ___ the everlasting covenant.",
+      "text": "God said, thee have I seen ___ before me in this generation.",
       "options": [
-        "change",
-        "forget",
-        "remember"
+        "mighty",
+        "wealthy",
+        "righteous"
       ],
       "answer": 2,
-      "explain": "The sign is there for God's promise, not for our merit."
+      "explain": "God gave this as the reason for bringing Noah and his house to safety."
     },
     {
       "id": "pp-2-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God blesses the family",
-        "He speaks about the worth of life",
-        "He makes a covenant",
-        "He shows its sign"
+        "God tells Noah to come into the ark",
+        "Noah's family goes in with him",
+        "The animals come in as God commanded",
+        "After seven days the flood waters come"
       ],
-      "explain": "Noah's trust was answered by God's faithfulness."
+      "explain": "Noah entered while the sky was still dry, trusting God's word."
     },
     {
       "id": "pp-2-04-e3",
       "type": "true_false",
-      "statement": "The covenant would end when Noah died.",
+      "statement": "Only Noah himself was told to enter the ark, without his family.",
       "answer": false,
-      "explain": "God called it an everlasting covenant for all generations."
+      "explain": "God told him to come with all his house, and his wife, sons and their wives went in."
     },
     {
       "id": "pp-2-04-e4",
       "type": "multiple_choice",
-      "prompt": "Why must no one take another person's life?",
+      "prompt": "How did the clean animals differ from the others?",
       "options": [
-        "Because the animals were watching",
-        "Because Noah asked for it",
-        "Because people are made in God's image",
-        "Because there were few people left"
+        "They were carried on separate rafts",
+        "They were taken one at a time",
+        "They were taken by sevens",
+        "They were left outside the ark"
       ],
       "answer": 2,
-      "explain": "After so much violence, God speaks first about the worth of life."
+      "explain": "More clean animals were kept, and they would be needed for offering later."
     },
     {
       "id": "pp-2-04-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The blessing",
-          "right": "Fill the earth again"
+          "left": "Noah",
+          "right": "Was told to enter the ark"
         },
         {
-          "left": "Human life",
-          "right": "Precious to God"
+          "left": "Seven days",
+          "right": "The wait before the rain"
         },
         {
-          "left": "The bow",
-          "right": "Sign of the covenant"
+          "left": "Forty days",
+          "right": "How long God said it would rain"
         },
         {
-          "left": "Every living creature",
-          "right": "Included in the promise"
+          "left": "The animals",
+          "right": "Went in to Noah"
         }
       ],
-      "explain": "God binds himself, although he knows how weak people are."
+      "explain": "Each number shows that God was ordering the rescue."
     }
   ],
-  "reflection": "What helps you remember that God keeps his word?",
+  "reflection": "When have you had to act on God's word before you could see the reason?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

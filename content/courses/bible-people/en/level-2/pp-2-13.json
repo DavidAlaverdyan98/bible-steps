@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Saved through water",
+  "passageLabel": "Peter's first letter, the third chapter",
+  "passageRef": {
+    "book": "1PE",
+    "chapter": 3,
+    "verses": "18-22"
+  },
+  "estMinutes": 4,
+  "summary": "Peter recalls that God waited patiently while the ark was being built, and that eight people were saved through water. He sees in this a picture of baptism and of salvation through the risen Christ.",
+  "exercises": [
+    {
+      "id": "pp-2-13-e1",
+      "type": "fill_gap",
+      "text": "The longsuffering of God waited in the days of Noah, while the ark was a ___.",
+      "options": [
+        "sinking",
+        "preparing",
+        "burning"
+      ],
+      "answer": 1,
+      "explain": "God's patience gave time before judgment came."
+    },
+    {
+      "id": "pp-2-13-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God waits patiently in Noah's day",
+        "The ark is prepared",
+        "Eight people are saved through water",
+        "Peter points to baptism and the risen Christ"
+      ],
+      "explain": "The story of Noah becomes a sign that looks forward to Christ."
+    },
+    {
+      "id": "pp-2-13-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "God's patience",
+          "right": "Waited while the ark was made"
+        },
+        {
+          "left": "Eight souls",
+          "right": "Were saved"
+        },
+        {
+          "left": "Baptism",
+          "right": "Pictured by the water"
+        },
+        {
+          "left": "The risen Christ",
+          "right": "The source of salvation"
+        }
+      ],
+      "explain": "Peter joins the old rescue with the new one."
+    },
+    {
+      "id": "pp-2-13-e4",
+      "type": "multiple_choice",
+      "prompt": "What does Peter say the flood water is a picture of?",
+      "options": [
+        "The Sabbath",
+        "The temple",
+        "Baptism",
+        "Harvest"
+      ],
+      "answer": 2,
+      "explain": "He explains that baptism is the answer of a good conscience toward God."
+    },
+    {
+      "id": "pp-2-13-e5",
+      "type": "true_false",
+      "statement": "Peter says that only a few, eight souls, were saved in the ark.",
+      "answer": true,
+      "explain": "Noah, his wife, their three sons and their wives were brought through the water."
+    }
+  ],
+  "reflection": "How has God's patience given you time to turn to him?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

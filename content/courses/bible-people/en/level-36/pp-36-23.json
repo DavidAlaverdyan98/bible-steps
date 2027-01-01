@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Searching the Scriptures",
+  "passageLabel": "The Acts of the Apostles, the seventeenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 17,
+    "verses": "10-15"
+  },
+  "estMinutes": 4,
+  "summary": "The Bereans received the word with readiness and searched the Scriptures daily to see whether these things were so. Many believed, until enemies from Thessalonica came and stirred the people.",
+  "exercises": [
+    {
+      "id": "pp-36-23-e1",
+      "type": "true_false",
+      "statement": "The Bereans checked Paul's words against Scripture.",
+      "answer": true,
+      "explain": "They are praised for it."
+    },
+    {
+      "id": "pp-36-23-e2",
+      "type": "multiple_choice",
+      "prompt": "What did the Bereans do daily?",
+      "options": [
+        "Fasted in silence",
+        "Searched the Scriptures",
+        "Built a synagogue",
+        "Traded at the harbour"
+      ],
+      "answer": 1,
+      "explain": "They were called more noble."
+    },
+    {
+      "id": "pp-36-23-e3",
+      "type": "fill_gap",
+      "text": "They received the word with all readiness of mind, and ___ the scriptures daily.",
+      "options": [
+        "searched",
+        "burned",
+        "hid"
+      ],
+      "answer": 0,
+      "explain": "Openness and testing went together."
+    },
+    {
+      "id": "pp-36-23-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Berea",
+          "right": "Where they were sent by night"
+        },
+        {
+          "left": "Silas and Timotheus",
+          "right": "Stayed there"
+        },
+        {
+          "left": "Athens",
+          "right": "Where Paul was brought"
+        },
+        {
+          "left": "Honourable women",
+          "right": "Many of them believed"
+        }
+      ],
+      "explain": "Good listening includes checking."
+    },
+    {
+      "id": "pp-36-23-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul and Silas come to Berea",
+        "The people search the Scriptures",
+        "Many believe",
+        "Enemies come and Paul leaves"
+      ],
+      "explain": "The word bore fruit in careful hearts."
+    }
+  ],
+  "reflection": "Do you check what you hear against the Bible?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

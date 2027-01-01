@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-38",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 38,
+  "version": 1,
+  "status": "draft",
+  "title": "Out of prison",
+  "passageLabel": "The Acts of the Apostles, the twelfth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 12,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "Herod killed James and imprisoned Peter, while the church prayed for him. An angel woke Peter, his chains fell off, and he came to the house where many were praying.",
+  "exercises": [
+    {
+      "id": "pp-31-38-e1",
+      "type": "multiple_choice",
+      "prompt": "Who came to hearken when Peter knocked at the door?",
+      "options": [
+        "Herod's guard",
+        "John the Baptist",
+        "A damsel named Rhoda",
+        "A priest"
+      ],
+      "answer": 2,
+      "explain": "She was so glad that she left the gate unopened."
+    },
+    {
+      "id": "pp-31-38-e2",
+      "type": "fill_gap",
+      "text": "Peter therefore was kept in prison: but prayer was made without ___ of the church unto God for him.",
+      "options": [
+        "hope",
+        "ceasing",
+        "reason"
+      ],
+      "answer": 1,
+      "explain": "Persistent prayer surrounded him."
+    },
+    {
+      "id": "pp-31-38-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter is put in prison",
+        "The church prays",
+        "An angel leads him out",
+        "He knocks at the gate"
+      ],
+      "explain": "Answers may surprise the ones who pray."
+    },
+    {
+      "id": "pp-31-38-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "James",
+          "right": "Killed with the sword"
+        },
+        {
+          "left": "Four quaternions",
+          "right": "Soldiers guarding Peter"
+        },
+        {
+          "left": "Light",
+          "right": "Shined in the prison"
+        },
+        {
+          "left": "Rhoda",
+          "right": "Heard his knock"
+        }
+      ],
+      "explain": "God answered in a way they found hard to believe."
+    },
+    {
+      "id": "pp-31-38-e5",
+      "type": "true_false",
+      "statement": "The church prayed while Peter was in prison.",
+      "answer": true,
+      "explain": "Their prayer did not stop."
+    }
+  ],
+  "reflection": "For whom is your prayer without ceasing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-16",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 16,
+  "version": 1,
+  "status": "draft",
+  "title": "In the spirit of Elijah",
+  "passageLabel": "The Gospel of Luke, the first chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 1,
+    "verses": "13-17"
+  },
+  "estMinutes": 4,
+  "summary": "An angel told Zacharias that his wife Elisabeth would bear a son named John. He would go before the Lord in the spirit and power of Elijah to prepare a people for him.",
+  "exercises": [
+    {
+      "id": "pp-17-16-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the angel say first to Zacharias?",
+      "options": [
+        "Go away",
+        "Fear not",
+        "Why have you come",
+        "Be silent"
+      ],
+      "answer": 1,
+      "explain": "The good news began with comfort."
+    },
+    {
+      "id": "pp-17-16-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The angel says fear not",
+        "Elisabeth will bear a son",
+        "The child will be great before the Lord",
+        "He will prepare a people"
+      ],
+      "explain": "The promise moves toward Jesus."
+    },
+    {
+      "id": "pp-17-16-e3",
+      "type": "true_false",
+      "statement": "The angel said John would go before the Lord with no power at all.",
+      "answer": false,
+      "explain": "The angel said John would go before the Lord in the spirit and power of Elias. Elias is another form of the name Elijah."
+    },
+    {
+      "id": "pp-17-16-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Zacharias",
+          "right": "Father of John"
+        },
+        {
+          "left": "Elisabeth",
+          "right": "Mother of John"
+        },
+        {
+          "left": "Elias",
+          "right": "John would go in his spirit and power"
+        },
+        {
+          "left": "Prepared people",
+          "right": "Made ready for the Lord"
+        }
+      ],
+      "explain": "God keeps old promises in new ways."
+    },
+    {
+      "id": "pp-17-16-e5",
+      "type": "fill_gap",
+      "text": "To turn the hearts of the fathers to the ___.",
+      "options": [
+        "kings",
+        "priests",
+        "children"
+      ],
+      "answer": 2,
+      "explain": "Luke's words echo Malachi."
+    }
+  ],
+  "reflection": "How can you help others be ready to meet the Lord?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

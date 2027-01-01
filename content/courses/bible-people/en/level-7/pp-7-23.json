@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Trapped at the sea",
+  "passageLabel": "The Book of Exodus, the fourteenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 14,
+    "verses": "5-14"
+  },
+  "estMinutes": 4,
+  "summary": "Pharaoh pursued Israel with his chariots until they were caught beside the sea. The people cried out in fear, but Moses told them to stand still and see the salvation of the Lord.",
+  "exercises": [
+    {
+      "id": "pp-7-23-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Moses say the Lord would do?",
+      "options": [
+        "Give Pharaoh the victory",
+        "Fight for them",
+        "Make them swim across",
+        "Send them back to Egypt"
+      ],
+      "answer": 1,
+      "explain": "The battle belonged to God, not to the slaves."
+    },
+    {
+      "id": "pp-7-23-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pharaoh",
+          "right": "Took six hundred chosen chariots"
+        },
+        {
+          "left": "The people",
+          "right": "Were very afraid"
+        },
+        {
+          "left": "Moses",
+          "right": "Said, fear ye not"
+        },
+        {
+          "left": "The Lord",
+          "right": "Would fight for his people"
+        }
+      ],
+      "explain": "With Egypt behind and the sea in front, there was no human way out."
+    },
+    {
+      "id": "pp-7-23-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Pharaoh regrets letting them go",
+        "The chariots overtake Israel",
+        "The people cry out in fear",
+        "Moses tells them to stand still and trust"
+      ],
+      "explain": "God's answer was about to come."
+    },
+    {
+      "id": "pp-7-23-e4",
+      "type": "true_false",
+      "statement": "The people complained that they had been brought out to die in the wilderness.",
+      "answer": true,
+      "explain": "Fear made them forget the signs they had seen."
+    },
+    {
+      "id": "pp-7-23-e5",
+      "type": "fill_gap",
+      "text": "Fear ye not, stand still, and see the ___ of the Lord.",
+      "options": [
+        "salvation",
+        "anger",
+        "silence"
+      ],
+      "answer": 0,
+      "explain": "Moses called them to trust before they could see the way."
+    }
+  ],
+  "reflection": "When you feel trapped, what does it mean to stand still and trust?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

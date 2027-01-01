@@ -6,59 +6,59 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "Come closer to me",
-  "passageLabel": "Joseph tells his brothers who he is in Genesis",
+  "title": "Pharaoh's dreams",
+  "passageLabel": "The Book of Genesis, the forty-first chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 45,
-    "verses": "1-15"
+    "chapter": 41,
+    "verses": "1-24"
   },
   "estMinutes": 4,
-  "summary": "Joseph can hold back no longer. He sends everyone out, weeps aloud and says to his brothers: I am Joseph. They are too shocked to answer, but he calls them closer, comforts them and asks them to bring their father.",
+  "summary": "Pharaoh dreamed of seven fat cows eaten by seven thin ones, and of seven good ears of grain swallowed by thin ears. No one could explain it until the butler remembered Joseph, who said that God would give the answer.",
   "exercises": [
     {
       "id": "pp-6-08-e1",
       "type": "multiple_choice",
-      "prompt": "What did Joseph tell his brothers not to do?",
+      "prompt": "Who remembered Joseph when Pharaoh was troubled?",
       "options": [
-        "Bring their children",
-        "Be angry with themselves for selling him",
-        "Speak to Pharaoh",
-        "Eat Egyptian food"
+        "The keeper of the prison",
+        "The chief butler",
+        "The chief magician",
+        "The captain Potiphar"
       ],
       "answer": 1,
-      "explain": "He wanted their guilt to turn into peace."
+      "explain": "At last the forgotten promise came to mind."
     },
     {
       "id": "pp-6-08-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Joseph sends the servants out",
-        "He says who he is",
-        "He explains God's plan",
-        "He kisses his brothers"
+        "Pharaoh dreams two dreams",
+        "The wise men cannot explain them",
+        "The butler speaks of Joseph",
+        "Joseph is brought from the dungeon"
       ],
-      "explain": "Truth and mercy met in one room."
+      "explain": "In a single hour the prisoner stood before the king."
     },
     {
       "id": "pp-6-08-e3",
       "type": "fill_gap",
-      "text": "God sent me before you to ___ your lives.",
+      "text": "It is not in me: God shall give Pharaoh an answer of ___.",
       "options": [
-        "change",
-        "save",
-        "judge"
+        "gold",
+        "peace",
+        "war"
       ],
       "answer": 1,
-      "explain": "Joseph saw God's hand above the hands that had hurt him."
+      "explain": "Joseph's humility stood out before a mighty king."
     },
     {
       "id": "pp-6-08-e4",
       "type": "true_false",
-      "statement": "Joseph told them who he was in front of the whole court.",
-      "answer": false,
-      "explain": "He sent all the Egyptians out before he spoke."
+      "statement": "Joseph told Pharaoh that the answer was not in himself.",
+      "answer": true,
+      "explain": "He said that God would give Pharaoh an answer of peace."
     },
     {
       "id": "pp-6-08-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The loud weeping",
-          "right": "Is heard in Pharaoh's house"
+          "left": "Seven fat cows",
+          "right": "Came up from the river"
         },
         {
-          "left": "The silent brothers",
-          "right": "Are afraid of him"
+          "left": "Seven thin cows",
+          "right": "Ate up the fat ones"
         },
         {
-          "left": "Benjamin",
-          "right": "Is embraced first"
+          "left": "The magicians",
+          "right": "Could not interpret the dream"
         },
         {
-          "left": "Goshen",
-          "right": "A place near Joseph"
+          "left": "Joseph",
+          "right": "Shaved and changed his clothes"
         }
       ],
-      "explain": "The brothers could finally talk with him only after he had kissed them."
+      "explain": "The king's helplessness made room for God's answer."
     }
   ],
-  "reflection": "What would it take for you to say to someone: come closer to me?",
+  "reflection": "When asked for help, how can you point beyond your own ability?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

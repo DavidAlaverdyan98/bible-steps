@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Strength in God",
+  "passageLabel": "The First Book of Samuel, the twenty-third chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 23,
+    "verses": "15-18"
+  },
+  "estMinutes": 4,
+  "summary": "While David hid in the wilderness of Ziph, Jonathan came to him and strengthened his hand in God. He told him not to fear and that David would be king over Israel.",
+  "exercises": [
+    {
+      "id": "pp-14-09-e1",
+      "type": "multiple_choice",
+      "prompt": "What role did Jonathan expect to have when David reigned?",
+      "options": [
+        "To be next to him",
+        "To be the high priest",
+        "To be his enemy",
+        "To rule another land"
+      ],
+      "answer": 0,
+      "explain": "He gave up the throne without bitterness."
+    },
+    {
+      "id": "pp-14-09-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Wood",
+          "right": "Where David was hiding"
+        },
+        {
+          "left": "Fear not",
+          "right": "Jonathan's encouragement"
+        },
+        {
+          "left": "Covenant",
+          "right": "Renewed before the Lord"
+        },
+        {
+          "left": "Saul",
+          "right": "Knew that David would be king"
+        }
+      ],
+      "explain": "This seems to be their last recorded meeting."
+    },
+    {
+      "id": "pp-14-09-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David sees that Saul seeks his life",
+        "Jonathan goes to him in the wood",
+        "He encourages him in God",
+        "They make a covenant and part"
+      ],
+      "explain": "A short visit can strengthen someone for a long time."
+    },
+    {
+      "id": "pp-14-09-e4",
+      "type": "fill_gap",
+      "text": "And Jonathan went to David into the wood, and strengthened his hand in ___.",
+      "options": [
+        "gold",
+        "Saul",
+        "God"
+      ],
+      "answer": 2,
+      "explain": "The best help turns a friend toward God."
+    },
+    {
+      "id": "pp-14-09-e5",
+      "type": "true_false",
+      "statement": "Jonathan told David to forget God and trust only in himself.",
+      "answer": false,
+      "explain": "Jonathan strengthened David's hand in God. He pointed his friend to the Lord, not to himself."
+    }
+  ],
+  "reflection": "How can you strengthen someone's hand in God this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

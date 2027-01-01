@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Laid to rest at Shechem",
+  "passageLabel": "The Book of Joshua, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 24,
+    "verses": "32-33"
+  },
+  "estMinutes": 4,
+  "summary": "At the end of Joshua's life the bones of Joseph were buried at Shechem, in the piece of ground that Jacob had bought. The land became the inheritance of Joseph's children.",
+  "exercises": [
+    {
+      "id": "pp-6-23-e1",
+      "type": "fill_gap",
+      "text": "The bones of Joseph, which the children of Israel brought up out of Egypt, buried they in ___.",
+      "options": [
+        "Sinai",
+        "Shechem",
+        "Goshen"
+      ],
+      "answer": 1,
+      "explain": "The oath that Joseph asked for was now fully kept."
+    },
+    {
+      "id": "pp-6-23-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Shechem",
+          "right": "The place of burial"
+        },
+        {
+          "left": "Jacob",
+          "right": "Had bought the ground"
+        },
+        {
+          "left": "Children of Joseph",
+          "right": "Received it as inheritance"
+        },
+        {
+          "left": "Israel",
+          "right": "Brought the bones up out of Egypt"
+        }
+      ],
+      "explain": "God's faithfulness and the people's faithfulness met at this grave."
+    },
+    {
+      "id": "pp-6-23-e3",
+      "type": "multiple_choice",
+      "prompt": "Where were the bones of Joseph buried?",
+      "options": [
+        "In Hebron",
+        "In Shechem",
+        "In Bethlehem",
+        "In Jericho"
+      ],
+      "answer": 1,
+      "explain": "Israel had carried them through the wilderness to this place."
+    },
+    {
+      "id": "pp-6-23-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph asks that his bones be carried up",
+        "Moses takes them out of Egypt",
+        "Israel enters the promised land",
+        "The bones are buried at Shechem"
+      ],
+      "explain": "Hundreds of years passed, yet the word was not forgotten."
+    },
+    {
+      "id": "pp-6-23-e5",
+      "type": "true_false",
+      "statement": "Joseph's bones were buried in ground that Jacob had once bought.",
+      "answer": true,
+      "explain": "The long journey ended on family land in Canaan."
+    }
+  ],
+  "reflection": "Which promise have you kept, even when it took a long time?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-37",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 37,
+  "version": 1,
+  "status": "draft",
+  "title": "A house for David",
+  "passageLabel": "The Second Book of Samuel, the seventh chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 7,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "David wished to build God a house, but through Nathan God said that he would instead build David a house. He promised a son and a throne established for ever.",
+  "exercises": [
+    {
+      "id": "pp-15-37-e1",
+      "type": "multiple_choice",
+      "prompt": "Which prophet brought God's word to David?",
+      "options": [
+        "Isaiah",
+        "Nathan",
+        "Elijah",
+        "Elisha"
+      ],
+      "answer": 1,
+      "explain": "At first Nathan encouraged him, then God corrected."
+    },
+    {
+      "id": "pp-15-37-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David plans a house for God",
+        "Nathan first agrees",
+        "God speaks to Nathan that night",
+        "Nathan brings the promise to David"
+      ],
+      "explain": "God gave before David could give."
+    },
+    {
+      "id": "pp-15-37-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cedar house",
+          "right": "Where David lived"
+        },
+        {
+          "left": "Curtains",
+          "right": "Where the ark stayed"
+        },
+        {
+          "left": "Son",
+          "right": "Would build the house"
+        },
+        {
+          "left": "Sheepcote",
+          "right": "From which God had taken David"
+        }
+      ],
+      "explain": "The promise reaches forward to the Messiah."
+    },
+    {
+      "id": "pp-15-37-e4",
+      "type": "true_false",
+      "statement": "God told David that he himself would build the temple.",
+      "answer": false,
+      "explain": "God told David that it was not he who would build the temple. God's plan was bigger than David's idea."
+    },
+    {
+      "id": "pp-15-37-e5",
+      "type": "fill_gap",
+      "text": "And thine house and thy kingdom shall be established for ever before thee: thy ___ shall be established for ever.",
+      "options": [
+        "army",
+        "temple",
+        "throne"
+      ],
+      "answer": 2,
+      "explain": "This promise shaped Israel's hope."
+    }
+  ],
+  "reflection": "What gift of God has surprised your plans?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

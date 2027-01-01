@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-37",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 37,
+  "version": 1,
+  "status": "draft",
+  "title": "The lonely city",
+  "passageLabel": "The Book of Lamentations, the first chapter",
+  "passageRef": {
+    "book": "LAM",
+    "chapter": 1,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Lamentations, linked with Jeremiah, mourns the city that sits alone like a widow. Her gates are desolate and her people are gone, and she asks the Lord to behold her affliction.",
+  "exercises": [
+    {
+      "id": "pp-21-37-e1",
+      "type": "true_false",
+      "statement": "The city that was full of people now sits solitary.",
+      "answer": true,
+      "explain": "Loss is felt deeply."
+    },
+    {
+      "id": "pp-21-37-e2",
+      "type": "multiple_choice",
+      "prompt": "How is the city compared?",
+      "options": [
+        "As a bride",
+        "As a garden",
+        "As a widow",
+        "As a tower"
+      ],
+      "answer": 2,
+      "explain": "Her grief has no comfort."
+    },
+    {
+      "id": "pp-21-37-e3",
+      "type": "fill_gap",
+      "text": "How doth the city sit solitary, that was full of ___!",
+      "options": [
+        "people",
+        "wine",
+        "horses"
+      ],
+      "answer": 0,
+      "explain": "The opening line sets the sorrow."
+    },
+    {
+      "id": "pp-21-37-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The city sits alone",
+        "She weeps in the night",
+        "Her gates are desolate",
+        "She cries to the Lord to see"
+      ],
+      "explain": "Lament brings pain before God."
+    },
+    {
+      "id": "pp-21-37-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Night",
+          "right": "She weeps sore"
+        },
+        {
+          "left": "Feasts",
+          "right": "None come to them"
+        },
+        {
+          "left": "Comforter",
+          "right": "She had none"
+        },
+        {
+          "left": "Affliction",
+          "right": "Behold it, O Lord"
+        }
+      ],
+      "explain": "Grief is spoken openly to God."
+    }
+  ],
+  "reflection": "What sorrow do you need to pour out honestly to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

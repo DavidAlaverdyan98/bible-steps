@@ -6,59 +6,59 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "A visit that took courage",
-  "passageLabel": "Ananias goes to Saul in the Acts of the Apostles",
+  "title": "The light on the road",
+  "passageLabel": "The Acts of the Apostles, the ninth chapter",
   "passageRef": {
     "book": "ACT",
     "chapter": 9,
-    "verses": "10-22"
+    "verses": "1-9"
   },
   "estMinutes": 4,
-  "summary": "In Damascus lives a disciple named Ananias. The Lord sends him to the very man of whom all believers are afraid. Ananias tells God about his worries, but he goes, and Saul receives his sight, his baptism and his first friend.",
+  "summary": "On the way to Damascus a light from heaven shone round Saul. He fell to the earth and heard, why persecutest thou me, and learned it was Jesus whom he persecuted.",
   "exercises": [
     {
       "id": "pp-36-03-e1",
       "type": "fill_gap",
-      "text": "He is a chosen ___ for me, said the Lord about Saul.",
+      "text": "And he said, I am Jesus whom thou ___.",
       "options": [
-        "instrument",
-        "enemy",
-        "king"
+        "persecutest",
+        "seekest",
+        "praisest"
       ],
       "answer": 0,
-      "explain": "God saw in the persecutor the future messenger."
+      "explain": "The voice named Saul's deed."
     },
     {
       "id": "pp-36-03-e2",
       "type": "true_false",
-      "statement": "The Lord told Ananias that Saul was praying.",
+      "statement": "Jesus said Saul was persecuting him.",
       "answer": true,
-      "explain": "The feared man was on his knees."
+      "explain": "To harm believers was to harm Christ."
     },
     {
       "id": "pp-36-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The Lord speaks to Ananias",
-        "Ananias goes to the house",
-        "Saul can see again",
-        "Saul is baptised"
+        "Saul asks for letters",
+        "He nears Damascus",
+        "A light shines and a voice speaks",
+        "He is led into the city blind"
       ],
-      "explain": "Sometimes God uses an unknown person to open a great door."
+      "explain": "His journey of hate became a journey to faith."
     },
     {
       "id": "pp-36-03-e4",
       "type": "multiple_choice",
-      "prompt": "What fell from Saul's eyes?",
+      "prompt": "What did Saul ask after learning who spoke?",
       "options": [
-        "A bandage",
-        "Two coins",
-        "Dust and sand",
-        "Something like scales"
+        "Why is it so dark",
+        "Who sent the light",
+        "Where are my companions",
+        "Lord, what wilt thou have me to do"
       ],
       "answer": 3,
-      "explain": "At once he could see again."
+      "explain": "He turned from command to obedience."
     },
     {
       "id": "pp-36-03-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Straight Street",
-          "right": "Where Saul is staying"
+          "left": "Damascus",
+          "right": "Where he was going"
         },
         {
-          "left": "Judas of Damascus",
-          "right": "Owns the house"
+          "left": "Letters",
+          "right": "Authority from the high priest"
         },
         {
-          "left": "Ananias",
-          "right": "Lays his hands on Saul"
+          "left": "Light",
+          "right": "Shined round him"
         },
         {
-          "left": "The food",
-          "right": "Gives Saul new strength"
+          "left": "City",
+          "right": "Where he would be told"
         }
       ],
-      "explain": "Without the brave step of Ananias we might never have heard of Paul."
+      "explain": "One encounter changed his road."
     }
   ],
-  "reflection": "Is there someone who frightens you, but to whom God may be sending you?",
+  "reflection": "Has something stopped you and turned your direction?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

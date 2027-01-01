@@ -1,4 +1,4 @@
-import { useEffect, type ReactElement, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, type ReactElement, type ReactNode, type RefObject } from 'react';
 import {
   AccessibilityInfo,
   KeyboardAvoidingView,
@@ -37,13 +37,28 @@ export type SheetProps = {
   footer?: ReactNode;
   /** S08: leave the exercise visible, with the hero straddling the top edge. */
   edgeDecoration?: ReactElement | null;
+  /** S09: the decoration sits in the middle of the top edge instead of on the left. */
+  centerDecoration?: boolean;
+  /** Pinned to the sheet's top-right corner, above the scrolling content (S09's ×). */
+  corner?: ReactNode;
   /** A virtualized list supplies its own scroll container. */
   listBody?: boolean;
   /** Android back, or a tap on the dimmed area. Leave out to make the sheet stay until acted on. */
   onRequestClose?: () => void;
   /** Where screen-reader focus goes when the sheet opens (the result line or Continue). */
   focusRef?: RefObject<HostInstance | null>;
+  /**
+   * S08: no backdrop. Touches outside the panel reach the screen below, so the exercise can still
+   * be scrolled (its answers are locked after Check).
+   */
+  passThrough?: boolean;
+  /** The panel's tallest height in dp; its content scrolls inside, the footer stays. */
+  maxHeight?: number;
+  /** The panel's top in window coordinates (the hero included) and its height from there down. */
+  onCover?: (cover: SheetCover) => void;
 };
+
+export type SheetCover = { top: number; height: number };
 
 const tones: Record<SheetTone, { fill: keyof Colors; border: keyof Colors }> = {
   info: { fill: 'primarySoft', border: 'primary' },
@@ -63,6 +78,7 @@ export function Sheet(props: SheetProps) {
   return (
     <SheetLayer
       visible={props.visible}
+      passThrough={props.passThrough}
       render={(closing) => <Panel {...props} closing={closing} />}
     />
   );
@@ -77,10 +93,16 @@ function Panel({
   children,
   footer,
   edgeDecoration,
+  centerDecoration = false,
+  corner,
   listBody = false,
   onRequestClose,
   focusRef,
+  passThrough = false,
+  maxHeight,
+  onCover,
 }: SheetProps & { closing: boolean }) {
+  const area = useRef<HostInstance>(null);
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
@@ -122,17 +144,24 @@ function Panel({
   }, [closing, covered, focusRef, reduceMotion]);
 
   const look = tones[tone];
+  const overhang = edgeDecoration ? sizes.feedbackOverhang : 0;
   return (
-    <View style={[styles.fill, screen && { backgroundColor: colors.background }]}>
-      <Pressable
-        style={[
-          StyleSheet.absoluteFill,
-          { backgroundColor: transparent || screen ? undefined : colors.scrim },
-        ]}
-        onPress={dismissOnBackdrop && !screen ? onRequestClose : undefined}
-        accessible={false}
-        importantForAccessibility="no"
-      />
+    <View
+      ref={area}
+      pointerEvents={passThrough ? 'box-none' : 'auto'}
+      style={[styles.fill, screen && { backgroundColor: colors.background }]}
+    >
+      {passThrough ? null : (
+        <Pressable
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: transparent || screen ? undefined : colors.scrim },
+          ]}
+          onPress={dismissOnBackdrop && !screen ? onRequestClose : undefined}
+          accessible={false}
+          importantForAccessibility="no"
+        />
+      )}
       <KeyboardAvoidingView
         pointerEvents="box-none"
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -148,11 +177,23 @@ function Panel({
         <Animated.View
           exiting={screen && !reduceMotion ? screenExit : undefined}
           onAccessibilityEscape={onRequestClose}
+          onLayout={
+            onCover
+              ? ({ nativeEvent }) => {
+                  // The panel sits on the bottom of this area; its slide-in doesn't change layout.
+                  const height = nativeEvent.layout.height + overhang;
+                  area.current?.measureInWindow((_x, y, _w, h) =>
+                    onCover({ top: y + h - height, height }),
+                  );
+                }
+              : undefined
+          }
           accessibilityViewIsModal={!closing}
           style={[
             styles.sheet,
             !reduceMotion && slide,
-            edgeDecoration && styles.decorated,
+            edgeDecoration && (centerDecoration ? styles.decoratedCenter : styles.decorated),
+            maxHeight !== undefined && { maxHeight },
             {
               backgroundColor: colors[look.fill],
               borderColor: colors[look.border],
@@ -162,7 +203,7 @@ function Panel({
         >
           {edgeDecoration && (
             <View
-              style={styles.decoration}
+              style={centerDecoration ? styles.decorationCenter : styles.decoration}
               pointerEvents="none"
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
@@ -170,6 +211,7 @@ function Panel({
               {edgeDecoration}
             </View>
           )}
+          {corner ? <View style={styles.corner}>{corner}</View> : null}
           {listBody ? (
             children
           ) : (
@@ -195,6 +237,19 @@ const styles = StyleSheet.create({
   content: { gap: spacing.m },
   decoration: { position: 'absolute', top: -sizes.feedbackOverhang, left: spacing.l },
   decorated: { paddingTop: sizes.hero.m - sizes.feedbackOverhang },
+  decorationCenter: {
+    position: 'absolute',
+    top: -sizes.feedbackOverhang,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+  },
+  // The content starts below the corner's × so a long title never runs under it.
+  decoratedCenter: {
+    paddingTop:
+      Math.max(sizes.hero.m - sizes.feedbackOverhang, sizes.touchTarget + spacing.xs) + spacing.xs,
+  },
+  corner: { position: 'absolute', top: spacing.xs, right: spacing.xs, zIndex: 1 },
   sheet: {
     maxHeight: '100%',
     flexShrink: 1,

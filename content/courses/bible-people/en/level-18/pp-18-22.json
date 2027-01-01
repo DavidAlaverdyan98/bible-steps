@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "Only Naaman",
+  "passageLabel": "The Gospel of Luke, the fourth chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 4,
+    "verses": "23-30"
+  },
+  "estMinutes": 4,
+  "summary": "In his home synagogue Jesus said no prophet is accepted in his own country. He recalled that many lepers were in Israel in Elisha's time, yet only Naaman the Syrian was cleansed.",
+  "exercises": [
+    {
+      "id": "pp-18-22-e1",
+      "type": "fill_gap",
+      "text": "No prophet is accepted in his own ___.",
+      "options": [
+        "country",
+        "house only",
+        "temple"
+      ],
+      "answer": 0,
+      "explain": "Familiarity can block faith."
+    },
+    {
+      "id": "pp-18-22-e2",
+      "type": "multiple_choice",
+      "prompt": "What did the people in the synagogue do?",
+      "options": [
+        "Tried to cast him down from a hill",
+        "Followed him silently",
+        "Asked him to stay",
+        "Crowned him king"
+      ],
+      "answer": 0,
+      "explain": "They were filled with wrath."
+    },
+    {
+      "id": "pp-18-22-e3",
+      "type": "true_false",
+      "statement": "Jesus used Naaman to show that God reaches outsiders.",
+      "answer": true,
+      "explain": "His words angered the synagogue."
+    },
+    {
+      "id": "pp-18-22-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus speaks of the proverb",
+        "He speaks of Elijah and the widow",
+        "He speaks of Elisha and Naaman",
+        "The people rise up in anger"
+      ],
+      "explain": "Yet he passed through the midst of them."
+    },
+    {
+      "id": "pp-18-22-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Physician",
+          "right": "Heal thyself, the proverb"
+        },
+        {
+          "left": "Sarepta",
+          "right": "Where Elijah was sent to a widow"
+        },
+        {
+          "left": "Eliseus",
+          "right": "The Greek form of Elisha"
+        },
+        {
+          "left": "Naaman",
+          "right": "The Syrian who was cleansed"
+        }
+      ],
+      "explain": "God's mercy is wider than people expect."
+    }
+  ],
+  "reflection": "Whom do you assume God cannot reach?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

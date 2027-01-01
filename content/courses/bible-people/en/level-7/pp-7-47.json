@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-47",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 47,
+  "version": 1,
+  "status": "draft",
+  "title": "The priestly blessing",
+  "passageLabel": "The Book of Numbers, the sixth chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 6,
+    "verses": "22-27"
+  },
+  "estMinutes": 4,
+  "summary": "Through Moses God gave Aaron and his sons the words for blessing Israel. The Lord would bless and keep them, make his face shine upon them, be gracious and give them peace.",
+  "exercises": [
+    {
+      "id": "pp-7-47-e1",
+      "type": "multiple_choice",
+      "prompt": "What does the blessing ask the Lord to give at the end?",
+      "options": [
+        "Gold",
+        "A long road",
+        "Peace",
+        "Victory in war"
+      ],
+      "answer": 2,
+      "explain": "The blessing rises toward peace."
+    },
+    {
+      "id": "pp-7-47-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God speaks to Moses",
+        "He gives the words to Aaron and his sons",
+        "They bless the children of Israel",
+        "God himself blesses the people"
+      ],
+      "explain": "Churches still use these words today."
+    },
+    {
+      "id": "pp-7-47-e3",
+      "type": "true_false",
+      "statement": "God left the priests to bless the people in any words they liked.",
+      "answer": false,
+      "explain": "God taught the priests the words with which to bless his people. The blessing begins with God's own desire to bless."
+    },
+    {
+      "id": "pp-7-47-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bless thee",
+          "right": "And keep thee"
+        },
+        {
+          "left": "Shine upon thee",
+          "right": "And be gracious"
+        },
+        {
+          "left": "Lift up his countenance",
+          "right": "And give thee peace"
+        },
+        {
+          "left": "God's name",
+          "right": "Put upon the children of Israel"
+        }
+      ],
+      "explain": "God wanted his people to know that they were his."
+    },
+    {
+      "id": "pp-7-47-e5",
+      "type": "fill_gap",
+      "text": "The Lord make his ___ shine upon thee, and be gracious unto thee.",
+      "options": [
+        "face",
+        "throne",
+        "sword"
+      ],
+      "answer": 0,
+      "explain": "A shining face speaks of favour and love."
+    }
+  ],
+  "reflection": "Whom could you bless with kind words and prayer today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

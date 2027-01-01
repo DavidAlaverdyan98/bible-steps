@@ -6,59 +6,59 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A dream at Gibeon",
-  "passageLabel": "Solomon's prayer in the first book of Kings",
+  "title": "Anointed king",
+  "passageLabel": "The First Book of the Kings, the first chapter",
   "passageRef": {
     "book": "1KI",
-    "chapter": 3,
-    "verses": "4-15"
+    "chapter": 1,
+    "verses": "28-40"
   },
   "estMinutes": 4,
-  "summary": "Young Solomon has just become king and goes to Gibeon to worship. At night God appears to him in a dream and says: ask for whatever you want. Solomon thinks not of himself but of the great people whom he has to lead.",
+  "summary": "David swore that Solomon should reign after him and had him ride on the king's mule to Gihon. Zadok anointed him, and the people rejoiced with great joy.",
   "exercises": [
     {
       "id": "pp-16-01-e1",
       "type": "multiple_choice",
-      "prompt": "For what did Solomon need this gift?",
+      "prompt": "Whose mule did Solomon ride to Gihon?",
       "options": [
-        "To tell good from evil and lead the people",
-        "To write many songs",
-        "To find gold",
-        "To win every debate"
+        "The king's",
+        "A farmer's",
+        "The Queen of Sheba's",
+        "A priest's"
       ],
       "answer": 0,
-      "explain": "He saw the size of his task and his own weakness."
+      "explain": "It showed that David chose him."
     },
     {
       "id": "pp-16-01-e2",
       "type": "true_false",
-      "statement": "Solomon asked for a long life and for victory over his enemies.",
-      "answer": false,
-      "explain": "God was pleased precisely because he did not ask for these."
+      "statement": "Zadok the priest anointed Solomon at Gihon.",
+      "answer": true,
+      "explain": "The anointing was public and clear."
     },
     {
       "id": "pp-16-01-e3",
       "type": "fill_gap",
-      "text": "I do not know how to go out or come ___, said Solomon.",
+      "text": "And all the people said, God save king ___.",
       "options": [
-        "in",
-        "up",
-        "back"
+        "Solomon",
+        "Adonijah",
+        "Absalom"
       ],
       "answer": 0,
-      "explain": "He admitted openly that he had no experience."
+      "explain": "The shout declared the new reign."
     },
     {
       "id": "pp-16-01-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Solomon worships at Gibeon",
-        "God speaks in the night",
-        "Solomon makes his request",
-        "He wakes and goes to Jerusalem"
+        "David calls Bathsheba",
+        "He swears that Solomon will reign",
+        "Solomon rides to Gihon",
+        "Zadok anoints him and the people shout"
       ],
-      "explain": "After the dream Solomon gave a feast for all his servants."
+      "explain": "The promise to David continued in his son."
     },
     {
       "id": "pp-16-01-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Gibeon",
-          "right": "Where God appeared"
+          "left": "Bathsheba",
+          "right": "Reminded David of his oath"
         },
         {
-          "left": "The dream",
-          "right": "How God spoke"
+          "left": "Zadok",
+          "right": "Priest who anointed Solomon"
         },
         {
-          "left": "Riches and honour",
-          "right": "God's extra gift"
+          "left": "Nathan",
+          "right": "Prophet who joined the anointing"
         },
         {
-          "left": "David",
-          "right": "The father God reminds him of"
+          "left": "Gihon",
+          "right": "Where the anointing happened"
         }
       ],
-      "explain": "God gave him even what he had not asked for."
+      "explain": "Faithful people acted together at a crucial hour."
     }
   ],
-  "reflection": "If God told you to ask for anything, what would you ask for?",
+  "reflection": "When have others stood by you to fulfil a calling?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

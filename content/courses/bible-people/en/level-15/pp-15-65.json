@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-65",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 65,
+  "version": 1,
+  "status": "draft",
+  "title": "All comes from you",
+  "passageLabel": "The First Book of the Chronicles, the twenty-ninth chapter",
+  "passageRef": {
+    "book": "1CH",
+    "chapter": 29,
+    "verses": "10-20"
+  },
+  "estMinutes": 4,
+  "summary": "David blessed the Lord before the assembly and said that all riches and honour come from him. He confessed that the people could only give back what was already God's.",
+  "exercises": [
+    {
+      "id": "pp-15-65-e1",
+      "type": "true_false",
+      "statement": "David said that Israel's gifts came from their own power alone.",
+      "answer": false,
+      "explain": "David said that all things come of God, and of his own they had given him. Giving is returning what is already his."
+    },
+    {
+      "id": "pp-15-65-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David blesses the Lord",
+        "He confesses that all belongs to God",
+        "He prays for his people's hearts",
+        "All the congregation bless the Lord"
+      ],
+      "explain": "His prayer began with worship and ended with worship."
+    },
+    {
+      "id": "pp-15-65-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Greatness",
+          "right": "Belongs to the Lord"
+        },
+        {
+          "left": "Strangers",
+          "right": "David and his people before God"
+        },
+        {
+          "left": "Shadow",
+          "right": "Our days on the earth"
+        },
+        {
+          "left": "Solomon",
+          "right": "David asked God to give him a perfect heart"
+        }
+      ],
+      "explain": "Praise, humility and prayer came together."
+    },
+    {
+      "id": "pp-15-65-e4",
+      "type": "fill_gap",
+      "text": "For all things come of thee, and of thine own have we ___ thee.",
+      "options": [
+        "given",
+        "taken",
+        "asked"
+      ],
+      "answer": 0,
+      "explain": "The giver is also the source."
+    },
+    {
+      "id": "pp-15-65-e5",
+      "type": "multiple_choice",
+      "prompt": "How did David describe our days on earth?",
+      "options": [
+        "As a mountain",
+        "As gold",
+        "As a city",
+        "As a shadow"
+      ],
+      "answer": 3,
+      "explain": "He knew that life is short."
+    }
+  ],
+  "reflection": "What would change if you saw everything you own as God's gift?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

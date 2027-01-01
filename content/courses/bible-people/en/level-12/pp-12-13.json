@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Samuel anoints Saul",
+  "passageLabel": "The First Book of Samuel, the tenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 10,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "Samuel poured oil on Saul's head and kissed him, and told him of signs on the way. The Spirit of the Lord would come on him and he would be turned into another man.",
+  "exercises": [
+    {
+      "id": "pp-12-13-e1",
+      "type": "fill_gap",
+      "text": "Samuel took a vial of ___, and poured it upon his head.",
+      "options": [
+        "wine",
+        "oil",
+        "water"
+      ],
+      "answer": 1,
+      "explain": "Anointing was the sign of a calling."
+    },
+    {
+      "id": "pp-12-13-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samuel anoints Saul",
+        "He tells him of signs",
+        "Saul goes on his way",
+        "God gives him another heart"
+      ],
+      "explain": "All the signs came to pass that day."
+    },
+    {
+      "id": "pp-12-13-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Vial of oil",
+          "right": "Used to anoint Saul"
+        },
+        {
+          "left": "Kiss",
+          "right": "Sign of honour and care"
+        },
+        {
+          "left": "Signs",
+          "right": "To confirm Samuel's word"
+        },
+        {
+          "left": "Another heart",
+          "right": "God gave Saul one"
+        }
+      ],
+      "explain": "God's call comes with power to answer it."
+    },
+    {
+      "id": "pp-12-13-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Samuel say would happen to Saul?",
+      "options": [
+        "He would lose all his courage",
+        "He would become a shepherd again",
+        "He would be turned into another man",
+        "He would go to live in Egypt"
+      ],
+      "answer": 2,
+      "explain": "God would fit him for his new role."
+    },
+    {
+      "id": "pp-12-13-e5",
+      "type": "true_false",
+      "statement": "Samuel poured oil upon Saul's head to anoint him.",
+      "answer": true,
+      "explain": "The oil marked him for the task."
+    }
+  ],
+  "reflection": "Where has God given you a new heart for a task?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

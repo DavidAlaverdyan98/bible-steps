@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-60",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 60,
+  "version": 1,
+  "status": "draft",
+  "title": "The counting",
+  "passageLabel": "The Second Book of Samuel, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 24,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "David ordered a census of Israel and Judah, though Joab objected. Afterwards his heart smote him, and offered three punishments, he chose to fall into the hand of the Lord.",
+  "exercises": [
+    {
+      "id": "pp-15-60-e1",
+      "type": "fill_gap",
+      "text": "I have sinned greatly in that I have done: and now, I beseech thee, O Lord, take away the iniquity of thy ___.",
+      "options": [
+        "people",
+        "servant",
+        "enemy"
+      ],
+      "answer": 1,
+      "explain": "He took the blame himself."
+    },
+    {
+      "id": "pp-15-60-e2",
+      "type": "true_false",
+      "statement": "David's heart smote him after he had numbered the people.",
+      "answer": true,
+      "explain": "Conviction came after the deed."
+    },
+    {
+      "id": "pp-15-60-e3",
+      "type": "multiple_choice",
+      "prompt": "Why did David prefer to fall into the hand of the Lord?",
+      "options": [
+        "His mercies are great",
+        "He was angry with men",
+        "No one else would help",
+        "The Lord had forgotten him"
+      ],
+      "answer": 0,
+      "explain": "He trusted mercy more than people."
+    },
+    {
+      "id": "pp-15-60-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joab",
+          "right": "Objected to the count"
+        },
+        {
+          "left": "Gad",
+          "right": "Prophet who brought the choices"
+        },
+        {
+          "left": "Pestilence",
+          "right": "The plague that followed"
+        },
+        {
+          "left": "Sheep",
+          "right": "David asked, these, what have they done"
+        }
+      ],
+      "explain": "The king pleaded for the people he led."
+    },
+    {
+      "id": "pp-15-60-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David orders the people counted",
+        "His heart smites him",
+        "The plague strikes Israel",
+        "David asks that it fall on him"
+      ],
+      "explain": "A true leader will not hide behind others."
+    }
+  ],
+  "reflection": "When have you owned a mistake that affected others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

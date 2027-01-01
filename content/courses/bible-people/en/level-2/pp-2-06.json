@@ -1,0 +1,93 @@
+{
+  "id": "pp-2-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 2,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "God remembered Noah",
+  "passageLabel": "The Book of Genesis, the eighth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 8,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "God remembered Noah and sent a wind over the earth, and the waters slowly went down. Noah sent out a raven and then a dove, which at last came back with an olive leaf.",
+  "exercises": [
+    {
+      "id": "pp-2-06-e1",
+      "type": "true_false",
+      "statement": "The dove never came back to Noah after it was first sent out.",
+      "answer": false,
+      "explain": "The dove returned to Noah with a fresh olive leaf in her mouth. That small leaf showed Noah that the waters were falling from the earth."
+    },
+    {
+      "id": "pp-2-06-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God sends a wind over the earth",
+        "The ark rests on the mountains",
+        "Noah sends out a raven",
+        "The dove returns with an olive leaf"
+      ],
+      "explain": "The waters went down step by step, and Noah did not rush."
+    },
+    {
+      "id": "pp-2-06-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "A wind",
+          "right": "Helped the waters go down"
+        },
+        {
+          "left": "The raven",
+          "right": "Went to and fro"
+        },
+        {
+          "left": "The dove",
+          "right": "Brought back an olive leaf"
+        },
+        {
+          "left": "Ararat",
+          "right": "Where the ark rested"
+        }
+      ],
+      "explain": "Noah watched and waited patiently for signs of a dry land."
+    },
+    {
+      "id": "pp-2-06-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did the ark come to rest?",
+      "options": [
+        "On the mountains of Ararat",
+        "On the slopes of Sinai",
+        "On the top of Carmel",
+        "On the hill of Zion"
+      ],
+      "answer": 0,
+      "explain": "The ark settled there while the tops of the mountains were still appearing."
+    },
+    {
+      "id": "pp-2-06-e5",
+      "type": "fill_gap",
+      "text": "Noah sent forth a raven, and afterwards he sent forth a ___.",
+      "options": [
+        "sparrow",
+        "eagle",
+        "dove"
+      ],
+      "answer": 2,
+      "explain": "The dove found no resting place at first and came back to him."
+    }
+  ],
+  "reflection": "Where are you waiting for a small sign that things are changing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

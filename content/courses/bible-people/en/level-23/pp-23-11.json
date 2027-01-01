@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Open windows",
+  "passageLabel": "The Book of Daniel, the sixth chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 6,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Jealous officials found no fault in Daniel, so they made a law against praying to any but the king. Daniel knew the decree, yet knelt three times a day with his windows open toward Jerusalem.",
+  "exercises": [
+    {
+      "id": "pp-23-11-e1",
+      "type": "multiple_choice",
+      "prompt": "How often did Daniel kneel in prayer each day?",
+      "options": [
+        "Once",
+        "Three times",
+        "Never in public",
+        "Seven times"
+      ],
+      "answer": 1,
+      "explain": "This was his habit before the decree."
+    },
+    {
+      "id": "pp-23-11-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Darius",
+          "right": "Signed the writing"
+        },
+        {
+          "left": "Princes",
+          "right": "Looked for occasion against him"
+        },
+        {
+          "left": "Window",
+          "right": "Open toward Jerusalem"
+        },
+        {
+          "left": "Thanks",
+          "right": "He gave thanks before his God"
+        }
+      ],
+      "explain": "Habit made him strong in trial."
+    },
+    {
+      "id": "pp-23-11-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Daniel is preferred above others",
+        "His rivals plot against him",
+        "A decree forbids prayer",
+        "Daniel prays as before"
+      ],
+      "explain": "His faithfulness was older than the danger."
+    },
+    {
+      "id": "pp-23-11-e4",
+      "type": "true_false",
+      "statement": "Daniel kept praying after he knew about the law.",
+      "answer": true,
+      "explain": "He did not hide his faith."
+    },
+    {
+      "id": "pp-23-11-e5",
+      "type": "fill_gap",
+      "text": "Then this Daniel was preferred above the presidents and princes, because an excellent ___ was in him.",
+      "options": [
+        "spirit",
+        "voice",
+        "sword"
+      ],
+      "answer": 0,
+      "explain": "His life was his witness."
+    }
+  ],
+  "reflection": "What habit of prayer would stand up under pressure?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

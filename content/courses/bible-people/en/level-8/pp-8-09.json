@@ -6,59 +6,59 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "Old shoes and dry bread",
-  "passageLabel": "The people of Gibeon trick Joshua",
+  "title": "The scarlet cord",
+  "passageLabel": "The Book of Joshua, the second chapter",
   "passageRef": {
     "book": "JOS",
-    "chapter": 9,
-    "verses": "3-27"
+    "chapter": 2,
+    "verses": "15-24"
   },
   "estMinutes": 4,
-  "summary": "The people of Gibeon want to live, so they come to Joshua in worn-out clothes and say that they are from a far country. Joshua's men look at the dry bread but do not ask God. When the trick is discovered three days later, Joshua still keeps the promise he has given.",
+  "summary": "Rahab let the men down by a cord from her window on the wall. They told her to tie a scarlet thread in the window and gather her family, and they returned to Joshua full of confidence.",
   "exercises": [
     {
       "id": "pp-8-09-e1",
       "type": "fill_gap",
-      "text": "Joshua kept his ___, although he had been deceived.",
+      "text": "Bind this line of ___ thread in the window.",
       "options": [
-        "oath",
-        "bread",
-        "sword"
+        "scarlet",
+        "white",
+        "golden"
       ],
       "answer": 0,
-      "explain": "A promise given before God was holy to him."
+      "explain": "A small sign carried a great promise."
     },
     {
       "id": "pp-8-09-e2",
       "type": "multiple_choice",
-      "prompt": "What work did Joshua give the Gibeonites?",
+      "prompt": "What did the two men report to Joshua?",
       "options": [
-        "Building ships",
-        "Leading the army",
-        "Teaching the children",
-        "Cutting wood and carrying water"
+        "They should turn back to Egypt",
+        "The people of Jericho were not afraid",
+        "There was no way to cross the river",
+        "The Lord had delivered the land into their hands"
       ],
       "answer": 3,
-      "explain": "They lived, and they served the house of God."
+      "explain": "Their fear had turned into confidence."
     },
     {
       "id": "pp-8-09-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The men of Gibeon dress in old clothes",
-        "Joshua makes peace with them",
-        "The truth is discovered",
-        "Joshua protects them from the angry people"
+        "Rahab lowers them by a cord",
+        "They flee to the mountain",
+        "They return after three days",
+        "They report to Joshua"
       ],
-      "explain": "Wisdom asks God before deciding and stays faithful afterwards."
+      "explain": "Their report encouraged the people."
     },
     {
       "id": "pp-8-09-e4",
       "type": "true_false",
-      "statement": "The leaders did not ask the Lord before they made the treaty.",
-      "answer": true,
-      "explain": "They trusted their own eyes, and their eyes were deceived."
+      "statement": "Rahab threw the scarlet thread away as soon as the men had gone.",
+      "answer": false,
+      "explain": "Rahab tied the scarlet thread in her window. It was the sign by which her house would be spared."
     },
     {
       "id": "pp-8-09-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The old shoes",
-          "right": "Part of the trick"
+          "left": "Window",
+          "right": "Through which they were let down"
         },
         {
-          "left": "The dry bread",
-          "right": "Seems to prove a long journey"
+          "left": "Mountain",
+          "right": "Where they hid three days"
         },
         {
-          "left": "The three days",
-          "right": "Until the truth came out"
+          "left": "Scarlet thread",
+          "right": "The sign for her house"
         },
         {
-          "left": "The promise",
-          "right": "Protects their lives"
+          "left": "Family",
+          "right": "To be gathered into the house"
         }
       ],
-      "explain": "Joshua made a mistake but did not correct it with a second wrong."
+      "explain": "God's mercy made room for a whole household."
     }
   ],
-  "reflection": "Which decision should you first talk over with God?",
+  "reflection": "What sign of trust in God can you give to your family?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

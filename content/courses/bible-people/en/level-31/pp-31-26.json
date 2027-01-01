@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-26",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 26,
+  "version": 1,
+  "status": "draft",
+  "title": "Silver and gold",
+  "passageLabel": "The Acts of the Apostles, the third chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 3,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "At the gate called Beautiful a lame man asked alms of Peter and John. Peter said he had no silver or gold, but in the name of Jesus Christ told him to rise up and walk.",
+  "exercises": [
+    {
+      "id": "pp-31-26-e1",
+      "type": "fill_gap",
+      "text": "Silver and gold have I none; but such as I have give I ___.",
+      "options": [
+        "all",
+        "thee",
+        "them"
+      ],
+      "answer": 1,
+      "explain": "Peter offered the name of Jesus."
+    },
+    {
+      "id": "pp-31-26-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ninth hour",
+          "right": "Hour of prayer"
+        },
+        {
+          "left": "Beautiful",
+          "right": "The temple gate"
+        },
+        {
+          "left": "Right hand",
+          "right": "Peter lifted him"
+        },
+        {
+          "left": "Leaping",
+          "right": "How he entered the temple"
+        }
+      ],
+      "explain": "Healing turned to praise."
+    },
+    {
+      "id": "pp-31-26-e3",
+      "type": "true_false",
+      "statement": "Peter gave the lame man more than money.",
+      "answer": true,
+      "explain": "He gave what he had in Jesus' name."
+    },
+    {
+      "id": "pp-31-26-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did the lame man sit?",
+      "options": [
+        "At the city well",
+        "In Solomon's palace",
+        "At the gate called Beautiful",
+        "By the pool of Siloam"
+      ],
+      "answer": 2,
+      "explain": "He had been carried there daily."
+    },
+    {
+      "id": "pp-31-26-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter and John go up to pray",
+        "The man asks alms",
+        "Peter speaks in Jesus' name",
+        "The man walks and praises God"
+      ],
+      "explain": "Peter looked at the man and saw his need."
+    }
+  ],
+  "reflection": "What do you have to give besides money?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

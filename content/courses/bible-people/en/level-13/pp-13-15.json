@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Overcome by the Spirit",
+  "passageLabel": "The First Book of Samuel, the nineteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 19,
+    "verses": "18-24"
+  },
+  "estMinutes": 4,
+  "summary": "Saul sent messengers to seize David at Naioth, and they prophesied. He went himself, stripped off his royal clothes and prophesied before Samuel all that day.",
+  "exercises": [
+    {
+      "id": "pp-13-15-e1",
+      "type": "true_false",
+      "statement": "After sending messengers three times Saul gave up and stayed at home.",
+      "answer": false,
+      "explain": "Saul himself went to Ramah after sending messengers three times. His determination led him into the prophets' company."
+    },
+    {
+      "id": "pp-13-15-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Saul do before Samuel when the Spirit came on him?",
+      "options": [
+        "Fled into the desert",
+        "Drew his sword at once",
+        "Stripped off his clothes and prophesied",
+        "Crowned David king"
+      ],
+      "answer": 2,
+      "explain": "The proud king was laid low."
+    },
+    {
+      "id": "pp-13-15-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul sends messengers three times",
+        "They prophesy instead of arresting",
+        "Saul goes himself",
+        "He prophesies and lies before Samuel"
+      ],
+      "explain": "The hunter could not even keep his royal dignity."
+    },
+    {
+      "id": "pp-13-15-e4",
+      "type": "fill_gap",
+      "text": "Wherefore they say, Is Saul also among the ___?",
+      "options": [
+        "prophets",
+        "farmers",
+        "shepherds"
+      ],
+      "answer": 0,
+      "explain": "The old saying was repeated."
+    },
+    {
+      "id": "pp-13-15-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Naioth",
+          "right": "Where David and Samuel were"
+        },
+        {
+          "left": "Company of prophets",
+          "right": "Stood prophesying"
+        },
+        {
+          "left": "Saul",
+          "right": "Lay down all that day and night"
+        },
+        {
+          "left": "Sechu",
+          "right": "Place of the great well Saul asked at"
+        }
+      ],
+      "explain": "God can humble the strongest will."
+    }
+  ],
+  "reflection": "Where has God stopped you from doing harm?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

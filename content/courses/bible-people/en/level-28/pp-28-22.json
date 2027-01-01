@@ -1,0 +1,93 @@
+{
+  "id": "pp-28-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 28,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "My messenger",
+  "passageLabel": "The Book of Malachi, the third chapter",
+  "passageRef": {
+    "book": "MAL",
+    "chapter": 3,
+    "verses": "1-3"
+  },
+  "estMinutes": 4,
+  "summary": "The Lord promised to send his messenger to prepare the way before him. He would come suddenly to his temple, like a refiner's fire, to purify his people.",
+  "exercises": [
+    {
+      "id": "pp-28-22-e1",
+      "type": "fill_gap",
+      "text": "Behold, I will send my ___, and he shall prepare the way before me.",
+      "options": [
+        "soldier",
+        "messenger",
+        "servant girl"
+      ],
+      "answer": 1,
+      "explain": "John fulfilled this role."
+    },
+    {
+      "id": "pp-28-22-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God promises a messenger",
+        "The Lord comes to his temple",
+        "Who may abide the day",
+        "The offering is made in righteousness"
+      ],
+      "explain": "The Old Testament closes with a promise of preparation."
+    },
+    {
+      "id": "pp-28-22-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Messenger",
+          "right": "Prepares the way"
+        },
+        {
+          "left": "Temple",
+          "right": "Where the Lord comes"
+        },
+        {
+          "left": "Refiner",
+          "right": "Purifies silver"
+        },
+        {
+          "left": "Sons of Levi",
+          "right": "Purged as gold and silver"
+        }
+      ],
+      "explain": "God's coming purifies as well as blesses."
+    },
+    {
+      "id": "pp-28-22-e4",
+      "type": "true_false",
+      "statement": "Malachi promised a messenger to prepare the way.",
+      "answer": true,
+      "explain": "The New Testament links this to John."
+    },
+    {
+      "id": "pp-28-22-e5",
+      "type": "multiple_choice",
+      "prompt": "To what is the coming of the Lord compared?",
+      "options": [
+        "A cold wind",
+        "A short song",
+        "A gentle rain",
+        "A refiner's fire"
+      ],
+      "answer": 3,
+      "explain": "Refining removes what is impure."
+    }
+  ],
+  "reflection": "What might God want to refine in you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-26",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 26,
+  "version": 1,
+  "status": "draft",
+  "title": "Joshua's farewell words",
+  "passageLabel": "The Book of Joshua, the twenty-third chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 23,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "When Joshua was very old, he reminded the leaders that the Lord had fought for them. He urged them to take care to love the Lord, to cleave to him and to remember that not one good word had failed.",
+  "exercises": [
+    {
+      "id": "pp-8-26-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Joshua say about all the good things God had spoken?",
+      "options": [
+        "Only a few came true",
+        "Not one thing hath failed",
+        "Many of them were forgotten",
+        "They were only for Moses"
+      ],
+      "answer": 1,
+      "explain": "He pointed to God's faithfulness as proof."
+    },
+    {
+      "id": "pp-8-26-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joshua calls the leaders",
+        "He reminds them of what God has done",
+        "He tells them to cleave to the Lord",
+        "He warns them against other gods"
+      ],
+      "explain": "He spoke of faithfulness to the end."
+    },
+    {
+      "id": "pp-8-26-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joshua",
+          "right": "Old and well stricken in years"
+        },
+        {
+          "left": "Leaders",
+          "right": "Called to hear his words"
+        },
+        {
+          "left": "Cleave",
+          "right": "To hold fast to the Lord"
+        },
+        {
+          "left": "Good things",
+          "right": "Not one had failed"
+        }
+      ],
+      "explain": "A good leader ends by pointing people to God, not to himself."
+    },
+    {
+      "id": "pp-8-26-e4",
+      "type": "fill_gap",
+      "text": "Take good heed therefore unto yourselves, that ye ___ the Lord your God.",
+      "options": [
+        "tempt",
+        "forget",
+        "love"
+      ],
+      "answer": 2,
+      "explain": "Love keeps the heart from turning away."
+    },
+    {
+      "id": "pp-8-26-e5",
+      "type": "true_false",
+      "statement": "Joshua told the leaders to cleave unto the Lord their God.",
+      "answer": true,
+      "explain": "He wanted them to stay close to God after he was gone."
+    }
+  ],
+  "reflection": "What would you want your last advice to those you love to be?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

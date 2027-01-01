@@ -6,40 +6,40 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Let there be no quarrel",
-  "passageLabel": "Abram and Lot part in Genesis",
+  "title": "Go to a land I will show you",
+  "passageLabel": "The Book of Genesis, the twelfth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 13,
-    "verses": "1-18"
+    "chapter": 12,
+    "verses": "1-9"
   },
   "estMinutes": 4,
-  "summary": "Abram and Lot have so many animals that the land cannot feed them all, and their shepherds begin to argue. Abram, the older one, gives up his right and lets Lot take whichever side he likes. After Lot has gone, God tells Abram to look in every direction, because all this will be given to his family.",
+  "summary": "The Lord told Abram to leave his country and his father's house, and promised to make him a great nation and a blessing. Abram went, taking Sarai and Lot, and built altars in the land of Canaan.",
   "exercises": [
     {
       "id": "pp-3-02-e1",
       "type": "fill_gap",
-      "text": "I will make your children as many as the ___ of the earth.",
+      "text": "Get thee out of thy country, unto a land that I will ___ thee.",
       "options": [
-        "dust",
-        "trees",
-        "kings"
+        "shew",
+        "deny",
+        "sell"
       ],
       "answer": 0,
-      "explain": "Abram had given away the best land, and God promised him all of it."
+      "explain": "Abram set out before he knew everything about where he was going."
     },
     {
       "id": "pp-3-02-e2",
       "type": "multiple_choice",
-      "prompt": "What reason did Abram give for keeping the peace?",
+      "prompt": "What did Abram do when God promised the land to his offspring?",
       "options": [
-        "We are tired",
-        "We are family",
-        "We are strangers to each other",
-        "We are few"
+        "He planted a field of wheat",
+        "He built an altar to the Lord",
+        "He raised a wall around a town",
+        "He dug a well beside his tent"
       ],
       "answer": 1,
-      "explain": "For Abram a relative was worth more than good pasture."
+      "explain": "At Shechem and again near Bethel he answered with worship."
     },
     {
       "id": "pp-3-02-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Lot",
-          "right": "Chooses with his eyes"
+          "left": "Leaving",
+          "right": "Country, kindred and father's house"
         },
         {
-          "left": "Abram",
-          "right": "Chooses peace"
+          "left": "The promise",
+          "right": "A great nation and a great name"
         },
         {
-          "left": "The shepherds",
-          "right": "Quarrel over grass and water"
+          "left": "Shechem",
+          "right": "Where God promised the land"
         },
         {
-          "left": "Hebron",
-          "right": "Where Abram settles afterwards"
+          "left": "Bethel",
+          "right": "Near where Abram pitched his tent"
         }
       ],
-      "explain": "Giving way did not make Abram poorer."
+      "explain": "God's call asked much and promised more."
     },
     {
       "id": "pp-3-02-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The shepherds argue",
-        "Abram offers Lot the choice",
-        "Lot moves toward Sodom",
-        "God shows Abram the whole land"
+        "The Lord tells Abram to leave his country",
+        "Abram departs with Sarai and Lot",
+        "God promises the land to his offspring",
+        "Abram builds an altar near Bethel"
       ],
-      "explain": "Abram could let go because he trusted God to provide."
+      "explain": "Obedience came first, and then the land was shown."
     },
     {
       "id": "pp-3-02-e5",
       "type": "true_false",
-      "statement": "Lot settled far away from the city of Sodom.",
-      "answer": false,
-      "explain": "He moved his tents close to Sodom, although its people were known for great evil."
+      "statement": "God promised that all families of the earth would be blessed through Abram.",
+      "answer": true,
+      "explain": "The promise reached far beyond one man and one nation."
     }
   ],
-  "reflection": "In which quarrel could you give up something for the sake of peace?",
+  "reflection": "What might God be asking you to leave so that you can follow him?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

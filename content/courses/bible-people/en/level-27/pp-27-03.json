@@ -6,22 +6,22 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Left by everyone, held by one",
-  "passageLabel": "Job's hope in the book of Job",
+  "title": "All lost",
+  "passageLabel": "The Book of Job, the first chapter",
   "passageRef": {
     "book": "JOB",
-    "chapter": 19,
-    "verses": "13-27"
+    "chapter": 1,
+    "verses": "13-22"
   },
   "estMinutes": 4,
-  "summary": "Job's friends say that he must have done something wrong, and their words hurt like blows. His relatives stay away, his servants no longer answer him, and even children look down on him. In this loneliness Job says one of the brightest sentences of the Old Testament.",
+  "summary": "In one day messengers told Job that his animals and servants were gone and that his children had died. Job mourned deeply, yet he worshipped and did not charge God foolishly.",
   "exercises": [
     {
       "id": "pp-27-03-e1",
       "type": "true_false",
-      "statement": "Job's relatives and guests stood by him in his suffering.",
+      "statement": "Job cursed God as soon as the bad news came.",
       "answer": false,
-      "explain": "They kept away from him and treated him as a stranger."
+      "explain": "Job did not charge God foolishly in his grief. He grieved and still worshipped."
     },
     {
       "id": "pp-27-03-e2",
@@ -29,66 +29,65 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The brothers",
-          "right": "Stay far away"
+          "left": "Messengers",
+          "right": "Brought bad news one after another"
         },
         {
-          "left": "The servants",
-          "right": "Do not answer when he calls"
+          "left": "Mantle",
+          "right": "Job rent it"
         },
         {
-          "left": "The friends",
-          "right": "Hurt him with words"
+          "left": "Head",
+          "right": "He shaved it"
         },
         {
-          "left": "The Redeemer",
-          "right": "Will stand up for him at the end"
+          "left": "Worship",
+          "right": "He fell to the ground"
         }
       ],
-      "explain": "When people leave, God can become more real than ever."
+      "explain": "Grief and worship can live together."
     },
     {
       "id": "pp-27-03-e3",
       "type": "fill_gap",
-      "text": "My heart faints with ___ within me, says Job.",
+      "text": "The Lord gave, and the Lord hath taken away; ___ be the name of the Lord.",
       "options": [
-        "anger",
-        "laughter",
-        "longing"
+        "great",
+        "holy",
+        "blessed"
       ],
       "answer": 2,
-      "explain": "He longed to see God with his own eyes."
+      "explain": "These words came through tears."
     },
     {
       "id": "pp-27-03-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Job describes his loneliness",
-        "He asks for pity",
-        "He speaks of his Redeemer",
-        "He looks forward to seeing God"
+        "A messenger reports the loss of oxen",
+        "More messengers bring worse news",
+        "Job tears his robe",
+        "He falls down and worships"
       ],
-      "explain": "Christians hear in Job's words a longing that Jesus fulfils."
+      "explain": "He brought his sorrow to God."
     },
     {
       "id": "pp-27-03-e5",
       "type": "multiple_choice",
-      "prompt": "What did Job ask of his friends?",
+      "prompt": "What did Job say when he lost everything?",
       "options": [
-        "Bring my children back",
-        "Have pity on me",
-        "Give me money",
-        "Speak louder"
+        "Why did I ever pray",
+        "The Lord gave, and the Lord hath taken away",
+        "God has forgotten me forever",
+        "I will serve another"
       ],
       "answer": 1,
-      "explain": "He needed compassion and not explanations."
+      "explain": "He blessed the name of the Lord."
     }
   ],
-  "reflection": "Which sentence of hope would you write down for hard days?",
+  "reflection": "Can you worship while you are still grieving?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: The Hebrew text of this passage is difficult, and translations differ. The lesson says only what most of them share."
+    "reviewedBy": []
   }
 }

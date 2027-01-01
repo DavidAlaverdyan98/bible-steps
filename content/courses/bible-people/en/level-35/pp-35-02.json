@@ -6,35 +6,35 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "She saw where he was laid",
-  "passageLabel": "Mary Magdalene at the cross in the Gospel of Mark",
+  "title": "She stayed",
+  "passageLabel": "The Gospel of Mark, the fifteenth chapter",
   "passageRef": {
     "book": "MRK",
     "chapter": 15,
-    "verses": "40-47"
+    "verses": "40-41"
   },
   "estMinutes": 4,
-  "summary": "When Jesus dies, Mary Magdalene and other women are watching from a distance. They have followed him from Galilee and cannot leave now. In the evening she sees exactly where Joseph of Arimathea lays the body and how the stone is rolled in front.",
+  "summary": "Women watched the crucifixion from afar, among them Mary Magdalene. They had followed Jesus and ministered to him in Galilee, and had come with him to Jerusalem.",
   "exercises": [
     {
       "id": "pp-35-02-e1",
       "type": "multiple_choice",
       "prompt": "What had these women done in Galilee?",
       "options": [
-        "They had followed Jesus and served him",
-        "They had written his words down",
-        "They had never met him",
-        "They had sold him fish"
+        "Followed him and ministered unto him",
+        "Built a house",
+        "Kept the gate",
+        "Sold nets"
       ],
       "answer": 0,
-      "explain": "They stayed faithful when the men had fled."
+      "explain": "Their loyalty held to the end."
     },
     {
       "id": "pp-35-02-e2",
       "type": "true_false",
-      "statement": "Pilate was surprised that Jesus was already dead.",
-      "answer": true,
-      "explain": "He asked the Roman officer before he gave the body to Joseph."
+      "statement": "Mary Magdalene stayed far from Jerusalem when Jesus was crucified.",
+      "answer": false,
+      "explain": "Mary Magdalene was among the women at the cross. She did not turn away."
     },
     {
       "id": "pp-35-02-e3",
@@ -42,50 +42,50 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Mary Magdalene",
-          "right": "Watches where Jesus is laid"
+          "left": "Galilee",
+          "right": "Where they had served"
         },
         {
-          "left": "The other Mary",
-          "right": "Is there with her"
+          "left": "Jerusalem",
+          "right": "Where they came up with him"
         },
         {
-          "left": "Joseph of Arimathea",
-          "right": "Asks boldly for the body"
+          "left": "Salome",
+          "right": "Among the women"
         },
         {
-          "left": "The officer",
-          "right": "Confirms that Jesus has died"
+          "left": "Afar off",
+          "right": "Where they watched"
         }
       ],
-      "explain": "Because the women had seen it all, they were the best witnesses of Easter morning."
+      "explain": "Faithfulness can be quiet presence."
     },
     {
       "id": "pp-35-02-e4",
       "type": "fill_gap",
-      "text": "Joseph rolled a ___ against the door of the tomb.",
+      "text": "There were also women looking on afar ___.",
       "options": [
-        "barrel",
-        "stone",
-        "log"
+        "away from truth",
+        "off",
+        "behind a wall"
       ],
       "answer": 1,
-      "explain": "For Mary it seemed to be the end of everything."
+      "explain": "They stayed where others fled."
     },
     {
       "id": "pp-35-02-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The women watch from far away",
-        "Joseph goes to Pilate",
-        "Jesus is wrapped in linen",
-        "Mary sees the place of the tomb"
+        "They follow him in Galilee",
+        "They minister to him",
+        "They come up to Jerusalem",
+        "They watch at the cross"
       ],
-      "explain": "She could do nothing more than watch, and precisely this became important."
+      "explain": "Love stayed when it could not help."
     }
   ],
-  "reflection": "When was simply being there the only thing that you could do?",
+  "reflection": "Whom can you simply stay with in their suffering?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

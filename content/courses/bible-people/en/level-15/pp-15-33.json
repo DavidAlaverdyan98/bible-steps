@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-33",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 33,
+  "version": 1,
+  "status": "draft",
+  "title": "Shepherd of all Israel",
+  "passageLabel": "The Second Book of Samuel, the fifth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 5,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "All the tribes came to Hebron and anointed David king over Israel. He took the stronghold of Zion, and he grew great because the Lord of hosts was with him.",
+  "exercises": [
+    {
+      "id": "pp-15-33-e1",
+      "type": "fill_gap",
+      "text": "And David went on, and grew great, and the Lord God of ___ was with him.",
+      "options": [
+        "kings",
+        "hosts",
+        "cities"
+      ],
+      "answer": 1,
+      "explain": "His greatness rested on God's presence."
+    },
+    {
+      "id": "pp-15-33-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Tribes",
+          "right": "Said, we are thy bone and thy flesh"
+        },
+        {
+          "left": "Hebron",
+          "right": "David reigned there seven years and six months"
+        },
+        {
+          "left": "Zion",
+          "right": "The stronghold David took"
+        },
+        {
+          "left": "Jerusalem",
+          "right": "Where he reigned thirty and three years"
+        }
+      ],
+      "explain": "The shepherd boy now led the whole nation."
+    },
+    {
+      "id": "pp-15-33-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The tribes come to David",
+        "They anoint him king over Israel",
+        "He takes the stronghold of Zion",
+        "He grows greater as God is with him"
+      ],
+      "explain": "Promise and patience met."
+    },
+    {
+      "id": "pp-15-33-e4",
+      "type": "true_false",
+      "statement": "David was thirty years old when he began to reign.",
+      "answer": true,
+      "explain": "His long waiting had come to an end."
+    },
+    {
+      "id": "pp-15-33-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the tribes remind David that the Lord had said?",
+      "options": [
+        "Thou shalt feed my people Israel",
+        "Thou shalt return to the sheep",
+        "Thou shalt go down to Egypt",
+        "Thou shalt build a ship"
+      ],
+      "answer": 0,
+      "explain": "A king was meant to care like a shepherd."
+    }
+  ],
+  "reflection": "How could you lead like a shepherd rather than a boss?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

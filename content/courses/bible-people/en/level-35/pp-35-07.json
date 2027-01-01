@@ -1,0 +1,93 @@
+{
+  "id": "pp-35-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 35,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Weeping outside",
+  "passageLabel": "The Gospel of John, the twentieth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "10-15"
+  },
+  "estMinutes": 4,
+  "summary": "The disciples went home, but Mary stood weeping outside the tomb. Two angels asked why she wept, and she turned and saw Jesus, thinking he was the gardener.",
+  "exercises": [
+    {
+      "id": "pp-35-07-e1",
+      "type": "true_false",
+      "statement": "Mary knew at once that the man standing there was Jesus.",
+      "answer": false,
+      "explain": "Mary did not recognise Jesus at first. Grief kept her from seeing."
+    },
+    {
+      "id": "pp-35-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The disciples go home",
+        "Mary stays weeping",
+        "Angels speak to her",
+        "Jesus asks whom she seeks"
+      ],
+      "explain": "Seeking in sorrow was not in vain."
+    },
+    {
+      "id": "pp-35-07-e3",
+      "type": "multiple_choice",
+      "prompt": "Whom did Mary suppose Jesus to be?",
+      "options": [
+        "Peter",
+        "The gardener",
+        "A priest",
+        "A Roman guard"
+      ],
+      "answer": 1,
+      "explain": "She still searched for a body."
+    },
+    {
+      "id": "pp-35-07-e4",
+      "type": "fill_gap",
+      "text": "Woman, why weepest thou? whom ___ thou?",
+      "options": [
+        "fearest",
+        "blamest",
+        "seekest"
+      ],
+      "answer": 2,
+      "explain": "He asked about her heart."
+    },
+    {
+      "id": "pp-35-07-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Stooped",
+          "right": "She looked into the tomb"
+        },
+        {
+          "left": "Two angels",
+          "right": "At head and feet"
+        },
+        {
+          "left": "Turned back",
+          "right": "She saw Jesus"
+        },
+        {
+          "left": "Gardener",
+          "right": "Her mistaken guess"
+        }
+      ],
+      "explain": "The Lord was nearer than she knew."
+    }
+  ],
+  "reflection": "Where might Jesus be near you without your noticing?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

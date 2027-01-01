@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Taken up to heaven",
+  "passageLabel": "The Second Book of the Kings, the second chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 2,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "Elisha would not leave Elijah as they went to Bethel, Jericho and the Jordan. A chariot and horses of fire appeared, and Elijah went up by a whirlwind into heaven.",
+  "exercises": [
+    {
+      "id": "pp-17-14-e1",
+      "type": "fill_gap",
+      "text": "Elijah went up by a ___ into heaven.",
+      "options": [
+        "ship",
+        "ladder",
+        "whirlwind"
+      ],
+      "answer": 2,
+      "explain": "God took him without the usual death."
+    },
+    {
+      "id": "pp-17-14-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bethel",
+          "right": "First place on the way"
+        },
+        {
+          "left": "Jericho",
+          "right": "Where the sons of the prophets spoke"
+        },
+        {
+          "left": "Jordan",
+          "right": "Water that divided"
+        },
+        {
+          "left": "My father",
+          "right": "What Elisha cried"
+        }
+      ],
+      "explain": "Loyalty stayed to the end."
+    },
+    {
+      "id": "pp-17-14-e3",
+      "type": "true_false",
+      "statement": "Elisha asked for a double portion of Elijah's spirit.",
+      "answer": true,
+      "explain": "He wanted to carry on the work faithfully."
+    },
+    {
+      "id": "pp-17-14-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Elijah use to divide the water of the Jordan?",
+      "options": [
+        "His hand alone",
+        "A stone",
+        "His mantle",
+        "A staff"
+      ],
+      "answer": 2,
+      "explain": "The same cloak later went to Elisha."
+    },
+    {
+      "id": "pp-17-14-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They go from Gilgal to Bethel",
+        "They come to Jericho",
+        "They cross the Jordan",
+        "Elijah goes up in the whirlwind"
+      ],
+      "explain": "Elisha would not leave his teacher."
+    }
+  ],
+  "reflection": "Who taught you, and how are you carrying on what you learned?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

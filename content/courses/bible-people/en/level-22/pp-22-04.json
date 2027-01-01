@@ -6,22 +6,22 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "A rattling in the valley",
-  "passageLabel": "The valley of dry bones in the book of Ezekiel",
+  "title": "A watchman",
+  "passageLabel": "The Book of Ezekiel, the third chapter",
   "passageRef": {
     "book": "EZK",
-    "chapter": 37,
-    "verses": "1-14"
+    "chapter": 3,
+    "verses": "16-21"
   },
   "estMinutes": 4,
-  "summary": "God's Spirit brings Ezekiel to a valley full of bones, and they are very dry. God tells him to speak to them as if they could hear. There is a rattling sound, the bones come together, and at last a great army stands on its feet.",
+  "summary": "God made Ezekiel a watchman for Israel, to hear his word and warn the people. If he kept silent, he would answer for it, but if he warned and they would not turn, he was clear.",
   "exercises": [
     {
       "id": "pp-22-04-e1",
       "type": "true_false",
-      "statement": "The people of Israel had said that their hope was lost.",
-      "answer": true,
-      "explain": "The vision was God's answer to exactly these words."
+      "statement": "A watchman was to keep God's warning to himself.",
+      "answer": false,
+      "explain": "A watchman was to pass on God's warning. Silence was not an option."
     },
     {
       "id": "pp-22-04-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The very dry bones",
-          "right": "Hope lost long ago"
+          "left": "Hear",
+          "right": "The word at God's mouth"
         },
         {
-          "left": "The rattling",
-          "right": "God's word begins to work"
+          "left": "Warn",
+          "right": "Give them warning from God"
         },
         {
-          "left": "The four winds",
-          "right": "Bring breath"
+          "left": "Silent",
+          "right": "Blood required at his hand"
         },
         {
-          "left": "The great army",
-          "right": "A people alive again"
+          "left": "Warned",
+          "right": "Thou hast delivered thy soul"
         }
       ],
-      "explain": "Ezekiel spoke, but life came from God alone."
+      "explain": "Love speaks up before danger comes."
     },
     {
       "id": "pp-22-04-e3",
       "type": "multiple_choice",
-      "prompt": "Who are the bones in the vision?",
+      "prompt": "What was Ezekiel made to be for Israel?",
       "options": [
-        "The old kings of Babylon",
-        "A foreign army",
-        "The whole house of Israel",
-        "The first people on earth"
+        "A builder",
+        "A king",
+        "A watchman",
+        "A judge"
       ],
       "answer": 2,
-      "explain": "A whole nation felt as if it were dead."
+      "explain": "A watchman sees danger and speaks."
     },
     {
       "id": "pp-22-04-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Ezekiel walks around the valley",
-        "The bones move together",
-        "Skin covers the bodies",
-        "Breath comes into them"
+        "God appoints him",
+        "He hears the word",
+        "He warns the wicked",
+        "He is free of guilt if they refuse"
       ],
-      "explain": "Ezekiel obeyed step by step, although it looked senseless."
+      "explain": "The duty is to speak, not to force."
     },
     {
       "id": "pp-22-04-e5",
       "type": "fill_gap",
-      "text": "I will open your ___ and bring you up out of them, says God.",
+      "text": "Son of man, I have made thee a ___ unto the house of Israel.",
       "options": [
-        "gates",
-        "graves",
-        "eyes"
+        "soldier",
+        "watchman",
+        "shepherd"
       ],
       "answer": 1,
-      "explain": "Where people see an end, God sees a beginning."
+      "explain": "The task was to warn."
     }
   ],
-  "reflection": "What in your life looks like dry bones, and would you let God speak to it?",
+  "reflection": "Is there someone you care about who needs an honest warning?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

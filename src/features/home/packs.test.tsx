@@ -29,7 +29,7 @@ const level2: ManifestEntry = {
   path: 'packs/test-course/en/level-2-aaaaaaaaaaaaaaaa.json',
   lessons: 1,
   bytes: 100,
-  title: { hy: 'Երկրորդ մակարդակ', en: 'A made-up second level' },
+  title: { hy: 'Երկրորդ մակարդակ', en: 'A made-up second level', ru: 'Придуманный второй уровень' },
 };
 const lesson = LessonSchema.parse(
   fakeLesson({ id: 'tst-2-01', course: 'test-course', level: 2, title: 'A made-up lesson two' }),

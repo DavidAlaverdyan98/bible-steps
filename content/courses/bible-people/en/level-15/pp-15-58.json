@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-58",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 58,
+  "version": 1,
+  "status": "draft",
+  "title": "Last words",
+  "passageLabel": "The Second Book of Samuel, the twenty-third chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 23,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "David's last words describe a ruler who is just and rules in the fear of God, like the light of a clear morning. He rejoiced that God had made an everlasting covenant with him.",
+  "exercises": [
+    {
+      "id": "pp-15-58-e1",
+      "type": "multiple_choice",
+      "prompt": "What does David say a just ruler is like?",
+      "options": [
+        "A heavy stone",
+        "A dry field",
+        "A storm at night",
+        "The light of the morning"
+      ],
+      "answer": 3,
+      "explain": "Good rule brings life like sunshine."
+    },
+    {
+      "id": "pp-15-58-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David says the Spirit spoke by him",
+        "He describes a just ruler",
+        "He speaks of God's everlasting covenant",
+        "He warns of the worthless"
+      ],
+      "explain": "Even at the end he looked to God."
+    },
+    {
+      "id": "pp-15-58-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Son of Jesse",
+          "right": "How David names himself"
+        },
+        {
+          "left": "Sweet psalmist",
+          "right": "A title he uses"
+        },
+        {
+          "left": "Covenant",
+          "right": "Everlasting, ordered and sure"
+        },
+        {
+          "left": "Thorns",
+          "right": "The worthless who are thrust away"
+        }
+      ],
+      "explain": "His final words praise God's faithfulness."
+    },
+    {
+      "id": "pp-15-58-e4",
+      "type": "true_false",
+      "statement": "David said that a ruler may do whatever pleases him.",
+      "answer": false,
+      "explain": "David said that the ruler over men must be just. He looked back and set the standard for leaders."
+    },
+    {
+      "id": "pp-15-58-e5",
+      "type": "fill_gap",
+      "text": "He that ruleth over men must be just, ruling in the ___ of God.",
+      "options": [
+        "strength",
+        "name",
+        "fear"
+      ],
+      "answer": 2,
+      "explain": "Reverence is the root of justice."
+    }
+  ],
+  "reflection": "What kind of last words would you want to leave?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-69",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 69,
+  "version": 1,
+  "status": "draft",
+  "title": "My light",
+  "passageLabel": "Psalms, the twenty-seventh psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 27,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "David sang that the Lord is his light and salvation, and asked for one thing, to dwell in God's house. He urged himself to wait on the Lord and be of good courage.",
+  "exercises": [
+    {
+      "id": "pp-15-69-e1",
+      "type": "multiple_choice",
+      "prompt": "Whom shall David fear, since the Lord is his light?",
+      "options": [
+        "The night",
+        "His own sons",
+        "The Philistines",
+        "No one"
+      ],
+      "answer": 3,
+      "explain": "Confidence drives out fear."
+    },
+    {
+      "id": "pp-15-69-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Lord is my light",
+        "One thing have I desired",
+        "Hide not thy face from me",
+        "Wait on the Lord"
+      ],
+      "explain": "The psalm moves from courage to waiting."
+    },
+    {
+      "id": "pp-15-69-e3",
+      "type": "fill_gap",
+      "text": "Wait on the Lord: be of good ___, and he shall strengthen thine heart.",
+      "options": [
+        "courage",
+        "wealth",
+        "silence"
+      ],
+      "answer": 0,
+      "explain": "Waiting is not giving up."
+    },
+    {
+      "id": "pp-15-69-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Light",
+          "right": "A name for the Lord"
+        },
+        {
+          "left": "One thing",
+          "right": "To behold the beauty of the Lord"
+        },
+        {
+          "left": "Forsake",
+          "right": "Father and mother may, but God takes him up"
+        },
+        {
+          "left": "Wait",
+          "right": "David's final counsel"
+        }
+      ],
+      "explain": "Hope looks to God even when others leave."
+    },
+    {
+      "id": "pp-15-69-e5",
+      "type": "true_false",
+      "statement": "David asks for a great army more than anything else.",
+      "answer": false,
+      "explain": "David asks to dwell in the house of the Lord all the days of his life. His deepest wish was to be with God."
+    }
+  ],
+  "reflection": "Where are you waiting, and how can you keep your courage?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

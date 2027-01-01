@@ -1,0 +1,93 @@
+{
+  "id": "pp-18-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 18,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "The floating axe",
+  "passageLabel": "The Second Book of the Kings, the sixth chapter",
+  "passageRef": {
+    "book": "2KI",
+    "chapter": 6,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "The sons of the prophets went to the Jordan to cut beams for a new home. A borrowed axe head fell in the water, and Elisha made the iron swim.",
+  "exercises": [
+    {
+      "id": "pp-18-13-e1",
+      "type": "fill_gap",
+      "text": "And the iron did ___.",
+      "options": [
+        "sink",
+        "swim",
+        "melt"
+      ],
+      "answer": 1,
+      "explain": "God cared about a worker's loss."
+    },
+    {
+      "id": "pp-18-13-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Too strait",
+          "right": "The dwelling was small"
+        },
+        {
+          "left": "Beam",
+          "right": "Each man was to take one"
+        },
+        {
+          "left": "Alas, master",
+          "right": "The worker's cry"
+        },
+        {
+          "left": "Borrowed",
+          "right": "Why the axe mattered"
+        }
+      ],
+      "explain": "God is concerned with small troubles too."
+    },
+    {
+      "id": "pp-18-13-e3",
+      "type": "true_false",
+      "statement": "The axe head that fell into the water was the man's own new one.",
+      "answer": false,
+      "explain": "The axe head that fell into the water was borrowed. The loss troubled the man."
+    },
+    {
+      "id": "pp-18-13-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Elisha cast into the water?",
+      "options": [
+        "A stone",
+        "Salt",
+        "Meal",
+        "A stick"
+      ],
+      "answer": 3,
+      "explain": "He cut it down and threw it in."
+    },
+    {
+      "id": "pp-18-13-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The sons of the prophets ask to go to Jordan",
+        "Elisha goes with them",
+        "The axe head falls into the water",
+        "Elisha makes the iron float"
+      ],
+      "explain": "The man reached out and took it."
+    }
+  ],
+  "reflection": "What small worry can you bring to God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

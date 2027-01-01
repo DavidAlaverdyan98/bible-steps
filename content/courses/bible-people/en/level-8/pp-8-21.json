@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "The land has rest",
+  "passageLabel": "The Book of Joshua, the eleventh chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 11,
+    "verses": "15-23"
+  },
+  "estMinutes": 4,
+  "summary": "Joshua took the land as the Lord had told Moses, and he left nothing undone of all that was commanded. Then the land rested from war.",
+  "exercises": [
+    {
+      "id": "pp-8-21-e1",
+      "type": "true_false",
+      "statement": "Joshua left nothing undone of all that the Lord commanded Moses.",
+      "answer": true,
+      "explain": "He was faithful to the end of his task."
+    },
+    {
+      "id": "pp-8-21-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joshua",
+          "right": "Followed the commands given to Moses"
+        },
+        {
+          "left": "Moses",
+          "right": "Had received the Lord's commands"
+        },
+        {
+          "left": "The land",
+          "right": "Given as an inheritance to Israel"
+        },
+        {
+          "left": "Rest",
+          "right": "Came at the end of the war"
+        }
+      ],
+      "explain": "The Book of Hebrews speaks of a deeper rest."
+    },
+    {
+      "id": "pp-8-21-e3",
+      "type": "fill_gap",
+      "text": "So Joshua took the whole land, and the land ___ from war.",
+      "options": [
+        "shook",
+        "rested",
+        "fled"
+      ],
+      "answer": 1,
+      "explain": "Rest followed faithful service."
+    },
+    {
+      "id": "pp-8-21-e4",
+      "type": "multiple_choice",
+      "prompt": "What happened to the land after the long campaign?",
+      "options": [
+        "It became a desert",
+        "It was given to Egypt",
+        "It rested from war",
+        "It was covered by water"
+      ],
+      "answer": 2,
+      "explain": "God gave peace after the struggle."
+    },
+    {
+      "id": "pp-8-21-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Lord commands Moses",
+        "Moses commands Joshua",
+        "Joshua carries it all out",
+        "The land rests from war"
+      ],
+      "explain": "A chain of faithfulness reached from one leader to the next."
+    }
+  ],
+  "reflection": "What does it look like for you to finish what God has given you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

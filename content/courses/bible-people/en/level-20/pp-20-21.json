@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "I will hold your hand",
+  "passageLabel": "The Book of Isaiah, the forty-first chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 41,
+    "verses": "8-13"
+  },
+  "estMinutes": 4,
+  "summary": "God calls Israel his servant and the seed of Abraham his friend. He tells them not to fear, for he is with them, and will strengthen, help and uphold them.",
+  "exercises": [
+    {
+      "id": "pp-20-21-e1",
+      "type": "true_false",
+      "statement": "God calls Abraham a stranger to him.",
+      "answer": false,
+      "explain": "God calls Abraham his friend. The relationship is warm and personal."
+    },
+    {
+      "id": "pp-20-21-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jacob",
+          "right": "Whom God has chosen"
+        },
+        {
+          "left": "Abraham",
+          "right": "The friend of God"
+        },
+        {
+          "left": "Strengthen",
+          "right": "I will help thee"
+        },
+        {
+          "left": "Right hand",
+          "right": "God's hand of righteousness"
+        }
+      ],
+      "explain": "God does not cast off his servant."
+    },
+    {
+      "id": "pp-20-21-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "You are my servant",
+        "Fear thou not",
+        "I will strengthen and help you",
+        "I will hold your right hand"
+      ],
+      "explain": "The promise moves from choosing to holding."
+    },
+    {
+      "id": "pp-20-21-e4",
+      "type": "fill_gap",
+      "text": "Fear thou not; for I am with thee: be not dismayed; for I am thy ___.",
+      "options": [
+        "master only",
+        "God",
+        "guest"
+      ],
+      "answer": 1,
+      "explain": "His presence is the cure for fear."
+    },
+    {
+      "id": "pp-20-21-e5",
+      "type": "multiple_choice",
+      "prompt": "What does God say he will do with the right hand of his people?",
+      "options": [
+        "Hold it",
+        "Bind it",
+        "Lift it against them",
+        "Forget it"
+      ],
+      "answer": 0,
+      "explain": "He takes them by the hand."
+    }
+  ],
+  "reflection": "What fear can you put into God's hand?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

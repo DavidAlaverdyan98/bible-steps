@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-10",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 10,
+  "version": 1,
+  "status": "draft",
+  "title": "In the garden",
+  "passageLabel": "The Gospel of Mark, the fourteenth chapter",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 14,
+    "verses": "32-42"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus took Peter, James and John into Gethsemane, and prayed, Abba, Father, take away this cup, yet not what I will. He found them sleeping and told them to watch and pray.",
+  "exercises": [
+    {
+      "id": "pp-32-10-e1",
+      "type": "fill_gap",
+      "text": "Take away this cup from me: nevertheless not what I will, but what ___ wilt.",
+      "options": [
+        "they",
+        "we",
+        "thou"
+      ],
+      "answer": 2,
+      "explain": "He submitted to his Father."
+    },
+    {
+      "id": "pp-32-10-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They come to Gethsemane",
+        "Jesus takes three further",
+        "He prays to the Father",
+        "He finds them asleep"
+      ],
+      "explain": "Jesus prayed while his friends rested."
+    },
+    {
+      "id": "pp-32-10-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gethsemane",
+          "right": "The place of prayer"
+        },
+        {
+          "left": "Sorrowful",
+          "right": "His soul unto death"
+        },
+        {
+          "left": "Sleeping",
+          "right": "How he found them"
+        },
+        {
+          "left": "Watch",
+          "right": "What he asked them to do"
+        }
+      ],
+      "explain": "Even the close friends grew tired."
+    },
+    {
+      "id": "pp-32-10-e4",
+      "type": "true_false",
+      "statement": "John was left outside the garden that night.",
+      "answer": false,
+      "explain": "John was among the three Jesus took deeper into the garden. Jesus wanted them near in his sorrow."
+    },
+    {
+      "id": "pp-32-10-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus call God in his prayer?",
+      "options": [
+        "Abba, Father",
+        "Holy One of Israel",
+        "Lord of hosts",
+        "Great King"
+      ],
+      "answer": 0,
+      "explain": "He prayed with the closeness of a son."
+    }
+  ],
+  "reflection": "Who can you stay awake with in their sorrow?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

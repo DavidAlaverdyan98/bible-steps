@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "A new decree",
+  "passageLabel": "The Book of Esther, the eighth chapter",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 8,
+    "verses": "3-17"
+  },
+  "estMinutes": 4,
+  "summary": "Esther fell at the king's feet and asked him to undo Haman's plan. A new decree was written so the Jews could defend themselves, and there was light, gladness and joy among them.",
+  "exercises": [
+    {
+      "id": "pp-25-12-e1",
+      "type": "true_false",
+      "statement": "The king forbade any new writing to help the Jews.",
+      "answer": false,
+      "explain": "The king allowed a new writing to protect the Jews. The first decree could not simply be erased."
+    },
+    {
+      "id": "pp-25-12-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Esther",
+          "right": "Wept and pleaded"
+        },
+        {
+          "left": "Mordecai",
+          "right": "Wrote the new letters"
+        },
+        {
+          "left": "Ring",
+          "right": "Sealed the writing"
+        },
+        {
+          "left": "Provinces",
+          "right": "Received the good news"
+        }
+      ],
+      "explain": "Intercession can change the course of events."
+    },
+    {
+      "id": "pp-25-12-e3",
+      "type": "multiple_choice",
+      "prompt": "What did the Jews have when the new decree came?",
+      "options": [
+        "Silence only",
+        "Light, gladness, joy and honour",
+        "Fear and weeping",
+        "A new king"
+      ],
+      "answer": 1,
+      "explain": "Sorrow turned into rejoicing."
+    },
+    {
+      "id": "pp-25-12-e4",
+      "type": "fill_gap",
+      "text": "The Jews had light, and gladness, and joy, and ___.",
+      "options": [
+        "honour",
+        "rest",
+        "silver"
+      ],
+      "answer": 0,
+      "explain": "Their sorrow was lifted."
+    },
+    {
+      "id": "pp-25-12-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Esther pleads with the king",
+        "The king holds out the sceptre",
+        "New letters are written",
+        "The Jews rejoice"
+      ],
+      "explain": "Her persistence brought relief."
+    }
+  ],
+  "reflection": "For whom should you keep pleading and not give up?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

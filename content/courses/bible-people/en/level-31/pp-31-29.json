@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-29",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 29,
+  "version": 1,
+  "status": "draft",
+  "title": "Praying for boldness",
+  "passageLabel": "The Acts of the Apostles, the fourth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 4,
+    "verses": "23-31"
+  },
+  "estMinutes": 4,
+  "summary": "Released, Peter and John returned to their own company, and they lifted their voices to God. They asked for boldness to speak his word, and the place was shaken and they were filled with the Holy Ghost.",
+  "exercises": [
+    {
+      "id": "pp-31-29-e1",
+      "type": "true_false",
+      "statement": "The believers asked God for boldness rather than safety.",
+      "answer": true,
+      "explain": "Their prayer was about the mission."
+    },
+    {
+      "id": "pp-31-29-e2",
+      "type": "multiple_choice",
+      "prompt": "What happened after they prayed?",
+      "options": [
+        "The rulers apologised",
+        "The temple doors opened",
+        "The place was shaken",
+        "A storm came on the sea"
+      ],
+      "answer": 2,
+      "explain": "They were filled with the Holy Ghost."
+    },
+    {
+      "id": "pp-31-29-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They are let go",
+        "They report to their company",
+        "All pray together",
+        "They speak the word with boldness"
+      ],
+      "explain": "They turned threats into prayer."
+    },
+    {
+      "id": "pp-31-29-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Company",
+          "right": "Their own people"
+        },
+        {
+          "left": "One accord",
+          "right": "How they prayed"
+        },
+        {
+          "left": "Psalm",
+          "right": "Why did the heathen rage"
+        },
+        {
+          "left": "Shaken",
+          "right": "The place where they met"
+        }
+      ],
+      "explain": "Prayer comes before bold speech."
+    },
+    {
+      "id": "pp-31-29-e5",
+      "type": "fill_gap",
+      "text": "And now, Lord, behold their threatenings: and grant unto thy servants, that with all ___ they may speak thy word.",
+      "options": [
+        "haste",
+        "boldness",
+        "silence"
+      ],
+      "answer": 1,
+      "explain": "They asked for courage."
+    }
+  ],
+  "reflection": "What would you ask God for in the face of fear?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

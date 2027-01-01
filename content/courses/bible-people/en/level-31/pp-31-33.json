@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-33",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 33,
+  "version": 1,
+  "status": "draft",
+  "title": "Not for sale",
+  "passageLabel": "The Acts of the Apostles, the eighth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 8,
+    "verses": "14-25"
+  },
+  "estMinutes": 4,
+  "summary": "Peter and John prayed for the believers in Samaria to receive the Holy Ghost. Simon offered money for that power, and Peter told him the gift of God cannot be bought.",
+  "exercises": [
+    {
+      "id": "pp-31-33-e1",
+      "type": "true_false",
+      "statement": "Peter refused money for the gift of God.",
+      "answer": true,
+      "explain": "God's gifts are not for sale."
+    },
+    {
+      "id": "pp-31-33-e2",
+      "type": "fill_gap",
+      "text": "Thou hast thought that the gift of God may be purchased with ___.",
+      "options": [
+        "prayer",
+        "money",
+        "signs"
+      ],
+      "answer": 1,
+      "explain": "Peter rebuked him and told him to repent."
+    },
+    {
+      "id": "pp-31-33-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samaria receives the word",
+        "Peter and John come down",
+        "Believers receive the Holy Ghost",
+        "Simon offers money"
+      ],
+      "explain": "The heart must be right before God."
+    },
+    {
+      "id": "pp-31-33-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Simon offer for the power?",
+      "options": [
+        "A house",
+        "A fine robe",
+        "Money",
+        "A promise of service"
+      ],
+      "answer": 2,
+      "explain": "He wanted to buy it."
+    },
+    {
+      "id": "pp-31-33-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Samaria",
+          "right": "Had received the word"
+        },
+        {
+          "left": "Hands",
+          "right": "Laid on believers"
+        },
+        {
+          "left": "Simon",
+          "right": "Offered money"
+        },
+        {
+          "left": "Repent",
+          "right": "Peter's advice to him"
+        }
+      ],
+      "explain": "Grace cannot be owned or traded."
+    }
+  ],
+  "reflection": "Do you ever try to earn or buy what God gives freely?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

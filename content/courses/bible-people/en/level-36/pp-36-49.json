@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-49",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 49,
+  "version": 1,
+  "status": "draft",
+  "title": "Treasure in clay jars",
+  "passageLabel": "Paul's second letter to the Corinthians, the fourth chapter",
+  "passageRef": {
+    "book": "2CO",
+    "chapter": 4,
+    "verses": "7-18"
+  },
+  "estMinutes": 4,
+  "summary": "Paul said the treasure of the gospel is carried in earthen vessels, so that the power is clearly God's. He was troubled and struck down but not destroyed, and he looked to the things that are not seen.",
+  "exercises": [
+    {
+      "id": "pp-36-49-e1",
+      "type": "true_false",
+      "statement": "Paul said the gospel treasure is kept in vessels of gold.",
+      "answer": false,
+      "explain": "He said it is in earthen vessels, that the power may be of God."
+    },
+    {
+      "id": "pp-36-49-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul speaks of treasure in clay",
+        "He lists troubles and their limits",
+        "He says he does not lose heart",
+        "He looks to what is eternal"
+      ],
+      "explain": "The passage moves from weakness to hope."
+    },
+    {
+      "id": "pp-36-49-e3",
+      "type": "multiple_choice",
+      "prompt": "What is renewed day by day, even as the outward man perishes?",
+      "options": [
+        "The house of stone",
+        "The earthen vessel",
+        "The old habits",
+        "The inward man"
+      ],
+      "answer": 3,
+      "explain": "Therefore Paul did not faint."
+    },
+    {
+      "id": "pp-36-49-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Treasure",
+          "right": "Carried in earthen vessels"
+        },
+        {
+          "left": "Perplexed",
+          "right": "But not in despair"
+        },
+        {
+          "left": "Persecuted",
+          "right": "But not forsaken"
+        },
+        {
+          "left": "Unseen things",
+          "right": "Eternal"
+        }
+      ],
+      "explain": "Each trial has its limit under God."
+    },
+    {
+      "id": "pp-36-49-e5",
+      "type": "fill_gap",
+      "text": "We are troubled on every side, yet not ___.",
+      "options": [
+        "heard",
+        "distressed",
+        "alive"
+      ],
+      "answer": 1,
+      "explain": "Pressure did not crush him."
+    }
+  ],
+  "reflection": "Where do you see God's power through your weakness?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

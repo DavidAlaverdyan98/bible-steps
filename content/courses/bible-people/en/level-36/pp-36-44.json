@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-44",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 44,
+  "version": 1,
+  "status": "draft",
+  "title": "Not ashamed",
+  "passageLabel": "Paul's letter to the Romans, the first chapter",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 1,
+    "verses": "14-17"
+  },
+  "estMinutes": 4,
+  "summary": "Paul wrote that he was ready to preach the gospel in Rome too. He was not ashamed of it, for it is the power of God unto salvation to every one who believes, and the just shall live by faith.",
+  "exercises": [
+    {
+      "id": "pp-36-44-e1",
+      "type": "multiple_choice",
+      "prompt": "By what shall the just live, according to the passage?",
+      "options": [
+        "Riches",
+        "Strength",
+        "Faith",
+        "Wisdom of this world"
+      ],
+      "answer": 2,
+      "explain": "Paul quoted this from the Scriptures."
+    },
+    {
+      "id": "pp-36-44-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Greeks and Barbarians",
+          "right": "Paul said he was debtor to them"
+        },
+        {
+          "left": "Rome",
+          "right": "Where he longed to preach"
+        },
+        {
+          "left": "Righteousness of God",
+          "right": "Revealed from faith to faith"
+        },
+        {
+          "left": "Every one that believeth",
+          "right": "Receives salvation"
+        }
+      ],
+      "explain": "The good news is for all sorts of people."
+    },
+    {
+      "id": "pp-36-44-e3",
+      "type": "true_false",
+      "statement": "Paul said that the gospel is only for the Jews.",
+      "answer": false,
+      "explain": "It is to the Jew first, and also to the Greek."
+    },
+    {
+      "id": "pp-36-44-e4",
+      "type": "fill_gap",
+      "text": "For I am not ashamed of the gospel of Christ: for it is the ___ of God unto salvation.",
+      "options": [
+        "house",
+        "song",
+        "power"
+      ],
+      "answer": 2,
+      "explain": "Its strength is from God, not from the speaker."
+    },
+    {
+      "id": "pp-36-44-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul says he is a debtor",
+        "He is ready to preach in Rome",
+        "He says he is not ashamed",
+        "He says the just shall live by faith"
+      ],
+      "explain": "Each thought leads to the next."
+    }
+  ],
+  "reflection": "Where do you feel shy about your faith, and why?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

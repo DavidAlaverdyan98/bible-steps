@@ -6,59 +6,59 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "A secret given away",
-  "passageLabel": "Samson and Delilah in the book of Judges",
+  "title": "The riddle",
+  "passageLabel": "The Book of Judges, the fourteenth chapter",
   "passageRef": {
     "book": "JDG",
-    "chapter": 16,
-    "verses": "4-22"
+    "chapter": 14,
+    "verses": "10-20"
   },
   "estMinutes": 4,
-  "summary": "Samson loves Delilah, but the rulers of the Philistines have offered her money to find out the source of his strength. Three times he plays with her and gives a false answer, and every time the trap is real. Worn down by her daily asking, he finally tells her everything and falls asleep on her lap.",
+  "summary": "At the wedding feast Samson gave his companions a riddle about the lion and the honey. They pressed his wife to find the answer, and the feast ended in anger and loss.",
   "exercises": [
     {
       "id": "pp-10-04-e1",
       "type": "multiple_choice",
-      "prompt": "What did the Philistines do to Samson after they had caught him?",
+      "prompt": "What was Samson's riddle about?",
       "options": [
-        "They made him a soldier",
-        "They blinded him and made him grind grain in prison",
-        "They sent him home",
-        "They sold him to Egypt"
+        "A city that stood without walls",
+        "Meat from the eater and sweetness from the strong",
+        "A ship that sailed without wind",
+        "A king who had no crown"
       ],
       "answer": 1,
-      "explain": "The man who followed his eyes lost his sight."
+      "explain": "Only someone who knew the lion could answer."
     },
     {
       "id": "pp-10-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The rulers offer Delilah silver",
-        "Samson lies to her three times",
-        "His hair is cut off",
-        "He grinds grain in prison"
+        "Samson proposes a riddle",
+        "The companions cannot solve it",
+        "They threaten his wife",
+        "She tells them and Samson is angry"
       ],
-      "explain": "He did not lose his strength in one hour, but little by little."
+      "explain": "Pride and secrets led to harm."
     },
     {
       "id": "pp-10-04-e3",
       "type": "fill_gap",
-      "text": "But the hair on his head began to ___ again.",
+      "text": "Out of the strong came forth ___.",
       "options": [
-        "grow",
-        "hurt",
-        "shine"
+        "sweetness",
+        "sorrow",
+        "silver"
       ],
       "answer": 0,
-      "explain": "This small sentence gives a first sign of hope."
+      "explain": "The riddle came from his own secret."
     },
     {
       "id": "pp-10-04-e4",
       "type": "true_false",
-      "statement": "Delilah gave up after Samson's first false answer.",
-      "answer": false,
-      "explain": "She pressed him day after day, until he was tired to death of it."
+      "statement": "Samson's wife wept before him until he told her the answer.",
+      "answer": true,
+      "explain": "Pressure from her own people led her to it."
     },
     {
       "id": "pp-10-04-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The bowstrings",
-          "right": "The first false answer"
+          "left": "Feast",
+          "right": "Lasted seven days"
         },
         {
-          "left": "The new ropes",
-          "right": "The second false answer"
+          "left": "Companions",
+          "right": "Were given the riddle"
         },
         {
-          "left": "The web of the loom",
-          "right": "The third false answer"
+          "left": "Wife",
+          "right": "Got the answer and told them"
         },
         {
-          "left": "The cut hair",
-          "right": "The end of his vow"
+          "left": "Ashkelon",
+          "right": "Where Samson went in anger"
         }
       ],
-      "explain": "Samson played with danger until it was no longer a game."
+      "explain": "Broken trust spoiled the joy of the wedding."
     }
   ],
-  "reflection": "With what danger are you playing, because it has gone well so far?",
+  "reflection": "Which relationship is damaged by secrets that need honesty?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

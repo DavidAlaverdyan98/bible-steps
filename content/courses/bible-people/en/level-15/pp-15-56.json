@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-56",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 56,
+  "version": 1,
+  "status": "draft",
+  "title": "Rizpah's watch",
+  "passageLabel": "The Second Book of Samuel, the twenty-first chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 21,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "A famine came because Saul had slain the Gibeonites, and David gave up seven of Saul's sons. Rizpah guarded the bodies from birds and beasts, and David then buried them with honour.",
+  "exercises": [
+    {
+      "id": "pp-15-56-e1",
+      "type": "multiple_choice",
+      "prompt": "Why was there a famine in David's days?",
+      "options": [
+        "Because of Saul and his bloody house",
+        "Because the Philistines blocked the roads",
+        "Because David had numbered the people",
+        "Because Absalom rebelled"
+      ],
+      "answer": 0,
+      "explain": "God revealed the reason when David asked."
+    },
+    {
+      "id": "pp-15-56-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gibeonites",
+          "right": "Had been wronged by Saul"
+        },
+        {
+          "left": "Sackcloth",
+          "right": "Rizpah spread it on the rock"
+        },
+        {
+          "left": "Birds",
+          "right": "She would not let them rest on the bodies"
+        },
+        {
+          "left": "David",
+          "right": "Gathered the bones and buried them"
+        }
+      ],
+      "explain": "A mother's love demanded honour for her sons."
+    },
+    {
+      "id": "pp-15-56-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Famine lasts three years",
+        "David inquires of the Lord",
+        "Rizpah guards the bodies",
+        "David buries them with Saul and Jonathan"
+      ],
+      "explain": "After that God was entreated for the land."
+    },
+    {
+      "id": "pp-15-56-e4",
+      "type": "fill_gap",
+      "text": "And it was told David what Rizpah the daughter of Aiah, the concubine of ___, had done.",
+      "options": [
+        "Abner",
+        "Saul",
+        "Jonathan"
+      ],
+      "answer": 1,
+      "explain": "News of her devotion reached the king."
+    },
+    {
+      "id": "pp-15-56-e5",
+      "type": "true_false",
+      "statement": "Rizpah kept watch over the bodies from harvest until rain fell.",
+      "answer": true,
+      "explain": "Her faithful love moved the king to act."
+    }
+  ],
+  "reflection": "Whose quiet courage has moved you to do right?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

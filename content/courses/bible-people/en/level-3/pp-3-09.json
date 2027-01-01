@@ -6,52 +6,52 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "The mountain of trust",
-  "passageLabel": "Abraham and Isaac on the mountain in Genesis",
+  "title": "The God who sees",
+  "passageLabel": "The Book of Genesis, the sixteenth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 22,
-    "verses": "1-19"
+    "chapter": 16,
+    "verses": "1-16"
   },
   "estMinutes": 4,
-  "summary": "God asks Abraham for the most precious thing he has, his son Isaac. Early in the morning Abraham sets out, and on the third day he sees the place. At the last moment the angel of the Lord calls to him from heaven, Isaac is spared, and God repeats his promise.",
+  "summary": "Sarai gave her maid Hagar to Abram so that she might have a child through her, and bitterness followed. Hagar fled into the wilderness, where the angel of the Lord found her and promised that her son Ishmael would have many descendants.",
   "exercises": [
     {
       "id": "pp-3-09-e1",
       "type": "fill_gap",
-      "text": "Isaac carried the ___ for the fire up the mountain.",
+      "text": "Hagar called the name of the Lord that spoke to her, thou God ___ me.",
       "options": [
-        "stones",
-        "water",
-        "wood"
+        "feedest",
+        "leadest",
+        "seest"
       ],
       "answer": 2,
-      "explain": "Father and son walked on together."
+      "explain": "She discovered that she was known and noticed by God."
     },
     {
       "id": "pp-3-09-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Abraham rises early",
-        "He leaves the servants behind",
-        "The angel calls his name",
-        "God blesses him again"
+        "Sarai gives Hagar to Abram",
+        "Hagar conceives and tension grows",
+        "Hagar flees into the wilderness",
+        "The angel sends her back with a promise"
       ],
-      "explain": "Abraham learned on the mountain what kind of God he trusted."
+      "explain": "God met her on the road and spoke to her future."
     },
     {
       "id": "pp-3-09-e3",
       "type": "multiple_choice",
-      "prompt": "What did Abraham tell the young men who stayed with the donkey?",
+      "prompt": "Why was the boy to be called Ishmael?",
       "options": [
-        "That they should go home",
-        "That they should follow later",
-        "That he would not return",
-        "That he and the boy would come back"
+        "Because Sarai had chosen the name for him",
+        "Because Abram wanted to honour his father",
+        "Because he was born beside a great river",
+        "Because the Lord had heard Hagar's affliction"
       ],
       "answer": 3,
-      "explain": "His words already held a hope he could not explain."
+      "explain": "The name carries the good news that God hears."
     },
     {
       "id": "pp-3-09-e4",
@@ -59,36 +59,35 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The third day",
-          "right": "Abraham sees the place"
+          "left": "Sarai",
+          "right": "Gave her maid to Abram"
         },
         {
-          "left": "The voice from heaven",
-          "right": "Stops his hand"
+          "left": "Hagar",
+          "right": "Fled into the wilderness"
         },
         {
-          "left": "The animal in the bush",
-          "right": "Is offered instead of Isaac"
+          "left": "Ishmael",
+          "right": "The son who was born"
         },
         {
-          "left": "The repeated promise",
-          "right": "Blessing for all nations"
+          "left": "The angel of the Lord",
+          "right": "Found Hagar by a spring"
         }
       ],
-      "explain": "The God of Abraham does not want the death of children."
+      "explain": "Human plans brought pain, yet God cared for the one who suffered."
     },
     {
       "id": "pp-3-09-e5",
       "type": "true_false",
-      "statement": "Abraham named the place: the Lord will provide.",
+      "statement": "God saw Hagar in the wilderness and heard her trouble.",
       "answer": true,
-      "explain": "Later people said: on the mountain of the Lord it will be provided."
+      "explain": "Even a servant who had run away was not hidden from him."
     }
   ],
-  "reflection": "What do you hold so tightly that it is hard to entrust it to God?",
+  "reflection": "When have you needed to know that God sees you?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: This is a hard passage. The lesson says that God does not want the death of children. Please check that the tone is right for young readers."
+    "reviewedBy": []
   }
 }

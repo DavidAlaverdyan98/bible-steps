@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-39",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 39,
+  "version": 1,
+  "status": "draft",
+  "title": "The golden calf",
+  "passageLabel": "The Book of Exodus, the thirty-second chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 32,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "While Moses was on the mountain, the people asked Aaron to make them gods, and he made a calf of gold. God was angry, but Moses pleaded with him to remember his promises, and the Lord relented.",
+  "exercises": [
+    {
+      "id": "pp-7-39-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Moses ask God to remember?",
+      "options": [
+        "Abraham, Isaac, and Israel, his servants",
+        "The crown of the king of Egypt",
+        "The wealth of the land of Goshen",
+        "The names of the magicians"
+      ],
+      "answer": 0,
+      "explain": "Moses leaned on God's own promise."
+    },
+    {
+      "id": "pp-7-39-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses is long on the mountain",
+        "The people ask for gods",
+        "God tells Moses to go down",
+        "Moses pleads and God relents"
+      ],
+      "explain": "Prayer can be used by God even in the worst moments."
+    },
+    {
+      "id": "pp-7-39-e3",
+      "type": "true_false",
+      "statement": "The people waited quietly and made no idol while Moses was away.",
+      "answer": false,
+      "explain": "The people made a calf of gold while Moses was away. They lost patience and turned to an idol."
+    },
+    {
+      "id": "pp-7-39-e4",
+      "type": "fill_gap",
+      "text": "These be thy ___, O Israel, which brought thee up out of Egypt.",
+      "options": [
+        "judges",
+        "brothers",
+        "gods"
+      ],
+      "answer": 2,
+      "explain": "It was a tragic lie about who had saved them."
+    },
+    {
+      "id": "pp-7-39-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Aaron",
+          "right": "Fashioned the calf from golden earrings"
+        },
+        {
+          "left": "God",
+          "right": "Called them a stiffnecked people"
+        },
+        {
+          "left": "Moses",
+          "right": "Pleaded for the people"
+        },
+        {
+          "left": "Lord",
+          "right": "Turned from the evil he had spoken of"
+        }
+      ],
+      "explain": "A mediator stood between the sinning people and judgment."
+    }
+  ],
+  "reflection": "Whom do you need to pray for, even though they have done wrong?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

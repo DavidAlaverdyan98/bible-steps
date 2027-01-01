@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Written so you may believe",
+  "passageLabel": "The Gospel of John, the twentieth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "30-31"
+  },
+  "estMinutes": 4,
+  "summary": "John says Jesus did many other signs not written in this book. These are written so that we might believe that Jesus is the Christ, the Son of God, and have life through his name.",
+  "exercises": [
+    {
+      "id": "pp-32-19-e1",
+      "type": "true_false",
+      "statement": "John says that he wrote his book for no particular reason.",
+      "answer": false,
+      "explain": "John says his book has a purpose. He wrote so that people might believe."
+    },
+    {
+      "id": "pp-32-19-e2",
+      "type": "fill_gap",
+      "text": "That believing ye might have ___ through his name.",
+      "options": [
+        "gold",
+        "peace only",
+        "life"
+      ],
+      "answer": 2,
+      "explain": "This is the aim of the gospel."
+    },
+    {
+      "id": "pp-32-19-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus does many signs",
+        "Only some are written",
+        "The reader believes",
+        "He has life through his name"
+      ],
+      "explain": "John wrote as a witness for others."
+    },
+    {
+      "id": "pp-32-19-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Signs",
+          "right": "Many not written"
+        },
+        {
+          "left": "Book",
+          "right": "These are written"
+        },
+        {
+          "left": "Christ",
+          "right": "The Son of God"
+        },
+        {
+          "left": "Life",
+          "right": "Through his name"
+        }
+      ],
+      "explain": "He chose what would help us believe."
+    },
+    {
+      "id": "pp-32-19-e5",
+      "type": "multiple_choice",
+      "prompt": "Why were these signs written?",
+      "options": [
+        "To defend John's fame",
+        "To record every deed",
+        "That we might believe and have life",
+        "To replace the law"
+      ],
+      "answer": 2,
+      "explain": "The purpose is faith and life."
+    }
+  ],
+  "reflection": "What have you read that helped you believe?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

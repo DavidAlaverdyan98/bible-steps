@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "David finds refuge",
+  "passageLabel": "The First Book of Samuel, the nineteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 19,
+    "verses": "18-24"
+  },
+  "estMinutes": 4,
+  "summary": "David fled from Saul to Samuel at Ramah and told him all that Saul had done. Saul's messengers, and then Saul himself, began to prophesy when they came there, and could not seize him.",
+  "exercises": [
+    {
+      "id": "pp-12-21-e1",
+      "type": "multiple_choice",
+      "prompt": "What happened to the messengers Saul sent to take David?",
+      "options": [
+        "They arrested him and returned",
+        "They fell into a deep pit",
+        "The Spirit of God came upon them and they prophesied",
+        "They joined David's army at once"
+      ],
+      "answer": 2,
+      "explain": "God protected David without a sword."
+    },
+    {
+      "id": "pp-12-21-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul seeks to harm David",
+        "David flees to Samuel at Ramah",
+        "Saul sends messengers who prophesy",
+        "Saul comes himself and prophesies too"
+      ],
+      "explain": "God's Spirit stood between the hunter and the hunted."
+    },
+    {
+      "id": "pp-12-21-e3",
+      "type": "fill_gap",
+      "text": "David fled, and escaped, and came to Samuel to ___.",
+      "options": [
+        "Ramah",
+        "Nineveh",
+        "Rome"
+      ],
+      "answer": 0,
+      "explain": "Naioth in Ramah was a place of safety."
+    },
+    {
+      "id": "pp-12-21-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "David",
+          "right": "Fled and told Samuel everything"
+        },
+        {
+          "left": "Ramah",
+          "right": "Home of Samuel"
+        },
+        {
+          "left": "Messengers",
+          "right": "Prophesied instead of arresting"
+        },
+        {
+          "left": "Saul",
+          "right": "Also prophesied when he came"
+        }
+      ],
+      "explain": "God can turn an enemy's plan around."
+    },
+    {
+      "id": "pp-12-21-e5",
+      "type": "true_false",
+      "statement": "David hid from Samuel when Saul tried to harm him.",
+      "answer": false,
+      "explain": "David went to Samuel when Saul tried to harm him. The old prophet gave shelter to the hunted young man."
+    }
+  ],
+  "reflection": "Where do you run when you are under pressure?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

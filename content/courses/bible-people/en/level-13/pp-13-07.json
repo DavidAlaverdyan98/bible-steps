@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "A rash oath",
+  "passageLabel": "The First Book of Samuel, the fourteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 14,
+    "verses": "24-46"
+  },
+  "estMinutes": 4,
+  "summary": "Saul put his army under an oath not to eat until evening, and Jonathan tasted honey without knowing of it. The people rescued Jonathan when Saul wanted him to die.",
+  "exercises": [
+    {
+      "id": "pp-13-07-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the people do when Saul said Jonathan must die?",
+      "options": [
+        "They ran away",
+        "They rescued him",
+        "They joined Saul in the sentence",
+        "They crowned another king"
+      ],
+      "answer": 1,
+      "explain": "They saw that God had worked through Jonathan."
+    },
+    {
+      "id": "pp-13-07-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Oath",
+          "right": "Forbade food until evening"
+        },
+        {
+          "left": "Honey",
+          "right": "Tasted by Jonathan"
+        },
+        {
+          "left": "Lot",
+          "right": "Fell on Jonathan"
+        },
+        {
+          "left": "People",
+          "right": "Redeemed him from death"
+        }
+      ],
+      "explain": "Rash vows can harm those we love."
+    },
+    {
+      "id": "pp-13-07-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul binds the army with an oath",
+        "Jonathan eats honey unaware",
+        "The lot exposes him",
+        "The people save his life"
+      ],
+      "explain": "Words spoken in haste need great care."
+    },
+    {
+      "id": "pp-13-07-e4",
+      "type": "true_false",
+      "statement": "Jonathan tasted the honey in order to defy his father's oath that he had heard.",
+      "answer": false,
+      "explain": "Jonathan had not heard his father's oath when he tasted the honey. He acted without knowing the command."
+    },
+    {
+      "id": "pp-13-07-e5",
+      "type": "fill_gap",
+      "text": "There shall not one hair of his head fall to the ground; for he hath wrought with ___ this day.",
+      "options": [
+        "God",
+        "Saul",
+        "gold"
+      ],
+      "answer": 0,
+      "explain": "The people defended Jonathan's deed."
+    }
+  ],
+  "reflection": "Have you ever made a hasty promise that hurt someone?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

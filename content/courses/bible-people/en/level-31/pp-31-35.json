@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-35",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 35,
+  "version": 1,
+  "status": "draft",
+  "title": "The sheet from heaven",
+  "passageLabel": "The Acts of the Apostles, the tenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 10,
+    "verses": "9-23"
+  },
+  "estMinutes": 4,
+  "summary": "On a housetop in Joppa Peter saw a great sheet let down with all manner of beasts, and a voice said, what God hath cleansed, call not thou common. Men from Cornelius then arrived.",
+  "exercises": [
+    {
+      "id": "pp-31-35-e1",
+      "type": "fill_gap",
+      "text": "What God hath cleansed, that call not thou ___.",
+      "options": [
+        "clean",
+        "common",
+        "holy"
+      ],
+      "answer": 1,
+      "explain": "God was widening Peter's view."
+    },
+    {
+      "id": "pp-31-35-e2",
+      "type": "true_false",
+      "statement": "The vision came three times.",
+      "answer": true,
+      "explain": "It prepared Peter to meet Cornelius."
+    },
+    {
+      "id": "pp-31-35-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter goes up to pray",
+        "He sees the vision",
+        "Men from Cornelius arrive",
+        "The Spirit tells him to go"
+      ],
+      "explain": "Vision and visit came together."
+    },
+    {
+      "id": "pp-31-35-e4",
+      "type": "multiple_choice",
+      "prompt": "What did the voice tell Peter?",
+      "options": [
+        "What God hath cleansed, call not common",
+        "Leave Joppa at once",
+        "Fast for three days",
+        "Go back to fishing"
+      ],
+      "answer": 0,
+      "explain": "Peter first refused to eat."
+    },
+    {
+      "id": "pp-31-35-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Housetop",
+          "right": "Where Peter prayed"
+        },
+        {
+          "left": "Sheet",
+          "right": "Let down by four corners"
+        },
+        {
+          "left": "Simon's house",
+          "right": "Where he lodged"
+        },
+        {
+          "left": "Spirit",
+          "right": "Told him to go with the men"
+        }
+      ],
+      "explain": "God taught him before he met the strangers."
+    }
+  ],
+  "reflection": "Whom do you find hard to welcome?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

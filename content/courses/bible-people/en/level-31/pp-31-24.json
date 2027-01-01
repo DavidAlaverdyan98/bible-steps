@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Pentecost sermon",
+  "passageLabel": "The Acts of the Apostles, the second chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 2,
+    "verses": "14-36"
+  },
+  "estMinutes": 4,
+  "summary": "Filled with the Spirit, Peter stood up with the eleven and said this was what Joel had foretold. He declared that God had raised Jesus and made him both Lord and Christ.",
+  "exercises": [
+    {
+      "id": "pp-31-24-e1",
+      "type": "fill_gap",
+      "text": "God hath made that same Jesus, whom ye have crucified, both Lord and ___.",
+      "options": [
+        "king only",
+        "prophet only",
+        "Christ"
+      ],
+      "answer": 2,
+      "explain": "This was the heart of the sermon."
+    },
+    {
+      "id": "pp-31-24-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Third hour",
+          "right": "Too early for drunkenness"
+        },
+        {
+          "left": "Joel",
+          "right": "Foretold the Spirit"
+        },
+        {
+          "left": "David",
+          "right": "Spoke of the resurrection"
+        },
+        {
+          "left": "Witnesses",
+          "right": "The apostles"
+        }
+      ],
+      "explain": "The sermon moved from Scripture to Jesus."
+    },
+    {
+      "id": "pp-31-24-e3",
+      "type": "multiple_choice",
+      "prompt": "Which prophet did Peter quote about the Spirit?",
+      "options": [
+        "Haggai",
+        "Joel",
+        "Jonah",
+        "Amos"
+      ],
+      "answer": 1,
+      "explain": "God said he would pour out his Spirit."
+    },
+    {
+      "id": "pp-31-24-e4",
+      "type": "true_false",
+      "statement": "Peter preached boldly at Pentecost.",
+      "answer": true,
+      "explain": "The man who denied Jesus now proclaimed him."
+    },
+    {
+      "id": "pp-31-24-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Spirit is poured out",
+        "Peter stands up",
+        "He explains what is happening",
+        "He proclaims the risen Christ"
+      ],
+      "explain": "Courage came from the Spirit, not from himself."
+    }
+  ],
+  "reflection": "What gives you courage to speak of your faith?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

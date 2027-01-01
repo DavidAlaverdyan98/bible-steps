@@ -6,59 +6,59 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "A stone for a pillow",
-  "passageLabel": "Jacob's dream on the road in Genesis",
+  "title": "Jacob speaks to his blind father",
+  "passageLabel": "The Book of Genesis, the twenty-seventh chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 28,
-    "verses": "10-22"
+    "chapter": 27,
+    "verses": "18-29"
   },
   "estMinutes": 4,
-  "summary": "Jacob is running from home, alone, with a stone under his head. In a dream he sees a stairway reaching up to heaven, and the Lord stands above it and promises to be with him. In the morning Jacob sets up the stone, pours oil on it and makes a vow.",
+  "summary": "Dressed as his brother, Jacob told his father that he was Esau and even said that the Lord had helped him find the game. Isaac asked again if he was truly Esau, Jacob said yes, and was blessed.",
   "exercises": [
     {
       "id": "pp-5-03-e1",
       "type": "fill_gap",
-      "text": "I am with you and will ___ you wherever you go.",
+      "text": "And he said, Art thou my very son Esau? And he said, I ___.",
       "options": [
-        "test",
-        "keep",
-        "forget"
+        "go",
+        "am",
+        "know"
       ],
       "answer": 1,
-      "explain": "God's promise went with Jacob into an unknown land."
+      "explain": "Jacob spoke the lie plainly to his father's face."
     },
     {
       "id": "pp-5-03-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The sun goes down",
-        "Jacob dreams",
-        "God speaks to him",
-        "He pours oil on the stone"
+        "Jacob brings food to his father",
+        "He says that he is Esau",
+        "Isaac asks again whether it is truly Esau",
+        "Isaac kisses him and blesses him"
       ],
-      "explain": "God met Jacob at the moment when he had nothing to offer."
+      "explain": "Each answer led him deeper into the disguise."
     },
     {
       "id": "pp-5-03-e3",
       "type": "true_false",
-      "statement": "Jacob went looking for this holy place on purpose.",
+      "statement": "Jacob was careful not to mention God while he told his false story.",
       "answer": false,
-      "explain": "He stopped there only because the sun had set."
+      "explain": "Jacob used the name of God to support his false story. He said that the Lord had brought the game to him, which made the lie heavier."
     },
     {
       "id": "pp-5-03-e4",
       "type": "multiple_choice",
-      "prompt": "Who was moving up and down the stairway?",
+      "prompt": "What did Isaac smell before he blessed his son?",
       "options": [
-        "Angels of God",
-        "Kings of the earth",
-        "His brothers",
-        "Shepherds"
+        "The garments of his son",
+        "The oil on his head",
+        "The flowers of the field",
+        "The smoke of the altar"
       ],
       "answer": 0,
-      "explain": "Heaven was not closed to a man who had done wrong."
+      "explain": "He said that the smell was like a field which the Lord had blessed."
     },
     {
       "id": "pp-5-03-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The stone",
-          "right": "First a pillow, then a sign"
+          "left": "I am Esau",
+          "right": "What Jacob claimed"
         },
         {
-          "left": "The oil",
-          "right": "Marks a holy place"
+          "left": "The kiss",
+          "right": "Given before the blessing"
         },
         {
-          "left": "The vow",
-          "right": "Jacob's answer to God"
+          "left": "The smell of a field",
+          "right": "From Esau's clothes"
         },
         {
-          "left": "The stairway",
-          "right": "Joins earth and heaven"
+          "left": "Bread and savoury meat",
+          "right": "What Jacob brought"
         }
       ],
-      "explain": "Jesus later speaks of angels going up and down on the Son of Man."
+      "explain": "The story does not praise the deceit, and Jacob would later taste deceit himself."
     }
   ],
-  "reflection": "In what unexpected place have you felt that God was near?",
+  "reflection": "What would honesty have cost Jacob, and what does dishonesty cost us?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

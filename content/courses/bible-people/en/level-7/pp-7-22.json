@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "The cloud and the fire",
+  "passageLabel": "The Book of Exodus, the thirteenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 13,
+    "verses": "17-22"
+  },
+  "estMinutes": 4,
+  "summary": "God led the people by the way of the wilderness, not by the shortest road, lest they turn back when they saw war. A pillar of cloud by day and of fire by night went before them.",
+  "exercises": [
+    {
+      "id": "pp-7-22-e1",
+      "type": "true_false",
+      "statement": "God led Israel by the shortest road through the land of the Philistines.",
+      "answer": false,
+      "explain": "He chose another way so that they would not turn back at the sight of war."
+    },
+    {
+      "id": "pp-7-22-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pillar of cloud",
+          "right": "Led them by day"
+        },
+        {
+          "left": "Pillar of fire",
+          "right": "Gave them light by night"
+        },
+        {
+          "left": "War",
+          "right": "Might make the people repent"
+        },
+        {
+          "left": "Joseph",
+          "right": "His bones were carried out"
+        }
+      ],
+      "explain": "The Lord did not take the cloud or the fire away."
+    },
+    {
+      "id": "pp-7-22-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Moses take with him from Egypt?",
+      "options": [
+        "The gold of the temples",
+        "The bones of Joseph",
+        "The idols of Egypt",
+        "The crown of Pharaoh"
+      ],
+      "answer": 1,
+      "explain": "Joseph had made the people promise to carry his bones away."
+    },
+    {
+      "id": "pp-7-22-e4",
+      "type": "fill_gap",
+      "text": "The Lord went before them by day in a pillar of a ___.",
+      "options": [
+        "cloud",
+        "star",
+        "stone"
+      ],
+      "answer": 0,
+      "explain": "God's presence guided each step."
+    },
+    {
+      "id": "pp-7-22-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God chooses the way of the wilderness",
+        "Moses takes Joseph's bones",
+        "The people camp at Etham",
+        "The pillar goes before them"
+      ],
+      "explain": "They did not walk alone on a single day or night."
+    }
+  ],
+  "reflection": "What guidance has God given you when the way was long?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -2,9 +2,15 @@ import { z } from 'zod';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-import { fromOtherAccounts, keptAfterAccountEnds, visibleTo } from '@/domain/ownership.ts';
+import {
+  claimedBy,
+  fromOtherAccounts,
+  keptAfterAccountEnds,
+  visibleTo,
+} from '@/domain/ownership.ts';
 import { keepResult } from '@/domain/preview.ts';
 import { retireResult } from '@/domain/retiredLessons.ts';
+import { markHeld } from '@/domain/syncOrder.ts';
 import type { SessionResult } from '@/domain/types.ts';
 import type { KeyValue } from '@/data/keyValue';
 import { deviceKeyValue, jsonStorage, progressWriter } from '@/data/storage';
@@ -38,8 +44,8 @@ export type Progress = ProgressData & {
   /** Deletes every result (Me → reset progress, and tests). */
   resetAll: () => void;
   /**
-   * D18: results saved without an account (`local`) are sent under `userId`; D63: never those
-   * kept from another account.
+   * D18, D104: results saved without an account are claimed by `userId` and, while `local`, sent
+   * under it; D63: never those kept from another account.
    */
   markLocalPending: (userId: string) => void;
   /** D63: `userId`'s account ended here: its unsent results stay, marked as its own; the rest go. */
@@ -53,6 +59,13 @@ export type Progress = ProgressData & {
   applyVerdicts: (verdicts: Verdict[]) => void;
   /** Results waiting to be sent, oldest first. */
   pendingResults: () => SessionResult[];
+  /** D101: the server couldn't read these: they stay waiting, marked held, one more try counted. */
+  holdResults: (ids: readonly string[], now: string, appVersion: string) => void;
+  /**
+   * D101: held results the server already has the lesson of (done again, or on another phone):
+   * removed, never counted, so the lesson counts once.
+   */
+  closeResults: (ids: readonly string[]) => void;
   /** D60: drops synced results older than 60 days (the server has them); never unsent ones. */
   prune: (now: Date) => void;
 };
@@ -128,9 +141,10 @@ export function createProgressStore(kv: KeyValue) {
         rejected: [],
         markLocalPending: (userId) =>
           set((s) => {
-            const mine = new Set(visibleTo(s.results, userId));
+            const claimed = claimedBy(s.results, userId);
+            const mine = new Set(visibleTo(claimed, userId));
             return {
-              results: s.results.map((r) =>
+              results: claimed.map((r) =>
                 r.sync === 'local' && mine.has(r) ? { ...r, sync: 'pending' } : r,
               ),
             };
@@ -151,7 +165,13 @@ export function createProgressStore(kv: KeyValue) {
               if (v?.status === 'rejected') {
                 notes.push({ lessonId: r.lessonId, localDate: r.localDate, flags: v.flags });
               } else {
-                results.push(v ? { ...r, sync: v.status, flags: v.flags } : r);
+                if (!v) {
+                  results.push(r);
+                } else {
+                  // D101: judged at last: no longer held.
+                  const { held: _held, ...judged } = r;
+                  results.push({ ...judged, sync: v.status, flags: v.flags });
+                }
               }
             }
             if (notes.length === 0) return { results };
@@ -162,6 +182,25 @@ export function createProgressStore(kv: KeyValue) {
           get()
             .results.filter((r) => r.sync === 'pending')
             .sort((a, b) => a.finishedAt.localeCompare(b.finishedAt)),
+        holdResults: (ids, now, appVersion) =>
+          set((s) => {
+            const held = new Set(ids);
+            return {
+              results: s.results.map((r) =>
+                held.has(r.clientResultId) && r.sync === 'pending'
+                  ? markHeld(r, now, appVersion)
+                  : r,
+              ),
+            };
+          }),
+        closeResults: (ids) =>
+          set((s) => {
+            const closing = new Set(ids);
+            const results = s.results.filter(
+              (r) => !(closing.has(r.clientResultId) && r.sync === 'pending' && r.held),
+            );
+            return results.length === s.results.length ? s : { results };
+          }),
         addResult: (result) =>
           set((s) =>
             s.results.some((r) => r.clientResultId === result.clientResultId)

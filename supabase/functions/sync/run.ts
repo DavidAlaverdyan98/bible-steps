@@ -5,6 +5,7 @@ import {
   flagsForReview,
   judgeBatch,
   readableTime,
+  serverTimes,
   type Flag,
   type ResultToJudge,
 } from '../_shared/domain/serverChecks.ts';
@@ -35,16 +36,20 @@ import type { PushOut } from '../_shared/push.ts';
 
 export type RunOutcome =
   /** `pushes`: target-reached notifications, sent after the commit (R40, D79). */
-  | { ok: true; response: SyncResponse; pushes: PushOut[] }
+  | { ok: true; response: Omit<SyncResponse, 'unreadable' | 'deferred'>; pushes: PushOut[] }
   | { ok: false; status: number; code: string; message: string };
 
 const MS_PER_HOUR = 3_600_000;
 const STATE_DAYS = 35;
 
-/** A stored result's first verdict, sent again (D13). `late` isn't stored (D45): re-derive it. */
+/**
+ * A stored result's first verdict, sent again (D13). `late` isn't stored (D45): re-derive it,
+ * never for a result from before the account, which had no 48-hour window (D104).
+ */
 function storedVerdict(r: store.StoredResult): VerdictOut {
   const late =
     r.status === 'progress_only' &&
+    !r.flags.includes('before_account') &&
     Date.parse(r.receivedAt) - Date.parse(r.finishedAt) > LATE_WINDOW_HOURS * MS_PER_HOUR;
   return {
     clientResultId: r.clientResultId,
@@ -99,7 +104,7 @@ export async function runSync(
   // 3. Judge the new ones, oldest first (D48), against the server's own facts.
   const catalog = await store.readCatalog(tx);
   const completed = await store.readCompleted(tx, userId);
-  // Only times the database can store (D52); an unreadable one is judged invalid_time anyway.
+  // Only times the database can store (D52); an unreadable one becomes the server's time.
   const finishTimes = fresh.flatMap((r) => readableTime(r.finishedAt) ?? []);
   const since = new Date(Math.min(Date.parse(now), ...finishTimes) - MS_PER_HOUR).toISOString();
   const toJudge: ResultToJudge[] = fresh.map((r) => ({
@@ -117,6 +122,8 @@ export async function runSync(
     catalog,
     completedLessonIds: new Set(completed.map((c) => c.lessonId)),
     recentAccepted: await store.readRecentAccepted(tx, userId, since),
+    // D104: lessons from before a new account count in full.
+    accountCreatedAt: profile.createdAt,
   });
   if (!judged.ok) {
     return { ok: false, status: 400, code: 'invalid_time_zone', message: 'Unknown time zone.' };
@@ -131,15 +138,16 @@ export async function runSync(
   for (const { clientResultId, verdict } of judged.value) {
     const p = payloadById.get(clientResultId);
     if (!p) continue;
-    const unreadable = verdict.flags.includes('invalid_time');
+    // D10, D54: stored with the times it was judged by: a fast clock's times moved back to the
+    // server's, an unreadable time as the time it arrived. A resend returns this verdict (D13).
+    const times = serverTimes(p, now);
     await store.insertResult(tx, userId, {
       clientResultId,
       kind: p.kind,
       lessonId: p.lessonId,
       courseId: p.courseId,
-      // D54: an unreadable time is stored as the time it arrived.
-      startedAt: unreadable ? now : new Date(p.startedAt).toISOString(),
-      finishedAt: unreadable ? now : new Date(p.finishedAt).toISOString(),
+      startedAt: times.startedAt,
+      finishedAt: times.finishedAt,
       receivedAt: now,
       localDate: verdict.localDate,
       minutes: verdict.minutes,

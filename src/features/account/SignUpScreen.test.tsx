@@ -36,12 +36,15 @@ describe('SignUpScreen (S11)', () => {
     expect(screen.getAllByRole('checkbox')).toHaveLength(3);
     expect(screen.getByRole('checkbox', { name: 'I am 16 or older' })).toBeOnTheScreen();
     const google = screen.getByRole('button', { name: 'Sign in with Google' });
+    const apple = screen.getByRole('button', { name: 'Sign in with Apple' });
     expect(google).toBeDisabled();
+    expect(apple).toBeDisabled();
     await userEvent.press(screen.getByRole('checkbox', { name: /stores my learning progress/ }));
     await userEvent.press(screen.getByRole('checkbox', { name: 'I accept the terms' }));
     expect(google).toBeDisabled();
     await userEvent.press(screen.getByRole('checkbox', { name: 'I am 16 or older' }));
     expect(google).toBeEnabled();
+    expect(apple).toBeEnabled();
     await userEvent.press(google);
     expect(props.onProvider).toHaveBeenCalledWith('google');
     expect(props.onDone).toHaveBeenCalled();

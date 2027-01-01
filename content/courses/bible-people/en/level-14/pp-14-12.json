@@ -1,0 +1,93 @@
+{
+  "id": "pp-14-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 14,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "For Jonathan's sake",
+  "passageLabel": "The Second Book of Samuel, the ninth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 9,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "David asked if there was any left of Saul's house to whom he might show kindness for Jonathan's sake. He found Mephibosheth, restored his land and fed him at the king's table.",
+  "exercises": [
+    {
+      "id": "pp-14-12-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did Mephibosheth eat from then on?",
+      "options": [
+        "With the Philistines",
+        "Outside the city gate",
+        "In the field with servants",
+        "At the king's table"
+      ],
+      "answer": 3,
+      "explain": "He was treated as one of the king's sons."
+    },
+    {
+      "id": "pp-14-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David asks about Saul's house",
+        "Ziba speaks of Jonathan's lame son",
+        "David sends for him",
+        "David gives him a place at his table"
+      ],
+      "explain": "Loyalty does not end at the grave."
+    },
+    {
+      "id": "pp-14-12-e3",
+      "type": "true_false",
+      "statement": "David took away everything from Jonathan's lame son.",
+      "answer": false,
+      "explain": "David showed kindness to Jonathan's lame son for Jonathan's sake. He kept the promise made years earlier."
+    },
+    {
+      "id": "pp-14-12-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ziba",
+          "right": "Servant who told of Jonathan's son"
+        },
+        {
+          "left": "Mephibosheth",
+          "right": "Lame on his feet"
+        },
+        {
+          "left": "Lo-debar",
+          "right": "Where he had been living"
+        },
+        {
+          "left": "Land of Saul",
+          "right": "Restored to him"
+        }
+      ],
+      "explain": "A covenant of friendship reached the next generation."
+    },
+    {
+      "id": "pp-14-12-e5",
+      "type": "fill_gap",
+      "text": "Fear not: for I will surely shew thee ___ for Jonathan thy father's sake.",
+      "options": [
+        "anger",
+        "justice",
+        "kindness"
+      ],
+      "answer": 2,
+      "explain": "David's first words calmed the trembling man."
+    }
+  ],
+  "reflection": "Who could you bless for the sake of someone you loved?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -58,7 +58,7 @@ flowchart LR
 | Development builds | expo-dev-client (D35) | Step 2 |
 | Server | Supabase: Postgres with RLS, Auth, Edge Functions (Deno), Storage | Step 2 |
 | Client | `@supabase/supabase-js` | Step 2 |
-| Sign-in | expo-apple-authentication, `@react-native-google-signin/google-signin` | Step 2 |
+| Sign-in | expo-apple-authentication, `@react-native-google-signin/google-signin`; email codes through Supabase Auth (PKCE; D105) | Step 2; D105 |
 | Network status | expo-network | Step 2 |
 | Database tests | pgTAP via `supabase test db` | Step 2 |
 | Function database access | `npm:postgres` with a direct connection, for transactions | Step 2 |
@@ -82,18 +82,17 @@ react-native-gesture-handler); removing one is a native change (D90), see the ba
 src/
   app/                      routes (Expo Router); thin screens
     _layout.tsx             fonts, theme, i18n, redirect to onboarding, sheet host (D88)
-    +native-intent.tsx      invite links into the app (D77)
+    +native-intent.tsx      invite links into the app (D77); old course-page links open Home (D106)
     (tabs)/_layout.tsx      Home, Courses, Friends, Me (the road-style tab bar, RoadTabBar)
     (tabs)/index.tsx        Home with the lamp-lit road (S04, S05)
     (tabs)/courses.tsx      Courses (S14)
     (tabs)/friends.tsx      Friends (S19)
     (tabs)/me.tsx           Me (S10, D87)
     settings/               index.tsx (Settings, D87), blocked.tsx (blocked users)
-    onboarding/             index.tsx (language), course.tsx, goal.tsx
-    course/[courseId].tsx   one course's road
+    onboarding/             index.tsx (language; then the start page, sign-up?mode=start, D106)
     lesson/[lessonId].tsx   lesson player (with S09 and S16 inside)
     practice.tsx            Practice (S15)
-    sign-up.tsx, account.tsx  sign-up and consent (S11), account (S13)
+    sign-up.tsx, account.tsx  start page and sign-up with consent (S11, D106), account (S13)
     profile/edit.tsx        username and avatar (S18)
     friends/                add.tsx (S20), [userId].tsx (S21)
     invite/[code].tsx       invite landing (S22)
@@ -208,7 +207,7 @@ function computeStreak(days: DayRecord[], today: LocalDate, opts?: { start?: Str
 
 type Verdict = {
   status: 'accepted' | 'progress_only' | 'rejected';
-  flags: ('future_clock' | 'invalid_time' | 'locked' | 'unknown_lesson' | 'too_fast' | 'too_long' | 'rate_limit' | 'late')[];  // D45, D46, D52
+  flags: ('future_clock' | 'invalid_time' | 'locked' | 'unknown_lesson' | 'too_fast' | 'too_long' | 'rate_limit' | 'late' | 'before_account')[];  // D45, D46, D52, D104
   localDate: LocalDate; minutes: number; isRepeat: boolean; countsForChallenge: boolean;
 };
 
@@ -314,12 +313,14 @@ as parameters so they can be tested.
 type SyncRequest = {
   timeZone: string;                 // phone's IANA zone (D3)
   appVersion: string;
-  results: SessionResultPayload[];  // at most 50, oldest first; SessionResult without `sync` and `flags`
+  results: SessionResultPayload[];  // at most 50, oldest first; SessionResult without `sync`, `flags`, `owner`, `held`
   reviewCursor?: number;            // Step 3 (D64): the last review change the phone has; none = whole queue
 };
 type SyncResponse = {
   verdicts: { clientResultId: string; status: 'accepted' | 'progress_only' | 'rejected';
               flags: string[]; localDate: string; minutes: number }[];
+  unreadable: string[];             // D101: results the server couldn't read: not judged, not stored; the phone holds them
+  deferred: string[];               // D101: later lessons of an unreadable one's course: not judged yet, sent again
   review: {                         // Step 3 (D64)
     cursor: number;                 // the phone sends it back next time
     full: boolean;                  // true: `items` is the whole queue; false: only the changes
@@ -340,6 +341,17 @@ type SyncResponse = {
 ```
 
 An empty `results` list is also the "give me my state" call when the app opens.
+
+D101: each result is read on its own, so one the server can't read never blocks the others. The
+request itself (time zone, app version, cursor, no unknown fields) is still checked as a whole.
+Per result, strict fields (a bad value makes that result unreadable): `clientResultId`, `kind`,
+`courseId`, `lessonId` (required for a lesson), `startedAt`, `finishedAt` (an unreadable time is
+still judged and rejected, D52), `exerciseCount`, `wrongExerciseIds`, `practiceAnswers` (one answer
+per item, each once), and no unknown fields. Lenient fields (a new or bad value becomes a safe one,
+because the server never judges by them): `lang` → `en`, `timeZone` and `localDate` → empty (the
+server uses its own), `estMinutes` → 0 (the catalog's count is used), `mistakes` → 0, `isRepeat` →
+false (the server decides, D9). Size limits stay. A server older than D101 answers 400
+`invalid_request` for the whole upload instead; the phone then splits it (see D101).
 
 The challenge summary (D78), also the reply of the `challenges` function. Other members appear by
 username, avatar and contribution only; `userId` is there only for Block and Report on S23:
@@ -384,7 +396,8 @@ in one transaction after `pg_advisory_xact_lock` on the user ID, so two phones s
 moment can't count anything twice.
 
 **Time.** The server's clock is the truth. A result's day is `finished_at` in the user's saved time
-zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D10).
+zone (D2, D12); a `finished_at` in the future (a phone set fast) is moved back to the server's
+time, with its start, and judged normally (D10); an unreadable time is progress only (D52).
 
 ### The phone's sync engine (Step 2)
 
@@ -457,6 +470,7 @@ zone (D2, D12); a `finished_at` more than 5 minutes in the future is rejected (D
 |---|---|---|---|
 | `development` | development builds with expo-dev-client (Step 2) | development | — |
 | `preview` | testers: Android APK, internal iOS or TestFlight | preview | `preview` |
+| `store-test` | Play internal testing (`.aab`) and TestFlight: real store payments, dev server, no developer tools (D102) | preview | `store-test` |
 | `production` | the stores; build numbers increase automatically | production | `production` |
 
 | Supabase project | Plan | Used for |

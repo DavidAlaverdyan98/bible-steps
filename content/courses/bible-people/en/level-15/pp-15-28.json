@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-28",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 28,
+  "version": 1,
+  "status": "draft",
+  "title": "News of Saul",
+  "passageLabel": "The Second Book of Samuel, the first chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 1,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "A man came with Saul's crown and claimed to have slain him. David mourned and asked how he dared to stretch out his hand against the Lord's anointed.",
+  "exercises": [
+    {
+      "id": "pp-15-28-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the young man bring to David?",
+      "options": [
+        "A golden cup",
+        "Saul's sword only",
+        "Saul's crown and bracelet",
+        "A letter from Achish"
+      ],
+      "answer": 2,
+      "explain": "He expected a reward for his news."
+    },
+    {
+      "id": "pp-15-28-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A man arrives from the camp",
+        "He tells of Saul's death and brings the crown",
+        "David tears his clothes and mourns",
+        "David judges the man"
+      ],
+      "explain": "David kept his hands clean."
+    },
+    {
+      "id": "pp-15-28-e3",
+      "type": "true_false",
+      "statement": "David and his men held a feast when they heard that Saul was dead.",
+      "answer": false,
+      "explain": "David and his men mourned and fasted until evening for Saul. He grieved even for the man who had hunted him."
+    },
+    {
+      "id": "pp-15-28-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Messenger",
+          "right": "An Amalekite who came from the camp"
+        },
+        {
+          "left": "Rent clothes",
+          "right": "David's first reaction"
+        },
+        {
+          "left": "Fasted",
+          "right": "Until even"
+        },
+        {
+          "left": "Judgment",
+          "right": "The man was put to death"
+        }
+      ],
+      "explain": "David would not profit from another's fall."
+    },
+    {
+      "id": "pp-15-28-e5",
+      "type": "fill_gap",
+      "text": "How wast thou not afraid to stretch forth thine hand to destroy the Lord's ___?",
+      "options": [
+        "temple",
+        "altar",
+        "anointed"
+      ],
+      "answer": 2,
+      "explain": "David honoured the office God had given."
+    }
+  ],
+  "reflection": "How do you react when your rival falls?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

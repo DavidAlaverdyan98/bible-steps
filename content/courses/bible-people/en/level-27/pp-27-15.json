@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Eyes to the blind",
+  "passageLabel": "The Book of Job, the twenty-ninth chapter",
+  "passageRef": {
+    "book": "JOB",
+    "chapter": 29,
+    "verses": "11-17"
+  },
+  "estMinutes": 4,
+  "summary": "Looking back, Job told how he had delivered the poor and the fatherless and made the widow's heart sing. He had been eyes to the blind, feet to the lame and a father to the needy.",
+  "exercises": [
+    {
+      "id": "pp-27-15-e1",
+      "type": "fill_gap",
+      "text": "I was eyes to the blind, and feet was I to the ___.",
+      "options": [
+        "strong",
+        "rich",
+        "lame"
+      ],
+      "answer": 2,
+      "explain": "He used what he had for others."
+    },
+    {
+      "id": "pp-27-15-e2",
+      "type": "true_false",
+      "statement": "Job had cared for the poor and the helpless.",
+      "answer": true,
+      "explain": "His faith showed in action."
+    },
+    {
+      "id": "pp-27-15-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Widow",
+          "right": "Her heart sang for joy"
+        },
+        {
+          "left": "Fatherless",
+          "right": "Delivered"
+        },
+        {
+          "left": "Lame",
+          "right": "Job was their feet"
+        },
+        {
+          "left": "Poor",
+          "right": "Job was a father to them"
+        }
+      ],
+      "explain": "Righteousness looks like help."
+    },
+    {
+      "id": "pp-27-15-e4",
+      "type": "multiple_choice",
+      "prompt": "What was Job to the blind?",
+      "options": [
+        "A staff",
+        "A song",
+        "Eyes",
+        "A roof"
+      ],
+      "answer": 2,
+      "explain": "He also was feet to the lame."
+    },
+    {
+      "id": "pp-27-15-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Job remembers his former days",
+        "He tells of rescuing the poor",
+        "He speaks of the widow's joy",
+        "He calls himself a father to the poor"
+      ],
+      "explain": "His goodness reached the weak."
+    }
+  ],
+  "reflection": "For whom could you be eyes or feet this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

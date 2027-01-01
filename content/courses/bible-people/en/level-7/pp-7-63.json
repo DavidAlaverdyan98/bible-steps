@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-63",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 63,
+  "version": 1,
+  "status": "draft",
+  "title": "Be strong and of good courage",
+  "passageLabel": "The Book of Deuteronomy, the thirty-first chapter",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 31,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "At a great age Moses told Israel that he could lead no longer and would not cross the Jordan. He encouraged the people and Joshua to be strong, because the Lord would go before them and not forsake them.",
+  "exercises": [
+    {
+      "id": "pp-7-63-e1",
+      "type": "true_false",
+      "statement": "Moses told the people that he would not cross over the Jordan.",
+      "answer": true,
+      "explain": "The Lord had told him so."
+    },
+    {
+      "id": "pp-7-63-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses speaks to all Israel",
+        "He says he cannot go over",
+        "He calls Joshua in the sight of the people",
+        "He tells him not to fear"
+      ],
+      "explain": "The work of God continues when servants change."
+    },
+    {
+      "id": "pp-7-63-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Moses",
+          "right": "Was a hundred and twenty years old"
+        },
+        {
+          "left": "Joshua",
+          "right": "Was to go over before them"
+        },
+        {
+          "left": "The Lord",
+          "right": "Would go before them"
+        },
+        {
+          "left": "Courage",
+          "right": "Rested on God and not on numbers"
+        }
+      ],
+      "explain": "The aged leader gave his last strength to encourage others."
+    },
+    {
+      "id": "pp-7-63-e4",
+      "type": "fill_gap",
+      "text": "He will not fail thee, neither ___ thee.",
+      "options": [
+        "forsake",
+        "praise",
+        "follow"
+      ],
+      "answer": 0,
+      "explain": "This promise is repeated to later believers."
+    },
+    {
+      "id": "pp-7-63-e5",
+      "type": "multiple_choice",
+      "prompt": "Why were Israel and Joshua not to fear?",
+      "options": [
+        "The Lord would go before them",
+        "Moses would come with them",
+        "Their enemies were asleep",
+        "Their walls were very high"
+      ],
+      "answer": 0,
+      "explain": "God's presence was their courage."
+    }
+  ],
+  "reflection": "Which fear do you need to face by trusting that God goes before you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

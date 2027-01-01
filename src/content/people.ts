@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { PEOPLE_COURSE_ID } from '../domain/config.ts';
 
-import { COURSE_ID, LESSON_ID } from './schema';
+import { CONTENT_LANGUAGES, COURSE_ID, LESSON_ID, localized } from './schema';
 
 /* People of the Bible (D98): content/people.json. Each person is one level of the course
    `bible-people` (level = `order`) and lists that level's lessons, `pp-<order>-<nn>`. */
@@ -10,13 +10,11 @@ import { COURSE_ID, LESSON_ID } from './schema';
 /** The lesson ID code of People of the Bible (D98). */
 export const PEOPLE_LESSON_CODE = 'pp';
 
-const Words = z.strictObject({ en: z.string().min(1), hy: z.string().min(1) });
-
 export const PersonSchema = z.strictObject({
   id: z.string().regex(COURSE_ID),
   order: z.number().int().min(1),
-  name: Words,
-  subtitle: Words,
+  name: localized,
+  subtitle: localized,
   /** The symbol drawn as the person's logo (no faces). */
   icon: z.string().regex(COURSE_ID),
   /** D98: empty until the person has lessons; the app hides them meanwhile. */
@@ -44,14 +42,13 @@ export type LessonPlace = {
 };
 export type LessonPlaces = ReadonlyMap<string, LessonPlace>;
 
-const LANGUAGES = ['en', 'hy'] as const;
-
 /**
- * D98: People of the Bible is its own course (`bible-people`), one level per person, level =
- * `order`. A person lists exactly the lessons of their level, in position order, each in hy and en;
- * no person uses a lesson of another course; every People of the Bible lesson belongs to exactly
- * one person. Every related person exists, nothing appears twice, and names and subtitles have no
- * digits (R14). Returns one message per problem; none means the file is good.
+ * D98, D99: People of the Bible is its own course (`bible-people`), one level per person, level =
+ * `order`. A person lists exactly the lessons of their level, in position order, each in every app
+ * language (hy, en and ru); no person uses a lesson of another course; every People of the Bible
+ * lesson belongs to exactly one person. Every related person exists, nothing appears twice, and
+ * names and subtitles have no digits (R14). Returns one message per problem; none means the file
+ * is good.
  */
 export function checkPeople(data: unknown, lessons: LessonPlaces): string[] {
   const parsed = PeopleFileSchema.safeParse(data);
@@ -75,7 +72,7 @@ export function checkPeople(data: unknown, lessons: LessonPlaces): string[] {
 
   const ids = new Set(people.map((p) => p.id));
   for (const p of people) {
-    for (const lang of LANGUAGES) {
+    for (const lang of CONTENT_LANGUAGES) {
       if (/\d/.test(p.name[lang])) at(p, `name.${lang}`, 'no digits (R14)');
       if (/\d/.test(p.subtitle[lang])) at(p, `subtitle.${lang}`, 'no digits (R14)');
     }
@@ -85,7 +82,7 @@ export function checkPeople(data: unknown, lessons: LessonPlaces): string[] {
         continue;
       }
       const place = lessons.get(id);
-      for (const lang of LANGUAGES) {
+      for (const lang of CONTENT_LANGUAGES) {
         if (!place?.langs.has(lang)) at(p, 'lessons', `${id} has no ${lang} lesson`);
       }
       if (place && (place.course !== PEOPLE_COURSE_ID || place.level !== p.order)) {

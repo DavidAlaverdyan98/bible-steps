@@ -6,59 +6,59 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "After Moses",
-  "passageLabel": "God speaks to Joshua at the start of his book",
+  "title": "Sent to see the land",
+  "passageLabel": "The Book of Numbers, the thirteenth chapter",
   "passageRef": {
-    "book": "JOS",
-    "chapter": 1,
-    "verses": "1-9"
+    "book": "NUM",
+    "chapter": 13,
+    "verses": "16-24"
   },
   "estMinutes": 4,
-  "summary": "Moses is dead, and Joshua must lead a whole nation across the Jordan. God repeats three times that he should be strong and brave, for the task is great. The promise that was with Moses will now be with him.",
+  "summary": "Moses sent twelve men to see Canaan and called Oshea Jehoshua. They searched the land and brought back a great cluster of grapes that two men carried on a staff.",
   "exercises": [
     {
       "id": "pp-8-03-e1",
       "type": "fill_gap",
-      "text": "As I was with Moses, so I will be with ___.",
+      "text": "And Moses called Oshea the son of Nun ___.",
       "options": [
-        "Egypt",
-        "them",
-        "you"
+        "Eleazar",
+        "Caleb",
+        "Jehoshua"
       ],
       "answer": 2,
-      "explain": "Leaders change, but God stays the same."
+      "explain": "This name is the same as the name of Joshua."
     },
     {
       "id": "pp-8-03-e2",
       "type": "true_false",
-      "statement": "God told Joshua to keep to the teaching of Moses without turning right or left.",
+      "statement": "Moses called Oshea the son of Nun Jehoshua.",
       "answer": true,
-      "explain": "Success would come from staying close to God's word."
+      "explain": "This new name speaks of the Lord's salvation."
     },
     {
       "id": "pp-8-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Moses dies",
-        "God speaks to Joshua",
-        "God promises the land",
-        "God promises to go with him everywhere"
+        "Moses sends the men to search",
+        "He renames Oshea",
+        "They bring grapes from the valley",
+        "They return to tell the people"
       ],
-      "explain": "Joshua's strength began with a promise."
+      "explain": "Joshua saw the land long before he led Israel into it."
     },
     {
       "id": "pp-8-03-e4",
       "type": "multiple_choice",
-      "prompt": "How is Moses described in this passage?",
+      "prompt": "How was the great cluster of grapes carried?",
       "options": [
-        "As the father of Joshua",
-        "As the servant of the Lord",
-        "As the builder of cities",
-        "As the king of Israel"
+        "On a chariot with horses",
+        "By two men upon a staff",
+        "In a basket on a donkey",
+        "In the arms of a single man"
       ],
       "answer": 1,
-      "explain": "Joshua had been the helper of this great servant."
+      "explain": "The land was as fruitful as God had promised."
     },
     {
       "id": "pp-8-03-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The Jordan",
-          "right": "The border to cross"
+          "left": "Canaan",
+          "right": "The land they searched"
         },
         {
-          "left": "The book of the law",
-          "right": "Guide for every day"
+          "left": "Grapes",
+          "right": "Brought from the valley of Eshcol"
         },
         {
-          "left": "The sole of the foot",
-          "right": "Every place it steps on will be given"
+          "left": "Oshea",
+          "right": "Renamed by Moses"
         },
         {
-          "left": "Fear",
-          "right": "God speaks to it again and again"
+          "left": "Figs and pomegranates",
+          "right": "Also brought back"
         }
       ],
-      "explain": "God repeats his encouragement because he knows our hearts."
+      "explain": "The fruit was proof that God's word was true."
     }
   ],
-  "reflection": "Which task feels too big for you, and what does God's promise say to it?",
+  "reflection": "What promise of God have you had a first taste of?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

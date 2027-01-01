@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Blessed are those who hear",
+  "passageLabel": "The Gospel of Luke, the eleventh chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 11,
+    "verses": "27-28"
+  },
+  "estMinutes": 4,
+  "summary": "A woman cried out that the one who bore Jesus was blessed. Jesus answered that rather blessed are those who hear the word of God and keep it.",
+  "exercises": [
+    {
+      "id": "pp-29-14-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Jesus call blessed?",
+      "options": [
+        "Those who live in Jerusalem",
+        "Those who are rich",
+        "Those who hear God's word and keep it",
+        "Those who have many sons"
+      ],
+      "answer": 2,
+      "explain": "He pointed to obedience."
+    },
+    {
+      "id": "pp-29-14-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus is speaking",
+        "A woman cries out",
+        "He answers her",
+        "He praises those who keep God's word"
+      ],
+      "explain": "Mary had heard the word and kept it."
+    },
+    {
+      "id": "pp-29-14-e3",
+      "type": "fill_gap",
+      "text": "Yea rather, blessed are they that ___ the word of God, and keep it.",
+      "options": [
+        "debate",
+        "hear",
+        "copy"
+      ],
+      "answer": 1,
+      "explain": "Hearing and doing go together."
+    },
+    {
+      "id": "pp-29-14-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Woman",
+          "right": "Lifted up her voice"
+        },
+        {
+          "left": "Womb",
+          "right": "She praised it"
+        },
+        {
+          "left": "Blessed",
+          "right": "Hear and keep"
+        },
+        {
+          "left": "Word",
+          "right": "Must be kept"
+        }
+      ],
+      "explain": "Mary's faith is an example of this."
+    },
+    {
+      "id": "pp-29-14-e5",
+      "type": "true_false",
+      "statement": "Jesus said the greater blessing is to hear and keep God's word.",
+      "answer": true,
+      "explain": "This blessing is open to all."
+    }
+  ],
+  "reflection": "What part of God's word will you keep this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

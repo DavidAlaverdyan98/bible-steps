@@ -1,0 +1,93 @@
+{
+  "id": "pp-25-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 25,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Purim",
+  "passageLabel": "The Book of Esther, the ninth chapter",
+  "passageRef": {
+    "book": "EST",
+    "chapter": 9,
+    "verses": "20-32"
+  },
+  "estMinutes": 4,
+  "summary": "Mordecai wrote that the days of rest should be kept each year with feasting, sharing food and giving gifts to the poor. The days were called Purim after the lot that Haman had cast.",
+  "exercises": [
+    {
+      "id": "pp-25-14-e1",
+      "type": "true_false",
+      "statement": "The feast was to include gifts to the poor.",
+      "answer": true,
+      "explain": "Joy was to be shared."
+    },
+    {
+      "id": "pp-25-14-e2",
+      "type": "multiple_choice",
+      "prompt": "After what were the days called Purim?",
+      "options": [
+        "The lot Haman cast",
+        "A mountain",
+        "The king's name",
+        "A river"
+      ],
+      "answer": 0,
+      "explain": "Pur means the lot."
+    },
+    {
+      "id": "pp-25-14-e3",
+      "type": "fill_gap",
+      "text": "Days of feasting and joy, and of sending portions one to another, and gifts to the ___.",
+      "options": [
+        "poor",
+        "gate",
+        "king"
+      ],
+      "answer": 0,
+      "explain": "Gratitude overflows to others."
+    },
+    {
+      "id": "pp-25-14-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Haman casts the lot",
+        "God's people are delivered",
+        "Mordecai writes letters",
+        "The days of Purim are kept"
+      ],
+      "explain": "Memory became a yearly celebration."
+    },
+    {
+      "id": "pp-25-14-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pur",
+          "right": "The lot"
+        },
+        {
+          "left": "Feasting",
+          "right": "Gladness shared"
+        },
+        {
+          "left": "Portions",
+          "right": "Sent to one another"
+        },
+        {
+          "left": "Poor",
+          "right": "Received gifts"
+        }
+      ],
+      "explain": "Remembering should make us generous."
+    }
+  ],
+  "reflection": "How do you celebrate God's help, and who else benefits?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

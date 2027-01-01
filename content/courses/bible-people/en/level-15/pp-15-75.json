@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-75",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 75,
+  "version": 1,
+  "status": "draft",
+  "title": "After God's heart",
+  "passageLabel": "The Acts of the Apostles, the thirteenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 13,
+    "verses": "16-23"
+  },
+  "estMinutes": 4,
+  "summary": "Paul told at Antioch how God gave Saul as king, removed him and raised up David. God testified that David was a man after his own heart, and from his seed came Jesus the Saviour.",
+  "exercises": [
+    {
+      "id": "pp-15-75-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Paul say God raised up from David's seed?",
+      "options": [
+        "A second Saul",
+        "A new temple",
+        "A great army",
+        "A Saviour, Jesus"
+      ],
+      "answer": 3,
+      "explain": "The promise to David led to Jesus."
+    },
+    {
+      "id": "pp-15-75-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul stands and speaks in the synagogue",
+        "He tells of Israel and the judges",
+        "He tells of Saul and David",
+        "He proclaims Jesus the Saviour"
+      ],
+      "explain": "God's plan ran through generations."
+    },
+    {
+      "id": "pp-15-75-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Forty years",
+          "right": "Time of Saul's reign"
+        },
+        {
+          "left": "David",
+          "right": "Raised up as king after Saul"
+        },
+        {
+          "left": "Jesus",
+          "right": "Saviour from David's seed"
+        },
+        {
+          "left": "Antioch",
+          "right": "Place of Paul's sermon"
+        }
+      ],
+      "explain": "David's life points to God's faithfulness."
+    },
+    {
+      "id": "pp-15-75-e4",
+      "type": "true_false",
+      "statement": "God said that David was not a man after his own heart.",
+      "answer": false,
+      "explain": "God said of David that he was a man after mine own heart. God valued a willing spirit."
+    },
+    {
+      "id": "pp-15-75-e5",
+      "type": "fill_gap",
+      "text": "I have found David the son of Jesse, a man after mine own heart, which shall fulfil all my ___.",
+      "options": [
+        "debts",
+        "will",
+        "feast"
+      ],
+      "answer": 1,
+      "explain": "The mark of David's heart was willingness."
+    }
+  ],
+  "reflection": "What would it mean for you to be a person after God's heart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-66",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 66,
+  "version": 1,
+  "status": "draft",
+  "title": "A father's last charge",
+  "passageLabel": "The First Book of the Kings, the second chapter",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 2,
+    "verses": "1-4"
+  },
+  "estMinutes": 4,
+  "summary": "As David was about to die, he told Solomon to be strong and to show himself a man. He urged him to keep the charge of the Lord and walk in his ways.",
+  "exercises": [
+    {
+      "id": "pp-15-66-e1",
+      "type": "true_false",
+      "statement": "David told Solomon that the Lord's commands no longer mattered.",
+      "answer": false,
+      "explain": "David told Solomon to keep the charge of the Lord his God. He linked the throne to obedience."
+    },
+    {
+      "id": "pp-15-66-e2",
+      "type": "multiple_choice",
+      "prompt": "What did David say he was about to do?",
+      "options": [
+        "Return to Bethlehem",
+        "Go the way of all the earth",
+        "Go to war once more",
+        "Build another palace"
+      ],
+      "answer": 1,
+      "explain": "He faced death calmly."
+    },
+    {
+      "id": "pp-15-66-e3",
+      "type": "fill_gap",
+      "text": "Be thou strong therefore, and shew thyself a ___.",
+      "options": [
+        "soldier",
+        "man",
+        "king"
+      ],
+      "answer": 1,
+      "explain": "Courage would be needed for the task."
+    },
+    {
+      "id": "pp-15-66-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David's days draw near to die",
+        "He calls Solomon",
+        "He tells him to be strong",
+        "He charges him to keep God's law"
+      ],
+      "explain": "The greatest legacy is a faithful charge."
+    },
+    {
+      "id": "pp-15-66-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Charge",
+          "right": "To walk in God's ways"
+        },
+        {
+          "left": "Law of Moses",
+          "right": "Where God's statutes are written"
+        },
+        {
+          "left": "Prosper",
+          "right": "Promised to the one who keeps them"
+        },
+        {
+          "left": "Israel",
+          "right": "Would not lack a man on the throne if faithful"
+        }
+      ],
+      "explain": "His last words pointed Solomon to God's word."
+    }
+  ],
+  "reflection": "What word would you want your children to remember you by?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

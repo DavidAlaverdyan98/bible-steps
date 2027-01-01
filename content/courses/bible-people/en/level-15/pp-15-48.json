@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-48",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 48,
+  "version": 1,
+  "status": "draft",
+  "title": "Leaving Jerusalem",
+  "passageLabel": "The Second Book of Samuel, the fifteenth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 15,
+    "verses": "13-31"
+  },
+  "estMinutes": 4,
+  "summary": "David fled to spare the city, and Ittai stayed loyal. He sent the ark back and trusted God, then climbed the Mount of Olives weeping with his head covered.",
+  "exercises": [
+    {
+      "id": "pp-15-48-e1",
+      "type": "fill_gap",
+      "text": "And David went up by the ascent of mount Olivet, and ___ as he went up.",
+      "options": [
+        "slept",
+        "sang",
+        "wept"
+      ],
+      "answer": 2,
+      "explain": "Grief and trust walked together."
+    },
+    {
+      "id": "pp-15-48-e2",
+      "type": "true_false",
+      "statement": "David insisted on taking the ark with him as he fled.",
+      "answer": false,
+      "explain": "David sent the ark back into the city. He would not use holy things to secure his throne."
+    },
+    {
+      "id": "pp-15-48-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David leaves the city",
+        "Ittai insists on going with him",
+        "He sends the ark back",
+        "He climbs the Mount of Olives weeping"
+      ],
+      "explain": "He prayed that Ahithophel's counsel might fail."
+    },
+    {
+      "id": "pp-15-48-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ittai",
+          "right": "A stranger who vowed to stay"
+        },
+        {
+          "left": "Zadok",
+          "right": "Took the ark back to Jerusalem"
+        },
+        {
+          "left": "Olivet",
+          "right": "David went up its ascent"
+        },
+        {
+          "left": "Abiathar",
+          "right": "Also went back with the ark"
+        }
+      ],
+      "explain": "Loyalty showed itself when times were hard."
+    },
+    {
+      "id": "pp-15-48-e5",
+      "type": "multiple_choice",
+      "prompt": "What did David say if God had no delight in him?",
+      "options": [
+        "I will fight against him",
+        "Let him do what seemeth good to him",
+        "I will take the ark by force",
+        "I will choose another God"
+      ],
+      "answer": 1,
+      "explain": "He submitted to God's will."
+    }
+  ],
+  "reflection": "What do you release to God when your plans fall apart?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

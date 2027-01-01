@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-27",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 27,
+  "version": 1,
+  "status": "draft",
+  "title": "Love strong as death",
+  "passageLabel": "The Song of Songs, the eighth chapter",
+  "passageRef": {
+    "book": "SNG",
+    "chapter": 8,
+    "verses": "6-7"
+  },
+  "estMinutes": 4,
+  "summary": "The Song of Songs, linked with Solomon, says that love is strong as death. Many waters cannot quench love, and it cannot be bought with all the substance of a house.",
+  "exercises": [
+    {
+      "id": "pp-16-27-e1",
+      "type": "fill_gap",
+      "text": "Many waters cannot quench ___, neither can the floods drown it.",
+      "options": [
+        "fear",
+        "love",
+        "fire"
+      ],
+      "answer": 1,
+      "explain": "These words praise faithful love."
+    },
+    {
+      "id": "pp-16-27-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Seal",
+          "right": "Set me as one upon thine heart"
+        },
+        {
+          "left": "Jealousy",
+          "right": "Cruel as the grave"
+        },
+        {
+          "left": "Coals",
+          "right": "Love's flashes are like fire"
+        },
+        {
+          "left": "Substance",
+          "right": "Love cannot be bought with it"
+        }
+      ],
+      "explain": "Love is a gift, not a purchase."
+    },
+    {
+      "id": "pp-16-27-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Set me as a seal upon thine heart",
+        "Love is strong as death",
+        "Many waters cannot quench love",
+        "Love cannot be bought"
+      ],
+      "explain": "The song celebrates a faithful bond."
+    },
+    {
+      "id": "pp-16-27-e4",
+      "type": "true_false",
+      "statement": "The song says that many waters can easily quench love.",
+      "answer": false,
+      "explain": "The song says many waters cannot quench love. True love is hard to put out."
+    },
+    {
+      "id": "pp-16-27-e5",
+      "type": "multiple_choice",
+      "prompt": "What does the song say love is as strong as?",
+      "options": [
+        "A mountain",
+        "A river",
+        "A sword",
+        "Death"
+      ],
+      "answer": 3,
+      "explain": "Love is a power not easily broken."
+    }
+  ],
+  "reflection": "Who has loved you with a love that did not give up?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

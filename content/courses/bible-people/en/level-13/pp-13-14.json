@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "The spear",
+  "passageLabel": "The First Book of Samuel, the nineteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 19,
+    "verses": "8-17"
+  },
+  "estMinutes": 4,
+  "summary": "Saul again tried to pin David to the wall with a javelin, and sent men to watch his house. Michal let David down through a window and put an image in the bed.",
+  "exercises": [
+    {
+      "id": "pp-13-14-e1",
+      "type": "fill_gap",
+      "text": "So Michal let David down through a ___: and he went, and fled, and escaped.",
+      "options": [
+        "door",
+        "well",
+        "window"
+      ],
+      "answer": 2,
+      "explain": "His flight began in the night."
+    },
+    {
+      "id": "pp-13-14-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Javelin",
+          "right": "Struck the wall"
+        },
+        {
+          "left": "Messengers",
+          "right": "Sent to watch the house"
+        },
+        {
+          "left": "Michal",
+          "right": "Warned David to flee that night"
+        },
+        {
+          "left": "Sick",
+          "right": "What she said David was"
+        }
+      ],
+      "explain": "The man who served the king became a fugitive."
+    },
+    {
+      "id": "pp-13-14-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul strikes with the javelin",
+        "David escapes to his house",
+        "Michal warns and lowers him down",
+        "The messengers find only an image"
+      ],
+      "explain": "God provided a way out through those who loved David."
+    },
+    {
+      "id": "pp-13-14-e4",
+      "type": "multiple_choice",
+      "prompt": "What did Michal put in the bed to trick the messengers?",
+      "options": [
+        "A heap of stones",
+        "A sleeping child",
+        "An image with goat's hair at its head",
+        "A bundle of coins"
+      ],
+      "answer": 2,
+      "explain": "She bought David time to flee."
+    },
+    {
+      "id": "pp-13-14-e5",
+      "type": "true_false",
+      "statement": "Michal helped David escape through a window.",
+      "answer": true,
+      "explain": "Saul's own daughter protected the man he hunted."
+    }
+  ],
+  "reflection": "Who has warned or protected you in danger?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

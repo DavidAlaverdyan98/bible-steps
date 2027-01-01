@@ -1,5 +1,6 @@
 // Checks and report for the app's UI strings (Task 3.8, D30, D68). Pure: callers read the files.
 
+import { LANGUAGE_INFO, LANGUAGES, type Lang } from '../src/domain/languages.ts';
 import { pushMessage, type PushKind } from '../src/domain/push.ts';
 
 export type Strings = Record<string, string>;
@@ -7,7 +8,7 @@ export type Strings = Record<string, string>;
 const PUSH_KINDS: readonly PushKind[] = ['friend_joined', 'target_reached'];
 
 /** Server-side challenge push texts (src/domain/push.ts), flattened for checks and hy-review. */
-export function pushStrings(lang: 'hy' | 'en'): Strings {
+export function pushStrings(lang: Lang): Strings {
   const out: Strings = {};
   for (const kind of PUSH_KINDS) {
     const m = pushMessage(kind, lang);
@@ -37,9 +38,8 @@ export const NUMBER_PLACEHOLDERS = [
   'max',
 ] as const;
 
-/** Armenian strings that rightly have no Armenian letters: names and pure layouts. */
-export const SAME_IN_BOTH = [
-  'common.languageName.en',
+/** Translations that rightly have none of their own letters: names and pure layouts. */
+export const SAME_IN_ALL = [
   'lesson.placed',
   'me.courseValue',
   'milestone.certificateBrand',
@@ -49,12 +49,34 @@ export const SAME_IN_BOTH = [
   'support.storeGoogle',
 ] as const;
 
-const PLACEHOLDER = 'TODO-HY';
-const ARMENIAN = /[Ա-և]/;
+const PLURAL = /_(zero|one|two|few|many|other)$/;
 // A stop ends the string (possibly inside quotes) or precedes another sentence.
 // Leave separators inside clock times, URLs and label/value pairs alone.
 const LATIN_SENTENCE_STOP = /:[»”’"')\]]*(?:\s*$|\s+[«“"'(]?\p{Lu}|[Ա-Ֆ])/u;
-const PLURAL = /_(one|other)$/;
+
+/** One language's own writing rules, beyond the shared checks. */
+const STYLE: Partial<Record<Lang, { test: (text: string) => boolean; problem: string }[]>> = {
+  hy: [
+    {
+      test: (text) => LATIN_SENTENCE_STOP.test(text),
+      problem: 'uses ":" as a sentence end. Use the Armenian full stop "։" (U+0589).',
+    },
+  ],
+  ru: [
+    {
+      test: (text) => /пожертв/iu.test(text),
+      problem: 'says "пожертвование"; say "поддержать" (D92, D99)',
+    },
+    {
+      test: (text) => /(?<!\p{L})(еще|ее|нее)(?!\p{L})/iu.test(text),
+      problem: 'leaves out "ё" (ещё, её); always write it (D99)',
+    },
+    {
+      test: (text) => /[\p{Ll},:;]\s+(Вы|Вас|Вам|Вами|Ваш\p{L}*)(?!\p{L})/u.test(text),
+      problem: 'writes "Вы" with a capital inside a sentence; polite "вы" is small (D99)',
+    },
+  ],
+};
 
 /** Every string in a nested JSON object, keyed by its dotted path. */
 export function flatten(value: unknown, prefix = ''): Strings {
@@ -72,46 +94,66 @@ export function placeholders(text: string): string[] {
   return [...text.matchAll(/{{\s*([^}]+?)\s*}}/g)].map((m) => m[1] ?? '').sort();
 }
 
-/** Every problem with the two languages' UI strings; empty when all is well. */
-export function checkStrings(en: Strings, hy: Strings): string[] {
+/** Each language's UI strings, flattened. English is the source and must be there. */
+export type Translations = { en: Strings } & Partial<Record<Lang, Strings>>;
+
+/**
+ * Every problem with the languages' UI strings; empty when all is well (AGENTS #8, D30, D68, D99).
+ * Every language has every English key; a plural key has exactly its language's plural forms.
+ */
+export function checkStrings(all: Translations): string[] {
   const issues: string[] = [];
-  const langs = { en, hy };
-  for (const [lang, own] of Object.entries(langs)) {
-    const other = lang === 'en' ? hy : en;
-    for (const key of Object.keys(other)) {
-      if (!(key in own)) issues.push(`${lang}: missing ${key}`);
+  const { en } = all;
+  // A plural key: its English `_other` form exists (`too_many` alone is an ordinary key).
+  const pluralBase = (key: string) => {
+    const stem = key.replace(PLURAL, '');
+    return stem !== key && `${stem}_other` in en ? stem : null;
+  };
+  const base = (key: string) => pluralBase(key) ?? key;
+  const enBases = new Set(Object.keys(en).map(base));
+  const enPlural = new Set(Object.keys(en).map(pluralBase).filter((b) => b !== null));
+  const sourceOf = (key: string) => en[key] ?? en[`${base(key)}_other`];
+
+  for (const lang of LANGUAGES) {
+    const own = all[lang];
+    if (!own) continue;
+    const info = LANGUAGE_INFO[lang];
+    const forms = info.plurals.map((p) => `_${p}`);
+    // Keys: English's, with this language's plural forms.
+    for (const key of new Set(Object.keys(en).map(base))) {
+      const wanted = enPlural.has(key) ? forms.map((f) => key + f) : [key];
+      for (const k of wanted) if (!(k in own)) issues.push(`${lang}: missing ${k}`);
     }
     for (const [key, text] of Object.entries(own)) {
+      if (!enBases.has(base(key))) issues.push(`en: missing ${key}`);
+      const plural = pluralBase(key) === null ? null : PLURAL.exec(key);
+      if (plural && !forms.includes(`_${plural[1] ?? ''}`)) {
+        issues.push(`${lang}: ${key} is not a plural form of ${info.englishName} (${info.plurals.join(', ')})`);
+      }
       if (text.trim() === '') issues.push(`${lang}: ${key} is empty`);
-      if (text.includes(PLACEHOLDER)) issues.push(`${lang}: ${key} still says ${PLACEHOLDER}`);
+      const todo = /TODO-[A-Z]{2,3}/.exec(text)?.[0];
+      if (todo) issues.push(`${lang}: ${key} still says ${todo}`);
       for (const p of placeholders(text)) {
         const [name, format] = p.split(',').map((s) => s.trim());
         if (NUMBER_PLACEHOLDERS.some((n) => n === name) && format !== 'number') {
           issues.push(`${lang}: ${key} shows {{${name}}} without ", number" (D68)`);
         }
-        if (name === 'count' && !PLURAL.test(key)) {
-          issues.push(`${lang}: ${key} uses {{count}} but has no _one/_other forms`);
+        if (name === 'count' && !plural) {
+          issues.push(`${lang}: ${key} uses {{count}} but has no plural forms`);
         }
       }
-      const plural = PLURAL.exec(key);
-      if (plural) {
-        const twin = key.replace(PLURAL, plural[1] === 'one' ? '_other' : '_one');
-        if (!(twin in own)) issues.push(`${lang}: ${key} has no ${twin}`);
+      if (lang === 'en') continue;
+      const source = sourceOf(key);
+      if (source !== undefined && placeholders(text).join() !== placeholders(source).join()) {
+        issues.push(`${lang}: ${key} has different placeholders from en`);
       }
-    }
-  }
-  for (const [key, text] of Object.entries(hy)) {
-    if (LATIN_SENTENCE_STOP.test(text)) {
-      issues.push(
-        `hy: ${key} uses ":" as a sentence end. Use the Armenian full stop "։" (U+0589).`,
-      );
-    }
-    const enText = en[key];
-    if (enText !== undefined && placeholders(text).join() !== placeholders(enText).join()) {
-      issues.push(`hy: ${key} has different placeholders from en`);
-    }
-    if (!ARMENIAN.test(text) && !SAME_IN_BOTH.some((k) => k === key) && text.trim() !== '') {
-      issues.push(`hy: ${key} has no Armenian letters (still English?)`);
+      const letters = info.letters;
+      if (letters && !letters.test(text) && !SAME_IN_ALL.some((k) => k === key) && text.trim() !== '') {
+        issues.push(`${lang}: ${key} has no ${info.englishName} letters (still English?)`);
+      }
+      for (const rule of STYLE[lang] ?? []) {
+        if (rule.test(text)) issues.push(`${lang}: ${key} ${rule.problem}`);
+      }
     }
   }
   return issues;
@@ -126,6 +168,7 @@ export const SCREEN_OF_GROUP: Record<string, string> = {
   me: 'Me and settings (S10)',
   account: 'Sign up and account (S11, S13)',
   courses: 'Course catalog (S14)',
+  people: 'Bible Heroes (S26–S27)',
   practice: 'Practice (S15)',
   milestone: 'Level and course complete (S16)',
   reminders: 'Reminders (S17 and the notification)',
@@ -167,7 +210,7 @@ export function earlierStatuses(markdown: string): Map<string, { hy: string; sta
     const key = /^`([^`]+)`$/.exec(cells[1] ?? '')?.[1];
     const status = cells.at(-2);
     if (key && cells.length >= 5 && status !== undefined) {
-      rows.set(key, { hy: unescapeCell(cells[2] ?? ''), status });
+      rows.set(key, { hy: unescapeCell(cells[2] ?? ''), status: unescapeCell(status) });
     }
   }
   return rows;

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-32",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 32,
+  "version": 1,
+  "status": "draft",
+  "title": "No reward for murder",
+  "passageLabel": "The Second Book of Samuel, the fourth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 4,
+    "verses": "5-12"
+  },
+  "estMinutes": 4,
+  "summary": "Two captains killed Saul's son Ish-bosheth in his bed and brought his head to David, expecting favour. David condemned them for killing a righteous man.",
+  "exercises": [
+    {
+      "id": "pp-15-32-e1",
+      "type": "true_false",
+      "statement": "David gave a rich reward to the men who brought him Ish-bosheth's head.",
+      "answer": false,
+      "explain": "David did not reward the men who brought him Ish-bosheth's head. He rejected murder done for his benefit."
+    },
+    {
+      "id": "pp-15-32-e2",
+      "type": "multiple_choice",
+      "prompt": "How did the captains describe their deed?",
+      "options": [
+        "As the Lord avenging David",
+        "As a mistake",
+        "As self-defence",
+        "As an accident"
+      ],
+      "answer": 0,
+      "explain": "They used God's name to excuse murder."
+    },
+    {
+      "id": "pp-15-32-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The captains enter the house at noon",
+        "They kill Ish-bosheth on his bed",
+        "They bring the head to David",
+        "David condemns them"
+      ],
+      "explain": "David refused to gain the throne by crime."
+    },
+    {
+      "id": "pp-15-32-e4",
+      "type": "fill_gap",
+      "text": "When wicked men have slain a ___ person in his own house upon his bed, shall I not require his blood?",
+      "options": [
+        "righteous",
+        "wealthy",
+        "foreign"
+      ],
+      "answer": 0,
+      "explain": "David judged the deed by what it was."
+    },
+    {
+      "id": "pp-15-32-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Rechab and Baanah",
+          "right": "Captains who did the deed"
+        },
+        {
+          "left": "Ish-bosheth",
+          "right": "Saul's son slain at noon"
+        },
+        {
+          "left": "Hebron",
+          "right": "Where the head was brought"
+        },
+        {
+          "left": "Abner",
+          "right": "In whose sepulchre the head was buried"
+        }
+      ],
+      "explain": "A kingdom built on treachery is not God's way."
+    }
+  ],
+  "reflection": "Would you refuse a benefit that came through wrong?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

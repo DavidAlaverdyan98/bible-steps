@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-42",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 42,
+  "version": 1,
+  "status": "draft",
+  "title": "Show me your glory",
+  "passageLabel": "The Book of Exodus, the thirty-third chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 33,
+    "verses": "18-23"
+  },
+  "estMinutes": 4,
+  "summary": "Moses asked to see God's glory, and God said that all his goodness would pass before him. No one could see his face and live, so he hid Moses in a cleft of the rock.",
+  "exercises": [
+    {
+      "id": "pp-7-42-e1",
+      "type": "true_false",
+      "statement": "God said that no one could see his face and live.",
+      "answer": true,
+      "explain": "So he protected Moses while his glory passed by."
+    },
+    {
+      "id": "pp-7-42-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses asks to see God's glory",
+        "God promises that his goodness will pass by",
+        "God places him in the rock",
+        "God passes by and proclaims his name"
+      ],
+      "explain": "Christians believe that God's glory is seen in Christ."
+    },
+    {
+      "id": "pp-7-42-e3",
+      "type": "fill_gap",
+      "text": "I will make all my ___ pass before thee.",
+      "options": [
+        "goodness",
+        "treasures",
+        "soldiers"
+      ],
+      "answer": 0,
+      "explain": "God's glory is shown in his goodness."
+    },
+    {
+      "id": "pp-7-42-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did God put Moses while his glory passed?",
+      "options": [
+        "Inside a cave by the sea",
+        "Behind the curtain of a tent",
+        "In a cleft of the rock",
+        "Under a palm tree"
+      ],
+      "answer": 2,
+      "explain": "God covered him there with his hand."
+    },
+    {
+      "id": "pp-7-42-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Shew me thy glory",
+          "right": "Moses' request"
+        },
+        {
+          "left": "Goodness",
+          "right": "What God promised would pass by"
+        },
+        {
+          "left": "The rock",
+          "right": "A place beside the Lord"
+        },
+        {
+          "left": "God's hand",
+          "right": "Covered Moses as he passed"
+        }
+      ],
+      "explain": "Moses longed to know God more deeply."
+    }
+  ],
+  "reflection": "What would you like to know better about God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,35 +6,35 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "A father who searched",
-  "passageLabel": "Joseph and the boy Jesus in the Gospel of Luke",
+  "title": "Keeping God's law",
+  "passageLabel": "The Gospel of Luke, the second chapter",
   "passageRef": {
     "book": "LUK",
     "chapter": 2,
-    "verses": "41-52"
+    "verses": "21-24"
   },
   "estMinutes": 4,
-  "summary": "Every year Joseph goes with his family to the Passover feast in Jerusalem. When Jesus is twelve, he stays behind, and Joseph and Mary look for him for days. In the temple Joseph hears Jesus speak of another Father.",
+  "summary": "The child was circumcised and named Jesus on the eighth day. His parents then took him to Jerusalem to present him to the Lord and offered a pair of birds, as the law said.",
   "exercises": [
     {
       "id": "pp-30-05-e1",
       "type": "multiple_choice",
-      "prompt": "In what did Jesus grow after this, as Luke says?",
+      "prompt": "What offering did they bring?",
       "options": [
-        "In anger",
-        "In riches",
-        "In fame through the whole land",
-        "In wisdom and in favour with God and people"
+        "A bag of silver only",
+        "A young bullock",
+        "A lamb and a ram",
+        "A pair of turtledoves or young pigeons"
       ],
       "answer": 3,
-      "explain": "Joseph's home gave him room to grow."
+      "explain": "This was the offering the law allowed for the poor."
     },
     {
       "id": "pp-30-05-e2",
       "type": "true_false",
-      "statement": "After this Jesus no longer listened to Joseph.",
-      "answer": false,
-      "explain": "He went home with them and was obedient to them."
+      "statement": "Joseph and Mary kept the law for their child.",
+      "answer": true,
+      "explain": "They were faithful in ordinary duties."
     },
     {
       "id": "pp-30-05-e3",
@@ -42,50 +42,50 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The yearly journey",
-          "right": "Joseph keeps God's feast"
+          "left": "Eighth day",
+          "right": "Circumcision"
         },
         {
-          "left": "The caravan",
-          "right": "Relatives and friends on the road"
+          "left": "Jesus",
+          "right": "The name given"
         },
         {
-          "left": "The temple",
-          "right": "Where they find Jesus"
+          "left": "Jerusalem",
+          "right": "Where they presented him"
         },
         {
-          "left": "The house in Nazareth",
-          "right": "Where Jesus obeys"
+          "left": "Turtledoves",
+          "right": "The offering"
         }
       ],
-      "explain": "This is the last scene in which Joseph appears in the Gospels."
+      "explain": "Their faith showed in small acts."
     },
     {
       "id": "pp-30-05-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The family goes up to the feast",
-        "Jesus stays in Jerusalem",
-        "The parents find him",
-        "Jesus grows up in Nazareth"
+        "Eight days pass",
+        "The child is named",
+        "The days of purification end",
+        "They go to Jerusalem"
       ],
-      "explain": "Joseph disappears quietly from the story, but his faithful care remains."
+      "explain": "Joseph raised the boy within God's law."
     },
     {
       "id": "pp-30-05-e5",
       "type": "fill_gap",
-      "text": "Your father and I have been ___ for you, said Mary.",
+      "text": "They brought him to Jerusalem, to ___ him to the Lord.",
       "options": [
-        "searching",
-        "singing",
-        "cooking"
+        "present",
+        "name",
+        "hide"
       ],
       "answer": 0,
-      "explain": "Mary calls Joseph his father, for he lived as a father for him."
+      "explain": "Every firstborn male belonged to God."
     }
   ],
-  "reflection": "Who has cared for you faithfully without many words, and how could you thank them?",
+  "reflection": "Which ordinary duty can you do faithfully today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

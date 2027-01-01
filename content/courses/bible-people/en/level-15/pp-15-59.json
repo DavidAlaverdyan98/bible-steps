@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-59",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 59,
+  "version": 1,
+  "status": "draft",
+  "title": "Water from Bethlehem",
+  "passageLabel": "The Second Book of Samuel, the twenty-third chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 23,
+    "verses": "13-17"
+  },
+  "estMinutes": 4,
+  "summary": "David longed for water from the well of Bethlehem, and three mighty men broke through the enemy to get it. He would not drink it but poured it out to the Lord.",
+  "exercises": [
+    {
+      "id": "pp-15-59-e1",
+      "type": "multiple_choice",
+      "prompt": "How many mighty men brought the water?",
+      "options": [
+        "One",
+        "Three",
+        "Thirty",
+        "Seven"
+      ],
+      "answer": 1,
+      "explain": "They risked their lives for a wish."
+    },
+    {
+      "id": "pp-15-59-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David longs for water",
+        "Three men break through the host",
+        "They bring it to David",
+        "He pours it out to the Lord"
+      ],
+      "explain": "Loyalty and reverence met."
+    },
+    {
+      "id": "pp-15-59-e3",
+      "type": "fill_gap",
+      "text": "Is not this the ___ of the men that went in jeopardy of their lives?",
+      "options": [
+        "gift",
+        "water",
+        "blood"
+      ],
+      "answer": 2,
+      "explain": "He saw the water as their life."
+    },
+    {
+      "id": "pp-15-59-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Bethlehem",
+          "right": "The town of David's youth"
+        },
+        {
+          "left": "Well",
+          "right": "By the gate"
+        },
+        {
+          "left": "Host",
+          "right": "Of the Philistines around the city"
+        },
+        {
+          "left": "Poured out",
+          "right": "What David did with the water"
+        }
+      ],
+      "explain": "Honour for sacrifice is shown by not using it lightly."
+    },
+    {
+      "id": "pp-15-59-e5",
+      "type": "true_false",
+      "statement": "David poured out the water to the Lord instead of drinking it.",
+      "answer": true,
+      "explain": "He would not enjoy what cost others such risk."
+    }
+  ],
+  "reflection": "Whose sacrifice for you should you honour, not waste?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

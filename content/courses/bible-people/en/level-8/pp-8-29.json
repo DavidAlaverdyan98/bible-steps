@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-29",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 29,
+  "version": 1,
+  "status": "draft",
+  "title": "The death of Joshua",
+  "passageLabel": "The Book of Joshua, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 24,
+    "verses": "29-31"
+  },
+  "estMinutes": 4,
+  "summary": "Joshua, the servant of the Lord, died at a hundred and ten years old and was buried in his own inheritance. Israel served the Lord all his days and the days of the elders who outlived him.",
+  "exercises": [
+    {
+      "id": "pp-8-29-e1",
+      "type": "fill_gap",
+      "text": "Joshua the son of Nun, the ___ of the Lord, died.",
+      "options": [
+        "prophet",
+        "king",
+        "servant"
+      ],
+      "answer": 2,
+      "explain": "This is a high honour given to him at the end."
+    },
+    {
+      "id": "pp-8-29-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Timnath-serah",
+          "right": "Where Joshua was buried"
+        },
+        {
+          "left": "Mount Ephraim",
+          "right": "The region of his inheritance"
+        },
+        {
+          "left": "The elders",
+          "right": "Had seen the works of the Lord"
+        },
+        {
+          "left": "Servant of the Lord",
+          "right": "The title given to Joshua"
+        }
+      ],
+      "explain": "The same title was given to Moses."
+    },
+    {
+      "id": "pp-8-29-e3",
+      "type": "true_false",
+      "statement": "Israel served the Lord all the days of Joshua.",
+      "answer": true,
+      "explain": "His faithful life had a lasting influence."
+    },
+    {
+      "id": "pp-8-29-e4",
+      "type": "multiple_choice",
+      "prompt": "How old was Joshua when he died?",
+      "options": [
+        "Sixty years",
+        "Eighty years",
+        "A hundred and ten years",
+        "A hundred and fifty years"
+      ],
+      "answer": 2,
+      "explain": "He lived to see God's promises fulfilled."
+    },
+    {
+      "id": "pp-8-29-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joshua speaks to the people",
+        "He sends them to their inheritances",
+        "He dies at a great age",
+        "Israel serves the Lord in the elders' days"
+      ],
+      "explain": "The next generation would face the challenge of remembering."
+    }
+  ],
+  "reflection": "What legacy of faith would you like to leave behind?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

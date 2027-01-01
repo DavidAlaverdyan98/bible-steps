@@ -6,22 +6,22 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "The work is not finished",
-  "passageLabel": "Esther pleads again in the book of Esther",
+  "title": "The golden sceptre",
+  "passageLabel": "The Book of Esther, the fifth chapter",
   "passageRef": {
     "book": "EST",
-    "chapter": 8,
+    "chapter": 5,
     "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "Haman is gone, but his letters are still on their way to all the provinces. Esther falls at the king's feet and weeps, because her people are still in danger. The king holds out his sceptre again and allows her and Mordecai to write a new law.",
+  "summary": "On the third day Esther stood in the inner court, and the king held out to her the golden sceptre. She invited the king and Haman to a banquet, and then to a second one the next day.",
   "exercises": [
     {
       "id": "pp-25-08-e1",
       "type": "true_false",
-      "statement": "Esther told the king how she and Mordecai were related.",
+      "statement": "The king held out the golden sceptre to Esther.",
       "answer": true,
-      "explain": "The secret that she had kept so long was now out."
+      "explain": "Her life was spared."
     },
     {
       "id": "pp-25-08-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Haman's house",
-          "right": "Is given to Esther"
+          "left": "Third day",
+          "right": "When she went in"
         },
         {
-          "left": "The old law",
-          "right": "Cannot be cancelled"
+          "left": "Sceptre",
+          "right": "Sign of favour"
         },
         {
-          "left": "The new law",
-          "right": "May be written"
+          "left": "Banquet",
+          "right": "Prepared for the king and Haman"
         },
         {
-          "left": "Esther's tears",
-          "right": "Show her love for her people"
+          "left": "Half",
+          "right": "Offered to her request"
         }
       ],
-      "explain": "Real help goes on until the danger is truly over."
+      "explain": "Wisdom waits for the right moment."
     },
     {
       "id": "pp-25-08-e3",
       "type": "multiple_choice",
-      "prompt": "What did the king give to Mordecai?",
+      "prompt": "What did Esther first ask of the king?",
       "options": [
-        "The ring that Haman had worn",
-        "A ship",
-        "The palace garden",
-        "His own bed"
+        "Come to a banquet with Haman",
+        "Give her half the kingdom",
+        "Free all prisoners",
+        "Punish Haman now"
       ],
       "answer": 0,
-      "explain": "Power passed from a man full of hatred to a man who cared for his people."
+      "explain": "She chose the right moment."
     },
     {
       "id": "pp-25-08-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Esther tells who Mordecai is",
-        "Mordecai receives the ring",
-        "Esther falls at the king's feet",
-        "The king lets them write"
+        "Esther puts on royal apparel",
+        "The king sees her",
+        "He holds out the sceptre",
+        "She invites him to a banquet"
       ],
-      "explain": "Esther used her influence not once but as long as it was needed."
+      "explain": "Courage and patience worked together."
     },
     {
       "id": "pp-25-08-e5",
       "type": "fill_gap",
-      "text": "How can I bear to see the ___ of my family? asked Esther.",
+      "text": "And the king held out to Esther the golden ___ that was in his hand.",
       "options": [
-        "destruction",
-        "wedding",
-        "journey"
+        "sceptre",
+        "cup",
+        "ring"
       ],
       "answer": 0,
-      "explain": "She was safe herself, but she could not be happy alone."
+      "explain": "This sign showed his favour."
     }
   ],
-  "reflection": "Which good thing that you have begun still needs you to finish it?",
+  "reflection": "Where is it wiser to wait than to speak at once?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

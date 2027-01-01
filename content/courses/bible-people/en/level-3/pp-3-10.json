@@ -6,22 +6,22 @@
   "position": 10,
   "version": 1,
   "status": "draft",
-  "title": "Looking for a city",
-  "passageLabel": "Abraham and Sarah in the letter to the Hebrews",
+  "title": "A new name: Abraham",
+  "passageLabel": "The Book of Genesis, the seventeenth chapter",
   "passageRef": {
-    "book": "HEB",
-    "chapter": 11,
-    "verses": "8-19"
+    "book": "GEN",
+    "chapter": 17,
+    "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "The letter to the Hebrews remembers Abraham and Sarah as people who went on trusting when they saw very little. They lived in tents in the land that was promised to them, like strangers. They were waiting for a city whose builder is God.",
+  "summary": "When Abram was ninety-nine years old, God appeared to him and told him to walk before him and be blameless. He gave him the name Abraham, father of many nations, and made an everlasting covenant with him and his offspring.",
   "exercises": [
     {
       "id": "pp-3-10-e1",
       "type": "true_false",
-      "statement": "Hebrews mentions only Abraham and leaves out Sarah.",
+      "statement": "God promised to be Abraham's God only until Abraham died.",
       "answer": false,
-      "explain": "It says that Sarah too received strength, because she trusted the one who had promised."
+      "explain": "God promised to be God to Abraham and to his children after him. The covenant was about a relationship, not only about land and descendants."
     },
     {
       "id": "pp-3-10-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The tents",
-          "right": "Life as strangers"
+          "left": "Abram",
+          "right": "The old name"
         },
         {
-          "left": "The city",
-          "right": "What they were waiting for"
+          "left": "Abraham",
+          "right": "The new name"
         },
         {
-          "left": "Isaac and Jacob",
-          "right": "Heirs of the same promise"
+          "left": "The Almighty God",
+          "right": "How God made himself known"
         },
         {
-          "left": "The stars and the sand",
-          "right": "Their many descendants"
+          "left": "The covenant",
+          "right": "Everlasting between God and his people"
         }
       ],
-      "explain": "Their home on earth was light, but their hope was firm."
+      "explain": "A new name marked a new stage of God's promise."
     },
     {
       "id": "pp-3-10-e3",
       "type": "multiple_choice",
-      "prompt": "What did Abraham believe on the mountain, according to Hebrews?",
+      "prompt": "What does the new name Abraham point to?",
       "options": [
-        "That the angel was a dream",
-        "That the journey was a mistake",
-        "That God could raise the dead",
-        "That Isaac would run away"
+        "He would rule as king over Egypt",
+        "He would build a temple of stone",
+        "He would be a father of many nations",
+        "He would be a great hunter of beasts"
       ],
       "answer": 2,
-      "explain": "This is how the letter explains his courage."
+      "explain": "God named him for a future that could not yet be seen."
     },
     {
       "id": "pp-3-10-e4",
       "type": "fill_gap",
-      "text": "Abraham went out without ___ where he was going.",
+      "text": "I am the Almighty God; walk before me, and be thou ___.",
       "options": [
-        "asking",
-        "knowing",
-        "caring"
+        "silent",
+        "perfect",
+        "wealthy"
       ],
       "answer": 1,
-      "explain": "Faith does not mean having a map of the whole road."
+      "explain": "The call was to live wholly and openly in God's presence."
     },
     {
       "id": "pp-3-10-e5",
       "type": "order_events",
-      "prompt": "Put the thoughts in the order of the passage.",
+      "prompt": "Put these events in order.",
       "items": [
-        "Abraham obeys and goes out",
-        "Sarah receives strength to have a child",
-        "They call themselves strangers",
-        "Abraham is ready to give Isaac"
+        "The Lord appears to Abram",
+        "Abram falls on his face",
+        "God changes his name to Abraham",
+        "God promises an everlasting covenant"
       ],
-      "explain": "Their whole life became one long answer to one word from God."
+      "explain": "God spoke, Abram bowed, and the promise was sealed with a name."
     }
   ],
-  "reflection": "What are you hoping for that cannot be seen yet?",
+  "reflection": "What would it mean to walk before God with your whole life?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

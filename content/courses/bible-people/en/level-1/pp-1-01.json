@@ -6,28 +6,28 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "Alone in a beautiful garden",
-  "passageLabel": "The first man and the first woman in Genesis",
+  "title": "Made in God's image",
+  "passageLabel": "The Book of Genesis, the first chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 2,
-    "verses": "4-25"
+    "chapter": 1,
+    "verses": "26-31"
   },
   "estMinutes": 4,
-  "summary": "God plants a garden in Eden and places the man there to work it and take care of it. The man gives a name to every living creature, but he finds no one who is truly like him. Then God makes the woman, and the man welcomes her with words of joy.",
+  "summary": "On the sixth day God made human beings in his own image, male and female. He blessed them, gave them the care of the earth and its creatures, and saw that all he had made was very good.",
   "exercises": [
     {
       "id": "pp-1-01-e1",
       "type": "multiple_choice",
-      "prompt": "Why did God bring the animals to the man?",
+      "prompt": "What did God tell the first people to do?",
       "options": [
-        "To see what he would call them",
-        "To test his courage",
-        "To keep him awake",
-        "To teach him to hunt"
+        "Fill the earth and care for it",
+        "Stay hidden inside a deep cave",
+        "Count all the stars of the sky",
+        "Build a city with a high tower"
       ],
       "answer": 0,
-      "explain": "Giving names was the man's first shared work with God."
+      "explain": "God blessed them and gave them the earth and its living things to look after."
     },
     {
       "id": "pp-1-01-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The garden",
-          "right": "A home and a task"
+          "left": "Fish",
+          "right": "The sea"
         },
         {
-          "left": "The names",
-          "right": "The man knows the animals"
+          "left": "Birds",
+          "right": "The air"
         },
         {
-          "left": "The deep sleep",
-          "right": "God works while the man rests"
+          "left": "People",
+          "right": "The image of God"
         },
         {
-          "left": "The woman",
-          "right": "The partner he lacked"
+          "left": "Green plants",
+          "right": "Food for the animals"
         }
       ],
-      "explain": "Everything was given to them before they had done anything to earn it."
+      "explain": "The passage shows each part of the world in its place, with people set over it as caretakers."
     },
     {
       "id": "pp-1-01-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God plants the garden",
-        "The man names the animals",
-        "He falls into a deep sleep",
-        "He meets the woman"
+        "God says, let us make man in our image",
+        "God creates them male and female",
+        "God blesses them and gives them a task",
+        "God sees that everything is very good"
       ],
-      "explain": "Even in a perfect place a person needs someone to share it with."
+      "explain": "God speaks, creates, blesses and then looks with joy at his work."
     },
     {
       "id": "pp-1-01-e4",
       "type": "true_false",
-      "statement": "Four rivers came from the river that watered the garden.",
-      "answer": true,
-      "explain": "The first home of people was a place of plenty."
+      "statement": "God made only the man in his own image, not the woman.",
+      "answer": false,
+      "explain": "The text says that God created them male and female, and both share his image."
     },
     {
       "id": "pp-1-01-e5",
       "type": "fill_gap",
-      "text": "The man said: this is bone of my ___.",
+      "text": "God looked at everything he had made, and it was very ___.",
       "options": [
-        "dreams",
-        "garden",
-        "bones"
+        "small",
+        "strange",
+        "good"
       ],
       "answer": 2,
-      "explain": "These are the first words of a human being that the Bible quotes."
+      "explain": "Once human beings were there, God called the whole of his work very good."
     }
   ],
-  "reflection": "With whom do you share the good things God has given you?",
+  "reflection": "What changes when you see every person as made in God's image?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-1-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 1,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Adam and Christ",
+  "passageLabel": "Paul's letter to the Romans, the fifth chapter",
+  "passageRef": {
+    "book": "ROM",
+    "chapter": 5,
+    "verses": "12-21"
+  },
+  "estMinutes": 4,
+  "summary": "Paul sets Adam and Jesus Christ side by side. Through one man sin and death came into the world, and through one man's obedience God's free gift of grace and life overflows to many.",
+  "exercises": [
+    {
+      "id": "pp-1-11-e1",
+      "type": "fill_gap",
+      "text": "Where sin abounded, ___ did much more abound.",
+      "options": [
+        "silence",
+        "anger",
+        "grace"
+      ],
+      "answer": 2,
+      "explain": "God's kindness in Christ is stronger than all human failure."
+    },
+    {
+      "id": "pp-1-11-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Sin enters the world through one man",
+        "Death spreads to all people",
+        "God gives his free gift through Jesus Christ",
+        "Grace reigns and leads to eternal life"
+      ],
+      "explain": "Paul moves from the problem to God's far greater answer."
+    },
+    {
+      "id": "pp-1-11-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Adam",
+          "right": "Through him sin entered"
+        },
+        {
+          "left": "Jesus Christ",
+          "right": "Through him comes the gift of grace"
+        },
+        {
+          "left": "Disobedience",
+          "right": "Many were made sinners"
+        },
+        {
+          "left": "Obedience",
+          "right": "Many will be made righteous"
+        }
+      ],
+      "explain": "Paul compares two men to show how great the rescue is."
+    },
+    {
+      "id": "pp-1-11-e4",
+      "type": "true_false",
+      "statement": "Paul says that the free gift in Christ is far greater than the harm that came through Adam.",
+      "answer": true,
+      "explain": "He repeats that grace abounds much more, and that where sin grew, grace grew even more."
+    },
+    {
+      "id": "pp-1-11-e5",
+      "type": "multiple_choice",
+      "prompt": "What came into the world through sin, according to Paul?",
+      "options": [
+        "Music",
+        "Death",
+        "Rain",
+        "Language"
+      ],
+      "answer": 1,
+      "explain": "Paul says that death passed on to all people, because all have sinned."
+    }
+  ],
+  "reflection": "What does it mean to you that grace is stronger than failure?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

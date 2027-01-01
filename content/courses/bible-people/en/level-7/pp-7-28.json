@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-28",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 28,
+  "version": 1,
+  "status": "draft",
+  "title": "The gift of the Sabbath",
+  "passageLabel": "The Book of Exodus, the sixteenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 16,
+    "verses": "22-31"
+  },
+  "estMinutes": 4,
+  "summary": "On the sixth day the people gathered twice as much, and it did not spoil. Moses told them that the seventh day was a holy rest given by the Lord, though some still went out and found nothing.",
+  "exercises": [
+    {
+      "id": "pp-7-28-e1",
+      "type": "fill_gap",
+      "text": "See, for that the Lord hath given you the ___.",
+      "options": [
+        "sabbath",
+        "crown",
+        "river"
+      ],
+      "answer": 0,
+      "explain": "Rest is a gift, not only a rule."
+    },
+    {
+      "id": "pp-7-28-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sixth day",
+          "right": "Gathered twice as much"
+        },
+        {
+          "left": "Seventh day",
+          "right": "A day of holy rest"
+        },
+        {
+          "left": "Coriander seed",
+          "right": "What the manna looked like"
+        },
+        {
+          "left": "Some of the people",
+          "right": "Went out and found none"
+        }
+      ],
+      "explain": "God taught his people to stop and trust him."
+    },
+    {
+      "id": "pp-7-28-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses announces the holy rest",
+        "The people save the extra manna",
+        "Some go out on the seventh day and find nothing",
+        "The people rest on the seventh day"
+      ],
+      "explain": "Rest was part of learning to trust."
+    },
+    {
+      "id": "pp-7-28-e4",
+      "type": "multiple_choice",
+      "prompt": "What did the manna taste like?",
+      "options": [
+        "Bread baked with salt",
+        "Wafers made with honey",
+        "Fruit of the vine",
+        "Meat roasted in fire"
+      ],
+      "answer": 1,
+      "explain": "It was white and like coriander seed."
+    },
+    {
+      "id": "pp-7-28-e5",
+      "type": "true_false",
+      "statement": "Manna kept for the Sabbath went bad and bred worms.",
+      "answer": false,
+      "explain": "Manna kept for the Sabbath did not stink or breed worms. God made the extra portion last for the day of rest."
+    }
+  ],
+  "reflection": "How could you receive rest as a gift this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

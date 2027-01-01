@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "A divided home",
+  "passageLabel": "The Book of Genesis, the twenty-fifth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 25,
+    "verses": "27-28"
+  },
+  "estMinutes": 4,
+  "summary": "The boys grew up very differently, Esau a skilful hunter and Jacob a quiet man who stayed among the tents. Isaac loved Esau, but Rebekah loved Jacob, and this divided love brought trouble later.",
+  "exercises": [
+    {
+      "id": "pp-4-07-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did Isaac love Esau?",
+      "options": [
+        "Because he enjoyed eating Esau's game",
+        "Because Esau cared for the sheep",
+        "Because Esau was the younger son",
+        "Because Esau always stayed at home"
+      ],
+      "answer": 0,
+      "explain": "Isaac's taste for his son's hunting shaped his affection."
+    },
+    {
+      "id": "pp-4-07-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Esau",
+          "right": "A cunning hunter of the field"
+        },
+        {
+          "left": "Jacob",
+          "right": "A quiet man among the tents"
+        },
+        {
+          "left": "Isaac",
+          "right": "Loved Esau"
+        },
+        {
+          "left": "Rebekah",
+          "right": "Loved Jacob"
+        }
+      ],
+      "explain": "Favouring one child over another wounds the whole family."
+    },
+    {
+      "id": "pp-4-07-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The two boys grow up",
+        "Esau becomes a hunter",
+        "Jacob stays among the tents",
+        "Each parent favours a different son"
+      ],
+      "explain": "The seeds of later conflict were sown at home."
+    },
+    {
+      "id": "pp-4-07-e4",
+      "type": "true_false",
+      "statement": "Each parent had a favourite son.",
+      "answer": true,
+      "explain": "The text states plainly that Isaac loved Esau and Rebekah loved Jacob."
+    },
+    {
+      "id": "pp-4-07-e5",
+      "type": "fill_gap",
+      "text": "Jacob was a plain man, dwelling in ___.",
+      "options": [
+        "cities",
+        "caves",
+        "tents"
+      ],
+      "answer": 2,
+      "explain": "The brothers were unlike each other in nature and in habit."
+    }
+  ],
+  "reflection": "How can you show fair love to different people close to you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

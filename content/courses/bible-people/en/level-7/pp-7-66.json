@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-66",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 66,
+  "version": 1,
+  "status": "draft",
+  "title": "By faith Moses",
+  "passageLabel": "The Letter to the Hebrews, the eleventh chapter",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 11,
+    "verses": "23-29"
+  },
+  "estMinutes": 4,
+  "summary": "The Letter to the Hebrews says that by faith Moses refused the honour of Pharaoh's house and chose to suffer with God's people. He kept the Passover and went on as one who saw the invisible God.",
+  "exercises": [
+    {
+      "id": "pp-7-66-e1",
+      "type": "fill_gap",
+      "text": "He endured, as seeing him who is ___.",
+      "options": [
+        "invisible",
+        "angry",
+        "rich"
+      ],
+      "answer": 0,
+      "explain": "Faith sees what the eyes cannot."
+    },
+    {
+      "id": "pp-7-66-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "By faith his parents",
+          "right": "Hid him three months"
+        },
+        {
+          "left": "By faith he",
+          "right": "Refused royal honour"
+        },
+        {
+          "left": "Passover",
+          "right": "Kept by faith"
+        },
+        {
+          "left": "Reward",
+          "right": "What Moses had respect unto"
+        }
+      ],
+      "explain": "Faith turns choices that look like loss into gain."
+    },
+    {
+      "id": "pp-7-66-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Moses refuse to be called when he grew up?",
+      "options": [
+        "The son of Pharaoh's daughter",
+        "The leader of Israel",
+        "The prophet of Egypt",
+        "The shepherd of Midian"
+      ],
+      "answer": 0,
+      "explain": "He gave up a royal future."
+    },
+    {
+      "id": "pp-7-66-e4",
+      "type": "true_false",
+      "statement": "Moses chose the pleasures of Egypt over suffering with God's people.",
+      "answer": false,
+      "explain": "Moses chose to suffer with God's people rather than enjoy sin for a season. He looked ahead to God's reward."
+    },
+    {
+      "id": "pp-7-66-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "His parents hide him",
+        "Moses refuses the royal title",
+        "He keeps the Passover",
+        "Israel passes through the sea"
+      ],
+      "explain": "The writer sees a whole life of trust."
+    }
+  ],
+  "reflection": "Which passing pleasure might God ask you to give up by faith?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

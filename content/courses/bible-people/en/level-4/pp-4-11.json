@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Rebekah's plan",
+  "passageLabel": "The Book of Genesis, the twenty-seventh chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 27,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "Old Isaac, whose eyes were dim, asked Esau to hunt for a meal before he blessed him. Rebekah overheard and urged Jacob to take his brother's place, dressing him in Esau's clothes and the skins of young goats.",
+  "exercises": [
+    {
+      "id": "pp-4-11-e1",
+      "type": "true_false",
+      "statement": "It was Jacob alone who thought of the plan, and Rebekah tried to stop him.",
+      "answer": false,
+      "explain": "It was Rebekah who thought of the plan to get the blessing for Jacob. She told her son to obey her voice and take the blame upon herself."
+    },
+    {
+      "id": "pp-4-11-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaac asks Esau to hunt for him",
+        "Rebekah hears what he says",
+        "She sends Jacob to bring two young goats",
+        "She dresses him to seem like Esau"
+      ],
+      "explain": "A plan made in secret began to unfold."
+    },
+    {
+      "id": "pp-4-11-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Isaac",
+          "right": "Old, with dim eyes"
+        },
+        {
+          "left": "Esau",
+          "right": "Went to the field for venison"
+        },
+        {
+          "left": "Rebekah",
+          "right": "Prepared savoury food"
+        },
+        {
+          "left": "Jacob",
+          "right": "Wore his brother's garments"
+        }
+      ],
+      "explain": "Each member of the family acted without the others knowing."
+    },
+    {
+      "id": "pp-4-11-e4",
+      "type": "fill_gap",
+      "text": "Rebekah said, upon me be thy ___, my son: only obey my voice.",
+      "options": [
+        "curse",
+        "garment",
+        "blessing"
+      ],
+      "answer": 0,
+      "explain": "She was ready to carry the cost of her own scheme."
+    },
+    {
+      "id": "pp-4-11-e5",
+      "type": "multiple_choice",
+      "prompt": "Why did Jacob fear that the plan would fail?",
+      "options": [
+        "His father had very sharp eyes",
+        "His brother was shorter than he was",
+        "His brother was hairy and he was smooth",
+        "His mother could not cook the meal"
+      ],
+      "answer": 2,
+      "explain": "He was afraid that his father would feel him and curse him."
+    }
+  ],
+  "reflection": "Have you ever tried to secure something good in a wrong way?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

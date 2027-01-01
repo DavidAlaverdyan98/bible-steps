@@ -12,6 +12,8 @@ the legal texts themselves are drafted in Step 5 and checked by a lawyer (O7).
 | App language, daily goal, settings | phone; server from Step 2 | the app works as chosen | changed or account deleted | — |
 | Learning progress (results, review items, streak) | phone; server from Step 2 | the product itself, official streak (R29) | account deleted | — |
 | Sign-in ID and email from Apple or Google | server (Supabase Auth) | sign in on any phone | account deleted | Apple or Google (they sign the user in) |
+| Email sign-in (D105): the email, a hashed password (bcrypt), when it was confirmed | server (Supabase Auth) | sign in on any phone | account deleted | the email service that delivers the codes (the dashboard's SMTP provider): the address and the code only |
+| Language of the code emails (D105): hy, en or ru | server (Supabase Auth metadata) | the codes come in the app language | changed or account deleted | the email service, which sees the email in that language |
 | Time zone | server | the right "today" (D2) | changed or account deleted | — |
 | Consent and terms acceptance, with dates and version | server | proof of consent (R27) | account deleted | — |
 | Username and preset avatar | server, Step 4 | friends can find and recognise you | changed or account deleted | your friends only |
@@ -24,7 +26,13 @@ the legal texts themselves are drafted in Step 5 and checked by a lawyer (O7).
 | Usage events with a random install ID | PostHog (EU), Step 5 | improve the app | 1 year | PostHog (processor) |
 | Crash reports without personal data | Sentry, Step 5 | fix crashes | 90 days | Sentry (processor) |
 
-**Never collected:** real names beyond what Apple or Google return, photos, contacts, location,
+**Names and pictures (D105):** Google sends the person's name and picture at every
+sign-in (Apple sends a name only at the first). Database triggers remove them from `auth.users`, `auth.identities` and the auth audit log
+at once, at the first sign-in and every later one. Supabase's own Auth server logs, outside our
+database, still record the name with the sign-in for as long as the plan keeps logs (check the
+project plan's log retention): the privacy policy must say so.
+
+**Never collected:** real names (removed as above), photos, contacts, location,
 prices or payment details (the stores handle payment; we store product and plan IDs only, D92),
 answers' content beyond right or wrong, reflections (they are not even typed in v1), church
 membership, free text of any kind except an optional report note (Step 4).

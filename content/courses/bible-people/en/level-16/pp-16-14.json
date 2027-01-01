@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "The queen of Sheba",
+  "passageLabel": "The First Book of the Kings, the tenth chapter",
+  "passageRef": {
+    "book": "1KI",
+    "chapter": 10,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "The queen of Sheba heard of Solomon's fame and came to test him with hard questions. She saw his wisdom and his house, and blessed the Lord who had set him on the throne.",
+  "exercises": [
+    {
+      "id": "pp-16-14-e1",
+      "type": "multiple_choice",
+      "prompt": "What did the queen say after she saw it all?",
+      "options": [
+        "It was all a lie",
+        "The half was not told me",
+        "I have heard nothing",
+        "I will not return"
+      ],
+      "answer": 1,
+      "explain": "Reality exceeded the report."
+    },
+    {
+      "id": "pp-16-14-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Camels",
+          "right": "Carried spices, gold and stones"
+        },
+        {
+          "left": "Questions",
+          "right": "Solomon told her all of them"
+        },
+        {
+          "left": "Justice and judgment",
+          "right": "Why God made him king"
+        },
+        {
+          "left": "Gifts",
+          "right": "Exchanged between the two rulers"
+        }
+      ],
+      "explain": "Wisdom can point others to God."
+    },
+    {
+      "id": "pp-16-14-e3",
+      "type": "true_false",
+      "statement": "The queen of Sheba tested Solomon with hard questions.",
+      "answer": true,
+      "explain": "She came to see whether the reports were true."
+    },
+    {
+      "id": "pp-16-14-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The queen hears of Solomon",
+        "She comes with hard questions",
+        "She sees his house and his wisdom",
+        "She praises the Lord and goes home"
+      ],
+      "explain": "Curiosity led her to praise."
+    },
+    {
+      "id": "pp-16-14-e5",
+      "type": "fill_gap",
+      "text": "Blessed be the Lord thy God, which delighted in ___, to set thee on the throne of Israel.",
+      "options": [
+        "Egypt",
+        "thee",
+        "gold"
+      ],
+      "answer": 1,
+      "explain": "Even a foreign ruler praised God."
+    }
+  ],
+  "reflection": "What might others see in your life that makes them praise God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

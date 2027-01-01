@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-32",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 32,
+  "version": 1,
+  "status": "draft",
+  "title": "Come",
+  "passageLabel": "The Book of Revelation, the twenty-second chapter",
+  "passageRef": {
+    "book": "REV",
+    "chapter": 22,
+    "verses": "16-21"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus said he is the root of David and the bright morning star. The Spirit and the bride say, Come, and whoever is athirst may take the water of life freely. He says, surely I come quickly.",
+  "exercises": [
+    {
+      "id": "pp-32-32-e1",
+      "type": "fill_gap",
+      "text": "He which testifieth these things saith, Surely I come ___.",
+      "options": [
+        "quickly",
+        "never",
+        "slowly"
+      ],
+      "answer": 0,
+      "explain": "The church answers, even so, come."
+    },
+    {
+      "id": "pp-32-32-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jesus testifies of himself",
+        "The Spirit and bride say Come",
+        "The thirsty are invited",
+        "Jesus says he comes quickly"
+      ],
+      "explain": "John's last words ask for grace for all."
+    },
+    {
+      "id": "pp-32-32-e3",
+      "type": "true_false",
+      "statement": "The book ends with an open invitation to come.",
+      "answer": true,
+      "explain": "Whoever will may take the water of life."
+    },
+    {
+      "id": "pp-32-32-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Root of David",
+          "right": "A title of Jesus"
+        },
+        {
+          "left": "Morning star",
+          "right": "Bright and new"
+        },
+        {
+          "left": "Bride",
+          "right": "Says Come"
+        },
+        {
+          "left": "Amen",
+          "right": "Even so, come, Lord Jesus"
+        }
+      ],
+      "explain": "The story closes with longing and grace."
+    },
+    {
+      "id": "pp-32-32-e5",
+      "type": "multiple_choice",
+      "prompt": "What may the thirsty take freely?",
+      "options": [
+        "A place on a throne",
+        "A royal robe",
+        "A bag of gold",
+        "The water of life"
+      ],
+      "answer": 3,
+      "explain": "The invitation is free."
+    }
+  ],
+  "reflection": "What would you say to Jesus when you say Come?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

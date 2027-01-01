@@ -1,0 +1,93 @@
+{
+  "id": "pp-26-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 26,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Not taking his due",
+  "passageLabel": "The Book of Nehemiah, the fifth chapter",
+  "passageRef": {
+    "book": "NEH",
+    "chapter": 5,
+    "verses": "14-19"
+  },
+  "estMinutes": 4,
+  "summary": "For twelve years as governor Nehemiah did not eat the governor's bread, unlike the rulers before him. He fed many at his table and asked God to remember him for good.",
+  "exercises": [
+    {
+      "id": "pp-26-08-e1",
+      "type": "true_false",
+      "statement": "Nehemiah demanded more food than any governor before him.",
+      "answer": false,
+      "explain": "Nehemiah refused the food owed to a governor. The burden on the people was heavy."
+    },
+    {
+      "id": "pp-26-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Nehemiah is made governor",
+        "He refuses his allowance",
+        "He joins the work on the wall",
+        "He prays to be remembered for good"
+      ],
+      "explain": "His generosity came from reverence."
+    },
+    {
+      "id": "pp-26-08-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Former governors",
+          "right": "Took bread and wine"
+        },
+        {
+          "left": "Nehemiah",
+          "right": "Did not so"
+        },
+        {
+          "left": "Table",
+          "right": "Many Jews and rulers ate there"
+        },
+        {
+          "left": "Work",
+          "right": "He joined in the building"
+        }
+      ],
+      "explain": "True leaders carry part of the load."
+    },
+    {
+      "id": "pp-26-08-e4",
+      "type": "multiple_choice",
+      "prompt": "Why did Nehemiah not act like the former governors?",
+      "options": [
+        "Because he disliked bread",
+        "Because he was too poor",
+        "Because of the fear of God",
+        "Because the king forbade it"
+      ],
+      "answer": 2,
+      "explain": "He wanted to serve, not to take."
+    },
+    {
+      "id": "pp-26-08-e5",
+      "type": "fill_gap",
+      "text": "Think upon me, my God, for ___, according to all that I have done for this people.",
+      "options": [
+        "gold",
+        "good",
+        "rest"
+      ],
+      "answer": 1,
+      "explain": "He committed his deeds to God."
+    }
+  ],
+  "reflection": "Where could you give up a right for the sake of others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

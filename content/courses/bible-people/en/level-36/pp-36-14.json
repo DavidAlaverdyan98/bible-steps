@@ -6,59 +6,59 @@
   "position": 14,
   "version": 1,
   "status": "draft",
-  "title": "Fourteen nights of storm",
-  "passageLabel": "Paul in the shipwreck in the Acts of the Apostles",
+  "title": "The council",
+  "passageLabel": "The Acts of the Apostles, the fifteenth chapter",
   "passageRef": {
     "book": "ACT",
-    "chapter": 27,
-    "verses": "13-44"
+    "chapter": 15,
+    "verses": "1-21"
   },
   "estMinutes": 4,
-  "summary": "Paul had warned the captain, but nobody listened to the prisoner. Now a terrible storm drives the ship across the sea for two weeks, and all hope is gone. Paul stands up in the middle of the frightened people and gives them courage.",
+  "summary": "Some taught that believers must be circumcised to be saved, and Paul and Barnabas went to Jerusalem about it. The apostles decided not to trouble the Gentiles who turned to God.",
   "exercises": [
     {
       "id": "pp-36-14-e1",
       "type": "multiple_choice",
-      "prompt": "What did the sailors do with their anchors in the dark?",
+      "prompt": "Where did Paul and Barnabas go about this question?",
       "options": [
-        "They cut them up for firewood",
-        "They threw four of them out and longed for day",
-        "They sold them",
-        "They hid them"
+        "To Egypt",
+        "To Jerusalem",
+        "To Rome",
+        "To Athens"
       ],
       "answer": 1,
-      "explain": "They were afraid of being dashed against the rocks."
+      "explain": "The apostles and elders met there."
     },
     {
       "id": "pp-36-14-e2",
       "type": "fill_gap",
-      "text": "Not a ___ of your head will be lost, Paul told the people.",
+      "text": "Wherefore my sentence is, that we trouble not them, which from among the Gentiles are turned to ___.",
       "options": [
-        "thought",
-        "crown",
-        "hair"
+        "Rome",
+        "Moses only",
+        "God"
       ],
       "answer": 2,
-      "explain": "His calm came from God's promise."
+      "explain": "James spoke these words."
     },
     {
       "id": "pp-36-14-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The storm seizes the ship",
-        "Paul speaks of God's promise",
-        "Everybody eats at dawn",
-        "All reach the land alive"
+        "Men from Judaea teach",
+        "Paul and Barnabas dispute",
+        "The apostles gather",
+        "A letter brings joy"
       ],
-      "explain": "Paul could not stop the storm, but he could share his trust in the middle of it."
+      "explain": "Unity was sought through discussion and prayer."
     },
     {
       "id": "pp-36-14-e4",
       "type": "true_false",
-      "statement": "The soldiers wanted to kill the prisoners so that none could escape.",
-      "answer": true,
-      "explain": "The officer stopped them because he wanted to save Paul."
+      "statement": "Paul argued that no Gentile could be saved without circumcision.",
+      "answer": false,
+      "explain": "Paul argued that Gentiles need not be circumcised to be saved. The church agreed."
     },
     {
       "id": "pp-36-14-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The cargo",
-          "right": "Is thrown into the sea"
+          "left": "Circumcision",
+          "right": "What some required"
         },
         {
-          "left": "The officer",
-          "right": "Protects Paul"
+          "left": "Peter",
+          "right": "Spoke of grace"
         },
         {
-          "left": "The planks",
-          "right": "Carry people to the shore"
+          "left": "James",
+          "right": "Gave his sentence"
         },
         {
-          "left": "The ship",
-          "right": "Breaks apart on a sandbank"
+          "left": "Letters",
+          "right": "Sent to the churches"
         }
       ],
-      "explain": "The prisoner became the one who gave everyone hope."
+      "explain": "The dispute was settled in council."
     }
   ],
-  "reflection": "For whom could you be a calm voice in a storm?",
+  "reflection": "How do you handle disagreement among believers?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

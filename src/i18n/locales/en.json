@@ -4,11 +4,7 @@
     "check": "Check",
     "close": "Close",
     "cancel": "Cancel",
-    "loading": "Loading",
-    "languageName": {
-      "hy": "Հայերեն",
-      "en": "English"
-    }
+    "loading": "Loading"
   },
   "ui": {
     "option": "{{text}}, option {{position, number}} of {{total, number}}",
@@ -48,10 +44,10 @@
       "2": "Every step counts. Let’s look at it together."
     },
     "lessonComplete": {
-      "1_one": "Great work. {{count, number}} minute well spent.",
-      "1_other": "Great work. {{count, number}} minutes well spent.",
-      "2_one": "Lesson done. Well done!",
-      "2_other": "Lesson done. Well done!"
+      "1_one": "Great work. Time well spent.",
+      "1_other": "Great work. Time well spent.",
+      "2_one": "Well done. Keep it up!",
+      "2_other": "Well done. Keep it up!"
     },
     "goalMet": {
       "1": "Goal met. See you tomorrow!"
@@ -82,6 +78,7 @@
     "continue": "Continue: {{title}}",
     "allDone": "You've finished every lesson for now. New ones are coming.",
     "noLessons": "The first lessons of this course are on their way.",
+    "notInLanguage": "This course’s lessons aren’t ready in English yet.",
     "start": "Start",
     "repeat": "Repeat",
     "switchCourse": "{{course}}. Switch course",
@@ -110,7 +107,7 @@
     "openErrorSheet": "Wrong answer sheet",
     "confetti": "Confetti",
     "sampleTitle": "A sample title",
-    "sampleMixed": "Armenian and Latin in one line: Բարև, Bible Steps!",
+    "sampleMixed": "Three alphabets in one line: Բարև, Привет, Bible Steps!",
     "sampleLesson": "The birth of Jesus",
     "sampleLevel": "The life of Jesus",
     "sampleOption1": "Bethlehem",
@@ -197,6 +194,7 @@
     "supportRestoreNothing": "Nothing",
     "supportRestoreOffline": "Offline",
     "supportRestoreFailed": "Failed",
+    "supportFakeStore": "Use test data instead of the store",
     "showAllLevels": "Show all levels",
     "showAllLevelsHint": "See every level of every course. Locked lessons open in test mode: finishing one saves nothing."
   },
@@ -212,6 +210,8 @@
     "correct": "Correct!",
     "notQuite": "Not quite",
     "rightAnswer": "Correct answer",
+    "yourAnswer": "Your answer",
+    "firstTryWrong": "first try was wrong",
     "comesBack": "This one comes back at the end of the lesson.",
     "threeInARow": "Three in a row!",
     "plusMinutes_one": "+{{count, number}} minute",
@@ -228,6 +228,8 @@
     "localSaveFailed": "We couldn’t save on this phone. Try again before closing the app.",
     "retrySave": "Try again",
     "saveLater": "Will save when you're online",
+    "saveRetry": "Saved on this phone. Trying again soon",
+    "saveOnPhone": "Saved on this phone",
     "tooQuick": "Lesson finished! It was very quick, so it doesn't count for today's streak. Take a little more time with the next one.",
     "fillGap": "Fill the gap",
     "gap": "blank",
@@ -253,24 +255,22 @@
   },
   "onboarding": {
     "hello": "Hi! Let's learn the Bible together, a few minutes a day.",
-    "chooseLanguage": "Choose your language · Ընտրեք լեզուն",
-    "back": "Back",
-    "courseTitle": "What would you like to learn first?",
+    "chooseLanguage": "Choose your language · Ընտրեք լեզուն · Выберите язык",
     "lessonCount_one": "{{count, number}} lesson",
     "lessonCount_other": "{{count, number}} lessons",
-    "moreCourses": "More courses are coming",
-    "goalTitle": "How much time a day?",
-    "goalHint": "Pick what fits your day.",
-    "goalLater": "You can change this any time.",
     "goalOption": "{{minutes, number}} min · {{word}}",
     "goalWord": {
       "5": "Light",
       "10": "Steady",
       "15": "Serious",
       "20": "Intense"
-    },
-    "startFirst": "Start the first lesson",
-    "haveAccount": "I already have an account"
+    }
+  },
+  "start": {
+    "title": "Welcome to Bible Steps",
+    "body": "Learn the Bible in a few minutes a day. Sign in to keep your progress safe, or start as a guest.",
+    "guest": "Continue as a guest",
+    "guestLine": "As a guest, your progress is only on this phone."
   },
   "tabs": {
     "home": "Learn",
@@ -279,6 +279,7 @@
     "friends": "Friends"
   },
   "me": {
+    "testBuild": "Test version · test server",
     "languageLine": "Choose the language you feel most comfortable with.",
     "goalLine": "A few minutes each day is a great start.",
     "remindersLine": "Choose when you’d like a gentle reminder.",
@@ -309,6 +310,7 @@
     "syncNever": "Not saved yet",
     "syncNotSaved_one": "{{count, number}} lesson couldn't be saved",
     "syncNotSaved_other": "{{count, number}} lessons couldn't be saved",
+    "redoLesson": "One lesson couldn't be saved. Please do it again: {{lesson}}",
     "syncNow": "Sync now",
     "reminders": "Reminders",
     "remindersNote": "One gentle reminder a day, only if you haven't studied yet that day",
@@ -318,6 +320,8 @@
     "soundEffects": "Sound effects",
     "blocked": "Blocked users",
     "contact": "Contact us",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
     "settings": "Settings",
     "allSettings": "All settings",
     "back": "Back",
@@ -443,19 +447,65 @@
     "otherLessonsDelete_one": "Delete it",
     "otherLessonsDelete_other": "Delete them",
     "otherLessonsKeep_one": "Keep it",
-    "otherLessonsKeep_other": "Keep them"
+    "otherLessonsKeep_other": "Keep them",
+    "notNow": "Not now",
+    "localOnly": "Without an account, your progress is only on this phone. If you delete the app, it’s lost.",
+    "email": {
+      "button": "Continue with email",
+      "signUpTitle": "Sign up with email",
+      "signInTitle": "Sign in with email",
+      "forgotTitle": "Reset your password",
+      "forgotBody": "Enter your email. If it has an account, we’ll send it a 6-digit code.",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "newPasswordLabel": "New password",
+      "currentPasswordLabel": "Current password",
+      "passwordHint": "At least {{min, number}} characters.",
+      "show": "Show",
+      "hide": "Hide",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "createAccount": "Create account",
+      "signIn": "Sign in",
+      "toSignIn": "I already have an account",
+      "toSignUp": "Create a new account",
+      "forgot": "Forgot password?",
+      "sendCode": "Send code",
+      "codeTitle": "Enter the code",
+      "codeBody": "We sent a 6-digit code to {{email}}. It works for {{minutes, number}} minutes.",
+      "resetBody": "If {{email}} has an account, we sent it a 6-digit code. It works for {{minutes, number}} minutes.",
+      "codeLabel": "6-digit code",
+      "noCode": "No code? Check spam. You may already have an account: sign in or reset your password.",
+      "resetPassword": "Reset password",
+      "confirm": "Confirm",
+      "savePassword": "Save new password",
+      "resend": "Send a new code",
+      "resendIn": "Send a new code in {{seconds, number}} s",
+      "resent": "We sent a new code.",
+      "back": "Back",
+      "invalidEmail": "Please enter a valid email address.",
+      "passwordShort": "Use at least {{min, number}} characters.",
+      "passwordLong": "This password is too long. Armenian and Russian letters take double space: use up to 36 of them, or up to 72 Latin letters and digits.",
+      "badCredentials": "The email or password is not right. Try again, or reset your password.",
+      "badCode": "That code is not right or has expired. Check it, or send a new one.",
+      "tooMany": "Too many tries. Please wait a few minutes, then try again.",
+      "weakPassword": "Please choose a different password.",
+      "notConfirmed": "Please confirm your email first. We sent you a new code.",
+      "changeTitle": "Change password",
+      "changeSave": "Save new password",
+      "changed": "Your password is changed.",
+      "changeBadCurrent": "The current password is not right."
+    }
   },
   "courses": {
     "title": "Courses",
     "add": "Add",
-    "addThis": "Add this course",
     "continue": "Continue",
     "remove": "Remove from my courses",
     "removeHint": "Your progress is kept.",
     "levels_one": "{{count, number}} level",
     "levels_other": "{{count, number}} levels",
     "back": "Back",
-    "notFound": "This course is not available.",
     "addLabel": "Add {{course}}",
     "continueLabel": "Continue {{course}}",
     "removeLabel": "Remove {{course}} from my courses",
@@ -464,7 +514,7 @@
     "addCourse": "Add course",
     "learning": "Learning now",
     "learningLabel": "{{course}}, learning now",
-    "languages": "Armenian and English"
+    "languages": "Armenian, English and Russian"
   },
   "practice": {
     "header_one": "Practice · {{count, number}} due today",
@@ -697,6 +747,7 @@
     "endNotReached_other": "Together you finished {{count, number}}. Every lesson counts.",
     "back": "Back",
     "notFound": "This challenge is no longer here.",
+    "retry": "Try again",
     "loadFailed": "Couldn’t load your challenges.",
     "open": "Open the challenge",
     "errors": {
@@ -794,6 +845,7 @@
     "offline": "You’re offline. Connect to the internet to see the prices.",
     "tryAgain": "Try again",
     "unavailable": "Support isn’t available on this phone right now.",
+    "storeFailed": "The store couldn’t load the support options right now. Please try again.",
     "resultCancelled": "No payment was made. You can choose again any time.",
     "resultPending": "Your payment is waiting for {{store}}. Your thank-you comes as soon as it’s paid.",
     "resultFailed": "The payment didn’t go through. Please try again.",
@@ -810,11 +862,16 @@
     "seeLamps": "See my lamps",
     "backToLearning": "Back to learning",
     "badgeSaveFailed": "Your badge setting couldn’t be saved. Please try again.",
+    "resultUnconfirmed": "Your payment went through, but we couldn’t confirm it yet. Bible Steps checks it again the next time it opens.",
+    "manageOtherStore": "You pay through {{store}}. Change or cancel it there.",
+    "deleteWarning": "Deleting your account doesn’t stop your monthly support: it keeps renewing in {{store}} until you cancel it there.",
+    "deleteWarningLink": "Cancel in {{store}}",
     "changeNoteUpgrade": "Your new amount starts today, and you get a refund from {{store}} for the unused part of this month. You never pay for two plans.",
     "changeNoteDowngrade": "Your new amount starts when your plan renews. You never pay for two plans.",
     "thanksPlanNextPayment": "Your new amount, {{price}} a month, starts at your next payment.",
     "thanksPlanNextRenewal": "Your plan changes to {{price}} a month when it renews.",
-    "manageFailed": "The subscriptions page couldn’t open. Please try again."
+    "manageFailed": "The subscriptions page couldn’t open. Please try again.",
+    "testPayment": "Test payment, no money is taken"
   },
   "people": {
     "title": "Bible Heroes",
@@ -845,5 +902,15 @@
     "completeCount_other": "{{count, number}} lessons done",
     "completeNext": "Read next",
     "completeNextLabel": "Open {{name}}"
+  },
+  "saveProgress": {
+    "title": "Save your progress",
+    "body": "Make an account to keep your streak and lessons safe, also on a new phone.",
+    "action": "Save my progress"
+  },
+  "savedLessons": {
+    "title": "Welcome back!",
+    "body": "Your saved lessons are being added to your account. Lessons from more than 2 days ago unlock what comes next but don’t add past days to your streak.",
+    "ok": "OK"
   }
 }

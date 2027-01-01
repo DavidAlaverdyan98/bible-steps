@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "Leaving Philippi",
+  "passageLabel": "The Acts of the Apostles, the sixteenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 16,
+    "verses": "35-40"
+  },
+  "estMinutes": 4,
+  "summary": "The magistrates sent word to release them, but Paul said they were Romans who had been beaten openly uncondemned. The magistrates came and brought them out, and they comforted the brethren.",
+  "exercises": [
+    {
+      "id": "pp-36-21-e1",
+      "type": "fill_gap",
+      "text": "They have beaten us openly uncondemned, being ___.",
+      "options": [
+        "Greeks",
+        "strangers only",
+        "Romans"
+      ],
+      "answer": 2,
+      "explain": "Paul used his citizenship wisely."
+    },
+    {
+      "id": "pp-36-21-e2",
+      "type": "multiple_choice",
+      "prompt": "Why were the magistrates afraid?",
+      "options": [
+        "An army came",
+        "They heard they were Romans",
+        "The prison was burning",
+        "The people rose up"
+      ],
+      "answer": 1,
+      "explain": "Beating Romans uncondemned was unlawful."
+    },
+    {
+      "id": "pp-36-21-e3",
+      "type": "true_false",
+      "statement": "Paul asked for a public release because he was Roman.",
+      "answer": true,
+      "explain": "He would not be sent away secretly."
+    },
+    {
+      "id": "pp-36-21-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Serjeants",
+          "right": "Sent to release them"
+        },
+        {
+          "left": "Lydia's house",
+          "right": "Where they went after"
+        },
+        {
+          "left": "Comforted",
+          "right": "What they did for the brethren"
+        },
+        {
+          "left": "Privily",
+          "right": "How Paul refused to leave"
+        }
+      ],
+      "explain": "Claiming justice can protect others too."
+    },
+    {
+      "id": "pp-36-21-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The magistrates send a message",
+        "Paul answers that they are Romans",
+        "The magistrates come to them",
+        "Paul and Silas comfort the brethren"
+      ],
+      "explain": "They left only after encouraging the church."
+    }
+  ],
+  "reflection": "When is it right to stand up for fair treatment?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

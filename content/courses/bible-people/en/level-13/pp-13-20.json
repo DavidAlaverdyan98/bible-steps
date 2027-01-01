@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "No answer",
+  "passageLabel": "The First Book of Samuel, the twenty-eighth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 28,
+    "verses": "3-20"
+  },
+  "estMinutes": 4,
+  "summary": "Saul saw the Philistine army and was afraid, but the Lord did not answer him. In desperation he went to a woman at Endor, and heard that the kingdom was given to David.",
+  "exercises": [
+    {
+      "id": "pp-13-20-e1",
+      "type": "true_false",
+      "statement": "The Lord answered Saul at once by a dream and told him what to do.",
+      "answer": false,
+      "explain": "Saul inquired of the Lord, and the Lord did not answer him. Silence from God came after long rejection of his word."
+    },
+    {
+      "id": "pp-13-20-e2",
+      "type": "fill_gap",
+      "text": "And when Saul inquired of the Lord, the Lord answered him not, neither by dreams, nor by Urim, nor by ___.",
+      "options": [
+        "prophets",
+        "letters",
+        "soldiers"
+      ],
+      "answer": 0,
+      "explain": "Every ordinary way of guidance was closed."
+    },
+    {
+      "id": "pp-13-20-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Philistines gather and Saul fears",
+        "The Lord does not answer him",
+        "He goes by night to Endor",
+        "He hears that the kingdom is given to another"
+      ],
+      "explain": "He fell to the earth in great fear."
+    },
+    {
+      "id": "pp-13-20-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did Saul go to consult a woman in secret?",
+      "options": [
+        "Shiloh",
+        "Hebron",
+        "Endor",
+        "Bethel"
+      ],
+      "answer": 2,
+      "explain": "He went disguised, by night."
+    },
+    {
+      "id": "pp-13-20-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Endor",
+          "right": "Place of the woman"
+        },
+        {
+          "left": "Disguise",
+          "right": "Saul put on other clothes"
+        },
+        {
+          "left": "Samuel",
+          "right": "The one Saul asked for"
+        },
+        {
+          "left": "David",
+          "right": "Neighbour who would receive the kingdom"
+        }
+      ],
+      "explain": "Turning to forbidden help only deepened the sorrow."
+    }
+  ],
+  "reflection": "Where do you turn when God seems silent?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

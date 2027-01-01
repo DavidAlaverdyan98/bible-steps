@@ -6,47 +6,47 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "The young man in the valley",
-  "passageLabel": "Joshua's first battle in Exodus",
+  "title": "Joshua's first battle",
+  "passageLabel": "The Book of Exodus, the seventeenth chapter",
   "passageRef": {
     "book": "EXO",
     "chapter": 17,
-    "verses": "8-16"
+    "verses": "8-14"
   },
   "estMinutes": 4,
-  "summary": "We meet Joshua for the first time when Moses tells him to choose men and fight against Amalek. While Moses stands on the hill, Joshua does the hard work below. He wins, but he can see the raised hands on the hill and knows where the help comes from.",
+  "summary": "Moses told Joshua to choose men and fight Amalek while he stood on the hill with the rod of God. Joshua did as he was told, and Israel prevailed.",
   "exercises": [
     {
       "id": "pp-8-01-e1",
       "type": "true_false",
-      "statement": "God told Moses to make sure that Joshua heard the written record.",
+      "statement": "Joshua did as Moses had said and went out to fight.",
       "answer": true,
-      "explain": "The memory of God's help was meant for the one who would lead later."
+      "explain": "He obeyed an order that came before the victory was seen."
     },
     {
       "id": "pp-8-01-e2",
       "type": "multiple_choice",
-      "prompt": "When did Moses tell Joshua to go out and fight?",
+      "prompt": "What was Moses doing while Joshua fought?",
       "options": [
-        "A year later",
-        "The day before Moses climbed the hill",
-        "After the altar was built",
-        "In the middle of the night"
+        "Sailing on the Red sea",
+        "Standing on the hill with the rod of God",
+        "Counting the people in the camp",
+        "Sleeping in his tent"
       ],
       "answer": 1,
-      "explain": "Joshua was ready at once when he was asked."
+      "explain": "Joshua's battle was joined to Moses' lifted hands."
     },
     {
       "id": "pp-8-01-e3",
       "type": "fill_gap",
-      "text": "Joshua did as Moses had ___ him.",
+      "text": "Moses said unto Joshua, Choose us out men, and go out, fight with ___.",
       "options": [
-        "paid",
-        "told",
-        "feared"
+        "Egypt",
+        "Amalek",
+        "Edom"
       ],
       "answer": 1,
-      "explain": "His first recorded act is faithful service."
+      "explain": "This was the first battle Joshua led."
     },
     {
       "id": "pp-8-01-e4",
@@ -55,37 +55,37 @@
       "pairs": [
         {
           "left": "Joshua",
-          "right": "Chooses the men and fights"
+          "right": "Led the men in the valley"
         },
         {
           "left": "Moses",
-          "right": "Holds up God's staff"
-        },
-        {
-          "left": "Amalek",
-          "right": "Attacks the tired people"
+          "right": "Held up the rod on the hill"
         },
         {
           "left": "Aaron and Hur",
-          "right": "Stand beside Moses"
+          "right": "Went up with Moses"
+        },
+        {
+          "left": "Amalek",
+          "right": "Fought with Israel at Rephidim"
         }
       ],
-      "explain": "Those who fight and those who pray belong together."
+      "explain": "God used faithful helpers both on the hill and in the valley."
     },
     {
       "id": "pp-8-01-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Amalek attacks",
-        "Joshua chooses men",
-        "Israel wins as the sun goes down",
-        "The victory is written down"
+        "Amalek comes to fight Israel",
+        "Moses tells Joshua to choose men",
+        "Joshua goes out to fight",
+        "Israel prevails as the hands are held up"
       ],
-      "explain": "Great leaders often begin by carrying out someone else's plan."
+      "explain": "Joshua learned that victory depends on the Lord."
     }
   ],
-  "reflection": "Whom do you serve faithfully now, although others stand on the hill?",
+  "reflection": "When have you done your part and relied on others to pray?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

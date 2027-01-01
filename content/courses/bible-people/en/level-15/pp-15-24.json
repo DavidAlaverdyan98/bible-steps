@@ -6,28 +6,28 @@
   "position": 24,
   "version": 1,
   "status": "draft",
-  "title": "David looked further",
-  "passageLabel": "Peter speaks about David on the day of Pentecost",
+  "title": "Among the Philistines",
+  "passageLabel": "The First Book of Samuel, the twenty-seventh chapter",
   "passageRef": {
-    "book": "ACT",
-    "chapter": 2,
-    "verses": "25-36"
+    "book": "1SA",
+    "chapter": 27,
+    "verses": "1-12"
   },
   "estMinutes": 4,
-  "summary": "On the day of Pentecost Peter stands before the crowd and quotes a psalm of David. The psalm says that God will not leave his Holy One in the grave. Peter explains that David died and his tomb is known to all, so he was speaking about someone else: the risen Christ.",
+  "summary": "Fearing that Saul would one day destroy him, David went to live with Achish of Gath. He was given Ziklag, raided other peoples and let Achish think he was fighting Judah.",
   "exercises": [
     {
       "id": "pp-15-24-e1",
       "type": "multiple_choice",
-      "prompt": "Which fact did Peter use to show that the psalm was not about David himself?",
+      "prompt": "Which town did Achish give David?",
       "options": [
-        "David lived in another land",
-        "David had many sons",
-        "David never wrote songs",
-        "David's tomb was still among them"
+        "Hebron",
+        "Jericho",
+        "Bethlehem",
+        "Ziklag"
       ],
       "answer": 3,
-      "explain": "Everyone in Jerusalem could go and see it."
+      "explain": "It became David's base for a time."
     },
     {
       "id": "pp-15-24-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "David",
-          "right": "Died and was buried"
+          "left": "Achish",
+          "right": "King who trusted David"
         },
         {
-          "left": "The Christ",
-          "right": "Was raised"
+          "left": "Ziklag",
+          "right": "Given to David"
         },
         {
-          "left": "Peter",
-          "right": "A witness who explains"
+          "left": "Raids",
+          "right": "Against other peoples"
         },
         {
-          "left": "The psalm",
-          "right": "Spoke of it long before"
+          "left": "One year and four months",
+          "right": "How long David stayed there"
         }
       ],
-      "explain": "For Peter the songs of David were also a window to the future."
+      "explain": "Even great believers make compromises."
     },
     {
       "id": "pp-15-24-e3",
       "type": "order_events",
-      "prompt": "Put the steps of Peter's speech in order.",
+      "prompt": "Put these events in order.",
       "items": [
-        "He quotes David's psalm",
-        "He says that David died",
-        "He explains that David spoke of the Christ",
-        "He says that Jesus was raised"
+        "David fears Saul will destroy him",
+        "He goes over to Achish",
+        "He receives Ziklag",
+        "Saul stops seeking him"
       ],
-      "explain": "The greatest son of David is the one death could not hold."
+      "explain": "The lesson is honest about a weaker season."
     },
     {
       "id": "pp-15-24-e4",
       "type": "fill_gap",
-      "text": "God had sworn to David that one of his ___ would sit on his throne.",
+      "text": "There is nothing better for me than that I should speedily escape into the land of the ___.",
       "options": [
-        "brothers",
-        "soldiers",
-        "descendants"
+        "Egyptians",
+        "Moabites",
+        "Philistines"
       ],
       "answer": 2,
-      "explain": "Peter joins the old promise with what he himself had witnessed."
+      "explain": "Fear chose a dangerous refuge."
     },
     {
       "id": "pp-15-24-e5",
       "type": "true_false",
-      "statement": "Peter called David a prophet.",
+      "statement": "David said in his heart that he would one day perish by the hand of Saul.",
       "answer": true,
-      "explain": "He says that David saw ahead and spoke about the resurrection of the Christ."
+      "explain": "Long pressure wore his faith down."
     }
   ],
-  "reflection": "What does it change for you that God's promise is stronger than a grave?",
+  "reflection": "Where has weariness led you to a compromise?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

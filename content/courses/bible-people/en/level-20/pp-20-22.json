@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "The gentle servant",
+  "passageLabel": "The Book of Isaiah, the forty-second chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 42,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "God presents his chosen servant, upon whom he puts his spirit. He will not break a bruised reed or quench smoking flax, and he will bring light to the Gentiles.",
+  "exercises": [
+    {
+      "id": "pp-20-22-e1",
+      "type": "multiple_choice",
+      "prompt": "To whom is the servant given as a light?",
+      "options": [
+        "Only to the priests",
+        "Only to the kings",
+        "Only to the strong",
+        "To the Gentiles"
+      ],
+      "answer": 3,
+      "explain": "His mission is for all nations."
+    },
+    {
+      "id": "pp-20-22-e2",
+      "type": "fill_gap",
+      "text": "A bruised reed shall he not break, and the smoking ___ shall he not quench.",
+      "options": [
+        "flax",
+        "lamp",
+        "fire"
+      ],
+      "answer": 0,
+      "explain": "Even the faint flame is kept."
+    },
+    {
+      "id": "pp-20-22-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Behold my servant",
+          "right": "God's chosen"
+        },
+        {
+          "left": "Spirit",
+          "right": "Put upon him"
+        },
+        {
+          "left": "Isles",
+          "right": "Wait for his law"
+        },
+        {
+          "left": "Prisoners",
+          "right": "Brought out from darkness"
+        }
+      ],
+      "explain": "This picture points to Jesus."
+    },
+    {
+      "id": "pp-20-22-e4",
+      "type": "true_false",
+      "statement": "The servant will not break a bruised reed.",
+      "answer": true,
+      "explain": "He is gentle with the weak."
+    },
+    {
+      "id": "pp-20-22-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God upholds his servant",
+        "He will not cry out in the street",
+        "He will not break the weak",
+        "He brings light to the nations"
+      ],
+      "explain": "Quiet strength does a great work."
+    }
+  ],
+  "reflection": "Who around you is a bruised reed needing gentleness?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

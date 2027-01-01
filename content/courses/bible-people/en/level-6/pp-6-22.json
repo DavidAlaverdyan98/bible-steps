@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "The bones go with them",
+  "passageLabel": "The Book of Exodus, the thirteenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 13,
+    "verses": "17-22"
+  },
+  "estMinutes": 4,
+  "summary": "When Israel at last left Egypt, Moses took the bones of Joseph with him, as Joseph had asked long before. God led the people by a pillar of cloud by day and a pillar of fire by night.",
+  "exercises": [
+    {
+      "id": "pp-6-22-e1",
+      "type": "true_false",
+      "statement": "Moses took the bones of Joseph with him out of Egypt.",
+      "answer": true,
+      "explain": "An oath made generations earlier was kept on the night of freedom."
+    },
+    {
+      "id": "pp-6-22-e2",
+      "type": "fill_gap",
+      "text": "Moses took the ___ of Joseph with him.",
+      "options": [
+        "ring",
+        "staff",
+        "bones"
+      ],
+      "answer": 2,
+      "explain": "Joseph's faith still travelled with his people."
+    },
+    {
+      "id": "pp-6-22-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pillar of cloud",
+          "right": "Led them by day"
+        },
+        {
+          "left": "Pillar of fire",
+          "right": "Led them by night"
+        },
+        {
+          "left": "The wilderness of the Red Sea",
+          "right": "The way God chose"
+        },
+        {
+          "left": "Joseph's oath",
+          "right": "Was remembered at the exodus"
+        }
+      ],
+      "explain": "God guided them and they remembered the faith of those before them."
+    },
+    {
+      "id": "pp-6-22-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Pharaoh lets the people go",
+        "God leads them by the wilderness way",
+        "Moses takes Joseph's bones",
+        "The pillar goes before them by day and by night"
+      ],
+      "explain": "The promise that Joseph trusted was coming true."
+    },
+    {
+      "id": "pp-6-22-e5",
+      "type": "multiple_choice",
+      "prompt": "How did God lead the people by night?",
+      "options": [
+        "By a bright star",
+        "By the voice of a bird",
+        "By a river of light",
+        "By a pillar of fire"
+      ],
+      "answer": 3,
+      "explain": "The fire gave them light so that they could travel."
+    }
+  ],
+  "reflection": "Whose faith do you carry with you into the future?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

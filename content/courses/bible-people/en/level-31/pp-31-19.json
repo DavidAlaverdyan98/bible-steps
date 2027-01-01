@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Running to the tomb",
+  "passageLabel": "The Gospel of John, the twentieth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Mary Magdalene told Peter and the other disciple that the body was gone. They ran together, and Peter went into the sepulchre and saw the linen clothes lying and the napkin folded apart.",
+  "exercises": [
+    {
+      "id": "pp-31-19-e1",
+      "type": "fill_gap",
+      "text": "So they ran both together: and the other disciple did outrun ___.",
+      "options": [
+        "Peter",
+        "Thomas",
+        "Mary"
+      ],
+      "answer": 0,
+      "explain": "He came first to the sepulchre."
+    },
+    {
+      "id": "pp-31-19-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mary Magdalene",
+          "right": "Brought the news"
+        },
+        {
+          "left": "Linen clothes",
+          "right": "Lay in the tomb"
+        },
+        {
+          "left": "Napkin",
+          "right": "Wrapped together apart"
+        },
+        {
+          "left": "Other disciple",
+          "right": "Reached the tomb first"
+        }
+      ],
+      "explain": "Evidence led them to wonder and believe."
+    },
+    {
+      "id": "pp-31-19-e3",
+      "type": "true_false",
+      "statement": "Peter stayed outside and never looked into the tomb.",
+      "answer": false,
+      "explain": "Peter went inside the empty tomb. The other disciple arrived first but waited outside."
+    },
+    {
+      "id": "pp-31-19-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Mary sees the stone taken away",
+        "She runs to Peter",
+        "Peter and the other disciple run",
+        "Peter goes into the tomb"
+      ],
+      "explain": "Curiosity and love sent them running."
+    },
+    {
+      "id": "pp-31-19-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Peter see in the tomb?",
+      "options": [
+        "The linen clothes lying there",
+        "A sleeping soldier",
+        "A new stone",
+        "A written letter"
+      ],
+      "answer": 0,
+      "explain": "The napkin lay by itself."
+    }
+  ],
+  "reflection": "What makes you hurry to look for Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "Listening but not doing",
+  "passageLabel": "The Book of Ezekiel, the thirty-third chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 33,
+    "verses": "30-33"
+  },
+  "estMinutes": 4,
+  "summary": "The people came to hear Ezekiel as to a pleasant song, but they did not do what he said. Their mouths showed love while their hearts followed gain.",
+  "exercises": [
+    {
+      "id": "pp-22-20-e1",
+      "type": "true_false",
+      "statement": "The people heard the words but did not do them.",
+      "answer": true,
+      "explain": "Hearing is not the same as obeying."
+    },
+    {
+      "id": "pp-22-20-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "People talk about Ezekiel",
+        "They come and sit before him",
+        "They hear his words",
+        "They do not do them"
+      ],
+      "explain": "The gap lies between hearing and living."
+    },
+    {
+      "id": "pp-22-20-e3",
+      "type": "fill_gap",
+      "text": "For they hear thy words, but they ___ them not.",
+      "options": [
+        "do",
+        "write",
+        "sing"
+      ],
+      "answer": 0,
+      "explain": "This was the failure."
+    },
+    {
+      "id": "pp-22-20-e4",
+      "type": "multiple_choice",
+      "prompt": "What was Ezekiel like to the people?",
+      "options": [
+        "A harsh trumpet",
+        "A passing cloud",
+        "A very lovely song",
+        "A silent stone"
+      ],
+      "answer": 2,
+      "explain": "They enjoyed the sound, not the message."
+    },
+    {
+      "id": "pp-22-20-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mouth",
+          "right": "Shew much love"
+        },
+        {
+          "left": "Heart",
+          "right": "Goeth after their covetousness"
+        },
+        {
+          "left": "Voice",
+          "right": "Pleasant and playing well"
+        },
+        {
+          "left": "Afterwards",
+          "right": "They shall know a prophet was among them"
+        }
+      ],
+      "explain": "Beautiful words are not yet obedience."
+    }
+  ],
+  "reflection": "Which word have you enjoyed but not yet obeyed?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

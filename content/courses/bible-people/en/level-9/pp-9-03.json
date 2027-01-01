@@ -6,40 +6,40 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Wet wool and dry ground",
-  "passageLabel": "Gideon asks for a sign in the book of Judges",
+  "title": "The Lord is peace",
+  "passageLabel": "The Book of Judges, the sixth chapter",
   "passageRef": {
     "book": "JDG",
     "chapter": 6,
-    "verses": "33-40"
+    "verses": "17-24"
   },
   "estMinutes": 4,
-  "summary": "The enemy gathers in the valley, the Spirit of the Lord comes upon Gideon, and he blows the trumpet to call the people. But his heart is still unsure. Twice he lays wool on the ground and asks God for a sign in the dew, and twice God answers him.",
+  "summary": "Gideon asked for a sign and brought food, and fire rose from the rock and consumed it. He feared that he would die, but God said peace be unto thee, and Gideon built an altar there.",
   "exercises": [
     {
       "id": "pp-9-03-e1",
       "type": "fill_gap",
-      "text": "The Spirit of the Lord came upon Gideon, and he blew the ___.",
+      "text": "Peace be unto thee; ___ not: thou shalt not die.",
       "options": [
-        "dust",
-        "trumpet",
-        "candle"
+        "run",
+        "fear",
+        "sing"
       ],
       "answer": 1,
-      "explain": "Men from several tribes came at his call."
+      "explain": "God calmed his terror with a word."
     },
     {
       "id": "pp-9-03-e2",
       "type": "multiple_choice",
-      "prompt": "What did Gideon find on the first morning?",
+      "prompt": "What happened to the meat and cakes on the rock?",
       "options": [
-        "Everything was frozen",
-        "The wool was gone",
-        "The ground was wet and the wool was dry",
-        "The wool was wet and the ground was dry"
+        "Rain washed them off",
+        "Birds carried them away",
+        "They turned into stones",
+        "Fire rose and consumed them"
       ],
       "answer": 3,
-      "explain": "He pressed a whole bowl of water out of the wool."
+      "explain": "This was the sign that Gideon had asked for."
     },
     {
       "id": "pp-9-03-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The valley",
-          "right": "Full of enemies"
+          "left": "Sign",
+          "right": "What Gideon asked for"
         },
         {
-          "left": "The trumpet",
-          "right": "Calls the tribes"
+          "left": "Fire",
+          "right": "Rose out of the rock"
         },
         {
-          "left": "The wool",
-          "right": "Laid out for a sign"
+          "left": "Peace",
+          "right": "God's word to him"
         },
         {
-          "left": "The dew",
-          "right": "God's quiet answer"
+          "left": "Jehovah-shalom",
+          "right": "The name of the altar"
         }
       ],
-      "explain": "God did not laugh at a man who needed to be sure."
+      "explain": "The name means the Lord is peace."
     },
     {
       "id": "pp-9-03-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The enemies cross the river",
-        "Gideon calls the tribes together",
-        "He asks for the first sign",
-        "He asks for the second sign"
+        "Gideon asks for a sign",
+        "He brings food and sets it on the rock",
+        "Fire consumes it and the angel departs",
+        "Gideon builds an altar to the Lord"
       ],
-      "explain": "God led Gideon from fear to trust in small steps."
+      "explain": "Fear became worship."
     },
     {
       "id": "pp-9-03-e5",
       "type": "true_false",
-      "statement": "Gideon asked God not to be angry about his second request.",
+      "statement": "God told Gideon not to fear, and said that he would not die.",
       "answer": true,
-      "explain": "He knew that he was asking much, and God was patient with him."
+      "explain": "God's word turned fear into peace."
     }
   ],
-  "reflection": "How has God been patient with your doubts?",
+  "reflection": "What fear do you need God's peace for?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

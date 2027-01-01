@@ -6,47 +6,47 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "The hidden farmer",
-  "passageLabel": "God calls Gideon in the book of Judges",
+  "title": "Hiding from Midian",
+  "passageLabel": "The Book of Judges, the sixth chapter",
   "passageRef": {
     "book": "JDG",
     "chapter": 6,
-    "verses": "1-24"
+    "verses": "1-10"
   },
   "estMinutes": 4,
-  "summary": "For seven years raiders have taken Israel's harvest, and Gideon threshes his wheat in hiding. An angel of the Lord sits down under an oak and tells him that the Lord is with him. Gideon answers with an honest question: if God is with us, why has all this happened?",
+  "summary": "Israel did evil, and for seven years the Midianites destroyed their crops, so they hid in caves and dens. When they cried to the Lord, he sent a prophet to remind them of what he had done for them.",
   "exercises": [
     {
       "id": "pp-9-01-e1",
       "type": "true_false",
-      "statement": "Gideon prepared a meal for his visitor under the oak.",
-      "answer": true,
-      "explain": "Fire came out of the rock and consumed the food, and then Gideon knew who had visited him."
+      "statement": "The Israelites lived safely in their open fields because the Midianites left them alone.",
+      "answer": false,
+      "explain": "The Israelites hid in dens and caves because of the Midianites. Fear drove them into hiding."
     },
     {
       "id": "pp-9-01-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The people suffer under Midian",
-        "The angel greets Gideon",
-        "Gideon brings food",
-        "Gideon builds an altar"
+        "Israel does evil",
+        "Midian oppresses them for years",
+        "Israel cries to the Lord",
+        "A prophet is sent to speak to them"
       ],
-      "explain": "Honest questions did not send God away."
+      "explain": "God began to answer before they were rescued."
     },
     {
       "id": "pp-9-01-e3",
       "type": "multiple_choice",
-      "prompt": "What did God answer to Gideon's doubts about himself?",
+      "prompt": "Who did the Lord send first when Israel cried to him?",
       "options": [
-        "You are stronger than you think",
-        "Find a better man",
-        "Wait seven more years",
-        "I will be with you"
+        "An army from Egypt",
+        "A new king",
+        "A great flood",
+        "A prophet"
       ],
       "answer": 3,
-      "explain": "God did not argue about Gideon's strength but promised his own nearness."
+      "explain": "God's first word was to remind them and call them back."
     },
     {
       "id": "pp-9-01-e4",
@@ -54,38 +54,38 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The raiders",
-          "right": "Take the harvest"
+          "left": "Seven years",
+          "right": "The time of Midian's rule"
         },
         {
-          "left": "The oak",
-          "right": "Where the angel sits"
+          "left": "Caves",
+          "right": "Where the people hid"
         },
         {
-          "left": "The meal",
-          "right": "Is burned up by fire"
+          "left": "Harvest",
+          "right": "Destroyed by the invaders"
         },
         {
-          "left": "The altar",
-          "right": "Gets a name of peace"
+          "left": "Prophet",
+          "right": "Reminded Israel of their deliverance"
         }
       ],
-      "explain": "God came to a man who was hiding and spoke to his courage."
+      "explain": "Even their sin did not stop God from speaking to them."
     },
     {
       "id": "pp-9-01-e5",
       "type": "fill_gap",
-      "text": "Go in this ___ of yours and save Israel.",
+      "text": "And Israel was greatly impoverished because of the ___.",
       "options": [
-        "sadness",
-        "strength",
-        "robe"
+        "Egyptians",
+        "Midianites",
+        "Philistines"
       ],
       "answer": 1,
-      "explain": "God saw a rescuer where Gideon saw only a frightened man."
+      "explain": "The oppression left them very poor."
     }
   ],
-  "reflection": "What question would you ask God if he sat down beside you today?",
+  "reflection": "Where are you hiding out of fear today?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

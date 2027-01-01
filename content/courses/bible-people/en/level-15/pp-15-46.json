@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-46",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 46,
+  "version": 1,
+  "status": "draft",
+  "title": "Absalom comes back",
+  "passageLabel": "The Second Book of Samuel, the fourteenth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 14,
+    "verses": "21-33"
+  },
+  "estMinutes": 4,
+  "summary": "Joab persuaded David to bring Absalom back, but David did not see his face for two years. At last Absalom came before the king, and the king kissed him.",
+  "exercises": [
+    {
+      "id": "pp-15-46-e1",
+      "type": "true_false",
+      "statement": "Absalom dwelt in Jerusalem two years without seeing the king's face.",
+      "answer": true,
+      "explain": "David let the estrangement continue."
+    },
+    {
+      "id": "pp-15-46-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joab",
+          "right": "Pleaded for Absalom's return"
+        },
+        {
+          "left": "Two years",
+          "right": "Absalom saw no face of the king"
+        },
+        {
+          "left": "Barley",
+          "right": "Joab's field set on fire"
+        },
+        {
+          "left": "Kiss",
+          "right": "The king received his son"
+        }
+      ],
+      "explain": "Half a reconciliation leaves wounds."
+    },
+    {
+      "id": "pp-15-46-e3",
+      "type": "fill_gap",
+      "text": "So Joab came to the king, and told him: and when he had called for Absalom, he came to the king, and bowed himself on his face to the ground before the king: and the king ___ Absalom.",
+      "options": [
+        "struck",
+        "kissed",
+        "ignored"
+      ],
+      "answer": 1,
+      "explain": "Reconciliation came late and shallow."
+    },
+    {
+      "id": "pp-15-46-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David allows Absalom to return",
+        "Absalom lives apart for two years",
+        "He burns Joab's field to be heard",
+        "He comes to the king and is kissed"
+      ],
+      "explain": "Unfinished forgiveness led to trouble."
+    },
+    {
+      "id": "pp-15-46-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Absalom set on fire to get Joab's attention?",
+      "options": [
+        "Joab's barley field",
+        "The ark's tent",
+        "The city gate",
+        "The king's palace"
+      ],
+      "answer": 0,
+      "explain": "He forced his way into a meeting."
+    }
+  ],
+  "reflection": "Is there a relationship where you forgave only halfway?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

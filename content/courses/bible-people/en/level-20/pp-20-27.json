@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-27",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 27,
+  "version": 1,
+  "status": "draft",
+  "title": "A house of prayer for all",
+  "passageLabel": "The Book of Isaiah, the fifty-sixth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 56,
+    "verses": "1-8"
+  },
+  "estMinutes": 4,
+  "summary": "God promises that foreigners and eunuchs who hold to his covenant will have a place and a name. He will bring them to his holy mountain, for his house is a house of prayer for all people.",
+  "exercises": [
+    {
+      "id": "pp-20-27-e1",
+      "type": "multiple_choice",
+      "prompt": "What does God call his house?",
+      "options": [
+        "A palace for kings",
+        "A house of prayer for all people",
+        "A house of trade",
+        "A fortress of war"
+      ],
+      "answer": 1,
+      "explain": "The door is open to all."
+    },
+    {
+      "id": "pp-20-27-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Stranger",
+          "right": "Joined himself to the Lord"
+        },
+        {
+          "left": "Eunuch",
+          "right": "Not a dry tree"
+        },
+        {
+          "left": "Sabbath",
+          "right": "To be kept without polluting"
+        },
+        {
+          "left": "Holy mountain",
+          "right": "Where God will bring them"
+        }
+      ],
+      "explain": "Faith matters more than status."
+    },
+    {
+      "id": "pp-20-27-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Keep judgment and do justice",
+        "Let no foreigner say he is cut off",
+        "God gives a name better than sons",
+        "His house is for all people"
+      ],
+      "explain": "The welcome widens."
+    },
+    {
+      "id": "pp-20-27-e4",
+      "type": "true_false",
+      "statement": "God says that the stranger who holds to his covenant will be turned away.",
+      "answer": false,
+      "explain": "God promises a name to those who hold to his covenant. No one who seeks him is shut out."
+    },
+    {
+      "id": "pp-20-27-e5",
+      "type": "fill_gap",
+      "text": "Mine house shall be called an house of ___ for all people.",
+      "options": [
+        "power",
+        "prayer",
+        "gold"
+      ],
+      "answer": 1,
+      "explain": "Jesus later quoted these words."
+    }
+  ],
+  "reflection": "Who might feel they do not belong, and how can you welcome them?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

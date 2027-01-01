@@ -2,409 +2,483 @@
   "id": "bible-people",
   "code": "pp",
   "title": {
+    "en": "People of the Bible",
     "hy": "Աստվածաշնչի մարդիկ",
-    "en": "People of the Bible"
+    "ru": "Люди Библии"
   },
   "description": {
+    "en": "Lessons about the lives of people in the Bible, separate for each person.",
     "hy": "Դասեր Աստվածաշնչի մարդկանց կյանքի մասին, ամեն մեկի համար առանձին։",
-    "en": "Lessons about the lives of people in the Bible, separate for each person."
+    "ru": "Уроки о жизни людей из Библии, отдельные для каждого человека."
   },
   "order": 3,
   "levels": [
     {
       "level": 1,
       "title": {
+        "en": "Adam and Eve",
         "hy": "Ադամ և Եվա",
-        "en": "Adam and Eve"
+        "ru": "Адам и Ева"
       },
       "about": {
+        "en": "The first man and woman, their fall, and the hope God gave them.",
         "hy": "Առաջին մարդն ու կինը, նրանց անկումը և Աստծո տված հույսը։",
-        "en": "The first man and woman, their fall, and the hope God gave them."
+        "ru": "Первые мужчина и женщина, их падение и надежда, которую дал им Бог."
       }
     },
     {
       "level": 2,
       "title": {
+        "en": "Noah",
         "hy": "Նոյ",
-        "en": "Noah"
+        "ru": "Ной"
       },
       "about": {
+        "en": "A man who trusted God before the first drop of rain fell.",
         "hy": "Մարդ, որը վստահեց Աստծուն, երբ անձրևի առաջին կաթիլը դեռ չէր ընկել։",
-        "en": "A man who trusted God before the first drop of rain fell."
+        "ru": "Человек, который доверился Богу ещё до первой капли дождя."
       }
     },
     {
       "level": 3,
       "title": {
+        "en": "Abraham and Sarah",
         "hy": "Աբրահամ և Սառա",
-        "en": "Abraham and Sarah"
+        "ru": "Авраам и Сарра"
       },
       "about": {
+        "en": "A long journey with nothing in hand but God's promise.",
         "hy": "Երկար ճանապարհ, որի միակ հենարանն Աստծո խոստումն էր։",
-        "en": "A long journey with nothing in hand but God's promise."
+        "ru": "Долгий путь, где единственной опорой было обещание Бога."
       }
     },
     {
       "level": 4,
       "title": {
+        "en": "Isaac and Rebekah",
         "hy": "Իսահակ և Ռեբեկա",
-        "en": "Isaac and Rebekah"
+        "ru": "Исаак и Ревекка"
       },
       "about": {
+        "en": "A quiet couple through whom the promise went on.",
         "hy": "Խաղաղ մի զույգ, որի միջոցով խոստումը շարունակվեց։",
-        "en": "A quiet couple through whom the promise went on."
+        "ru": "Тихая пара, через которую обещание продолжилось дальше."
       }
     },
     {
       "level": 5,
       "title": {
+        "en": "Jacob",
         "hy": "Հակոբ",
-        "en": "Jacob"
+        "ru": "Иаков"
       },
       "about": {
+        "en": "A man who ran from his brother and met God on the road.",
         "hy": "Մարդ, որը փախավ եղբորից և ճանապարհին հանդիպեց Աստծուն։",
-        "en": "A man who ran from his brother and met God on the road."
+        "ru": "Человек, который бежал от брата и по дороге встретил Бога."
       }
     },
     {
       "level": 6,
       "title": {
+        "en": "Joseph",
         "hy": "Հովսեփ",
-        "en": "Joseph"
+        "ru": "Иосиф"
       },
       "about": {
+        "en": "Sold by his brothers, he later saved their lives.",
         "hy": "Եղբայրները վաճառեցին նրան, իսկ նա հետո փրկեց նրանց կյանքը։",
-        "en": "Sold by his brothers, he later saved their lives."
+        "ru": "Проданный братьями, он позже спас им жизнь."
       }
     },
     {
       "level": 7,
       "title": {
+        "en": "Moses",
         "hy": "Մովսես",
-        "en": "Moses"
+        "ru": "Моисей"
       },
       "about": {
+        "en": "A shepherd whom God called to lead a whole people to freedom.",
         "hy": "Հովիվ, որին Աստված կանչեց մի ամբողջ ժողովրդի ազատության առաջնորդելու։",
-        "en": "A shepherd whom God called to lead a whole people to freedom."
+        "ru": "Пастух, которого Бог призвал вести целый народ к свободе."
       }
     },
     {
       "level": 8,
       "title": {
+        "en": "Joshua",
         "hy": "Հեսու",
-        "en": "Joshua"
+        "ru": "Иисус Навин"
       },
       "about": {
+        "en": "He served for many years before he led.",
         "hy": "Նախքան առաջնորդելը նա երկար տարիներ ծառայեց։",
-        "en": "He served for many years before he led."
+        "ru": "Он долгие годы служил, прежде чем повёл других."
       }
     },
     {
       "level": 9,
       "title": {
+        "en": "Gideon",
         "hy": "Գեդեոն",
-        "en": "Gideon"
+        "ru": "Гедеон"
       },
       "about": {
+        "en": "A frightened farmer whom God made brave.",
         "hy": "Վախեցած հողագործ, որին Աստված քաջ դարձրեց։",
-        "en": "A frightened farmer whom God made brave."
+        "ru": "Испуганный земледелец, которого Бог сделал смелым."
       }
     },
     {
       "level": 10,
       "title": {
+        "en": "Samson",
         "hy": "Սամսոն",
-        "en": "Samson"
+        "ru": "Самсон"
       },
       "about": {
+        "en": "Great strength, great mistakes and a last prayer.",
         "hy": "Մեծ ուժ, մեծ սխալներ և վերջին աղոթք։",
-        "en": "Great strength, great mistakes and a last prayer."
+        "ru": "Великая сила, большие ошибки и последняя молитва."
       }
     },
     {
       "level": 11,
       "title": {
+        "en": "Ruth",
         "hy": "Հռութ",
-        "en": "Ruth"
+        "ru": "Руфь"
       },
       "about": {
+        "en": "A foreign widow whose faithfulness changed a family.",
         "hy": "Օտարազգի այրի, որի հավատարմությունը փոխեց մի ընտանիք։",
-        "en": "A foreign widow whose faithfulness changed a family."
+        "ru": "Вдова из чужой страны, чья верность изменила целую семью."
       }
     },
     {
       "level": 12,
       "title": {
+        "en": "Hannah and Samuel",
         "hy": "Աննա և Սամուել",
-        "en": "Hannah and Samuel"
+        "ru": "Анна и Самуил"
       },
       "about": {
+        "en": "A mother who prayed, and a son who listened to God.",
         "hy": "Աղոթող մայր և Աստծուն լսող որդի։",
-        "en": "A mother who prayed, and a son who listened to God."
+        "ru": "Мать, которая молилась, и сын, который слушал Бога."
       }
     },
     {
       "level": 13,
       "title": {
+        "en": "King Saul",
         "hy": "Սավուղ թագավոր",
-        "en": "King Saul"
+        "ru": "Царь Саул"
       },
       "about": {
+        "en": "A tall young man who began well and lost his way.",
         "hy": "Բարձրահասակ երիտասարդ, որը լավ սկսեց և մոլորվեց։",
-        "en": "A tall young man who began well and lost his way."
+        "ru": "Высокий юноша, который хорошо начал и сбился с пути."
       }
     },
     {
       "level": 14,
       "title": {
+        "en": "Jonathan",
         "hy": "Հովնաթան",
-        "en": "Jonathan"
+        "ru": "Ионафан"
       },
       "about": {
+        "en": "A king's son who loved his friend more than the throne.",
         "hy": "Թագավորի որդի, որն ընկերոջը գահից շատ սիրեց։",
-        "en": "A king's son who loved his friend more than the throne."
+        "ru": "Царский сын, любивший друга больше, чем престол."
       }
     },
     {
       "level": 15,
       "title": {
+        "en": "David",
         "hy": "Դավիթ",
-        "en": "David"
+        "ru": "Давид"
       },
       "about": {
+        "en": "Shepherd, singer, king: a man who kept returning to God.",
         "hy": "Հովիվ, երգիչ, թագավոր. մարդ, որը միշտ վերադառնում էր Աստծուն։",
-        "en": "Shepherd, singer, king: a man who kept returning to God."
+        "ru": "Пастух, певец и царь, всякий раз возвращавшийся к Богу."
       }
     },
     {
       "level": 16,
       "title": {
+        "en": "Solomon",
         "hy": "Սողոմոն",
-        "en": "Solomon"
+        "ru": "Соломон"
       },
       "about": {
+        "en": "The wisest of kings, and the danger of a divided heart.",
         "hy": "Ամենաիմաստուն թագավորը և բաժանված սրտի վտանգը։",
-        "en": "The wisest of kings, and the danger of a divided heart."
+        "ru": "Мудрейший из царей и опасность разделённого сердца."
       }
     },
     {
       "level": 17,
       "title": {
+        "en": "Elijah",
         "hy": "Եղիա",
-        "en": "Elijah"
+        "ru": "Илия"
       },
       "about": {
+        "en": "A prophet of fire who also knew fear and tiredness.",
         "hy": "Կրակի մարգարե, որին ծանոթ էին նաև վախն ու հոգնածությունը։",
-        "en": "A prophet of fire who also knew fear and tiredness."
+        "ru": "Пророк огня, знавший и страх, и усталость."
       }
     },
     {
       "level": 18,
       "title": {
+        "en": "Elisha",
         "hy": "Եղիսե",
-        "en": "Elisha"
+        "ru": "Елисей"
       },
       "about": {
+        "en": "A farmer who became a helper of widows, children and enemies.",
         "hy": "Հողագործ, որը դարձավ այրիների, երեխաների և թշնամիների օգնական։",
-        "en": "A farmer who became a helper of widows, children and enemies."
+        "ru": "Земледелец, ставший помощником вдов, детей и даже врагов."
       }
     },
     {
       "level": 19,
       "title": {
+        "en": "Jonah",
         "hy": "Հովնան",
-        "en": "Jonah"
+        "ru": "Иона"
       },
       "about": {
+        "en": "A prophet who could not run away from God's mercy.",
         "hy": "Մարգարե, որը չկարողացավ փախչել Աստծո ողորմությունից։",
-        "en": "A prophet who could not run away from God's mercy."
+        "ru": "Пророк, который не смог убежать от милости Бога."
       }
     },
     {
       "level": 20,
       "title": {
+        "en": "Isaiah",
         "hy": "Եսայի",
-        "en": "Isaiah"
+        "ru": "Исаия"
       },
       "about": {
+        "en": "He saw God's holiness and spoke of the one who would come.",
         "hy": "Նա տեսավ Աստծո սրբությունը և խոսեց գալիք Փրկչի մասին։",
-        "en": "He saw God's holiness and spoke of the one who would come."
+        "ru": "Он увидел святость Бога и говорил о Том, Кто должен прийти."
       }
     },
     {
       "level": 21,
       "title": {
+        "en": "Jeremiah",
         "hy": "Երեմիա",
-        "en": "Jeremiah"
+        "ru": "Иеремия"
       },
       "about": {
+        "en": "He spoke the truth with tears when nobody wanted to hear it.",
         "hy": "Նա արցունքներով ճշմարտությունն ասաց, երբ ոչ ոք չէր ուզում լսել։",
-        "en": "He spoke the truth with tears when nobody wanted to hear it."
+        "ru": "Он со слезами говорил правду, когда никто не хотел её слышать."
       }
     },
     {
       "level": 22,
       "title": {
+        "en": "Ezekiel",
         "hy": "Եզեկիել",
-        "en": "Ezekiel"
+        "ru": "Иезекииль"
       },
       "about": {
+        "en": "Among exiles by a river he saw God's glory and new life.",
         "hy": "Գետի մոտ, գերիների մեջ, նա տեսավ Աստծո փառքը և նոր կյանք։",
-        "en": "Among exiles by a river he saw God's glory and new life."
+        "ru": "Среди пленных у реки он увидел славу Бога и новую жизнь."
       }
     },
     {
       "level": 23,
       "title": {
+        "en": "Daniel",
         "hy": "Դանիել",
-        "en": "Daniel"
+        "ru": "Даниил"
       },
       "about": {
+        "en": "A life of prayer in the palaces of foreign kings.",
         "hy": "Աղոթքի կյանք՝ օտար թագավորների պալատներում։",
-        "en": "A life of prayer in the palaces of foreign kings."
+        "ru": "Жизнь молитвы во дворцах чужеземных царей."
       }
     },
     {
       "level": 24,
       "title": {
+        "en": "Daniel's three friends",
         "hy": "Դանիելի երեք ընկերները",
-        "en": "Daniel's three friends"
+        "ru": "Три друга Даниила"
       },
       "about": {
+        "en": "Three young men who would bow to God alone.",
         "hy": "Երեք երիտասարդներ, որոնք միայն Աստծուն էին խոնարհվում։",
-        "en": "Three young men who would bow to God alone."
+        "ru": "Трое юношей, готовых поклоняться только Богу."
       }
     },
     {
       "level": 25,
       "title": {
+        "en": "Esther",
         "hy": "Եսթեր",
-        "en": "Esther"
+        "ru": "Есфирь"
       },
       "about": {
+        "en": "A young woman who used her place to save her people.",
         "hy": "Երիտասարդ կին, որն իր դիրքն օգտագործեց ժողովրդին փրկելու համար։",
-        "en": "A young woman who used her place to save her people."
+        "ru": "Молодая женщина, употребившая своё положение ради спасения народа."
       }
     },
     {
       "level": 26,
       "title": {
+        "en": "Nehemiah",
         "hy": "Նեեմիա",
-        "en": "Nehemiah"
+        "ru": "Неемия"
       },
       "about": {
+        "en": "A man who prayed, planned and built.",
         "hy": "Մարդ, որն աղոթեց, ծրագրեց և կառուցեց։",
-        "en": "A man who prayed, planned and built."
+        "ru": "Человек, который молился, обдумывал и строил."
       }
     },
     {
       "level": 27,
       "title": {
+        "en": "Job",
         "hy": "Հոբ",
-        "en": "Job"
+        "ru": "Иов"
       },
       "about": {
+        "en": "He lost everything and brought his questions to God.",
         "hy": "Նա կորցրեց ամեն ինչ և իր հարցերը բերեց Աստծուն։",
-        "en": "He lost everything and brought his questions to God."
+        "ru": "Он потерял всё и принёс свои вопросы Богу."
       }
     },
     {
       "level": 28,
       "title": {
+        "en": "John the Baptist",
         "hy": "Հովհաննես Մկրտիչ",
-        "en": "John the Baptist"
+        "ru": "Иоанн Креститель"
       },
       "about": {
+        "en": "A voice in the desert that pointed away from itself.",
         "hy": "Ձայն անապատում, որն իրենից դեպի ուրիշն էր ցույց տալիս։",
-        "en": "A voice in the desert that pointed away from itself."
+        "ru": "Голос в пустыне, указывавший не на себя."
       }
     },
     {
       "level": 29,
       "title": {
+        "en": "Mary, the mother of Jesus",
         "hy": "Մարիամ՝ Հիսուսի մայրը",
-        "en": "Mary, the mother of Jesus"
+        "ru": "Мария, мать Иисуса"
       },
       "about": {
+        "en": "A mother who believed, wondered and stayed near.",
         "hy": "Մայր, որը հավատաց, մտածեց և մոտիկ մնաց։",
-        "en": "A mother who believed, wondered and stayed near."
+        "ru": "Мать, которая верила, размышляла и оставалась рядом."
       }
     },
     {
       "level": 30,
       "title": {
+        "en": "Joseph of Nazareth",
         "hy": "Հովսեփ Նազարեթցի",
-        "en": "Joseph of Nazareth"
+        "ru": "Иосиф из Назарета"
       },
       "about": {
+        "en": "A quiet man who did what God asked.",
         "hy": "Լռակյաց մարդ, որն արեց Աստծո խնդրածը։",
-        "en": "A quiet man who did what God asked."
+        "ru": "Тихий человек, который делал то, о чём просил Бог."
       }
     },
     {
       "level": 31,
       "title": {
+        "en": "Peter",
         "hy": "Պետրոս",
-        "en": "Peter"
+        "ru": "Пётр"
       },
       "about": {
+        "en": "A fisherman who fell, was forgiven and became brave.",
         "hy": "Ձկնորս, որն ընկավ, ներվեց և քաջացավ։",
-        "en": "A fisherman who fell, was forgiven and became brave."
+        "ru": "Рыбак, который пал, был прощён и стал смелым."
       }
     },
     {
       "level": 32,
       "title": {
+        "en": "John the apostle",
         "hy": "Հովհաննես առաքյալ",
-        "en": "John the apostle"
+        "ru": "Апостол Иоанн"
       },
       "about": {
+        "en": "From a son of thunder to a witness of love.",
         "hy": "Որոտի որդուց՝ սիրո վկա։",
-        "en": "From a son of thunder to a witness of love."
+        "ru": "Путь от сына грома до свидетеля любви."
       }
     },
     {
       "level": 33,
       "title": {
+        "en": "Martha, Mary and Lazarus",
         "hy": "Մարթա, Մարիամ և Ղազարոս",
-        "en": "Martha, Mary and Lazarus"
+        "ru": "Марфа, Мария и Лазарь"
       },
       "about": {
+        "en": "A family whose home was open to Jesus.",
         "hy": "Ընտանիք, որի տունը բաց էր Հիսուսի համար։",
-        "en": "A family whose home was open to Jesus."
+        "ru": "Семья, чей дом был открыт для Иисуса."
       }
     },
     {
       "level": 34,
       "title": {
+        "en": "Nicodemus",
         "hy": "Նիկոդեմոս",
-        "en": "Nicodemus"
+        "ru": "Никодим"
       },
       "about": {
+        "en": "A teacher who came with questions and stayed with courage.",
         "hy": "Ուսուցիչ, որը եկավ հարցերով և մնաց քաջությամբ։",
-        "en": "A teacher who came with questions and stayed with courage."
+        "ru": "Учитель, который пришёл с вопросами и остался со смелостью."
       }
     },
     {
       "level": 35,
       "title": {
+        "en": "Mary Magdalene",
         "hy": "Մարիամ Մագդաղենացի",
-        "en": "Mary Magdalene"
+        "ru": "Мария Магдалина"
       },
       "about": {
+        "en": "She stayed near when others left, and she was the first to bring the news.",
         "hy": "Նա մնաց, երբ ուրիշները հեռացան, և առաջինը բերեց ավետիսը։",
-        "en": "She stayed near when others left, and she was the first to bring the news."
+        "ru": "Она осталась, когда другие ушли, и первой принесла весть."
       }
     },
     {
       "level": 36,
       "title": {
+        "en": "Paul",
         "hy": "Պողոս",
-        "en": "Paul"
+        "ru": "Павел"
       },
       "about": {
+        "en": "An enemy of the church who became its messenger.",
         "hy": "Եկեղեցու թշնամի, որը դարձավ նրա ավետաբերը։",
-        "en": "An enemy of the church who became its messenger."
+        "ru": "Враг Церкви, который стал её вестником."
       }
     }
   ]

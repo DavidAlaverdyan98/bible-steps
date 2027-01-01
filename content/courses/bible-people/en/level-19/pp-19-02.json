@@ -6,22 +6,22 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Praying from inside a fish",
-  "passageLabel": "Jonah inside the fish in the book of Jonah",
+  "title": "Running away",
+  "passageLabel": "The Book of Jonah, the first chapter",
   "passageRef": {
     "book": "JON",
-    "chapter": 2,
-    "verses": "1-10"
+    "chapter": 1,
+    "verses": "1-3"
   },
   "estMinutes": 4,
-  "summary": "Jonah sinks deep into the sea and thinks that his life is over. In the belly of the fish he has nothing left but his voice, and he prays. He remembers God's temple, thanks God for saving him and promises to keep his vow.",
+  "summary": "God told Jonah to go to Nineveh and cry against its wickedness. Jonah fled the other way, went down to Joppa and boarded a ship for Tarshish.",
   "exercises": [
     {
       "id": "pp-19-02-e1",
       "type": "true_false",
-      "statement": "Jonah thanked God while he was still inside the fish.",
+      "statement": "Jonah tried to flee from the presence of the Lord.",
       "answer": true,
-      "explain": "He praised before he saw dry land."
+      "explain": "He did not want the task."
     },
     {
       "id": "pp-19-02-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The deep water",
-          "right": "Closes over him"
+          "left": "Nineveh",
+          "right": "City Jonah was sent to"
         },
         {
-          "left": "The roots of the mountains",
-          "right": "Where he sank"
+          "left": "Tarshish",
+          "right": "Where Jonah tried to go"
         },
         {
-          "left": "The temple",
-          "right": "Where his prayer arrives"
+          "left": "Joppa",
+          "right": "Port where he found a ship"
         },
         {
-          "left": "The vow",
-          "right": "What he promises to keep"
+          "left": "Fare",
+          "right": "What Jonah paid"
         }
       ],
-      "explain": "No place is so deep that a prayer cannot rise from it."
+      "explain": "Running from God costs something."
     },
     {
       "id": "pp-19-02-e3",
       "type": "fill_gap",
-      "text": "When my soul was fainting, I ___ the Lord.",
+      "text": "Arise, go to Nineveh, that great ___, and cry against it.",
       "options": [
-        "forgot",
-        "blamed",
-        "remembered"
+        "river",
+        "mountain",
+        "city"
       ],
       "answer": 2,
-      "explain": "In the deepest place his thoughts turned back to God."
+      "explain": "Its wickedness had come up before God."
     },
     {
       "id": "pp-19-02-e4",
       "type": "multiple_choice",
-      "prompt": "What happened after Jonah's prayer?",
+      "prompt": "Where did God send Jonah?",
       "options": [
-        "The sailors came back",
-        "The fish brought him to dry land",
-        "He swam to an island",
-        "A ship picked him up"
+        "To Damascus",
+        "To Nineveh",
+        "To Joppa",
+        "To Tarshish"
       ],
       "answer": 1,
-      "explain": "God spoke to the fish, and it obeyed at once."
+      "explain": "Nineveh was a great city."
     },
     {
       "id": "pp-19-02-e5",
       "type": "order_events",
-      "prompt": "Put Jonah's journey in order.",
+      "prompt": "Put these events in order.",
       "items": [
-        "He is thrown into the waves",
-        "He sinks into the deep",
-        "He calls to God",
-        "He stands on land again"
+        "God's word comes to Jonah",
+        "Jonah rises to flee",
+        "He goes down to Joppa",
+        "He boards a ship to Tarshish"
       ],
-      "explain": "Three days in the dark became the turning point for Jonah."
+      "explain": "Each step went further down."
     }
   ],
-  "reflection": "What have you learned about God in a deep and dark time?",
+  "reflection": "Is there a task you have been avoiding?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

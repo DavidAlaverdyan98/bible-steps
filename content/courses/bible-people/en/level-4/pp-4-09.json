@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "The wells",
+  "passageLabel": "The Book of Genesis, the twenty-sixth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 26,
+    "verses": "12-22"
+  },
+  "estMinutes": 4,
+  "summary": "Isaac sowed and reaped a hundredfold, and the Philistines envied him and filled his father's wells with earth. Rather than fight, he moved on and dug again, until at Rehoboth there was room for all.",
+  "exercises": [
+    {
+      "id": "pp-4-09-e1",
+      "type": "true_false",
+      "statement": "Isaac gave up disputed wells and moved on instead of fighting for them.",
+      "answer": true,
+      "explain": "He answered each quarrel by digging somewhere else."
+    },
+    {
+      "id": "pp-4-09-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Isaac call the well over which no one quarrelled?",
+      "options": [
+        "Bethel",
+        "Gilgal",
+        "Moriah",
+        "Rehoboth"
+      ],
+      "answer": 3,
+      "explain": "He said that now the Lord had made room for them."
+    },
+    {
+      "id": "pp-4-09-e3",
+      "type": "fill_gap",
+      "text": "Isaac sowed in that land and received in the same year an ___.",
+      "options": [
+        "altar",
+        "hundredfold",
+        "answer"
+      ],
+      "answer": 1,
+      "explain": "God blessed his work even in a year of famine."
+    },
+    {
+      "id": "pp-4-09-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaac reaps a great harvest",
+        "The Philistines envy him and ask him to leave",
+        "His herdsmen meet quarrels over new wells",
+        "At last a well brings peace and room"
+      ],
+      "explain": "He kept digging without losing heart."
+    },
+    {
+      "id": "pp-4-09-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The Philistines",
+          "right": "Stopped up the wells"
+        },
+        {
+          "left": "Esek and Sitnah",
+          "right": "Wells that caused strife"
+        },
+        {
+          "left": "Rehoboth",
+          "right": "The well with room for all"
+        },
+        {
+          "left": "The Lord",
+          "right": "Blessed Isaac's sowing"
+        }
+      ],
+      "explain": "Patience and peace made way for blessing."
+    }
+  ],
+  "reflection": "Where could you choose patience over a quarrel?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

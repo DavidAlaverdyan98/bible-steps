@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-30",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 30,
+  "version": 1,
+  "status": "draft",
+  "title": "Lying to God",
+  "passageLabel": "The Acts of the Apostles, the fifth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 5,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Ananias and Sapphira sold land, kept part of the price and lied about it. Peter told Ananias that he had lied to God, not men, and both of them fell down dead.",
+  "exercises": [
+    {
+      "id": "pp-31-30-e1",
+      "type": "fill_gap",
+      "text": "Thou hast not lied unto men, but unto ___.",
+      "options": [
+        "God",
+        "Caesar",
+        "angels"
+      ],
+      "answer": 0,
+      "explain": "Honesty before God matters."
+    },
+    {
+      "id": "pp-31-30-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They sell a possession",
+        "They keep back part",
+        "Peter confronts Ananias",
+        "Fear comes upon the church"
+      ],
+      "explain": "God cares about truth among his people."
+    },
+    {
+      "id": "pp-31-30-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ananias",
+          "right": "The husband"
+        },
+        {
+          "left": "Sapphira",
+          "right": "His wife"
+        },
+        {
+          "left": "Feet",
+          "right": "Where the money was laid"
+        },
+        {
+          "left": "Great fear",
+          "right": "Came on all who heard"
+        }
+      ],
+      "explain": "This sober account warns against pretending."
+    },
+    {
+      "id": "pp-31-30-e4",
+      "type": "true_false",
+      "statement": "The sin was lying, not keeping part of the money.",
+      "answer": true,
+      "explain": "Peter said the money had been in their power."
+    },
+    {
+      "id": "pp-31-30-e5",
+      "type": "multiple_choice",
+      "prompt": "To whom did Peter say Ananias had lied?",
+      "options": [
+        "Unto the apostles only",
+        "Unto the buyers",
+        "Unto Caesar",
+        "Unto God"
+      ],
+      "answer": 3,
+      "explain": "Their lie was against the Spirit."
+    }
+  ],
+  "reflection": "Where might you be pretending to be more than you are?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

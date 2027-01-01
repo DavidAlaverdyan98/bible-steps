@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-28",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 28,
+  "version": 1,
+  "status": "draft",
+  "title": "Not even Solomon",
+  "passageLabel": "The Gospel of Matthew, the sixth chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 6,
+    "verses": "25-34"
+  },
+  "estMinutes": 4,
+  "summary": "Jesus told his hearers not to be anxious about food or clothing. Even Solomon in all his glory was not arrayed like the lilies, and God cares far more for his people.",
+  "exercises": [
+    {
+      "id": "pp-16-28-e1",
+      "type": "fill_gap",
+      "text": "Consider the ___ of the field, how they grow; they toil not, neither do they spin.",
+      "options": [
+        "lilies",
+        "stones",
+        "oxen"
+      ],
+      "answer": 0,
+      "explain": "Jesus taught from everyday things."
+    },
+    {
+      "id": "pp-16-28-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Take no thought for your life",
+        "Behold the fowls of the air",
+        "Consider the lilies",
+        "Seek first the kingdom of God"
+      ],
+      "explain": "Worry loses its grip when we trust the Father."
+    },
+    {
+      "id": "pp-16-28-e3",
+      "type": "multiple_choice",
+      "prompt": "What does Jesus say to seek first?",
+      "options": [
+        "More clothing",
+        "The kingdom of God and his righteousness",
+        "A larger barn",
+        "The praise of people"
+      ],
+      "answer": 1,
+      "explain": "Then these things will be added."
+    },
+    {
+      "id": "pp-16-28-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Fowls",
+          "right": "Your heavenly Father feeds them"
+        },
+        {
+          "left": "Lilies",
+          "right": "Do not toil or spin"
+        },
+        {
+          "left": "Solomon",
+          "right": "Not arrayed like one of these"
+        },
+        {
+          "left": "Tomorrow",
+          "right": "Take no thought for it"
+        }
+      ],
+      "explain": "Trust frees the heart from worry."
+    },
+    {
+      "id": "pp-16-28-e5",
+      "type": "true_false",
+      "statement": "Jesus said that the lilies were dressed more poorly than Solomon.",
+      "answer": false,
+      "explain": "Jesus said that even Solomon was not arrayed like one of the lilies. God clothes the field with beauty."
+    }
+  ],
+  "reflection": "What worry could you hand over to your Father today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

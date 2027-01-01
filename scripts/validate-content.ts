@@ -25,8 +25,8 @@ const content = { ...read, files: filesForChannel(read.files, channel) };
 const locales = readJsonFiles(jsonPaths('src/i18n/locales'));
 const issues = validateContent({ files: content.files, locales: locales.files, channel });
 
-// D98: People of the Bible: each person lists exactly their level's pp- lessons, in hy and en (any
-// status: the app hides unapproved ones in production, R23).
+// D98, D99: People of the Bible: each person lists exactly their level's pp- lessons, in every app
+// language (hy, en and ru; any status: the app hides unapproved ones in production, R23).
 const peopleData = parseJsonText(readFileSync(join(ROOT, PEOPLE_PATH), 'utf8'));
 const people = checkPeople(peopleData, lessonPlaces(read.files));
 

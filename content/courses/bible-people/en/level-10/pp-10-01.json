@@ -6,28 +6,28 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "News for a childless home",
-  "passageLabel": "The parents of Samson in the book of Judges",
+  "title": "A child is announced",
+  "passageLabel": "The Book of Judges, the thirteenth chapter",
   "passageRef": {
     "book": "JDG",
     "chapter": 13,
-    "verses": "1-25"
+    "verses": "1-14"
   },
   "estMinutes": 4,
-  "summary": "The wife of Manoah has no children, and one day the angel of the Lord tells her that she will have a son. The boy will belong to God from birth and will begin to save his people. Her husband asks for the messenger to come again, and he does.",
+  "summary": "Israel did evil and was under the Philistines forty years. An angel told Manoah's wife that she would have a son who would be a Nazarite from birth and begin to deliver Israel.",
   "exercises": [
     {
       "id": "pp-10-01-e1",
       "type": "multiple_choice",
-      "prompt": "How did Manoah's wife calm his fear?",
+      "prompt": "What was never to come on the child's head?",
       "options": [
-        "We can run away",
-        "The angel was only a dream",
-        "Nobody will ever know",
-        "If the Lord wanted to kill us, he would not have accepted our offering"
+        "A veil",
+        "A crown",
+        "A helmet",
+        "A razor"
       ],
       "answer": 3,
-      "explain": "Her clear thinking was stronger than his panic."
+      "explain": "Uncut hair was a sign of the vow."
     },
     {
       "id": "pp-10-01-e2",
@@ -36,56 +36,56 @@
       "pairs": [
         {
           "left": "Manoah",
-          "right": "Prays for guidance"
+          "right": "A man of the tribe of Dan"
         },
         {
           "left": "His wife",
-          "right": "Meets the angel first"
+          "right": "Was told of the coming son"
         },
         {
-          "left": "The rule for the boy",
-          "right": "No wine and no razor"
+          "left": "Nazarite",
+          "right": "Set apart to God"
         },
         {
-          "left": "The Spirit of the Lord",
-          "right": "Begins to move him"
+          "left": "Philistines",
+          "right": "Ruled over Israel forty years"
         }
       ],
-      "explain": "Samson had a rich beginning: a promise, praying parents and God's blessing."
+      "explain": "God's rescue began with a promise to a childless couple."
     },
     {
       "id": "pp-10-01-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The angel speaks to the woman",
-        "Manoah prays that he may return",
-        "They bring an offering",
-        "Samson is born"
+        "Israel does evil",
+        "The angel appears to the woman",
+        "She tells her husband",
+        "Manoah prays for the man of God to return"
       ],
-      "explain": "Before Samson had done anything at all, God had a plan for him."
+      "explain": "Parents wanted to know how to raise the child."
     },
     {
       "id": "pp-10-01-e4",
       "type": "fill_gap",
-      "text": "Why do you ask my name? It is ___.",
+      "text": "He shall begin to ___ Israel out of the hand of the Philistines.",
       "options": [
-        "short",
-        "wonderful",
-        "forgotten"
+        "teach",
+        "deliver",
+        "sell"
       ],
       "answer": 1,
-      "explain": "The messenger let them feel that God is greater than our words."
+      "explain": "He would start a work that others would finish."
     },
     {
       "id": "pp-10-01-e5",
       "type": "true_false",
-      "statement": "The angel went up toward heaven in the flame of the altar.",
+      "statement": "The child was to be a Nazarite to God from before his birth.",
       "answer": true,
-      "explain": "Then Manoah understood who had been speaking with them."
+      "explain": "His life was set apart from the start."
     }
   ],
-  "reflection": "What good beginning have you received that you should not waste?",
+  "reflection": "What would you ask God before raising or guiding a young person?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

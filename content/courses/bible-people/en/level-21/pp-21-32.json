@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-32",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 32,
+  "version": 1,
+  "status": "draft",
+  "title": "The city falls",
+  "passageLabel": "The Book of Jeremiah, the thirty-ninth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 39,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "After a long siege the Babylonians broke into Jerusalem. The king fled and was caught, the city and the houses were burned, and many people were carried away captive.",
+  "exercises": [
+    {
+      "id": "pp-21-32-e1",
+      "type": "true_false",
+      "statement": "Jerusalem was never taken.",
+      "answer": false,
+      "explain": "The city of Jerusalem was broken up after a siege. What Jeremiah had warned came true."
+    },
+    {
+      "id": "pp-21-32-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Babylon besieges Jerusalem",
+        "The city is broken into",
+        "The king flees and is caught",
+        "The city is burned and the people taken"
+      ],
+      "explain": "The word of the Lord did not fail."
+    },
+    {
+      "id": "pp-21-32-e3",
+      "type": "fill_gap",
+      "text": "And the Chaldeans burned the king's house, and the houses of the people, with fire, and brake down the ___ of Jerusalem.",
+      "options": [
+        "songs",
+        "walls",
+        "trees"
+      ],
+      "answer": 1,
+      "explain": "The city lay in ruins."
+    },
+    {
+      "id": "pp-21-32-e4",
+      "type": "multiple_choice",
+      "prompt": "Who was caught in the plains of Jericho as he fled?",
+      "options": [
+        "Zedekiah",
+        "Hananiah",
+        "Jehoiakim",
+        "Josiah"
+      ],
+      "answer": 0,
+      "explain": "The king could not escape."
+    },
+    {
+      "id": "pp-21-32-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Nebuchadrezzar",
+          "right": "King of Babylon"
+        },
+        {
+          "left": "Riblah",
+          "right": "Where judgment was given"
+        },
+        {
+          "left": "Nebuzaradan",
+          "right": "Captain of the guard"
+        },
+        {
+          "left": "Poor of the people",
+          "right": "Left in the land with vineyards"
+        }
+      ],
+      "explain": "Judgment and mercy appear together."
+    }
+  ],
+  "reflection": "What does this teach you about listening before it is too late?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

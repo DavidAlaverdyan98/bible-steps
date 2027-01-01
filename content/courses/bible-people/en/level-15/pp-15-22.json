@@ -6,59 +6,59 @@
   "position": 22,
   "version": 1,
   "status": "draft",
-  "title": "Do not forget his gifts",
-  "passageLabel": "A psalm of David about God's mercy",
+  "title": "Abigail's wisdom",
+  "passageLabel": "The First Book of Samuel, the twenty-fifth chapter",
   "passageRef": {
-    "book": "PSA",
-    "chapter": 103,
-    "verses": "1-14"
+    "book": "1SA",
+    "chapter": 25,
+    "verses": "23-42"
   },
   "estMinutes": 4,
-  "summary": "David speaks to his own soul and tells it to praise the Lord and not to forget what he has done. God forgives, heals and crowns a person with love. He knows how fragile we are, and he pities us as a father pities his children.",
+  "summary": "Abigail met David with food and humble words and asked him not to shed blood. David blessed God for sending her, and after Nabal died, he took her as his wife.",
   "exercises": [
     {
       "id": "pp-15-22-e1",
       "type": "true_false",
-      "statement": "The psalm says that God repays us exactly as our sins deserve.",
-      "answer": false,
-      "explain": "It says the opposite: he does not treat us as our sins deserve."
+      "statement": "David thanked God for keeping him from shedding blood.",
+      "answer": true,
+      "explain": "Wise counsel stopped a great sin."
     },
     {
       "id": "pp-15-22-e2",
       "type": "fill_gap",
-      "text": "God remembers that we are ___.",
+      "text": "And blessed be thy advice, and blessed be thou, which hast kept me this day from coming to shed ___.",
       "options": [
-        "angels",
-        "dust",
-        "kings"
+        "water",
+        "blood",
+        "tears"
       ],
       "answer": 1,
-      "explain": "He does not ask of us what only an angel could do."
+      "explain": "David accepted correction with thanks."
     },
     {
       "id": "pp-15-22-e3",
       "type": "multiple_choice",
-      "prompt": "How far has God taken our wrongs from us?",
+      "prompt": "What did Abigail bring to meet David?",
       "options": [
-        "As far as the next town",
-        "As far as the east is from the west",
-        "As far as the river",
-        "As far as one day's walk"
+        "Gold and armour",
+        "Bread, wine, meat and fruit",
+        "A troop of soldiers",
+        "A letter from Saul"
       ],
       "answer": 1,
-      "explain": "East and west never meet, and so what God has taken away does not come back."
+      "explain": "She acted quickly with generosity."
     },
     {
       "id": "pp-15-22-e4",
       "type": "order_events",
-      "prompt": "Put the thoughts in the order of the psalm.",
+      "prompt": "Put these events in order.",
       "items": [
-        "Praise the Lord, my soul",
-        "He forgives and heals",
-        "He is slow to anger",
-        "He knows what we are made of"
+        "Abigail gathers provisions",
+        "She meets David and pleads",
+        "David praises her and turns back",
+        "Nabal dies and David marries her"
       ],
-      "explain": "The man who fell so deeply knew what he was singing about."
+      "explain": "Patience proved better than a sword."
     },
     {
       "id": "pp-15-22-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The height of heaven",
-          "right": "The size of his mercy"
+          "left": "Abigail",
+          "right": "Fell before David and pleaded"
         },
         {
-          "left": "A father",
-          "right": "How God pities us"
+          "left": "Nabal",
+          "right": "Was very drunken that night"
         },
         {
-          "left": "The eagle",
-          "right": "Youth made new"
+          "left": "Ten days later",
+          "right": "The Lord smote Nabal"
         },
         {
-          "left": "Dust",
-          "right": "How fragile we are"
+          "left": "David",
+          "right": "Sent for Abigail to be his wife"
         }
       ],
-      "explain": "David looks for pictures, because simple words are not enough."
+      "explain": "God settled what David would have done by force."
     }
   ],
-  "reflection": "Which gift of God have you almost forgotten?",
+  "reflection": "Who has talked you out of a bad decision?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "Joseph is still alive",
+  "passageLabel": "The Book of Genesis, the forty-fifth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 45,
+    "verses": "25-28"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob's sons came home from Egypt and told him that Joseph was alive and ruled over the land. At first his heart fainted, but when he saw the wagons Joseph had sent, his spirit revived.",
+  "exercises": [
+    {
+      "id": "pp-5-21-e1",
+      "type": "true_false",
+      "statement": "Jacob believed the good news the moment he heard it.",
+      "answer": false,
+      "explain": "His heart fainted, for he did not believe them at first."
+    },
+    {
+      "id": "pp-5-21-e2",
+      "type": "multiple_choice",
+      "prompt": "What revived Jacob's spirit?",
+      "options": [
+        "A letter sealed by Pharaoh",
+        "A dream he had in the night",
+        "The sound of a trumpet",
+        "The wagons that Joseph had sent"
+      ],
+      "answer": 3,
+      "explain": "The wagons were proof he could see and touch."
+    },
+    {
+      "id": "pp-5-21-e3",
+      "type": "fill_gap",
+      "text": "Israel said, it is enough; Joseph my son is yet ___: I will go and see him before I die.",
+      "options": [
+        "young",
+        "angry",
+        "alive"
+      ],
+      "answer": 2,
+      "explain": "Years of mourning turned in a moment to hope."
+    },
+    {
+      "id": "pp-5-21-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The brothers",
+          "right": "Brought the news home"
+        },
+        {
+          "left": "Governor",
+          "right": "What Joseph had become"
+        },
+        {
+          "left": "Wagons",
+          "right": "Sent to carry their father"
+        },
+        {
+          "left": "Jacob's spirit",
+          "right": "Revived"
+        }
+      ],
+      "explain": "God had been at work through all the silent years."
+    },
+    {
+      "id": "pp-5-21-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The brothers come to Jacob",
+        "They say that Joseph is alive",
+        "Jacob sees the wagons",
+        "He resolves to go and see his son"
+      ],
+      "explain": "Disbelief gave way to certainty and action."
+    }
+  ],
+  "reflection": "What good news have you found hard to believe?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

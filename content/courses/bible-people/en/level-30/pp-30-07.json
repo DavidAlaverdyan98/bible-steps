@@ -1,0 +1,93 @@
+{
+  "id": "pp-30-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 30,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Coming back",
+  "passageLabel": "The Gospel of Matthew, the second chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 2,
+    "verses": "19-23"
+  },
+  "estMinutes": 4,
+  "summary": "After Herod's death an angel told Joseph to return to Israel. He came back but, hearing that Archelaus ruled in Judaea, turned to Galilee and settled in Nazareth.",
+  "exercises": [
+    {
+      "id": "pp-30-07-e1",
+      "type": "true_false",
+      "statement": "Joseph listened for guidance again before settling.",
+      "answer": true,
+      "explain": "His care for his family continued."
+    },
+    {
+      "id": "pp-30-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Herod dies",
+        "The angel says to return",
+        "Joseph hears of Archelaus",
+        "He settles in Nazareth"
+      ],
+      "explain": "Joseph acted on God's word and used wisdom."
+    },
+    {
+      "id": "pp-30-07-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Egypt",
+          "right": "Where the angel spoke"
+        },
+        {
+          "left": "Israel",
+          "right": "Where he returned"
+        },
+        {
+          "left": "Archelaus",
+          "right": "The reason for fear"
+        },
+        {
+          "left": "Nazareth",
+          "right": "The new home"
+        }
+      ],
+      "explain": "Wisdom and obedience went together."
+    },
+    {
+      "id": "pp-30-07-e4",
+      "type": "multiple_choice",
+      "prompt": "Who reigned in Judaea in his father's place?",
+      "options": [
+        "Caiaphas",
+        "Pilate",
+        "Archelaus",
+        "Augustus"
+      ],
+      "answer": 2,
+      "explain": "Joseph was afraid to go there."
+    },
+    {
+      "id": "pp-30-07-e5",
+      "type": "fill_gap",
+      "text": "He turned aside into the parts of ___.",
+      "options": [
+        "Egypt",
+        "Samaria",
+        "Galilee"
+      ],
+      "answer": 2,
+      "explain": "Nazareth lay there."
+    }
+  ],
+  "reflection": "Where do you need both God's guidance and your own good sense?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

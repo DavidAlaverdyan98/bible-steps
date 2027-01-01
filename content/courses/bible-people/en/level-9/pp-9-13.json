@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Among the faithful",
+  "passageLabel": "The Letter to the Hebrews, the eleventh chapter",
+  "passageRef": {
+    "book": "HEB",
+    "chapter": 11,
+    "verses": "32-34"
+  },
+  "estMinutes": 4,
+  "summary": "Hebrews names Gideon among those who through faith subdued kingdoms and out of weakness were made strong. His weakness did not stop God's work.",
+  "exercises": [
+    {
+      "id": "pp-9-13-e1",
+      "type": "multiple_choice",
+      "prompt": "What does Hebrews say happened to some out of weakness?",
+      "options": [
+        "They were made rich",
+        "They lost their way",
+        "They became silent",
+        "They were made strong"
+      ],
+      "answer": 3,
+      "explain": "God's strength is shown in weak people."
+    },
+    {
+      "id": "pp-9-13-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gedeon",
+          "right": "Named with other faithful people"
+        },
+        {
+          "left": "Barak",
+          "right": "Also named in the same list"
+        },
+        {
+          "left": "Weakness",
+          "right": "Turned into strength"
+        },
+        {
+          "left": "Promises",
+          "right": "Were obtained through faith"
+        }
+      ],
+      "explain": "Hebrews remembers God's grace in imperfect people."
+    },
+    {
+      "id": "pp-9-13-e3",
+      "type": "true_false",
+      "statement": "The Letter to the Hebrews includes Gideon among the people of faith.",
+      "answer": true,
+      "explain": "Despite his doubts, faith marked his story."
+    },
+    {
+      "id": "pp-9-13-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The writer speaks of many faithful people",
+        "He names Gideon first",
+        "He lists their deeds of faith",
+        "He looks forward to God's better promise"
+      ],
+      "explain": "The story of Gideon continues to encourage."
+    },
+    {
+      "id": "pp-9-13-e5",
+      "type": "fill_gap",
+      "text": "Who through faith subdued kingdoms, and out of ___ were made strong.",
+      "options": [
+        "silence",
+        "weakness",
+        "anger"
+      ],
+      "answer": 1,
+      "explain": "Faith relies on God rather than on oneself."
+    }
+  ],
+  "reflection": "Where might God use your weakness to show his strength?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

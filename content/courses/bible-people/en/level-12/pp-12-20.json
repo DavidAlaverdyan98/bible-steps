@@ -1,0 +1,93 @@
+{
+  "id": "pp-12-20",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 12,
+  "position": 20,
+  "version": 1,
+  "status": "draft",
+  "title": "God looks at the heart",
+  "passageLabel": "The First Book of Samuel, the sixteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 16,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "God sent Samuel to Jesse to anoint a new king. The Lord said that man looks on the outward appearance but God looks on the heart, and David, the youngest, was chosen.",
+  "exercises": [
+    {
+      "id": "pp-12-20-e1",
+      "type": "multiple_choice",
+      "prompt": "Which son was anointed by Samuel?",
+      "options": [
+        "Shammah",
+        "Eliab, the eldest",
+        "Abinadab",
+        "David, the youngest"
+      ],
+      "answer": 3,
+      "explain": "God chose the one who was out with the sheep."
+    },
+    {
+      "id": "pp-12-20-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Samuel",
+          "right": "Feared Saul and was told what to do"
+        },
+        {
+          "left": "Jesse",
+          "right": "Showed seven sons first"
+        },
+        {
+          "left": "Youngest",
+          "right": "Was keeping the sheep"
+        },
+        {
+          "left": "Spirit of the Lord",
+          "right": "Came upon David from that day"
+        }
+      ],
+      "explain": "Obscurity does not hide anyone from God."
+    },
+    {
+      "id": "pp-12-20-e3",
+      "type": "fill_gap",
+      "text": "Man looketh on the outward appearance, but the Lord looketh on the ___.",
+      "options": [
+        "crown",
+        "heart",
+        "height"
+      ],
+      "answer": 1,
+      "explain": "This is how God weighs a person."
+    },
+    {
+      "id": "pp-12-20-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God sends Samuel to Bethlehem",
+        "Jesse's sons pass before him",
+        "Samuel asks whether these are all",
+        "David is brought and anointed"
+      ],
+      "explain": "The chosen one was the one nobody thought to call."
+    },
+    {
+      "id": "pp-12-20-e5",
+      "type": "true_false",
+      "statement": "God told Samuel not to judge by height or appearance.",
+      "answer": true,
+      "explain": "The eldest looked the part, but God saw differently."
+    }
+  ],
+  "reflection": "How might God see you differently from how others see you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

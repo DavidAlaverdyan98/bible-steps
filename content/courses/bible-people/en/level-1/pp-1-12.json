@@ -1,0 +1,93 @@
+{
+  "id": "pp-1-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 1,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "The last Adam",
+  "passageLabel": "Paul's first letter to the Corinthians, the fifteenth chapter",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 15,
+    "verses": "20-22,45-49"
+  },
+  "estMinutes": 4,
+  "summary": "Paul says that as all die in Adam, so all will be made alive in Christ. The first Adam was a living soul from the earth, and the last Adam is a life-giving spirit from heaven.",
+  "exercises": [
+    {
+      "id": "pp-1-12-e1",
+      "type": "fill_gap",
+      "text": "For as in Adam all die, even so in Christ shall all be made ___.",
+      "options": [
+        "small",
+        "silent",
+        "alive"
+      ],
+      "answer": 2,
+      "explain": "This is the heart of the Christian hope of resurrection."
+    },
+    {
+      "id": "pp-1-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Death comes through a man",
+        "Christ rises as the firstfruits",
+        "Those who are his will be raised",
+        "We will bear the likeness of the heavenly"
+      ],
+      "explain": "Christ rises first, and his people follow after him."
+    },
+    {
+      "id": "pp-1-12-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The first Adam",
+          "right": "Of the earth"
+        },
+        {
+          "left": "The last Adam",
+          "right": "The Lord from heaven"
+        },
+        {
+          "left": "In Adam",
+          "right": "All die"
+        },
+        {
+          "left": "In Christ",
+          "right": "All will be made alive"
+        }
+      ],
+      "explain": "Paul shows two beginnings and two ends of the human story."
+    },
+    {
+      "id": "pp-1-12-e4",
+      "type": "true_false",
+      "statement": "Paul calls Christ the firstfruits of those who have fallen asleep.",
+      "answer": true,
+      "explain": "His rising is the beginning of a harvest, and those who belong to him will follow."
+    },
+    {
+      "id": "pp-1-12-e5",
+      "type": "multiple_choice",
+      "prompt": "What does Paul call Christ in this chapter?",
+      "options": [
+        "The greater Seth",
+        "The second Noah",
+        "The last Adam",
+        "The new Joshua"
+      ],
+      "answer": 2,
+      "explain": "Where the first man brought death, Christ brings life."
+    }
+  ],
+  "reflection": "How does the hope of resurrection change the way you face loss?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

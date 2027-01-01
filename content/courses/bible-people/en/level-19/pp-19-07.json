@@ -1,0 +1,93 @@
+{
+  "id": "pp-19-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 19,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Angry at mercy",
+  "passageLabel": "The Book of Jonah, the fourth chapter",
+  "passageRef": {
+    "book": "JON",
+    "chapter": 4,
+    "verses": "1-4"
+  },
+  "estMinutes": 4,
+  "summary": "Jonah was very angry that God spared Nineveh, though he knew that God is gracious and slow to anger. He wished to die, and the Lord gently asked if he did well to be angry.",
+  "exercises": [
+    {
+      "id": "pp-19-07-e1",
+      "type": "multiple_choice",
+      "prompt": "How did Jonah describe God?",
+      "options": [
+        "Distant and silent",
+        "Harsh and quick to punish",
+        "Easily deceived",
+        "Gracious, merciful and slow to anger"
+      ],
+      "answer": 3,
+      "explain": "Jonah knew the truth and disliked it here."
+    },
+    {
+      "id": "pp-19-07-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Tarshish",
+          "right": "Where Jonah fled"
+        },
+        {
+          "left": "Displeased",
+          "right": "How Jonah felt"
+        },
+        {
+          "left": "Anger",
+          "right": "What God questioned"
+        },
+        {
+          "left": "Mercy",
+          "right": "What Jonah resented"
+        }
+      ],
+      "explain": "God's question invites self-examination."
+    },
+    {
+      "id": "pp-19-07-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God spares Nineveh",
+        "Jonah becomes angry",
+        "He prays and complains",
+        "The Lord asks if his anger is right"
+      ],
+      "explain": "God reasons patiently with his servant."
+    },
+    {
+      "id": "pp-19-07-e4",
+      "type": "true_false",
+      "statement": "Jonah said he fled because he thought God was cruel.",
+      "answer": false,
+      "explain": "Jonah said he fled because he knew God is merciful. He did not want Nineveh to be spared."
+    },
+    {
+      "id": "pp-19-07-e5",
+      "type": "fill_gap",
+      "text": "Thou art a gracious God, and merciful, slow to ___, and of great kindness.",
+      "options": [
+        "see",
+        "anger",
+        "help"
+      ],
+      "answer": 1,
+      "explain": "These words echo the law."
+    }
+  ],
+  "reflection": "Is there someone you find hard to see God forgive?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-21",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 21,
+  "version": 1,
+  "status": "draft",
+  "title": "A wife for Isaac",
+  "passageLabel": "The Book of Genesis, the twenty-fourth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 24,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "In his old age Abraham asked his eldest servant to swear that he would find a wife for Isaac from Abraham's own kindred. He insisted that his son must not be taken back, and trusted God to send his angel ahead.",
+  "exercises": [
+    {
+      "id": "pp-3-21-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Abraham expect God to do for the servant's journey?",
+      "options": [
+        "Stop the sun in the sky",
+        "Give him a map of all the roads",
+        "Open a way through the sea",
+        "Send his angel before him"
+      ],
+      "answer": 3,
+      "explain": "Abraham was sure that the God who called him would guide this search."
+    },
+    {
+      "id": "pp-3-21-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Abraham speaks to his servant",
+        "The servant swears an oath",
+        "Abraham trusts that an angel will go before him",
+        "The servant prepares to seek a wife"
+      ],
+      "explain": "A family matter was carried out as an act of faith."
+    },
+    {
+      "id": "pp-3-21-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Abraham",
+          "right": "Old and blessed in all things"
+        },
+        {
+          "left": "The eldest servant",
+          "right": "Ruled over all that he had"
+        },
+        {
+          "left": "The oath",
+          "right": "Not to take a Canaanite wife"
+        },
+        {
+          "left": "Isaac",
+          "right": "Must not be taken back to the old country"
+        }
+      ],
+      "explain": "Abraham guarded the promise for the next generation."
+    },
+    {
+      "id": "pp-3-21-e4",
+      "type": "fill_gap",
+      "text": "The Lord God of heaven shall send his ___ before thee.",
+      "options": [
+        "cloud",
+        "angel",
+        "army"
+      ],
+      "answer": 1,
+      "explain": "The servant went with God's guidance, not only with gifts."
+    },
+    {
+      "id": "pp-3-21-e5",
+      "type": "true_false",
+      "statement": "Abraham wanted Isaac to marry a daughter of the Canaanites.",
+      "answer": false,
+      "explain": "Abraham did not want Isaac to marry a daughter of the Canaanites. He sent the servant to his own country and kindred to find a wife."
+    }
+  ],
+  "reflection": "How could you trust God with the future of someone you love?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

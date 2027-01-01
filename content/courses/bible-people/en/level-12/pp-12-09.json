@@ -6,35 +6,35 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "Clean hands",
-  "passageLabel": "Samuel's farewell speech in the first book of Samuel",
+  "title": "The ark is taken",
+  "passageLabel": "The First Book of Samuel, the fourth chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 12,
-    "verses": "1-25"
+    "chapter": 4,
+    "verses": "10-22"
   },
   "estMinutes": 4,
-  "summary": "Samuel has grown grey, and he stands before all the people. He asks whether he has ever taken an ox, cheated anyone or accepted a bribe. Nobody can accuse him, and he promises that he will never stop praying for them.",
+  "summary": "Israel fought the Philistines and the ark of God was captured. Eli's two sons died, and when Eli heard about the ark he fell from his seat and died.",
   "exercises": [
     {
       "id": "pp-12-09-e1",
       "type": "true_false",
-      "statement": "Samuel told the people that God would now leave them for good.",
-      "answer": false,
-      "explain": "He said that the Lord would not reject his people, for the sake of his great name."
+      "statement": "The ark of God was taken by the Philistines.",
+      "answer": true,
+      "explain": "Trusting a holy object could not save a disobedient people."
     },
     {
       "id": "pp-12-09-e2",
       "type": "multiple_choice",
-      "prompt": "What sign came when Samuel prayed?",
+      "prompt": "What made Eli fall backward from his seat?",
       "options": [
-        "Thunder and rain during the wheat harvest",
-        "A great wind from the sea",
-        "A star in the daytime",
-        "Snow on the mountains"
+        "Hearing that the ark of God was taken",
+        "Being struck by a stone",
+        "Seeing a great fire in the sky",
+        "Hearing that the crops had failed"
       ],
       "answer": 0,
-      "explain": "Rain at that time of year was very unusual, and the people were afraid."
+      "explain": "The news about God's ark broke his heart."
     },
     {
       "id": "pp-12-09-e3",
@@ -42,50 +42,50 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The people",
-          "right": "Say that Samuel was honest"
+          "left": "Messenger",
+          "right": "Ran from the army to Shiloh"
         },
         {
-          "left": "The new king",
-          "right": "Stands before them"
+          "left": "Eli",
+          "right": "Sat by the wayside watching"
         },
         {
-          "left": "The thunder",
-          "right": "Shows how serious the moment is"
+          "left": "Ichabod",
+          "right": "The name given to the child"
         },
         {
-          "left": "Samuel's promise",
-          "right": "Prayer and good teaching"
+          "left": "Ark",
+          "right": "Taken in the battle"
         }
       ],
-      "explain": "Samuel handed over his office but not his love."
+      "explain": "A sorrow came on a family and a nation."
     },
     {
       "id": "pp-12-09-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Samuel asks who has anything against him",
-        "He reminds them of God's deeds",
-        "Thunder and rain come",
-        "He promises to pray"
+        "Israel is defeated by the Philistines",
+        "The ark is captured",
+        "A messenger brings the news",
+        "Eli dies and a grandson is born"
       ],
-      "explain": "At the end of his life his hands were clean and his heart was open."
+      "explain": "Yet God's glory was not truly lost."
     },
     {
       "id": "pp-12-09-e5",
       "type": "fill_gap",
-      "text": "Far be it from me to sin against the Lord by ceasing to ___ for you.",
+      "text": "The glory is ___ from Israel: for the ark of God is taken.",
       "options": [
-        "travel",
-        "pray",
-        "work"
+        "given",
+        "departed",
+        "hidden"
       ],
       "answer": 1,
-      "explain": "For Samuel, forgetting to pray for others would have been a sin."
+      "explain": "This cry shows how heavy the loss felt."
     }
   ],
-  "reflection": "Could you ask those around you the question that Samuel asked?",
+  "reflection": "When has something you relied on been taken away?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

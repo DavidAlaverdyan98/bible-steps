@@ -6,22 +6,22 @@
   "position": 1,
   "version": 1,
   "status": "draft",
-  "title": "A visit after dark",
-  "passageLabel": "Nicodemus comes to Jesus in the Gospel of John",
+  "title": "Born again",
+  "passageLabel": "The Gospel of John, the third chapter",
   "passageRef": {
     "book": "JHN",
     "chapter": 3,
     "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "Nicodemus is a Pharisee and a respected leader. One night he comes to Jesus with a polite greeting, but he hardly gets to his question. Jesus tells him at once that a person must be born anew to see the kingdom of God.",
+  "summary": "Nicodemus, a ruler of the Jews, came to Jesus by night. Jesus told him that unless a man be born again, born of water and of the Spirit, he cannot enter the kingdom of God.",
   "exercises": [
     {
       "id": "pp-34-01-e1",
       "type": "true_false",
-      "statement": "Nicodemus believed that Jesus was a teacher who had come from God.",
+      "statement": "Nicodemus came to Jesus by night.",
       "answer": true,
-      "explain": "He had seen the signs and thought about them honestly."
+      "explain": "He was a teacher who still had questions."
     },
     {
       "id": "pp-34-01-e2",
@@ -29,66 +29,65 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The night",
-          "right": "When Nicodemus comes"
+          "left": "Pharisees",
+          "right": "Nicodemus' group"
         },
         {
-          "left": "The Pharisees",
-          "right": "The group he belongs to"
+          "left": "Night",
+          "right": "When he came"
         },
         {
-          "left": "The new birth",
-          "right": "A beginning given by God"
+          "left": "Water and Spirit",
+          "right": "The new birth"
         },
         {
-          "left": "The flesh",
-          "right": "What people can do by themselves"
+          "left": "Flesh",
+          "right": "That which is born of it"
         }
       ],
-      "explain": "Nicodemus came with careful words and went home with new questions."
+      "explain": "Religious knowledge alone was not enough."
     },
     {
       "id": "pp-34-01-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Nicodemus greets Jesus",
-        "Jesus speaks of a new birth",
-        "Nicodemus asks how that can be",
-        "Jesus speaks about the Spirit"
+        "Nicodemus comes by night",
+        "He calls Jesus a teacher from God",
+        "Jesus speaks of new birth",
+        "Nicodemus asks how it can be"
       ],
-      "explain": "Jesus took time at night for one single person."
+      "explain": "Honest questions can open a new life."
     },
     {
       "id": "pp-34-01-e4",
       "type": "fill_gap",
-      "text": "No one can enter the kingdom of God without being born of ___ and the Spirit.",
+      "text": "The wind bloweth where it listeth, so is every one that is born of the ___.",
       "options": [
-        "gold",
-        "water",
-        "stone"
+        "law",
+        "Spirit",
+        "flesh"
       ],
       "answer": 1,
-      "explain": "New life is a gift from above and not our own work."
+      "explain": "The Spirit's work is real though unseen."
     },
     {
       "id": "pp-34-01-e5",
       "type": "multiple_choice",
-      "prompt": "What did Nicodemus not understand?",
+      "prompt": "What did Jesus say must happen to see God's kingdom?",
       "options": [
-        "Where Jesus came from",
-        "How an old person can be born again",
-        "What a sign is",
-        "Why it was night"
+        "A man must move to Galilee",
+        "A man must be born again",
+        "A man must fast every day",
+        "A man must give all money"
       ],
       "answer": 1,
-      "explain": "He thought of the body, but Jesus spoke of the Spirit."
+      "explain": "This is a new birth from the Spirit."
     }
   ],
-  "reflection": "Which question would you ask Jesus if you could visit him at night?",
+  "reflection": "What would a fresh start with God look like for you?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: Churches understand the words about water and the Spirit in different ways. The lesson leaves this open."
+    "reviewedBy": []
   }
 }

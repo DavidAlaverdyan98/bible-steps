@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-22",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 22,
+  "version": 1,
+  "status": "draft",
+  "title": "Everlasting love",
+  "passageLabel": "The Book of Jeremiah, the thirty-first chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 31,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "God told his scattered people that he has loved them with an everlasting love and drawn them with lovingkindness. He promised to build them again, with dancing and new vineyards.",
+  "exercises": [
+    {
+      "id": "pp-21-22-e1",
+      "type": "true_false",
+      "statement": "God said his love for them would last only a short while.",
+      "answer": false,
+      "explain": "God said he loved them with an everlasting love. His love did not end in exile."
+    },
+    {
+      "id": "pp-21-22-e2",
+      "type": "fill_gap",
+      "text": "Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I ___ thee.",
+      "options": [
+        "drawn",
+        "forgotten",
+        "judged"
+      ],
+      "answer": 0,
+      "explain": "He pulls his people gently to himself."
+    },
+    {
+      "id": "pp-21-22-e3",
+      "type": "multiple_choice",
+      "prompt": "What will the watchmen on Mount Ephraim call out?",
+      "options": [
+        "Let us go up to Zion to the Lord",
+        "The enemy is coming",
+        "Keep your doors shut",
+        "The harvest is lost"
+      ],
+      "answer": 0,
+      "explain": "Worship would return."
+    },
+    {
+      "id": "pp-21-22-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God says he loves with an everlasting love",
+        "He promises to build them again",
+        "Vines will be planted",
+        "Watchmen call to go up to Zion"
+      ],
+      "explain": "Restoration follows his love."
+    },
+    {
+      "id": "pp-21-22-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Everlasting love",
+          "right": "God's word to Israel"
+        },
+        {
+          "left": "Tabrets",
+          "right": "Worn again with joy"
+        },
+        {
+          "left": "Vines",
+          "right": "Planted on the mountains of Samaria"
+        },
+        {
+          "left": "Watchmen",
+          "right": "Call people up to Zion"
+        }
+      ],
+      "explain": "God turns mourning into celebration."
+    }
+  ],
+  "reflection": "How does everlasting love change the way you see yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

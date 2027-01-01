@@ -1,0 +1,93 @@
+{
+  "id": "pp-19-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 19,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "The plant",
+  "passageLabel": "The Book of Jonah, the fourth chapter",
+  "passageRef": {
+    "book": "JON",
+    "chapter": 4,
+    "verses": "5-11"
+  },
+  "estMinutes": 4,
+  "summary": "God made a plant grow to shade Jonah, and then a worm made it wither. God asked why Jonah pitied the plant and should not God spare Nineveh with its many people.",
+  "exercises": [
+    {
+      "id": "pp-19-08-e1",
+      "type": "true_false",
+      "statement": "Jonah was very glad of the gourd that shaded him.",
+      "answer": true,
+      "explain": "He cared about his comfort."
+    },
+    {
+      "id": "pp-19-08-e2",
+      "type": "fill_gap",
+      "text": "And should not I spare ___, that great city?",
+      "options": [
+        "Nineveh",
+        "Babylon",
+        "Tyre"
+      ],
+      "answer": 0,
+      "explain": "God's heart reaches a whole city."
+    },
+    {
+      "id": "pp-19-08-e3",
+      "type": "multiple_choice",
+      "prompt": "What did God send to make the plant wither?",
+      "options": [
+        "A worm",
+        "A goat",
+        "A fire",
+        "A flood"
+      ],
+      "answer": 0,
+      "explain": "God used small things to teach."
+    },
+    {
+      "id": "pp-19-08-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Booth",
+          "right": "Made by Jonah outside the city"
+        },
+        {
+          "left": "Gourd",
+          "right": "Came up in a night"
+        },
+        {
+          "left": "East wind",
+          "right": "Made Jonah faint"
+        },
+        {
+          "left": "Sixscore thousand",
+          "right": "Persons who could not tell right from left"
+        }
+      ],
+      "explain": "God pities what he has made."
+    },
+    {
+      "id": "pp-19-08-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jonah sits outside the city",
+        "God makes a plant grow",
+        "A worm smites the plant",
+        "God asks about Nineveh"
+      ],
+      "explain": "The book ends with God's question."
+    }
+  ],
+  "reflection": "Whom does God care about that you have overlooked?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

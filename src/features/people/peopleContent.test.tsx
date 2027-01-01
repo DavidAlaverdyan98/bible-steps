@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 import { jsonPaths } from '../../../scripts/content-files';
 import { env } from '@/config/env';
+import { bundledLessons } from '@/content/generated/bundled';
 import { setDownloadedLessons } from '@/content/loader';
 import type { ManifestEntry } from '@/content/packFormat';
 import { PEOPLE } from '@/content/peopleData';
@@ -47,7 +48,7 @@ const manifestFor = (level: number): ManifestEntry => ({
   path: `packs/bible-people-${level}.json`,
   lessons: 1,
   bytes: 1000,
-  title: { en: 'x', hy: 'x' },
+  title: { en: 'x', hy: 'x', ru: 'x' },
 });
 
 function PeoplePage() {
@@ -107,11 +108,32 @@ describe('People of the Bible with the real content (D98)', () => {
     expect(onOpenPeople).toHaveBeenCalled();
   });
 
+  it('D98, D99: real content has 36 people, 852 draft lessons in hy/en/ru with matching IDs, and levels 2+ stay out of the app bundle', () => {
+    expect(PEOPLE).toHaveLength(36);
+    const listedIds = PEOPLE.flatMap((p) => p.lessons).sort();
+    expect(listedIds).toHaveLength(852);
+    for (const lang of ['hy', 'en', 'ru'] as const) {
+      const files = jsonPaths(`content/courses/bible-people/${lang}`);
+      expect(files).toHaveLength(852);
+      const parsed = files.map((p) =>
+        LessonSchema.parse(JSON.parse(readFileSync(join(__dirname, '..', '..', '..', p), 'utf8'))),
+      );
+      expect(parsed.map((l) => l.id).sort()).toEqual(listedIds);
+      expect(parsed.every((l) => l.status === 'draft')).toBe(true);
+    }
+    // R22, D98: only level 1 ships inside the app; levels 2–36 download as packs.
+    const bundledPeople = bundledLessons
+      .map((l) => LessonSchema.parse(l))
+      .filter((l) => l.course === 'bible-people');
+    expect(bundledPeople.every((l) => l.level === 1)).toBe(true);
+    expect(bundledPeople.filter((l) => l.lang === 'ru')).toHaveLength(12);
+  });
+
   it('D98: the list shows only people with lessons', async () => {
     setDownloadedLessons(packLessons);
     await render(<PeoplePage />);
     const shown = (p: (typeof PEOPLE)[number]) =>
-      screen.queryByText(p.name.en) ?? screen.queryByText(p.name.hy);
+      screen.queryByText(p.name.en) ?? screen.queryByText(p.name.hy) ?? screen.queryByText(p.name.ru);
     for (const p of withLessons) expect(shown(p)).toBeOnTheScreen();
     for (const p of without) expect(shown(p)).toBeNull();
   });

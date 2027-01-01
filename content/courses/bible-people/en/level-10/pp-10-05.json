@@ -6,28 +6,28 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "One last prayer",
-  "passageLabel": "The death of Samson in the book of Judges",
+  "title": "Revenge in the fields",
+  "passageLabel": "The Book of Judges, the fifteenth chapter",
   "passageRef": {
     "book": "JDG",
-    "chapter": 16,
-    "verses": "23-31"
+    "chapter": 15,
+    "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "The Philistines hold a great feast and bring blind Samson out so that they can laugh at him. He asks to lean on the pillars that hold up the roof. Then he prays to God to remember him and give him strength one more time.",
+  "summary": "Samson returned to find that his wife had been given to another. His anger burned the Philistine harvest, they took revenge, and the violence grew worse.",
   "exercises": [
     {
       "id": "pp-10-05-e1",
       "type": "multiple_choice",
-      "prompt": "How did Samson begin his last prayer?",
+      "prompt": "Who had given away Samson's wife to another?",
       "options": [
-        "Lord, let me sleep",
-        "Lord, take me to another land",
-        "Lord, make me rich",
-        "Lord God, remember me"
+        "The king of Gaza",
+        "Samson's own mother",
+        "Her brother",
+        "Her father"
       ],
       "answer": 3,
-      "explain": "In the dark he turned to the one he had so often forgotten."
+      "explain": "The wrong done to him stirred his anger."
     },
     {
       "id": "pp-10-05-e2",
@@ -35,60 +35,59 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The great feast",
-          "right": "Thanks to a false god"
+          "left": "Wheat harvest",
+          "right": "The time of his visit"
         },
         {
-          "left": "The boy",
-          "right": "Holds Samson's hand"
+          "left": "Foxes",
+          "right": "Used to carry fire"
         },
         {
-          "left": "The two pillars",
-          "right": "Carry the roof"
+          "left": "Standing corn",
+          "right": "Was burned up"
         },
         {
-          "left": "The prayer",
-          "right": "Is heard by God"
+          "left": "Etam",
+          "right": "The rock where Samson later stayed"
         }
       ],
-      "explain": "Hebrews names Samson among the people of faith, in spite of his mistakes."
+      "explain": "This chapter shows how revenge spreads."
     },
     {
       "id": "pp-10-05-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The rulers gather for a feast",
-        "Samson is brought out",
-        "He prays for strength",
-        "The building falls"
+        "Samson comes to visit his wife",
+        "Her father refuses him",
+        "Samson sets fire to the fields",
+        "The Philistines take revenge"
       ],
-      "explain": "God had not forgotten him, even when he was at the bottom."
+      "explain": "Each act of anger brought another."
     },
     {
       "id": "pp-10-05-e4",
       "type": "true_false",
-      "statement": "Samson's family left his body among the Philistines.",
-      "answer": false,
-      "explain": "His brothers and all his father's family came, took him and buried him in his father's tomb."
+      "statement": "The quarrel grew into more and more violence.",
+      "answer": true,
+      "explain": "Revenge answered revenge."
     },
     {
       "id": "pp-10-05-e5",
       "type": "fill_gap",
-      "text": "Samson had judged Israel for twenty ___.",
+      "text": "They ___ the woman and her father with fire.",
       "options": [
-        "towns",
-        "years",
-        "days"
+        "crowned",
+        "burnt",
+        "saved"
       ],
       "answer": 1,
-      "explain": "His life was both a gift and a warning."
+      "explain": "Cruelty from both sides caused great harm."
     }
   ],
-  "reflection": "What would you like God to remember about you?",
+  "reflection": "Where could you break a chain of revenge?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: The last act of Samson brings death to him and to many others. The lesson does not present it as an example to follow."
+    "reviewedBy": []
   }
 }

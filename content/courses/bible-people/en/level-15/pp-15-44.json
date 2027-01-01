@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-44",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 44,
+  "version": 1,
+  "status": "draft",
+  "title": "A clean heart",
+  "passageLabel": "Psalms, the fifty-first psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 51,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "David asked God for mercy according to his lovingkindness and to wash him from his sin. He prayed for a clean heart and a right spirit, and offered a broken spirit as his sacrifice.",
+  "exercises": [
+    {
+      "id": "pp-15-44-e1",
+      "type": "multiple_choice",
+      "prompt": "What sacrifice does the psalm say God will not despise?",
+      "options": [
+        "A long speech",
+        "A broken and contrite heart",
+        "A thousand rams",
+        "A golden cup"
+      ],
+      "answer": 1,
+      "explain": "God looks for honesty, not show."
+    },
+    {
+      "id": "pp-15-44-e2",
+      "type": "true_false",
+      "statement": "David asked God to create in him a clean heart.",
+      "answer": true,
+      "explain": "He knew that only God could renew him."
+    },
+    {
+      "id": "pp-15-44-e3",
+      "type": "fill_gap",
+      "text": "Create in me a clean ___, O God; and renew a right spirit within me.",
+      "options": [
+        "heart",
+        "house",
+        "altar"
+      ],
+      "answer": 0,
+      "explain": "This prayer asks for inner change."
+    },
+    {
+      "id": "pp-15-44-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mercy",
+          "right": "Asked according to lovingkindness"
+        },
+        {
+          "left": "Hyssop",
+          "right": "Purge me with it"
+        },
+        {
+          "left": "Snow",
+          "right": "Washed whiter than it"
+        },
+        {
+          "left": "Joy",
+          "right": "Restore the joy of thy salvation"
+        }
+      ],
+      "explain": "Repentance hopes for restoration."
+    },
+    {
+      "id": "pp-15-44-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Have mercy upon me, O God",
+        "Wash me thoroughly from my iniquity",
+        "Create in me a clean heart",
+        "Then will I teach transgressors thy ways"
+      ],
+      "explain": "Forgiveness leads to serving others."
+    }
+  ],
+  "reflection": "What would you ask God to wash and renew in you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

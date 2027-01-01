@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "On trial",
+  "passageLabel": "The Book of Jeremiah, the twenty-sixth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 26,
+    "verses": "1-16"
+  },
+  "estMinutes": 4,
+  "summary": "Jeremiah said in the temple court that if the people did not listen, the house would become like Shiloh. The priests and prophets seized him, but the princes heard the case.",
+  "exercises": [
+    {
+      "id": "pp-21-18-e1",
+      "type": "true_false",
+      "statement": "God told Jeremiah not to diminish a word.",
+      "answer": true,
+      "explain": "The full message had to be given."
+    },
+    {
+      "id": "pp-21-18-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jeremiah speaks in the temple court",
+        "Priests and prophets seize him",
+        "The people gather against him",
+        "The princes come to hear the case"
+      ],
+      "explain": "The word was not softened."
+    },
+    {
+      "id": "pp-21-18-e3",
+      "type": "multiple_choice",
+      "prompt": "What did the people say Jeremiah deserved?",
+      "options": [
+        "To go free at once",
+        "To be made king",
+        "A reward",
+        "To die"
+      ],
+      "answer": 3,
+      "explain": "They were angry at his warning."
+    },
+    {
+      "id": "pp-21-18-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Court",
+          "right": "Where Jeremiah stood"
+        },
+        {
+          "left": "Shiloh",
+          "right": "Former place of worship now ruined"
+        },
+        {
+          "left": "Princes",
+          "right": "Came up to hear"
+        },
+        {
+          "left": "Diminish not a word",
+          "right": "God's command"
+        }
+      ],
+      "explain": "Faithfulness sometimes puts one on trial."
+    },
+    {
+      "id": "pp-21-18-e5",
+      "type": "fill_gap",
+      "text": "Thus saith the Lord; If ye will not hearken to me, then will I make this house like ___.",
+      "options": [
+        "Shiloh",
+        "Nineveh",
+        "Sinai"
+      ],
+      "answer": 0,
+      "explain": "Shiloh once held the tabernacle."
+    }
+  ],
+  "reflection": "Is there a truth you have been tempted to soften?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

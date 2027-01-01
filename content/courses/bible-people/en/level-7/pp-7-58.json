@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-58",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 58,
+  "version": 1,
+  "status": "draft",
+  "title": "A successor for Moses",
+  "passageLabel": "The Book of Numbers, the twenty-seventh chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 27,
+    "verses": "12-23"
+  },
+  "estMinutes": 4,
+  "summary": "God told Moses that he would see the land but not enter it. Moses asked for a leader so that the people would not be like sheep without a shepherd, and God chose Joshua.",
+  "exercises": [
+    {
+      "id": "pp-7-58-e1",
+      "type": "true_false",
+      "statement": "Moses asked God to appoint a man to lead the people after him.",
+      "answer": true,
+      "explain": "He thought of them and not of himself."
+    },
+    {
+      "id": "pp-7-58-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mount Abarim",
+          "right": "Where Moses was to see the land"
+        },
+        {
+          "left": "Joshua",
+          "right": "Chosen to follow Moses"
+        },
+        {
+          "left": "Eleazar",
+          "right": "The priest before whom he stood"
+        },
+        {
+          "left": "Laying on of hands",
+          "right": "The sign of the charge"
+        }
+      ],
+      "explain": "Handing on the work was done openly and solemnly."
+    },
+    {
+      "id": "pp-7-58-e3",
+      "type": "multiple_choice",
+      "prompt": "What did Moses not want the people to be like?",
+      "options": [
+        "Birds without a nest",
+        "Sheep which have no shepherd",
+        "A field without rain",
+        "A city without walls"
+      ],
+      "answer": 1,
+      "explain": "He cared about their future."
+    },
+    {
+      "id": "pp-7-58-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God shows Moses the end of his task",
+        "Moses asks for a new leader",
+        "God names Joshua",
+        "Moses lays his hands on him"
+      ],
+      "explain": "Moses obeyed even though it meant stepping aside."
+    },
+    {
+      "id": "pp-7-58-e5",
+      "type": "fill_gap",
+      "text": "Take thee Joshua the son of Nun, a man in whom is the ___.",
+      "options": [
+        "crown",
+        "spirit",
+        "gold"
+      ],
+      "answer": 1,
+      "explain": "God's choice rested on inner fitness."
+    }
+  ],
+  "reflection": "How can you gladly prepare others for their turn?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

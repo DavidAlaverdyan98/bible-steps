@@ -6,46 +6,46 @@
   "position": 6,
   "version": 1,
   "status": "draft",
-  "title": "What do these stones mean?",
-  "passageLabel": "The memorial at Gilgal in the book of Joshua",
+  "title": "Be strong and courageous",
+  "passageLabel": "The Book of Joshua, the first chapter",
   "passageRef": {
     "book": "JOS",
-    "chapter": 4,
-    "verses": "1-24"
+    "chapter": 1,
+    "verses": "1-9"
   },
   "estMinutes": 4,
-  "summary": "After the crossing Joshua has twelve stones set up at Gilgal. One day children will ask their parents what these stones mean, and the parents will tell them about the day the river stood still. The stones are a school of memory.",
+  "summary": "After Moses died, God told Joshua to cross the Jordan with all the people and promised to be with him as he was with Moses. He was to be strong and meditate on the book of the law day and night.",
   "exercises": [
     {
       "id": "pp-8-06-e1",
       "type": "true_false",
-      "statement": "The river began to flow again while the priests were still standing in it.",
-      "answer": false,
-      "explain": "The water returned only after they had stepped onto the bank."
+      "statement": "God promised to be with Joshua as he had been with Moses.",
+      "answer": true,
+      "explain": "He would not fail him nor forsake him."
     },
     {
       "id": "pp-8-06-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Twelve men pick up stones",
-        "The priests come out of the river",
-        "The water flows as before",
-        "Joshua sets up the stones"
+        "Moses dies",
+        "God speaks to Joshua",
+        "He promises to be with him",
+        "He commands him to be strong and courageous"
       ],
-      "explain": "A people that remembers can also hope."
+      "explain": "The new leader began with a promise, not with his own skill."
     },
     {
       "id": "pp-8-06-e3",
       "type": "fill_gap",
-      "text": "That day the Lord made Joshua ___ in the eyes of all Israel.",
+      "text": "Be strong and of a good ___.",
       "options": [
-        "great",
-        "poor",
-        "small"
+        "courage",
+        "memory",
+        "harvest"
       ],
       "answer": 0,
-      "explain": "The people respected him as they had respected Moses."
+      "explain": "This command is repeated several times."
     },
     {
       "id": "pp-8-06-e4",
@@ -53,39 +53,39 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The stones",
-          "right": "Make children ask"
+          "left": "Moses",
+          "right": "My servant is dead"
         },
         {
-          "left": "The parents",
-          "right": "Tell the story"
+          "left": "Jordan",
+          "right": "The river they were to cross"
         },
         {
-          "left": "Gilgal",
-          "right": "The first camp in the land"
+          "left": "Day and night",
+          "right": "When to meditate on the law"
         },
         {
-          "left": "All the peoples of the earth",
-          "right": "Should know God's power"
+          "left": "Be not afraid",
+          "right": "For the Lord is with you"
         }
       ],
-      "explain": "Joshua wanted faith to reach those who had not been there."
+      "explain": "Courage grows from God's presence and God's word."
     },
     {
       "id": "pp-8-06-e5",
       "type": "multiple_choice",
-      "prompt": "What were parents to answer when their children asked about the stones?",
+      "prompt": "What was Joshua to do with the book of the law?",
       "options": [
-        "Nobody knows any more",
-        "Here we won a battle",
-        "A king is buried here",
-        "Israel crossed the Jordan on dry ground"
+        "Read it only at feasts",
+        "Give it to the kings of Canaan",
+        "Put it away until old age",
+        "Meditate in it day and night"
       ],
       "answer": 3,
-      "explain": "The answer is a story of what God did."
+      "explain": "God's word was to guide his way."
     }
   ],
-  "reflection": "What in your home could make a child ask about God?",
+  "reflection": "What new step is God asking you to take with courage?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

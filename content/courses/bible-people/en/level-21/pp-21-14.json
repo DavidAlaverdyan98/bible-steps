@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "Fire in the bones",
+  "passageLabel": "The Book of Jeremiah, the twentieth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 20,
+    "verses": "7-13"
+  },
+  "estMinutes": 4,
+  "summary": "Jeremiah complained that he was mocked every day and wished not to speak God's name. But the word was like a burning fire in his bones, and he said the Lord was with him.",
+  "exercises": [
+    {
+      "id": "pp-21-14-e1",
+      "type": "fill_gap",
+      "text": "But the Lord is with me as a mighty terrible ___.",
+      "options": [
+        "army",
+        "one",
+        "storm"
+      ],
+      "answer": 1,
+      "explain": "The mocking did not have the last word."
+    },
+    {
+      "id": "pp-21-14-e2",
+      "type": "true_false",
+      "statement": "Jeremiah could not hold back God's word.",
+      "answer": true,
+      "explain": "The message burned inside him."
+    },
+    {
+      "id": "pp-21-14-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "He is mocked daily",
+        "He decides not to speak of God",
+        "The word burns within him",
+        "He trusts the Lord to be with him"
+      ],
+      "explain": "Pain turned into praise."
+    },
+    {
+      "id": "pp-21-14-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Derision",
+          "right": "What he suffered daily"
+        },
+        {
+          "left": "Bones",
+          "right": "Where the fire was shut up"
+        },
+        {
+          "left": "Familiars",
+          "right": "Watched for his stumbling"
+        },
+        {
+          "left": "Sing",
+          "right": "He calls to praise the Lord"
+        }
+      ],
+      "explain": "Honest struggle ends in trust."
+    },
+    {
+      "id": "pp-21-14-e5",
+      "type": "multiple_choice",
+      "prompt": "What did Jeremiah compare God's word to?",
+      "options": [
+        "A heavy stone only",
+        "A distant song",
+        "A burning fire in his bones",
+        "A cool stream"
+      ],
+      "answer": 2,
+      "explain": "He grew weary of holding it in."
+    }
+  ],
+  "reflection": "What truth burns in you that you cannot keep silent?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-28",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 28,
+  "version": 1,
+  "status": "draft",
+  "title": "Burning the books",
+  "passageLabel": "The Acts of the Apostles, the nineteenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 19,
+    "verses": "11-20"
+  },
+  "estMinutes": 4,
+  "summary": "God wrought special miracles by Paul, while some exorcists misused the name of Jesus and fled. Many believers confessed, and those who used curious arts burned their books before all.",
+  "exercises": [
+    {
+      "id": "pp-36-28-e1",
+      "type": "multiple_choice",
+      "prompt": "What did those who used curious arts do?",
+      "options": [
+        "Burned their books before all",
+        "Hid them away",
+        "Sent them to Rome",
+        "Sold them to Paul"
+      ],
+      "answer": 0,
+      "explain": "Their faith cost them something."
+    },
+    {
+      "id": "pp-36-28-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Miracles come by Paul's hands",
+        "Exorcists try the name and flee",
+        "Fear falls on all",
+        "Many bring and burn their books"
+      ],
+      "explain": "Fear led to honest confession."
+    },
+    {
+      "id": "pp-36-28-e3",
+      "type": "true_false",
+      "statement": "Believers in Ephesus openly turned from magic.",
+      "answer": true,
+      "explain": "They burned costly books."
+    },
+    {
+      "id": "pp-36-28-e4",
+      "type": "fill_gap",
+      "text": "So mightily grew the word of God and ___.",
+      "options": [
+        "waited",
+        "prevailed",
+        "faded"
+      ],
+      "answer": 1,
+      "explain": "Repentance let the word grow."
+    },
+    {
+      "id": "pp-36-28-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Handkerchiefs",
+          "right": "Brought to the sick"
+        },
+        {
+          "left": "Sceva",
+          "right": "A chief priest with seven sons"
+        },
+        {
+          "left": "Fifty thousand",
+          "right": "Pieces of silver the books cost"
+        },
+        {
+          "left": "Name of Jesus",
+          "right": "Magnified"
+        }
+      ],
+      "explain": "Power used for self does not stand."
+    }
+  ],
+  "reflection": "What do you need to let go of to follow Jesus?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,59 +6,59 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "Before the rooster crowed",
-  "passageLabel": "Peter says that he does not know Jesus in the Gospel of Luke",
+  "title": "You are the Christ",
+  "passageLabel": "The Gospel of Matthew, the sixteenth chapter",
   "passageRef": {
-    "book": "LUK",
-    "chapter": 22,
-    "verses": "54-62"
+    "book": "MAT",
+    "chapter": 16,
+    "verses": "13-20"
   },
   "estMinutes": 4,
-  "summary": "Peter had promised to go with Jesus to prison and to death. Now Jesus has been arrested, and Peter follows only at a distance. By a fire in the courtyard three people recognise him, and three times he says no.",
+  "summary": "At Caesarea Philippi Peter confessed that Jesus was the Christ, the Son of the living God. Jesus blessed him, said upon this rock he would build his church, and promised him the keys.",
   "exercises": [
     {
       "id": "pp-31-07-e1",
       "type": "fill_gap",
-      "text": "Peter went outside and wept ___.",
+      "text": "Thou art Peter, and upon this rock I will build my ___.",
       "options": [
-        "quickly",
-        "softly",
-        "bitterly"
+        "temple",
+        "house only",
+        "church"
       ],
       "answer": 2,
-      "explain": "His tears show that he still loved Jesus."
+      "explain": "The gates of hell shall not prevail against it."
     },
     {
       "id": "pp-31-07-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Peter follows at a distance",
-        "He sits down among the servants",
-        "He denies Jesus for the third time",
-        "He goes out and weeps"
+        "Jesus asks who men say he is",
+        "He asks the disciples",
+        "Peter confesses him",
+        "Jesus speaks of the church"
       ],
-      "explain": "Jesus had prayed for Peter before Peter fell."
+      "explain": "He told them not yet to tell others."
     },
     {
       "id": "pp-31-07-e3",
       "type": "multiple_choice",
-      "prompt": "What betrayed Peter's origin to the last speaker?",
+      "prompt": "Whom did Peter say Jesus was?",
       "options": [
-        "He carried a net",
-        "He was a Galilean",
-        "He wore a crown",
-        "He sang a psalm"
+        "John the Baptist",
+        "The Christ, the Son of the living God",
+        "One of the prophets",
+        "Elias"
       ],
       "answer": 1,
-      "explain": "He could hide his name, but not where he came from."
+      "explain": "Others gave these other answers."
     },
     {
       "id": "pp-31-07-e4",
       "type": "true_false",
-      "statement": "Peter was the first of the disciples to stand up for Jesus in the courtyard.",
-      "answer": false,
-      "explain": "Fear was stronger than his promise."
+      "statement": "Jesus said the Father had revealed this to Peter.",
+      "answer": true,
+      "explain": "Flesh and blood had not shown it to him."
     },
     {
       "id": "pp-31-07-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The fire",
-          "right": "Gives warmth and light in the courtyard"
+          "left": "Caesarea Philippi",
+          "right": "Where they talked"
         },
         {
-          "left": "The rooster",
-          "right": "Reminds Peter of the words of Jesus"
+          "left": "Bar-jona",
+          "right": "Son of Jona"
         },
         {
-          "left": "The distance",
-          "right": "Shows Peter's fear"
+          "left": "Keys",
+          "right": "Of the kingdom of heaven"
         },
         {
-          "left": "The tears",
-          "right": "The beginning of the way back"
+          "left": "Gates of hell",
+          "right": "Shall not prevail"
         }
       ],
-      "explain": "Peter failed badly, and yet his story was not over."
+      "explain": "Confession and promise went together."
     }
   ],
-  "reflection": "What do you do when you have failed someone you love?",
+  "reflection": "Who do you say that Jesus is?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

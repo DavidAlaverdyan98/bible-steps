@@ -6,52 +6,52 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "A stone, a seal and a silent night",
-  "passageLabel": "Daniel among the lions in the book of Daniel",
+  "title": "The tree",
+  "passageLabel": "The Book of Daniel, the fourth chapter",
   "passageRef": {
     "book": "DAN",
-    "chapter": 6,
-    "verses": "16-28"
+    "chapter": 4,
+    "verses": "4-27"
   },
   "estMinutes": 4,
-  "summary": "Until sunset the king tries to save Daniel, but his own law binds him. A stone is laid over the den and sealed with the king's ring. In the morning King Darius calls into the darkness, and an answer comes back.",
+  "summary": "The king saw a great tree that reached to heaven and was cut down. Daniel, troubled, told him the tree was the king, and urged him to break off his sins by righteousness and mercy to the poor.",
   "exercises": [
     {
       "id": "pp-23-07-e1",
       "type": "fill_gap",
-      "text": "May your God, whom you serve ___, save you! said the king.",
+      "text": "The most High ruleth in the kingdom of ___, and giveth it to whomsoever he will.",
       "options": [
-        "secretly",
-        "rarely",
-        "continually"
+        "trees",
+        "gold",
+        "men"
       ],
       "answer": 2,
-      "explain": "The king had noticed that Daniel's faith was not a matter of one day."
+      "explain": "This is the point of the dream."
     },
     {
       "id": "pp-23-07-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Daniel is thrown to the lions",
-        "The king lies awake",
-        "Daniel answers from the den",
-        "The king writes to all peoples"
+        "The king dreams of a tree",
+        "The wise men cannot explain it",
+        "Daniel explains it",
+        "He urges the king to repent"
       ],
-      "explain": "One quiet man with an open window changed what a king believed."
+      "explain": "Truth and care can go together."
     },
     {
       "id": "pp-23-07-e3",
       "type": "multiple_choice",
-      "prompt": "What did the king call Daniel when he stood at the den?",
+      "prompt": "What did Daniel urge the king to do?",
       "options": [
-        "Teacher of kings",
-        "Servant of the living God",
-        "My enemy",
-        "Son of a lion"
+        "Kill the wise men",
+        "Break off his sins by righteousness",
+        "Build a higher wall",
+        "Forget the dream"
       ],
       "answer": 1,
-      "explain": "The king himself had begun to hope in Daniel's God."
+      "explain": "Mercy to the poor was part of it."
     },
     {
       "id": "pp-23-07-e4",
@@ -59,36 +59,35 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The stone",
-          "right": "Closes the den"
+          "left": "Tree",
+          "right": "The king in his greatness"
         },
         {
-          "left": "The ring",
-          "right": "Seals it"
+          "left": "Watcher",
+          "right": "Cut it down"
         },
         {
-          "left": "The music",
-          "right": "Is not played that night"
+          "left": "Stump",
+          "right": "Left in the earth"
         },
         {
-          "left": "The king's letter",
-          "right": "Goes to all nations"
+          "left": "Counsel",
+          "right": "Show mercy to the poor"
         }
       ],
-      "explain": "Daniel's faithfulness became known in the whole empire."
+      "explain": "A warning is a chance to turn."
     },
     {
       "id": "pp-23-07-e5",
       "type": "true_false",
-      "statement": "Daniel was slightly wounded by the lions.",
-      "answer": false,
-      "explain": "No injury was found on him, because he had trusted his God."
+      "statement": "Daniel told the king the truth even though it was hard.",
+      "answer": true,
+      "explain": "He cared for the king enough to warn him."
     }
   ],
-  "reflection": "Who around you may be watching how you live your faith?",
+  "reflection": "Is there a warning you have been slow to heed?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: The passage also tells that the accusers and their families were thrown to the lions. The lesson leaves this out. Please decide whether to mention it."
+    "reviewedBy": []
   }
 }

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-74",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 74,
+  "version": 1,
+  "status": "draft",
+  "title": "David saw ahead",
+  "passageLabel": "The Acts of the Apostles, the second chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 2,
+    "verses": "25-36"
+  },
+  "estMinutes": 4,
+  "summary": "Peter said that David spoke about the resurrection of Christ, for David died and was buried, and his tomb is with us. God raised up Jesus and made him both Lord and Christ.",
+  "exercises": [
+    {
+      "id": "pp-15-74-e1",
+      "type": "fill_gap",
+      "text": "Therefore let all the house of Israel know assuredly, that God hath made that same Jesus, whom ye have crucified, both Lord and ___.",
+      "options": [
+        "priest",
+        "prophet",
+        "Christ"
+      ],
+      "answer": 2,
+      "explain": "This was the climax of Peter's sermon."
+    },
+    {
+      "id": "pp-15-74-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Peter quotes David's psalm",
+        "He says David died and was buried",
+        "David spoke of Christ's resurrection",
+        "God has made Jesus Lord and Christ"
+      ],
+      "explain": "The Old Testament points to the risen Jesus."
+    },
+    {
+      "id": "pp-15-74-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Peter",
+          "right": "Preached on the day of Pentecost"
+        },
+        {
+          "left": "David",
+          "right": "A prophet who knew God's oath"
+        },
+        {
+          "left": "Holy One",
+          "right": "Would not see corruption"
+        },
+        {
+          "left": "Crowd",
+          "right": "Heard that Jesus is Lord and Christ"
+        }
+      ],
+      "explain": "Old promises found their yes in Jesus."
+    },
+    {
+      "id": "pp-15-74-e4",
+      "type": "multiple_choice",
+      "prompt": "Of whom did Peter say David was speaking?",
+      "options": [
+        "The fall of Goliath",
+        "Solomon's temple",
+        "The resurrection of Christ",
+        "His own long life"
+      ],
+      "answer": 2,
+      "explain": "Peter preached Jesus from David's words."
+    },
+    {
+      "id": "pp-15-74-e5",
+      "type": "true_false",
+      "statement": "Peter said that David is both dead and buried.",
+      "answer": true,
+      "explain": "The psalm's hope was not fulfilled in David himself."
+    }
+  ],
+  "reflection": "What difference does the resurrection make to your hope?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

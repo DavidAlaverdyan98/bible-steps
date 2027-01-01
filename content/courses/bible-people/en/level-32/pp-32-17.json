@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-17",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 17,
+  "version": 1,
+  "status": "draft",
+  "title": "Prayer in Samaria",
+  "passageLabel": "The Acts of the Apostles, the eighth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 8,
+    "verses": "14-17"
+  },
+  "estMinutes": 4,
+  "summary": "When the apostles heard that Samaria had received the word, they sent Peter and John. They prayed for the believers, laid their hands on them, and they received the Holy Ghost.",
+  "exercises": [
+    {
+      "id": "pp-32-17-e1",
+      "type": "true_false",
+      "statement": "Peter and John went to Samaria against the will of the apostles.",
+      "answer": false,
+      "explain": "The apostles sent Peter and John to Samaria. John went to a people once despised."
+    },
+    {
+      "id": "pp-32-17-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Samaria receives the word",
+        "The apostles send Peter and John",
+        "They pray for the believers",
+        "The believers receive the Spirit"
+      ],
+      "explain": "Grace had changed the son of thunder."
+    },
+    {
+      "id": "pp-32-17-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jerusalem",
+          "right": "Where the apostles were"
+        },
+        {
+          "left": "Samaria",
+          "right": "Had received the word"
+        },
+        {
+          "left": "Prayed",
+          "right": "That they might receive the Spirit"
+        },
+        {
+          "left": "Hands",
+          "right": "Laid on the believers"
+        }
+      ],
+      "explain": "The one who wanted fire now asked for the Spirit."
+    },
+    {
+      "id": "pp-32-17-e4",
+      "type": "fill_gap",
+      "text": "Then laid they their hands on them, and they received the Holy ___.",
+      "options": [
+        "temple",
+        "law",
+        "Ghost"
+      ],
+      "answer": 2,
+      "explain": "The same gift came to them."
+    },
+    {
+      "id": "pp-32-17-e5",
+      "type": "multiple_choice",
+      "prompt": "What had John earlier wished to do to a Samaritan village?",
+      "options": [
+        "Give it bread",
+        "Build a temple there",
+        "Teach the law there",
+        "Call down fire on it"
+      ],
+      "answer": 3,
+      "explain": "Now he came to pray for Samaritans."
+    }
+  ],
+  "reflection": "Where has God turned your anger toward someone into care?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

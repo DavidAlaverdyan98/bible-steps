@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-26",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 26,
+  "version": 1,
+  "status": "draft",
+  "title": "Strength at Ziklag",
+  "passageLabel": "The First Book of Samuel, the thirtieth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 30,
+    "verses": "1-20"
+  },
+  "estMinutes": 4,
+  "summary": "David came home to find Ziklag burned and the families taken. His own men spoke of stoning him, but David encouraged himself in the Lord and recovered all.",
+  "exercises": [
+    {
+      "id": "pp-15-26-e1",
+      "type": "multiple_choice",
+      "prompt": "What did David do before pursuing the raiders?",
+      "options": [
+        "He went home to rest",
+        "He sent for Saul",
+        "He offered a reward",
+        "He inquired of the Lord"
+      ],
+      "answer": 3,
+      "explain": "He sought guidance even in grief."
+    },
+    {
+      "id": "pp-15-26-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David finds the city burned",
+        "His men speak of stoning him",
+        "He strengthens himself in God and asks",
+        "He pursues and recovers everything"
+      ],
+      "explain": "The darkest day became a day of rescue."
+    },
+    {
+      "id": "pp-15-26-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ziklag",
+          "right": "City found burned"
+        },
+        {
+          "left": "Egyptian",
+          "right": "Young man who led them to the raiders"
+        },
+        {
+          "left": "Brook Besor",
+          "right": "Where two hundred stayed"
+        },
+        {
+          "left": "Nothing lacking",
+          "right": "David recovered all"
+        }
+      ],
+      "explain": "God restored more than he expected."
+    },
+    {
+      "id": "pp-15-26-e4",
+      "type": "true_false",
+      "statement": "David gave up hope and did not turn to God in his distress.",
+      "answer": false,
+      "explain": "David encouraged himself in the Lord his God. He turned to God when everyone else turned on him."
+    },
+    {
+      "id": "pp-15-26-e5",
+      "type": "fill_gap",
+      "text": "David was greatly distressed; for the people spake of ___ him.",
+      "options": [
+        "leaving",
+        "crowning",
+        "stoning"
+      ],
+      "answer": 2,
+      "explain": "Loss made his followers turn bitter."
+    }
+  ],
+  "reflection": "Where do you find strength when even friends are angry?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Fear in Gerar",
+  "passageLabel": "The Book of Genesis, the twenty-sixth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 26,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "In a famine God told Isaac not to go down to Egypt and renewed to him the promise made to Abraham. In Gerar Isaac called Rebekah his sister out of fear, until King Abimelech saw the truth and protected them.",
+  "exercises": [
+    {
+      "id": "pp-4-08-e1",
+      "type": "true_false",
+      "statement": "God told Isaac to leave the land at once and go down to Egypt.",
+      "answer": false,
+      "explain": "God told Isaac to stay in the land and not go down to Egypt. God promised to be with him and to bless him where he was."
+    },
+    {
+      "id": "pp-4-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A famine comes into the land",
+        "God tells Isaac to stay and promises blessing",
+        "Isaac calls Rebekah his sister",
+        "Abimelech discovers the truth and protects them"
+      ],
+      "explain": "The promise came first, and it held even when Isaac faltered."
+    },
+    {
+      "id": "pp-4-08-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The famine",
+          "right": "Came as in Abraham's days"
+        },
+        {
+          "left": "The Lord",
+          "right": "Renewed the oath sworn to Abraham"
+        },
+        {
+          "left": "Abimelech",
+          "right": "Saw Isaac with Rebekah from a window"
+        },
+        {
+          "left": "The king's order",
+          "right": "No one was to touch them"
+        }
+      ],
+      "explain": "God's faithfulness covered Isaac's weakness."
+    },
+    {
+      "id": "pp-4-08-e4",
+      "type": "multiple_choice",
+      "prompt": "What mistake did Isaac repeat in Gerar?",
+      "options": [
+        "He built a tower without asking God",
+        "He said that his wife was his sister",
+        "He sold his birthright for food",
+        "He married a second wife in secret"
+      ],
+      "answer": 1,
+      "explain": "He fell into the same fear as his father before him."
+    },
+    {
+      "id": "pp-4-08-e5",
+      "type": "fill_gap",
+      "text": "The Lord said, sojourn in this land, and I will be ___ thee.",
+      "options": [
+        "against",
+        "behind",
+        "with"
+      ],
+      "answer": 2,
+      "explain": "God's presence is the heart of the promise."
+    }
+  ],
+  "reflection": "Which fear have you learned from others, and how can you face it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

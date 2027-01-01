@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-37",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 37,
+  "version": 1,
+  "status": "draft",
+  "title": "A home among them",
+  "passageLabel": "The Book of Exodus, the twenty-fifth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 25,
+    "verses": "1-22"
+  },
+  "estMinutes": 4,
+  "summary": "God asked for willing offerings to make a sanctuary, so that he might dwell among his people. He gave the pattern, beginning with the ark, the mercy seat and the two cherubim.",
+  "exercises": [
+    {
+      "id": "pp-7-37-e1",
+      "type": "multiple_choice",
+      "prompt": "Why did God ask Israel to make a sanctuary?",
+      "options": [
+        "So that Moses could rest in comfort",
+        "So that they could store their grain",
+        "So that the Egyptians would see it",
+        "So that he might dwell among them"
+      ],
+      "answer": 3,
+      "explain": "The whole plan was about God being near."
+    },
+    {
+      "id": "pp-7-37-e2",
+      "type": "fill_gap",
+      "text": "Let them make me a sanctuary; that I may ___ among them.",
+      "options": [
+        "dwell",
+        "hide",
+        "shout"
+      ],
+      "answer": 0,
+      "explain": "God's wish was to live with his people."
+    },
+    {
+      "id": "pp-7-37-e3",
+      "type": "true_false",
+      "statement": "The offerings for the sanctuary were to be given willingly.",
+      "answer": true,
+      "explain": "God wanted gifts from a glad heart."
+    },
+    {
+      "id": "pp-7-37-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God asks for willing gifts",
+        "He gives the pattern for a sanctuary",
+        "He describes the ark and mercy seat",
+        "He promises to meet Moses there"
+      ],
+      "explain": "God chose a place where he would speak with his people."
+    },
+    {
+      "id": "pp-7-37-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ark",
+          "right": "Held the testimony"
+        },
+        {
+          "left": "Mercy seat",
+          "right": "Placed on the top of the ark"
+        },
+        {
+          "left": "Cherubim",
+          "right": "Spread their wings over the mercy seat"
+        },
+        {
+          "left": "Pattern",
+          "right": "Shown to Moses on the mountain"
+        }
+      ],
+      "explain": "John later says that the Word dwelt among us."
+    }
+  ],
+  "reflection": "What could you give to God gladly and willingly?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

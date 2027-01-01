@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-53",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 53,
+  "version": 1,
+  "status": "draft",
+  "title": "The rebellion of Korah",
+  "passageLabel": "The Book of Numbers, the sixteenth chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 16,
+    "verses": "1-35"
+  },
+  "estMinutes": 4,
+  "summary": "Korah and others rose up against Moses and Aaron and said they took too much upon themselves. Moses fell on his face and left the matter to God, who showed whom he had chosen, with terrible judgment on the rebels.",
+  "exercises": [
+    {
+      "id": "pp-7-53-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Moses say God would show the next morning?",
+      "options": [
+        "Where the water was",
+        "Who are his",
+        "How long they would live",
+        "Which way to travel"
+      ],
+      "answer": 1,
+      "explain": "Moses let God decide the dispute."
+    },
+    {
+      "id": "pp-7-53-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Korah",
+          "right": "Led the rising against Moses"
+        },
+        {
+          "left": "Dathan and Abiram",
+          "right": "Refused to come up"
+        },
+        {
+          "left": "Moses",
+          "right": "Fell on his face"
+        },
+        {
+          "left": "Censers",
+          "right": "Were to be brought with incense"
+        }
+      ],
+      "explain": "Envy of another's calling led to ruin."
+    },
+    {
+      "id": "pp-7-53-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Korah and his company accuse Moses",
+        "Moses falls on his face",
+        "Dathan and Abiram refuse to come",
+        "God judges the rebellion"
+      ],
+      "explain": "The camp saw how serious it is to despise God's order."
+    },
+    {
+      "id": "pp-7-53-e4",
+      "type": "fill_gap",
+      "text": "To morrow the Lord will shew who are ___.",
+      "options": [
+        "mighty",
+        "his",
+        "wise"
+      ],
+      "answer": 1,
+      "explain": "The choice of leaders belonged to God."
+    },
+    {
+      "id": "pp-7-53-e5",
+      "type": "true_false",
+      "statement": "When he heard the charge, Moses shouted back and walked away.",
+      "answer": false,
+      "explain": "When he heard the charge, Moses fell on his face before God. He did not first defend himself with his own strength."
+    }
+  ],
+  "reflection": "Is there a role you envy instead of serving where God placed you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

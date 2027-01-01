@@ -6,39 +6,39 @@
   "position": 7,
   "version": 1,
   "status": "draft",
-  "title": "Until the sun came up",
-  "passageLabel": "Jacob wrestles through the night in Genesis",
+  "title": "Leah's sons",
+  "passageLabel": "The Book of Genesis, the twenty-ninth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 32,
-    "verses": "22-32"
+    "chapter": 29,
+    "verses": "31-35"
   },
   "estMinutes": 4,
-  "summary": "Jacob stays behind alone, and someone wrestles with him until dawn. His hip is hurt, but he will not let go until he is blessed. He receives a new name, and when the sun rises he goes on, limping.",
+  "summary": "The Lord saw that Leah was less loved and gave her sons. With each one she spoke of her longing, and with the fourth, Judah, she turned to praise.",
   "exercises": [
     {
       "id": "pp-5-07-e1",
       "type": "fill_gap",
-      "text": "The sun rose on Jacob as he passed by, ___ because of his hip.",
+      "text": "She called his name Reuben, for she said, the Lord hath looked upon my ___.",
       "options": [
-        "limping",
-        "singing",
-        "running"
+        "affliction",
+        "garments",
+        "flocks"
       ],
       "answer": 0,
-      "explain": "His weakness became a memory of the night that changed him."
+      "explain": "Each name tells part of her heart."
     },
     {
       "id": "pp-5-07-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jacob is left alone",
-        "He wrestles until dawn",
-        "He is given a new name",
-        "He limps away in the sunlight"
+        "Reuben is born",
+        "Simeon is born",
+        "Levi is born",
+        "Judah is born"
       ],
-      "explain": "Jacob met God before he met Esau."
+      "explain": "The four names move from pain toward praise."
     },
     {
       "id": "pp-5-07-e3",
@@ -46,46 +46,46 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The night",
-          "right": "The time of struggle"
+          "left": "Reuben",
+          "right": "The firstborn"
         },
         {
-          "left": "The touch on the hip",
-          "right": "Jacob's weakness"
+          "left": "Simeon",
+          "right": "The Lord has heard"
         },
         {
-          "left": "The new name",
-          "right": "A new beginning"
+          "left": "Levi",
+          "right": "She hoped her husband would join to her"
         },
         {
-          "left": "The sunrise",
-          "right": "Jacob goes forward"
+          "left": "Judah",
+          "right": "Now will I praise the Lord"
         }
       ],
-      "explain": "Years before, Jacob stole a blessing, and now he asked for one honestly."
+      "explain": "Through Judah would come David and, in time, the Messiah."
     },
     {
       "id": "pp-5-07-e4",
       "type": "true_false",
-      "statement": "Jacob learned the name of the one who wrestled with him.",
+      "statement": "The Lord paid no attention to Leah because Jacob did not love her.",
       "answer": false,
-      "explain": "He asked for it, but received a blessing instead of an answer."
+      "explain": "The Lord noticed that Leah was not loved as Rachel was. God cared for the one who was overlooked in her own home."
     },
     {
       "id": "pp-5-07-e5",
       "type": "multiple_choice",
-      "prompt": "Why did Jacob call the place Peniel?",
+      "prompt": "What did Leah say when Judah was born?",
       "options": [
-        "He had found water there",
-        "He had buried a friend there",
-        "He had seen God face to face and lived",
-        "He had won much gold there"
+        "Now I will never weep",
+        "Now my sister will go",
+        "Now will I praise the Lord",
+        "Now my father will be rich"
       ],
       "answer": 2,
-      "explain": "The name speaks of the face of God."
+      "explain": "Her eyes turned from her husband's affection to God."
     }
   ],
-  "reflection": "What have you been wrestling with God about?",
+  "reflection": "How can you bring your unmet longing to God and still praise him?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -6,59 +6,59 @@
   "position": 11,
   "version": 1,
   "status": "draft",
-  "title": "The man who found his voice",
-  "passageLabel": "Peter's speech at Pentecost in the Acts of the Apostles",
+  "title": "How often to forgive",
+  "passageLabel": "The Gospel of Matthew, the eighteenth chapter",
   "passageRef": {
-    "book": "ACT",
-    "chapter": 2,
-    "verses": "14-41"
+    "book": "MAT",
+    "chapter": 18,
+    "verses": "21-35"
   },
   "estMinutes": 4,
-  "summary": "A few weeks earlier Peter was afraid of a servant girl. Now the Holy Spirit has come, and he stands up before thousands in Jerusalem. He tells them that Jesus, whom they crucified, is alive.",
+  "summary": "Peter asked whether he should forgive his brother seven times. Jesus answered, until seventy times seven, and told of a servant forgiven much who would not forgive a little.",
   "exercises": [
     {
       "id": "pp-31-11-e1",
       "type": "multiple_choice",
-      "prompt": "Which prophet did Peter quote first?",
+      "prompt": "What did Peter ask about?",
       "options": [
-        "Daniel",
-        "Samuel",
-        "Jonah",
-        "Joel"
+        "When to fast",
+        "Who is greatest",
+        "How much to pay",
+        "How often to forgive"
       ],
       "answer": 3,
-      "explain": "Joel had promised that God would pour out his Spirit on all people."
+      "explain": "He thought seven times was generous."
     },
     {
       "id": "pp-31-11-e2",
       "type": "true_false",
-      "statement": "Peter began by accusing the crowd of being drunk.",
-      "answer": false,
-      "explain": "Others had said that about the disciples, and Peter answered that it was only morning."
+      "statement": "Jesus taught that forgiveness should not be counted small.",
+      "answer": true,
+      "explain": "Those who are forgiven must forgive."
     },
     {
       "id": "pp-31-11-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Peter stands up and raises his voice",
-        "He explains the words of Joel",
-        "He speaks of the resurrection",
-        "Many are baptised"
+        "Peter asks about forgiving",
+        "A servant is forgiven a huge debt",
+        "He refuses to forgive a little",
+        "His lord is angry"
       ],
-      "explain": "It was not Peter's own courage but a gift of the Spirit."
+      "explain": "From the heart is where forgiveness starts."
     },
     {
       "id": "pp-31-11-e4",
       "type": "fill_gap",
-      "text": "When they heard this, they were cut to the ___.",
+      "text": "I say not unto thee, Until seven times: but, Until seventy times ___.",
       "options": [
-        "hair",
-        "road",
-        "heart"
+        "ten",
+        "twelve",
+        "seven"
       ],
       "answer": 2,
-      "explain": "Peter's words reached deeper than their ears."
+      "explain": "This means without counting."
     },
     {
       "id": "pp-31-11-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The eleven",
-          "right": "Stand beside Peter"
+          "left": "Ten thousand talents",
+          "right": "A huge debt"
         },
         {
-          "left": "Joel",
-          "right": "Promised the Spirit"
+          "left": "An hundred pence",
+          "right": "A small debt"
         },
         {
-          "left": "David",
-          "right": "Spoke of the one who would not stay in the grave"
+          "left": "Compassion",
+          "right": "The lord forgave"
         },
         {
-          "left": "About three thousand",
-          "right": "Accepted the message that day"
+          "left": "Prison",
+          "right": "Where the servant cast his fellow"
         }
       ],
-      "explain": "The rock was beginning to become firm."
+      "explain": "Mercy received must become mercy given."
     }
   ],
-  "reflection": "Where do you need new courage to speak about what you believe?",
+  "reflection": "Whom do you need to forgive from your heart?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-23",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 23,
+  "version": 1,
+  "status": "draft",
+  "title": "Lament for a king",
+  "passageLabel": "The Second Book of Samuel, the first chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 1,
+    "verses": "17-24"
+  },
+  "estMinutes": 4,
+  "summary": "David mourned Saul and Jonathan with a song. He called them lovely and pleasant in their lives and cried, how are the mighty fallen.",
+  "exercises": [
+    {
+      "id": "pp-13-23-e1",
+      "type": "multiple_choice",
+      "prompt": "What does David say of Saul and Jonathan in their death?",
+      "options": [
+        "They were enemies to the end",
+        "They were not divided",
+        "They were wiser than Samuel",
+        "They were forgotten at once"
+      ],
+      "answer": 1,
+      "explain": "Father and son fell together."
+    },
+    {
+      "id": "pp-13-23-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David hears of the deaths",
+        "He composes a lament",
+        "He praises Saul and Jonathan",
+        "He calls Israel to weep"
+      ],
+      "explain": "Grace to an enemy speaks of a heart shaped by God."
+    },
+    {
+      "id": "pp-13-23-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Saul and Jonathan",
+          "right": "Swifter than eagles and stronger than lions"
+        },
+        {
+          "left": "Gilboa",
+          "right": "The mountains David asked to have no dew"
+        },
+        {
+          "left": "Daughters of Israel",
+          "right": "Called to weep"
+        },
+        {
+          "left": "Bow",
+          "right": "David bade them teach its use"
+        }
+      ],
+      "explain": "David did not rejoice at an enemy's fall."
+    },
+    {
+      "id": "pp-13-23-e4",
+      "type": "true_false",
+      "statement": "David told Israel's daughters to rejoice that Saul was gone.",
+      "answer": false,
+      "explain": "David called Israel's daughters to weep over Saul. He honoured the man who had hunted him."
+    },
+    {
+      "id": "pp-13-23-e5",
+      "type": "fill_gap",
+      "text": "How are the ___ fallen!",
+      "options": [
+        "mighty",
+        "distant",
+        "clever"
+      ],
+      "answer": 0,
+      "explain": "This refrain runs through the lament."
+    }
+  ],
+  "reflection": "Can you speak well of someone who has hurt you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

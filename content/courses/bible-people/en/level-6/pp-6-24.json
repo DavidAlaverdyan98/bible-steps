@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "Stephen remembers Joseph",
+  "passageLabel": "The Book of Acts, the seventh chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 7,
+    "verses": "9-16"
+  },
+  "estMinutes": 4,
+  "summary": "Before the council Stephen told how the patriarchs sold Joseph out of envy, but God was with him and delivered him. Through him the family was saved in the famine.",
+  "exercises": [
+    {
+      "id": "pp-6-24-e1",
+      "type": "true_false",
+      "statement": "Stephen said that God was with Joseph when his brothers sold him.",
+      "answer": true,
+      "explain": "Rejection by people did not mean rejection by God."
+    },
+    {
+      "id": "pp-6-24-e2",
+      "type": "multiple_choice",
+      "prompt": "Why did the patriarchs sell Joseph, according to Stephen?",
+      "options": [
+        "They were told to by a prophet",
+        "They were afraid of Pharaoh",
+        "They were short of money",
+        "They were moved with envy"
+      ],
+      "answer": 3,
+      "explain": "Stephen named the sin plainly."
+    },
+    {
+      "id": "pp-6-24-e3",
+      "type": "fill_gap",
+      "text": "God delivered him out of all his ___, and gave him favour and wisdom.",
+      "options": [
+        "riches",
+        "dreams",
+        "afflictions"
+      ],
+      "answer": 2,
+      "explain": "The same God was able to save Joseph and, through him, many."
+    },
+    {
+      "id": "pp-6-24-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The brothers sell Joseph out of envy",
+        "God delivers him and gives him wisdom",
+        "Famine drives the family to Egypt",
+        "Joseph is made known to his brothers"
+      ],
+      "explain": "Christians see in Joseph a pattern that points to Jesus."
+    },
+    {
+      "id": "pp-6-24-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Envy",
+          "right": "Moved the brothers to sell him"
+        },
+        {
+          "left": "Governor",
+          "right": "Pharaoh made Joseph ruler"
+        },
+        {
+          "left": "The second visit",
+          "right": "Joseph made himself known"
+        },
+        {
+          "left": "Stephen",
+          "right": "Told the story to the council"
+        }
+      ],
+      "explain": "Stephen showed that God's chosen one was first rejected and later saved his people."
+    }
+  ],
+  "reflection": "How does Joseph's story help you understand Jesus, who was rejected and saves?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,59 +6,59 @@
   "position": 14,
   "version": 1,
   "status": "draft",
-  "title": "The door to all nations",
-  "passageLabel": "Peter and Cornelius in the Acts of the Apostles",
+  "title": "I have prayed for you",
+  "passageLabel": "The Gospel of Luke, the twenty-second chapter",
   "passageRef": {
-    "book": "ACT",
-    "chapter": 10,
-    "verses": "9-48"
+    "book": "LUK",
+    "chapter": 22,
+    "verses": "31-34"
   },
   "estMinutes": 4,
-  "summary": "On a flat roof in Joppa Peter sees a sheet full of animals and hears a voice that confuses him. While he is still puzzling over it, messengers from a Roman officer stand at the door. In the house of Cornelius Peter understands what God wanted to show him.",
+  "summary": "Jesus warned Simon that Satan desired to sift him, but he had prayed that his faith would not fail. Peter said he was ready to die, and Jesus foretold that he would deny him thrice.",
   "exercises": [
     {
       "id": "pp-31-14-e1",
       "type": "multiple_choice",
-      "prompt": "What did Peter say when Cornelius fell at his feet?",
+      "prompt": "What did Jesus pray would not fail?",
       "options": [
-        "Go to Jerusalem",
-        "Stand up, I am only a man too",
-        "Stay there",
-        "Give me your sword"
+        "Peter's nets",
+        "Peter's faith",
+        "Peter's strength",
+        "Peter's courage in battle"
       ],
       "answer": 1,
-      "explain": "Peter did not want the honour that belongs to God."
+      "explain": "He looked beyond the fall."
     },
     {
       "id": "pp-31-14-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Cornelius sees an angel",
-        "Peter has a vision on the roof",
-        "Peter goes to Caesarea",
-        "The household is baptised"
+        "Jesus warns Simon",
+        "He says he prayed for him",
+        "Peter says he is ready",
+        "Jesus foretells denial"
       ],
-      "explain": "One open door led to the good news going out to all peoples."
+      "explain": "Christ's prayer is stronger than Peter's promise."
     },
     {
       "id": "pp-31-14-e3",
       "type": "true_false",
-      "statement": "Cornelius had gathered his relatives and close friends to listen to Peter.",
+      "statement": "Jesus prayed for Peter before he failed.",
       "answer": true,
-      "explain": "He did not want to hear the good news alone."
+      "explain": "He knew what was coming and still cared."
     },
     {
       "id": "pp-31-14-e4",
       "type": "fill_gap",
-      "text": "What God has made ___, you must not call unclean.",
+      "text": "And when thou art converted, ___ thy brethren.",
       "options": [
-        "clean",
-        "small",
-        "wild"
+        "strengthen",
+        "leave",
+        "command"
       ],
       "answer": 0,
-      "explain": "The vision was about people and not about food."
+      "explain": "Restoration brings a duty to others."
     },
     {
       "id": "pp-31-14-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The sheet from heaven",
-          "right": "Holds every kind of animal"
+          "left": "Wheat",
+          "right": "What Satan would sift"
         },
         {
-          "left": "Cornelius",
-          "right": "Prays and gives to the poor"
+          "left": "Prayed",
+          "right": "Jesus interceded"
         },
         {
-          "left": "The messengers",
-          "right": "Come at exactly the right moment"
+          "left": "Ready",
+          "right": "Peter's confident word"
         },
         {
-          "left": "Peter",
-          "right": "Enters the house of a stranger"
+          "left": "Cock",
+          "right": "Would crow after three denials"
         }
       ],
-      "explain": "That day Peter learned that God shows no favourites."
+      "explain": "Confidence in self can be fragile."
     }
   ],
-  "reflection": "About which people do you need to change your mind?",
+  "reflection": "Who is praying for you, and for whom do you pray?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

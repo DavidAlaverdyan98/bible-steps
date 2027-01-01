@@ -6,59 +6,59 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "The cloak on the ground",
-  "passageLabel": "Elisha takes up Elijah's work in the second book of Kings",
+  "title": "I will not leave you",
+  "passageLabel": "The Second Book of the Kings, the second chapter",
   "passageRef": {
     "book": "2KI",
     "chapter": 2,
-    "verses": "9-15"
+    "verses": "1-8"
   },
   "estMinutes": 4,
-  "summary": "Elijah is gone, and Elisha tears his own clothes in grief. Then he picks up the cloak that has fallen and walks back to the river alone. The other prophets see what happens there and know that God is with him.",
+  "summary": "Elijah asked Elisha to stay behind at Gilgal, Bethel and Jericho, but Elisha refused each time. At the Jordan Elijah struck the water with his cloak, and both crossed on dry ground.",
   "exercises": [
     {
       "id": "pp-18-02-e1",
       "type": "multiple_choice",
-      "prompt": "What did the prophets from Jericho say when they saw Elisha?",
+      "prompt": "Where did the two prophets cross on dry ground?",
       "options": [
-        "We do not know you",
-        "The spirit of Elijah rests on Elisha",
-        "You are too young",
-        "Go back to your field"
+        "At the Dead Sea",
+        "At the Jordan",
+        "At the brook Kishon",
+        "At the Red Sea"
       ],
       "answer": 1,
-      "explain": "They came to meet him and bowed before him."
+      "explain": "The water parted on both sides."
     },
     {
       "id": "pp-18-02-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Elisha asks for his inheritance",
-        "He sees Elijah no more",
-        "He picks up the cloak",
-        "He walks back across the river"
+        "They go down to Bethel",
+        "They come to Jericho",
+        "Elijah strikes the water",
+        "They go over on dry ground"
       ],
-      "explain": "Grief and a new beginning can stand very close together."
+      "explain": "Faithfulness walked the whole way."
     },
     {
       "id": "pp-18-02-e3",
       "type": "true_false",
-      "statement": "Elijah said that Elisha had asked for something difficult.",
+      "statement": "Elisha said three times that he would not leave Elijah.",
       "answer": true,
-      "explain": "It was not Elijah's to give, but God's."
+      "explain": "His loyalty did not weaken on the road."
     },
     {
       "id": "pp-18-02-e4",
       "type": "fill_gap",
-      "text": "Where is the Lord, the God of ___? asked Elisha at the river.",
+      "text": "As the Lord liveth, and as thy soul liveth, I will not ___ thee.",
       "options": [
-        "Egypt",
-        "Elijah",
-        "Jericho"
+        "serve",
+        "leave",
+        "believe"
       ],
       "answer": 1,
-      "explain": "His teacher was gone, but his teacher's God was still there."
+      "explain": "Elisha stayed close to the end."
     },
     {
       "id": "pp-18-02-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The torn clothes",
-          "right": "Show Elisha's grief"
+          "left": "Gilgal",
+          "right": "Where the journey began"
         },
         {
-          "left": "The cloak",
-          "right": "Shows the task passed on to him"
+          "left": "Bethel",
+          "right": "First stop on the way"
         },
         {
-          "left": "The dry path",
-          "right": "Shows that God answers"
+          "left": "Jericho",
+          "right": "Second stop"
         },
         {
-          "left": "The waiting prophets",
-          "right": "See and understand"
+          "left": "Fifty men",
+          "right": "Stood afar off to view"
         }
       ],
-      "explain": "God's work does not end when a great servant leaves."
+      "explain": "Others watched while Elisha stayed near."
     }
   ],
-  "reflection": "Whose good work would you like to continue?",
+  "reflection": "Whom are you willing to stay beside until the end?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

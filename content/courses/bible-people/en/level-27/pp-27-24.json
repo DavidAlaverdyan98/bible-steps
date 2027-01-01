@@ -1,0 +1,93 @@
+{
+  "id": "pp-27-24",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 27,
+  "position": 24,
+  "version": 1,
+  "status": "draft",
+  "title": "The patience of Job",
+  "passageLabel": "The Letter of James, the fifth chapter",
+  "passageRef": {
+    "book": "JAS",
+    "chapter": 5,
+    "verses": "10-11"
+  },
+  "estMinutes": 4,
+  "summary": "James tells believers to take the prophets as an example of suffering and patience. He reminds them of the patience of Job and that the Lord is very pitiful and of tender mercy.",
+  "exercises": [
+    {
+      "id": "pp-27-24-e1",
+      "type": "multiple_choice",
+      "prompt": "What does James say about the Lord?",
+      "options": [
+        "He is slow to hear",
+        "He is very pitiful and of tender mercy",
+        "He is only just",
+        "He is far away"
+      ],
+      "answer": 1,
+      "explain": "James points to the end of the story."
+    },
+    {
+      "id": "pp-27-24-e2",
+      "type": "fill_gap",
+      "text": "Ye have heard of the ___ of Job, and have seen the end of the Lord.",
+      "options": [
+        "wealth",
+        "patience",
+        "anger"
+      ],
+      "answer": 1,
+      "explain": "Endurance is honoured."
+    },
+    {
+      "id": "pp-27-24-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "James calls believers to patience",
+        "He points to the prophets",
+        "He mentions Job",
+        "He speaks of the Lord's mercy"
+      ],
+      "explain": "Old stories strengthen new faith."
+    },
+    {
+      "id": "pp-27-24-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Prophets",
+          "right": "Example of suffering affliction"
+        },
+        {
+          "left": "Endure",
+          "right": "Counted happy"
+        },
+        {
+          "left": "Job",
+          "right": "Known for patience"
+        },
+        {
+          "left": "Mercy",
+          "right": "The Lord's tender care"
+        }
+      ],
+      "explain": "Patience looks to God's good end."
+    },
+    {
+      "id": "pp-27-24-e5",
+      "type": "true_false",
+      "statement": "James uses Job as an example of how not to endure.",
+      "answer": false,
+      "explain": "James uses Job as an example of patience. Job still teaches believers."
+    }
+  ],
+  "reflection": "What situation calls for patient trust from you now?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-61",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 61,
+  "version": 1,
+  "status": "draft",
+  "title": "A prophet like Moses",
+  "passageLabel": "The Book of Deuteronomy, the eighteenth chapter",
+  "passageRef": {
+    "book": "DEU",
+    "chapter": 18,
+    "verses": "15-19"
+  },
+  "estMinutes": 4,
+  "summary": "Moses promised that the Lord would raise up from among the people a prophet like him, and they must listen to him. Peter and Stephen later applied these words to Jesus.",
+  "exercises": [
+    {
+      "id": "pp-7-61-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Moses tell the people to do when the prophet came?",
+      "options": [
+        "Make him their king by force",
+        "Test him with riddles",
+        "Send him away to the desert",
+        "Listen to him"
+      ],
+      "answer": 3,
+      "explain": "God would put his words in his mouth."
+    },
+    {
+      "id": "pp-7-61-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Prophet",
+          "right": "Raised up from among the brethren"
+        },
+        {
+          "left": "Horeb",
+          "right": "Where the people asked for a mediator"
+        },
+        {
+          "left": "My words",
+          "right": "God would put them in his mouth"
+        },
+        {
+          "left": "Hearken",
+          "right": "What the people were to do"
+        }
+      ],
+      "explain": "Christians read this as a promise fulfilled in Christ."
+    },
+    {
+      "id": "pp-7-61-e3",
+      "type": "fill_gap",
+      "text": "I will put my words in his ___; and he shall speak unto them all that I shall command him.",
+      "options": [
+        "house",
+        "mouth",
+        "hand"
+      ],
+      "answer": 1,
+      "explain": "A true prophet speaks what God gives him."
+    },
+    {
+      "id": "pp-7-61-e4",
+      "type": "true_false",
+      "statement": "The promised prophet was to come from among the people of Israel.",
+      "answer": true,
+      "explain": "He would be one of their own brothers."
+    },
+    {
+      "id": "pp-7-61-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The people fear to hear God at Horeb",
+        "God says they spoke well",
+        "He promises a prophet like Moses",
+        "Later the apostles point to Jesus"
+      ],
+      "explain": "Moses looked beyond himself to one who would come."
+    }
+  ],
+  "reflection": "What does it mean for you to listen to Jesus today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

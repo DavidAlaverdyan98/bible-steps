@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "Turn and live",
+  "passageLabel": "The Book of Ezekiel, the eighteenth chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 18,
+    "verses": "21-32"
+  },
+  "estMinutes": 4,
+  "summary": "Through Ezekiel God said that a wicked person who turns from sin shall live, and his past sins will not be mentioned. God takes no pleasure in anyone's death but wants people to turn and live.",
+  "exercises": [
+    {
+      "id": "pp-22-09-e1",
+      "type": "fill_gap",
+      "text": "Wherefore turn yourselves, and ___ ye.",
+      "options": [
+        "hide",
+        "boast",
+        "live"
+      ],
+      "answer": 2,
+      "explain": "This is God's desire for his people."
+    },
+    {
+      "id": "pp-22-09-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Turn",
+          "right": "Away from all transgressions"
+        },
+        {
+          "left": "Live",
+          "right": "He shall not die"
+        },
+        {
+          "left": "New heart",
+          "right": "Make you a new heart"
+        },
+        {
+          "left": "Equal",
+          "right": "The way of the Lord is just"
+        }
+      ],
+      "explain": "No one is locked into the past."
+    },
+    {
+      "id": "pp-22-09-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A wicked person turns from sin",
+        "He keeps God's statutes",
+        "He shall live",
+        "God takes no pleasure in death"
+      ],
+      "explain": "Repentance opens a future."
+    },
+    {
+      "id": "pp-22-09-e4",
+      "type": "multiple_choice",
+      "prompt": "What happens to the sins of the one who turns?",
+      "options": [
+        "They are counted twice",
+        "They are written down",
+        "They are not mentioned to him",
+        "They are shown to all"
+      ],
+      "answer": 2,
+      "explain": "God forgives those who turn."
+    },
+    {
+      "id": "pp-22-09-e5",
+      "type": "true_false",
+      "statement": "God takes pleasure in the death of the wicked.",
+      "answer": false,
+      "explain": "God has no pleasure in the death of the wicked. He wants them to turn and live."
+    }
+  ],
+  "reflection": "Is there something from your past you need to let God forgive?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

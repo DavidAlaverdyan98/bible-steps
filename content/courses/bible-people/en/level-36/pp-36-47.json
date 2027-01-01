@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-47",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 47,
+  "version": 1,
+  "status": "draft",
+  "title": "The greatest is love",
+  "passageLabel": "Paul's first letter to the Corinthians, the thirteenth chapter",
+  "passageRef": {
+    "book": "1CO",
+    "chapter": 13,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "Without love, the finest gifts and greatest sacrifices are nothing. Love suffers long and is kind, never fails, and of faith, hope and love the greatest is love.",
+  "exercises": [
+    {
+      "id": "pp-36-47-e1",
+      "type": "fill_gap",
+      "text": "Charity suffereth long, and is ___.",
+      "options": [
+        "kind",
+        "proud",
+        "loud"
+      ],
+      "answer": 0,
+      "explain": "Love is patient and gentle."
+    },
+    {
+      "id": "pp-36-47-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul speaks of gifts without love",
+        "He describes what love is like",
+        "He says partial things pass away",
+        "He names love the greatest"
+      ],
+      "explain": "The chapter moves from show to substance."
+    },
+    {
+      "id": "pp-36-47-e3",
+      "type": "multiple_choice",
+      "prompt": "Which of the three did Paul call the greatest?",
+      "options": [
+        "Love",
+        "Faith",
+        "Hope",
+        "Knowledge"
+      ],
+      "answer": 0,
+      "explain": "Faith, hope and love remain."
+    },
+    {
+      "id": "pp-36-47-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sounding brass",
+          "right": "Tongues without love"
+        },
+        {
+          "left": "Child",
+          "right": "Spake and thought as one"
+        },
+        {
+          "left": "Glass",
+          "right": "Through it we see darkly"
+        },
+        {
+          "left": "Never faileth",
+          "right": "Said of love"
+        }
+      ],
+      "explain": "Love shows what gifts are for."
+    },
+    {
+      "id": "pp-36-47-e5",
+      "type": "true_false",
+      "statement": "A person can be truly great in God's eyes without love, if he has faith to move mountains.",
+      "answer": false,
+      "explain": "Paul said that without charity he would be nothing."
+    }
+  ],
+  "reflection": "Which mark of love in this chapter do you most need to grow in?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

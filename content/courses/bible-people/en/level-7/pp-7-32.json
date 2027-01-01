@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-32",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 32,
+  "version": 1,
+  "status": "draft",
+  "title": "On eagles' wings",
+  "passageLabel": "The Book of Exodus, the nineteenth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 19,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "At Sinai God reminded Israel that he had carried them on eagles' wings to himself. If they would obey his voice, they would be his treasure, a kingdom of priests and a holy nation.",
+  "exercises": [
+    {
+      "id": "pp-7-32-e1",
+      "type": "true_false",
+      "statement": "God said that he had carried Israel on eagles' wings and brought them to himself.",
+      "answer": true,
+      "explain": "The picture shows his tender care."
+    },
+    {
+      "id": "pp-7-32-e2",
+      "type": "fill_gap",
+      "text": "Ye shall be unto me a kingdom of ___.",
+      "options": [
+        "farmers",
+        "soldiers",
+        "priests"
+      ],
+      "answer": 2,
+      "explain": "Priests bring others to God and God to others."
+    },
+    {
+      "id": "pp-7-32-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Israel camps before the mountain",
+        "Moses goes up to God",
+        "God offers his covenant",
+        "The people answer that they will obey"
+      ],
+      "explain": "The relationship was offered before the law was given."
+    },
+    {
+      "id": "pp-7-32-e4",
+      "type": "multiple_choice",
+      "prompt": "What did God want Israel to become?",
+      "options": [
+        "A secret school of wise men",
+        "A kingdom of priests and a holy nation",
+        "A people of traders and sailors",
+        "An army that ruled every land"
+      ],
+      "answer": 1,
+      "explain": "They were chosen in order to serve."
+    },
+    {
+      "id": "pp-7-32-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Third month",
+          "right": "When they reached the wilderness of Sinai"
+        },
+        {
+          "left": "Eagles' wings",
+          "right": "God's care in bringing them"
+        },
+        {
+          "left": "Treasure",
+          "right": "What they would be to him"
+        },
+        {
+          "left": "All that the Lord hath spoken",
+          "right": "The people said they would do it"
+        }
+      ],
+      "explain": "God's grace came first and then the call to obey."
+    }
+  ],
+  "reflection": "What does it mean to you to belong to God as a treasure?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

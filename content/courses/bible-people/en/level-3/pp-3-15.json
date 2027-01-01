@@ -1,0 +1,93 @@
+{
+  "id": "pp-3-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 3,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "Abraham and Abimelech",
+  "passageLabel": "The Book of Genesis, the twentieth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 20,
+    "verses": "1-18"
+  },
+  "estMinutes": 4,
+  "summary": "In Gerar Abraham again said that Sarah was his sister, and King Abimelech took her. God warned the king in a dream, Sarah was returned unharmed, and Abraham prayed for him and his household.",
+  "exercises": [
+    {
+      "id": "pp-3-15-e1",
+      "type": "multiple_choice",
+      "prompt": "How did God warn Abimelech?",
+      "options": [
+        "Through a letter from Egypt",
+        "By an earthquake at noon",
+        "In a dream by night",
+        "Through a wise old servant"
+      ],
+      "answer": 2,
+      "explain": "God protected Sarah and spoke to a king outside Abraham's family."
+    },
+    {
+      "id": "pp-3-15-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Abraham says that Sarah is his sister",
+        "Abimelech takes her",
+        "God warns the king in a dream",
+        "Abraham prays and the household is healed"
+      ],
+      "explain": "The fault was Abraham's, and the rescue was God's."
+    },
+    {
+      "id": "pp-3-15-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Gerar",
+          "right": "Where Abraham lived for a time"
+        },
+        {
+          "left": "Abimelech",
+          "right": "The king who took Sarah"
+        },
+        {
+          "left": "A dream",
+          "right": "How God warned him"
+        },
+        {
+          "left": "Abraham's prayer",
+          "right": "God healed the household"
+        }
+      ],
+      "explain": "God was faithful even when Abraham acted out of fear."
+    },
+    {
+      "id": "pp-3-15-e4",
+      "type": "true_false",
+      "statement": "Abraham repeated the same mistake he had made in Egypt.",
+      "answer": true,
+      "explain": "The Bible shows that even a man of faith could fall into an old fear again."
+    },
+    {
+      "id": "pp-3-15-e5",
+      "type": "fill_gap",
+      "text": "God told Abimelech that Abraham was a ___ and would pray for him.",
+      "options": [
+        "soldier",
+        "prophet",
+        "merchant"
+      ],
+      "answer": 1,
+      "explain": "This is the first time the Bible uses this word."
+    }
+  ],
+  "reflection": "Which old fear do you need to bring to God again?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

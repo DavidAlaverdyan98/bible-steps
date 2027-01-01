@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-52",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 52,
+  "version": 1,
+  "status": "draft",
+  "title": "Deal gently",
+  "passageLabel": "The Second Book of Samuel, the eighteenth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 18,
+    "verses": "1-18"
+  },
+  "estMinutes": 4,
+  "summary": "David sent out his army but asked the captains to deal gently with Absalom. Absalom was caught by his head in an oak, and Joab killed him against the king's command.",
+  "exercises": [
+    {
+      "id": "pp-15-52-e1",
+      "type": "true_false",
+      "statement": "David told his commanders to show Absalom no mercy.",
+      "answer": false,
+      "explain": "David asked his commanders to deal gently with the young man Absalom. Even as a king he remained a father."
+    },
+    {
+      "id": "pp-15-52-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David commands to spare Absalom",
+        "The battle is fought in the wood",
+        "Absalom is caught in an oak",
+        "Joab kills him against the order"
+      ],
+      "explain": "Obedience to the king was ignored."
+    },
+    {
+      "id": "pp-15-52-e3",
+      "type": "fill_gap",
+      "text": "Deal gently for my sake with the young man, even with ___.",
+      "options": [
+        "Absalom",
+        "Joab",
+        "Amnon"
+      ],
+      "answer": 0,
+      "explain": "A father's plea went before the battle."
+    },
+    {
+      "id": "pp-15-52-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joab",
+          "right": "Thrust darts into Absalom's heart"
+        },
+        {
+          "left": "Oak",
+          "right": "Caught Absalom by the head"
+        },
+        {
+          "left": "Wood",
+          "right": "Where the battle spread"
+        },
+        {
+          "left": "Pillar",
+          "right": "Absalom had set one up for himself"
+        }
+      ],
+      "explain": "Rebellion ended in grief, not glory."
+    },
+    {
+      "id": "pp-15-52-e5",
+      "type": "multiple_choice",
+      "prompt": "How was Absalom caught?",
+      "options": [
+        "He fell from a horse into a river",
+        "A net was spread for him",
+        "His head caught in the boughs of a great oak",
+        "He was trapped in a cave"
+      ],
+      "answer": 2,
+      "explain": "His mule went on and left him hanging."
+    }
+  ],
+  "reflection": "How do you love someone who has rebelled against you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

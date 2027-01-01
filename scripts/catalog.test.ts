@@ -1,6 +1,6 @@
 import { approvedMeta, fakeExercises, fakeLesson } from '../src/content/fixtures';
 import { LessonSchema, type Lesson } from '../src/content/schema';
-import { catalogChanges, catalogRows, type CatalogRow } from './catalog';
+import { catalogChanges, catalogRows, chunk, readAllPages, type CatalogRow } from './catalog';
 
 function lesson(overrides: Record<string, unknown> = {}): Lesson {
   return LessonSchema.parse(fakeLesson(overrides));
@@ -137,5 +137,29 @@ describe('catalogChanges', () => {
   it('D46: rows only on the server are reported and kept, never deleted', () => {
     const changes = catalogChanges([row()], [row(), row({ lesson_id: 'fc-1-09', position: 9 })]);
     expect(changes.serverOnly).toEqual(['fc-1-09']);
+  });
+});
+
+describe('catalog pagination and batching (>1,000 rows)', () => {
+  it('reads every page past PostgREST 1,000-row limit', async () => {
+    const all = Array.from({ length: 1354 }, (_, i) => i);
+    const ranges: [number, number][] = [];
+    const read = await readAllPages(async (from, to) => {
+      ranges.push([from, to]);
+      return all.slice(from, to + 1);
+    }, 1000);
+    expect(read).toHaveLength(1354);
+    expect(ranges).toEqual([
+      [0, 999],
+      [1000, 1999],
+    ]);
+  });
+
+  it('splits large upserts into batches', () => {
+    const batches = chunk(
+      Array.from({ length: 1354 }, (_, i) => i),
+      500,
+    );
+    expect(batches.map((b) => b.length)).toEqual([500, 500, 354]);
   });
 });

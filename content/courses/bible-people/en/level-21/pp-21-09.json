@@ -6,34 +6,34 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "Old rags and strong ropes",
-  "passageLabel": "Jeremiah in the cistern in the book of Jeremiah",
+  "title": "Your words were food",
+  "passageLabel": "The Book of Jeremiah, the fifteenth chapter",
   "passageRef": {
     "book": "JER",
-    "chapter": 38,
-    "verses": "1-13"
+    "chapter": 15,
+    "verses": "15-21"
   },
   "estMinutes": 4,
-  "summary": "Powerful men want to silence Jeremiah and let him down into a deep cistern with no water, only mud. He sinks in, and nobody seems to care. But a foreigner from Ethiopia who works in the palace goes to the king and speaks up for him.",
+  "summary": "Jeremiah told the Lord that his words were the joy of his heart, yet he sat alone and in pain. God called him to return and promised to make him a strong bronze wall.",
   "exercises": [
     {
       "id": "pp-21-09-e1",
       "type": "true_false",
-      "statement": "King Zedekiah protected Jeremiah bravely from the officials.",
+      "statement": "Jeremiah said God's words were only a burden that he would not take in.",
       "answer": false,
-      "explain": "He said that he could do nothing against them, and he let them act."
+      "explain": "Jeremiah said he ate God's words and they became his joy. Scripture fed him in hard times."
     },
     {
       "id": "pp-21-09-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Jeremiah is let down into the cistern",
-        "Ebed-Melech speaks to the king",
-        "He throws down the rags",
-        "Jeremiah is pulled up"
+        "Jeremiah asks God to remember him",
+        "He says God's words were his joy",
+        "He asks why his pain is lasting",
+        "God calls him back and promises strength"
       ],
-      "explain": "Courage and tenderness together saved a life."
+      "explain": "God answered his honest prayer."
     },
     {
       "id": "pp-21-09-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The officials",
-          "right": "Want to silence the prophet"
+          "left": "Joy",
+          "right": "What God's word was to him"
         },
         {
-          "left": "King Zedekiah",
-          "right": "Is weak and changes his mind"
+          "left": "Alone",
+          "right": "How he sat"
         },
         {
-          "left": "Ebed-Melech",
-          "right": "Has courage and kindness"
+          "left": "Precious from the vile",
+          "right": "What he should separate"
         },
         {
-          "left": "The thirty men",
-          "right": "Help to pull him out"
+          "left": "Brasen wall",
+          "right": "How God would make him"
         }
       ],
-      "explain": "A foreigner did what God's own people had failed to do."
+      "explain": "Faithfulness includes honest complaint and new courage."
     },
     {
       "id": "pp-21-09-e4",
       "type": "multiple_choice",
-      "prompt": "Why did Ebed-Melech throw old rags down to Jeremiah?",
+      "prompt": "How did God promise to make Jeremiah?",
       "options": [
-        "To make a flag",
-        "To wipe the walls",
-        "To keep him warm at night",
-        "To protect his arms from the ropes"
+        "A small tent",
+        "A silent stone",
+        "A golden crown",
+        "A fenced brasen wall"
       ],
       "answer": 3,
-      "explain": "Even in an urgent rescue he thought of what might hurt."
+      "explain": "Enemies would not prevail against him."
     },
     {
       "id": "pp-21-09-e5",
       "type": "fill_gap",
-      "text": "Jeremiah sank into the ___.",
+      "text": "Thy words were found, and I did ___ them; and thy word was unto me the joy of mine heart.",
       "options": [
-        "sea",
-        "snow",
-        "mud"
+        "hide",
+        "lose",
+        "eat"
       ],
       "answer": 2,
-      "explain": "His enemies wanted him to die there quietly."
+      "explain": "He took God's word inward."
     }
   ],
-  "reflection": "How could you help someone, not only quickly but also gently?",
+  "reflection": "What words of God have fed you in a lonely time?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

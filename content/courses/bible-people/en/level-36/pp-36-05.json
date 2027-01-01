@@ -6,39 +6,39 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Sent out from Antioch",
-  "passageLabel": "Paul's first journey in the Acts of the Apostles",
+  "title": "Over the wall in a basket",
+  "passageLabel": "The Acts of the Apostles, the ninth chapter",
   "passageRef": {
     "book": "ACT",
-    "chapter": 13,
-    "verses": "1-12"
+    "chapter": 9,
+    "verses": "19-25"
   },
   "estMinutes": 4,
-  "summary": "The church in Antioch is praying and fasting when the Holy Spirit calls Barnabas and Saul. They sail to the island of Cyprus and walk across it. There the Roman governor wants to hear God's word, but a magician tries to stop him.",
+  "summary": "Saul at once preached in the synagogues that Jesus is the Son of God, amazing all who heard. When the Jews plotted to kill him, the disciples let him down by the wall in a basket.",
   "exercises": [
     {
       "id": "pp-36-05-e1",
       "type": "fill_gap",
-      "text": "Set apart for me Barnabas and Saul for the ___ to which I have called them.",
+      "text": "And straightway he preached Christ in the synagogues, that he is the Son of ___.",
       "options": [
-        "work",
-        "feast",
-        "trial"
+        "God",
+        "David only",
+        "Moses"
       ],
       "answer": 0,
-      "explain": "The great journeys began with a prayer meeting."
+      "explain": "This was the heart of his message."
     },
     {
       "id": "pp-36-05-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The church prays and fasts",
-        "They sail to Cyprus",
-        "The governor calls for them",
-        "The governor believes"
+        "Saul preaches in synagogues",
+        "He grows in strength",
+        "Enemies plot to kill him",
+        "Friends lower him by the wall"
       ],
-      "explain": "God's message now travelled across the sea."
+      "explain": "A great apostle began with a modest escape."
     },
     {
       "id": "pp-36-05-e3",
@@ -46,46 +46,46 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Antioch",
-          "right": "The church that sends them"
+          "left": "Synagogues",
+          "right": "Where he preached"
         },
         {
-          "left": "Cyprus",
-          "right": "The first island on the journey"
+          "left": "Amazed",
+          "right": "All who heard him"
         },
         {
-          "left": "Sergius Paulus",
-          "right": "A wise man who wants to listen"
+          "left": "Gates",
+          "right": "Watched to kill him"
         },
         {
-          "left": "Elymas",
-          "right": "Tries to turn him from the faith"
+          "left": "Basket",
+          "right": "How he escaped"
         }
       ],
-      "explain": "From this story on, the book calls Saul mostly by his Roman name, Paul."
+      "explain": "God kept him through humble means."
     },
     {
       "id": "pp-36-05-e4",
       "type": "multiple_choice",
-      "prompt": "What happened to the magician Elymas?",
+      "prompt": "How did Saul escape from Damascus?",
       "options": [
-        "He sailed away",
-        "He joined the army",
-        "He became governor",
-        "He was blind for a time"
+        "Through the gate by day",
+        "Swimming across a river",
+        "Hidden in a cart",
+        "Let down the wall in a basket"
       ],
       "answer": 3,
-      "explain": "Paul knew from his own life what such blindness can do."
+      "explain": "The gates were watched day and night."
     },
     {
       "id": "pp-36-05-e5",
       "type": "true_false",
-      "statement": "Barnabas and Saul decided about the journey in secret.",
-      "answer": false,
-      "explain": "The church prayed, laid hands on them and sent them."
+      "statement": "Saul began to preach Jesus soon after his conversion.",
+      "answer": true,
+      "explain": "His former enemies now heard him."
     }
   ],
-  "reflection": "For which work might God have set you apart?",
+  "reflection": "Who has helped you in a quiet, practical way?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -6,86 +6,86 @@
   "position": 16,
   "version": 1,
   "status": "draft",
-  "title": "A list no one would envy",
-  "passageLabel": "Paul's sufferings in the Second Letter to the Corinthians",
+  "title": "Timothy",
+  "passageLabel": "The Acts of the Apostles, the sixteenth chapter",
   "passageRef": {
-    "book": "2CO",
-    "chapter": 11,
-    "verses": "23-30"
+    "book": "ACT",
+    "chapter": 16,
+    "verses": "1-5"
   },
   "estMinutes": 4,
-  "summary": "Some teachers in Corinth boast of their success and look down on Paul. He answers with a list of a very different kind: beatings, shipwrecks, hunger, cold and sleepless nights. On top of it all comes his daily concern for the churches.",
+  "summary": "At Derbe and Lystra Paul found a disciple named Timotheus, well spoken of by the brethren. Paul wished him to go with him, and the churches grew in faith and in number daily.",
   "exercises": [
     {
       "id": "pp-36-16-e1",
       "type": "multiple_choice",
-      "prompt": "How many times had Paul been shipwrecked before he wrote this?",
+      "prompt": "What was said of Timothy by the brethren?",
       "options": [
-        "Ten times",
-        "Once",
-        "Never",
-        "Three times"
+        "He had no faith",
+        "He was a stranger to all",
+        "He was a fisherman only",
+        "He was well reported of"
       ],
       "answer": 3,
-      "explain": "The great storm on the way to Rome was still to come."
+      "explain": "Good character opened the way."
     },
     {
       "id": "pp-36-16-e2",
       "type": "order_events",
-      "prompt": "Put the parts of Paul's list in order.",
+      "prompt": "Put these events in order.",
       "items": [
-        "Hard work and prison",
-        "Shipwreck and dangers on the road",
-        "Hunger, thirst and cold",
-        "Daily concern for the churches"
+        "Paul comes to Lystra",
+        "He meets Timothy",
+        "Timothy goes with him",
+        "The churches grow"
       ],
-      "explain": "At the end Paul boasts of only one thing: his weakness."
+      "explain": "The older invested in the younger."
     },
     {
       "id": "pp-36-16-e3",
       "type": "match_pairs",
-      "prompt": "Match the danger with where Paul met it.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Rivers",
-          "right": "On long journeys on foot"
+          "left": "Derbe and Lystra",
+          "right": "Where Paul came"
         },
         {
-          "left": "Robbers",
-          "right": "On lonely roads"
+          "left": "Mother",
+          "right": "A Jewess who believed"
         },
         {
-          "left": "False brothers",
-          "right": "Among his own people"
+          "left": "Father",
+          "right": "A Greek"
         },
         {
-          "left": "A night and a day in the deep",
-          "right": "On the open sea"
+          "left": "Decrees",
+          "right": "Delivered to keep"
         }
       ],
-      "explain": "No success story could have shown his love so clearly."
+      "explain": "Mentoring the next worker matters."
     },
     {
       "id": "pp-36-16-e4",
       "type": "true_false",
-      "statement": "Paul boasted of these things with great pleasure.",
+      "statement": "Paul refused to take Timothy with him.",
       "answer": false,
-      "explain": "He said that he was speaking like a fool, because others had forced him to compare."
+      "explain": "Paul chose Timothy as a companion. Others spoke well of him."
     },
     {
       "id": "pp-36-16-e5",
       "type": "fill_gap",
-      "text": "Who is ___, and I am not weak? asks Paul.",
+      "text": "And so were the churches established in the faith, and increased in number ___.",
       "options": [
-        "famous",
-        "weak",
-        "rich"
+        "in secret",
+        "daily",
+        "once only"
       ],
       "answer": 1,
-      "explain": "He felt the pain of others as his own."
+      "explain": "Steady growth followed."
     }
   ],
-  "reflection": "What has your love for someone cost you?",
+  "reflection": "Whom could you mentor or encourage?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

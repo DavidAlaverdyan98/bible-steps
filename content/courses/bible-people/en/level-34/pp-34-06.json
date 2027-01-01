@@ -1,0 +1,93 @@
+{
+  "id": "pp-34-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 34,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "Out into the open",
+  "passageLabel": "The Gospel of John, the nineteenth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 19,
+    "verses": "38-42"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph of Arimathaea asked for Jesus' body, and Nicodemus came with about an hundred pound of myrrh and aloes. They wrapped him in linen with spices and laid him in a new sepulchre.",
+  "exercises": [
+    {
+      "id": "pp-34-06-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Nicodemus bring?",
+      "options": [
+        "A sword for the guard",
+        "A bag of coins for Pilate",
+        "A mixture of myrrh and aloes",
+        "A coffin of gold"
+      ],
+      "answer": 2,
+      "explain": "The amount was very large."
+    },
+    {
+      "id": "pp-34-06-e2",
+      "type": "fill_gap",
+      "text": "And there came also Nicodemus, which at the first came to Jesus by ___.",
+      "options": [
+        "letter",
+        "boat",
+        "night"
+      ],
+      "answer": 2,
+      "explain": "John reminds us of his first visit."
+    },
+    {
+      "id": "pp-34-06-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Joseph of Arimathaea",
+          "right": "Asked Pilate for the body"
+        },
+        {
+          "left": "Linen clothes",
+          "right": "Used to wrap him"
+        },
+        {
+          "left": "Garden",
+          "right": "Where the tomb was"
+        },
+        {
+          "left": "Spices",
+          "right": "After the custom of the Jews"
+        }
+      ],
+      "explain": "Courage can grow slowly and show at a hard time."
+    },
+    {
+      "id": "pp-34-06-e4",
+      "type": "true_false",
+      "statement": "Nicodemus came openly to help bury Jesus.",
+      "answer": true,
+      "explain": "His secret faith became public."
+    },
+    {
+      "id": "pp-34-06-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph asks Pilate",
+        "Nicodemus brings spices",
+        "They wrap the body",
+        "They lay him in the new tomb"
+      ],
+      "explain": "The one who came at night stood in daylight."
+    }
+  ],
+  "reflection": "Where is God asking you to follow him openly?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

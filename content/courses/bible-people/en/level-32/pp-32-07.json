@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "The best seats",
+  "passageLabel": "The Gospel of Mark, the tenth chapter",
+  "passageRef": {
+    "book": "MRK",
+    "chapter": 10,
+    "verses": "35-45"
+  },
+  "estMinutes": 4,
+  "summary": "James and John asked to sit on his right and left hand in glory. Jesus asked if they could drink his cup, and taught that whoever would be great must be a servant.",
+  "exercises": [
+    {
+      "id": "pp-32-07-e1",
+      "type": "true_false",
+      "statement": "Jesus taught that greatness means ruling over others.",
+      "answer": false,
+      "explain": "Jesus taught that greatness means serving. He himself came to minister."
+    },
+    {
+      "id": "pp-32-07-e2",
+      "type": "fill_gap",
+      "text": "For even the Son of man came not to be ministered unto, but to ___.",
+      "options": [
+        "rest",
+        "rule",
+        "minister"
+      ],
+      "answer": 2,
+      "explain": "He set the pattern."
+    },
+    {
+      "id": "pp-32-07-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The brothers ask for seats",
+        "Jesus speaks of the cup",
+        "The other ten are angry",
+        "Jesus teaches about serving"
+      ],
+      "explain": "The brothers said they could drink the cup."
+    },
+    {
+      "id": "pp-32-07-e4",
+      "type": "multiple_choice",
+      "prompt": "What did James and John ask for?",
+      "options": [
+        "A house in Jerusalem",
+        "Power over Rome",
+        "A larger boat",
+        "Seats at his right and left in glory"
+      ],
+      "answer": 3,
+      "explain": "The others were much displeased."
+    },
+    {
+      "id": "pp-32-07-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Cup",
+          "right": "Suffering to come"
+        },
+        {
+          "left": "Ten",
+          "right": "Were displeased"
+        },
+        {
+          "left": "Lordship",
+          "right": "What Gentile rulers do"
+        },
+        {
+          "left": "Ransom",
+          "right": "His life given for many"
+        }
+      ],
+      "explain": "Jesus turned ambition into service."
+    }
+  ],
+  "reflection": "Where can you serve rather than seek first place?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

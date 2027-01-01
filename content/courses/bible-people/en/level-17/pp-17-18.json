@@ -1,0 +1,93 @@
+{
+  "id": "pp-17-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 17,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "A man like us",
+  "passageLabel": "The Letter of James, the fifth chapter",
+  "passageRef": {
+    "book": "JAS",
+    "chapter": 5,
+    "verses": "13-18"
+  },
+  "estMinutes": 4,
+  "summary": "James tells the sick to call the elders and pray with faith. He says the fervent prayer of a righteous person is powerful, and that Elijah, a man like us, prayed and rain stopped and came again.",
+  "exercises": [
+    {
+      "id": "pp-17-18-e1",
+      "type": "true_false",
+      "statement": "James says Elijah was a man subject to like passions as we are.",
+      "answer": true,
+      "explain": "Prayer is not only for special people."
+    },
+    {
+      "id": "pp-17-18-e2",
+      "type": "fill_gap",
+      "text": "The effectual fervent prayer of a righteous man availeth ___.",
+      "options": [
+        "much",
+        "nothing",
+        "little"
+      ],
+      "answer": 0,
+      "explain": "Elijah is the example James chooses."
+    },
+    {
+      "id": "pp-17-18-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Pray in affliction",
+        "Call the elders when sick",
+        "Confess faults and pray for one another",
+        "Remember how Elijah prayed"
+      ],
+      "explain": "James moves from need to hope."
+    },
+    {
+      "id": "pp-17-18-e4",
+      "type": "multiple_choice",
+      "prompt": "What does James say to do if anyone is afflicted?",
+      "options": [
+        "Let him pray",
+        "Let him complain",
+        "Let him hide",
+        "Let him sleep"
+      ],
+      "answer": 0,
+      "explain": "Prayer is the first answer."
+    },
+    {
+      "id": "pp-17-18-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Afflicted",
+          "right": "Let him pray"
+        },
+        {
+          "left": "Merry",
+          "right": "Let him sing psalms"
+        },
+        {
+          "left": "Sick",
+          "right": "Call the elders of the church"
+        },
+        {
+          "left": "Elias",
+          "right": "Prayed that it might not rain"
+        }
+      ],
+      "explain": "Every condition can turn to God."
+    }
+  ],
+  "reflection": "For whom can you pray with more earnestness this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

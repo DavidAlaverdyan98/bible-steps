@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-08",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 8,
+  "version": 1,
+  "status": "draft",
+  "title": "Torches and trumpets",
+  "passageLabel": "The Book of Judges, the seventh chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 7,
+    "verses": "16-25"
+  },
+  "estMinutes": 4,
+  "summary": "Gideon divided his men into three companies with trumpets and lamps hidden in pitchers. At the signal they broke the pitchers and shouted, and the enemy camp fled in confusion.",
+  "exercises": [
+    {
+      "id": "pp-9-08-e1",
+      "type": "fill_gap",
+      "text": "The sword of the ___, and of Gideon.",
+      "options": [
+        "king",
+        "Lord",
+        "people"
+      ],
+      "answer": 1,
+      "explain": "The victory belonged to God."
+    },
+    {
+      "id": "pp-9-08-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Gideon divides his men",
+        "They blow the trumpets",
+        "They break the pitchers and hold up lamps",
+        "The enemy flees in fear"
+      ],
+      "explain": "God turned the enemies against one another."
+    },
+    {
+      "id": "pp-9-08-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Three companies",
+          "right": "How the men were divided"
+        },
+        {
+          "left": "Pitchers",
+          "right": "Broken so the lamps shone"
+        },
+        {
+          "left": "Trumpets",
+          "right": "Blown on every side"
+        },
+        {
+          "left": "Midian",
+          "right": "Fled in confusion"
+        }
+      ],
+      "explain": "A small band with a strange plan won a great victory."
+    },
+    {
+      "id": "pp-9-08-e4",
+      "type": "true_false",
+      "statement": "The men held lamps inside empty pitchers.",
+      "answer": true,
+      "explain": "The light stayed hidden until the signal."
+    },
+    {
+      "id": "pp-9-08-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the men shout?",
+      "options": [
+        "Let us go back to Egypt",
+        "The walls of Jericho will fall",
+        "The sword of the Lord, and of Gideon",
+        "Long live the king of Midian"
+      ],
+      "answer": 2,
+      "explain": "The shout named the Lord first."
+    }
+  ],
+  "reflection": "What strange or simple way might God use you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

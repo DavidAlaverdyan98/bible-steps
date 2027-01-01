@@ -6,28 +6,28 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "Seven days without a word",
-  "passageLabel": "Job and his three friends in the book of Job",
+  "title": "Does Job fear God for nothing",
+  "passageLabel": "The Book of Job, the first chapter",
   "passageRef": {
     "book": "JOB",
-    "chapter": 2,
-    "verses": "1-13"
+    "chapter": 1,
+    "verses": "6-12"
   },
   "estMinutes": 4,
-  "summary": "Now Job loses his health as well and sits in the ashes, covered with painful sores. His wife can bear it no longer and tells him to give up on God. Three friends come from far away, and they hardly recognise him.",
+  "summary": "Satan came before the Lord and claimed that Job feared God only because God had blessed and protected him. The Lord allowed Job's possessions to be touched, but not Job himself.",
   "exercises": [
     {
       "id": "pp-27-02-e1",
       "type": "multiple_choice",
-      "prompt": "What did Job answer his wife?",
+      "prompt": "What question did Satan ask?",
       "options": [
-        "Shall we accept good from God and not trouble",
-        "You are right",
-        "Bring me a doctor",
-        "Let us move away"
+        "Doth Job fear God for nought",
+        "Why is Job poor",
+        "Where is Job's family",
+        "Who made Job rich"
       ],
       "answer": 0,
-      "explain": "Even in pain he did not let go of God."
+      "explain": "He doubted Job's motives."
     },
     {
       "id": "pp-27-02-e2",
@@ -35,57 +35,57 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Job's wife",
-          "right": "Despairs at his suffering"
+          "left": "Satan",
+          "right": "Came also among them"
         },
         {
-          "left": "Eliphaz, Bildad and Zophar",
-          "right": "Come to comfort him"
+          "left": "Lord",
+          "right": "Praised his servant Job"
         },
         {
-          "left": "The ashes",
-          "right": "Where Job sits"
+          "left": "Hedge",
+          "right": "Protection all around"
         },
         {
-          "left": "The dust on their heads",
-          "right": "Shows their sorrow"
+          "left": "Limit",
+          "right": "Touch not Job himself"
         }
       ],
-      "explain": "Later the friends talked too much, but at first they did the right thing."
+      "explain": "The test has a boundary God sets."
     },
     {
       "id": "pp-27-02-e3",
       "type": "true_false",
-      "statement": "The friends sat on the ground with Job for a whole week.",
+      "statement": "Satan claimed that Job served God only for what he received.",
       "answer": true,
-      "explain": "Nobody spoke, because they saw how great his pain was."
+      "explain": "This is the question of the book."
     },
     {
       "id": "pp-27-02-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Job becomes ill",
-        "His wife speaks in despair",
-        "The friends hear of it and set out",
-        "They sit down beside him in silence"
+        "The sons of God come before the Lord",
+        "The Lord speaks of Job",
+        "Satan questions Job's motives",
+        "The Lord allows a test with a limit"
       ],
-      "explain": "We do not always need an answer, but we need someone who stays."
+      "explain": "Faith is more than a trade."
     },
     {
       "id": "pp-27-02-e5",
       "type": "fill_gap",
-      "text": "They sat with him seven days and seven ___.",
+      "text": "Hast not thou made an ___ about him, and about his house?",
       "options": [
-        "years",
-        "weeks",
-        "nights"
+        "army",
+        "altar",
+        "hedge"
       ],
       "answer": 2,
-      "explain": "Their silence was the best thing they gave him."
+      "explain": "God protected Job on every side."
     }
   ],
-  "reflection": "Beside whom could you simply sit without giving advice?",
+  "reflection": "Would you love God if he gave you nothing extra?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

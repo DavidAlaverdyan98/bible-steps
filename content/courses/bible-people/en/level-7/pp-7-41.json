@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-41",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 41,
+  "version": 1,
+  "status": "draft",
+  "title": "Face to face",
+  "passageLabel": "The Book of Exodus, the thirty-third chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 33,
+    "verses": "7-17"
+  },
+  "estMinutes": 4,
+  "summary": "Moses pitched a tent outside the camp, where the Lord spoke with him as a man speaks to his friend. Moses would not go on without God's presence, and God promised to go with him.",
+  "exercises": [
+    {
+      "id": "pp-7-41-e1",
+      "type": "true_false",
+      "statement": "The Lord spoke to Moses face to face, as a man to his friend.",
+      "answer": true,
+      "explain": "It shows the closeness that God gave him."
+    },
+    {
+      "id": "pp-7-41-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Moses say he would not do without God's presence?",
+      "options": [
+        "Sleep in his tent",
+        "Speak to Aaron",
+        "Go up from that place",
+        "Eat any bread"
+      ],
+      "answer": 2,
+      "explain": "He wanted God more than the promised land itself."
+    },
+    {
+      "id": "pp-7-41-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Tent outside the camp",
+          "right": "Where people sought the Lord"
+        },
+        {
+          "left": "Cloudy pillar",
+          "right": "Stood at the door of the tent"
+        },
+        {
+          "left": "Joshua",
+          "right": "Did not leave the tent"
+        },
+        {
+          "left": "Rest",
+          "right": "God's promise to Moses"
+        }
+      ],
+      "explain": "A friend of God stays near him."
+    },
+    {
+      "id": "pp-7-41-e4",
+      "type": "fill_gap",
+      "text": "My presence shall go with thee, and I will give thee ___.",
+      "options": [
+        "fame",
+        "gold",
+        "rest"
+      ],
+      "answer": 2,
+      "explain": "God's presence brings peace for the journey."
+    },
+    {
+      "id": "pp-7-41-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Moses pitches the tent outside the camp",
+        "The pillar of cloud comes down",
+        "The Lord speaks with Moses",
+        "Moses asks God to go with them"
+      ],
+      "explain": "Moses' prayer was about God's company."
+    }
+  ],
+  "reflection": "When do you most need to know that God goes with you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-68",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 68,
+  "version": 1,
+  "status": "draft",
+  "title": "Law through Moses, grace through Christ",
+  "passageLabel": "The Gospel of John, the first chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 1,
+    "verses": "14-18"
+  },
+  "estMinutes": 4,
+  "summary": "John writes that the Word became flesh and dwelt among us, full of grace and truth. The law was given by Moses, but grace and truth came by Jesus Christ, who has made God known.",
+  "exercises": [
+    {
+      "id": "pp-7-68-e1",
+      "type": "fill_gap",
+      "text": "The Word was made ___, and dwelt among us.",
+      "options": [
+        "shadow",
+        "flesh",
+        "stone"
+      ],
+      "answer": 1,
+      "explain": "God came near in a way Moses only hoped to see."
+    },
+    {
+      "id": "pp-7-68-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The Word comes and dwells among us",
+        "John bears witness to him",
+        "We receive grace upon grace",
+        "The Son makes the Father known"
+      ],
+      "explain": "The glory Moses longed to see shines in Christ."
+    },
+    {
+      "id": "pp-7-68-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Word",
+          "right": "Became flesh"
+        },
+        {
+          "left": "Moses",
+          "right": "Through whom the law came"
+        },
+        {
+          "left": "Jesus Christ",
+          "right": "Through whom grace and truth came"
+        },
+        {
+          "left": "Only begotten Son",
+          "right": "Has declared the Father"
+        }
+      ],
+      "explain": "Moses saw a glimpse, and in Christ we see God's heart."
+    },
+    {
+      "id": "pp-7-68-e4",
+      "type": "multiple_choice",
+      "prompt": "What have we received of Christ's fulness?",
+      "options": [
+        "War for peace",
+        "Grace for grace",
+        "Gold for silver",
+        "Laws for laws"
+      ],
+      "answer": 1,
+      "explain": "His gifts never run out."
+    },
+    {
+      "id": "pp-7-68-e5",
+      "type": "true_false",
+      "statement": "John says that the law was given by Moses.",
+      "answer": true,
+      "explain": "Grace and truth came by Jesus Christ."
+    }
+  ],
+  "reflection": "How does Jesus help you to see what God is like?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

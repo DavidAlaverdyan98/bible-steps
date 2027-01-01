@@ -6,59 +6,59 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "A little boy at the holy place",
-  "passageLabel": "Hannah brings Samuel to Eli in the first book of Samuel",
+  "title": "Prayer with tears",
+  "passageLabel": "The First Book of Samuel, the first chapter",
   "passageRef": {
     "book": "1SA",
     "chapter": 1,
-    "verses": "21-28"
+    "verses": "9-18"
   },
   "estMinutes": 4,
-  "summary": "Hannah keeps Samuel at home until he is weaned. Then she takes him to the house of the Lord, together with gifts, and stands again before Eli. She gives back to God the child she asked him for, and she does it without bitterness.",
+  "summary": "Hannah prayed bitterly and vowed to give a son to the Lord if he gave her one. Eli thought she was drunk, but she said she had poured out her soul, and he blessed her.",
   "exercises": [
     {
       "id": "pp-12-02-e1",
       "type": "true_false",
-      "statement": "Elkanah was against Hannah's plan and would not allow it.",
+      "statement": "Hannah shouted her prayer so loudly that all could hear the words.",
       "answer": false,
-      "explain": "He told her to do what seemed best to her."
+      "explain": "Hannah's lips moved but her voice was not heard. Eli mistook her silent prayer for drunkenness."
     },
     {
       "id": "pp-12-02-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Hannah nurses her son",
-        "She takes him to the house of the Lord",
-        "She speaks to Eli",
-        "They worship the Lord there"
+        "Hannah weeps and prays",
+        "She makes a vow",
+        "Eli accuses her of drinking",
+        "He tells her to go in peace"
       ],
-      "explain": "She had promised in her pain, and she kept the promise in her joy."
+      "explain": "Peace came before the answer."
     },
     {
       "id": "pp-12-02-e3",
       "type": "multiple_choice",
-      "prompt": "How long was Samuel to belong to the Lord?",
+      "prompt": "What did Hannah promise to do if she received a son?",
       "options": [
-        "Until he was twelve",
-        "Until Eli died",
-        "As long as he lived",
-        "For one year"
+        "Make him a merchant",
+        "Send him to Egypt",
+        "Give him to the Lord all his days",
+        "Keep him hidden at home"
       ],
       "answer": 2,
-      "explain": "Hannah gave her son for his whole life."
+      "explain": "Her vow showed that she did not ask for herself alone."
     },
     {
       "id": "pp-12-02-e4",
       "type": "fill_gap",
-      "text": "Eli heard: I am the ___ who stood here beside you praying.",
+      "text": "I have poured out my ___ before the Lord.",
       "options": [
-        "widow",
-        "woman",
-        "servant"
+        "wine",
+        "soul",
+        "silver"
       ],
       "answer": 1,
-      "explain": "Hannah wanted the old priest to know how God had answered."
+      "explain": "She spoke honestly with God."
     },
     {
       "id": "pp-12-02-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The small child",
-          "right": "God's gift to Hannah"
-        },
-        {
-          "left": "The journey",
-          "right": "Hannah keeps her word"
+          "left": "Hannah",
+          "right": "Made a vow"
         },
         {
           "left": "Eli",
-          "right": "Learns that the prayer was heard"
+          "right": "Sat by a post of the temple"
         },
         {
-          "left": "The worship",
-          "right": "Ends the scene"
+          "left": "Razor",
+          "right": "Would not come on the child's head"
+        },
+        {
+          "left": "Countenance",
+          "right": "Was no more sad after praying"
         }
       ],
-      "explain": "Giving the child away did not mean loving him less."
+      "explain": "Prayer changed her face before it changed her life."
     }
   ],
-  "reflection": "What has God given you that you could use for him?",
+  "reflection": "What would it mean to leave your request with God in peace?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

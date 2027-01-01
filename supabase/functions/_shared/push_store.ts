@@ -1,4 +1,5 @@
 import type { TransactionSql } from './deps.ts';
+import { DEFAULT_LANG, isLang, type Lang } from './domain/languages.ts';
 import type { PushMember } from './domain/push.ts';
 
 /* Every SQL query about push tokens and tickets (R40, D79). The direct connection bypasses RLS
@@ -44,7 +45,7 @@ export async function readPushMembers(tx: Tx, challengeId: string): Promise<Push
   return rows.map((r) => ({ userId: r.user_id, status: r.status, muted: r.muted }));
 }
 
-export type PushTarget = { userId: string; token: string; language: 'hy' | 'en' };
+export type PushTarget = { userId: string; token: string; language: Lang };
 
 /** Every token of these users, with the language their notification is written in. */
 export async function readPushTargets(tx: Tx, userIds: readonly string[]): Promise<PushTarget[]> {
@@ -58,8 +59,8 @@ export async function readPushTargets(tx: Tx, userIds: readonly string[]): Promi
   return rows.map((r) => ({
     userId: r.user_id,
     token: r.token,
-    // D79: no saved language yet → the app's own fallback, English.
-    language: r.ui_language === 'hy' ? 'hy' : 'en',
+    // D79, D99: the saved app language; none saved yet → the app's own fallback, English.
+    language: isLang(r.ui_language) ? r.ui_language : DEFAULT_LANG,
   }));
 }
 

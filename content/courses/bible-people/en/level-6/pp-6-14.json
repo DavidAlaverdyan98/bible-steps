@@ -1,0 +1,93 @@
+{
+  "id": "pp-6-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 6,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "The silver cup",
+  "passageLabel": "The Book of Genesis, the forty-fourth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 44,
+    "verses": "1-17"
+  },
+  "estMinutes": 4,
+  "summary": "Joseph had his silver cup placed in Benjamin's sack and sent his steward after the brothers. When the cup was found, they tore their clothes and all returned to the city instead of leaving the boy behind.",
+  "exercises": [
+    {
+      "id": "pp-6-14-e1",
+      "type": "true_false",
+      "statement": "The cup was found in Judah's sack.",
+      "answer": false,
+      "explain": "The cup was found in Benjamin's sack. The search began with the eldest and ended with the youngest."
+    },
+    {
+      "id": "pp-6-14-e2",
+      "type": "fill_gap",
+      "text": "Judah said, God hath found out the ___ of thy servants.",
+      "options": [
+        "journey",
+        "silver",
+        "iniquity"
+      ],
+      "answer": 2,
+      "explain": "He spoke of a guilt far older than the matter of the cup."
+    },
+    {
+      "id": "pp-6-14-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The sacks are filled and the cup is hidden",
+        "The steward pursues the brothers",
+        "The cup is found in Benjamin's sack",
+        "They all return and fall before Joseph"
+      ],
+      "explain": "Would they sacrifice another son of Rachel to save themselves?"
+    },
+    {
+      "id": "pp-6-14-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The steward",
+          "right": "Overtook them on the way"
+        },
+        {
+          "left": "The silver cup",
+          "right": "Put in the youngest's sack"
+        },
+        {
+          "left": "Judah",
+          "right": "Spoke for his brothers"
+        },
+        {
+          "left": "Joseph",
+          "right": "Said the finder would stay as his servant"
+        }
+      ],
+      "explain": "The test gave the brothers a chance to act differently."
+    },
+    {
+      "id": "pp-6-14-e5",
+      "type": "multiple_choice",
+      "prompt": "What did the brothers do when the cup was found?",
+      "options": [
+        "They blamed him and beat him",
+        "They left Benjamin and hurried home",
+        "They hid the cup beside the road",
+        "They tore their clothes and went back"
+      ],
+      "answer": 3,
+      "explain": "They had once abandoned a brother, but this time they stayed together."
+    }
+  ],
+  "reflection": "When you face an old test again, what would you do differently?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

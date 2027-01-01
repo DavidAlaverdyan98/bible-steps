@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-36",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 36,
+  "version": 1,
+  "status": "draft",
+  "title": "Dancing before the Lord",
+  "passageLabel": "The Second Book of Samuel, the sixth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 6,
+    "verses": "12-23"
+  },
+  "estMinutes": 4,
+  "summary": "David brought the ark to Jerusalem with gladness, offering sacrifices and dancing with all his might. Michal despised him, but David said it was before the Lord.",
+  "exercises": [
+    {
+      "id": "pp-15-36-e1",
+      "type": "true_false",
+      "statement": "David sat still and silent while the ark was brought up.",
+      "answer": false,
+      "explain": "David danced before the Lord with all his might. His worship was whole-hearted and unashamed."
+    },
+    {
+      "id": "pp-15-36-e2",
+      "type": "fill_gap",
+      "text": "David and all the house of Israel brought up the ark of the Lord with shouting, and with the sound of the ___.",
+      "options": [
+        "harp",
+        "drum",
+        "trumpet"
+      ],
+      "answer": 2,
+      "explain": "The whole people shared the joy."
+    },
+    {
+      "id": "pp-15-36-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Michal",
+          "right": "Looked through a window and despised him"
+        },
+        {
+          "left": "David",
+          "right": "Blessed the people in the Lord's name"
+        },
+        {
+          "left": "Bread and cakes",
+          "right": "Given to every one of the people"
+        },
+        {
+          "left": "Tent",
+          "right": "Where the ark was set"
+        }
+      ],
+      "explain": "Joy in God should not depend on others' approval."
+    },
+    {
+      "id": "pp-15-36-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David brings up the ark with joy",
+        "Michal sees him from a window",
+        "He offers sacrifices and blesses the people",
+        "Michal mocks him and he answers"
+      ],
+      "explain": "True worship is for God's eyes first."
+    },
+    {
+      "id": "pp-15-36-e5",
+      "type": "multiple_choice",
+      "prompt": "What did David wear while he danced?",
+      "options": [
+        "Sackcloth",
+        "A linen ephod",
+        "A golden robe",
+        "Armour"
+      ],
+      "answer": 1,
+      "explain": "He served as a worshipper, not a proud king."
+    }
+  ],
+  "reflection": "Does fear of what others think hold back your worship?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

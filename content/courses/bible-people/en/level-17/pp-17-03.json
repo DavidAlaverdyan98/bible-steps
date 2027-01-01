@@ -6,59 +6,59 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "The man who hid a hundred",
-  "passageLabel": "Elijah meets Obadiah in the first book of Kings",
+  "title": "The widow's son lives",
+  "passageLabel": "The First Book of the Kings, the seventeenth chapter",
   "passageRef": {
     "book": "1KI",
-    "chapter": 18,
-    "verses": "1-19"
+    "chapter": 17,
+    "verses": "17-24"
   },
   "estMinutes": 4,
-  "summary": "After three years God sends Elijah back to Ahab. On the way he meets Obadiah, who works in the palace but honours God, and who has hidden a hundred prophets from Queen Jezebel. Obadiah is afraid to announce Elijah, but in the end he goes.",
+  "summary": "The widow's son fell sick and stopped breathing, and she grieved bitterly. Elijah carried him upstairs, cried to the Lord, and the child's life returned.",
   "exercises": [
     {
       "id": "pp-17-03-e1",
       "type": "fill_gap",
-      "text": "Is it you, the ___ of Israel? asked Ahab when he saw Elijah.",
+      "text": "Elijah stretched himself upon the child ___ times and cried unto the Lord.",
       "options": [
-        "singer",
-        "troubler",
-        "father"
+        "twelve",
+        "three",
+        "seven"
       ],
       "answer": 1,
-      "explain": "Elijah answered that the trouble came from the king himself, who had left God."
+      "explain": "His prayer was earnest."
     },
     {
       "id": "pp-17-03-e2",
       "type": "true_false",
-      "statement": "Obadiah was brave because he did not know the danger.",
-      "answer": false,
-      "explain": "He knew it well and feared for his life."
+      "statement": "The widow thought her sin had brought this on her son.",
+      "answer": true,
+      "explain": "Grief often looks for someone to blame."
     },
     {
       "id": "pp-17-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God tells Elijah to go to Ahab",
-        "Elijah meets Obadiah on the road",
-        "Obadiah brings the news to the king",
-        "Ahab and Elijah stand face to face"
+        "The boy falls sick",
+        "Elijah carries him upstairs",
+        "Elijah prays to the Lord",
+        "The child revives and is given back"
       ],
-      "explain": "Elijah felt alone, but God had more faithful people than he could see."
+      "explain": "Prayer answered a desperate need."
     },
     {
       "id": "pp-17-03-e4",
       "type": "multiple_choice",
-      "prompt": "Why were the king and Obadiah travelling through the land?",
+      "prompt": "Where did Elijah take the boy?",
       "options": [
-        "To hunt lions",
-        "To find grass for the horses and mules",
-        "To collect taxes",
-        "To look for a new palace"
+        "To the city gate",
+        "Up to the loft where he stayed",
+        "To the brook",
+        "To the king"
       ],
       "answer": 1,
-      "explain": "The drought had become very hard in Samaria."
+      "explain": "He prayed in private."
     },
     {
       "id": "pp-17-03-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Jezebel",
-          "right": "Persecutes the prophets"
+          "left": "Widow",
+          "right": "Mother of the boy"
         },
         {
-          "left": "Obadiah",
-          "right": "Serves God in the palace"
+          "left": "Loft",
+          "right": "Where Elijah stayed"
         },
         {
-          "left": "The caves",
-          "right": "Hide a hundred men"
+          "left": "Lord",
+          "right": "Heard the voice of Elijah"
         },
         {
-          "left": "Bread and water",
-          "right": "What he brought them"
+          "left": "Truth",
+          "right": "The widow saw it in Elijah's mouth"
         }
       ],
-      "explain": "Some serve God in public like Elijah, and some in secret like Obadiah."
+      "explain": "The sign deepened her faith."
     }
   ],
-  "reflection": "Where can you quietly protect someone or do good, even if nobody notices?",
+  "reflection": "Whom could you bring to God in earnest prayer?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

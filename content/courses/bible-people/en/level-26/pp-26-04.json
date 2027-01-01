@@ -6,40 +6,40 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Give it back today",
-  "passageLabel": "Nehemiah and the poor in the book of Nehemiah",
+  "title": "Side by side",
+  "passageLabel": "The Book of Nehemiah, the third chapter",
   "passageRef": {
     "book": "NEH",
-    "chapter": 5,
-    "verses": "1-13"
+    "chapter": 3,
+    "verses": "1-12"
   },
   "estMinutes": 4,
-  "summary": "The wall is growing, but inside the city families are hungry. They have pledged their fields and houses to buy grain, and some have even had to give away their children as servants. The lenders are their own rich neighbours, and Nehemiah becomes very angry.",
+  "summary": "The high priest and his brethren began to build the sheep gate, and others repaired next to them, family by family. Some nobles would not put their necks to the work.",
   "exercises": [
     {
       "id": "pp-26-04-e1",
       "type": "multiple_choice",
-      "prompt": "How did the rich answer Nehemiah?",
+      "prompt": "Who began building the sheep gate?",
       "options": [
-        "We must ask the king",
-        "We will give it back and ask for nothing",
-        "The poor are to blame",
-        "Leave our city"
+        "Foreign soldiers",
+        "Eliashib the high priest and the priests",
+        "The king of Persia",
+        "Nehemiah alone"
       ],
       "answer": 1,
-      "explain": "First they had been silent, because they found no answer."
+      "explain": "Leaders set an example."
     },
     {
       "id": "pp-26-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The poor complain",
-        "Nehemiah calls the people together",
-        "The rich promise to return everything",
-        "The whole assembly says amen"
+        "The priests build the sheep gate",
+        "Others build next to them",
+        "Each family takes a section",
+        "The wall grows around the city"
       ],
-      "explain": "Nehemiah repaired not only stones but also relationships."
+      "explain": "Many hands make a wall."
     },
     {
       "id": "pp-26-04-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The hungry families",
-          "right": "Cry for help"
+          "left": "Sheep gate",
+          "right": "Built by the priests"
         },
         {
-          "left": "The nobles",
-          "right": "Take interest from their brothers"
+          "left": "Fish gate",
+          "right": "Built by the sons of Hassenaah"
         },
         {
-          "left": "Nehemiah",
-          "right": "Calls a great assembly"
+          "left": "Next to him",
+          "right": "Others repaired in turn"
         },
         {
-          "left": "The shaken robe",
-          "right": "A warning to those who break their word"
+          "left": "Nobles",
+          "right": "Some would not work"
         }
       ],
-      "explain": "A strong wall is worth little if there is injustice behind it."
+      "explain": "Shared work is greater than solo effort."
     },
     {
       "id": "pp-26-04-e4",
       "type": "fill_gap",
-      "text": "Should you not walk in the ___ of our God? asked Nehemiah.",
+      "text": "The Tekoites repaired; but their nobles put not their ___ to the work of their Lord.",
       "options": [
-        "garden",
-        "house",
-        "fear"
+        "eyes",
+        "hands",
+        "necks"
       ],
       "answer": 2,
-      "explain": "Respect for God shows in the way we treat the poor."
+      "explain": "Not everyone helped equally."
     },
     {
       "id": "pp-26-04-e5",
       "type": "true_false",
-      "statement": "Nehemiah thought it over before he accused the nobles.",
-      "answer": true,
-      "explain": "He was angry, but he did not speak without thinking."
+      "statement": "One family alone repaired the whole wall.",
+      "answer": false,
+      "explain": "Different families repaired the wall side by side. Each had a part."
     }
   ],
-  "reflection": "Is there something you should give back or forgive someone?",
+  "reflection": "What part of the work around you belongs to you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

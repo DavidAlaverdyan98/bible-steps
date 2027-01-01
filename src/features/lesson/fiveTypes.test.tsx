@@ -102,6 +102,12 @@ describe('a lesson with all five exercise types (R15)', () => {
       await check();
       expect(screen.getByText('Not quite')).toBeOnTheScreen();
       expect(screen.getByText(/Ant: Small; Elephant: Big; Owl: Night/)).toBeOnTheScreen();
+      // S08: the exercise shows which pair went wrong, and stays locked under the sheet.
+      expect(
+        screen.getByRole('button', { name: 'Ant, matched with Small, first try was wrong' }),
+      ).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Owl, matched with Night' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Close the lesson' })).toBeDisabled();
       await tap(i18n.t('lesson.gotIt'));
 
       // Put in order: tap a placed item to take it back; a wrong order is wrong.
@@ -125,6 +131,9 @@ describe('a lesson with all five exercise types (R15)', () => {
       expect(screen.getByLabelText('Sentence: Grass is red in spring.')).toBeOnTheScreen();
       await check();
       expect(screen.getByText(/Grass is green in spring\./)).toBeOnTheScreen();
+      // S08: the word chosen is marked wrong and the right one right, in words as well as colour.
+      expect(screen.getByRole('radio', { name: /^red, .*, your answer, not right$/ })).toBeDisabled();
+      expect(screen.getByRole('radio', { name: /^green, .*, the right answer$/ })).toBeDisabled();
       await tap(i18n.t('lesson.gotIt'));
 
       // The three wrong ones come back at the end.

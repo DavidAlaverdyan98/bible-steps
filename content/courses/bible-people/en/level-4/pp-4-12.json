@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-12",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 12,
+  "version": 1,
+  "status": "draft",
+  "title": "The blessing given",
+  "passageLabel": "The Book of Genesis, the twenty-seventh chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 27,
+    "verses": "18-29"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob went to his father saying that he was Esau, and Isaac wondered at the voice but felt the hairy hands. He gave him the blessing of heaven's dew, rich fields and lordship over his brothers.",
+  "exercises": [
+    {
+      "id": "pp-4-12-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Isaac say about the one who came to him?",
+      "options": [
+        "The voice is Jacob's, but the hands are Esau's",
+        "The voice is Esau's, but the hands are Jacob's",
+        "The face is Esau's, but the voice is Laban's",
+        "The steps are Esau's, but the words are mine"
+      ],
+      "answer": 0,
+      "explain": "His doubt was real, yet he went on to give the blessing."
+    },
+    {
+      "id": "pp-4-12-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Jacob says that he is Esau",
+        "Isaac asks how he found game so quickly",
+        "Isaac feels his hands",
+        "Isaac blesses him"
+      ],
+      "explain": "At every step Jacob had to add another false word."
+    },
+    {
+      "id": "pp-4-12-e3",
+      "type": "fill_gap",
+      "text": "God give thee of the ___ of heaven, and the fatness of the earth.",
+      "options": [
+        "dew",
+        "stars",
+        "snow"
+      ],
+      "answer": 0,
+      "explain": "The blessing asks for all that makes the land fruitful."
+    },
+    {
+      "id": "pp-4-12-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "The voice",
+          "right": "Sounded like Jacob"
+        },
+        {
+          "left": "The hands",
+          "right": "Felt like Esau"
+        },
+        {
+          "left": "The garments",
+          "right": "Smelled of the field"
+        },
+        {
+          "left": "The blessing",
+          "right": "Given to the younger son"
+        }
+      ],
+      "explain": "Deception won the words, yet God's purpose was not overthrown."
+    },
+    {
+      "id": "pp-4-12-e5",
+      "type": "true_false",
+      "statement": "Isaac recognised Jacob at once and sent him away.",
+      "answer": false,
+      "explain": "He was puzzled by the voice, but the hands and the smell persuaded him."
+    }
+  ],
+  "reflection": "Why does one lie so often need another to support it?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

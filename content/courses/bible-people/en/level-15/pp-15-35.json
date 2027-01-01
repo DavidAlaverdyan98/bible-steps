@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-35",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 35,
+  "version": 1,
+  "status": "draft",
+  "title": "Fear before the ark",
+  "passageLabel": "The Second Book of Samuel, the sixth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 6,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "David brought the ark on a new cart, and Uzzah reached out to hold it and died. David was afraid, and he left the ark three months at the house of Obed-edom, which was blessed.",
+  "exercises": [
+    {
+      "id": "pp-15-35-e1",
+      "type": "true_false",
+      "statement": "David felt no fear at all on the day that Uzzah died.",
+      "answer": false,
+      "explain": "David was afraid of the Lord that day. Joy turned to fear when holiness was treated carelessly."
+    },
+    {
+      "id": "pp-15-35-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Uzzah",
+          "right": "Put forth his hand to the ark"
+        },
+        {
+          "left": "Cart",
+          "right": "A new one carried the ark"
+        },
+        {
+          "left": "Obed-edom",
+          "right": "His house was blessed"
+        },
+        {
+          "left": "David",
+          "right": "Was displeased and afraid"
+        }
+      ],
+      "explain": "Good intentions are not a substitute for reverence."
+    },
+    {
+      "id": "pp-15-35-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David gathers men to fetch the ark",
+        "The oxen stumble and Uzzah touches it",
+        "David is afraid and stops",
+        "The ark stays at Obed-edom's house"
+      ],
+      "explain": "David later learned to carry it as God had said."
+    },
+    {
+      "id": "pp-15-35-e4",
+      "type": "multiple_choice",
+      "prompt": "Where did David leave the ark for three months?",
+      "options": [
+        "On a hill near Gath",
+        "In Saul's palace",
+        "At the temple in Shiloh",
+        "At the house of Obed-edom"
+      ],
+      "answer": 3,
+      "explain": "God blessed that home while it stayed."
+    },
+    {
+      "id": "pp-15-35-e5",
+      "type": "fill_gap",
+      "text": "How shall the ark of the ___ come to me?",
+      "options": [
+        "Lord",
+        "king",
+        "people"
+      ],
+      "answer": 0,
+      "explain": "David did not yet know how to bring it rightly."
+    }
+  ],
+  "reflection": "How do you approach holy things, with care or with habit?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

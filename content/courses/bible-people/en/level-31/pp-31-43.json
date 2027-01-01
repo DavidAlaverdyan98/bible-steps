@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-43",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 43,
+  "version": 1,
+  "status": "draft",
+  "title": "Shepherd the flock",
+  "passageLabel": "The First Letter of Peter, the fifth chapter",
+  "passageRef": {
+    "book": "1PE",
+    "chapter": 5,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "Peter asked the elders to feed God's flock willingly, as examples and not as lords. He urged all to be clothed with humility, and to cast their care on God, for he cares for them.",
+  "exercises": [
+    {
+      "id": "pp-31-43-e1",
+      "type": "true_false",
+      "statement": "Peter, once told to feed the sheep, now urged others to do so.",
+      "answer": true,
+      "explain": "He passed on what Jesus gave him."
+    },
+    {
+      "id": "pp-31-43-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Feed the flock willingly",
+        "Be clothed with humility",
+        "Cast your care on God",
+        "Resist the adversary stedfast"
+      ],
+      "explain": "Peter learned humility through his own fall."
+    },
+    {
+      "id": "pp-31-43-e3",
+      "type": "multiple_choice",
+      "prompt": "How should the elders serve?",
+      "options": [
+        "By force",
+        "Willingly and as examples",
+        "As lords over God's people",
+        "For money"
+      ],
+      "answer": 1,
+      "explain": "Humility was the mark."
+    },
+    {
+      "id": "pp-31-43-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Elder",
+          "right": "Peter's title for himself"
+        },
+        {
+          "left": "Chief Shepherd",
+          "right": "Christ, who will appear"
+        },
+        {
+          "left": "Crown",
+          "right": "Of glory that fades not"
+        },
+        {
+          "left": "Lion",
+          "right": "Picture of the adversary"
+        }
+      ],
+      "explain": "Vigilance and trust go together."
+    },
+    {
+      "id": "pp-31-43-e5",
+      "type": "fill_gap",
+      "text": "Casting all your care upon him; for he ___ for you.",
+      "options": [
+        "waiteth",
+        "looks away",
+        "careth"
+      ],
+      "answer": 2,
+      "explain": "This is a word for every anxious heart."
+    }
+  ],
+  "reflection": "What care do you need to cast on God today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

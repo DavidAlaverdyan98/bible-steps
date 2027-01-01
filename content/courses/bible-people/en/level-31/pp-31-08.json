@@ -6,22 +6,22 @@
   "position": 8,
   "version": 1,
   "status": "draft",
-  "title": "The folded cloth",
-  "passageLabel": "Peter runs to the tomb in the Gospel of John",
+  "title": "Get behind me",
+  "passageLabel": "The Gospel of Matthew, the sixteenth chapter",
   "passageRef": {
-    "book": "JHN",
-    "chapter": 20,
-    "verses": "1-10"
+    "book": "MAT",
+    "chapter": 16,
+    "verses": "21-23"
   },
   "estMinutes": 4,
-  "summary": "Early on the first day of the week Mary Magdalene comes with bad news: the tomb is open. Peter and the other disciple run as fast as they can. Peter goes straight in and sees the linen cloths, but no body.",
+  "summary": "Jesus told the disciples he must suffer, be killed and rise on the third day. Peter rebuked him, and Jesus told him that he was thinking the things of men, not of God.",
   "exercises": [
     {
       "id": "pp-31-08-e1",
       "type": "true_false",
-      "statement": "The cloth for the head lay by itself, apart from the linen.",
+      "statement": "Peter opposed Jesus' path to the cross.",
       "answer": true,
-      "explain": "No thief would have taken the time to do this."
+      "explain": "His love did not yet understand God's plan."
     },
     {
       "id": "pp-31-08-e2",
@@ -29,63 +29,63 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Mary Magdalene",
-          "right": "Brings the news"
+          "left": "Jerusalem",
+          "right": "Where Jesus must go"
         },
         {
-          "left": "The other disciple",
-          "right": "Runs faster"
+          "left": "Elders and priests",
+          "right": "Would make him suffer"
         },
         {
-          "left": "Peter",
-          "right": "Enters first"
+          "left": "Third day",
+          "right": "He would be raised"
         },
         {
-          "left": "The linen cloths",
-          "right": "Lie there empty"
+          "left": "Rebuke",
+          "right": "Peter's mistake"
         }
       ],
-      "explain": "After his failure Peter could have hidden, but he ran towards Jesus."
+      "explain": "The way of Christ passed through suffering."
     },
     {
       "id": "pp-31-08-e3",
       "type": "fill_gap",
-      "text": "They did not yet understand the ___, that he must rise from the dead.",
+      "text": "Get thee behind me, Satan: thou art an ___ unto me.",
       "options": [
-        "weather",
-        "Scripture",
-        "soldiers"
+        "helper",
+        "offence",
+        "honour"
       ],
       "answer": 1,
-      "explain": "Faith began before full understanding."
+      "explain": "It was a serious warning."
     },
     {
       "id": "pp-31-08-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Peter hears the news",
-        "The two men run",
-        "Peter looks at the cloths",
-        "The disciples go home"
+        "Jesus speaks of his death",
+        "Peter takes him aside",
+        "He rebukes Jesus",
+        "Jesus rebukes him"
       ],
-      "explain": "Peter went home with questions, and his answer would soon come to him alive."
+      "explain": "The same man who confessed him now stumbled."
     },
     {
       "id": "pp-31-08-e5",
       "type": "multiple_choice",
-      "prompt": "What did Peter do when he came to the tomb?",
+      "prompt": "Why did Jesus rebuke Peter?",
       "options": [
-        "He called the soldiers",
-        "He waited at the garden gate",
-        "He went inside at once",
-        "He closed it again"
+        "Peter had left the group",
+        "Peter was too quiet",
+        "Peter thought of men's ways, not God's",
+        "Peter asked for money"
       ],
       "answer": 2,
-      "explain": "Peter wanted to see everything with his own eyes."
+      "explain": "Even a close friend can speak wrongly."
     }
   ],
-  "reflection": "What makes you run towards Jesus, even with a heavy heart?",
+  "reflection": "When have you wanted God to take an easier road?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

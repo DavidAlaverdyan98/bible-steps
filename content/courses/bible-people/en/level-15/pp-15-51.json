@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-51",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 51,
+  "version": 1,
+  "status": "draft",
+  "title": "A friend at court",
+  "passageLabel": "The Second Book of Samuel, the seventeenth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 17,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "Hushai pretended to serve Absalom and gave counsel that delayed the attack. Absalom preferred it to the advice of Ahithophel, because the Lord meant to defeat him.",
+  "exercises": [
+    {
+      "id": "pp-15-51-e1",
+      "type": "true_false",
+      "statement": "Hushai's advice gave David time to escape across Jordan.",
+      "answer": true,
+      "explain": "A faithful friend worked quietly in the enemy's court."
+    },
+    {
+      "id": "pp-15-51-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Ahithophel advises a swift attack",
+        "Hushai is also asked",
+        "Absalom chooses Hushai's plan",
+        "David gains time to escape"
+      ],
+      "explain": "God had answered David's prayer."
+    },
+    {
+      "id": "pp-15-51-e3",
+      "type": "multiple_choice",
+      "prompt": "Whose counsel did Absalom reject?",
+      "options": [
+        "Joab's",
+        "Ahithophel's",
+        "Nathan's",
+        "Hushai's"
+      ],
+      "answer": 1,
+      "explain": "The wiser plan was set aside."
+    },
+    {
+      "id": "pp-15-51-e4",
+      "type": "fill_gap",
+      "text": "For the Lord had appointed to ___ the good counsel of Ahithophel.",
+      "options": [
+        "reward",
+        "praise",
+        "defeat"
+      ],
+      "answer": 2,
+      "explain": "God's purpose worked behind human choices."
+    },
+    {
+      "id": "pp-15-51-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ahithophel",
+          "right": "Wanted to strike at once"
+        },
+        {
+          "left": "Hushai",
+          "right": "Advised to gather all Israel first"
+        },
+        {
+          "left": "Absalom",
+          "right": "Preferred the second counsel"
+        },
+        {
+          "left": "Bear",
+          "right": "David's men likened to one robbed of her whelps"
+        }
+      ],
+      "explain": "God can answer prayer through a friend."
+    }
+  ],
+  "reflection": "How have others been God's answer to your prayer?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

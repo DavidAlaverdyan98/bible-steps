@@ -6,59 +6,59 @@
   "position": 10,
   "version": 1,
   "status": "draft",
-  "title": "The burned city",
-  "passageLabel": "David at Ziklag in the first book of Samuel",
+  "title": "Out of the window",
+  "passageLabel": "The First Book of Samuel, the nineteenth chapter",
   "passageRef": {
     "book": "1SA",
-    "chapter": 30,
-    "verses": "1-25"
+    "chapter": 19,
+    "verses": "8-17"
   },
   "estMinutes": 4,
-  "summary": "David and his men come home and find their city burned and their families taken away. The people are so bitter that they speak of stoning David, but he finds strength in the Lord. He asks God, follows the raiders and brings everyone back.",
+  "summary": "Saul tried to pin David to the wall and sent messengers to watch his house. Michal let him down through a window, and he fled and escaped.",
   "exercises": [
     {
       "id": "pp-15-10-e1",
       "type": "fill_gap",
-      "text": "In his great distress David found ___ in the Lord his God.",
+      "text": "And David ___, and escaped that night.",
       "options": [
-        "silence",
-        "strength",
-        "silver"
+        "slept",
+        "fled",
+        "sang"
       ],
       "answer": 1,
-      "explain": "Everyone was against him, and still he was not alone."
+      "explain": "Flight can be a wise choice."
     },
     {
       "id": "pp-15-10-e2",
       "type": "true_false",
-      "statement": "David gave the tired men who stayed behind the same share as the fighters.",
+      "statement": "David escaped from Saul's javelin and fled that night.",
       "answer": true,
-      "explain": "He said that what they had was God's gift, so all would share it alike."
+      "explain": "He did not stay to fight the king."
     },
     {
       "id": "pp-15-10-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "They find the city burned",
-        "David asks God what to do",
-        "They help the Egyptian",
-        "The families are brought back"
+        "Saul tries to kill David with a javelin",
+        "Messengers watch the house",
+        "Michal lets him down",
+        "The messengers find an image in the bed"
       ],
-      "explain": "Before David acted, he wept, and he prayed."
+      "explain": "David left home with nothing but his life."
     },
     {
       "id": "pp-15-10-e4",
       "type": "multiple_choice",
-      "prompt": "Who showed David the way to the raiders?",
+      "prompt": "Who lowered David through the window?",
       "options": [
-        "An old shepherd",
-        "A brother of Saul",
-        "A priest from Jerusalem",
-        "A sick Egyptian left behind in the field"
+        "Abigail",
+        "Samuel",
+        "Jonathan",
+        "Michal his wife"
       ],
       "answer": 3,
-      "explain": "David's men first gave the starving man bread, figs and water."
+      "explain": "Her quick thinking saved his life."
     },
     {
       "id": "pp-15-10-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The ruined city",
-          "right": "David's loss"
+          "left": "Javelin",
+          "right": "Smote the wall"
         },
         {
-          "left": "The bitter men",
-          "right": "Speak of stoning him"
+          "left": "Morning",
+          "right": "When Saul meant to kill him"
         },
         {
-          "left": "The brook",
-          "right": "Where the tired men stay"
+          "left": "Window",
+          "right": "David's way of escape"
         },
         {
-          "left": "The equal shares",
-          "right": "David's fairness"
+          "left": "Image",
+          "right": "Laid in the bed with goat's hair"
         }
       ],
-      "explain": "His hardest day showed what kind of king he would be."
+      "explain": "Love and quick wit served God's protection."
     }
   ],
-  "reflection": "Where do you look for strength when even friends turn against you?",
+  "reflection": "When is it right to step away rather than stay and argue?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

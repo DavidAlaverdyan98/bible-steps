@@ -1,0 +1,93 @@
+{
+  "id": "pp-23-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 23,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Those who sleep will wake",
+  "passageLabel": "The Book of Daniel, the twelfth chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 12,
+    "verses": "1-4"
+  },
+  "estMinutes": 4,
+  "summary": "Daniel was told of a time of trouble and that his people would be delivered. Many who sleep in the dust would awake, and the wise would shine like the brightness of the sky.",
+  "exercises": [
+    {
+      "id": "pp-23-19-e1",
+      "type": "fill_gap",
+      "text": "And they that turn many to righteousness as the ___ for ever and ever.",
+      "options": [
+        "waves",
+        "trees",
+        "stars"
+      ],
+      "answer": 2,
+      "explain": "Leading others to God is precious."
+    },
+    {
+      "id": "pp-23-19-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A time of trouble comes",
+        "God's people are delivered",
+        "Many sleepers awake",
+        "The wise shine like stars"
+      ],
+      "explain": "Hope reaches past the grave."
+    },
+    {
+      "id": "pp-23-19-e3",
+      "type": "true_false",
+      "statement": "Daniel was told that many who sleep in the dust will awake.",
+      "answer": true,
+      "explain": "The book looks beyond death."
+    },
+    {
+      "id": "pp-23-19-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Michael",
+          "right": "The great prince"
+        },
+        {
+          "left": "Book",
+          "right": "Those written are delivered"
+        },
+        {
+          "left": "Dust",
+          "right": "Sleepers awake"
+        },
+        {
+          "left": "Seal",
+          "right": "Shut up the words"
+        }
+      ],
+      "explain": "God holds the names of his people."
+    },
+    {
+      "id": "pp-23-19-e5",
+      "type": "multiple_choice",
+      "prompt": "How would the wise shine?",
+      "options": [
+        "As a small lamp",
+        "As the sea",
+        "As the brightness of the firmament",
+        "As burning coals"
+      ],
+      "answer": 2,
+      "explain": "Their light is lasting."
+    }
+  ],
+  "reflection": "How could you help someone turn toward what is right?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

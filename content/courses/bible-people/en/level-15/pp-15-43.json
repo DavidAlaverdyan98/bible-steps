@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-43",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 43,
+  "version": 1,
+  "status": "draft",
+  "title": "Grief and a new son",
+  "passageLabel": "The Second Book of Samuel, the twelfth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 12,
+    "verses": "16-25"
+  },
+  "estMinutes": 4,
+  "summary": "The child became sick, and David fasted and prayed, but the child died. David then worshipped, comforted Bathsheba, and they had a son, Solomon, whom the Lord loved.",
+  "exercises": [
+    {
+      "id": "pp-15-43-e1",
+      "type": "multiple_choice",
+      "prompt": "What did David say about the child after he died?",
+      "options": [
+        "He was never mine",
+        "God has forgotten me",
+        "I shall go to him, but he shall not return to me",
+        "I will bring him back"
+      ],
+      "answer": 2,
+      "explain": "He held a hope of meeting again."
+    },
+    {
+      "id": "pp-15-43-e2",
+      "type": "true_false",
+      "statement": "After the child died, David refused ever to rise or eat again.",
+      "answer": false,
+      "explain": "David arose, washed and worshipped after the child died. He accepted God's answer and turned back to him."
+    },
+    {
+      "id": "pp-15-43-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Fasting",
+          "right": "While the child was still alive"
+        },
+        {
+          "left": "Solomon",
+          "right": "The son born afterwards"
+        },
+        {
+          "left": "Jedidiah",
+          "right": "Name given through Nathan"
+        },
+        {
+          "left": "Comfort",
+          "right": "David comforted Bathsheba"
+        }
+      ],
+      "explain": "Grace followed even after great sorrow."
+    },
+    {
+      "id": "pp-15-43-e4",
+      "type": "fill_gap",
+      "text": "Wherefore should I fast? can I bring him back again? I shall go to him, but he shall not ___ to me.",
+      "options": [
+        "return",
+        "speak",
+        "listen"
+      ],
+      "answer": 0,
+      "explain": "Honest words of grief and faith."
+    },
+    {
+      "id": "pp-15-43-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David fasts and lies on the earth",
+        "The child dies",
+        "David washes and worships",
+        "Solomon is born and loved by the Lord"
+      ],
+      "explain": "Mercy brings new life where there was grief."
+    }
+  ],
+  "reflection": "How do you worship God when he does not answer as you hoped?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

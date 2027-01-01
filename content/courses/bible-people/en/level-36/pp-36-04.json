@@ -6,59 +6,59 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Down the wall in a basket",
-  "passageLabel": "Saul's first months as a believer in the Acts of the Apostles",
+  "title": "Brother Saul",
+  "passageLabel": "The Acts of the Apostles, the ninth chapter",
   "passageRef": {
     "book": "ACT",
     "chapter": 9,
-    "verses": "23-31"
+    "verses": "10-19"
   },
   "estMinutes": 4,
-  "summary": "Saul begins to preach in Damascus that Jesus is the Son of God, and soon people plan to kill him. His friends help him to escape in an unusual way. In Jerusalem the disciples are afraid of him, until one man takes his side.",
+  "summary": "The Lord sent Ananias to Saul in the street called Straight, though Ananias feared him. He laid hands on him and said, Brother Saul, and Saul received his sight and was baptized.",
   "exercises": [
     {
       "id": "pp-36-04-e1",
       "type": "fill_gap",
-      "text": "Saul's friends let him down through the wall in a ___ at night.",
+      "text": "Then Ananias answered, Lord, I have heard by many of this man, how much ___ he hath done to thy saints.",
       "options": [
-        "boat",
-        "basket",
-        "barrel"
+        "good",
+        "evil",
+        "work"
       ],
       "answer": 1,
-      "explain": "The proud young man left Damascus in a very humble way."
+      "explain": "His fear was honest and real."
     },
     {
       "id": "pp-36-04-e2",
       "type": "multiple_choice",
-      "prompt": "Who brought Saul to the apostles and spoke for him?",
+      "prompt": "What did the Lord say Saul was?",
       "options": [
-        "Pilate",
-        "Nicodemus",
-        "Barnabas",
-        "Thomas"
+        "A lost cause",
+        "A false witness",
+        "A chosen vessel unto me",
+        "A spy among us"
       ],
       "answer": 2,
-      "explain": "His name means son of encouragement, and he lived up to it."
+      "explain": "He would bear Christ's name to many."
     },
     {
       "id": "pp-36-04-e3",
       "type": "true_false",
-      "statement": "The disciples in Jerusalem welcomed Saul with open arms at once.",
-      "answer": false,
-      "explain": "They did not believe that he was really a disciple."
+      "statement": "Ananias called the former persecutor brother.",
+      "answer": true,
+      "explain": "Grace welcomed him."
     },
     {
       "id": "pp-36-04-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Saul preaches in Damascus",
-        "He escapes at night",
-        "Barnabas speaks for him",
-        "The believers send him home to Tarsus"
+        "The Lord speaks to Ananias",
+        "Ananias raises his fear",
+        "He lays hands on Saul",
+        "Saul sees again and is baptized"
       ],
-      "explain": "Then the churches had peace and grew."
+      "explain": "One obedient disciple opened the way."
     },
     {
       "id": "pp-36-04-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The guarded gates",
-          "right": "Where his enemies wait"
+          "left": "Straight",
+          "right": "The street's name"
         },
         {
-          "left": "The basket",
-          "right": "The way to freedom"
+          "left": "Judas",
+          "right": "Owner of the house"
         },
         {
-          "left": "Barnabas",
-          "right": "Trusts him first"
+          "left": "Scales",
+          "right": "Fell from Saul's eyes"
         },
         {
-          "left": "Tarsus",
-          "right": "Where he is sent for safety"
+          "left": "Baptized",
+          "right": "After he saw again"
         }
       ],
-      "explain": "Everyone who begins again needs a Barnabas."
+      "explain": "Courage to welcome came from obedience."
     }
   ],
-  "reflection": "For whom could you be a Barnabas and say: give this person a chance?",
+  "reflection": "Who needs you to welcome them though you are wary?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

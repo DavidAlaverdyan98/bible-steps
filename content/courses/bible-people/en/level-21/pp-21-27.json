@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-27",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 27,
+  "version": 1,
+  "status": "draft",
+  "title": "A scroll is written",
+  "passageLabel": "The Book of Jeremiah, the thirty-sixth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 36,
+    "verses": "1-19"
+  },
+  "estMinutes": 4,
+  "summary": "God told Jeremiah to write all his words on a roll. Baruch wrote them from his mouth and read them in the Lord's house, hoping the people would turn from evil.",
+  "exercises": [
+    {
+      "id": "pp-21-27-e1",
+      "type": "true_false",
+      "statement": "Baruch made up the words of the scroll himself.",
+      "answer": false,
+      "explain": "Baruch wrote the words from the mouth of Jeremiah. The scribe served the prophet faithfully."
+    },
+    {
+      "id": "pp-21-27-e2",
+      "type": "fill_gap",
+      "text": "Take thee a ___ of a book, and write therein all the words that I have spoken.",
+      "options": [
+        "roll",
+        "tablet only",
+        "stone"
+      ],
+      "answer": 0,
+      "explain": "The words were preserved in writing."
+    },
+    {
+      "id": "pp-21-27-e3",
+      "type": "multiple_choice",
+      "prompt": "Why did Jeremiah send Baruch to read?",
+      "options": [
+        "Because he did not know how to read",
+        "Because the king asked him to",
+        "Because he himself was shut up",
+        "Because Baruch was a priest"
+      ],
+      "answer": 2,
+      "explain": "He could not go to the Lord's house."
+    },
+    {
+      "id": "pp-21-27-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God tells Jeremiah to write a roll",
+        "Baruch writes what Jeremiah says",
+        "Baruch reads in the Lord's house",
+        "Officials hear and are told"
+      ],
+      "explain": "The written word reached the leaders."
+    },
+    {
+      "id": "pp-21-27-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jeremiah",
+          "right": "Spoke the words"
+        },
+        {
+          "left": "Baruch",
+          "right": "Wrote and read them"
+        },
+        {
+          "left": "Fasting day",
+          "right": "When the words were to be read"
+        },
+        {
+          "left": "Purpose",
+          "right": "That each might turn from evil"
+        }
+      ],
+      "explain": "God wants to forgive."
+    }
+  ],
+  "reflection": "How can you help God's word reach others?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

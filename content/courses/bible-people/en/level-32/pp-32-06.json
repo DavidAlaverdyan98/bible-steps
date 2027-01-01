@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-06",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 6,
+  "version": 1,
+  "status": "draft",
+  "title": "No fire from heaven",
+  "passageLabel": "The Gospel of Luke, the ninth chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 9,
+    "verses": "51-56"
+  },
+  "estMinutes": 4,
+  "summary": "When a Samaritan village would not receive Jesus, James and John asked to call down fire from heaven. Jesus turned and rebuked them, and they went to another village.",
+  "exercises": [
+    {
+      "id": "pp-32-06-e1",
+      "type": "multiple_choice",
+      "prompt": "What did James and John want to do?",
+      "options": [
+        "Leave the journey",
+        "Burn their own boats",
+        "Preach in the synagogue",
+        "Command fire to come down from heaven"
+      ],
+      "answer": 3,
+      "explain": "They compared themselves with Elias."
+    },
+    {
+      "id": "pp-32-06-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Messengers go before Jesus",
+        "The village does not receive him",
+        "James and John ask for fire",
+        "Jesus rebukes them"
+      ],
+      "explain": "The sons of thunder needed a gentler spirit."
+    },
+    {
+      "id": "pp-32-06-e3",
+      "type": "true_false",
+      "statement": "Jesus rebuked the wish to destroy the village.",
+      "answer": true,
+      "explain": "His mission was to save."
+    },
+    {
+      "id": "pp-32-06-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Samaritans",
+          "right": "Did not receive him"
+        },
+        {
+          "left": "Fire",
+          "right": "What they asked for"
+        },
+        {
+          "left": "Rebuked",
+          "right": "Jesus' response"
+        },
+        {
+          "left": "Another village",
+          "right": "Where they went instead"
+        }
+      ],
+      "explain": "Zeal must be shaped by love."
+    },
+    {
+      "id": "pp-32-06-e5",
+      "type": "fill_gap",
+      "text": "For the Son of man is not come to destroy men's lives, but to ___ them.",
+      "options": [
+        "count",
+        "judge",
+        "save"
+      ],
+      "answer": 2,
+      "explain": "Mercy is the way of Christ."
+    }
+  ],
+  "reflection": "How do you react when people reject what you value?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

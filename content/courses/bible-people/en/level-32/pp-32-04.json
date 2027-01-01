@@ -6,86 +6,86 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Love that comes first",
-  "passageLabel": "A letter about love in the First Letter of John",
+  "title": "This is my Son",
+  "passageLabel": "The Gospel of Mark, the ninth chapter",
   "passageRef": {
-    "book": "1JN",
-    "chapter": 4,
-    "verses": "7-21"
+    "book": "MRK",
+    "chapter": 9,
+    "verses": "2-8"
   },
   "estMinutes": 4,
-  "summary": "The writer of this letter speaks to his readers like a father to his children. Everything he says turns around one thing: God is love, and he loved us first. Whoever has understood this cannot go on hating a brother or sister.",
+  "summary": "John was with Peter and James when Jesus was transfigured. His raiment became exceeding white, Elias and Moses talked with him, and a voice said, this is my beloved Son, hear him.",
   "exercises": [
     {
       "id": "pp-32-04-e1",
       "type": "fill_gap",
-      "text": "No one has ever seen God, but if we love one another, God ___ in us.",
+      "text": "This is my beloved Son: ___ him.",
       "options": [
-        "hides",
-        "sleeps",
-        "lives"
+        "see",
+        "praise",
+        "hear"
       ],
       "answer": 2,
-      "explain": "Love makes the invisible God visible."
+      "explain": "The Father's instruction was simple."
     },
     {
       "id": "pp-32-04-e2",
       "type": "multiple_choice",
-      "prompt": "What drives out fear, according to the letter?",
+      "prompt": "Who talked with Jesus on the mountain?",
       "options": [
-        "A long life",
-        "Great knowledge",
-        "A strong wall",
-        "Perfect love"
+        "Two angels",
+        "Abraham and David",
+        "Isaiah and Samuel",
+        "Elias and Moses"
       ],
       "answer": 3,
-      "explain": "Whoever is loved does not need to be afraid of punishment."
+      "explain": "Both stood with Jesus."
     },
     {
       "id": "pp-32-04-e3",
       "type": "match_pairs",
-      "prompt": "Match the beginning with its end.",
+      "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "God is",
-          "right": "Love"
+          "left": "Six days",
+          "right": "After them Jesus took three"
         },
         {
-          "left": "We love because",
-          "right": "He loved us first"
+          "left": "Raiment",
+          "right": "White as snow"
         },
         {
-          "left": "Whoever says that he loves God but hates his brother",
-          "right": "Is lying"
+          "left": "Cloud",
+          "right": "Overshadowed them"
         },
         {
-          "left": "Whoever loves God",
-          "right": "Must love his brother too"
+          "left": "Jesus only",
+          "right": "What they saw at last"
         }
       ],
-      "explain": "For the writer faith and love cannot be separated."
+      "explain": "The glory pointed to Jesus alone."
     },
     {
       "id": "pp-32-04-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The letter calls us to love one another",
-        "It tells how God sent his Son",
-        "It says that love drives out fear",
-        "It gives the command to love brother and sister"
+        "Jesus takes three up the mountain",
+        "He is transfigured",
+        "A cloud overshadows them",
+        "They see Jesus only"
       ],
-      "explain": "The young man who once wanted the first place had learned what is truly first."
+      "explain": "John would remember this sight."
     },
     {
       "id": "pp-32-04-e5",
       "type": "true_false",
-      "statement": "The letter says that we loved God first and he answered.",
-      "answer": false,
-      "explain": "It says the opposite: he loved us and sent his Son."
+      "statement": "John saw Jesus' glory on the mountain.",
+      "answer": true,
+      "explain": "He was one of three witnesses."
     }
   ],
-  "reflection": "Whom do you find hard to love, and what changes if you remember that God loved you first?",
+  "reflection": "When have you seen something that made Jesus more real to you?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

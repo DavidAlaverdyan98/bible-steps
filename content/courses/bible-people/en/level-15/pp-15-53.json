@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-53",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 53,
+  "version": 1,
+  "status": "draft",
+  "title": "My son Absalom",
+  "passageLabel": "The Second Book of Samuel, the eighteenth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 18,
+    "verses": "24-33"
+  },
+  "estMinutes": 4,
+  "summary": "David sat between the two gates waiting for news. When he heard of Absalom's death, he went up to the chamber and wept, wishing that he had died instead.",
+  "exercises": [
+    {
+      "id": "pp-15-53-e1",
+      "type": "true_false",
+      "statement": "David cried that he wished he had died for Absalom.",
+      "answer": true,
+      "explain": "Love outweighed the victory."
+    },
+    {
+      "id": "pp-15-53-e2",
+      "type": "multiple_choice",
+      "prompt": "What did David call out as he wept?",
+      "options": [
+        "Victory is ours",
+        "Where is Joab",
+        "Send me the crown",
+        "O my son Absalom"
+      ],
+      "answer": 3,
+      "explain": "His grief overwhelmed all other thoughts."
+    },
+    {
+      "id": "pp-15-53-e3",
+      "type": "fill_gap",
+      "text": "Would God I had died for thee, O ___, my son, my son!",
+      "options": [
+        "Amnon",
+        "Absalom",
+        "Solomon"
+      ],
+      "answer": 1,
+      "explain": "A father's heart speaks here."
+    },
+    {
+      "id": "pp-15-53-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David waits between the gates",
+        "Runners arrive with news",
+        "He asks whether the young man is safe",
+        "He goes up and weeps aloud"
+      ],
+      "explain": "He asked about one man before the battle."
+    },
+    {
+      "id": "pp-15-53-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Watchman",
+          "right": "Saw a man running alone"
+        },
+        {
+          "left": "Ahimaaz",
+          "right": "Brought good tidings of victory"
+        },
+        {
+          "left": "Cushi",
+          "right": "Told that the king's enemies are as that young man"
+        },
+        {
+          "left": "Chamber",
+          "right": "Where David wept"
+        }
+      ],
+      "explain": "Victory can feel like loss when we love."
+    }
+  ],
+  "reflection": "Who are you grieving for, even though they hurt you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

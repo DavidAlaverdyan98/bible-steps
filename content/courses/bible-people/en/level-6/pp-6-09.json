@@ -6,39 +6,39 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "A family before Pharaoh",
-  "passageLabel": "Joseph brings his father to Pharaoh in Genesis",
+  "title": "From prison to the palace",
+  "passageLabel": "The Book of Genesis, the forty-first chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 47,
-    "verses": "1-12"
+    "chapter": 41,
+    "verses": "25-44"
   },
   "estMinutes": 4,
-  "summary": "Joseph tells Pharaoh that his family has come, and he presents five of his brothers. They say openly that they are shepherds, and Pharaoh gives them the best of the land. Then old Jacob stands before the mighty king and blesses him.",
+  "summary": "Joseph explained that seven years of plenty would be followed by seven years of famine, and advised storing grain. Pharaoh saw that the Spirit of God was in him and set him over all Egypt.",
   "exercises": [
     {
       "id": "pp-6-09-e1",
       "type": "fill_gap",
-      "text": "Jacob ___ Pharaoh, both when he came and when he left.",
+      "text": "Pharaoh took off his ring and put it upon Joseph's ___.",
       "options": [
-        "blessed",
-        "paid",
-        "feared"
+        "hand",
+        "head",
+        "foot"
       ],
       "answer": 0,
-      "explain": "The old traveller had something that the king could not buy."
+      "explain": "The ring gave Joseph the authority of the king."
     },
     {
       "id": "pp-6-09-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Joseph speaks with Pharaoh",
-        "The brothers are presented",
-        "Jacob comes before the king",
-        "Joseph settles the family"
+        "Joseph explains the two dreams",
+        "He advises storing food",
+        "Pharaoh praises his wisdom",
+        "Joseph is set over all the land"
       ],
-      "explain": "Joseph was not ashamed of his simple family in the royal palace."
+      "explain": "Years of hidden faithfulness had prepared him for this hour."
     },
     {
       "id": "pp-6-09-e3",
@@ -46,46 +46,46 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The five brothers",
-          "right": "Say that they are shepherds"
+          "left": "Seven good years",
+          "right": "Time to gather grain"
         },
         {
-          "left": "Pharaoh",
-          "right": "Gives land in Goshen"
+          "left": "Seven lean years",
+          "right": "The famine to come"
         },
         {
-          "left": "Jacob",
-          "right": "Speaks a blessing"
+          "left": "Fine linen",
+          "right": "The clothing Joseph was given"
         },
         {
-          "left": "Joseph",
-          "right": "Gives food to the whole family"
+          "left": "The second chariot",
+          "right": "A sign of his high office"
         }
       ],
-      "explain": "The boy who was sold now feeds the ones who sold him."
+      "explain": "In one day the slave became the ruler under Pharaoh."
     },
     {
       "id": "pp-6-09-e4",
       "type": "multiple_choice",
-      "prompt": "How did Jacob describe the years of his life?",
+      "prompt": "What did Pharaoh say was in Joseph?",
       "options": [
-        "Long and proud",
-        "Few and difficult",
-        "Easy and rich",
-        "Quiet and boring"
+        "The blood of kings",
+        "The Spirit of God",
+        "The strength of a lion",
+        "The wisdom of magicians"
       ],
       "answer": 1,
-      "explain": "He spoke of his life as a journey."
+      "explain": "Even the king of Egypt recognised something greater at work."
     },
     {
       "id": "pp-6-09-e5",
       "type": "true_false",
-      "statement": "Pharaoh offered work to capable men among Joseph's brothers.",
-      "answer": true,
-      "explain": "They were to look after his own animals."
+      "statement": "Joseph advised using up all the harvest during the good years.",
+      "answer": false,
+      "explain": "Joseph advised that part of the harvest be stored during the good years. He offered not only an explanation but also a wise plan."
     }
   ],
-  "reflection": "How do you honour your parents and your roots when life takes you higher?",
+  "reflection": "How might your present difficulties be preparing you for service?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

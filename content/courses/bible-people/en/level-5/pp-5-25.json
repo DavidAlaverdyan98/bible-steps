@@ -1,0 +1,93 @@
+{
+  "id": "pp-5-25",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 5,
+  "position": 25,
+  "version": 1,
+  "status": "draft",
+  "title": "Crossed hands",
+  "passageLabel": "The Book of Genesis, the forty-eighth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 48,
+    "verses": "8-20"
+  },
+  "estMinutes": 4,
+  "summary": "Jacob blessed the two sons of Joseph and deliberately laid his right hand on Ephraim, the younger. He spoke of the God who had fed him all his life and asked that the boys would be blessed.",
+  "exercises": [
+    {
+      "id": "pp-5-25-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Jacob say God had done for him all his life?",
+      "options": [
+        "Crowned him",
+        "Tested him",
+        "Hidden him",
+        "Fed him"
+      ],
+      "answer": 3,
+      "explain": "He looked back and saw a shepherd's care over every year."
+    },
+    {
+      "id": "pp-5-25-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ephraim",
+          "right": "Received the right hand"
+        },
+        {
+          "left": "Manasseh",
+          "right": "The firstborn son of Joseph"
+        },
+        {
+          "left": "Joseph",
+          "right": "Was displeased at first"
+        },
+        {
+          "left": "Jacob",
+          "right": "Had not thought to see these children"
+        }
+      ],
+      "explain": "God's blessing again passed in an unexpected order."
+    },
+    {
+      "id": "pp-5-25-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joseph brings his sons near",
+        "Israel kisses and embraces them",
+        "He crosses his hands as he blesses",
+        "Joseph objects and Jacob refuses to change"
+      ],
+      "explain": "The old man saw more with faith than with his dim eyes."
+    },
+    {
+      "id": "pp-5-25-e4",
+      "type": "true_false",
+      "statement": "Jacob put the younger boy ahead of the elder on purpose.",
+      "answer": true,
+      "explain": "Joseph tried to change it, but his father said that he knew what he was doing."
+    },
+    {
+      "id": "pp-5-25-e5",
+      "type": "fill_gap",
+      "text": "The Angel which ___ me from all evil, bless the lads.",
+      "options": [
+        "called",
+        "redeemed",
+        "taught"
+      ],
+      "answer": 1,
+      "explain": "Jacob praised the one who had delivered him."
+    }
+  ],
+  "reflection": "Looking back, where can you say that God has fed and kept you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,7 +1,6 @@
-import { Redirect, router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 
-import { mustSignUp } from '@/features/account/signUpGate';
+import { startSignUpReminder } from '@/features/account/signUpGate';
 import { useShowAllLevels } from '@/features/dev/allLevels';
 import { LessonPlayer, LessonUnavailable } from '@/features/lesson/LessonPlayer';
 import { useLessonEntry } from '@/features/lesson/useLessonEntry';
@@ -11,19 +10,20 @@ function exit() {
   else router.replace('/');
 }
 
-/** After the Complete screen: S11 when the first lesson was done without an account (D34). */
+/**
+ * After the Complete screen: back to where the lesson started (D106: no sign-up screen). Without an
+ * account the first lesson starts the weekly "Save your progress" reminder (D104). Lessons never
+ * need an account (R25).
+ */
 function finished() {
-  if (mustSignUp()) router.replace('/sign-up');
-  else exit();
+  startSignUpReminder();
+  exit();
 }
 
 export default function LessonScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   // D95: with "Show all levels" on (development builds), a locked lesson plays in test mode.
   const entry = useLessonEntry(lessonId, useShowAllLevels());
-  // Decided once, when the lesson opens (R25, D34).
-  const [blocked] = useState(mustSignUp);
-  if (blocked) return <Redirect href="/sign-up" />;
   return (
     <>
       {/* No iOS swipe-back: leaving a lesson always asks first. */}
@@ -34,11 +34,10 @@ export default function LessonScreen() {
           testMode={entry.value.testMode}
           onExit={exit}
           onFinished={entry.value.testMode ? exit : finished}
-          onOpenPerson={(personId) =>
-            entry.value.testMode || !mustSignUp()
-              ? router.replace({ pathname: '/people/[personId]', params: { personId } })
-              : router.replace('/sign-up')
-          }
+          onOpenPerson={(personId) => {
+            if (!entry.value.testMode) startSignUpReminder();
+            router.replace({ pathname: '/people/[personId]', params: { personId } });
+          }}
         />
       ) : (
         <LessonUnavailable onHome={exit} />

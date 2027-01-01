@@ -1,0 +1,93 @@
+{
+  "id": "pp-8-18",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 8,
+  "position": 18,
+  "version": 1,
+  "status": "draft",
+  "title": "The law read aloud",
+  "passageLabel": "The Book of Joshua, the eighth chapter",
+  "passageRef": {
+    "book": "JOS",
+    "chapter": 8,
+    "verses": "30-35"
+  },
+  "estMinutes": 4,
+  "summary": "Joshua built an altar on mount Ebal, wrote a copy of the law on stones and read all its words to the whole assembly. Women, children and strangers heard it too.",
+  "exercises": [
+    {
+      "id": "pp-8-18-e1",
+      "type": "multiple_choice",
+      "prompt": "Where did Joshua build the altar?",
+      "options": [
+        "On mount Nebo",
+        "On mount Ebal",
+        "In the Jordan valley beside Ai",
+        "Near the city of Damascus"
+      ],
+      "answer": 1,
+      "explain": "He did as Moses had commanded."
+    },
+    {
+      "id": "pp-8-18-e2",
+      "type": "true_false",
+      "statement": "Joshua read only a small part of the law to the leaders alone.",
+      "answer": false,
+      "explain": "Joshua read every word of the law to all the congregation. No one was left out of hearing God's word."
+    },
+    {
+      "id": "pp-8-18-e3",
+      "type": "fill_gap",
+      "text": "There was not a word of all that Moses commanded, which Joshua ___ not.",
+      "options": [
+        "read",
+        "changed",
+        "forgot"
+      ],
+      "answer": 0,
+      "explain": "He left out nothing."
+    },
+    {
+      "id": "pp-8-18-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Joshua builds an altar",
+        "He offers sacrifices to the Lord",
+        "He writes the law upon the stones",
+        "He reads all the words to the assembly"
+      ],
+      "explain": "Worship and hearing God's word went together."
+    },
+    {
+      "id": "pp-8-18-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Altar",
+          "right": "Of whole stones without iron"
+        },
+        {
+          "left": "Stones",
+          "right": "Where a copy of the law was written"
+        },
+        {
+          "left": "Gerizim and Ebal",
+          "right": "Hills where the people stood"
+        },
+        {
+          "left": "Strangers",
+          "right": "Also heard the words"
+        }
+      ],
+      "explain": "God's people were formed by listening together."
+    }
+  ],
+  "reflection": "Who around you needs to hear God's word included and welcomed?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

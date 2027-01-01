@@ -1,0 +1,93 @@
+{
+  "id": "pp-22-17",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 22,
+  "position": 17,
+  "version": 1,
+  "status": "draft",
+  "title": "The glory returns",
+  "passageLabel": "The Book of Ezekiel, the forty-third chapter",
+  "passageRef": {
+    "book": "EZK",
+    "chapter": 43,
+    "verses": "1-7"
+  },
+  "estMinutes": 4,
+  "summary": "Ezekiel saw the glory of the God of Israel come from the east, with a voice like many waters, and it filled the house. God said he would dwell among his people there.",
+  "exercises": [
+    {
+      "id": "pp-22-17-e1",
+      "type": "multiple_choice",
+      "prompt": "From which direction did the glory of God come?",
+      "options": [
+        "From the west",
+        "From the north",
+        "From the east",
+        "From the south"
+      ],
+      "answer": 2,
+      "explain": "It came through the gate that faced east."
+    },
+    {
+      "id": "pp-22-17-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "A man brings Ezekiel to the east gate",
+        "He sees the glory coming",
+        "He falls on his face",
+        "The glory fills the house"
+      ],
+      "explain": "Hope is God's return."
+    },
+    {
+      "id": "pp-22-17-e3",
+      "type": "fill_gap",
+      "text": "And his voice was like a noise of many ___.",
+      "options": [
+        "waters",
+        "horses",
+        "drums"
+      ],
+      "answer": 0,
+      "explain": "The earth shone with his glory."
+    },
+    {
+      "id": "pp-22-17-e4",
+      "type": "true_false",
+      "statement": "The house stayed dark because the glory of the Lord would not enter.",
+      "answer": false,
+      "explain": "The glory of the Lord filled the house. God came back to dwell with his people."
+    },
+    {
+      "id": "pp-22-17-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "East",
+          "right": "The way the glory came"
+        },
+        {
+          "left": "Voice",
+          "right": "Like many waters"
+        },
+        {
+          "left": "Earth",
+          "right": "Shined with his glory"
+        },
+        {
+          "left": "House",
+          "right": "Filled with glory"
+        }
+      ],
+      "explain": "God's presence brings light and awe."
+    }
+  ],
+  "reflection": "What would change if you lived aware that God is near?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-70",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 70,
+  "version": 1,
+  "status": "draft",
+  "title": "Bless the Lord",
+  "passageLabel": "Psalms, the one hundred and third psalm",
+  "passageRef": {
+    "book": "PSA",
+    "chapter": 103,
+    "verses": "1-14"
+  },
+  "estMinutes": 4,
+  "summary": "David called on his soul to bless the Lord and forget not all his benefits. He praised God who forgives, heals and is merciful and gracious, slow to anger.",
+  "exercises": [
+    {
+      "id": "pp-15-70-e1",
+      "type": "multiple_choice",
+      "prompt": "How far has God removed our transgressions from us?",
+      "options": [
+        "Beyond the city wall",
+        "A day's journey",
+        "As far as the east is from the west",
+        "As far as Dan from Beer-sheba"
+      ],
+      "answer": 2,
+      "explain": "Forgiveness is complete."
+    },
+    {
+      "id": "pp-15-70-e2",
+      "type": "fill_gap",
+      "text": "The Lord is merciful and gracious, slow to ___, and plenteous in mercy.",
+      "options": [
+        "help",
+        "hear",
+        "anger"
+      ],
+      "answer": 2,
+      "explain": "God's patience is rich."
+    },
+    {
+      "id": "pp-15-70-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Bless the Lord, O my soul",
+        "Who forgiveth all thine iniquities",
+        "The Lord is merciful and gracious",
+        "As a father pitieth his children"
+      ],
+      "explain": "The psalm fills the heart with thanks."
+    },
+    {
+      "id": "pp-15-70-e4",
+      "type": "true_false",
+      "statement": "David tells his own soul to bless the Lord and forget not his benefits.",
+      "answer": true,
+      "explain": "He reminded himself to be grateful."
+    },
+    {
+      "id": "pp-15-70-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Soul",
+          "right": "David speaks to it"
+        },
+        {
+          "left": "Eagle",
+          "right": "Youth renewed like it"
+        },
+        {
+          "left": "Father",
+          "right": "Pitieth his children as God pities us"
+        },
+        {
+          "left": "Dust",
+          "right": "God remembers our frame is this"
+        }
+      ],
+      "explain": "Mercy and frailty are both remembered."
+    }
+  ],
+  "reflection": "Which of God's benefits have you forgotten to thank him for?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

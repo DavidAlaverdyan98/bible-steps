@@ -6,52 +6,52 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "A rescue by night",
-  "passageLabel": "Abram saves Lot in Genesis",
+  "title": "Fear in Egypt",
+  "passageLabel": "The Book of Genesis, the twelfth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 14,
-    "verses": "8-24"
+    "chapter": 12,
+    "verses": "10-20"
   },
   "estMinutes": 4,
-  "summary": "Four kings plunder Sodom and carry away Lot with everything he owns. Abram takes the trained men of his house, attacks by night and brings everyone home. On the way back the priest and king Melchizedek meets him with bread and wine and blesses him in the name of God Most High.",
+  "summary": "A famine drove Abram to Egypt, and out of fear he asked Sarai to say that she was his sister. She was taken into Pharaoh's house, but the Lord struck the house with plagues and she was given back.",
   "exercises": [
     {
       "id": "pp-3-03-e1",
       "type": "multiple_choice",
-      "prompt": "What did Abram give to Melchizedek?",
+      "prompt": "Why did Abram go down into Egypt?",
       "options": [
-        "A tenth of everything",
-        "His nephew",
-        "His best tent",
-        "A golden crown"
+        "There was a severe famine in the land",
+        "God commanded him to live there",
+        "He wished to trade his flocks for gold",
+        "Pharaoh had invited him to visit"
       ],
       "answer": 0,
-      "explain": "By this gift he showed that the victory came from God."
+      "explain": "The land of promise did not spare him from hard times."
     },
     {
       "id": "pp-3-03-e2",
       "type": "fill_gap",
-      "text": "Melchizedek was king of ___.",
+      "text": "There was a ___ in the land, and Abram went down into Egypt.",
       "options": [
-        "Sodom",
-        "Egypt",
-        "Salem"
+        "war",
+        "feast",
+        "famine"
       ],
       "answer": 2,
-      "explain": "He is king and priest at once, and later books of the Bible return to him."
+      "explain": "Faith was tested soon after the great promise."
     },
     {
       "id": "pp-3-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Lot is carried away",
-        "Abram follows the kings",
-        "He brings back the people",
-        "Melchizedek brings bread and wine"
+        "A famine strikes the land",
+        "Abram asks Sarai to call herself his sister",
+        "Sarai is taken into Pharaoh's house",
+        "Pharaoh sends them away"
       ],
-      "explain": "Lot had chosen the better land for himself, and Abram still went to save him."
+      "explain": "Fear led to a false story, and God stepped in to rescue."
     },
     {
       "id": "pp-3-03-e4",
@@ -59,33 +59,33 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Lot",
-          "right": "Is taken captive"
+          "left": "The famine",
+          "right": "Why they went to Egypt"
         },
         {
-          "left": "A man who escaped",
-          "right": "Brings the news"
+          "left": "Sarai",
+          "right": "Taken into Pharaoh's house"
         },
         {
-          "left": "Melchizedek",
-          "right": "Blesses Abram"
+          "left": "The Lord",
+          "right": "Plagued Pharaoh's house"
         },
         {
-          "left": "The king of Sodom",
-          "right": "Offers the goods"
+          "left": "Pharaoh",
+          "right": "Sent Abram away with all he had"
         }
       ],
-      "explain": "Abram met two kings that day and accepted a gift from only one."
+      "explain": "Where Abram failed, God still protected Sarai."
     },
     {
       "id": "pp-3-03-e5",
       "type": "true_false",
-      "statement": "Abram refused to keep even a thread from the king of Sodom.",
-      "answer": true,
-      "explain": "He did not want anyone to say that a human king had made him rich."
+      "statement": "In Egypt Abram trusted God and openly said that Sarai was his wife.",
+      "answer": false,
+      "explain": "He was afraid for his life and asked her to say that she was his sister."
     }
   ],
-  "reflection": "Who needs your help, although they once thought only of themselves?",
+  "reflection": "When has fear tempted you to hide the truth?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

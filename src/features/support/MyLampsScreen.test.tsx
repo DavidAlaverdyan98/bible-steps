@@ -29,6 +29,7 @@ async function lamps(
       onChoose={onChoose}
       onBadgeVisible={onBadgeVisible}
       onManage={onManage}
+      otherStoreName={null}
       onBack={onBack}
     />,
   );

@@ -1,0 +1,93 @@
+{
+  "id": "pp-16-19",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 16,
+  "position": 19,
+  "version": 1,
+  "status": "draft",
+  "title": "Trust with all your heart",
+  "passageLabel": "The Book of Proverbs, the third chapter",
+  "passageRef": {
+    "book": "PRO",
+    "chapter": 3,
+    "verses": "1-12"
+  },
+  "estMinutes": 4,
+  "summary": "A father urges his son to keep mercy and truth. He tells him to trust in the Lord with all his heart, not to lean on his own understanding, and to honour the Lord with his substance.",
+  "exercises": [
+    {
+      "id": "pp-16-19-e1",
+      "type": "multiple_choice",
+      "prompt": "What will God do if you acknowledge him in all your ways?",
+      "options": [
+        "Give you riches at once",
+        "Direct your paths",
+        "Remove all trouble",
+        "Make you a king"
+      ],
+      "answer": 1,
+      "explain": "He promises guidance, not ease."
+    },
+    {
+      "id": "pp-16-19-e2",
+      "type": "fill_gap",
+      "text": "Trust in the Lord with all thine heart; and lean not unto thine own ___.",
+      "options": [
+        "hand",
+        "house",
+        "understanding"
+      ],
+      "answer": 2,
+      "explain": "This is one of the best known verses."
+    },
+    {
+      "id": "pp-16-19-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Mercy and truth",
+          "right": "Bind them about your neck"
+        },
+        {
+          "left": "Acknowledge",
+          "right": "In all your ways"
+        },
+        {
+          "left": "Firstfruits",
+          "right": "Honour the Lord with them"
+        },
+        {
+          "left": "Correction",
+          "right": "The Lord disciplines those he loves"
+        }
+      ],
+      "explain": "Trust shows itself in giving and accepting correction."
+    },
+    {
+      "id": "pp-16-19-e4",
+      "type": "true_false",
+      "statement": "The proverb says to lean on your own understanding.",
+      "answer": false,
+      "explain": "The proverb says not to lean on your own understanding. Trusting God comes before trusting yourself."
+    },
+    {
+      "id": "pp-16-19-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Keep mercy and truth",
+        "Trust the Lord with all your heart",
+        "Honour the Lord with your wealth",
+        "Do not despise the Lord's correction"
+      ],
+      "explain": "Wisdom covers the whole of life."
+    }
+  ],
+  "reflection": "In what decision do you need to lean less on yourself?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

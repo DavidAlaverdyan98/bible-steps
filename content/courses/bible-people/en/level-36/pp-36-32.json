@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-32",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 32,
+  "version": 1,
+  "status": "draft",
+  "title": "Ready to suffer",
+  "passageLabel": "The Acts of the Apostles, the twenty-first chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 21,
+    "verses": "8-14"
+  },
+  "estMinutes": 4,
+  "summary": "At Caesarea a prophet named Agabus bound himself with Paul's girdle to show he would be bound in Jerusalem. Friends begged him not to go, but he said he was ready to die for the Lord Jesus.",
+  "exercises": [
+    {
+      "id": "pp-36-32-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Agabus do with Paul's girdle?",
+      "options": [
+        "Wrapped a scroll",
+        "Bound his own hands and feet",
+        "Sold it for bread",
+        "Threw it in the sea"
+      ],
+      "answer": 1,
+      "explain": "He acted out the warning."
+    },
+    {
+      "id": "pp-36-32-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They come to Caesarea",
+        "Agabus gives the sign",
+        "The friends plead with Paul",
+        "They say the Lord's will be done"
+      ],
+      "explain": "They could not persuade him and stopped."
+    },
+    {
+      "id": "pp-36-32-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Caesarea",
+          "right": "Where they stayed with Philip"
+        },
+        {
+          "left": "Four daughters",
+          "right": "Did prophesy"
+        },
+        {
+          "left": "Agabus",
+          "right": "Prophet from Judaea"
+        },
+        {
+          "left": "Girdle",
+          "right": "Used for the sign"
+        }
+      ],
+      "explain": "Love tried to hold him, faith went on."
+    },
+    {
+      "id": "pp-36-32-e4",
+      "type": "true_false",
+      "statement": "Paul was ready even to die for Jesus.",
+      "answer": true,
+      "explain": "Their tears did not turn him back."
+    },
+    {
+      "id": "pp-36-32-e5",
+      "type": "fill_gap",
+      "text": "The will of the Lord be ___.",
+      "options": [
+        "hidden",
+        "done",
+        "delayed"
+      ],
+      "answer": 1,
+      "explain": "His friends accepted God's will."
+    }
+  ],
+  "reflection": "Are you willing to follow even when friends urge an easier path?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

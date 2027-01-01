@@ -6,40 +6,40 @@
   "position": 2,
   "version": 1,
   "status": "draft",
-  "title": "A plot at the gate",
-  "passageLabel": "Mordecai saves the king's life in the book of Esther",
+  "title": "An orphan and her cousin",
+  "passageLabel": "The Book of Esther, the second chapter",
   "passageRef": {
     "book": "EST",
     "chapter": 2,
-    "verses": "19-23"
+    "verses": "5-11"
   },
   "estMinutes": 4,
-  "summary": "Mordecai is sitting at the king's gate when he learns that two of the king's guards want to murder him. He tells Esther, and she tells the king and gives Mordecai's name. The matter is looked into and written down in the royal records, and then everybody forgets it.",
+  "summary": "Mordecai had brought up Esther, his cousin, after her father and mother died. She was taken to the king's house and found favour, but she did not make known her people.",
   "exercises": [
     {
       "id": "pp-25-02-e1",
       "type": "fill_gap",
-      "text": "Mordecai sat at the king's ___ and heard the news.",
+      "text": "For she had neither ___ nor mother, and the maid was fair and beautiful.",
       "options": [
-        "table",
-        "gate",
-        "grave"
+        "sister",
+        "father",
+        "friend"
       ],
       "answer": 1,
-      "explain": "He kept his eyes open where he was."
+      "explain": "Mordecai became her family."
     },
     {
       "id": "pp-25-02-e2",
       "type": "multiple_choice",
-      "prompt": "What reward did Mordecai receive at that time?",
+      "prompt": "What was Esther's other name?",
       "options": [
-        "A gold chain",
-        "A house in the city",
-        "A royal horse",
-        "None at all"
+        "Vashti",
+        "Deborah",
+        "Miriam",
+        "Hadassah"
       ],
       "answer": 3,
-      "explain": "His good deed was only a line in a thick book."
+      "explain": "She was also called by it."
     },
     {
       "id": "pp-25-02-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Bigthan and Teresh",
-          "right": "Plan to kill the king"
-        },
-        {
           "left": "Mordecai",
-          "right": "Discovers the plot"
+          "right": "A Jew in Shushan"
         },
         {
           "left": "Esther",
-          "right": "Passes on the warning"
+          "right": "Raised by her cousin"
         },
         {
-          "left": "The royal records",
-          "right": "Keep the story for later"
+          "left": "Hegai",
+          "right": "Keeper of the women"
+        },
+        {
+          "left": "Shushan",
+          "right": "The palace city"
         }
       ],
-      "explain": "What people forget is not lost to God."
+      "explain": "God places caring people near the vulnerable."
     },
     {
       "id": "pp-25-02-e4",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Two guards are angry with the king",
-        "Mordecai hears of their plan",
-        "The plot is found to be true",
-        "The event is written down"
+        "Mordecai is carried into exile",
+        "He raises Esther",
+        "Maidens are gathered to the palace",
+        "Esther finds favour"
       ],
-      "explain": "Months later this forgotten line would change everything."
+      "explain": "A quiet upbringing prepared her for a great hour."
     },
     {
       "id": "pp-25-02-e5",
       "type": "true_false",
-      "statement": "Esther told the king about the plot as if it were her own discovery.",
-      "answer": false,
-      "explain": "She told him in Mordecai's name."
+      "statement": "Mordecai raised Esther as his own daughter.",
+      "answer": true,
+      "explain": "He cared for her after her parents died."
     }
   ],
-  "reflection": "Which good deed of yours has nobody noticed, and can you leave it in God's hands?",
+  "reflection": "Who cared for you when you needed it, and whom can you care for?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

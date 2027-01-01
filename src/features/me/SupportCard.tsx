@@ -2,13 +2,18 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { TestPaymentNote } from '@/features/support/TestPaymentNote';
 import { SceneCard } from '@/ui/SceneCard';
 import { SupporterBadge } from '@/ui/SupporterBadge';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/theme';
 import { edgeDepth, radius, sizes, spacing } from '@/ui/tokens';
 
-export type SupportCardProps = { onPress: () => void };
+export type SupportCardProps = {
+  onPress: () => void;
+  /** D106: the test payment source is in use (preview builds): the card says no money is taken. */
+  testPayment?: boolean;
+};
 
 /**
  * D92: the way into Support on Me, for someone who isn't (or no longer is) a supporter. The
@@ -16,17 +21,20 @@ export type SupportCardProps = { onPress: () => void };
  * a gold button.
  * The whole card is one button for screen readers; pressing anywhere opens Support.
  */
-export function SupportCard({ onPress }: SupportCardProps) {
+export function SupportCard({ onPress, testPayment = false }: SupportCardProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const title = t('support.card.title');
   const body = t('support.card.body');
   const action = t('support.card.action');
+  // D106: preview builds pay with the test source; the card says so before anything is chosen.
+  const words = `${action}. ${title}. ${body}`;
+  const label = testPayment ? `${words} ${t('support.testPayment')}` : words;
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${action}. ${title}. ${body}`}
+      accessibilityLabel={label}
       testID="support-card"
     >
       {({ pressed }) => (
@@ -44,6 +52,7 @@ export function SupportCard({ onPress }: SupportCardProps) {
               <Text color="textMuted">{body}</Text>
             </View>
           </View>
+          {testPayment ? <TestPaymentNote /> : null}
           {/* Drawn like Button (a face on a 3D edge); the card itself is what is pressed. */}
           <View style={styles.button}>
             <View

@@ -6,22 +6,22 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Walking free in the fire",
-  "passageLabel": "The friends come out in the book of Daniel",
+  "title": "Even if not",
+  "passageLabel": "The Book of Daniel, the third chapter",
   "passageRef": {
     "book": "DAN",
     "chapter": 3,
-    "verses": "24-30"
+    "verses": "8-18"
   },
   "estMinutes": 4,
-  "summary": "The king jumps up in alarm, because the men in the fire are no longer tied and are walking about. With them is someone who looks like a being from heaven. He calls them out, and all the officials crowd around to look at them.",
+  "summary": "The three were accused of not worshipping the image and brought before the king. They answered that their God was able to deliver them, but even if he did not, they would not serve the king's gods.",
   "exercises": [
     {
       "id": "pp-24-05-e1",
       "type": "true_false",
-      "statement": "The fire burned everything on them except their hair.",
+      "statement": "The friends refused only because they had been promised they would be saved.",
       "answer": false,
-      "explain": "Only the ropes that had bound them were gone."
+      "explain": "The friends refused even without knowing they would be saved. Their faith did not depend on a rescue."
     },
     {
       "id": "pp-24-05-e2",
@@ -29,66 +29,65 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The ropes",
-          "right": "Burned away"
+          "left": "Chaldeans",
+          "right": "Accused the Jews"
         },
         {
-          "left": "The companion in the fire",
-          "right": "Looks like a son of the gods"
+          "left": "King",
+          "right": "Gave them another chance"
         },
         {
-          "left": "The governors",
-          "right": "See that nothing is singed"
+          "left": "Friends",
+          "right": "Would not bow"
         },
         {
-          "left": "The king",
-          "right": "Praises God who saves his servants"
+          "left": "God",
+          "right": "Able to deliver"
         }
       ],
-      "explain": "God did not keep them out of the fire, but he was with them in it."
+      "explain": "Trust holds whether God rescues or not."
     },
     {
       "id": "pp-24-05-e3",
       "type": "fill_gap",
-      "text": "Servants of the Most High God, come ___! called the king.",
+      "text": "But if not, be it known unto thee, O king, that we will not ___ thy gods.",
       "options": [
-        "later",
-        "down",
-        "out"
+        "count",
+        "name",
+        "serve"
       ],
       "answer": 2,
-      "explain": "He now spoke of their God with great respect."
+      "explain": "This is the heart of their answer."
     },
     {
       "id": "pp-24-05-e4",
       "type": "multiple_choice",
-      "prompt": "What did the king do for the three men afterwards?",
+      "prompt": "What did they say God was able to do?",
       "options": [
-        "He sent them away",
-        "He took their names away",
-        "He gave them higher positions",
-        "He put them in prison"
+        "Make them kings",
+        "Send them home at once",
+        "Deliver them from the furnace",
+        "Stop the music"
       ],
       "answer": 2,
-      "explain": "The king who wanted to destroy them now honoured them."
+      "explain": "They trusted his power."
     },
     {
       "id": "pp-24-05-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The king looks into the furnace",
-        "He calls the men",
-        "The officials gather around them",
-        "The king honours their God"
+        "Chaldeans accuse the three",
+        "The king offers another chance",
+        "They refuse calmly",
+        "They entrust themselves to God"
       ],
-      "explain": "The only thing they lost in the fire was what had bound them."
+      "explain": "Courage was rooted in loyalty, not results."
     }
   ],
-  "reflection": "Who was with you in your hardest time?",
+  "reflection": "Can you stay faithful even if things do not turn out as you hope?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: Christians have often seen Christ or an angel in the fourth figure. The text itself speaks only through the king's words, and the lesson leaves the question open."
+    "reviewedBy": []
   }
 }

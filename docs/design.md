@@ -76,7 +76,8 @@ A new course adds a row here first (same contrast rules).
 
 ## Type (D28)
 
-One family, Noto Sans Armenian, in weights 400, 600, 700, 800 and 900. Bold weights do much of the
+One family, Noto Sans Armenian, in weights 400, 600, 700, 800 and 900; Cyrillic letters use Noto
+Sans, the same design, chosen by the letters in the text (D28, D99). Bold weights do much of the
 playful work. Text scales with the phone's text size up to 200% (`maxFontSizeMultiplier` 2); layouts
 wrap instead of cutting text.
 

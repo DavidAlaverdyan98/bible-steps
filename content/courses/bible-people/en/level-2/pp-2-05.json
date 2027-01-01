@@ -6,40 +6,40 @@
   "position": 5,
   "version": 1,
   "status": "draft",
-  "title": "Building before the rain",
-  "passageLabel": "Noah among the people of faith in Hebrews",
+  "title": "The waters rise",
+  "passageLabel": "The Book of Genesis, the seventh chapter",
   "passageRef": {
-    "book": "HEB",
-    "chapter": 11,
-    "verses": "1-7"
+    "book": "GEN",
+    "chapter": 7,
+    "verses": "11-24"
   },
   "estMinutes": 4,
-  "summary": "Many years later the letter to the Hebrews explains what made Noah different: he believed God about things that could not be seen yet. His faith was not only a thought, because he picked up his tools and built. In this way his household was saved.",
+  "summary": "The fountains of the great deep broke open and the windows of heaven were opened. The waters lifted the ark high above the mountains, while Noah and those with him were kept safe inside.",
   "exercises": [
     {
       "id": "pp-2-05-e1",
       "type": "multiple_choice",
-      "prompt": "How does Hebrews describe faith?",
+      "prompt": "How long did the rain fall upon the earth?",
       "options": [
-        "Being sure of what we hope for",
-        "Knowing every answer",
-        "Never being afraid",
-        "Being stronger than others"
+        "Forty days and forty nights",
+        "Seven days and seven nights",
+        "Twelve days and twelve nights",
+        "Three days and three nights"
       ],
       "answer": 0,
-      "explain": "Faith holds on to what God has said before it can be seen."
+      "explain": "The rain of forty days was followed by a long time of rising water."
     },
     {
       "id": "pp-2-05-e2",
       "type": "order_events",
-      "prompt": "Put the parts of the chapter in order.",
+      "prompt": "Put these events in order.",
       "items": [
-        "What faith is",
-        "How the world was made",
-        "Abel and his gift",
-        "Noah and the ark"
+        "Noah and his family enter the ark",
+        "The Lord shuts him in",
+        "The waters lift the ark from the ground",
+        "The high hills are covered"
       ],
-      "explain": "Noah's trust could be seen in wood and nails long before the rain."
+      "explain": "God closed the door before the ark began to rise."
     },
     {
       "id": "pp-2-05-e3",
@@ -47,45 +47,45 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Abel",
-          "right": "Brought a better offering"
+          "left": "The great deep",
+          "right": "Its fountains broke open"
         },
         {
-          "left": "Enoch",
-          "right": "Walked with God and did not see death"
+          "left": "The windows of heaven",
+          "right": "Were opened"
+        },
+        {
+          "left": "The mountains",
+          "right": "Were covered by water"
         },
         {
           "left": "Noah",
-          "right": "Built because he was warned"
-        },
-        {
-          "left": "The world",
-          "right": "Was made by God's word"
+          "right": "Remained alive with those in the ark"
         }
       ],
-      "explain": "Each of them trusted God in his own way."
+      "explain": "The words picture creation being undone and a remnant preserved."
     },
     {
       "id": "pp-2-05-e4",
       "type": "true_false",
-      "statement": "The chapter names Abel and Enoch before Noah.",
+      "statement": "It was the Lord who shut Noah inside the ark.",
       "answer": true,
-      "explain": "Noah stands in a long line of people who trusted God."
+      "explain": "The text says that the Lord shut him in, so his safety rested in God's hand."
     },
     {
       "id": "pp-2-05-e5",
       "type": "fill_gap",
-      "text": "Without faith it is impossible to ___ God.",
+      "text": "The waters increased and bore up the ___, and it was lifted above the earth.",
       "options": [
-        "please",
-        "hear",
-        "name"
+        "ark",
+        "altar",
+        "tower"
       ],
       "answer": 0,
-      "explain": "Noah pleased God by taking him at his word."
+      "explain": "The same water that brought judgment carried the family to safety."
     }
   ],
-  "reflection": "What would you begin to do today if you really trusted God's word?",
+  "reflection": "What does it mean to you that God himself shut the door?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

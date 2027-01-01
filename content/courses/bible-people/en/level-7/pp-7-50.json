@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-50",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 50,
+  "version": 1,
+  "status": "draft",
+  "title": "Miriam and Aaron speak against Moses",
+  "passageLabel": "The Book of Numbers, the twelfth chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 12,
+    "verses": "1-15"
+  },
+  "estMinutes": 4,
+  "summary": "Miriam and Aaron spoke against Moses because of his wife, but he was very meek. God rebuked them and Miriam was struck with leprosy, and Moses prayed for her to be healed.",
+  "exercises": [
+    {
+      "id": "pp-7-50-e1",
+      "type": "true_false",
+      "statement": "Moses asked God never to heal Miriam.",
+      "answer": false,
+      "explain": "Moses prayed that God would heal his sister Miriam. He asked for mercy for the one who had spoken against him."
+    },
+    {
+      "id": "pp-7-50-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Miriam and Aaron speak against Moses",
+        "God calls all three to the tent",
+        "Miriam is struck with leprosy",
+        "Moses prays for her healing"
+      ],
+      "explain": "The whole people waited for her before travelling on."
+    },
+    {
+      "id": "pp-7-50-e3",
+      "type": "multiple_choice",
+      "prompt": "How is the man Moses described in this chapter?",
+      "options": [
+        "Very meek, above all men on earth",
+        "Quick to answer his critics",
+        "Always angry with his family",
+        "Proud of his great deeds"
+      ],
+      "answer": 0,
+      "explain": "He did not fight to defend his own honour."
+    },
+    {
+      "id": "pp-7-50-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Miriam",
+          "right": "Struck with leprosy"
+        },
+        {
+          "left": "Aaron",
+          "right": "Confessed that they had done foolishly"
+        },
+        {
+          "left": "The camp",
+          "right": "Waited until Miriam was brought in"
+        },
+        {
+          "left": "God",
+          "right": "Said he spoke with Moses mouth to mouth"
+        }
+      ],
+      "explain": "God defended his servant, and Moses forgave."
+    },
+    {
+      "id": "pp-7-50-e5",
+      "type": "fill_gap",
+      "text": "Heal her now, O God, I ___ thee.",
+      "options": [
+        "forget",
+        "command",
+        "beseech"
+      ],
+      "answer": 2,
+      "explain": "His short prayer was full of love."
+    }
+  ],
+  "reflection": "How do you answer when people close to you criticise you?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

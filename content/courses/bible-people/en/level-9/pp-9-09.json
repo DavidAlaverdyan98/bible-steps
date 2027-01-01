@@ -1,0 +1,93 @@
+{
+  "id": "pp-9-09",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 9,
+  "position": 9,
+  "version": 1,
+  "status": "draft",
+  "title": "A gentle answer",
+  "passageLabel": "The Book of Judges, the eighth chapter",
+  "passageRef": {
+    "book": "JDG",
+    "chapter": 8,
+    "verses": "1-3"
+  },
+  "estMinutes": 4,
+  "summary": "The men of Ephraim complained sharply that Gideon had not called them. He answered humbly and praised what they had done, and their anger calmed.",
+  "exercises": [
+    {
+      "id": "pp-9-09-e1",
+      "type": "multiple_choice",
+      "prompt": "Why were the men of Ephraim angry?",
+      "options": [
+        "They were not called to the fight at first",
+        "They were made to pay a tax",
+        "They had lost their flocks",
+        "Gideon had taken their land"
+      ],
+      "answer": 0,
+      "explain": "They wanted a part in the victory."
+    },
+    {
+      "id": "pp-9-09-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ephraim",
+          "right": "Chided with Gideon sharply"
+        },
+        {
+          "left": "Gleanings",
+          "right": "Ephraim's share praised as better"
+        },
+        {
+          "left": "Oreb and Zeeb",
+          "right": "Princes delivered into their hand"
+        },
+        {
+          "left": "Humility",
+          "right": "How Gideon answered"
+        }
+      ],
+      "explain": "Giving others credit can heal hurt pride."
+    },
+    {
+      "id": "pp-9-09-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The men of Ephraim complain",
+        "Gideon speaks gently",
+        "He praises what God did through them",
+        "Their anger settles down"
+      ],
+      "explain": "Wisdom is sometimes as needed as courage."
+    },
+    {
+      "id": "pp-9-09-e4",
+      "type": "true_false",
+      "statement": "Gideon's proud answer made the anger of Ephraim grow hotter.",
+      "answer": false,
+      "explain": "Gideon's humble answer calmed the anger of Ephraim. A kind word turned away a quarrel."
+    },
+    {
+      "id": "pp-9-09-e5",
+      "type": "fill_gap",
+      "text": "Then their ___ was abated toward him, when he had said that.",
+      "options": [
+        "anger",
+        "hope",
+        "memory"
+      ],
+      "answer": 0,
+      "explain": "Humble words lowered the heat."
+    }
+  ],
+  "reflection": "Who needs a gentle answer from you this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

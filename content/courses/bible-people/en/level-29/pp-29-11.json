@@ -1,0 +1,93 @@
+{
+  "id": "pp-29-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 29,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "Searching for her boy",
+  "passageLabel": "The Gospel of Luke, the second chapter",
+  "passageRef": {
+    "book": "LUK",
+    "chapter": 2,
+    "verses": "41-52"
+  },
+  "estMinutes": 4,
+  "summary": "When Jesus was twelve, his parents lost him on the way home from the passover. After three days they found him in the temple, and Mary kept all these sayings in her heart.",
+  "exercises": [
+    {
+      "id": "pp-29-11-e1",
+      "type": "multiple_choice",
+      "prompt": "Where was Jesus found?",
+      "options": [
+        "In the temple among the doctors",
+        "On the road home",
+        "By the well",
+        "In the market"
+      ],
+      "answer": 0,
+      "explain": "He was hearing and asking questions."
+    },
+    {
+      "id": "pp-29-11-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Passover",
+          "right": "Yearly feast"
+        },
+        {
+          "left": "Three days",
+          "right": "Time of searching"
+        },
+        {
+          "left": "Doctors",
+          "right": "Teachers in the temple"
+        },
+        {
+          "left": "Mother",
+          "right": "Kept these sayings in her heart"
+        }
+      ],
+      "explain": "Parents learn as their children grow."
+    },
+    {
+      "id": "pp-29-11-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "They go up to Jerusalem",
+        "Jesus stays behind",
+        "They search three days",
+        "They find him in the temple"
+      ],
+      "explain": "Mary did not understand yet, but she remembered."
+    },
+    {
+      "id": "pp-29-11-e4",
+      "type": "true_false",
+      "statement": "Mary and Joseph did not notice that Jesus was missing.",
+      "answer": false,
+      "explain": "Mary and Joseph searched for Jesus with sorrow. They felt the anxiety of any parents."
+    },
+    {
+      "id": "pp-29-11-e5",
+      "type": "fill_gap",
+      "text": "And he said unto them, How is it that ye sought me? wist ye not that I must be about my Father's ___?",
+      "options": [
+        "glory",
+        "house only",
+        "business"
+      ],
+      "answer": 2,
+      "explain": "He spoke of a deeper calling."
+    }
+  ],
+  "reflection": "What has someone you love done that you did not understand at first?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

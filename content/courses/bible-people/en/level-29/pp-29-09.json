@@ -6,22 +6,22 @@
   "position": 9,
   "version": 1,
   "status": "draft",
-  "title": "Beside the cross",
-  "passageLabel": "Mary and the beloved disciple in the Gospel of John",
+  "title": "Refugees",
+  "passageLabel": "The Gospel of Matthew, the second chapter",
   "passageRef": {
-    "book": "JHN",
-    "chapter": 19,
-    "verses": "25-27"
+    "book": "MAT",
+    "chapter": 2,
+    "verses": "13-15"
   },
   "estMinutes": 4,
-  "summary": "Most of the friends of Jesus have fled, but Mary stands near the cross. Now the sword of which Simeon spoke goes through her soul. In his own pain Jesus sees her and makes sure that she will not be alone.",
+  "summary": "An angel told Joseph in a dream to flee into Egypt, for Herod sought the child's life. Joseph took the child and his mother by night and stayed there until Herod's death.",
   "exercises": [
     {
       "id": "pp-29-09-e1",
       "type": "true_false",
-      "statement": "Mary was not alone, for other women stood there with her.",
+      "statement": "Mary became a refugee with her child.",
       "answer": true,
-      "explain": "Love kept them there when others had run away."
+      "explain": "The holy family knew danger."
     },
     {
       "id": "pp-29-09-e2",
@@ -29,66 +29,65 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Mary",
-          "right": "Stays to the end"
+          "left": "Dream",
+          "right": "Where the warning came"
         },
         {
-          "left": "Jesus",
-          "right": "Thinks of others in his pain"
+          "left": "Night",
+          "right": "When they left"
         },
         {
-          "left": "The disciple",
-          "right": "Receives a new task"
+          "left": "Egypt",
+          "right": "Place of refuge"
         },
         {
-          "left": "The other women",
-          "right": "Share the sorrow"
+          "left": "Son",
+          "right": "Called out of Egypt"
         }
       ],
-      "explain": "At the foot of the cross people become family for one another."
+      "explain": "God protects through warnings and obedience."
     },
     {
       "id": "pp-29-09-e3",
       "type": "fill_gap",
-      "text": "From that hour the disciple took her into his ___.",
+      "text": "Arise, and take the young child and his ___, and flee into Egypt.",
       "options": [
-        "home",
-        "boat",
-        "school"
+        "mother",
+        "father",
+        "friend"
       ],
       "answer": 0,
-      "explain": "Mary lost her son and received someone who would care for her."
+      "explain": "Mary shared the danger."
     },
     {
       "id": "pp-29-09-e4",
       "type": "multiple_choice",
-      "prompt": "What did Jesus say to the disciple whom he loved?",
+      "prompt": "Why did the family flee?",
       "options": [
-        "Here is your mother",
-        "Remember my miracles",
-        "Go home now",
-        "Call the soldiers"
+        "Herod sought to destroy the child",
+        "The temple was closed",
+        "There was a famine",
+        "Joseph found work abroad"
       ],
       "answer": 0,
-      "explain": "With one sentence Jesus made a new family."
+      "explain": "God warned them in time."
     },
     {
       "id": "pp-29-09-e5",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Mary stands near the cross",
-        "Jesus sees her",
-        "He speaks to the disciple",
-        "The disciple takes her home"
+        "An angel warns Joseph",
+        "They leave by night",
+        "They stay in Egypt",
+        "The prophecy is fulfilled"
       ],
-      "explain": "Sometimes love can do nothing more than stay, and that is a great deal."
+      "explain": "Even Jesus' early life faced hardship."
     }
   ],
-  "reflection": "Beside whom are you called to stay in hard times?",
+  "reflection": "How can you help families who must flee danger?",
   "meta": {
     "author": "AI draft, to be checked by David",
-    "reviewedBy": [],
-    "notes": "REVIEWER CHECK: Churches honour Mary in different ways. The lesson keeps to what the Gospel tells."
+    "reviewedBy": []
   }
 }

@@ -1,0 +1,93 @@
+{
+  "id": "pp-32-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 32,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "He saw and believed",
+  "passageLabel": "The Gospel of John, the twentieth chapter",
+  "passageRef": {
+    "book": "JHN",
+    "chapter": 20,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "The other disciple outran Peter and reached the tomb first, but went in after him. He saw the linen cloths and believed, though they did not yet know the Scripture that he must rise.",
+  "exercises": [
+    {
+      "id": "pp-32-13-e1",
+      "type": "fill_gap",
+      "text": "Then went in also that other disciple, and he saw, and ___.",
+      "options": [
+        "believed",
+        "slept",
+        "wept"
+      ],
+      "answer": 0,
+      "explain": "Sight led to faith."
+    },
+    {
+      "id": "pp-32-13-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Mary brings the news",
+        "Both disciples run",
+        "The other arrives first",
+        "He sees and believes"
+      ],
+      "explain": "He did not yet understand everything."
+    },
+    {
+      "id": "pp-32-13-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Early",
+          "right": "When Mary came"
+        },
+        {
+          "left": "Stone",
+          "right": "Was taken away"
+        },
+        {
+          "left": "Linen clothes",
+          "right": "Lay in the tomb"
+        },
+        {
+          "left": "Scripture",
+          "right": "That he must rise again"
+        }
+      ],
+      "explain": "Faith can grow before every question is answered."
+    },
+    {
+      "id": "pp-32-13-e4",
+      "type": "multiple_choice",
+      "prompt": "Who reached the sepulchre first?",
+      "options": [
+        "Thomas",
+        "Peter",
+        "The other disciple",
+        "Mary the mother of Jesus"
+      ],
+      "answer": 2,
+      "explain": "He ran ahead of Peter."
+    },
+    {
+      "id": "pp-32-13-e5",
+      "type": "true_false",
+      "statement": "The disciple saw the empty tomb and believed nothing.",
+      "answer": false,
+      "explain": "The disciple believed after seeing the empty tomb. He believed before he fully understood."
+    }
+  ],
+  "reflection": "What do you believe even though you do not yet understand it all?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

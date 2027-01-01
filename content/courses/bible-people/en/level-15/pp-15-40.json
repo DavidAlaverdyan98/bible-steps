@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-40",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 40,
+  "version": 1,
+  "status": "draft",
+  "title": "A seat at the table",
+  "passageLabel": "The Second Book of Samuel, the ninth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 9,
+    "verses": "1-13"
+  },
+  "estMinutes": 4,
+  "summary": "David asked if anyone was left of Saul's house to whom he could show the kindness of God. Mephibosheth, lame on his feet, was given his land back and ate at the king's table.",
+  "exercises": [
+    {
+      "id": "pp-15-40-e1",
+      "type": "multiple_choice",
+      "prompt": "How did Mephibosheth describe himself?",
+      "options": [
+        "As a dead dog",
+        "As the heir to the throne",
+        "As a true prince",
+        "As a mighty warrior"
+      ],
+      "answer": 0,
+      "explain": "He expected harm and received mercy."
+    },
+    {
+      "id": "pp-15-40-e2",
+      "type": "fill_gap",
+      "text": "As for Mephibosheth, said the king, he shall eat at my table, as one of the king's ___.",
+      "options": [
+        "servants",
+        "soldiers",
+        "sons"
+      ],
+      "answer": 2,
+      "explain": "He was welcomed as family."
+    },
+    {
+      "id": "pp-15-40-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David asks about Saul's house",
+        "Ziba tells of Jonathan's son",
+        "Mephibosheth bows in fear",
+        "David restores the land and gives him a seat"
+      ],
+      "explain": "The king's promise to Jonathan was kept."
+    },
+    {
+      "id": "pp-15-40-e4",
+      "type": "true_false",
+      "statement": "David searched for Saul's family in order to punish them.",
+      "answer": false,
+      "explain": "David wanted to show kindness for Jonathan's sake. Love for his friend outlasted his friend's life."
+    },
+    {
+      "id": "pp-15-40-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Ziba",
+          "right": "Told David about Jonathan's son"
+        },
+        {
+          "left": "Mephibosheth",
+          "right": "Lame on both his feet"
+        },
+        {
+          "left": "Land of Saul",
+          "right": "Restored to him"
+        },
+        {
+          "left": "Micha",
+          "right": "Mephibosheth's young son"
+        }
+      ],
+      "explain": "Kindness that comes unasked is a picture of grace."
+    }
+  ],
+  "reflection": "Who is lame or forgotten that you could welcome to your table?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "pp-11-11",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 11,
+  "position": 11,
+  "version": 1,
+  "status": "draft",
+  "title": "In the family of Jesus",
+  "passageLabel": "The Gospel of Matthew, the first chapter",
+  "passageRef": {
+    "book": "MAT",
+    "chapter": 1,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "Matthew begins with the family line of Jesus and names Boaz born of Rahab and Obed born of Ruth. A woman from Moab stands in the family of the Messiah.",
+  "exercises": [
+    {
+      "id": "pp-11-11-e1",
+      "type": "true_false",
+      "statement": "Matthew leaves Ruth out of the family line of Jesus Christ.",
+      "answer": false,
+      "explain": "Matthew names Ruth in the family line of Jesus Christ. Her faith placed her in this great story."
+    },
+    {
+      "id": "pp-11-11-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jesus Christ",
+          "right": "Son of David, son of Abraham"
+        },
+        {
+          "left": "Boaz",
+          "right": "Born of Rahab"
+        },
+        {
+          "left": "Obed",
+          "right": "Born of Ruth"
+        },
+        {
+          "left": "Jesse",
+          "right": "Father of David the king"
+        }
+      ],
+      "explain": "God's family includes people from far away."
+    },
+    {
+      "id": "pp-11-11-e3",
+      "type": "fill_gap",
+      "text": "And Booz begat Obed of ___.",
+      "options": [
+        "Rachel",
+        "Naomi",
+        "Ruth"
+      ],
+      "answer": 2,
+      "explain": "Matthew gives her name in the line."
+    },
+    {
+      "id": "pp-11-11-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Abraham's line begins",
+        "Boaz is born",
+        "Obed is born to Boaz and Ruth",
+        "Jesse becomes the father of David"
+      ],
+      "explain": "The line leads at last to Jesus."
+    },
+    {
+      "id": "pp-11-11-e5",
+      "type": "multiple_choice",
+      "prompt": "Whose mother was Ruth according to Matthew?",
+      "options": [
+        "Solomon the king",
+        "David himself",
+        "Boaz the husband",
+        "Obed, the father of Jesse"
+      ],
+      "answer": 3,
+      "explain": "Ruth was David's great-grandmother."
+    }
+  ],
+  "reflection": "How does God's welcome of Ruth widen your picture of his family?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

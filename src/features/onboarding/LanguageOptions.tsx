@@ -1,7 +1,6 @@
-import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import type { Lang } from '@/domain/types.ts';
+import { LANGUAGE_INFO, LANGUAGES, type Lang } from '@/domain/languages.ts';
 import { Button } from '@/ui/Button';
 import { spacing } from '@/ui/tokens';
 
@@ -11,17 +10,14 @@ export type LanguageOptionsProps = {
   onChoose: (language: Lang) => void;
 };
 
-const LANGUAGES: Lang[] = ['hy', 'en'];
-
-/** «Հայերեն» and "English", each written in its own language (R1, S01). */
+/** Հայերեն, English, Русский: each written in its own language, in every app language (R1, D99). */
 export function LanguageOptions({ current, inSheet, onChoose }: LanguageOptionsProps) {
-  const { t } = useTranslation();
   return (
     <View style={styles.list}>
       {LANGUAGES.map((language) => (
         <Button
           key={language}
-          label={t(`common.languageName.${language}`)}
+          label={LANGUAGE_INFO[language].nativeName}
           variant={language === current ? (inSheet ? 'safe' : 'primary') : 'secondary'}
           onPress={() => onChoose(language)}
           fullWidth

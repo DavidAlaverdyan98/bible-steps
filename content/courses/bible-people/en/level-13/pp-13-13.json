@@ -1,0 +1,93 @@
+{
+  "id": "pp-13-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 13,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "A plot with a wedding",
+  "passageLabel": "The First Book of Samuel, the eighteenth chapter",
+  "passageRef": {
+    "book": "1SA",
+    "chapter": 18,
+    "verses": "17-29"
+  },
+  "estMinutes": 4,
+  "summary": "Saul offered David his daughter in marriage, hoping that the Philistines would kill him. Michal loved David, and David brought the bride price and married her.",
+  "exercises": [
+    {
+      "id": "pp-13-13-e1",
+      "type": "multiple_choice",
+      "prompt": "Who was Saul's daughter that loved David?",
+      "options": [
+        "Bathsheba",
+        "Deborah",
+        "Michal",
+        "Tamar"
+      ],
+      "answer": 2,
+      "explain": "Her love was real, though Saul meant to use it."
+    },
+    {
+      "id": "pp-13-13-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Saul offers a daughter to David",
+        "David says he is poor and unworthy",
+        "Saul sets a dangerous price",
+        "David succeeds and marries Michal"
+      ],
+      "explain": "Saul's plot turned into David's advance."
+    },
+    {
+      "id": "pp-13-13-e3",
+      "type": "true_false",
+      "statement": "Saul hoped that David would be kept safe from the Philistines.",
+      "answer": false,
+      "explain": "Saul hoped that the Philistines would bring about David's death. He hid murderous plans behind generosity."
+    },
+    {
+      "id": "pp-13-13-e4",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Merab",
+          "right": "Elder daughter given to another man"
+        },
+        {
+          "left": "Michal",
+          "right": "Loved David"
+        },
+        {
+          "left": "Bride price",
+          "right": "Proof of victories over the Philistines"
+        },
+        {
+          "left": "Saul",
+          "right": "Became David's enemy continually"
+        }
+      ],
+      "explain": "Opposition can grow even when God's work is obvious."
+    },
+    {
+      "id": "pp-13-13-e5",
+      "type": "fill_gap",
+      "text": "And Saul saw and knew that the Lord was with ___, and that Michal Saul's daughter loved him.",
+      "options": [
+        "Abner",
+        "Jonathan",
+        "David"
+      ],
+      "answer": 2,
+      "explain": "He recognised God's favour and still resisted."
+    }
+  ],
+  "reflection": "Have you ever been kind on the surface with a hidden motive?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

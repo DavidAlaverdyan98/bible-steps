@@ -1,0 +1,93 @@
+{
+  "id": "pp-36-25",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 36,
+  "position": 25,
+  "version": 1,
+  "status": "draft",
+  "title": "Tentmaker in Corinth",
+  "passageLabel": "The Acts of the Apostles, the eighteenth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 18,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "In Corinth Paul stayed with Aquila and Priscilla and worked with them, for they were tentmakers. He reasoned in the synagogue, and the Lord told him not to be afraid but to speak.",
+  "exercises": [
+    {
+      "id": "pp-36-25-e1",
+      "type": "multiple_choice",
+      "prompt": "What was Paul's craft with Aquila and Priscilla?",
+      "options": [
+        "Silver work",
+        "Tentmaking",
+        "Carpentry",
+        "Fishing"
+      ],
+      "answer": 1,
+      "explain": "They stayed together."
+    },
+    {
+      "id": "pp-36-25-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Paul comes to Corinth",
+        "He lodges and works with Aquila",
+        "He reasons in the synagogue",
+        "He turns to the Gentiles"
+      ],
+      "explain": "Work and witness went together."
+    },
+    {
+      "id": "pp-36-25-e3",
+      "type": "true_false",
+      "statement": "Paul lived only on the gifts of others and never worked.",
+      "answer": false,
+      "explain": "Paul worked with his hands while he preached. He shared a trade with Aquila and Priscilla."
+    },
+    {
+      "id": "pp-36-25-e4",
+      "type": "fill_gap",
+      "text": "For by their occupation they were ___.",
+      "options": [
+        "fishers",
+        "silversmiths",
+        "tentmakers"
+      ],
+      "answer": 2,
+      "explain": "Ordinary work supported the ministry."
+    },
+    {
+      "id": "pp-36-25-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Corinth",
+          "right": "Where Paul came from Athens"
+        },
+        {
+          "left": "Aquila",
+          "right": "A Jew born in Pontus"
+        },
+        {
+          "left": "Claudius",
+          "right": "Ordered Jews to leave Rome"
+        },
+        {
+          "left": "Justus",
+          "right": "Whose house Paul entered"
+        }
+      ],
+      "explain": "God gave Paul friends in a new city."
+    }
+  ],
+  "reflection": "How can your daily work serve God's purposes?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

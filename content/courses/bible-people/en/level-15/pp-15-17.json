@@ -6,59 +6,59 @@
   "position": 17,
   "version": 1,
   "status": "draft",
-  "title": "The story of the stolen lamb",
-  "passageLabel": "Nathan speaks to David in the second book of Samuel",
+  "title": "Asking God at Keilah",
+  "passageLabel": "The First Book of Samuel, the twenty-third chapter",
   "passageRef": {
-    "book": "2SA",
-    "chapter": 12,
+    "book": "1SA",
+    "chapter": 23,
     "verses": "1-14"
   },
   "estMinutes": 4,
-  "summary": "God sends Nathan to David, and the prophet tells him about a rich man who took a poor man's only lamb. David is furious and demands that the lamb be paid back four times over. Then Nathan says that David himself is that man, and David makes no excuse.",
+  "summary": "When the Philistines attacked Keilah, David asked the Lord whether to go, and the Lord said yes. Later God told him that the men of Keilah would deliver him to Saul, so he left.",
   "exercises": [
     {
       "id": "pp-15-17-e1",
       "type": "true_false",
-      "statement": "David ordered Nathan to leave after hearing his words.",
-      "answer": false,
-      "explain": "He did not send him away, but admitted his sin."
+      "statement": "David inquired of the Lord before he went to fight.",
+      "answer": true,
+      "explain": "He did not trust only his own judgment."
     },
     {
       "id": "pp-15-17-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God sends Nathan to the king",
-        "David hears about the stolen lamb",
-        "David demands that it be paid for",
-        "Nathan speaks of forgiveness"
+        "David hears that Keilah is attacked",
+        "He asks the Lord and defeats the enemy",
+        "He asks whether Keilah will give him up",
+        "He leaves with his men"
       ],
-      "explain": "David's greatness here is that he did not defend himself."
+      "explain": "Asking God kept him from a trap."
     },
     {
       "id": "pp-15-17-e3",
       "type": "multiple_choice",
-      "prompt": "Why did the rich man take the poor man's lamb?",
+      "prompt": "What did David do when his men were afraid to go to Keilah?",
       "options": [
-        "He had no money left",
-        "The poor man owed him",
-        "His flock was ill",
-        "He did not want to use one of his own"
+        "He attacked without asking",
+        "He hid in a cave",
+        "He sent them home",
+        "He inquired of the Lord again"
       ],
       "answer": 3,
-      "explain": "The one who had very much took from the one who had almost nothing."
+      "explain": "Their fear led him back to God."
     },
     {
       "id": "pp-15-17-e4",
       "type": "fill_gap",
-      "text": "Nathan told David that God had taken away his sin and that he would not ___.",
+      "text": "Arise, go down to Keilah; for I will deliver the ___ into thine hand.",
       "options": [
-        "reign",
-        "sleep",
-        "die"
+        "Moabites",
+        "Amalekites",
+        "Philistines"
       ],
       "answer": 2,
-      "explain": "Forgiveness came as soon as he confessed, but the pain he had caused did remain."
+      "explain": "God gave a clear promise."
     },
     {
       "id": "pp-15-17-e5",
@@ -66,26 +66,26 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The rich man",
-          "right": "David in the story"
+          "left": "Keilah",
+          "right": "City David saved"
         },
         {
-          "left": "The poor man",
-          "right": "Uriah in the story"
+          "left": "Abiathar",
+          "right": "Brought the ephod"
         },
         {
-          "left": "The lamb",
-          "right": "What was taken"
+          "left": "Saul",
+          "right": "Thought God had delivered David into his hand"
         },
         {
-          "left": "Nathan",
-          "right": "Tells the truth to the king"
+          "left": "Wilderness",
+          "right": "Where David then stayed"
         }
       ],
-      "explain": "Nathan risked his life in order to bring the king back."
+      "explain": "David listened and moved when God warned him."
     }
   ],
-  "reflection": "How do you answer when someone shows you your mistake?",
+  "reflection": "What decision could you bring to God before acting?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-4-15",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 4,
+  "position": 15,
+  "version": 1,
+  "status": "draft",
+  "title": "A father's second blessing",
+  "passageLabel": "The Book of Genesis, the twenty-eighth chapter",
+  "passageRef": {
+    "book": "GEN",
+    "chapter": 28,
+    "verses": "1-9"
+  },
+  "estMinutes": 4,
+  "summary": "Isaac called Jacob, charged him not to marry a Canaanite and sent him to Rebekah's family. This time he blessed him openly and asked that the blessing of Abraham would rest on him and his offspring.",
+  "exercises": [
+    {
+      "id": "pp-4-15-e1",
+      "type": "true_false",
+      "statement": "Isaac knowingly blessed Jacob before sending him away.",
+      "answer": true,
+      "explain": "This time there was no disguise, and the promise of Abraham was named."
+    },
+    {
+      "id": "pp-4-15-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Jacob",
+          "right": "Sent to Padanaram"
+        },
+        {
+          "left": "Bethuel",
+          "right": "Rebekah's father"
+        },
+        {
+          "left": "Laban",
+          "right": "Rebekah's brother"
+        },
+        {
+          "left": "Esau",
+          "right": "Saw this and took another wife"
+        }
+      ],
+      "explain": "A father who had been deceived still blessed his son."
+    },
+    {
+      "id": "pp-4-15-e3",
+      "type": "multiple_choice",
+      "prompt": "Whose blessing did Isaac ask God to give to Jacob?",
+      "options": [
+        "The blessing of Laban",
+        "The blessing of Noah",
+        "The blessing of Abraham",
+        "The blessing of Abimelech"
+      ],
+      "answer": 2,
+      "explain": "The line of promise was now clearly passed on."
+    },
+    {
+      "id": "pp-4-15-e4",
+      "type": "fill_gap",
+      "text": "God Almighty bless thee, and make thee fruitful, and ___ thee.",
+      "options": [
+        "multiply",
+        "hide",
+        "humble"
+      ],
+      "answer": 0,
+      "explain": "Isaac's words echo the promises made to his father."
+    },
+    {
+      "id": "pp-4-15-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Isaac calls Jacob",
+        "He tells him not to marry a Canaanite",
+        "He blesses him with the blessing of Abraham",
+        "Jacob sets out for his mother's family"
+      ],
+      "explain": "Isaac accepted what God had purposed."
+    }
+  ],
+  "reflection": "Whom could you bless out loud, on purpose, this week?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

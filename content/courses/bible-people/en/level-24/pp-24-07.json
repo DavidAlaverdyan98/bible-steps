@@ -1,0 +1,93 @@
+{
+  "id": "pp-24-07",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 24,
+  "position": 7,
+  "version": 1,
+  "status": "draft",
+  "title": "Not a hair singed",
+  "passageLabel": "The Book of Daniel, the third chapter",
+  "passageRef": {
+    "book": "DAN",
+    "chapter": 3,
+    "verses": "26-30"
+  },
+  "estMinutes": 4,
+  "summary": "The king called the three out, and all saw that the fire had no power over them. He blessed their God, who sent his angel and delivered his servants that trusted in him.",
+  "exercises": [
+    {
+      "id": "pp-24-07-e1",
+      "type": "fill_gap",
+      "text": "Blessed be the God of Shadrach, Meshach, and Abed-nego, who hath sent his ___.",
+      "options": [
+        "angel",
+        "army",
+        "thunder"
+      ],
+      "answer": 0,
+      "explain": "The king saw God's hand."
+    },
+    {
+      "id": "pp-24-07-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The king calls them out",
+        "Officials see they are unhurt",
+        "The king blesses their God",
+        "He makes a decree about their God"
+      ],
+      "explain": "The test became a testimony."
+    },
+    {
+      "id": "pp-24-07-e3",
+      "type": "true_false",
+      "statement": "Their hair was not singed, and no smell of fire was on them.",
+      "answer": true,
+      "explain": "The deliverance was complete."
+    },
+    {
+      "id": "pp-24-07-e4",
+      "type": "multiple_choice",
+      "prompt": "Whom did the king praise?",
+      "options": [
+        "The God of the three friends",
+        "The golden image",
+        "Daniel alone",
+        "The Chaldeans"
+      ],
+      "answer": 0,
+      "explain": "Even the king now spoke of their God."
+    },
+    {
+      "id": "pp-24-07-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Hair",
+          "right": "Not singed"
+        },
+        {
+          "left": "Coats",
+          "right": "Not changed"
+        },
+        {
+          "left": "Smell",
+          "right": "None of fire"
+        },
+        {
+          "left": "Angel",
+          "right": "Sent to deliver"
+        }
+      ],
+      "explain": "The witness of their faith reached the king."
+    }
+  ],
+  "reflection": "Who might be watching how you face a hard test?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

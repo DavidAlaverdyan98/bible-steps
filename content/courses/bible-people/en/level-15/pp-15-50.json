@@ -1,0 +1,93 @@
+{
+  "id": "pp-15-50",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 15,
+  "position": 50,
+  "version": 1,
+  "status": "draft",
+  "title": "Stones and curses",
+  "passageLabel": "The Second Book of Samuel, the sixteenth chapter",
+  "passageRef": {
+    "book": "2SA",
+    "chapter": 16,
+    "verses": "5-14"
+  },
+  "estMinutes": 4,
+  "summary": "Shimei cursed David and threw stones as he fled. Abishai wanted to kill him, but David said perhaps the Lord would look on his affliction and repay him good.",
+  "exercises": [
+    {
+      "id": "pp-15-50-e1",
+      "type": "fill_gap",
+      "text": "It may be that the Lord will look on mine ___, and that the Lord will requite me good for his cursing this day.",
+      "options": [
+        "affliction",
+        "treasure",
+        "army"
+      ],
+      "answer": 0,
+      "explain": "He hoped in God's mercy in a bitter hour."
+    },
+    {
+      "id": "pp-15-50-e2",
+      "type": "multiple_choice",
+      "prompt": "What did Shimei do to David on the road?",
+      "options": [
+        "Offered an army",
+        "Gave him bread",
+        "Cursed him and threw stones",
+        "Washed his feet"
+      ],
+      "answer": 2,
+      "explain": "David met it with restraint."
+    },
+    {
+      "id": "pp-15-50-e3",
+      "type": "true_false",
+      "statement": "David ordered Abishai to kill Shimei for cursing him.",
+      "answer": false,
+      "explain": "David refused to let Abishai silence Shimei by killing him. He accepted humiliation and left it with God."
+    },
+    {
+      "id": "pp-15-50-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "David passes Bahurim",
+        "Shimei curses and throws stones",
+        "Abishai asks to kill him",
+        "David forbids it and rests later"
+      ],
+      "explain": "Not every insult needs an answer."
+    },
+    {
+      "id": "pp-15-50-e5",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Shimei",
+          "right": "A man of Saul's family"
+        },
+        {
+          "left": "Abishai",
+          "right": "Wanted to take off his head"
+        },
+        {
+          "left": "Dust",
+          "right": "Shimei cast it into the air"
+        },
+        {
+          "left": "Weary",
+          "right": "David and the people were when they arrived"
+        }
+      ],
+      "explain": "Patience can be stronger than revenge."
+    }
+  ],
+  "reflection": "When could you let an insult pass and trust God?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

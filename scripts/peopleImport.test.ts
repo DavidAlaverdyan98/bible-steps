@@ -13,8 +13,8 @@ const lesson = (
 const person = (lessons: string[]) => ({
   id: 'noah',
   order: 2,
-  name: { en: 'Noah', hy: 'Նոյ' },
-  subtitle: { en: 'He built the ark', hy: 'Նա կառուցեց տապանը' },
+  name: { en: 'Noah', hy: 'Նոյ', ru: 'Ной' },
+  subtitle: { en: 'He built the ark', hy: 'Նա կառուցեց տապանը', ru: 'Он построил ковчег' },
   icon: 'ark',
   lessons,
   related: [],
@@ -47,14 +47,21 @@ describe('People of the Bible import (D98)', () => {
     ]);
   });
 
-  it('D98: lessons sit where they say, and people.json matches them', () => {
-    const files = [lesson('pp-2-01', 'en', 2, 1), lesson('pp-2-01', 'hy', 2, 1)];
+  it('D98, D99: lessons sit where they say, and people.json matches them in hy, en and ru', () => {
+    const files = [
+      lesson('pp-2-01', 'en', 2, 1),
+      lesson('pp-2-01', 'hy', 2, 1),
+      lesson('pp-2-01', 'ru', 2, 1),
+    ];
     expect(checkPeopleImport(people(person(['pp-2-01'])), files)).toEqual([]);
     // A person without lessons yet is fine: the app hides them.
     expect(checkPeopleImport(people(person([])), [])).toEqual([]);
     const moved = { ...files[0]!, path: 'content/courses/bible-people/en/level-3/pp-2-01.json' };
-    expect(checkPeopleImport(people(person(['pp-2-01'])), [moved, files[1]!])).toContain(
+    expect(checkPeopleImport(people(person(['pp-2-01'])), [moved, files[1]!, files[2]!])).toContain(
       `${moved.path}: should be at content/courses/bible-people/en/level-2/pp-2-01.json`,
+    );
+    expect(checkPeopleImport(people(person(['pp-2-01'])), files.slice(0, 2))).toContain(
+      'content/people.json › noah.lessons: pp-2-01 has no ru lesson',
     );
     expect(checkPeopleImport(people(person(['pp-2-01'])), files.slice(0, 1))).toContain(
       'content/people.json › noah.lessons: pp-2-01 has no hy lesson',

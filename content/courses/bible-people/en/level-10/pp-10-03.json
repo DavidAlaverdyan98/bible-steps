@@ -6,27 +6,27 @@
   "position": 3,
   "version": 1,
   "status": "draft",
-  "title": "Thirsty after the victory",
-  "passageLabel": "Samson and the men of Judah in the book of Judges",
+  "title": "The lion and the honey",
+  "passageLabel": "The Book of Judges, the fourteenth chapter",
   "passageRef": {
     "book": "JDG",
-    "chapter": 15,
-    "verses": "9-20"
+    "chapter": 14,
+    "verses": "1-9"
   },
   "estMinutes": 4,
-  "summary": "Three thousand men of his own people come to tie Samson up and hand him over, because they are afraid of the Philistines. The ropes fall from his arms like burnt thread, and he wins a great fight alone. Then he nearly dies of thirst and calls to God, who opens a spring for him.",
+  "summary": "Samson went down to Timnath and wished to marry a Philistine woman. On the way a young lion roared at him, the Spirit came on him, and later he found honey in its body.",
   "exercises": [
     {
       "id": "pp-10-03-e1",
       "type": "fill_gap",
-      "text": "Samson fought with the ___ of a donkey.",
+      "text": "The Spirit of the Lord came ___ upon him.",
       "options": [
-        "jawbone",
-        "saddle",
-        "tail"
+        "mightily",
+        "slowly",
+        "quietly"
       ],
       "answer": 0,
-      "explain": "He had no real weapon at all."
+      "explain": "Samson's strength was a gift, not only muscle."
     },
     {
       "id": "pp-10-03-e2",
@@ -34,58 +34,58 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "The men of Judah",
-          "right": "Prefer quiet to freedom"
+          "left": "Timnath",
+          "right": "Where Samson saw the woman"
         },
         {
-          "left": "The new ropes",
-          "right": "Melt like burnt flax"
+          "left": "Young lion",
+          "right": "Roared against him"
         },
         {
-          "left": "The thirst",
-          "right": "Shows that Samson is weak too"
+          "left": "Honey",
+          "right": "Found in the carcass"
         },
         {
-          "left": "The spring",
-          "right": "God's answer to a prayer"
+          "left": "Parents",
+          "right": "Were not told where it came from"
         }
       ],
-      "explain": "The strongest man needed water like everyone else."
+      "explain": "Strength and secrecy already appear in his story."
     },
     {
       "id": "pp-10-03-e3",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "The men of Judah find Samson",
-        "They tie him up",
-        "He breaks the ropes and fights",
-        "God gives him water"
+        "Samson wants a Philistine wife",
+        "A lion roars on the way",
+        "The Spirit comes upon him",
+        "He later finds honey in the lion"
       ],
-      "explain": "Here Samson prays for the first time in his story."
+      "explain": "His life was mixed with gifts and wilful choices."
     },
     {
       "id": "pp-10-03-e4",
       "type": "multiple_choice",
-      "prompt": "What did Samson ask the men of Judah to promise?",
+      "prompt": "What did Samson later find in the carcass of the lion?",
       "options": [
-        "That they would not kill him themselves",
-        "That they would fight beside him",
-        "That they would bring him water",
-        "That they would make him king"
+        "A swarm of bees and honey",
+        "A bag of silver coins",
+        "A nest of birds",
+        "A spring of water"
       ],
       "answer": 0,
-      "explain": "He let his own people tie him with two new ropes."
+      "explain": "He ate it and gave some to his parents."
     },
     {
       "id": "pp-10-03-e5",
       "type": "true_false",
-      "statement": "Samson won and then felt that he needed nothing more.",
+      "statement": "Samson killed the lion with a sword that he carried in his hand.",
       "answer": false,
-      "explain": "He was so thirsty that he thought he would die, and he cried out to the Lord."
+      "explain": "Samson tore the lion apart although he had nothing in his hand. The Spirit of the Lord came mightily upon him."
     }
   ],
-  "reflection": "What need reminds you that you cannot live by your own strength?",
+  "reflection": "Which gift from God do you sometimes use carelessly?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

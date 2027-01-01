@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-49",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 49,
+  "version": 1,
+  "status": "draft",
+  "title": "Seventy elders and the quail",
+  "passageLabel": "The Book of Numbers, the eleventh chapter",
+  "passageRef": {
+    "book": "NUM",
+    "chapter": 11,
+    "verses": "16-35"
+  },
+  "estMinutes": 4,
+  "summary": "God told Moses to gather seventy elders and put some of the spirit upon them to share the load. A wind then brought quails from the sea, and Moses wished that all God's people were prophets.",
+  "exercises": [
+    {
+      "id": "pp-7-49-e1",
+      "type": "true_false",
+      "statement": "Moses was jealous and wanted to be the only prophet.",
+      "answer": false,
+      "explain": "Moses wished that all the Lord's people were prophets. He was not jealous when others received the gift."
+    },
+    {
+      "id": "pp-7-49-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Seventy elders",
+          "right": "Chosen to help Moses"
+        },
+        {
+          "left": "Eldad and Medad",
+          "right": "Prophesied in the camp"
+        },
+        {
+          "left": "Joshua",
+          "right": "Asked Moses to forbid them"
+        },
+        {
+          "left": "Moses",
+          "right": "Would have all God's people prophets"
+        }
+      ],
+      "explain": "Generous leaders rejoice when others are gifted."
+    },
+    {
+      "id": "pp-7-49-e3",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God commands Moses to choose elders",
+        "The spirit rests upon them",
+        "Two men prophesy in the camp",
+        "A wind brings quails from the sea"
+      ],
+      "explain": "God answered both the burden and the hunger."
+    },
+    {
+      "id": "pp-7-49-e4",
+      "type": "fill_gap",
+      "text": "Is the Lord's hand waxed ___?",
+      "options": [
+        "silent",
+        "short",
+        "strong"
+      ],
+      "answer": 1,
+      "explain": "God's power is never too small for the need."
+    },
+    {
+      "id": "pp-7-49-e5",
+      "type": "multiple_choice",
+      "prompt": "What did God put upon the seventy elders?",
+      "options": [
+        "Crowns of gold from Egypt",
+        "Heavy chains of office",
+        "Some of the spirit that was on Moses",
+        "White garments of linen"
+      ],
+      "answer": 2,
+      "explain": "They were to bear the burden with him."
+    }
+  ],
+  "reflection": "How do you react when God gives gifts to someone else?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

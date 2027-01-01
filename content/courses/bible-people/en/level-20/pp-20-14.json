@@ -1,0 +1,93 @@
+{
+  "id": "pp-20-14",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 20,
+  "position": 14,
+  "version": 1,
+  "status": "draft",
+  "title": "The desert blooms",
+  "passageLabel": "The Book of Isaiah, the thirty-fifth chapter",
+  "passageRef": {
+    "book": "ISA",
+    "chapter": 35,
+    "verses": "1-10"
+  },
+  "estMinutes": 4,
+  "summary": "Isaiah saw the desert rejoicing and blossoming as God comes to save. The blind will see, the lame will leap, and the redeemed will walk a highway of holiness to Zion with joy.",
+  "exercises": [
+    {
+      "id": "pp-20-14-e1",
+      "type": "fill_gap",
+      "text": "Then the eyes of the blind shall be opened, and the ears of the deaf shall be ___.",
+      "options": [
+        "closed",
+        "unstopped",
+        "covered"
+      ],
+      "answer": 1,
+      "explain": "God restores what is broken."
+    },
+    {
+      "id": "pp-20-14-e2",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The wilderness rejoices",
+        "The weak are told to be strong",
+        "The blind see and the lame leap",
+        "The redeemed come to Zion with songs"
+      ],
+      "explain": "God's coming brings joy to dry places."
+    },
+    {
+      "id": "pp-20-14-e3",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Desert",
+          "right": "Blossoms as the rose"
+        },
+        {
+          "left": "Weak hands",
+          "right": "To be strengthened"
+        },
+        {
+          "left": "Highway",
+          "right": "The way of holiness"
+        },
+        {
+          "left": "Sorrow and sighing",
+          "right": "Shall flee away"
+        }
+      ],
+      "explain": "The journey ends in everlasting joy."
+    },
+    {
+      "id": "pp-20-14-e4",
+      "type": "multiple_choice",
+      "prompt": "What will the lame man do?",
+      "options": [
+        "Stay seated",
+        "Stand guard",
+        "Leap as a hart",
+        "Hide in a cave"
+      ],
+      "answer": 2,
+      "explain": "The healing is full and joyful."
+    },
+    {
+      "id": "pp-20-14-e5",
+      "type": "true_false",
+      "statement": "God tells the weak to strengthen their hands and not to fear.",
+      "answer": true,
+      "explain": "Hope gives strength before the change comes."
+    }
+  ],
+  "reflection": "What dry place in your life needs water?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

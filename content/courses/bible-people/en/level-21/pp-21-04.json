@@ -6,34 +6,34 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "The broken yoke",
-  "passageLabel": "Jeremiah and Hananiah in the book of Jeremiah",
+  "title": "The temple sermon",
+  "passageLabel": "The Book of Jeremiah, the seventh chapter",
   "passageRef": {
     "book": "JER",
-    "chapter": 28,
-    "verses": "1-17"
+    "chapter": 7,
+    "verses": "1-15"
   },
   "estMinutes": 4,
-  "summary": "Jeremiah wears a wooden yoke on his neck to show that Babylon will rule for a long time. The prophet Hananiah says the opposite: in two years everything will be fine. In front of the people he takes the yoke from Jeremiah and breaks it.",
+  "summary": "Jeremiah stood in the gate of the Lord's house and told the people not to trust lying words about the temple. God asked them to change their ways and stop oppressing the weak.",
   "exercises": [
     {
       "id": "pp-21-04-e1",
       "type": "true_false",
-      "statement": "Jeremiah wished that Hananiah's good news were true.",
-      "answer": true,
-      "explain": "He said amen, but he knew that God had spoken differently."
+      "statement": "Jeremiah spoke only in secret and far from the Lord's house.",
+      "answer": false,
+      "explain": "Jeremiah spoke in the gate of the Lord's house. He addressed worshippers themselves."
     },
     {
       "id": "pp-21-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "Hananiah promises quick peace",
-        "He breaks the yoke",
-        "God speaks to Jeremiah",
-        "Hananiah dies in the same year"
+        "Jeremiah stands in the gate",
+        "He warns against trusting lying words",
+        "He calls for changed deeds",
+        "He asks if the house has become a den of robbers"
       ],
-      "explain": "Time showed which prophet had told the truth."
+      "explain": "Worship without justice is rejected."
     },
     {
       "id": "pp-21-04-e3",
@@ -41,51 +41,51 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Hananiah",
-          "right": "Says what people like to hear"
+          "left": "Stranger and widow",
+          "right": "Not to be oppressed"
         },
         {
-          "left": "Jeremiah",
-          "right": "Says what is true"
+          "left": "Lying words",
+          "right": "That cannot profit"
         },
         {
-          "left": "The wooden yoke",
-          "right": "A sign that all could see"
+          "left": "Den of robbers",
+          "right": "What the house had become in their eyes"
         },
         {
-          "left": "The two years",
-          "right": "A false promise"
+          "left": "Amend",
+          "right": "Change your ways"
         }
       ],
-      "explain": "Popular words are not always God's words."
+      "explain": "God wants justice, not empty worship."
     },
     {
       "id": "pp-21-04-e4",
       "type": "multiple_choice",
-      "prompt": "What did Jeremiah do when his yoke was broken?",
+      "prompt": "What did the people keep repeating?",
       "options": [
-        "He went his way",
-        "He struck Hananiah",
-        "He laughed loudly",
-        "He made a golden one"
+        "The temple of the Lord",
+        "The law of Moses",
+        "The king's name",
+        "The name of Egypt"
       ],
       "answer": 0,
-      "explain": "He waited until God gave him an answer."
+      "explain": "They thought the building would protect them."
     },
     {
       "id": "pp-21-04-e5",
       "type": "fill_gap",
-      "text": "You have broken a yoke of wood, but you will get a yoke of ___.",
+      "text": "Amend your ways and your ___, and I will cause you to dwell in this place.",
       "options": [
-        "straw",
-        "iron",
-        "silver"
+        "clothes",
+        "doings",
+        "songs"
       ],
       "answer": 1,
-      "explain": "Pleasant lies make the burden heavier in the end."
+      "explain": "Words alone were not enough."
     }
   ],
-  "reflection": "How do you tell the difference between a pleasant word and a true one?",
+  "reflection": "Is there a habit you rely on that does not change your heart?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

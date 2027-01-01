@@ -8,18 +8,18 @@ translation files, never hard-coded.
 
 ```mermaid
 flowchart TD
-  subgraph ONB["First run"]
-    S01["S01 Language"] --> S02["S02 First course"] --> S03["S03 Daily goal"]
+  subgraph ONB["First run (D106)"]
+    S01["S01 Language"] --> START["Start page (S11, start mode)"]
   end
-  S03 --> S06
+  START -->|"signed in, or guest"| S04
   subgraph LES["Lesson player"]
     S06["S06 Lesson intro"] --> S07["S07 Exercise"]
     S07 --> S08["S08 Feedback"]
     S08 --> S07
     S08 --> S09["S09 Lesson complete"]
   end
-  S09 -->|"first lesson, no account (Step 2)"| S11["S11 Sign up + consent"]
   S09 --> S04
+  S04 -->|"weekly card, no account"| S11["S11 Sign up + consent"]
   S11 --> S04
   subgraph TABS["Tabs"]
     S04["S04 Home"]
@@ -30,11 +30,10 @@ flowchart TD
   S04 --> S06
   S04 --> S15["S15 Practice (Step 3)"]
   S15 --> S07
-  S14 --> S05["S05 Course path"]
+  S14 -->|"a course (D106)"| S04
   S14 --> S26["S26 Bible Heroes (D98)"]
   S26 --> S27["S27 Person"]
   S27 --> S06
-  S05 --> S06
   S10 --> SET["Settings (D87)"]
   SET --> S13["S13 Account (Step 2)"]
   S19 --> S20["S20 Add friend"]
@@ -63,7 +62,7 @@ one of these screens, open its picture.
 | Screen | Picture |
 |---|---|
 | S01 | [S01-language.png](sketches/S01-language.png) |
-| S03 | [S03-daily-goal.png](sketches/S03-daily-goal.png) |
+| S03 | [S03-daily-goal.png](sketches/S03-daily-goal.png) (screen removed by D106; the goal options live on in Settings) |
 | S04 | [S04-home.png](sketches/S04-home.png) |
 | S05 | [Lamp-lit road](sketches/S05-lamp-road.png) |
 | S06 | [S06-lesson-intro.png](sketches/S06-lesson-intro.png) |
@@ -81,17 +80,17 @@ one of these screens, open its picture.
 
 | ID | Screen | Route | Step |
 |---|---|---|---|
-| S01 | Language | `onboarding/index` | 1 (+ "I already have an account" in 2) |
-| S02 | First course | `onboarding/course` | 1 |
-| S03 | Daily goal | `onboarding/goal` | 1 |
+| S01 | Language | `onboarding/index` | 1 (then the start page, D106) |
+| S02 | (removed by D106: Simple Bible by default) | — | — |
+| S03 | (removed by D106: the 10-minute default, Settings) | — | — |
 | S04 | Home | `(tabs)/index` | 1, grows in 3 and 4 |
-| S05 | Course path | part of Home in Step 1; `course/[courseId]` in 3 | 1, 3 |
+| S05 | Course path | part of Home (the course page `course/[courseId]` was removed by D106) | 1, 3 |
 | S06 | Lesson intro | `lesson/[lessonId]` | 1 |
 | S07 | Exercise | inside the lesson route | 1 (2 types), 3 (5 types) |
 | S08 | Feedback | sheet over S07 | 1 |
 | S09 | Lesson complete | inside the lesson route | 1 |
 | S10 | Me and settings | `(tabs)/me`, `settings`, `settings/blocked` (D87) | 1, grows in 2, 3, 4 and 5 |
-| S11 | Sign up and consent | `sign-up` | 2 |
+| S11 | Sign up and consent; the start page (D106) | `sign-up`, `sign-up?mode=start` | 2 |
 | S12 | (merged into S11) | — | — |
 | S13 | Account | `account` | 2 |
 | S14 | Course catalog | `(tabs)/courses` | 3 |
@@ -112,19 +111,18 @@ one of these screens, open its picture.
 ## Onboarding
 
 **S01 Language (R1).** The hero waves at the top with a speech bubble ("Hi! Let's learn the Bible
-together, a few minutes a day."). Below, two large buttons, each written in its own language: «Հայերեն» and
-"English". Preselected from the phone's language (Armenian if the phone is set to Armenian, else
-English). Choosing one switches the UI at once and moves on. From Step 2, a quiet link at the bottom:
-"I already have an account" → S11 in sign-in mode.
+together, a few minutes a day."). Below, one large button per language, each written in its own
+language: «Հայերեն», "English", «Русский». Preselected from the phone's language. Choosing one
+switches the UI at once and moves on to the start page (D106).
 
-**S02 First course (R1, R2).** Title "What would you like to learn first?". One card per course
-(title, one-line description, number of lessons). In Step 1 only Simple Bible exists, followed by a
-muted line "More courses are coming". Tapping a card selects it and moves on.
-
-**S03 Daily goal (R1).** Four options as large cards: 5, 10, 15, 20 minutes, with a short word each
-(Light, Steady, Serious, Intense); 10 is preselected. Under them: "You can change this any time."
-"Start the first lesson" opens S06 for the first lesson of the chosen course. Onboarding counts as
-done once a goal is chosen.
+**Start page (D106, S11 in start mode).** Shown the first time and after signing out. The large
+waving lamp, "Welcome to Bible Steps" and one line; Sign in with Apple (iPhone), Sign in with
+Google, Continue with email (D105), and a full-width "Continue as
+a guest" with "As a guest, your progress is only on this phone." under it. Everything scrolls (200%
+text on small phones). No boxes here: a new account gets the three boxes right after signing in
+(D58). Signing in or "Continue as a guest" opens Home with Simple Bible at level 1 and nothing
+behind it (Android Back leaves the app). The old course (S02) and goal (S03) questions and the
+first lesson are gone: the goal is 10 minutes until changed in Settings.
 
 ## Home
 
@@ -145,7 +143,7 @@ For a signed-in learner, the streak and minutes are shared across courses. Start
 refresh them from sync. Include unsent results only as a preview until the next verdict.
 Use the server's day and saved time zone for confirmed totals (R29, D60, D71).
 
-**S05 Course path (R4, D38, D85).** Home and the course screen share one scrolling road: night
+**S05 Course path (R4, D38, D85).** Home shows the scrolling road (D106: the separate course screen is gone): night
 in dark mode, day in light mode.
 Show the current road with finished levels below. Keep later roads hidden. Returning from
 S16, play the sunrise once, reveal the next road, move the single marker to its top and
@@ -186,6 +184,14 @@ lesson's progress won't be saved." with Leave and Stay, in a HeroSheet (D88).
 - Wrong answers show "Not quite", a kind line, the correct answer and its explanation together,
   then an orange "Got it". The hero looks surprised (`oops`). Only questions that will repeat
   say "This one comes back at the end of the lesson."
+- The answers stay visible (right or wrong alike). The sheet takes at most about 40% of the
+  screen; a long explanation scrolls inside it and the action stays visible. It has no dark layer
+  and lets the exercise scroll under it, with room at the bottom as tall as the sheet; the exercise
+  scrolls by itself so the answer chosen and the right one sit above the sheet. The answers are
+  locked, and × waits until the sheet closes. The chosen option is marked wrong (red, ✗) and the
+  right one right (green, ✓); in match pairs each item whose first try was wrong is marked wrong,
+  in put-in-order each misplaced item. When both can't fit above the sheet (small phone, large
+  text), the sheet also says "Your answer" next to the right answer.
 - The hero sits on the top edge. Sounds and haptics follow D37. With reduced motion the panel
   appears instantly and the hero stays still. The screen reader announces the result and the explanation,
   then focus moves to the action.
@@ -193,8 +199,14 @@ lesson's progress won't be saved." with Leave and Stay, in a HeroSheet (D88).
 **S09 Lesson complete (R8, R10).** "+4 minutes"; the today ring moving toward the goal; streak
 preview; confetti, the minutes counting up and the hero celebrating (none of the movement with
 reduce motion); when today's goal is met, the ring turns gold and the flame grows. The lesson's reflection question under "Something to think about" (not graded, no
-text box). From Step 2, a quiet sync note ("Saved" or "Will save when you're online"). "Continue" →
-Home, or → S11 after the very first lesson if not signed in.
+text box). Layout, the same in every language: the hero in the middle of the top edge, × in the
+top-right corner; the title centred under the hero, at heading size so it stays on one line at
+100% text (when large text wraps it, a short last word stays with the one before it); the hero's
+line centred under it, never repeating the minutes; one row with the ring on the left and, centred
+on its right, "+4 minutes" over the streak; the sync note on its own small centred line; then the
+reflection and "Continue", which stays pinned while the rest scrolls. A lesson finished too quickly
+(D71) shows its note in place of the hero's line and no "+ minutes". From Step 2, a quiet sync note ("Saving…", "Saved", or why it isn't saved yet, D100). "Continue" →
+Home (D106: never S11; without an account the first lesson starts the weekly Home card's clock).
 
 **S16 Level and course complete (Step 3, D67).** After the last lesson of a level: "Level 1
 complete" and what the next level is about. After the last lesson of a course: "Course complete"
@@ -218,27 +230,40 @@ Language plus "All settings". The gear opens Settings, which holds every item be
   support email, D80).
 - Step 5: Share usage data (analytics consent, R41), Send crash reports.
 
-**S13 Account (R28).** Signed in with Apple or Google (email shown); Sign out (confirm; clears this
+**S13 Account (R28).** Signed in with Apple, Google or email (email shown); Change
+password (accounts made with email, D105: current and new password); Sign out (confirm; clears this
 phone's data, the account stays on the server); Delete account: lists exactly what is deleted
 (profile, progress, friends, challenges), two confirmations, then the app returns to S01.
 
 ## Sign up
 
-**S11 Sign up and consent (R25, R27, D22, D34).** Title "Save your progress". One line on why (keep
+**S11 Sign up and consent (R25, R27, D22, D34, D104).** Title "Save your progress". One line on why (keep
 your streak, learn on any phone, add friends later). Three required checkboxes: "I agree that Bible
 Steps stores my learning progress" (link to the privacy policy; a one-line note that progress in a
 Bible app can show interest in faith), "I accept the terms" (link), "I am 16 or older". Buttons:
-Sign in with Apple (iPhone), Sign in with Google; enabled only when all three are checked. In
+Sign in with Apple (iPhone), Sign in with Google, Continue with email (D105); enabled only when all three are checked. Email opens a
+panel on S11: sign up (email, password with Show/Hide, "I already have an account"), sign in
+("Forgot password?", "Create a new account"), "Forgot password" (email, then code and new
+password), and the 6-digit code with "Send a new code" after 60 seconds and "No code? Check spam.
+You may already have an account: sign in or reset your password." with Sign in and Reset
+password buttons. In
 sign-in mode (from S01) the checkboxes are skipped for existing accounts that already consented.
+Signed out in sign-up mode (D104): one more line, "Without an account, your progress is only on
+this phone. If you delete the app, it's lost.", and a "Not now" button: back where the person came
+from (Friends, an invite, Me, the Home card). Home shows a "Save your progress" card at most once a
+week (first 7 days after the first lesson, D106), a guest's one line "As a guest, your progress is
+only on this phone." otherwise, and Me shows a card while there is no account.
 
 ## Courses and Practice (Step 3)
 
 **S14 Course catalog (R2, R3, R5, R6).** Every course as a card: title, description, levels, your
-progress if added. Buttons: Add / Continue / Remove from my courses (keeps progress, R5).
+progress if added. Buttons: Add / Continue / Remove from my courses (keeps progress, R5). D106:
+tapping a card or its Add / Continue button shows that course on Home (Learn tab) at its current
+lesson, adding it first if needed; Home keeps that course after a restart.
 Courses are unlimited and share one daily goal (R6, R7).
 “Learning now” marks the course shown on Home (R9).
 
-**S26 Bible Heroes (D98, D99; "People of the Bible" inside the code).** A folder card in S14,
+**S26 Bible Heroes (D98, D107; "People of the Bible" inside the code).** A folder card in S14,
 between "My courses" and "Add a course" (hidden when the build shows nobody, as production does
 until lessons are approved), laid out like a course card with four heroes' logos two by two in its
 tile; a tap anywhere on it opens the list: each person's logo, name,

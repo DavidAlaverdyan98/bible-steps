@@ -1,0 +1,93 @@
+{
+  "id": "pp-31-32",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 31,
+  "position": 32,
+  "version": 1,
+  "status": "draft",
+  "title": "Obey God rather than men",
+  "passageLabel": "The Acts of the Apostles, the fifth chapter",
+  "passageRef": {
+    "book": "ACT",
+    "chapter": 5,
+    "verses": "17-42"
+  },
+  "estMinutes": 4,
+  "summary": "The apostles were imprisoned, and an angel opened the doors by night and told them to speak in the temple. Before the council Peter said, we ought to obey God rather than men.",
+  "exercises": [
+    {
+      "id": "pp-31-32-e1",
+      "type": "multiple_choice",
+      "prompt": "What did Peter answer the council?",
+      "options": [
+        "We ought to obey God rather than men",
+        "We are only fishermen",
+        "We will never speak again",
+        "We will leave Jerusalem"
+      ],
+      "answer": 0,
+      "explain": "Faithfulness put God first."
+    },
+    {
+      "id": "pp-31-32-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Sadducees",
+          "right": "Filled with indignation"
+        },
+        {
+          "left": "Angel",
+          "right": "Opened the doors"
+        },
+        {
+          "left": "Temple",
+          "right": "Where they taught next"
+        },
+        {
+          "left": "Gamaliel",
+          "right": "Advised to let them alone"
+        }
+      ],
+      "explain": "God's plan could not be stopped."
+    },
+    {
+      "id": "pp-31-32-e3",
+      "type": "fill_gap",
+      "text": "We ought to obey God rather than ___.",
+      "options": [
+        "angels",
+        "kings only",
+        "men"
+      ],
+      "answer": 2,
+      "explain": "This was the heart of their answer."
+    },
+    {
+      "id": "pp-31-32-e4",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "The apostles are imprisoned",
+        "An angel frees them",
+        "They teach in the temple",
+        "They answer the council"
+      ],
+      "explain": "They rejoiced to suffer shame for his name."
+    },
+    {
+      "id": "pp-31-32-e5",
+      "type": "true_false",
+      "statement": "The apostles broke down the prison doors themselves.",
+      "answer": false,
+      "explain": "An angel opened the prison doors. Then he told them to keep preaching."
+    }
+  ],
+  "reflection": "When must your loyalty to God come first?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

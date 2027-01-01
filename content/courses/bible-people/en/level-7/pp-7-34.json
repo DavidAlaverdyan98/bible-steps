@@ -1,0 +1,93 @@
+{
+  "id": "pp-7-34",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 7,
+  "position": 34,
+  "version": 1,
+  "status": "draft",
+  "title": "Commandments about God",
+  "passageLabel": "The Book of Exodus, the twentieth chapter",
+  "passageRef": {
+    "book": "EXO",
+    "chapter": 20,
+    "verses": "1-11"
+  },
+  "estMinutes": 4,
+  "summary": "God spoke his commandments, beginning with the reminder that he had brought Israel out of bondage. They were to have no other gods, make no images, honour his name and keep the sabbath holy.",
+  "exercises": [
+    {
+      "id": "pp-7-34-e1",
+      "type": "multiple_choice",
+      "prompt": "Which commandment is about the weekly day of rest?",
+      "options": [
+        "Honour thy father and thy mother",
+        "Thou shalt not covet",
+        "Thou shalt not steal",
+        "Remember the sabbath day, to keep it holy"
+      ],
+      "answer": 3,
+      "explain": "Rest and worship belong together."
+    },
+    {
+      "id": "pp-7-34-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "No other gods",
+          "right": "God alone is to be first"
+        },
+        {
+          "left": "No graven image",
+          "right": "Do not make idols"
+        },
+        {
+          "left": "God's name",
+          "right": "Do not take it in vain"
+        },
+        {
+          "left": "The sabbath",
+          "right": "Keep it holy"
+        }
+      ],
+      "explain": "These four teach how to love God."
+    },
+    {
+      "id": "pp-7-34-e3",
+      "type": "true_false",
+      "statement": "The commandments begin by recalling that God brought Israel out of Egypt.",
+      "answer": true,
+      "explain": "He saved them first and then told them how to live."
+    },
+    {
+      "id": "pp-7-34-e4",
+      "type": "fill_gap",
+      "text": "Thou shalt have no other gods ___ me.",
+      "options": [
+        "before",
+        "after",
+        "without"
+      ],
+      "answer": 0,
+      "explain": "God will not share the first place with idols."
+    },
+    {
+      "id": "pp-7-34-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "God reminds Israel of the exodus",
+        "He forbids other gods and images",
+        "He guards his holy name",
+        "He commands the sabbath rest"
+      ],
+      "explain": "Loving God comes before loving neighbour in order."
+    }
+  ],
+  "reflection": "Which of these commandments speaks to you most today?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}

@@ -6,39 +6,39 @@
   "position": 4,
   "version": 1,
   "status": "draft",
-  "title": "Under the night sky",
-  "passageLabel": "God speaks to Abram in a vision in Genesis",
+  "title": "Let there be no strife",
+  "passageLabel": "The Book of Genesis, the thirteenth chapter",
   "passageRef": {
     "book": "GEN",
-    "chapter": 15,
-    "verses": "1-21"
+    "chapter": 13,
+    "verses": "1-18"
   },
   "estMinutes": 4,
-  "summary": "Abram has everything except a child, and he tells God openly how much this hurts him. God leads him outside, lets him look at the sky and promises him a family without number. Abram trusts him, and God makes a solemn covenant with him.",
+  "summary": "The flocks of Abram and Lot became too many for them to live together, and their herdsmen quarrelled. Abram generously let Lot choose first, and then God showed Abram the whole land and promised it to him.",
   "exercises": [
     {
       "id": "pp-3-04-e1",
       "type": "fill_gap",
-      "text": "Do not be afraid, Abram, I am your ___.",
+      "text": "Let there be no strife between me and thee, for we be ___.",
       "options": [
-        "servant",
-        "guest",
-        "shield"
+        "strangers",
+        "rivals",
+        "brethren"
       ],
       "answer": 2,
-      "explain": "These are God's first words in this vision."
+      "explain": "Family peace mattered more to Abram than the better pasture."
     },
     {
       "id": "pp-3-04-e2",
       "type": "order_events",
       "prompt": "Put these events in order.",
       "items": [
-        "God says: do not be afraid",
-        "Abram speaks of his childlessness",
-        "He looks up at the sky",
-        "God makes a covenant"
+        "The herdsmen quarrel",
+        "Abram offers Lot the choice",
+        "Lot chooses the plain of Jordan",
+        "God shows Abram the land in every direction"
       ],
-      "explain": "Honest questions had a place in Abram's faith."
+      "explain": "After Abram gave way, God renewed the promise."
     },
     {
       "id": "pp-3-04-e3",
@@ -46,46 +46,46 @@
       "prompt": "Match the pairs.",
       "pairs": [
         {
-          "left": "Eliezer",
-          "right": "The servant of the house"
+          "left": "Abram",
+          "right": "Gave Lot the first choice"
         },
         {
-          "left": "The sky",
-          "right": "A picture of the promise"
+          "left": "Lot",
+          "right": "Chose the plain of Jordan"
         },
         {
-          "left": "The deep darkness",
-          "right": "Falls on Abram at sunset"
+          "left": "Sodom",
+          "right": "Its people were very wicked"
         },
         {
-          "left": "The covenant",
-          "right": "God's solemn bond"
+          "left": "Hebron",
+          "right": "Where Abram built an altar"
         }
       ],
-      "explain": "Abram asked, and God answered with more than words."
+      "explain": "Two choices led the two men in very different directions."
     },
     {
       "id": "pp-3-04-e4",
       "type": "multiple_choice",
-      "prompt": "What did God tell Abram about his descendants?",
+      "prompt": "What did Lot choose?",
       "options": [
-        "They would never leave the land",
-        "They would have no troubles",
-        "They would live in towers",
-        "They would be strangers and slaves, and then go free"
+        "The dry hills near Bethel",
+        "The coast beside the great sea",
+        "The mountains above Hebron",
+        "The well watered plain of Jordan"
       ],
       "answer": 3,
-      "explain": "God did not hide the hard years that would come first."
+      "explain": "He looked at what seemed rich, and he pitched his tent toward Sodom."
     },
     {
       "id": "pp-3-04-e5",
       "type": "true_false",
-      "statement": "Abram thought that a servant of his house would inherit everything.",
+      "statement": "Abram allowed his nephew to choose which part of the land he would take.",
       "answer": true,
-      "explain": "He named Eliezer of Damascus, because he had no son."
+      "explain": "Though he was the elder, he gave up his right for the sake of peace."
     }
   ],
-  "reflection": "What sadness could you tell God as openly as Abram did?",
+  "reflection": "Where could you give up your right in order to keep peace?",
   "meta": {
     "author": "AI draft, to be checked by David",
     "reviewedBy": []

@@ -1,0 +1,93 @@
+{
+  "id": "pp-21-13",
+  "course": "bible-people",
+  "lang": "en",
+  "level": 21,
+  "position": 13,
+  "version": 1,
+  "status": "draft",
+  "title": "Beaten and locked up",
+  "passageLabel": "The Book of Jeremiah, the twentieth chapter",
+  "passageRef": {
+    "book": "JER",
+    "chapter": 20,
+    "verses": "1-6"
+  },
+  "estMinutes": 4,
+  "summary": "Pashur, the chief governor in the Lord's house, struck Jeremiah and put him in the stocks. The next day Jeremiah was released and told Pashur that Judah would go into captivity to Babylon.",
+  "exercises": [
+    {
+      "id": "pp-21-13-e1",
+      "type": "multiple_choice",
+      "prompt": "Who was Pashur?",
+      "options": [
+        "A Babylonian king",
+        "A soldier from Egypt",
+        "A priest and chief governor in the Lord's house",
+        "A potter"
+      ],
+      "answer": 2,
+      "explain": "He should have listened, but he struck."
+    },
+    {
+      "id": "pp-21-13-e2",
+      "type": "match_pairs",
+      "prompt": "Match the pairs.",
+      "pairs": [
+        {
+          "left": "Pashur",
+          "right": "Struck the prophet"
+        },
+        {
+          "left": "High gate of Benjamin",
+          "right": "Where the stocks were"
+        },
+        {
+          "left": "Babylon",
+          "right": "Where Judah would go"
+        },
+        {
+          "left": "Lies",
+          "right": "What Pashur had prophesied"
+        }
+      ],
+      "explain": "God's messenger was not silenced."
+    },
+    {
+      "id": "pp-21-13-e3",
+      "type": "fill_gap",
+      "text": "Then Pashur smote Jeremiah the prophet, and put him in the ___.",
+      "options": [
+        "temple",
+        "pit of water",
+        "stocks"
+      ],
+      "answer": 2,
+      "explain": "They were by the house of the Lord."
+    },
+    {
+      "id": "pp-21-13-e4",
+      "type": "true_false",
+      "statement": "Pashur put Jeremiah in the stocks.",
+      "answer": true,
+      "explain": "Telling the truth brought him suffering."
+    },
+    {
+      "id": "pp-21-13-e5",
+      "type": "order_events",
+      "prompt": "Put these events in order.",
+      "items": [
+        "Pashur hears the prophecy",
+        "He strikes Jeremiah",
+        "He releases him the next day",
+        "Jeremiah speaks the hard word again"
+      ],
+      "explain": "The stocks did not stop the message."
+    }
+  ],
+  "reflection": "Where might you need courage to speak truth despite cost?",
+  "meta": {
+    "author": "AI draft, to be checked by David",
+    "reviewedBy": []
+  }
+}
