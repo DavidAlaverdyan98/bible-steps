@@ -14,7 +14,7 @@ const manifest = {
       path: 'private/bible-people/en/level-2-0123456789abcdef.json' },
   ],
 };
-let signed: string[] = [];
+const signed: string[] = [];
 const storage: PrivateStorage = {
   manifest: () => Promise.resolve(manifest),
   sign: (path, seconds) => {
