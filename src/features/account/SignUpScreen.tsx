@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import type { Provider } from '@/api/backend';
-import { MIN_ACCOUNT_AGE } from '@/domain/config.ts';
-import type { Result } from '@/lib/result';
+import { MIN_ACCOUNT_AGE, PASSWORD_MIN_CHARS } from '@/domain/config.ts';
+import { ok, type Result } from '@/lib/result';
 import { Hero } from '@/ui/hero/Hero';
 import { Button } from '@/ui/Button';
 import { Checkbox } from '@/ui/Checkbox';
@@ -12,9 +12,12 @@ import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import { spacing } from '@/ui/tokens';
 
-import type { FlowError, SignInOutcome } from './accountFlow';
-import { AppleSignInButton } from './AppleSignInButton';
+import type { SignInOutcome } from './accountFlow';
+import type { EmailSignInError } from './emailFlow';
+import { EmailSignIn, type EmailActions } from './EmailSignIn';
 import type { LocalTestAccount, LocalTestAccountId } from './localTestAccounts';
+import { SignInButtons } from './SignInButtons';
+import { signInErrorKey } from './signInErrors';
 import { LocalSaveWarning } from '../lesson/LocalSaveWarning';
 import { LoseUnsavedSheet } from './LoseUnsavedSheet';
 import { OtherAccountsLessons } from './OtherAccountsLessons';
@@ -31,9 +34,16 @@ export type SignUpScreenProps = {
   googleShown: boolean;
   privacyUrl: string | undefined;
   termsUrl: string | undefined;
-  onProvider: (provider: Provider) => Promise<Result<SignInOutcome, FlowError>>;
-  onAccept: () => Promise<Result<SignInOutcome, FlowError>>;
-  onCancel: () => Promise<Result<true, FlowError>>;
+  onProvider: (provider: Provider) => Promise<Result<SignInOutcome, EmailSignInError>>;
+  /** D105: shown when FACEBOOK_SIGN_IN_ENABLED is on. */
+  facebookShown?: boolean;
+  onFacebook?: (() => Promise<Result<SignInOutcome, EmailSignInError>>) | undefined;
+  /** D105: email sign-in; absent when accounts are off. */
+  email?: EmailActions | undefined;
+  /** The clock for the 60-second resend wait. */
+  now?: () => number;
+  onAccept: () => Promise<Result<SignInOutcome, EmailSignInError>>;
+  onCancel: () => Promise<Result<true, EmailSignInError>>;
   onOpenLink: (url: string) => void;
   onDone: () => void;
   /** D63: unsaved lessons from other accounts on this phone, read once signed in. */
@@ -44,7 +54,7 @@ export type SignUpScreenProps = {
   /** D81: dev-only local test accounts (empty/omitted outside local development builds). */
   localAccounts?: readonly LocalTestAccount[] | undefined;
   onLocalAccount?:
-    ((id: LocalTestAccountId) => Promise<Result<SignInOutcome, FlowError>>) | undefined;
+    ((id: LocalTestAccountId) => Promise<Result<SignInOutcome, EmailSignInError>>) | undefined;
   /**
    * D104: signed out, sign-up mode: "Not now" goes back without an account, and the screen says
    * that progress without an account is only on this phone.
@@ -64,16 +74,18 @@ export function SignUpScreen(props: SignUpScreenProps) {
   const [others, setOthers] = useState(0);
   const [retryCancel, setRetryCancel] = useState(false);
   const [losing, setLosing] = useState(0);
+  const [emailOpen, setEmailOpen] = useState(false);
   const allChecked = checks.data && checks.terms && checks.age;
   const needsChecks = mode !== 'sign_in';
   // D104: only before any account is signed in here (never on the consent step).
   const notNow = mode === 'sign_up' ? props.onNotNow : undefined;
 
   const finish = (
-    result: Result<SignInOutcome, FlowError>,
+    result: Result<SignInOutcome, EmailSignInError>,
     failed: 'account.failed' | 'account.consentFailed',
   ) => {
     if (result.ok) {
+      setEmailOpen(false);
       if (result.value === 'consent') {
         setMode('consent');
         return;
@@ -84,20 +96,11 @@ export function SignUpScreen(props: SignUpScreenProps) {
       else props.onDone();
       return;
     }
-    const kind = result.error.kind;
-    if (kind === 'cancelled') return;
-    setError(
-      t(
-        kind === 'offline'
-          ? 'account.offline'
-          : kind === 'unavailable'
-            ? 'account.unavailable'
-            : failed,
-      ),
-    );
+    const key = signInErrorKey(result.error, failed);
+    if (key) setError(t(key, { min: PASSWORD_MIN_CHARS }));
   };
   const run = async (
-    action: () => Promise<Result<SignInOutcome, FlowError>>,
+    action: () => Promise<Result<SignInOutcome, EmailSignInError>>,
     failed: 'account.failed' | 'account.consentFailed' = 'account.failed',
   ) => {
     setBusy(true);
@@ -120,6 +123,15 @@ export function SignUpScreen(props: SignUpScreenProps) {
     } finally {
       setBusy(false);
     }
+  };
+  // D105: unlike Apple and Google, a Facebook cancel says what happened (the browser closed).
+  const facebook = async (): Promise<Result<SignInOutcome, EmailSignInError>> => {
+    if (!props.onFacebook) return ok('done');
+    const result = await props.onFacebook();
+    if (!result.ok && result.error.kind === 'cancelled') {
+      setError(t('account.facebook.cancelled'));
+    }
+    return result;
   };
   // D59: Cancel signs out; if that loses unsent lessons, ask first.
   const cancel = async () => {
@@ -161,62 +173,33 @@ export function SignUpScreen(props: SignUpScreenProps) {
           fullWidth
         />
       </View>
-    ) : (
-      <View style={styles.buttons}>
-        {props.appleShown ? (
-          <AppleSignInButton
-            label={t('account.apple')}
-            signUp={props.mode === 'sign_up'}
-            onPress={() => void run(() => props.onProvider('apple'))}
-            disabled={providerDisabled}
-          />
-        ) : null}
-        {props.googleShown ? (
-          <Button
-            label={t('account.google')}
-            icon="logo-google"
-            variant={props.appleShown ? 'secondary' : 'primary'}
-            onPress={() => void run(() => props.onProvider('google'))}
-            disabled={providerDisabled}
-            loading={busy}
-            fullWidth
-          />
-        ) : null}
-        {props.localAccounts && props.localAccounts.length > 0 && props.onLocalAccount ? (
-          <View style={styles.localSection}>
-            <Text variant="caption" color="textMuted">
-              {t('dev.localAccountsTitle')}
-            </Text>
-            <View style={styles.localRow}>
-              {props.localAccounts.map((acc) => {
+    ) : emailOpen ? null : (
+      <SignInButtons
+        signUp={props.mode === 'sign_up'}
+        appleShown={props.appleShown}
+        googleShown={props.googleShown}
+        facebookShown={props.facebookShown === true && props.onFacebook !== undefined}
+        emailShown={props.email !== undefined}
+        disabled={providerDisabled}
+        busy={busy}
+        onApple={() => void run(() => props.onProvider('apple'))}
+        onGoogle={() => void run(() => props.onProvider('google'))}
+        onFacebook={() => void run(facebook)}
+        onEmail={() => {
+          setError(null);
+          setEmailOpen(true);
+        }}
+        localAccounts={props.localAccounts}
+        onLocalAccount={
+          props.onLocalAccount
+            ? (id) => {
                 const onLocal = props.onLocalAccount;
-                return (
-                  <View key={acc.id} style={styles.localButton}>
-                    <Button
-                      label={t('dev.localAccountButton', { label: acc.label })}
-                      variant="secondary"
-                      onPress={() => {
-                        if (onLocal) void run(() => onLocal(acc.id));
-                      }}
-                      disabled={providerDisabled}
-                      fullWidth
-                    />
-                  </View>
-                );
-              })}
-            </View>
-          </View>
-        ) : null}
-        {notNow ? (
-          <Button
-            label={t('account.notNow')}
-            variant="ghost"
-            onPress={notNow}
-            disabled={busy}
-            fullWidth
-          />
-        ) : null}
-      </View>
+                if (onLocal) void run(() => onLocal(id));
+              }
+            : undefined
+        }
+        onNotNow={notNow}
+      />
     );
 
   return (
@@ -230,7 +213,7 @@ export function SignUpScreen(props: SignUpScreenProps) {
       </View>
       <Text color="textMuted">{t(body[mode])}</Text>
       {notNow ? <Text color="textMuted">{t('account.localOnly')}</Text> : null}
-      {needsChecks ? (
+      {needsChecks && !emailOpen ? (
         <View style={styles.checks}>
           <Checkbox
             label={t('account.agreeData')}
@@ -264,6 +247,15 @@ export function SignUpScreen(props: SignUpScreenProps) {
           {error}
         </Text>
       ) : null}
+      {emailOpen && props.email && mode !== 'consent' ? (
+        <EmailSignIn
+          start={props.mode === 'sign_in' ? 'sign_in' : 'sign_up'}
+          actions={props.email}
+          now={props.now ?? Date.now}
+          onSignedIn={(outcome) => finish(ok(outcome), 'account.failed')}
+          onBack={() => setEmailOpen(false)}
+        />
+      ) : null}
       <LoseUnsavedSheet
         count={losing}
         onLose={() => void cancelNow()}
@@ -290,7 +282,4 @@ const styles = StyleSheet.create({
   headerText: { flex: 1 },
   checks: { gap: spacing.s },
   buttons: { gap: spacing.m },
-  localSection: { gap: spacing.xs, paddingTop: spacing.xs },
-  localRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.s },
-  localButton: { flexGrow: 1, minWidth: 96 },
 });

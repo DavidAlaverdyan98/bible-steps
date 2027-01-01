@@ -1,0 +1,25 @@
+<!-- D105: the "Forgot password" code. Only {{ .Token }} is printed: never the email, a name or
+     anything else the person typed. .Data.lang is compared, never printed. No links. -->
+<div style="font-family: 'Noto Sans Armenian', 'Noto Sans', Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #1d2433;">
+{{ if eq .Data.lang "hy" }}
+  <p>Bible Steps-ի նոր գաղտնաբառ սահմանելու Ձեր կոդը՝</p>
+  <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">{{ .Token }}</p>
+  <p>Մուտքագրեք այն հավելվածում։ Կոդը գործում է 15 րոպե։</p>
+  <p>Եթե Դուք չեք խնդրել նոր գաղտնաբառ, անտեսեք այս նամակը․ Ձեր գաղտնաբառը չի փոխվի։</p>
+{{ else if eq .Data.lang "ru" }}
+  <p>Ваш код для нового пароля Bible Steps:</p>
+  <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">{{ .Token }}</p>
+  <p>Введите его в приложении. Код действует 15 минут.</p>
+  <p>Если вы не запрашивали новый пароль, не обращайте внимания на это письмо: ваш пароль останется прежним.</p>
+{{ else if eq .Data.lang "en" }}
+  <p>Your code to set a new Bible Steps password:</p>
+  <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">{{ .Token }}</p>
+  <p>Enter it in the app. The code works for 15 minutes.</p>
+  <p>If you didn't ask for a new password, ignore this email. Your password stays the same.</p>
+{{ else }}
+  <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">{{ .Token }}</p>
+  <p>Bible Steps-ի նոր գաղտնաբառի Ձեր կոդը։ Գործում է 15 րոպե։ Եթե Դուք չեք խնդրել, անտեսեք այս նամակը։</p>
+  <p>Your code for a new Bible Steps password. It works for 15 minutes. If you didn't ask for it, ignore this email.</p>
+  <p>Ваш код для нового пароля Bible Steps. Он действует 15 минут. Если вы его не запрашивали, не обращайте внимания на это письмо.</p>
+{{ end }}
+</div>

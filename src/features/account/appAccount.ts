@@ -1,6 +1,8 @@
 import Constants from 'expo-constants';
 
 import type { ChallengesApi } from '@/api/challengesApi';
+import type { EmailAuthApi } from '@/api/emailAuth';
+import type { FacebookApi } from '@/api/facebookSignIn';
 import type { SupportApi } from '@/api/supportApi';
 import type { FriendsApi } from '@/api/friendsApi';
 import { appleAvailable, googleAvailable, nativeIdToken, nativeSignOut } from '@/api/nativeSignIn';
@@ -28,6 +30,8 @@ let deps: AccountDeps | null | undefined;
 let friends: FriendsApi | null = null;
 let challenges: ChallengesApi | null = null;
 let support: SupportApi | null = null;
+let emailAuth: EmailAuthApi | null = null;
+let facebook: FacebookApi | null = null;
 
 export function accountDeps(): AccountDeps | null {
   if (deps === undefined) {
@@ -39,6 +43,8 @@ export function accountDeps(): AccountDeps | null {
     friends = backend.friends;
     challenges = backend.challenges;
     support = backend.support;
+    emailAuth = backend.emailAuth;
+    facebook = backend.facebook;
     const stores = {
       account: useAccount,
       progress: useProgress,
@@ -50,6 +56,7 @@ export function accountDeps(): AccountDeps | null {
       backend,
       idToken: nativeIdToken,
       signOutNative: nativeSignOut,
+      setAuthLanguage: backend.emailAuth.setLanguage,
       stores,
       sync: createSyncEngine({
         backend,
@@ -80,6 +87,18 @@ export function accountDeps(): AccountDeps | null {
 export function supportApi(): SupportApi | null {
   accountDeps();
   return support;
+}
+
+/** D105: email sign-in, on the same Supabase session; null when accounts are off. */
+export function emailAuthApi(): EmailAuthApi | null {
+  accountDeps();
+  return emailAuth;
+}
+
+/** D105: Facebook sign-in, on the same Supabase session; null when accounts are off. */
+export function facebookApi(): FacebookApi | null {
+  accountDeps();
+  return facebook;
 }
 
 /** The friends API (R34–R36), on the same Supabase session; null when accounts are off. */

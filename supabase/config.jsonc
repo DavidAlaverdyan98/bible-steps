@@ -190,7 +190,8 @@
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["https://127.0.0.1:3000"],
+    // D105: the app's Facebook return address, and the local auth test's.
+    "additional_redirect_urls": ["https://127.0.0.1:3000", "http://127.0.0.1:3000/auth-callback", "biblesteps://auth-callback", "exp://**"],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -209,7 +210,7 @@
     // Allow/disallow testing manual linking of accounts
     "enable_manual_linking": false,
     // Passwords shorter than this value will be rejected as weak. Minimum 6, recommended 8 or more.
-    "minimum_password_length": 6,
+    "minimum_password_length": 8,
     // Passwords that do not meet the following requirements will be rejected as weak. Supported values
     // are: `letters_digits`, `lower_upper_letters_digits`, `lower_upper_letters_digits_symbols`
     "password_requirements": "",
@@ -258,18 +259,30 @@
       // addresses. If disabled, only the new email is required to confirm.
       "double_confirm_changes": true,
       // If enabled, users need to confirm their email address before signing in.
-      "enable_confirmations": false,
+      // D105: on, as on the cloud projects, so an unconfirmed email never opens an account.
+      "enable_confirmations": true,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
-      "secure_password_change": false,
+      "secure_password_change": true,
       // If enabled, users will need to provide their current password to change their password, unless
       // they signed in with a one-time password, magic link, or recovery link.
       // "require_current_password": true,
       // Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
-      "max_frequency": "1s",
+      "max_frequency": "60s",
       // Number of characters used in the email OTP.
       "otp_length": 6,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
-      "otp_expiry": 3600,
+      "otp_expiry": 900,
+      // D105: codes only, in Armenian, English and Russian (dashboard: paste the same files).
+      "template": {
+        "confirmation": {
+          "subject": "Bible Steps: կոդ · code · код",
+          "content_path": "./supabase/templates/confirm.html"
+        },
+        "recovery": {
+          "subject": "Bible Steps: կոդ · code · код",
+          "content_path": "./supabase/templates/recovery.html"
+        }
+      },
 
       // Use a production-ready SMTP server
       // "smtp": {
@@ -305,7 +318,9 @@
       // To block new signups only, set enable_signup = false under [auth] instead.
       "enabled": false,
       // If enabled, users need to confirm their phone number before signing in.
-      "enable_confirmations": false,
+      // D105: must be on (even with SMS off): with phone auto-confirm, email sign-up answers
+      // "User already registered" and shows who has an account.
+      "enable_confirmations": true,
       // Template for sending OTP to users
       "template": "Your code is {{ .Code }}",
       // Controls the minimum amount of time that must pass before sending another sms otp.
@@ -379,6 +394,16 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
+      // D105: local only. Facebook points at the fake login server of scripts/auth-local-test.ts
+      // (port 54390), so real Facebook sign-ins are tested without accounts. (Supabase ignores
+      // such an address for Google.) The cloud projects are set in the dashboard
+      // (docs/runbooks/sign-in-setup.md).
+      "facebook": {
+        "enabled": true,
+        "client_id": "local-fake-facebook",
+        "secret": "local-fake-not-a-secret",
+        "url": "http://host.docker.internal:54390/facebook"
+      },
       "apple": {
         "enabled": false,
         "client_id": "",

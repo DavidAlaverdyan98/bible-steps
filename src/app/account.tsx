@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { err } from '@/lib/result';
 import { AccountScreen } from '@/features/account/AccountScreen';
 import { deleteAccount, signOut, unsavedBeforeSignOut } from '@/features/account/accountFlow';
-import { accountDeps } from '@/features/account/appAccount';
+import { accountDeps, emailAuthApi } from '@/features/account/appAccount';
 import { warnsBeforeDelete } from '@/domain/support.ts';
 import { supportSource, useSupportInfo } from '@/features/support/useSupport';
 import { useAccount } from '@/state/account';
@@ -13,6 +14,11 @@ import { useAccount } from '@/state/account';
 export default function AccountRoute() {
   const email = useAccount((s) => s.email);
   const deps = accountDeps();
+  // D105: Change password only for accounts made with email and password.
+  const [usesPassword, setUsesPassword] = useState(false);
+  useEffect(() => {
+    void emailAuthApi()?.usesPassword().then(setUsesPassword);
+  }, []);
   const toStart = () => router.replace('/onboarding');
   // D92: a monthly plan that will renew isn't stopped by deleting: warn and link to the store.
   const { t } = useTranslation();
@@ -31,6 +37,7 @@ export default function AccountRoute() {
       unsavedCount={() => (deps ? unsavedBeforeSignOut(deps) : Promise.resolve(0))}
       signOut={() => (deps ? signOut(deps) : Promise.resolve())}
       onSignedOut={toStart}
+      onChangePassword={usesPassword ? () => router.push('/change-password') : undefined}
       deleteAccount={() =>
         deps ? deleteAccount(deps) : Promise.resolve(err({ kind: 'not_configured' as const }))
       }
