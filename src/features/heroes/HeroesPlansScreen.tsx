@@ -3,9 +3,10 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import type { HeroesAccessInfo } from '@/api/heroesApi';
+import type { HeroesAccessInfo, SimAction } from '@/api/heroesApi';
 import type { HeroesPlan } from '@/domain/heroesBilling.ts';
 import { heroesYearlySavings, sortHeroesOffers } from '@/domain/heroesOffers.ts';
+import type { VerifyOutcome } from '@/domain/supportPayments.ts';
 import type { SupportStore } from '@/domain/supportPurchase.ts';
 import { formatDateTime } from '@/i18n/format';
 import { useContentLanguage } from '@/state/selectors';
@@ -23,6 +24,7 @@ import { OffersStatus, SupportLinks } from '../support/SupportParts';
 import { TestPaymentNote } from '../support/TestPaymentNote';
 import type { BuyOutcome, RestoreOutcome } from './heroesFlow';
 import type { HeroesOffer, HeroesOffers } from './heroesSource';
+import { HeroesTestControls } from './HeroesTestControls';
 
 export type HeroesPlansProps = {
   offers: HeroesOffers;
@@ -40,6 +42,9 @@ export type HeroesPlansProps = {
   onBack: () => void;
   /** D106: the simulated store is in use (development and preview builds): say so. */
   testPayments?: boolean;
+  /** D106, H9: test builds only: a store event on the test plan (change_plan uses the chosen plan). */
+  onSimulate?: (action: SimAction, plan: HeroesPlan) => Promise<VerifyOutcome>;
+  onForgetTest?: () => Promise<void>;
 };
 
 const PLAN_NAME = {
@@ -93,6 +98,9 @@ export function HeroesPlansScreen(props: HeroesPlansProps) {
   const [busy, setBusy] = useState<'buy' | 'restore' | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
+  // D106: test controls only next to the test payment label.
+  const simulate = props.testPayments ? props.onSimulate : undefined;
+  const forgetTest = props.testPayments ? props.onForgetTest : undefined;
   const storeName = t(store === 'google' ? 'support.storeGoogle' : 'support.storeApple');
   const list = offers.state === 'ready' ? sortHeroesOffers(offers.offers) : [];
   const offer = list.find((o) => o.plan === chosen) ?? list[0] ?? null;
@@ -238,6 +246,12 @@ export function HeroesPlansScreen(props: HeroesPlansProps) {
         <Text align="center" accessibilityLiveRegion="polite">
           {message}
         </Text>
+      ) : null}
+      {simulate && forgetTest ? (
+        <HeroesTestControls
+          onSimulate={(action) => simulate(action, offer?.plan ?? chosen)}
+          onForget={forgetTest}
+        />
       ) : null}
       <Text variant="caption" color="textMuted" align="center">
         {t('heroes.howToCancel', { store: storeName })}

@@ -43,4 +43,27 @@ describe('deleting the account while supporting (D92)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Delete account' }));
     expect(screen.queryByText(/doesn’t stop your monthly support/)).toBeNull();
   });
+
+  it('D108: a renewing Bible Heroes plan: its own warning and store link, beside Support; deleting still works', async () => {
+    const onCancel = jest.fn();
+    const onManage = jest.fn();
+    await render(
+      <DeleteAccount
+        deleteAccount={() => Promise.resolve(ok(true as const))}
+        onDeleted={jest.fn()}
+        renewingSupport={{ storeName: 'Google Play', onCancel }}
+        renewingHeroes={{ storeName: 'the App Store', onManage }}
+      />,
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Delete account' }));
+    expect(
+      screen.getByText(
+        'Deleting your account doesn’t cancel Bible Heroes: it keeps renewing in the App Store until you cancel it there.',
+      ),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Manage in the App Store' }));
+    expect(onManage).toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Cancel in Google Play' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeEnabled();
+  });
 });

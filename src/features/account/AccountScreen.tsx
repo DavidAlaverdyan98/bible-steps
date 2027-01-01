@@ -32,6 +32,7 @@ export function AccountScreen({
   deleteAccount,
   onDeleted,
   renewingSupport = null,
+  renewingHeroes = null,
 }: AccountScreenProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState<Open>(null);
@@ -78,6 +79,7 @@ export function AccountScreen({
           onDeleted={onDeleted}
           disabled={busy}
           renewingSupport={renewingSupport}
+          renewingHeroes={renewingHeroes}
         />
       </Screen>
       <HeroSheet

@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Linking } from 'react-native';
 
 import { err } from '@/lib/result';
 import { AccountScreen } from '@/features/account/AccountScreen';
@@ -8,7 +9,10 @@ import { deleteAccount, signOut, unsavedBeforeSignOut } from '@/features/account
 import { accountDeps, emailAuthApi } from '@/features/account/appAccount';
 import { warnsBeforeDelete } from '@/domain/support.ts';
 import { supportSource, useSupportInfo } from '@/features/support/useSupport';
+import { heroesManageUrl } from '@/features/support/manageLink';
+import { log } from '@/lib/log';
 import { useAccount } from '@/state/account';
+import { useHeroes } from '@/state/heroes';
 
 /** S13: Me → Account. Sign-out and deletion both go back to S01. */
 export default function AccountRoute() {
@@ -31,6 +35,20 @@ export default function AccountRoute() {
           onCancel: () => void supportSource.manage(plan.store),
         }
       : null;
+  // D108: a Bible Heroes plan of this account that will renew: deleting doesn't cancel it either.
+  const userId = useAccount((s) => s.userId);
+  const heroes = useHeroes((s) => (s.owner !== null && s.owner === userId ? s.access : null));
+  const renewingHeroes =
+    heroes?.renews && heroes.accessUntil
+      ? {
+          storeName: t(heroes.store === 'google' ? 'support.storeGoogle' : 'support.storeApple'),
+          onManage: () => {
+            Linking.openURL(heroesManageUrl(heroes.store)).catch(() =>
+              log.warn('The subscriptions page could not be opened'),
+            );
+          },
+        }
+      : null;
   return (
     <AccountScreen
       email={email}
@@ -43,6 +61,7 @@ export default function AccountRoute() {
       }
       onDeleted={toStart}
       renewingSupport={renewingSupport}
+      renewingHeroes={renewingHeroes}
     />
   );
 }

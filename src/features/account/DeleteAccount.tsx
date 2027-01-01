@@ -21,6 +21,8 @@ export type DeleteAccountProps = {
    * where it is cancelled. Deleting still works.
    */
   renewingSupport?: { storeName: string; onCancel: () => void } | null;
+  /** D108: a Bible Heroes plan that will renew: the same warning, its own store link. */
+  renewingHeroes?: { storeName: string; onManage: () => void } | null;
 };
 
 const ITEMS = [
@@ -39,6 +41,7 @@ export function DeleteAccount({
   onDeleted,
   disabled = false,
   renewingSupport = null,
+  renewingHeroes = null,
 }: DeleteAccountProps) {
   const { t } = useTranslation();
   const [step, setStep] = useState<'list' | 'sure' | null>(null);
@@ -114,6 +117,18 @@ export function DeleteAccount({
               label={t('support.deleteWarningLink', { store: renewingSupport.storeName })}
               variant="ghost"
               onPress={renewingSupport.onCancel}
+            />
+          </View>
+        ) : null}
+        {renewingHeroes ? (
+          <View style={styles.list}>
+            <Text color="warmText">
+              {t('heroes.deleteWarning', { store: renewingHeroes.storeName })}
+            </Text>
+            <Button
+              label={t('heroes.manage', { store: renewingHeroes.storeName })}
+              variant="ghost"
+              onPress={renewingHeroes.onManage}
             />
           </View>
         ) : null}

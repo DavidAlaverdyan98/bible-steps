@@ -6,6 +6,7 @@ import { env } from '@/config/env';
 import { storeForPlatform } from '@/domain/supportOffers.ts';
 import { appHeroes, heroesSource } from '@/features/heroes/appHeroes';
 import { HeroesPlansScreen } from '@/features/heroes/HeroesPlansScreen';
+import { testHeroesStore } from '@/features/support/devSupport';
 import { useHeroesOffers } from '@/features/heroes/useHeroesOffers';
 import { log } from '@/lib/log';
 import { useAccount } from '@/state/account';
@@ -45,6 +46,11 @@ export default function HeroesRoute() {
       privacyUrl={env.privacyUrl}
       onBack={() => (router.canGoBack() ? router.back() : router.replace('/people'))}
       testPayments={source?.kind === 'simulated'}
+      onSimulate={(action, plan) => flow.simulate(action, plan)}
+      onForgetTest={async () => {
+        await testHeroesStore?.forget();
+        await flow.refresh();
+      }}
     />
   );
 }

@@ -950,7 +950,21 @@
     "failed": "Something went wrong. Please try again.",
     "restored": "Your subscription is restored.",
     "restoreNothing": "No Bible Heroes subscription was found.",
-    "testPayment": "Test payment, no money is taken"
+    "testPayment": "Test payment, no money is taken",
+    "deleteWarning": "Deleting your account doesn’t cancel Bible Heroes: it keeps renewing in {{store}} until you cancel it there.",
+    "simTitle": "Test payments",
+    "simIntro": "Only in test builds. Act like the store would on your test plan.",
+    "simCancel": "Cancel the plan",
+    "simResume": "Resume the plan",
+    "simGrace": "Payment failed (grace period)",
+    "simHold": "Payment on hold",
+    "simExpire": "End the plan now",
+    "simRefund": "Refund",
+    "simChangePlan": "Change to the chosen plan",
+    "simForget": "Forget this phone’s test purchase",
+    "simForgotten": "This phone forgot its test purchase. Try “Restore purchases” or sign in.",
+    "simDone": "Done. The plan was updated.",
+    "simNothing": "There is no test purchase on this phone yet."
   },
   "saveProgress": {
     "title": "Save your progress",

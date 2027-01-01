@@ -120,9 +120,24 @@ describe('Bible Heroes plans (D108, H8)', () => {
     expect(screen.getByRole('button', { name: 'Subscribe for $1.99' })).toBeEnabled();
   });
 
-  it('D106: simulated payments are labelled', async () => {
-    await open({ testPayments: true });
-    expect(screen.getByText(i18n.t('support.testPayment'))).toBeOnTheScreen();
+  it('D106: simulated payments are labelled, with store events for the test plan', async () => {
+    const onSimulate = jest.fn(() => Promise.resolve('saved' as const));
+    const onForgetTest = jest.fn(() => Promise.resolve());
+    await open({ testPayments: true, onSimulate, onForgetTest });
+    expect(screen.getByLabelText(i18n.t('support.testPayment'))).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Refund' }));
+    expect(onSimulate).toHaveBeenLastCalledWith('refund', 'monthly');
+    expect(await screen.findByText('Done. The plan was updated.')).toBeOnTheScreen();
+    await fireEvent.press(radio('Every 3 months'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Change to the chosen plan' }));
+    expect(onSimulate).toHaveBeenLastCalledWith('change_plan', 'quarterly');
+    await fireEvent.press(screen.getByRole('button', { name: 'Forget this phone’s test purchase' }));
+    expect(onForgetTest).toHaveBeenCalled();
+  });
+
+  it('D106: without the test label there are no store events, even if given', async () => {
+    await open({ onSimulate: jest.fn(), onForgetTest: jest.fn() });
+    expect(screen.queryByRole('button', { name: 'Refund' })).toBeNull();
   });
 
   it.each(['hy', 'en', 'ru'] as const)('Accessibility: 200% text on a small phone, all texts translated (%s)', async (l) => {
