@@ -6,14 +6,16 @@ import {
   settingsProblems,
 } from './releaseSettings';
 
+import { INVITE_DOMAIN } from '../src/config/inviteDomain';
+import { DELETE_ACCOUNT_URL, PRIVACY_URL, TERMS_URL } from '../src/config/site';
+import { SUPPORT_EMAIL } from '../src/config/support';
+
 const real = {
   EXPO_PUBLIC_CONTENT_CHANNEL: 'production',
   EXPO_PUBLIC_SUPABASE_URL: 'https://abcdefghijklmnop.supabase.co',
   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_abc123',
   EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: '123-web.apps.googleusercontent.com',
   EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID: '123-ios.apps.googleusercontent.com',
-  EXPO_PUBLIC_PRIVACY_URL: 'https://biblesteps.am/privacy',
-  EXPO_PUBLIC_TERMS_URL: 'https://biblesteps.am/terms',
 };
 
 describe('release settings (D103)', () => {
@@ -31,10 +33,10 @@ describe('release settings (D103)', () => {
   it('D103: a .example placeholder fails the build, the feedback link too', () => {
     const problems = settingsProblems({
       ...real,
-      EXPO_PUBLIC_PRIVACY_URL: 'https://biblesteps.example/privacy',
+      EXPO_PUBLIC_SUPABASE_URL: 'https://biblesteps.example',
       EXPO_PUBLIC_FEEDBACK_URL: 'https://forms.example.com/x',
     });
-    expect(problems).toContain('EXPO_PUBLIC_PRIVACY_URL is still a placeholder (.example)');
+    expect(problems).toContain('EXPO_PUBLIC_SUPABASE_URL is still a placeholder (.example)');
     expect(problems).toContain('EXPO_PUBLIC_FEEDBACK_URL is still a placeholder (.example)');
     expect(problems.join('\n')).not.toContain('biblesteps.example');
   });
@@ -58,6 +60,21 @@ describe('release settings (D103)', () => {
     expect(
       constantProblems({ SUPPORT_EMAIL: 'support@biblesteps.example', INVITE_DOMAIN: 'x.am' }),
     ).toEqual(['SUPPORT_EMAIL is still a placeholder (.example)']);
+  });
+
+  it('D107: the real support email, site domain and page links pass', () => {
+    expect(
+      constantProblems({
+        SUPPORT_EMAIL,
+        INVITE_DOMAIN,
+        PRIVACY_URL,
+        TERMS_URL,
+        DELETE_ACCOUNT_URL,
+      }),
+    ).toEqual([]);
+    expect(constantProblems({ PRIVACY_URL: 'https://biblesteps.example/privacy' })).toEqual([
+      'PRIVACY_URL is still a placeholder (.example)',
+    ]);
   });
 
   it('D103: reads only the app settings from the process environment', () => {

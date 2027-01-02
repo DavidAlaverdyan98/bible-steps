@@ -1,0 +1,251 @@
+/* Bible Steps website. Colours from src/ui/tokens.ts (day and night); no outside files. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f3f6fc;
+  --text: #1d2433;
+  --muted: #5a6275;
+  --border: #e1e6ef;
+  --primary: #1c7ed6;
+  --primary-edge: #1864ab;
+  --on-primary: #ffffff;
+  --link: #1971c2;
+  --gold: #fab005;
+  --gold-edge: #b77d00;
+  --on-gold: #1d2433;
+  --warm-soft: #fff8e8;
+  --warm-text: #914900;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1420;
+    --surface: #182031;
+    --text: #eef2fa;
+    --muted: #a7b0c3;
+    --border: #2b3650;
+    --primary: #4dabf7;
+    --primary-edge: #1c7ed6;
+    --on-primary: #0b1f33;
+    --link: #74c0fc;
+    --gold: #ffd43b;
+    --gold-edge: #b77d00;
+    --on-gold: #1d2433;
+    --warm-soft: #362919;
+    --warm-text: #ffd078;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    18px/1.6 system-ui,
+    -apple-system,
+    'Segoe UI',
+    'Noto Sans Armenian',
+    'Noto Sans',
+    Roboto,
+    sans-serif;
+}
+a {
+  color: var(--link);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+header,
+main,
+footer {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.langs {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.langs a {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.langs a[aria-current='true'] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+main {
+  padding-bottom: 3rem;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 1.5rem 0 0.75rem;
+}
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 2rem 0 0.5rem;
+}
+h3 {
+  font-size: 1.1rem;
+  margin: 1.25rem 0 0.25rem;
+}
+p,
+ul,
+ol {
+  margin: 0 0 1rem;
+}
+li {
+  margin-bottom: 0.35rem;
+}
+.muted {
+  color: var(--muted);
+}
+.lead {
+  font-size: 1.2rem;
+}
+.draft {
+  background: var(--warm-soft);
+  color: var(--warm-text);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  font-weight: 600;
+}
+.card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+.card h2,
+.card h3 {
+  margin-top: 0.25rem;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+.button {
+  display: inline-block;
+  text-align: center;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 16px;
+  padding: 0.8rem 1.3rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-bottom: 4px solid var(--primary-edge);
+}
+.button.gold {
+  background: var(--gold);
+  color: var(--on-gold);
+  border-bottom-color: var(--gold-edge);
+}
+.button.plain {
+  background: transparent;
+  color: var(--link);
+  border: 2px solid var(--border);
+}
+.features {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.features li {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+  margin: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0.5rem 0.5rem 0;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+footer {
+  border-top: 2px solid var(--border);
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+  font-size: 0.95rem;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.5rem;
+}
+/* Without JavaScript every language shows, one after the other; site.js shows one.
+   Small labels (span[data-lang]) get a separator. */
+span[data-lang] + span[data-lang]::before {
+  content: ' · ';
+}
+section[data-lang] + section[data-lang] {
+  border-top: 2px solid var(--border);
+  margin-top: 2rem;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+.js span[data-lang]::before {
+  content: none;
+}
+mark.fill {
+  background: var(--warm-soft);
+  color: var(--warm-text);
+  border-radius: 6px;
+  padding: 0 0.2rem;
+}

@@ -1,0 +1,10 @@
+# Cloudflare Pages reads this file (GitHub Pages ignores it): response headers for every page.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: interest-cohort=(), camera=(), microphone=(), geolocation=()
+
+# iOS reads this file as JSON; it has no extension, so say what it is.
+/.well-known/apple-app-site-association
+  Content-Type: application/json

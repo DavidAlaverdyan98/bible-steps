@@ -1,30 +1,168 @@
 <!doctype html>
-<!-- Bible Steps website: a placeholder until Step 5 builds the real pages (privacy, terms, contact). -->
+<!-- Bible Steps website (D107). Plain HTML, no trackers, no cookies, no outside files.
+     Each page holds the same text in Armenian, English and Russian; site.js shows one. -->
 <html lang="hy">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bible Steps</title>
-    <style>
-      :root {
-        color-scheme: light dark;
-      }
-      body {
-        margin: 0;
-        font: 18px/1.5 system-ui, -apple-system, 'Segoe UI', 'Noto Sans Armenian', sans-serif;
-      }
-      main {
-        max-width: 32rem;
-        margin: 0 auto;
-        padding: 3rem 1.25rem;
-      }
-    </style>
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Learn the Bible, a few minutes a day · Bible Steps</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/site.js" defer></script>
   </head>
   <body>
+    <header>
+      <a class="brand" href="/" data-page="/"
+        ><img src="/favicon.png" alt="" width="36" height="36" />Bible Steps</a
+      >
+      <nav class="langs" aria-label="Լեզու · Language · Язык">
+        <a href="#hy" lang="hy">Հայերեն</a>
+        <a href="#en" lang="en">English</a>
+        <a href="#ru" lang="ru">Русский</a>
+      </nav>
+    </header>
     <main>
-      <h1>Bible Steps</h1>
-      <p lang="hy">Սովորեք Աստվածաշունչը կարճ ամենօրյա դասերով։</p>
-      <p lang="en">Learn the Bible in short daily lessons.</p>
+      <section id="hy" data-lang="hy" lang="hy">
+        <h1>Սովորեք Աստվածաշունչը՝ օրական մի քանի րոպե</h1>
+        <p class="lead">
+          Bible Steps-ը Աստվածաշունչ է սովորեցնում կարճ ամենօրյա դասերով, ինչպես լեզվի հավելվածները
+          սովորեցնում են լեզուներ։ Անվճար, հայերեն, անգլերեն և ռուսերեն։
+        </p>
+        <p class="muted">Շուտով՝ Google Play-ում և App Store-ում։</p>
+        <ul class="features">
+          <li><strong>Կարճ դասեր։</strong> Օրական մի քանի րոպե՝ Ձեր ընտրած օրվա նպատակով։</li>
+          <li>
+            <strong>Երկու դասընթաց։</strong> Պարզ Աստվածաշունչ՝ ամենահայտնի պատմությունները բոլոր
+            սկսնակների համար։ Խորացված Աստվածաշունչ՝ գրքերը, թեմաներն ու պատմական համատեքստը նրանց
+            համար, ովքեր արդեն գիտեն պատմությունները։
+          </li>
+          <li><strong>Ձեր ճրագը։</strong> Սովորեք ամեն օր, և Ձեր ճրագը վառ կմնա։</li>
+          <li><strong>Կրկնություն։</strong> Կրկնեք այն, ինչը դժվար էր։</li>
+          <li>
+            <strong>Ընկերների հետ։</strong> Շաբաթական մրցույթներ, որոնք կատարում եք միասին։ Առանց
+            հանրային վարկանիշների։
+          </li>
+          <li>
+            <strong>Առանց գովազդի և հետագծման։</strong> Դասերը բացատրում են իրենց բառերով և բացում
+            են հատվածը bible.com կայքում։
+          </li>
+        </ul>
+        <p>
+          Բոլոր դասերն անվճար են։ Եթե Bible Steps-ը Ձեզ դուր է գալիս, կարող եք աջակցել հավելվածում։
+        </p>
+        <p>
+          <a href="/support" data-page="/support">Օգնություն և կապ</a> ·
+          <a href="/privacy" data-page="/privacy">Գաղտնիության քաղաքականություն</a> ·
+          <a href="/terms" data-page="/terms">Օգտագործման պայմաններ</a> ·
+          <a href="/delete-account" data-page="/delete-account">Հաշվի ջնջում</a>
+        </p>
+      </section>
+      <section id="en" data-lang="en" lang="en">
+        <h1>Learn the Bible, a few minutes a day</h1>
+        <p class="lead">
+          Bible Steps teaches the Bible in short daily lessons, the way language apps teach
+          languages. Free, in Armenian, English and Russian.
+        </p>
+        <p class="muted">Coming soon to Google Play and the App Store.</p>
+        <ul class="features">
+          <li>
+            <strong>Short lessons.</strong> A few minutes a day, with a daily goal you choose.
+          </li>
+          <li>
+            <strong>Two courses.</strong> Simple Bible: the best-known stories, for anyone starting
+            out. Deeper Bible: books, themes and background, for people who know the stories.
+          </li>
+          <li><strong>Your lamp.</strong> Learn each day and watch your lamp keep burning.</li>
+          <li><strong>Practice.</strong> Review what you found hard.</li>
+          <li>
+            <strong>With friends.</strong> Weekly challenges you complete together. No public
+            rankings.
+          </li>
+          <li>
+            <strong>No ads, no trackers.</strong> Lessons explain in their own words and open the
+            passage on bible.com.
+          </li>
+        </ul>
+        <p>Every lesson is free. If you like Bible Steps, you can support it in the app.</p>
+        <p>
+          <a href="/support" data-page="/support">Help and contact</a> ·
+          <a href="/privacy" data-page="/privacy">Privacy policy</a> ·
+          <a href="/terms" data-page="/terms">Terms of use</a> ·
+          <a href="/delete-account" data-page="/delete-account">Delete account</a>
+        </p>
+      </section>
+      <section id="ru" data-lang="ru" lang="ru">
+        <h1>Изучайте Библию по несколько минут в день</h1>
+        <p class="lead">
+          Bible Steps учит Библии короткими ежедневными уроками — так, как приложения для языков
+          учат языкам. Бесплатно, на армянском, английском и русском.
+        </p>
+        <p class="muted">Скоро в Google Play и App Store.</p>
+        <ul class="features">
+          <li>
+            <strong>Короткие уроки.</strong> Несколько минут в день, с целью на день, которую вы
+            выбираете сами.
+          </li>
+          <li>
+            <strong>Два курса.</strong> «Библия просто»: самые известные истории для всех, кто
+            только начинает. «Библия глубже»: книги, темы и исторический фон для тех, кто уже знает
+            истории.
+          </li>
+          <li>
+            <strong>Ваш светильник.</strong> Учитесь каждый день, и ваш светильник будет гореть.
+          </li>
+          <li><strong>Практика.</strong> Повторяйте то, что далось трудно.</li>
+          <li>
+            <strong>С друзьями.</strong> Еженедельные соревнования, которые вы проходите вместе. Без
+            публичных рейтингов.
+          </li>
+          <li>
+            <strong>Без рекламы и трекеров.</strong> Уроки объясняют своими словами и открывают
+            отрывок на bible.com.
+          </li>
+        </ul>
+        <p>
+          Все уроки бесплатны. Если вам нравится Bible Steps, его можно поддержать в приложении.
+        </p>
+        <p>
+          <a href="/support" data-page="/support">Помощь и контакты</a> ·
+          <a href="/privacy" data-page="/privacy">Политика конфиденциальности</a> ·
+          <a href="/terms" data-page="/terms">Условия использования</a> ·
+          <a href="/delete-account" data-page="/delete-account">Удаление аккаунта</a>
+        </p>
+      </section>
     </main>
+    <footer>
+      <nav aria-label="Bible Steps">
+        <a href="/" data-page="/"
+          ><span data-lang="hy" lang="hy">Գլխավոր</span><span data-lang="en" lang="en">Home</span
+          ><span data-lang="ru" lang="ru">Главная</span></a
+        >
+        <a href="/privacy" data-page="/privacy"
+          ><span data-lang="hy" lang="hy">Գաղտնիություն</span
+          ><span data-lang="en" lang="en">Privacy</span
+          ><span data-lang="ru" lang="ru">Конфиденциальность</span></a
+        >
+        <a href="/terms" data-page="/terms"
+          ><span data-lang="hy" lang="hy">Պայմաններ</span><span data-lang="en" lang="en">Terms</span
+          ><span data-lang="ru" lang="ru">Условия</span></a
+        >
+        <a href="/delete-account" data-page="/delete-account"
+          ><span data-lang="hy" lang="hy">Հաշվի ջնջում</span
+          ><span data-lang="en" lang="en">Delete account</span
+          ><span data-lang="ru" lang="ru">Удаление аккаунта</span></a
+        >
+        <a href="/support" data-page="/support"
+          ><span data-lang="hy" lang="hy">Օգնություն</span><span data-lang="en" lang="en">Help</span
+          ><span data-lang="ru" lang="ru">Помощь</span></a
+        >
+      </nav>
+      <p class="muted">Bible Steps · <a href="mailto:help@day-step.com">help@day-step.com</a></p>
+    </footer>
   </body>
 </html>

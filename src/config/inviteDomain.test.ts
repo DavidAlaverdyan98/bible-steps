@@ -2,13 +2,13 @@ import { INVITE_DOMAIN, inviteLinkConfig } from './inviteDomain';
 
 describe('invite-link native config', () => {
   it('D20, D77: iOS associates the domain and Android verifies https links under /i/', () => {
-    const config = inviteLinkConfig('biblesteps.example');
-    expect(config.associatedDomains).toEqual(['applinks:biblesteps.example']);
+    const config = inviteLinkConfig('bible.day-step.com');
+    expect(config.associatedDomains).toEqual(['applinks:bible.day-step.com']);
     expect(config.intentFilters).toEqual([
       {
         action: 'VIEW',
         autoVerify: true,
-        data: [{ scheme: 'https', host: 'biblesteps.example', pathPrefix: '/i/' }],
+        data: [{ scheme: 'https', host: 'bible.day-step.com', pathPrefix: '/i/' }],
         category: ['BROWSABLE', 'DEFAULT'],
       },
     ]);

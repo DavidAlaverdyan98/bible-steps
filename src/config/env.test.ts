@@ -1,12 +1,13 @@
 import { parseEnv, previewToolsShown, type Env } from './env';
+import { PRIVACY_URL, TERMS_URL } from './site';
 
 const NO_ACCOUNT_ENV: Omit<Env, 'contentChannel'> = {
   feedbackUrl: undefined,
   supabase: undefined,
   googleWebClientId: undefined,
   googleIosClientId: undefined,
-  privacyUrl: undefined,
-  termsUrl: undefined,
+  privacyUrl: PRIVACY_URL,
+  termsUrl: TERMS_URL,
   storeTest: false,
 };
 
@@ -95,17 +96,13 @@ describe('parseEnv', () => {
   const supabase = {
     EXPO_PUBLIC_SUPABASE_URL: 'https://abc.supabase.co',
     EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_123',
-    EXPO_PUBLIC_PRIVACY_URL: 'https://example.com/privacy',
-    EXPO_PUBLIC_TERMS_URL: 'https://example.com/terms',
   };
 
-  it('R25: reads the Supabase project, Google client IDs and the two document links', () => {
+  it("R25: reads the Supabase project and Google client IDs; D107: the two documents are the site's", () => {
     const result = parseEnv({
       ...supabase,
       EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: 'web.apps.googleusercontent.com',
       EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID: 'ios.apps.googleusercontent.com',
-      EXPO_PUBLIC_PRIVACY_URL: 'https://example.com/privacy',
-      EXPO_PUBLIC_TERMS_URL: 'https://example.com/terms',
     });
     expect(result.ok && result.value).toEqual({
       env: {
@@ -114,8 +111,8 @@ describe('parseEnv', () => {
         supabase: { url: 'https://abc.supabase.co', publishableKey: 'sb_publishable_123' },
         googleWebClientId: 'web.apps.googleusercontent.com',
         googleIosClientId: 'ios.apps.googleusercontent.com',
-        privacyUrl: 'https://example.com/privacy',
-        termsUrl: 'https://example.com/terms',
+        privacyUrl: PRIVACY_URL,
+        termsUrl: TERMS_URL,
         storeTest: false,
       },
       warnings: [],
@@ -142,23 +139,19 @@ describe('parseEnv', () => {
     },
   );
 
-  it('D44: a bad privacy or terms link is dropped with a warning naming the variable', () => {
-    const result = parseEnv({
-      EXPO_PUBLIC_PRIVACY_URL: 'http://x',
-      EXPO_PUBLIC_TERMS_URL: 'terms',
-    });
+  it('D107: the privacy and terms links are the website pages, in every build, with no setting', () => {
+    const result = parseEnv({});
     expect(result.ok && [result.value.env.privacyUrl, result.value.env.termsUrl]).toEqual([
-      undefined,
-      undefined,
+      PRIVACY_URL,
+      TERMS_URL,
     ]);
-    const warnings = result.ok ? result.value.warnings.join() : '';
-    expect(warnings).toContain('EXPO_PUBLIC_PRIVACY_URL');
-    expect(warnings).toContain('EXPO_PUBLIC_TERMS_URL');
+    expect(PRIVACY_URL).toMatch(/^https:\/\/[a-z0-9.-]+\/privacy$/);
+    expect(TERMS_URL).toMatch(/^https:\/\/[a-z0-9.-]+\/terms$/);
   });
-  it('R27: without both document links, accounts are off (the boxes must link to them)', () => {
-    const result = parseEnv({ ...supabase, EXPO_PUBLIC_TERMS_URL: '' });
-    expect(result.ok && result.value.env.supabase).toBeUndefined();
-    expect(result.ok && result.value.warnings.join()).toContain('EXPO_PUBLIC_TERMS_URL');
+  it('R27, D107: accounts need no privacy or terms setting: the boxes always have both links', () => {
+    const result = parseEnv(supabase);
+    expect(result.ok && result.value.env.supabase?.url).toBe('https://abc.supabase.co');
+    expect(result.ok && result.value.warnings).toEqual([]);
   });
 
   it.each([

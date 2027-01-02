@@ -22,6 +22,7 @@ import {
   settingsProblems,
 } from './releaseSettings';
 import { INVITE_DOMAIN } from '../src/config/inviteDomain';
+import { DELETE_ACCOUNT_URL, PRIVACY_URL, TERMS_URL } from '../src/config/site';
 import { SUPPORT_EMAIL } from '../src/config/support';
 import { testPaymentsOn } from '../src/config/supportFlag';
 
@@ -106,7 +107,13 @@ function settingsCheck(): boolean {
   const storeBuild = checkEnv || !fromEasHook;
   if (!storeBuild) return true;
   const problems = [
-    ...constantProblems({ SUPPORT_EMAIL, INVITE_DOMAIN }),
+    ...constantProblems({
+      SUPPORT_EMAIL,
+      INVITE_DOMAIN,
+      PRIVACY_URL,
+      TERMS_URL,
+      DELETE_ACCOUNT_URL,
+    }),
     ...(checkEnv ? settingsProblems(rawEnvFrom(process.env)) : []),
   ];
   for (const p of problems) process.stdout.write(`  ${p}\n`);

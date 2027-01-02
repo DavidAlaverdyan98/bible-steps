@@ -596,7 +596,7 @@ creator. A user can be in at most 3 active challenges.
 - **Invite preview (`preview_invite`):** returns only the inviter's `username` and `avatarId` (no user ID, streak, or courses) for S22, rate-limited like `search`. Both `preview_invite` and `open_invite` return the same generic `404 invite_invalid` error for unknown, revoked, expired, used-up, or blocked cases so nothing leaks.
 
 **D77 — Friends screens, invite links and the domain (R34–R36, D20, D59, D75, D76)** · `CONFIRMED` (Dec 15, 2026, David, Task 4.4)
-- **One place for the domain:** `INVITE_DOMAIN` in `src/config/inviteDomain.ts` (placeholder `biblesteps.example` until O10). `app.config.ts` reads it for the iOS associated domain (`applinks:<domain>`) and the Android intent filter (`https`, `/i/`, `autoVerify`); the app reads it to build and recognise links. It replaces the planned `EXPO_PUBLIC_INVITE_DOMAIN`: the domain isn't secret and is the same for every build, so a committed constant is one place instead of four. Changing it is native config, so it needs new builds (D72).
+- **One place for the domain:** `INVITE_DOMAIN` in `src/config/inviteDomain.ts` (`bible.day-step.com` since D107, set in `src/config/site.ts`). `app.config.ts` reads it for the iOS associated domain (`applinks:<domain>`) and the Android intent filter (`https`, `/i/`, `autoVerify`); the app reads it to build and recognise links. It replaces the planned `EXPO_PUBLIC_INVITE_DOMAIN`: the domain isn't secret and is the same for every build, so a committed constant is one place instead of four. Changing it is native config, so it needs new builds (D72).
 - **Incoming links:** `src/app/+native-intent.tsx` turns `https://<domain>/i/<code>` and `biblesteps://invite/<code>` into the route `/invite/<code>` (S22). Only https links on our domain and codes matching the friends function's pattern (`[A-Za-z0-9_-]{1,64}`) count; every other link passes through unchanged.
 - **Reusing the invite:** the server shows a code only once (only its hash is stored, D75), so the phone keeps the last invite it made (`friends.invite.v1` in the key-value store, with the account's user ID) and shares it again until less than an hour of its 7 days is left. "Make a new link" revokes it and makes another. Another account on the phone never reuses it, and signing out deletes it.
 - **Signed-out invitees:** every friends call needs an account, so S22 can't name the inviter before sign-up: it says "A friend invited you" and offers Sign up / Sign in. The code is remembered in memory; when sign-up finishes, the app returns to S22, which asks for a username first (S18) if there is none, then shows the inviter and "Send friend request".
@@ -632,7 +632,7 @@ creator. A user can be in at most 3 active challenges.
 - **A schema the API never sees.** The report views (`admin.open_reports`, `admin.repeat_reported`) and the admin functions (`admin.rename_username`, `admin.mark_report_handled`, `admin.username_problem`) live in the `admin` schema, which is not in `config.jsonc`'s `api.schemas`. Schema usage, select, execute and default privileges are revoked from `public`, `anon`, `authenticated` and `service_role`; only `postgres` (the dashboard's SQL editor) uses them. The functions are not `SECURITY DEFINER`: they run with the caller's rights. The views never show who reported. pgTAP (`14_moderation`) proves `anon` and a signed-in user can reach none of it.
 - **The same username checks as update-profile.** SQL can't run `checkUsername`, so `admin.username_problem` is a plpgsql copy of it (length in UTF-16 units, characters, dots, then offensive before reserved, with the same number-for-letter, edge-digit, separator and repeated-letter matching). The words come from `admin.username_words`, filled only by generated `*_username_words.sql` migrations (`npm run db:username-words`, from `usernameWords()` in `src/domain/username.ts`); `npm run verify` fails if the newest one differs from `src/domain/data/`. A Deno test gives both copies more than 6,000 names and requires the same answer for each. Uniqueness is the same `citext` unique index. A refused rename changes nothing.
 - **The rename notice.** A rename sets `profiles.username_reset_at` (a timestamp, not the old name; the old name is kept nowhere). The user's app reads it with the profile when Friends or Profile opens and shows S18 with a neutral note: "Your username was changed because it didn't follow our community rules. You can choose a new one." Friends stays on S18 until a username is saved. Any successful username save through `update-profile`, even of the name David gave, clears it; S18 runs the same checks as always.
-- **Contact us.** Me → Contact us (signed in or not) shows the support address and opens `mailto:` with only the subject "Bible Steps", never the username or user ID. The address is one constant, `SUPPORT_EMAIL` in `src/config/support.ts` (placeholder `support@biblesteps.example` until David gives the real one); it isn't secret and is the same in every build, so it is not an `EXPO_PUBLIC_` variable. It moves from Step 5 to Step 4 because the store rules for user content need it now.
+- **Contact us.** Me → Contact us (signed in or not) shows the support address and opens `mailto:` with only the subject "Bible Steps", never the username or user ID. The address is one constant, `SUPPORT_EMAIL` in `src/config/support.ts` (`help@day-step.com` since D107); it isn't secret and is the same in every build, so it is not an `EXPO_PUBLIC_` variable. It moves from Step 5 to Step 4 because the store rules for user content need it now.
 - **How to moderate:** `docs/runbooks/moderation.md`.
 
 **D81 — Local three-account testing and S18 error handling (R25, R27, R37, D19, D27, D69)** · `CONFIRMED` (Dec 17, 2026, David, Task 4.8)
@@ -1195,11 +1195,11 @@ The production profile stays as it was. A store-test build can't pass for the re
 D44 lets a build run with a setting missing (the feature just turns off). A store build may not:
 `npm run check:release` (the EAS build hook for the `production` and `store-test` profiles)
 fails when any of `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
-`EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`, `EXPO_PUBLIC_PRIVACY_URL`
-or `EXPO_PUBLIC_TERMS_URL` is missing, holds a `.example` placeholder, or would turn a feature
+`EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` or `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` is missing (until D107
+also `EXPO_PUBLIC_PRIVACY_URL` and `EXPO_PUBLIC_TERMS_URL`, now constants), holds a `.example` placeholder, or would turn a feature
 off (any D44 warning); the Supabase URL must be a cloud `https://` address; a set
-`EXPO_PUBLIC_FEEDBACK_URL` may not be a placeholder. The shipped constants `SUPPORT_EMAIL` and
-`INVITE_DOMAIN` may not be `.example` either; that part also runs by hand. By hand the settings
+`EXPO_PUBLIC_FEEDBACK_URL` may not be a placeholder. The shipped constants `SUPPORT_EMAIL`,
+`INVITE_DOMAIN`, `PRIVACY_URL`, `TERMS_URL` and `DELETE_ACCOUNT_URL` (D107) may not be `.example` either; that part also runs by hand. By hand the settings
 are checked only with `npm run check:release -- --settings`, since this PC's shell has no EAS
 variables. Problems name the setting, never its value (`scripts/releaseSettings.ts`).
 
@@ -1368,6 +1368,29 @@ variables. Problems name the setting, never its value (`scripts/releaseSettings.
 - JavaScript only: no server, database or native change, so it ships to 1.2.1 builds as an EAS
   Update. `expo-updates` is already in those builds.
 
+**D107 — The real addresses and the website (R27, R28, D20, D77, D80, D90, D103, D105; O10)** · `CONFIRMED` (Jan 2, 2027, David; branch `feature/website`)
+- **The addresses, each set once.** Support email `help@day-step.com` (`SUPPORT_EMAIL`,
+  `src/config/support.ts`). Website and invite domain `bible.day-step.com` (`SITE_DOMAIN`,
+  `src/config/site.ts`; `INVITE_DOMAIN` is the same value). Privacy `/privacy`, terms `/terms`,
+  account deletion `/delete-account` (`PRIVACY_URL`, `TERMS_URL`, `DELETE_ACCOUNT_URL` in
+  `site.ts`).
+- **The privacy and terms links are constants, not build settings** (changes D103's list):
+  `EXPO_PUBLIC_PRIVACY_URL` and `EXPO_PUBLIC_TERMS_URL` are gone, so every build has both links
+  and accounts no longer depend on them (R27). `check:release` checks the constants instead.
+- **Native change:** the domain is in the iOS associated domains and the Android intent filter,
+  so `version` goes from 1.2.1 to 1.3.0 (D90): 1.2.1 builds keep the old placeholder domain and
+  need new builds; EAS Updates for 1.3.0 reach only 1.3.0 builds.
+- **The website** (`website/`): plain HTML in Armenian, English and Russian (one page, one language
+  shown; `#hy`, `#en`, `#ru` choose), no trackers, cookies or outside files: home, privacy, terms,
+  account deletion (in the app and by email), help and contact (`/support`), and the invite page
+  (`404.html`), with the Apple and Android link files. Hosted for free on Cloudflare Pages
+  (`website/README.md`). The legal texts are drafts for the lawyer (O7), written from what the
+  code does; questions in `docs/privacy.md`.
+- **Code emails** (changes D105's templates): Supabase's cloud projects stopped sending the
+  templates with `{{ if eq .Data.lang … }}`. `supabase/templates/confirm.html` and
+  `recovery.html` are now one body with the three languages together, printing only
+  `{{ .Token }}`, with no conditions. The app still saves `lang` in the auth metadata (backlog).
+
 ## Open decisions for David
 
 Each has a default, so work can start. Confirm or change it before the task that needs it, then
@@ -1384,7 +1407,7 @@ update the entry above.
 | O7 | Legal check in Armenia: consent text, minimum age (D22), notifying the data-protection agency, privacy policy | to do with a lawyer | before Step 2 reaches testers |
 | O8 | Crash reports with no personal data on by default, or only after consent | on by default, with a switch in Settings | Step 5 |
 | O9 | Declare learning progress as sensitive "religious beliefs" data in Apple's and Google's privacy forms | yes (the safe choice) | Step 5 |
-| O10 | Domain for invite links and the website | buy one (about $11 a year) | Step 4 |
+| O10 | Domain for invite links and the website | decided Jan 2, 2027: `bible.day-step.com` (D107) | done |
 | O11 | Who reviews lessons, and how | two reviewers, ideally from different churches | Gate 2 |
 | O12 | The hero: which character (D36) | decided Dec 11, 2026: the App lamp (`docs/hero/`), built in code | done |
 | O13 | Revoke the Apple token when an account is deleted (Apple's App Store rule for Sign in with Apple, R28) | decided Dec 9, 2026: save Apple's authorization code at sign-in, revoke it in `delete-account` (needs a new Apple key as a server secret) | before the first real Apple sign-in by any iPhone tester, not only before App Store review (Step 5): accounts made before it can't be revoked |

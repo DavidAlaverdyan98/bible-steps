@@ -1,25 +1,8 @@
-<!-- D105: the sign-up code. Only {{ .Token }} is printed: never the email, a name or anything
-     else the person typed. .Data.lang is compared, never printed. No links. -->
-<div style="font-family: 'Noto Sans Armenian', 'Noto Sans', Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #1d2433;">
-{{ if eq .Data.lang "hy" }}
-  <p>Ձեր Bible Steps հաշիվը հաստատելու կոդը՝</p>
+<!-- D105, D107: the sign-up code, in Armenian, English and Russian together. Only {{ .Token }} is
+     printed. No conditions, no links, nothing the person typed. -->
+<div style="font-family: Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #1d2433;">
   <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">{{ .Token }}</p>
-  <p>Մուտքագրեք այն հավելվածում։ Կոդը գործում է 15 րոպե։</p>
-  <p>Եթե Դուք չեք գրանցվել Bible Steps-ում, պարզապես անտեսեք այս նամակը։</p>
-{{ else if eq .Data.lang "ru" }}
-  <p>Ваш код для подтверждения аккаунта Bible Steps:</p>
-  <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">{{ .Token }}</p>
-  <p>Введите его в приложении. Код действует 15 минут.</p>
-  <p>Если вы не регистрировались в Bible Steps, просто не обращайте внимания на это письмо.</p>
-{{ else if eq .Data.lang "en" }}
-  <p>Your code to confirm your Bible Steps account:</p>
-  <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">{{ .Token }}</p>
-  <p>Enter it in the app. The code works for 15 minutes.</p>
-  <p>If you didn't sign up for Bible Steps, you can ignore this email.</p>
-{{ else }}
-  <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">{{ .Token }}</p>
-  <p>Ձեր Bible Steps հաշիվը հաստատելու կոդը։ Գործում է 15 րոպե։ Եթե Դուք չեք գրանցվել, անտեսեք այս նամակը։</p>
-  <p>Your code to confirm your Bible Steps account. It works for 15 minutes. If you didn't sign up, ignore this email.</p>
-  <p>Ваш код для подтверждения аккаунта Bible Steps. Он действует 15 минут. Если вы не регистрировались, не обращайте внимания на это письмо.</p>
-{{ end }}
+  <p>Ձեր Bible Steps հաշիվը հաստատելու կոդը։ Մուտքագրեք այն հավելվածում։ Կոդը գործում է 15 րոպե։ Եթե Դուք չեք գրանցվել, անտեսեք այս նամակը։</p>
+  <p>Your code to confirm your Bible Steps account. Enter it in the app. It works for 15 minutes. If you didn't sign up, ignore this email.</p>
+  <p>Ваш код для подтверждения аккаунта Bible Steps. Введите его в приложении. Код действует 15 минут. Если вы не регистрировались, не обращайте внимания на это письмо.</p>
 </div>

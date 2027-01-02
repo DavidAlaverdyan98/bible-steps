@@ -271,7 +271,7 @@
       "otp_length": 6,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
       "otp_expiry": 900,
-      // D105: codes only, in Armenian, English and Russian (dashboard: paste the same files).
+      // D105, D107: codes only, the three languages together, no conditions (dashboard: paste the same files).
       "template": {
         "confirmation": {
           "subject": "Bible Steps: կոդ · code · код",

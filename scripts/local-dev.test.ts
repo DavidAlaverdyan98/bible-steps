@@ -50,8 +50,6 @@ describe('D81: scripts/local-dev helpers', () => {
       EXPO_PUBLIC_CONTENT_CHANNEL: 'development',
       EXPO_PUBLIC_SUPABASE_URL: 'http://192.168.1.42:54321',
       EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'local-demo-key',
-      EXPO_PUBLIC_PRIVACY_URL: 'https://biblesteps.example/privacy',
-      EXPO_PUBLIC_TERMS_URL: 'https://biblesteps.example/terms',
     });
     expect(buildLocalEnv({}, '192.168.1.42', {})).toBeNull();
     // Invalid host overrides (schemes, ports, whitespace) are rejected instead of falling back to 127.0.0.1.

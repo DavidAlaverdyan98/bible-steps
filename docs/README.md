@@ -46,6 +46,7 @@ and the code is the truth for how something is built today.
 | Doc | Covers | Read it |
 |---|---|---|
 | [sharing.md](sharing.md) | EAS builds and updates, development builds, the Supabase projects, sign-in setup, push credentials, the local stack, sharing with testers | when you build, deploy or share |
+| [../website/README.md](../website/README.md) | the website (bible.day-step.com): its pages, the legal drafts, the app-link files, values still missing, and how to put it online (D107) | when you change or publish the site |
 | [testers.md](testers.md) | the message to send testers, in English and Armenian | when inviting testers |
 | [runbooks/](runbooks/) | how to do recurring work: [moderation.md](runbooks/moderation.md) and [support-setup.md](runbooks/support-setup.md) (store setup for D92) and [sign-in-setup.md](runbooks/sign-in-setup.md) (email, D105) today; release, hotfix and weekly routines come in Step 6 | when doing that work |
 | [checklists/](checklists/) | phone checks, acceptance tests and reviews for each step | at the end of a step or task |

@@ -3,6 +3,8 @@ import { z } from 'zod';
 
 import { err, ok, type Result } from '@/lib/result';
 
+import { PRIVACY_URL, TERMS_URL } from './site';
+
 /** D27: which lessons the app may show. */
 export const CONTENT_CHANNELS = ['development', 'preview', 'production'] as const;
 export type ContentChannel = (typeof CONTENT_CHANNELS)[number];
@@ -24,6 +26,7 @@ export type Env = {
   supabase: SupabaseEnv | undefined;
   googleWebClientId: string | undefined;
   googleIosClientId: string | undefined;
+  /** D107: always the website's page (site.ts); undefined only in tests of screens without it. */
   privacyUrl: string | undefined;
   termsUrl: string | undefined;
   /** D102: a store-test build (EXPO_PUBLIC_BUILD_PROFILE=store-test). */
@@ -38,8 +41,6 @@ export type RawEnv = {
   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY?: string | undefined;
   EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?: string | undefined;
   EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?: string | undefined;
-  EXPO_PUBLIC_PRIVACY_URL?: string | undefined;
-  EXPO_PUBLIC_TERMS_URL?: string | undefined;
   EXPO_PUBLIC_BUILD_PROFILE?: string | undefined;
 };
 
@@ -63,8 +64,6 @@ const schema = z.object({
   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: optional,
   EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: optional,
   EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID: optional,
-  EXPO_PUBLIC_PRIVACY_URL: optional,
-  EXPO_PUBLIC_TERMS_URL: optional,
   EXPO_PUBLIC_BUILD_PROFILE: optional,
 });
 
@@ -115,17 +114,6 @@ export function parseEnv(raw: RawEnv): Result<ParsedEnv> {
     return undefined;
   };
 
-  const privacyUrl = link(
-    'EXPO_PUBLIC_PRIVACY_URL',
-    d.EXPO_PUBLIC_PRIVACY_URL,
-    'the privacy link is hidden',
-  );
-  const termsUrl = link(
-    'EXPO_PUBLIC_TERMS_URL',
-    d.EXPO_PUBLIC_TERMS_URL,
-    'the terms link is hidden',
-  );
-
   let supabase: SupabaseEnv | undefined;
   const url = d.EXPO_PUBLIC_SUPABASE_URL;
   const key = d.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -139,9 +127,6 @@ export function parseEnv(raw: RawEnv): Result<ParsedEnv> {
     } else if (isSecretKey(key)) {
       // AGENTS.md 6: never ship the secret key. The warning doesn't repeat it.
       warnings.push(`EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY holds a secret key, ${off}`);
-    } else if (privacyUrl === undefined || termsUrl === undefined) {
-      // R27: the consent boxes must link to both documents.
-      warnings.push(`EXPO_PUBLIC_PRIVACY_URL and EXPO_PUBLIC_TERMS_URL are both needed, ${off}`);
     } else {
       supabase = { url, publishableKey: key };
     }
@@ -158,12 +143,9 @@ export function parseEnv(raw: RawEnv): Result<ParsedEnv> {
       supabase,
       googleWebClientId: d.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
       googleIosClientId: d.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
-      privacyUrl: link(
-        'EXPO_PUBLIC_PRIVACY_URL',
-        d.EXPO_PUBLIC_PRIVACY_URL,
-        'the privacy link is hidden',
-      ),
-      termsUrl: link('EXPO_PUBLIC_TERMS_URL', d.EXPO_PUBLIC_TERMS_URL, 'the terms link is hidden'),
+      // R27, D107: the consent boxes always link to both documents on the website.
+      privacyUrl: PRIVACY_URL,
+      termsUrl: TERMS_URL,
       storeTest: d.EXPO_PUBLIC_BUILD_PROFILE === STORE_TEST_PROFILE,
     },
     warnings,

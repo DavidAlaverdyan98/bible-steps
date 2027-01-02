@@ -357,9 +357,12 @@ On your PC, in `.env.local` (copy the new lines from `.env.example`):
 | `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Dashboard → Project Settings → API Keys: the **publishable** key (never the secret one) |
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Google Cloud: the Web client ID |
 | `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` | Google Cloud: the iOS client ID |
-| `EXPO_PUBLIC_PRIVACY_URL`, `EXPO_PUBLIC_TERMS_URL` | any https page for now (real ones in Step 5) |
 
-For the builds, add the same six to the EAS `development` environment, for example:
+(The privacy and terms links are no longer settings: since D107 they are the website's pages,
+set in `src/config/site.ts`. Old `EXPO_PUBLIC_PRIVACY_URL` and `EXPO_PUBLIC_TERMS_URL` values in
+`.env.local` or EAS are ignored and can be deleted.)
+
+For the builds, add the same four to the EAS `development` environment, for example:
 
 ```powershell
 npx eas-cli@latest env:create --environment development --name EXPO_PUBLIC_SUPABASE_URL --value "https://<ref>.supabase.co" --visibility plaintext

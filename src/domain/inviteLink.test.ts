@@ -2,7 +2,7 @@ import * as fc from 'fast-check';
 
 import { inviteCodeFromLink, inviteUrl, isInviteCode } from './inviteLink.ts';
 
-const DOMAIN = 'biblesteps.example';
+const DOMAIN = 'bible.day-step.com';
 const CODE = 'aB3_x-9Qz0LmNoPqRsTuVw';
 
 describe('invite links', () => {
@@ -14,7 +14,7 @@ describe('invite links', () => {
     expect(inviteCodeFromLink(`https://${DOMAIN}/i/${CODE}`, DOMAIN)).toBe(CODE);
     expect(inviteCodeFromLink(`https://${DOMAIN}/i/${CODE}/`, DOMAIN)).toBe(CODE);
     expect(inviteCodeFromLink(`https://${DOMAIN}/i/${CODE}?utm=x#top`, DOMAIN)).toBe(CODE);
-    expect(inviteCodeFromLink(`HTTPS://BibleSteps.Example/i/${CODE}`, DOMAIN)).toBe(CODE);
+    expect(inviteCodeFromLink(`HTTPS://Bible.Day-Step.COM/i/${CODE}`, DOMAIN)).toBe(CODE);
   });
 
   it('D20: reads the code from the biblesteps:// fallback', () => {

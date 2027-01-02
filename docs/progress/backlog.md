@@ -6,6 +6,15 @@ mark an item `[x]` with its commit hash once fixed.
 
 ## Bugs & should-fix
 
+- [ ] **The app still saves the email language in the auth metadata** (D105, D107;
+  `src/api/emailAuth.ts:89` and `:145`). Since D107 the code emails hold all three languages and
+  never read `.Data.lang`, so it is data we keep for nothing (R26). *Fix:* stop sending
+  `data: { lang }`, drop `setLanguage`, and clear `lang` from existing users' metadata in a
+  migration; update privacy.md. *(website, Jan 2, 2027)*
+- [ ] **The legal pages open in the phone's language, not the app's** (D107;
+  `src/config/site.ts`). The website picks the browser language; someone using the app in
+  Armenian on an English phone gets English first. *Fix:* open `PRIVACY_URL + '#' + lang` (and
+  terms) from the app; the site already reads `#hy`, `#en`, `#ru`. *(website, Jan 2, 2027)*
 - [ ] **A store-test EAS Update is built with the `preview` EAS environment** (D102, D106;
   `eas.json`, `scripts/metro-dev-content.js`). `EXPO_PUBLIC_BUILD_PROFILE=store-test` is set per
   build profile, not in the environment, so a store-test update's bundle keeps the test payment

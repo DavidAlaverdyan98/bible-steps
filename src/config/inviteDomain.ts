@@ -1,10 +1,11 @@
+import { SITE_DOMAIN } from './site.ts';
+
 /**
- * The website domain for invite links (D20, D77, O10). THE ONE PLACE TO CHANGE IT: app.config.ts
- * (iOS associated domain, Android app link) and the app (links it shares and opens) both read this.
- * `.example` is reserved for placeholders, so it never points at someone else's site. After
- * changing it, make new builds: the domain is native config (D72).
+ * The website domain for invite links (D20, D77, D107). It is the site's domain, set once in
+ * site.ts: app.config.ts (iOS associated domain, Android app link) and the app (links it shares
+ * and opens) both read this. After changing it, make new builds: the domain is native config (D72).
  */
-export const INVITE_DOMAIN = 'biblesteps.example';
+export const INVITE_DOMAIN = SITE_DOMAIN;
 
 /** D20: invite links live under this path on the domain. */
 export const INVITE_PATH_PREFIX = '/i/';

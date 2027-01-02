@@ -29,8 +29,8 @@ Rules: R25, R28 (web page), R41. Decisions: D27, D30, D39, D69, D79, D80, D82, D
 O13, O15. Docs: privacy (all), architecture ("Analytics and monitoring", "Environments"), sharing.
 
 What is already built and only needs real values: Contact us (D80: `SUPPORT_EMAIL` in
-`src/config/support.ts`), the invite domain (D77: `INVITE_DOMAIN` in `src/config/inviteDomain.ts`,
-with `website/.well-known/` files), push on Android (D79), the test course kept out of store
+`src/config/support.ts`, real since D107), the invite domain and site pages (D77, D107:
+`src/config/site.ts`, with `website/` and its `.well-known/` files), push on Android (D79), the test course kept out of store
 bundles (D69, `check:release-bundle`).
 
 ## Before you start (you)
@@ -160,8 +160,8 @@ What to build in `website/` (GitHub Pages on the domain, O10), in English and Ar
    email for people without the app, and the 30-day promise.
 4. `website/.well-known/assetlinks.json` with the Play app signing key's SHA-256, so invite links
    open the app (D77); the Apple file waits for Task 5.10.
-5. Set `EXPO_PUBLIC_PRIVACY_URL` and `EXPO_PUBLIC_TERMS_URL` to the real pages in each EAS
-   environment.
+5. ~~Set `EXPO_PUBLIC_PRIVACY_URL` and `EXPO_PUBLIC_TERMS_URL`~~: since D107 the links are the
+   website's pages, set in `src/config/site.ts`; put `website/` online (`website/README.md`).
 
 Done when:
 

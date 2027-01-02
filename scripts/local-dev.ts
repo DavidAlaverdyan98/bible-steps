@@ -80,11 +80,6 @@ export function buildLocalEnv(
     EXPO_PUBLIC_CONTENT_CHANNEL: 'development',
     EXPO_PUBLIC_SUPABASE_URL: url,
     EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: parsed.data.ANON_KEY,
-    // R27: accounts stay off if privacy/terms URLs are missing (D44); provide local placeholders
-    // when not already set in the shell.
-    EXPO_PUBLIC_PRIVACY_URL:
-      baseEnv.EXPO_PUBLIC_PRIVACY_URL || 'https://biblesteps.example/privacy',
-    EXPO_PUBLIC_TERMS_URL: baseEnv.EXPO_PUBLIC_TERMS_URL || 'https://biblesteps.example/terms',
   };
 }
 

@@ -7,14 +7,13 @@ import { parseEnv, type RawEnv } from '../src/config/parseEnv';
 /** The EAS profiles whose builds reach store testers or users. */
 export const STORE_PROFILES: readonly string[] = ['production', 'store-test'];
 
-/** Settings a store build can't work without: accounts, sign-in and the legal links (R27). */
+/** Settings a store build can't work without: accounts and sign-in. The legal links (R27) are
+ * constants since D107 (src/config/site.ts), checked by constantProblems. */
 export const REQUIRED_SETTINGS = [
   'EXPO_PUBLIC_SUPABASE_URL',
   'EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY',
   'EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID',
   'EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID',
-  'EXPO_PUBLIC_PRIVACY_URL',
-  'EXPO_PUBLIC_TERMS_URL',
 ] as const satisfies readonly (keyof RawEnv)[];
 
 /** Optional settings: checked only when set. */

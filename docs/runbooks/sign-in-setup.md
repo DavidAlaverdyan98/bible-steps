@@ -63,7 +63,9 @@ The built-in sender allows only a couple of emails an hour and only to team memb
 
 Leave the other templates (magic link, invite, change email, reauthentication) as they are: the
 app doesn't use them. The two bodies print only `{{ .Token }}`: no link, no address, nothing the
-person typed.
+person typed. They hold Armenian, English and Russian together, with no `{{ if }}` conditions
+(D107): the cloud projects didn't send the earlier templates that had them. After pasting, send
+yourself a code (sign up with a test address) to check that it arrives.
 
 ## 6. Check on the dev project (once, with a real phone)
 

@@ -156,12 +156,12 @@ describe('S20 Add friend', () => {
       .spyOn(Share, 'share')
       .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     const { fake, deps } = setup();
-    await render(<AddFriendScreen deps={deps} domain="biblesteps.example" onBack={() => {}} />);
+    await render(<AddFriendScreen deps={deps} domain="bible.day-step.com" onBack={() => {}} />);
     await fireEvent.press(screen.getByRole('button', { name: 'Share invite link' }));
     await waitFor(() => expect(share).toHaveBeenCalledTimes(1));
     expect(share.mock.calls[0]?.[0]).toEqual({
       message:
-        'Learn the Bible with me on Bible Steps: https://biblesteps.example/i/code1AbCdEfGhIjKlMnOp',
+        'Learn the Bible with me on Bible Steps: https://bible.day-step.com/i/code1AbCdEfGhIjKlMnOp',
     });
 
     await fireEvent.press(screen.getByRole('button', { name: 'Show QR code' }));
@@ -185,7 +185,7 @@ describe('S20 Add friend', () => {
     const { fake, deps } = setup({
       users: [{ userId: 'u-maria', username: 'mariam.k', avatarId: null }],
     });
-    await render(<AddFriendScreen deps={deps} domain="biblesteps.example" onBack={() => {}} />);
+    await render(<AddFriendScreen deps={deps} domain="bible.day-step.com" onBack={() => {}} />);
     const input = screen.getByLabelText('Username');
 
     await fireEvent.changeText(input, 'mariam');
@@ -208,7 +208,7 @@ describe('S20 Add friend', () => {
   it('D76: too many searches gives a calm "wait a little"', async () => {
     const { fake, deps } = setup();
     fake.failures.push({ kind: 'server', status: 429, code: 'rate_limited' });
-    await render(<AddFriendScreen deps={deps} domain="biblesteps.example" onBack={() => {}} />);
+    await render(<AddFriendScreen deps={deps} domain="bible.day-step.com" onBack={() => {}} />);
     await fireEvent.changeText(screen.getByLabelText('Username'), 'someone');
     await fireEvent.press(screen.getByRole('button', { name: 'Find' }));
     await waitFor(() => expect(screen.getByText(/Please wait a little/)).toBeOnTheScreen());

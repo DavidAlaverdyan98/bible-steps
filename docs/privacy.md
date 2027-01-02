@@ -3,7 +3,9 @@
 Learning progress in a Bible app can reveal a person's interest in faith. Armenian law treats
 religious beliefs as special-category personal data, so Bible Steps collects as little as possible,
 asks for explicit consent, and lets people delete everything. This page is the agent's reference;
-the legal texts themselves are drafted in Step 5 and checked by a lawyer (O7).
+the legal texts themselves are on the website (`website/privacy.html`, `terms.html`,
+`delete-account.html`, D107): drafts written from this page and the code, to be checked by a
+lawyer (O7). When what the app stores changes, change this page and those texts together.
 
 ## What the app stores
 
@@ -12,8 +14,8 @@ the legal texts themselves are drafted in Step 5 and checked by a lawyer (O7).
 | App language, daily goal, settings | phone; server from Step 2 | the app works as chosen | changed or account deleted | — |
 | Learning progress (results, review items, streak) | phone; server from Step 2 | the product itself, official streak (R29) | account deleted | — |
 | Sign-in ID and email from Apple or Google | server (Supabase Auth) | sign in on any phone | account deleted | Apple or Google (they sign the user in) |
-| Email sign-in (D105): the email, a hashed password (bcrypt), when it was confirmed | server (Supabase Auth) | sign in on any phone | account deleted | the email service that delivers the codes (the dashboard's SMTP provider): the address and the code only |
-| Language of the code emails (D105): hy, en or ru | server (Supabase Auth metadata) | the codes come in the app language | changed or account deleted | the email service, which sees the email in that language |
+| Email sign-in (D105): the email, a hashed password (bcrypt), when it was confirmed | server (Supabase Auth) | sign in on any phone | account deleted | Resend, the email service that delivers the codes (the dashboard's SMTP provider): the address and the code only |
+| Language of the code emails (D105): hy, en or ru | server (Supabase Auth metadata) | saved for the code emails; since D107 the emails hold all three languages and don't read it (backlog) | changed or account deleted | the email service, which sees the email in that language |
 | Time zone | server | the right "today" (D2) | changed or account deleted | — |
 | Consent and terms acceptance, with dates and version | server | proof of consent (R27) | account deleted | — |
 | Username and preset avatar | server, Step 4 | friends can find and recognise you | changed or account deleted | your friends only |
@@ -62,8 +64,10 @@ membership, free text of any kind except an optional report note (Step 4).
 - **Apple:** an account made with Sign in with Apple must also have its Apple token revoked when it
   is deleted (Apple's rule). Not built yet: open item O13, due before the first real Apple sign-in
   by any iPhone tester.
-- **On the web** (Step 5, required by Google): a page explaining how to delete in the app, and a form
-  or email address for people who no longer have the app. David deletes within 30 days and replies.
+- **On the web** (required by Google; built, D107): `https://bible.day-step.com/delete-account`
+  explains how to delete in the app, and asks people without the app to write to
+  help@day-step.com from the account's address. David deletes within 30 days and replies (by hand:
+  Supabase dashboard → Authentication → Users → the user → Delete, which cascades like the app).
 - Sign-out (not deletion) clears this phone's data only. A phone whose account was deleted
   elsewhere clears itself the same way at its next start, except its unsent lessons, which stay
   stored with that account's user ID and are sent only if the same user signs in again (D63).
@@ -122,6 +126,31 @@ membership, free text of any kind except an optional report note (Step 4).
 - Age rating questionnaire: no violence, no user chat; minimum age per O7.
 - No other app's name or trademark in the listing or the app (product.md).
 - The app name, icon and screenshots don't use AI-generated sacred imagery.
+
+## Questions before the legal texts are final (D107)
+
+The website's privacy policy and terms are drafts. Fill the yellow `[…]` marks, then give the texts
+and these questions to the lawyer.
+
+**For David (facts only you have):**
+1. Your legal name and postal address as the data controller (or a company, if you make one).
+2. The region of each Supabase project (Dashboard → Project Settings → General).
+3. How long Supabase keeps Auth logs and backups on your plan; how long Resend keeps sending logs.
+4. Is `help@day-step.com` read every day (moderation within 24 hours, D82)?
+5. Does Apple token revocation (O13) ship before the first iPhone sign-in? The deletion page tells
+   Apple users how to stop using Sign in with Apple themselves until then.
+
+**For the lawyer (O7):**
+1. Which legal basis for each purpose under Armenian law; is the sign-up consent text enough for
+   special-category (religious) data, and must we notify the Personal Data Protection Agency?
+2. Minimum age for accounts: is 16 right (D22), and does use without an account need anything?
+3. Transfers outside Armenia (Supabase, Resend, Expo, Google, Apple): what is needed?
+4. The responsibility, ending and governing-law sections of the terms; the place for disputes.
+5. Is deletion by email within 30 days, with one ownership question, acceptable?
+6. Must the texts be published in Armenian as the binding version, and which wins if translations
+   differ?
+7. Does the store support (subscriptions through Google and Apple) need anything more in the terms
+   under Armenian consumer law (withdrawal, refunds)?
 
 ## Legal (to check with a lawyer, O7)
 

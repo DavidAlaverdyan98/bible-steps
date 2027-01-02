@@ -3,6 +3,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { Linking } from 'react-native';
 
 import { env } from '@/config/env';
+import { PRIVACY_URL, TERMS_URL } from '@/config/site';
 import { SUPPORT_EMAIL } from '@/config/support';
 import { i18n } from '@/i18n';
 import { localDate } from '@/domain/time.ts';
@@ -21,7 +22,12 @@ function MeScreen(props: Partial<SettingsScreenProps>) {
 
 jest.mock('@/config/env', () => ({
   ...jest.requireActual<typeof import('@/config/env')>('@/config/env'),
-  env: { contentChannel: 'development', feedbackUrl: undefined },
+  env: {
+    contentChannel: 'development',
+    feedbackUrl: undefined,
+    privacyUrl: 'https://bible.day-step.com/privacy',
+    termsUrl: 'https://bible.day-step.com/terms',
+  },
 }));
 
 describe('Settings (D87)', () => {
@@ -130,31 +136,31 @@ describe('Settings (D87)', () => {
     expect(useProgress.getState().results).toEqual([]);
   });
 
-  it('R27: Privacy policy and Terms of use open the links from the build settings', async () => {
+  it('R27, D107: Privacy policy and Terms of use open the website pages', async () => {
     const open = jest
       .spyOn(WebBrowser, 'openBrowserAsync')
       .mockResolvedValue({ type: WebBrowser.WebBrowserResultType.OPENED });
-    const saved = { privacyUrl: env.privacyUrl, termsUrl: env.termsUrl };
-    env.privacyUrl = 'https://biblesteps.test/privacy';
-    env.termsUrl = 'https://biblesteps.test/terms';
     try {
       await render(<MeScreen />);
       await fireEvent.press(screen.getByRole('button', { name: 'Privacy policy' }));
       await fireEvent.press(screen.getByRole('button', { name: 'Terms of use' }));
-      expect(open.mock.calls.map(([url]) => url)).toEqual([
-        'https://biblesteps.test/privacy',
-        'https://biblesteps.test/terms',
-      ]);
+      expect(open.mock.calls.map(([url]) => url)).toEqual([PRIVACY_URL, TERMS_URL]);
     } finally {
-      Object.assign(env, saved);
       open.mockRestore();
     }
   });
 
-  it('R27: without the links in the build, the two rows are hidden', async () => {
-    await render(<MeScreen />);
-    expect(screen.queryByRole('button', { name: 'Privacy policy' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Terms of use' })).toBeNull();
+  it('R27: a screen given no links hides the two rows', async () => {
+    const saved = { privacyUrl: env.privacyUrl, termsUrl: env.termsUrl };
+    env.privacyUrl = undefined;
+    env.termsUrl = undefined;
+    try {
+      await render(<MeScreen />);
+      expect(screen.queryByRole('button', { name: 'Privacy policy' })).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Terms of use' })).toBeNull();
+    } finally {
+      Object.assign(env, saved);
+    }
   });
 
   it('Reset progress is not offered in production builds', async () => {
